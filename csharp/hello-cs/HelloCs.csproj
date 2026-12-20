@@ -34,6 +34,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- libc functions Venture doesn't implement; build.ps1 compiles native\venture_shim.c to this. -->
+    <NativeLibrary Include="$(MSBuildThisFileDirectory)obj\venture_shim.o" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- The Android NativeAOT runtime (libRuntime, bootstrapper, NativeAOT CoreLib). The SDK would
          pick the plain linux-arm64 pack for a linux-bionic RID; its paths are set below. -->
     <PackageDownload Include="Microsoft.NETCore.App.Runtime.NativeAOT.linux-bionic-arm64" Version="[$(BundledNETCoreAppPackageVersion)]" />

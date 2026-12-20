@@ -19,6 +19,11 @@ $env:DOTNET_ROOT = Split-Path $Dotnet
 $env:DOTNET_NOLOGO = '1'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 
+# Shims for libc functions Venture's emulated libc lacks (see native\venture_shim.c).
+New-Item -ItemType Directory -Force obj | Out-Null
+& (Join-Path $bin 'clang.exe') --target=aarch64-linux-android29 -O2 -fPIC -fvisibility=hidden -c native\venture_shim.c -o obj\venture_shim.o
+if ($LASTEXITCODE -ne 0) { throw "shim compile failed" }
+
 & $Dotnet publish -c Release
 if ($LASTEXITCODE -ne 0) { throw "publish failed" }
 

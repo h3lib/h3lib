@@ -1,0 +1,16 @@
+{
+  "_QPVersion": "1.2.0",
+  "name": "Test: auto hub",
+  "id": "testautohub",
+  "author": "Tom",
+  "version": "0.1.2",
+  "packageId": "com.rustltd.h3vr2",
+  "packageVersion": "20261210B",
+  "modloader": "Scotland2",
+  "description": "TEST ONLY. Presses the first saved slot on the start screen after a few seconds, so unattended simulator runs reach the hub. Remove after testing.",
+  "modFiles": ["libtestautohub.so"],
+  "lateModFiles": [],
+  "libraryFiles": [],
+  "dependencies": [],
+  "fileCopies": []
+}

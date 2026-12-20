@@ -21,6 +21,22 @@ by hand. It sets `DisableUnsupportedError`, points ILC at the `Microsoft.NETCore
 pack (the SDK would otherwise pick the plain linux-arm64 one), and lets the NDK's `clang`/`lld` do
 the linking. `build.ps1` puts the NDK on PATH, strips the result and packs the qmod.
 
+## Venture's libc gaps
+
+Venture's emulated libc doesn't implement every bionic function. The .NET runtime calls
+`__sched_cpualloc` while it starts (to count CPUs), and Venture kills the game with SIGSYS inside
+`setup()`. `native/venture_shim.c` defines `__sched_cpualloc`/`__sched_cpufree`/`__sched_cpucount`
+inside the `.so` (hidden, linked through `<NativeLibrary>`), so the runtime never asks Venture for
+them. If another one turns up, the log names it: `[hle] unimplemented libc.so!<name>`. Add it to the shim.
+
+## Status (2026-12-20, simulator runs with no input)
+
+- Works: the loader loads it, the .NET 10 runtime starts in `setup`, C# calls il2cpp and finds
+  `Footlong.VendOS.VendOS`, the `VendOS.Start` hook is installed, `late_load` runs. Sandbox Vendo,
+  MODR and H3MP2 load alongside it as usual.
+- Not seen yet: the hook running and the GC test. Both happen in the hub, and an unattended run
+  stops at the start screen (see `tools/test-autohub`). Needs one run with someone pressing Play.
+
 ## Test
 
 Install `build\hellocs.qmod`, start the game, go to the hub, then:

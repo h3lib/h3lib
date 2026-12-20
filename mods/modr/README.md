@@ -1,0 +1,53 @@
+# MODR (H3VR2)
+
+A vendo app that lists your installed mods: name, version, author, and whether each is on.
+
+Status: **0.2.0** is 0.1.9 (which works in game with Sandbox Vendo 0.1.3: purple MODR button with its own logo on both vendos) moved onto h3lib, with no change in behaviour; not tested in game yet. Debug switch in `<ModData>/modr.cfg`, one `key=value` per line: `step=N` stops after step N (1 copy FivR, 2 name+colour, 3 logo, 4 mod list text), `assign=0` keeps FivR's icon. The crashes in 0.1.1-0.1.8 came from passing `&obj` instead of `obj` to `il2cpp_field_set_value`; h3lib's typed fields now make that impossible. Every step logs under the tag `MODR`.
+
+## Build
+
+```powershell
+.\build.ps1 -Ndk D:\Android\android-ndk-r30
+```
+
+The launcher logo (white "MODR" block letters) is drawn into 512x128 RGBA pixels in `draw_logo` and turned into a sprite by `h3lib::vendo::make_sprite`.
+
+## Test
+
+1. Install `build\modr.qmod` with the Mod Manager.
+2. Start the game (headset, or `D:\germAIne\venture-xrsim-fix\run-venture-on-simulator.ps1`), go to the hub.
+3. A purple MODR button should be on the vendo's home screen; open it.
+4. Log:
+
+```powershell
+Select-String -Path "$env:LOCALAPPDATA\Venture\logs\runtime-com.rustltd.h3vr2.log" -Pattern "MODR"
+```
+
+| Log | Meaning |
+|---|---|
+| `hooked VendOS.Start` | Loaded. |
+| `setup failed` + `not found` lines | A name didn't match this game version. |
+| `hiding FivR child '...'` | The FivR visuals it hid (useful for the next version's layout). |
+| `MODR added to VendOS ...` | App built; should be on the home screen. |
+| `... threw: ...` | A Unity call failed; the message says which. |
+
+## How it works
+
+Just before each VendOS starts (same `VendOS.Start` hook as Sandbox Vendo; the two chain fine), it
+takes the `h3lib::vendo` steps one by one:
+
+1. `copy_fivr`: copy the FivR app with `Object.Instantiate(fivr, parent, false)`, right after FivR, named `MODR`.
+2. `set_name_color`: `_appName` = MODR, `_appColor` = purple. The FivR component stays.
+3. `make_sprite` + `set_icon`: the MODR logo as `_appIcon`.
+4. `set_text_page`: hide the `Image` child, reuse `Text (TMP)` for the mod list.
+
+VendOS's own Start then finds it like any other app.
+
+The list comes from `/sdcard/ModData/com.rustltd.h3vr2/Mods/*/mod.json` (where the Mod Manager keeps
+manifests) and the `.so` files in `Modloader/early_mods` and `Modloader/mods`. It's read once, when the vendo starts.
+
+## Likely first-run problems
+
+- **No button:** VendOS may only list apps that unlock for the hub; check `App.get_Unlocked` behaviour.
+- **Empty or see-through screen:** FivR's background was one of the hidden children; unhide that one.
+- **Text too big/small:** font size comes from another vendo text; adjust in `add_modr`.

@@ -1,0 +1,4 @@
+build/
+*.qmod
+*.o
+*.a

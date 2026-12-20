@@ -3,11 +3,11 @@
   "name": "Hello C#",
   "id": "hellocs",
   "author": "Tom",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packageId": "com.rustltd.h3vr2",
   "packageVersion": "20261210B",
   "modloader": "Scotland2",
-  "description": "Test: a C# mod compiled with NativeAOT. Logs under HelloCs; changes nothing in the game.",
+  "description": "Test mod for H3Lib (C#, NativeAOT). Logs under HelloCs; changes nothing in the game.",
   "modFiles": [
     "libhellocs.so"
   ],

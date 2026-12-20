@@ -1,0 +1,154 @@
+using System;
+using System.Text;
+
+namespace H3Lib;
+
+// The game's il2cpp runtime, through the C API libil2cpp.so exports (found with dlsym).
+// ModHost calls Init before the mod's OnLoad; everything else here needs it to have succeeded.
+//
+// Pointers to game objects (nint) are not seen by the game's garbage collector: like a raw pointer
+// in C++, one kept across frames can be freed under you. Keep them only as long as the game does
+// (a component of a live scene), or hold a GcHandle.
+public static unsafe class Il2Cpp
+{
+    internal static class Api
+    {
+        public static delegate* unmanaged<nint> domain_get;
+        public static delegate* unmanaged<nint, nuint*, nint*> domain_get_assemblies;
+        public static delegate* unmanaged<nint, nint> assembly_get_image;
+        public static delegate* unmanaged<nint, byte*, byte*, nint> class_from_name;
+        public static delegate* unmanaged<nint, nint*, nint> class_get_methods;
+        public static delegate* unmanaged<nint, byte*> class_get_name;
+        public static delegate* unmanaged<nint, byte*> class_get_namespace;
+        public static delegate* unmanaged<nint, nint> class_get_type;
+        public static delegate* unmanaged<nint, nint> class_get_parent;
+        public static delegate* unmanaged<nint, byte*, nint> class_get_field_from_name;
+        public static delegate* unmanaged<nint, byte*> method_get_name;
+        public static delegate* unmanaged<nint, uint> method_get_param_count;
+        public static delegate* unmanaged<nint, uint, nint> method_get_param;
+        public static delegate* unmanaged<nint, bool> method_is_generic;
+        public static delegate* unmanaged<nint, nint> method_get_class;
+        public static delegate* unmanaged<nint, byte*> type_get_name;
+        public static delegate* unmanaged<nint, nint> type_get_object;
+        public static delegate* unmanaged<nint, nint> object_new;
+        public static delegate* unmanaged<nint, nint> object_get_class;
+        public static delegate* unmanaged<nint, void*> object_unbox;
+        public static delegate* unmanaged<nint, nint, void**, nint*, nint> runtime_invoke;
+        public static delegate* unmanaged<nint, byte*, int, void> format_exception;
+        public static delegate* unmanaged<char*, int, nint> string_new_utf16;
+        public static delegate* unmanaged<nint, int> string_length;
+        public static delegate* unmanaged<nint, char*> string_chars;
+        public static delegate* unmanaged<nint, nuint, nint> array_new;
+        public static delegate* unmanaged<nint, nint, void*, void> field_get_value;
+        public static delegate* unmanaged<nint, nint, void*, void> field_set_value;
+        public static delegate* unmanaged<nint, nuint> field_get_offset;
+        public static delegate* unmanaged<nint, bool, uint> gchandle_new;
+        public static delegate* unmanaged<uint, void> gchandle_free;
+        public static delegate* unmanaged<uint, nint> gchandle_get_target;
+    }
+
+    public static bool Ready { get; private set; }
+
+    public static bool Init()
+    {
+        if (Ready) return true;
+        nint lib = Native.Open("libil2cpp.so", Native.RTLD_NOW | Native.RTLD_NOLOAD);
+        if (lib == 0)
+        {
+            Log.Error("libil2cpp.so is not loaded");
+            return false;
+        }
+
+        bool ok = true;
+        nint R(string name)
+        {
+            nint p = Native.Sym(lib, "il2cpp_" + name);
+            if (p == 0)
+            {
+                Log.Error("missing il2cpp export il2cpp_" + name);
+                ok = false;
+            }
+            return p;
+        }
+
+        Api.domain_get = (delegate* unmanaged<nint>)R("domain_get");
+        Api.domain_get_assemblies = (delegate* unmanaged<nint, nuint*, nint*>)R("domain_get_assemblies");
+        Api.assembly_get_image = (delegate* unmanaged<nint, nint>)R("assembly_get_image");
+        Api.class_from_name = (delegate* unmanaged<nint, byte*, byte*, nint>)R("class_from_name");
+        Api.class_get_methods = (delegate* unmanaged<nint, nint*, nint>)R("class_get_methods");
+        Api.class_get_name = (delegate* unmanaged<nint, byte*>)R("class_get_name");
+        Api.class_get_namespace = (delegate* unmanaged<nint, byte*>)R("class_get_namespace");
+        Api.class_get_type = (delegate* unmanaged<nint, nint>)R("class_get_type");
+        Api.class_get_parent = (delegate* unmanaged<nint, nint>)R("class_get_parent");
+        Api.class_get_field_from_name = (delegate* unmanaged<nint, byte*, nint>)R("class_get_field_from_name");
+        Api.method_get_name = (delegate* unmanaged<nint, byte*>)R("method_get_name");
+        Api.method_get_param_count = (delegate* unmanaged<nint, uint>)R("method_get_param_count");
+        Api.method_get_param = (delegate* unmanaged<nint, uint, nint>)R("method_get_param");
+        Api.method_is_generic = (delegate* unmanaged<nint, bool>)R("method_is_generic");
+        Api.method_get_class = (delegate* unmanaged<nint, nint>)R("method_get_class");
+        Api.type_get_name = (delegate* unmanaged<nint, byte*>)R("type_get_name");
+        Api.type_get_object = (delegate* unmanaged<nint, nint>)R("type_get_object");
+        Api.object_new = (delegate* unmanaged<nint, nint>)R("object_new");
+        Api.object_get_class = (delegate* unmanaged<nint, nint>)R("object_get_class");
+        Api.object_unbox = (delegate* unmanaged<nint, void*>)R("object_unbox");
+        Api.runtime_invoke = (delegate* unmanaged<nint, nint, void**, nint*, nint>)R("runtime_invoke");
+        Api.format_exception = (delegate* unmanaged<nint, byte*, int, void>)R("format_exception");
+        Api.string_new_utf16 = (delegate* unmanaged<char*, int, nint>)R("string_new_utf16");
+        Api.string_length = (delegate* unmanaged<nint, int>)R("string_length");
+        Api.string_chars = (delegate* unmanaged<nint, char*>)R("string_chars");
+        Api.array_new = (delegate* unmanaged<nint, nuint, nint>)R("array_new");
+        Api.field_get_value = (delegate* unmanaged<nint, nint, void*, void>)R("field_get_value");
+        Api.field_set_value = (delegate* unmanaged<nint, nint, void*, void>)R("field_set_value");
+        Api.field_get_offset = (delegate* unmanaged<nint, nuint>)R("field_get_offset");
+        Api.gchandle_new = (delegate* unmanaged<nint, bool, uint>)R("gchandle_new");
+        Api.gchandle_free = (delegate* unmanaged<uint, void>)R("gchandle_free");
+        Api.gchandle_get_target = (delegate* unmanaged<uint, nint>)R("gchandle_get_target");
+        Ready = ok;
+        return ok;
+    }
+
+    // --- strings ---------------------------------------------------------------------------
+
+    // New game (System.String) string.
+    public static nint String(string s)
+    {
+        fixed (char* c = s) return Api.string_new_utf16(c, s.Length);
+    }
+
+    // C# copy of a game string; null for a null pointer.
+    public static string? ToManaged(nint il2cppString)
+    {
+        if (il2cppString == 0) return null;
+        return new string(Api.string_chars(il2cppString), 0, Api.string_length(il2cppString));
+    }
+
+    // --- objects ---------------------------------------------------------------------------
+
+    public static Il2CppClass ClassOf(nint obj) => new(Api.object_get_class(obj));
+
+    // Pointer to a boxed value's data (the object pointer itself is the box header).
+    public static void* Unbox(nint boxed) => Api.object_unbox(boxed);
+
+    public static T Unbox<T>(nint boxed) where T : unmanaged => *(T*)Api.object_unbox(boxed);
+
+    // Game array data starts 32 bytes in (klass, monitor, bounds, length on 64-bit).
+    public static T* ArrayData<T>(nint array) where T : unmanaged => (T*)(array + 32);
+
+    public static long ArrayLength(nint array) => *(long*)(array + 24);
+
+    internal static string? Str(byte* p) => Native.FromUtf8(p);
+
+    internal static string FormatException(nint exc)
+    {
+        byte* buf = stackalloc byte[2048];
+        buf[0] = 0;
+        Api.format_exception(exc, buf, 2048);
+        return Str(buf) ?? "(no message)";
+    }
+}
+
+// An exception thrown by game code called through Il2CppMethod.Invoke.
+public sealed class Il2CppException(string message, nint exception) : Exception(message)
+{
+    public nint GameException { get; } = exception;
+}

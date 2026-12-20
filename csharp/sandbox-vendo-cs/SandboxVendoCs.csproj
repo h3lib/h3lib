@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Sandbox Vendo written in C# on H3Lib. Id and version are in mod.json; build with build.ps1. -->
+  <PropertyGroup>
+    <RootNamespace>SandboxVendoCs</RootNamespace>
+    <H3ModClass>SandboxVendoCs.SandboxVendo</H3ModClass>
+    <H3ModTag>SandboxVendo</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

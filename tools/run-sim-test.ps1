@@ -1,18 +1,27 @@
 # Runs H3VR2 on Meta XR Simulator for a fixed time with no input, and writes the game log to a file.
 # The game reaches the hub on its own, so VendOS.Start hooks run. Close Venture first.
-# Usage: .\run-sim-test.ps1 -Log <file> [-Seconds 150] [-Install <mod folder> ...]
+# Usage: .\run-sim-test.ps1 -Log <file> [-Seconds 150] [-Install <mod folder> ...] [-Remove <mod id> ...]
 #   -Install copies each mod's build\<so> and mod.json into the game's ModData before starting.
+#   -Remove takes installed mods out first (by id), e.g. the C++ sandboxvendo when testing the C# one.
+# Nothing is put back afterwards: back up ModData before, restore it after.
 
 param(
     [Parameter(Mandatory = $true)][string]$Log,
     [int]$Seconds = 150,
-    [string[]]$Install = @()
+    [string[]]$Install = @(),
+    [string[]]$Remove = @()
 )
 
 $ErrorActionPreference = 'Stop'
 $app = Get-ChildItem "$env:LOCALAPPDATA\Venture\data\users\*\com.rustltd.h3vr2@*" -Directory | Select-Object -First 1
 $md = Join-Path $app.FullName 'external\ModData\com.rustltd.h3vr2'
 $game = Get-ChildItem 'D:\Venture Games\com.rustltd.h3vr2' -Directory | Where-Object Name -like '*-*' | Select-Object -First 1
+if (Get-Process venture, venture-runtime -ErrorAction SilentlyContinue) { throw "Venture is running; close it first" }
+
+foreach ($id in $Remove) {
+    Remove-Item -Recurse -Force "$md\Mods\$id", "$md\Modloader\early_mods\lib$id.so" -ErrorAction SilentlyContinue
+    Write-Host "removed $id"
+}
 
 foreach ($dir in $Install) {
     $mod = Get-Content (Join-Path $dir 'mod.json') -Raw | ConvertFrom-Json
@@ -23,7 +32,6 @@ foreach ($dir in $Install) {
     Write-Host "installed $($mod.id) $($mod.version)"
 }
 
-if (Get-Process venture, venture-runtime -ErrorAction SilentlyContinue) { throw "Venture is running; close it first" }
 $sim = Get-ChildItem 'C:\Program Files\MetaXRSimulator' -Directory | Sort-Object Name -Descending | Select-Object -First 1
 $env:XR_RUNTIME_JSON = Join-Path $sim.FullName 'meta_openxr_simulator.json'
 $env:XR_API_LAYER_PATH = 'D:\germAIne\venture-xrsim-fix'

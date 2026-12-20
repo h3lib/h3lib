@@ -1,7 +1,7 @@
 # h3lib
 
 A small native C++ library for H3VR2 mods (Quest/Android, Unity 6 il2cpp, game version 20261210B),
-plus two mods built on it.
+plus two mods built on it. Mods can also be written in C#: see [csharp/H3Lib](csharp/H3Lib).
 
 Mods are Scotland2-style `.qmod` files: a zip of `mod.json` and an arm64 `.so` exporting
 `setup(CModInfo*)`, `load()` and `late_load()`, loaded from `early_mods` by H3MP2's loader. h3lib is
@@ -13,7 +13,11 @@ are exported.
 h3lib/            the library: include/h3lib/*.hpp, src/*.cpp, build.ps1, build-mod.ps1
 mods/sandbox-vendo  a second hub vendo in sandbox mode
 mods/modr           MODR, a vendo app listing installed mods
+csharp/H3Lib        the C# library (NativeAOT): H3Lib.targets, build-mod.ps1, src/
+csharp/hello-cs     C# test mod
+csharp/sandbox-vendo-cs  Sandbox Vendo in C#
 tools/dump_metadata.py  global-metadata v39 dumper (class -> fields / methods)
+tools/run-sim-test.ps1  runs the game on Meta XR Simulator with test mods, logging to a file
 ```
 
 ## Build

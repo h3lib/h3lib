@@ -1,0 +1,36 @@
+using System;
+
+namespace H3Lib;
+
+// A field of a game class (FieldInfo*). Find with klass.Field("_vendOS").
+//
+// il2cpp's field_set_value takes a reference-type value as the object pointer itself but a value
+// type as a pointer to the value; passing &obj for an object field crashed MODR 0.1.1-0.1.8.
+// So there are two pairs here: GetObject/SetObject for fields that hold objects (classes, strings,
+// arrays) and Get<T>/Set<T> for value-type fields (int, bool, float, Vector3, enums as their int).
+public readonly unsafe struct Il2CppField(nint ptr)
+{
+    public nint Ptr { get; } = ptr;
+    public bool IsNull => Ptr == 0;
+
+    public nint GetObject(nint obj)
+    {
+        nint v = 0;
+        Il2Cpp.Api.field_get_value(obj, Ptr, &v);
+        return v;
+    }
+
+    public void SetObject(nint obj, nint value) => Il2Cpp.Api.field_set_value(obj, Ptr, (void*)value);
+
+    public T Get<T>(nint obj) where T : unmanaged
+    {
+        T v = default;
+        Il2Cpp.Api.field_get_value(obj, Ptr, &v);
+        return v;
+    }
+
+    public void Set<T>(nint obj, T value) where T : unmanaged => Il2Cpp.Api.field_set_value(obj, Ptr, &value);
+
+    // Byte offset of the field inside an instance (including the 16-byte object header).
+    public nuint Offset => Il2Cpp.Api.field_get_offset(Ptr);
+}

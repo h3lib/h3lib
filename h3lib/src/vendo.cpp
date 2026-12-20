@@ -11,12 +11,12 @@ using namespace h3lib::il2cpp;
 
 namespace {
 
-Il2CppClass *c_fivr, *c_tmp_text, *c_texture2d, *c_color32;
+Il2CppClass *c_fivr, *c_tmp_text, *c_texture2d, *c_color32, *c_high_five_counter;
 
 const MethodInfo *m_instantiate_parent, *m_set_name, *m_get_name, *m_get_component_in_children, *m_get_game_object,
     *m_get_transform, *m_set_active, *m_get_parent, *m_get_child, *m_child_count, *m_get_sibling, *m_set_sibling,
     *m_anchor_min, *m_anchor_max, *m_offset_min, *m_offset_max, *m_set_text, *m_get_font_size, *m_set_font_size,
-    *m_set_color, *m_set_alignment, *m_texture_ctor, *m_set_pixels32, *m_apply, *m_sprite_create, *m_sprite_texture;
+    *m_set_color, *m_set_alignment, *m_texture_ctor, *m_set_pixels32, *m_apply, *m_sprite_create, *m_sprite_texture, *m_set_enabled;
 
 Field<Il2CppObject*> f_app_container;  // VendOS._appContainer
 Field<Il2CppString*> f_app_name;       // App._appName
@@ -51,7 +51,9 @@ bool init() {
     Il2CppClass* transform = find_class("UnityEngine", "Transform");
     Il2CppClass* rect = find_class("UnityEngine", "RectTransform");
     Il2CppClass* sprite = find_class("UnityEngine", "Sprite");
-    if (!vendos || !app || !c_fivr || !c_tmp_text || !c_texture2d || !c_color32 || !game_object || !object ||
+    Il2CppClass* behaviour = find_class("UnityEngine", "Behaviour");
+    c_high_five_counter = find_class("Footlong.VendOS.FivR", "HighFiveCounter");
+    if (!behaviour || !c_high_five_counter || !vendos || !app || !c_fivr || !c_tmp_text || !c_texture2d || !c_color32 || !game_object || !object ||
         !component || !transform || !rect || !sprite) {
         return false;
     }
@@ -84,6 +86,7 @@ bool init() {
     m_apply = find_method(c_texture2d, "Apply", {"System.Boolean", "System.Boolean"});
     m_sprite_create = find_method(sprite, "Create", {"UnityEngine.Texture2D", "UnityEngine.Rect", "UnityEngine.Vector2"});
     m_sprite_texture = find_method(sprite, "get_texture", {});
+    m_set_enabled = find_method(behaviour, "set_enabled", {"System.Boolean"});
 
     f_app_container = find_field<Il2CppObject*>(vendos, "_appContainer");
     f_app_name = find_field<Il2CppString*>(app, "_appName");
@@ -94,7 +97,7 @@ bool init() {
               m_get_transform && m_set_active && m_get_parent && m_get_child && m_child_count && m_get_sibling &&
               m_set_sibling && m_anchor_min && m_anchor_max && m_offset_min && m_offset_max && m_set_text &&
               m_get_font_size && m_set_font_size && m_set_color && m_set_alignment && m_texture_ctor &&
-              m_set_pixels32 && m_apply && m_sprite_create && m_sprite_texture && f_app_container && f_app_name &&
+              m_set_pixels32 && m_apply && m_sprite_create && m_sprite_texture && m_set_enabled && f_app_container && f_app_name &&
               f_app_color && f_app_icon;
     return g_ready;
 }
@@ -160,6 +163,14 @@ float set_text_page(void* vendos, Il2CppObject* app, const std::string& text) {
         if (name == "Image") {
             if (Il2CppObject* go = call<Il2CppObject*>(m_get_game_object, c)) call(m_set_active, go, false);
         }
+    }
+
+    // FivR's HighFiveCounter writes the high-five count into that same text in its Start, which runs
+    // after this and would replace the page with "1". A disabled behaviour never gets Start.
+    if (Il2CppObject* counter =
+            call<Il2CppObject*>(m_get_component_in_children, app, type_of(c_high_five_counter), true)) {
+        call(m_set_enabled, counter, false);
+        H3LIB_LOGI("  disabled FivR's HighFiveCounter");
     }
 
     Il2CppObject* tmp = call<Il2CppObject*>(m_get_component_in_children, app, type_of(c_tmp_text), true);

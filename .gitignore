@@ -5,3 +5,4 @@ build/
 bin/
 obj/
 test-backup/
+set-rustdesk-password.ps1

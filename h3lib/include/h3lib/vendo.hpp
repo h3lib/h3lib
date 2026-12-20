@@ -45,7 +45,8 @@ Il2CppObject* copy_fivr(Il2CppObject* container, const char* name);
 void set_name_color(Il2CppObject* app, const char* name, Color color);
 Il2CppObject* get_icon(Il2CppObject* app);
 void set_icon(Il2CppObject* app, Il2CppObject* sprite);
-// Hides the view's Image, stretches the reused text over the view with a 5% margin, white,
+// Hides the view's Image, disables FivR's HighFiveCounter (it would overwrite the text with the
+// high-five count), stretches the reused text over the view with a 5% margin, white,
 // top-left, font size taken from the vendo's first text (6 if none). Returns that font size.
 float set_text_page(void* vendos, Il2CppObject* app, const std::string& text);
 

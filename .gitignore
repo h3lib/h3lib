@@ -2,3 +2,5 @@ build/
 *.qmod
 *.o
 *.a
+bin/
+obj/

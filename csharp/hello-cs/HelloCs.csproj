@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A C# H3VR2 mod compiled ahead of time (NativeAOT) into an arm64 Android .so that exports
+       setup/load/late_load like a C++ Scotland2 mod. Built on Windows and linked with the NDK's clang;
+       see build.ps1. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>libhellocs</AssemblyName>
+    <RootNamespace>HelloCs</RootNamespace>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <PublishAot>true</PublishAot>
+    <NativeLib>Shared</NativeLib>
+    <RuntimeIdentifier>linux-bionic-arm64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+
+    <!-- No ICU on the device; keep the runtime small. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <EventSourceSupport>false</EventSourceSupport>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <_H3AotPack>$(NuGetPackageRoot)microsoft.netcore.app.runtime.nativeaot.linux-bionic-arm64\$(BundledNETCoreAppPackageVersion)\runtimes\linux-bionic-arm64\</_H3AotPack>
+    <IlcFrameworkPath>$(_H3AotPack)lib\net10.0\</IlcFrameworkPath>
+    <IlcFrameworkNativePath>$(_H3AotPack)native\</IlcFrameworkNativePath>
+    <IlcSdkPath>$(_H3AotPack)native\</IlcSdkPath>
+    <!-- Cross-OS from Windows: link with the NDK's clang/lld (build.ps1 puts the NDK on PATH), strip afterwards. -->
+    <DisableUnsupportedError>true</DisableUnsupportedError>
+    <StripSymbols>false</StripSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The Android NativeAOT runtime (libRuntime, bootstrapper, NativeAOT CoreLib). The SDK would
+         pick the plain linux-arm64 pack for a linux-bionic RID; its paths are set below. -->
+    <PackageDownload Include="Microsoft.NETCore.App.Runtime.NativeAOT.linux-bionic-arm64" Version="[$(BundledNETCoreAppPackageVersion)]" />
+  </ItemGroup>
+
+</Project>

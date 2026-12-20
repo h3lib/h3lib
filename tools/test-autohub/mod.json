@@ -3,7 +3,7 @@
   "name": "Test: auto hub",
   "id": "testautohub",
   "author": "Tom",
-  "version": "0.1.2",
+  "version": "0.3.0",
   "packageId": "com.rustltd.h3vr2",
   "packageVersion": "20261210B",
   "modloader": "Scotland2",

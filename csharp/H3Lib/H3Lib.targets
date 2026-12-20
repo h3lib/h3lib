@@ -46,6 +46,8 @@
 
   <ItemGroup>
     <Compile Include="$(H3LibDir)src\**\*.cs" LinkBase="H3Lib" />
+    <!-- Typed wrappers for the game's own classes (namespace H3Game.*), from tools/gen_wrappers.py. -->
+    <Compile Include="$(H3LibDir)generated\*.g.cs" LinkBase="H3Lib\generated" />
     <Compile Include="$(_H3EntryFile)" />
     <!-- libc functions Venture's emulated libc lacks; build-mod.ps1 compiles native\venture_shim.c to this. -->
     <NativeLibrary Include="$(H3LibDir)obj\venture_shim.o" />

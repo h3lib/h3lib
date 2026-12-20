@@ -6,8 +6,10 @@ to the hub vendo, running in sandbox mode (free item spawner). Same logic and th
 
 Don't install it together with the C++ Sandbox Vendo: each would add its own copy.
 
-Status: **0.1.0** works in game (2026-12-20, XR simulator, with C++ MODR 0.2.1 and the C# test mod):
-the copy appears next to the hub vendo and spawns for free, and its log is identical line for line
-to the C++ 0.2.0 run.
+Status (2026-12-20, XR simulator, with C++ MODR 0.2.1 and the C# test mod):
+- **0.2.0** uses H3Lib's generated wrappers (`H3Game.Footlong.VendOS.VendOS`, `Vendo`). In game its
+  log is identical line for line to the C++ 0.2.0 run, no errors; not looked at in the hub yet.
+- **0.1.0**, on hand-written wrappers: the copy appears next to the hub vendo and spawns for free
+  (screenshot), and its log is identical line for line to the C++ 0.2.0 run.
 
 Build: `.\build.ps1 -Ndk D:\Android\android-ndk-r30` → `build\sandboxvendocs.qmod`.

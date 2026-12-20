@@ -1,11 +1,15 @@
-# H3Lib (C#) 0.1
+# H3Lib (C#) 0.2
 
 Write H3VR2 mods in C#. H3Lib is the C# side of [h3lib](../../h3lib): the same il2cpp access,
-hooks, logging and config, with typed wrappers so game code reads like C#:
+hooks, logging and config, plus typed wrappers for every class of the game's own code, generated
+from its metadata, so game code reads like C#:
 
 ```csharp
+using VendOS = H3Game.Footlong.VendOS.VendOS;
+
 var vendos = new VendOS(self);
-if (vendos.InHubMode) vendos.Vendo!.transform.position += Vector3.up;
+if (vendos.InHubMode && vendos.Vendo?.SpawnShelfExtended == false)
+    vendos.Vendo.transform.position += Vector3.up;
 ```
 
 A mod is compiled ahead of time with .NET NativeAOT into an arm64 Android `.so` that exports
@@ -13,7 +17,8 @@ A mod is compiled ahead of time with .NET NativeAOT into an arm64 Android `.so` 
 small .NET runtime (about 1 MB); there is no JIT and nothing to install on the device.
 
 Tested on 2026-12-20 on the XR simulator (game 20261210B): two C# mods and C++ MODR in one game,
-hooks chained across all three, and the C# Sandbox Vendo's log identical line for line to the C++ one.
+hooks chained across all three, and the C# Sandbox Vendo, written on the generated wrappers, with a
+log identical line for line to the C++ one.
 
 ## A mod
 
@@ -51,7 +56,7 @@ param([string]$Ndk = $env:ANDROID_NDK_HOME)
 using System;
 using System.Runtime.InteropServices;
 using H3Lib;
-using H3Lib.Game;
+using VendOS = H3Game.Footlong.VendOS.VendOS;
 
 namespace MyMod;
 
@@ -61,7 +66,7 @@ public sealed unsafe class MyMod : Mod
 
     protected override void OnLoad()
     {
-        origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.StartMethod,
+        origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.Methods.Start,
             (delegate* unmanaged<nint, nint, void>)&StartHook);
         Log.Info("hooked VendOS.Start");
     }
@@ -119,15 +124,46 @@ Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-v
 `Il2CppObject` subclasses wrap a game object pointer with C# properties: `X.From(ptr)` (null for 0)
 or `new X(ptr)`. They convert to `nint` implicitly and compare by pointer.
 
-| Namespace | Classes |
-|---|---|
-| `H3Lib.Unity` | `UnityObject` (`name`, `Instantiate`, `Destroy`), `GameObject`, `Component`, `Behaviour` (`enabled`), `MonoBehaviour`, `Transform` (`position`, `localPosition`, `right`/`forward`/`up`, `parent`, `SetParent`); `Vector3` (with operators), `Vector2`, `Quaternion`, `Color`, `Color32`, `Rect` |
-| `H3Lib.Game` | `VendOS` (`StartMethod`, `InHubMode`, `InSandboxMode`, `Vendo`), `Vendo` (`VendOS`) |
+**Hand-written, `H3Lib.Unity`:** `UnityObject` (`name`, `Instantiate`, `Destroy`), `GameObject`,
+`Component`, `Behaviour` (`enabled`), `MonoBehaviour`, `Transform` (`position`, `localPosition`,
+`right`/`forward`/`up`, `parent`, `SetParent`); structs `Vector3` (with operators), `Vector2`,
+`Quaternion`, `Color`, `Color32`, `Rect`. These use direct calls.
 
-Adding one is a class with a nested `M` holding the lookups; they run the first time the wrapper is
-used, so a missing method throws there with the overloads logged. See `src/Game/Vendo.cs`.
+**Generated, `H3Game.*`:** every non-generic class and enum of the game's Footlong assemblies (2206
+types), in namespace `H3Game.<game namespace>`; nested classes are flattened to `Outer_Inner`. So
+`Footlong.Vendo` is `H3Game.Footlong.Vendo`, and `Footlong.VendOS.VendOS` is
+`H3Game.Footlong.VendOS.VendOS` (an alias, `using VendOS = H3Game.Footlong.VendOS.VendOS;`, reads best).
+Each wrapper derives from its game parent's wrapper (the hand-written ones for Unity's core classes) and has:
+
+| | |
+|---|---|
+| properties | the game's properties, and its fields (private ones too, under their own names: `vendo._vendOS`) |
+| methods | the game's methods, static ones as static |
+| `Methods.<name>` | each method's `Il2CppMethod`, for `Hook.Install` (overloads: `Name_1`, ...) |
+| `GameClass`, `From(ptr)` | |
+
+Calls go through `il2cpp_runtime_invoke`, so a game exception becomes an `Il2CppException` you can
+catch, and virtual methods run the object's override. Each method or field is looked up the first
+time it's used. Types: primitives and the game's enums as themselves, `string`, the Unity structs
+above, wrapped classes as their wrapper, any other object as `nint`. Members using anything else
+(by-ref and pointer parameters, other structs, generic parameters) are left out: about 1400 methods,
+1600 fields and 270 properties. Unused wrappers are trimmed from the `.so`; a mod stays about 1 MB.
+
+### Regenerating (after a game update)
+
+1. Build `csharp/h3dump` and install it with `tools/run-sim-test.ps1 -Install csharp\h3dump`
+   (it dumps at the start screen, no input needed; about 10 s, 47 MB). Remove it afterwards.
+2. Move `<ModData>/h3dump.json` to `metadata/h3dump.json` (not in git).
+3. `python tools/gen_wrappers.py metadata/h3dump.json csharp/H3Lib/generated` (other assemblies: add
+   prefixes, e.g. `Footlong Unity.XR`).
 
 ## Gotchas
+
+- **`load()` runs on a thread il2cpp's GC doesn't know.** The loader calls it on the process's main
+  thread (tid = pid), not Unity's. If game code allocates enough there to start a garbage collection,
+  il2cpp aborts ("Collecting from unknown thread"). Finding classes and installing hooks is fine;
+  for heavy work (or creating game objects), hook something Unity calls, such as an `Update`, and do
+  it there the first time (see `csharp/h3dump`).
 
 - **Hooks are `[UnmanagedCallersOnly]` static methods.** Their parameters are the compiled
   method's: `self` (instance methods), the parameters (objects as `nint`, value types as
@@ -154,5 +190,5 @@ used, so a missing method throws there with the overloads logged. See `src/Game/
 
 ## Not yet
 
-Wrappers generated from the game's metadata, vendo app helpers (h3lib's `vendo::`), inline hooks,
-a shared runtime for all C# mods.
+Wrappers for Unity's own modules and for game structs, generic types, vendo app helpers (h3lib's
+`vendo::`), inline hooks, a shared runtime for all C# mods.

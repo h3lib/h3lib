@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 using H3Lib;
-using H3Lib.Game;
+using VendOS = H3Game.Footlong.VendOS.VendOS;
 
 namespace HelloCs;
 
@@ -17,9 +17,9 @@ public sealed unsafe class HelloMod : Mod
 
     protected override void OnLoad()
     {
-        origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.StartMethod,
+        origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.Methods.Start,
             (delegate* unmanaged<nint, nint, void>)&StartHook);
-        Log.Info($"hooked {VendOS.StartMethod}");
+        Log.Info($"hooked {VendOS.Methods.Start}");
     }
 
     protected override void OnLateLoad() => Log.Info("late_load");
@@ -51,7 +51,8 @@ public sealed unsafe class HelloMod : Mod
         try
         {
             var vendos = new VendOS(self);
-            Log.Info($"after Start: hub={vendos.InHubMode} sandbox={vendos.InSandboxMode}");
+            Log.Info($"after Start: hub={vendos.InHubMode} sandbox={vendos.InSandboxMode}, " +
+                     $"vendo pooper {vendos.Vendo?.Pooper}, shelf extended {vendos.Vendo?.SpawnShelfExtended}");
         }
         catch (Exception e)
         {

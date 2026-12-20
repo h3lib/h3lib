@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tool mod: writes the game's full type information to ModData/h3dump.json at load, for
+       tools/gen_wrappers.py. Not for normal play. -->
+  <PropertyGroup>
+    <RootNamespace>H3Dump</RootNamespace>
+    <H3ModClass>H3Dump.Dumper</H3ModClass>
+    <H3ModTag>H3Dump</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

@@ -31,6 +31,25 @@ public readonly unsafe struct Il2CppField(nint ptr)
 
     public void Set<T>(nint obj, T value) where T : unmanaged => Il2Cpp.Api.field_set_value(obj, Ptr, &value);
 
+    // Static fields: same split between objects and value types.
+    public nint GetStaticObject()
+    {
+        nint v = 0;
+        Il2Cpp.Api.field_static_get_value(Ptr, &v);
+        return v;
+    }
+
+    public void SetStaticObject(nint value) => Il2Cpp.Api.field_static_set_value(Ptr, (void*)value);
+
+    public T GetStatic<T>() where T : unmanaged
+    {
+        T v = default;
+        Il2Cpp.Api.field_static_get_value(Ptr, &v);
+        return v;
+    }
+
+    public void SetStatic<T>(T value) where T : unmanaged => Il2Cpp.Api.field_static_set_value(Ptr, &value);
+
     // Byte offset of the field inside an instance (including the 16-byte object header).
     public nuint Offset => Il2Cpp.Api.field_get_offset(Ptr);
 }

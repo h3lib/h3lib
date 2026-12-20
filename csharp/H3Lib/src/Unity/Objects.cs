@@ -18,6 +18,7 @@ public class UnityObject(nint ptr) : Il2CppObject(ptr)
     }
 
     public static Il2CppClass GameClass => M.Class;
+    public static UnityObject? From(nint p) => p == 0 ? null : new UnityObject(p);
 
     public string name
     {
@@ -46,7 +47,7 @@ public class GameObject(nint ptr) : UnityObject(ptr)
     }
 
     public static new Il2CppClass GameClass => M.Class;
-    public static GameObject? From(nint p) => p == 0 ? null : new GameObject(p);
+    public static new GameObject? From(nint p) => p == 0 ? null : new GameObject(p);
 
     public Transform transform => new(M.get_transform.Call<nint>(Ptr));
     public bool activeSelf => M.get_activeSelf.Call<bool>(Ptr);
@@ -70,6 +71,7 @@ public class Component(nint ptr) : UnityObject(ptr)
     }
 
     public static new Il2CppClass GameClass => M.Class;
+    public static new Component? From(nint p) => p == 0 ? null : new Component(p);
 
     public Transform transform => new(M.get_transform.Call<nint>(Ptr));
     public GameObject gameObject => new(M.get_gameObject.Call<nint>(Ptr));
@@ -89,6 +91,7 @@ public class Behaviour(nint ptr) : Component(ptr)
     }
 
     public static new Il2CppClass GameClass => M.Class;
+    public static new Behaviour? From(nint p) => p == 0 ? null : new Behaviour(p);
 
     public bool enabled
     {
@@ -99,6 +102,7 @@ public class Behaviour(nint ptr) : Component(ptr)
 
 public class MonoBehaviour(nint ptr) : Behaviour(ptr)
 {
+    public static new MonoBehaviour? From(nint p) => p == 0 ? null : new MonoBehaviour(p);
 }
 
 public class Transform(nint ptr) : Component(ptr)
@@ -118,7 +122,7 @@ public class Transform(nint ptr) : Component(ptr)
     }
 
     public static new Il2CppClass GameClass => M.Class;
-    public static Transform? From(nint p) => p == 0 ? null : new Transform(p);
+    public static new Transform? From(nint p) => p == 0 ? null : new Transform(p);
 
     public Vector3 position
     {

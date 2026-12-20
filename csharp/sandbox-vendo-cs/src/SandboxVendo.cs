@@ -1,8 +1,9 @@
 using System;
 using System.Runtime.InteropServices;
 using H3Lib;
-using H3Lib.Game;
 using H3Lib.Unity;
+using Vendo = H3Game.Footlong.Vendo;
+using VendOS = H3Game.Footlong.VendOS.VendOS;
 
 namespace SandboxVendoCs;
 
@@ -31,8 +32,8 @@ public sealed unsafe class SandboxVendo : Mod
 
     protected override void OnLoad()
     {
-        // Touch every wrapper the hook uses, so a missing game method fails here (mod inactive)
-        // rather than inside the hook.
+        // Look up every class the hook uses now, so a missing one fails here (mod inactive) rather
+        // than inside the hook. Generated wrappers find each method the first time it's called.
         _ = VendOS.GameClass;
         _ = Vendo.GameClass;
         _ = Transform.GameClass;
@@ -40,7 +41,7 @@ public sealed unsafe class SandboxVendo : Mod
         _ = UnityObject.GameClass;
 
         // Chains with other mods hooking VendOS.Start (MODR): each calls the pointer it found.
-        origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.StartMethod,
+        origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.Methods.Start,
             (delegate* unmanaged<nint, nint, void>)&StartHook);
         Log.Info("hooked VendOS.Start");
     }
@@ -149,7 +150,7 @@ public sealed unsafe class SandboxVendo : Mod
         Vector3 q = p + src.right * OffsetRight + src.forward * OffsetForward + src.up * OffsetUp;
         copy.transform.position = q;
 
-        VendOS? copyOS = copy.VendOS;
+        VendOS? copyOS = copy._vendOS;
         if (copyOS == null || copyOS == vendos)
         {
             // The VendOS isn't inside the Vendo's object tree, so the copy still points at the original.

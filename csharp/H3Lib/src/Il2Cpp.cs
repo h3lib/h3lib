@@ -45,6 +45,36 @@ public static unsafe class Il2Cpp
         public static delegate* unmanaged<nint, bool, uint> gchandle_new;
         public static delegate* unmanaged<uint, void> gchandle_free;
         public static delegate* unmanaged<uint, nint> gchandle_get_target;
+        public static delegate* unmanaged<nint, nint, nint> object_get_virtual_method;
+        public static delegate* unmanaged<nint, void*, void> field_static_get_value;
+        public static delegate* unmanaged<nint, void*, void> field_static_set_value;
+
+        // Reflection, for the metadata dumper and debugging.
+        public static delegate* unmanaged<nint, nuint> image_get_class_count;
+        public static delegate* unmanaged<nint, nuint, nint> image_get_class;
+        public static delegate* unmanaged<nint, byte*> image_get_name;
+        public static delegate* unmanaged<nint, nint*, nint> class_get_fields;
+        public static delegate* unmanaged<nint, nint*, nint> class_get_properties;
+        public static delegate* unmanaged<nint, int> class_get_flags;
+        public static delegate* unmanaged<nint, bool> class_is_valuetype;
+        public static delegate* unmanaged<nint, bool> class_is_enum;
+        public static delegate* unmanaged<nint, bool> class_is_interface;
+        public static delegate* unmanaged<nint, bool> class_is_generic;
+        public static delegate* unmanaged<nint, nint> class_get_declaring_type;
+        public static delegate* unmanaged<nint, nint*, nint> class_get_nested_types;
+        public static delegate* unmanaged<nint, nint> class_enum_basetype;
+        public static delegate* unmanaged<nint, nint> class_from_type;
+        public static delegate* unmanaged<nint, byte*> field_get_name;
+        public static delegate* unmanaged<nint, nint> field_get_type;
+        public static delegate* unmanaged<nint, int> field_get_flags;
+        public static delegate* unmanaged<nint, nint> method_get_return_type;
+        public static delegate* unmanaged<nint, uint*, uint> method_get_flags;
+        public static delegate* unmanaged<nint, uint, byte*> method_get_param_name;
+        public static delegate* unmanaged<nint, int> type_get_type;
+        public static delegate* unmanaged<nint, bool> type_is_byref;
+        public static delegate* unmanaged<nint, byte*> property_get_name;
+        public static delegate* unmanaged<nint, nint> property_get_get_method;
+        public static delegate* unmanaged<nint, nint> property_get_set_method;
     }
 
     public static bool Ready { get; private set; }
@@ -103,6 +133,34 @@ public static unsafe class Il2Cpp
         Api.gchandle_new = (delegate* unmanaged<nint, bool, uint>)R("gchandle_new");
         Api.gchandle_free = (delegate* unmanaged<uint, void>)R("gchandle_free");
         Api.gchandle_get_target = (delegate* unmanaged<uint, nint>)R("gchandle_get_target");
+        Api.object_get_virtual_method = (delegate* unmanaged<nint, nint, nint>)R("object_get_virtual_method");
+        Api.field_static_get_value = (delegate* unmanaged<nint, void*, void>)R("field_static_get_value");
+        Api.field_static_set_value = (delegate* unmanaged<nint, void*, void>)R("field_static_set_value");
+        Api.image_get_class_count = (delegate* unmanaged<nint, nuint>)R("image_get_class_count");
+        Api.image_get_class = (delegate* unmanaged<nint, nuint, nint>)R("image_get_class");
+        Api.image_get_name = (delegate* unmanaged<nint, byte*>)R("image_get_name");
+        Api.class_get_fields = (delegate* unmanaged<nint, nint*, nint>)R("class_get_fields");
+        Api.class_get_properties = (delegate* unmanaged<nint, nint*, nint>)R("class_get_properties");
+        Api.class_get_flags = (delegate* unmanaged<nint, int>)R("class_get_flags");
+        Api.class_is_valuetype = (delegate* unmanaged<nint, bool>)R("class_is_valuetype");
+        Api.class_is_enum = (delegate* unmanaged<nint, bool>)R("class_is_enum");
+        Api.class_is_interface = (delegate* unmanaged<nint, bool>)R("class_is_interface");
+        Api.class_is_generic = (delegate* unmanaged<nint, bool>)R("class_is_generic");
+        Api.class_get_declaring_type = (delegate* unmanaged<nint, nint>)R("class_get_declaring_type");
+        Api.class_get_nested_types = (delegate* unmanaged<nint, nint*, nint>)R("class_get_nested_types");
+        Api.class_enum_basetype = (delegate* unmanaged<nint, nint>)R("class_enum_basetype");
+        Api.class_from_type = (delegate* unmanaged<nint, nint>)R("class_from_type");
+        Api.field_get_name = (delegate* unmanaged<nint, byte*>)R("field_get_name");
+        Api.field_get_type = (delegate* unmanaged<nint, nint>)R("field_get_type");
+        Api.field_get_flags = (delegate* unmanaged<nint, int>)R("field_get_flags");
+        Api.method_get_return_type = (delegate* unmanaged<nint, nint>)R("method_get_return_type");
+        Api.method_get_flags = (delegate* unmanaged<nint, uint*, uint>)R("method_get_flags");
+        Api.method_get_param_name = (delegate* unmanaged<nint, uint, byte*>)R("method_get_param_name");
+        Api.type_get_type = (delegate* unmanaged<nint, int>)R("type_get_type");
+        Api.type_is_byref = (delegate* unmanaged<nint, bool>)R("type_is_byref");
+        Api.property_get_name = (delegate* unmanaged<nint, byte*>)R("property_get_name");
+        Api.property_get_get_method = (delegate* unmanaged<nint, nint>)R("property_get_get_method");
+        Api.property_get_set_method = (delegate* unmanaged<nint, nint>)R("property_get_set_method");
         Ready = ok;
         return ok;
     }

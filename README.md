@@ -16,6 +16,8 @@ mods/modr           MODR, a vendo app listing installed mods
 csharp/H3Lib        the C# library (NativeAOT): H3Lib.targets, build-mod.ps1, src/
 csharp/hello-cs     C# test mod
 csharp/sandbox-vendo-cs  Sandbox Vendo in C#
+csharp/h3dump       tool mod: dumps the game's types for tools/gen_wrappers.py
+tools/gen_wrappers.py  generates H3Lib's typed C# wrappers (csharp/H3Lib/generated)
 tools/dump_metadata.py  global-metadata v39 dumper (class -> fields / methods)
 tools/run-sim-test.ps1  runs the game on Meta XR Simulator with test mods, logging to a file
 ```
@@ -116,6 +118,13 @@ between, as MODR does. `make_sprite` builds a Texture2D RGBA32 with mipmaps, `Se
 `Apply(true, true)` and `Sprite.Create(Texture2D, Rect, Vector2)`.
 
 ## il2cpp gotchas (each one cost a crash or several)
+
+- **`load()` runs on a thread il2cpp's GC doesn't know** (the process's main thread, not Unity's).
+  Finding classes and installing hooks is fine; allocating enough game memory there to start a
+  collection aborts the game ("Collecting from unknown thread"). Do heavy work in a hook on
+  something Unity calls (an `Update`), the first time it runs.
+- **`il2cpp_class_from_type` aborts on by-ref and pointer types.** Check `il2cpp_type_is_byref` and
+  the type kind first.
 
 1. **Reference vs value in `il2cpp_field_set_value` and `runtime_invoke` args.** A reference type
    (object, string, array) is passed as the object pointer itself; a value type (int, bool, float,

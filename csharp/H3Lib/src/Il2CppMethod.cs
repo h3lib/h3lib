@@ -79,6 +79,25 @@ public readonly unsafe struct Il2CppMethod(nint ptr)
     public void CallStaticVoid<A, B>(A a, B b) where A : unmanaged where B : unmanaged =>
         ((delegate* unmanaged<A, B, nint, void>)CodePointer)(a, b, Ptr);
 
+    // The override that obj's class actually runs (virtual and interface methods); itself otherwise.
+    // Direct calls and runtime_invoke both run exactly the MethodInfo given, so resolve first.
+    public Il2CppMethod ForObject(nint obj)
+    {
+        if (obj == 0) return this;
+        nint m = Il2Cpp.Api.object_get_virtual_method(obj, Ptr);
+        return m == 0 ? this : new Il2CppMethod(m);
+    }
+
+    // runtime_invoke with arguments already laid out (see Invoke); no allocation. Used by the
+    // generated wrappers.
+    public nint InvokeRaw(nint self, nint* args)
+    {
+        nint exc = 0;
+        nint result = Il2Cpp.Api.runtime_invoke(Ptr, self, (void**)args, &exc);
+        if (exc != 0) throw new Il2CppException($"{Name} threw: {Il2Cpp.FormatException(exc)}", exc);
+        return result;
+    }
+
     // --- runtime_invoke -------------------------------------------------------------------------
 
     // Calls through il2cpp_runtime_invoke. self is 0 for a static method. Each argument is passed

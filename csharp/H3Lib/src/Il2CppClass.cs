@@ -36,6 +36,24 @@ public readonly unsafe struct Il2CppClass(nint ptr) : IEquatable<Il2CppClass>
         return default;
     }
 
+    // A class nested in this one (Outer/Inner), or a null class (logged).
+    public Il2CppClass TryNested(string name)
+    {
+        if (IsNull) return default;
+        nint iter = 0, k;
+        while ((k = Il2Cpp.Api.class_get_nested_types(Ptr, &iter)) != 0)
+            if (Il2Cpp.Str(Il2Cpp.Api.class_get_name(k)) == name) return new Il2CppClass(k);
+        Log.Error($"class {FullName}/{name} not found");
+        return default;
+    }
+
+    public Il2CppClass Nested(string name)
+    {
+        Il2CppClass k = TryNested(name);
+        if (k.IsNull) throw new MissingMemberException($"class {FullName}/{name} not found");
+        return k;
+    }
+
     // Like TryFind, but throws when the class is missing.
     public static Il2CppClass Find(string ns, string name)
     {

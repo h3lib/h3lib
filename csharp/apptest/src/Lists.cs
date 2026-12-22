@@ -78,6 +78,29 @@ static unsafe class Lists
         for (int i = 0; i < 2000; i++) Il2Cpp.String("filling the memory " + i);
         check("list of structs keeps their objects", bounds.Select((b, i) => Il2Cpp.ToManaged(b.__collider) == (i % 2 == 0 ? "stored " : "added ") + i).All(same => same));
 
+        // The same with names and numbers; 40 of them make it grow, and removing some leaves holes.
+        var counts = GameDictionary<string, int>.From(NewList(H3Game.Footlong.MagazineWell.GameClass, "magazineReleaseInteractionDict"), GameItem.String!, GameItem.Value<int>())!;
+        for (int i = 0; i < 40; i++) counts["item " + i] = i;
+        bool removed = counts.Remove("item 7") && counts.Remove("item 30") && !counts.Remove("item 7");
+        counts["item 8"] = 800;
+        check("dictionary", removed && counts.Count == 38 && counts["item 8"] == 800 && counts.ContainsKey("item 39") && !counts.ContainsKey("item 7")
+            && counts.TryGetValue("item 12", out int twelve) && twelve == 12 && !counts.TryGetValue("item 30", out _));
+        check("going through a dictionary", counts.Count() == 38 && counts.All(p => p.Key == "item " + (p.Value == 800 ? 8 : p.Value)) && counts.Values.Sum() == 780 - 37 - 8 + 800);
+        bool missing = false;
+        try { _ = counts["item 7"]; }
+        catch (System.Collections.Generic.KeyNotFoundException) { missing = true; }
+        check("a key that isn't there", missing);
+        counts.Clear();
+        check("cleared dictionary", counts.Count == 0 && !counts.Any());
+
+        var set = GameSet<string?>.From(NewList(H3Game.Footlong.Magazine.GameClass, "magReleaseInteractionIDsHashset"), GameItem.String)!;
+        for (int i = 0; i < 40; i++) set.Add("item " + i);
+        check("set", !set.Add("item 3") && set.Remove("item 3") && !set.Contains("item 3") && set.Contains("item 4") && set.Count == 39
+            && set.Count() == 39 && set.Distinct().Count() == 39);
+        var ids = GameSet<int>.From(NewList(H3Game.Footlong.FirearmModules.CyclicBolt.GameClass, "allBarrelIndices"), GameItem.Value<int>())!;
+        foreach (int id in new[] { -1, 0, int.MinValue, 5, -1 }) ids.Add(id);
+        check("set of numbers, negative ones too", ids.Order().SequenceEqual([int.MinValue, -1, 0, 5]));
+
         // Through the wrappers: the game's own array on the vendo, changed and put back.
         Footlong.SharedUI.GetHitToUISpace screen = os._shootUIHandler!;
         GameArray<UnityEngine.Canvas?> canvases = screen._canvases!;

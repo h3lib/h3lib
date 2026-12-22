@@ -357,12 +357,12 @@ namespace H3Game.Footlong.Content
             __a[0] = message == null ? 0 : global::H3Lib.Il2Cpp.String(message);
             _m48.InvokeRaw(0, __a);
         }
-        public static nint ReferencableAssetsByExtRef { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
-        public static nint ExtRefRemaps { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<string, global::H3Game.Footlong.Content.ReferencableAsset?>? ReferencableAssetsByExtRef { get => global::H3Lib.GameDictionary<string, global::H3Game.Footlong.Content.ReferencableAsset?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ReferencableAsset.From)); set => _f0.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameDictionary<string, string?>? ExtRefRemaps { get => global::H3Lib.GameDictionary<string, string?>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.String); set => _f1.SetStaticObject((nint)value); }
         public static nint ReferencableAssetsByType { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
-        public static nint AssetsByGuid { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
-        public static nint BundlesByName { get => _f4.GetStaticObject(); set => _f4.SetStaticObject(value); }
-        public static nint ModulesByName { get => _f5.GetStaticObject(); set => _f5.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<string, global::H3Game.Footlong.Content.ContentLoadManager_AssetLoadData?>? AssetsByGuid { get => global::H3Lib.GameDictionary<string, global::H3Game.Footlong.Content.ContentLoadManager_AssetLoadData?>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ContentLoadManager_AssetLoadData.From)); set => _f3.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameDictionary<string, global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData?>? BundlesByName { get => global::H3Lib.GameDictionary<string, global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData?>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData.From)); set => _f4.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameDictionary<string, global::H3Game.Footlong.Content.ContentLoadManager_ModuleData?>? ModulesByName { get => global::H3Lib.GameDictionary<string, global::H3Game.Footlong.Content.ContentLoadManager_ModuleData?>.From(_f5.GetStaticObject(), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ContentLoadManager_ModuleData.From)); set => _f5.SetStaticObject((nint)value); }
         public static nint _initializationCompleteDelegates { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
         public static nint _sb { get => _f7.GetStaticObject(); set => _f7.SetStaticObject(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker s_profilerMarkerLoadInternalAsset { get => _f8.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f8.SetStatic(value); }
@@ -1131,45 +1131,45 @@ namespace H3Game.Footlong.Content
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
-        public nint AssetToBundleMap
+        public global::H3Lib.GameDictionary<string, string?>? AssetToBundleMap
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, string?>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.String);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
-        public nint BundleDependencyMap
+        public global::H3Lib.GameDictionary<string, global::H3Lib.GameList<string?>?>? BundleDependencyMap
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, global::H3Lib.GameList<string?>?>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<string?>.From(__p, global::H3Lib.GameItem.String)));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m14.InvokeRaw(Ptr, __a);
             }
         }
-        public nint RefIdRemaps
+        public global::H3Lib.GameDictionary<string, string?>? RefIdRemaps
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, string?>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.String);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m18.InvokeRaw(Ptr, __a);
             }
         }

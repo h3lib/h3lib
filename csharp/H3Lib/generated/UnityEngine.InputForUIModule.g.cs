@@ -670,7 +670,8 @@ namespace H3Game.UnityEngine.InputForUI
         [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __handler;
         public global::H3Game.UnityEngine.InputForUI.EventConsumer? handler { get => global::H3Game.UnityEngine.InputForUI.EventConsumer.From(__handler); set => __handler = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public int priority;
-        [global::System.Runtime.InteropServices.FieldOffset(24)] public nint _types;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public nint ___types;
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.InputForUI.Event_Type>? _types { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.InputForUI.Event_Type>.From(___types, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputForUI.Event_Type>()); set => ___types = (nint)value; }
     }
 
     // UnityEngine.InputForUI.EventSanitizer (UnityEngine.InputForUIModule.dll)
@@ -1232,7 +1233,7 @@ namespace H3Game.UnityEngine.InputForUI
         public global::H3Lib.Unity.Vector2 _lastSeenPenPositionForDetection { get => _f9.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f9.Set(Ptr, value); }
         public global::H3Game.UnityEngine.InputForUI.PointerState _penState { get => _f10.Get<global::H3Game.UnityEngine.InputForUI.PointerState>(Ptr); set => _f10.Set(Ptr, value); }
         public global::H3Game.UnityEngine.PenData _lastPenData { get => _f11.Get<global::H3Game.UnityEngine.PenData>(Ptr); set => _f11.Set(Ptr, value); }
-        public nint _touchFingerIdToFingerIndex { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, int>? _touchFingerIdToFingerIndex { get => global::H3Lib.GameDictionary<int, int>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Value<int>()); set => _f12.SetObject(Ptr, (nint)value); }
         public int _touchNextFingerIndex { get => _f13.Get<int>(Ptr); set => _f13.Set(Ptr, value); }
         public global::H3Game.UnityEngine.InputForUI.PointerState _touchState { get => _f14.Get<global::H3Game.UnityEngine.InputForUI.PointerState>(Ptr); set => _f14.Set(Ptr, value); }
         /// <summary>The game methods of InputManagerProvider, for Hook.Install.</summary>

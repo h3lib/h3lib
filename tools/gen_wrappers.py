@@ -20,8 +20,8 @@ Members whose types the wrappers can't express (pointers, generic structs, gener
 by-ref returns) are left out; the counts are printed.
 
 Types: primitives and enums as themselves, string as string, Vector3 & co as H3Lib.Unity structs,
-wrapped classes as their wrapper, arrays and List<T> as H3Lib.GameArray<T> and GameList<T>, any other
-object as nint.
+wrapped classes as their wrapper, arrays, List, Dictionary and HashSet as H3Lib.GameArray, GameList,
+GameDictionary and GameSet, any other object as nint.
 """
 
 import json
@@ -55,7 +55,8 @@ STRUCTS = {
     "UnityEngine.Rect": "global::H3Lib.Unity.Rect",
 }
 # Generic types that are structs; the dump leaves out the .NET base library, so name them here.
-LIST = "System.Collections.Generic.List<"
+COLLECTIONS = {"System.Collections.Generic.List<": "GameList", "System.Collections.Generic.HashSet<": "GameSet",
+               "System.Collections.Generic.Dictionary<": "GameDictionary"}
 VALUETYPE_GENERICS = re.compile(r"^(System\.(Nullable|ValueTuple|Span|ReadOnlySpan|Memory|ReadOnlyMemory|ArraySegment)`|"
                                 r"System\.Collections\.Generic\.(KeyValuePair|List`1/Enumerator|Dictionary`2/Enumerator)|"
                                 r"Unity\.Collections\.|Unity\.Entities\.|Unity\.Mathematics\.)")
@@ -129,25 +130,34 @@ class Gen:
                 types.append(m["ret"])
                 types += [p["type"] for p in m["params"]]
         for t in types:
-            k = self.by_dotted.get(self.innermost(t["name"])) if self.item_of(t["name"].rstrip("&")) else self.class_key(t)
-            sc = self.classes.get(k) if k else None
-            if sc is not None and sc["kind"] == "struct" and k not in STRUCTS and self.nameable(sc):
-                yield k
+            inside = self.items_of(t["name"].rstrip("&"))
+            for k in [self.by_dotted.get(n) for n in self.innermost(t["name"])] if inside else [self.class_key(t)]:
+                sc = self.classes.get(k) if k else None
+                if sc is not None and sc["kind"] == "struct" and k not in STRUCTS and self.nameable(sc):
+                    yield k
 
     @staticmethod
-    def item_of(name):
-        """The game's name of the items of an array or list type, or None."""
+    def items_of(name):
+        """The H3Lib class for an array, List, Dictionary or HashSet type and the game's names of its
+        items, or None."""
         if name.endswith("[]"):
-            return name[:-2]
-        if name.startswith(LIST) and name.endswith(">"):
-            return name[len(LIST):-1]
+            return "GameArray", [name[:-2]]
+        for start, wrapper in COLLECTIONS.items():
+            if name.startswith(start) and name.endswith(">"):
+                parts, depth = [""], 0
+                for ch in name[len(start):-1]:
+                    depth += (ch in "<[") - (ch in ">]")
+                    if ch == "," and depth == 0:
+                        parts.append("")
+                    else:
+                        parts[-1] += ch
+                return wrapper, [p.strip() for p in parts]
         return None
 
     def innermost(self, name):
-        name = name.rstrip("&")
-        while (inner := self.item_of(name)) is not None:
-            name = inner
-        return name
+        """The names of the items, of their items if they are collections too, and so on."""
+        found = self.items_of(name.rstrip("&"))
+        return [i for n in found[1] for i in self.innermost(n)] if found else [name.rstrip("&")]
 
     def class_key(self, t):
         if t.get("byref"):
@@ -200,39 +210,44 @@ class Gen:
         return None
 
     def collection(self, name):
-        """The C# type of an array or list, or None if we don't know how its items are stored."""
-        inner = self.item_of(name)
-        if inner is None:
+        """The C# type of an array, list, dictionary or set, or None if we don't know how its items are stored."""
+        found = self.items_of(name)
+        if found is None:
             return None
-        if inner in PRIM_BY_NAME:
-            tt, item = PRIM_BY_NAME[inner], None
-        elif inner == "System.String":
-            tt, item = "string?", "String"
-        elif inner == "System.Object":
-            tt, item = "nint", "Pointer"
-        elif self.item_of(inner) is not None:
-            tt = self.collection(inner)
-            if tt is None:
-                return None
-            item = f"Object(__p => {self.from_expr(tt, '__p')})"
-        else:
-            k = self.by_dotted.get(inner)
-            c = self.classes.get(k) if k else None
-            if c is None:
-                return None
-            m = self.map_type({"name": inner, "class": k, "kind": 17 if c["kind"] in ("struct", "enum") else 18})
-            if m is None:
-                return None
-            tt, how = m
-            if how == "wrap":
-                item = f"Object({tt.rstrip('?')}.From)"
-            elif how == "ptr":
-                item = "Pointer"
-            else:
-                item = f"Struct<{tt}>()" if self.has_objects(k) else None
-        full = f"global::H3Lib.{'GameArray' if name.endswith('[]') else 'GameList'}<{tt}>"
-        self.items[full] = "global::H3Lib.GameItem." + (item or f"Value<{tt}>()")
+        wrapper, names = found
+        items = [self.item(n) for n in names]
+        if None in items:
+            return None
+        if wrapper == "GameDictionary" and items[0][0].endswith("?"):   # keys are never null
+            items[0] = (items[0][0][:-1], items[0][1] + "!")
+        full = f"global::H3Lib.{wrapper}<{', '.join(tt for tt, _ in items)}>"
+        self.items[full] = ", ".join("global::H3Lib.GameItem." + how for _, how in items)
         return full + "?"
+
+    def item(self, name):
+        """(C# type, which GameItem) for the items of a collection, or None."""
+        if name in PRIM_BY_NAME:
+            return PRIM_BY_NAME[name], f"Value<{PRIM_BY_NAME[name]}>()"
+        if name == "System.String":
+            return "string?", "String"
+        if name == "System.Object":
+            return "nint", "Pointer"
+        if self.items_of(name) is not None:
+            tt = self.collection(name)
+            return tt and (tt, f"Object(__p => {self.from_expr(tt, '__p')})")
+        k = self.by_dotted.get(name)
+        c = self.classes.get(k) if k else None
+        if c is None:
+            return None
+        m = self.map_type({"name": name, "class": k, "kind": 17 if c["kind"] in ("struct", "enum") else 18})
+        if m is None:
+            return None
+        tt, how = m
+        if how == "wrap":
+            return tt, f"Object({tt.rstrip('?')}.From)"
+        if how == "ptr":
+            return tt, "Pointer"
+        return tt, f"{'Struct' if self.has_objects(k) else 'Value'}<{tt}>()"
 
     def has_objects(self, k):
         """Whether a struct has objects in it, or something we don't know."""
@@ -265,7 +280,7 @@ class Gen:
         if k == 14:
             return "string", "string"
         cls = t.get("class")
-        if k == 29 or (k == 21 and t["name"].startswith(LIST)):
+        if k == 29 or (k == 21 and t["name"].startswith(tuple(COLLECTIONS))):
             tt = self.collection(t["name"])
             return (tt, "wrap") if tt else ("nint", "ptr")
         if k == 17:

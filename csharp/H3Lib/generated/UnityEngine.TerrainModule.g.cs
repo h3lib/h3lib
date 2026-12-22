@@ -712,12 +712,12 @@ namespace H3Game.UnityEngine.TerrainUtils
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("m_errorCode")) : __f1;
         static global::H3Lib.Il2CppField __f2;
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("m_terrainTiles")) : __f2;
-        public nint terrainTiles
+        public global::H3Lib.GameDictionary<global::H3Game.UnityEngine.TerrainUtils.TerrainTileCoord, global::H3Game.UnityEngine.Terrain?>? terrainTiles
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<global::H3Game.UnityEngine.TerrainUtils.TerrainTileCoord, global::H3Game.UnityEngine.Terrain?>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TerrainUtils.TerrainTileCoord>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Terrain.From));
             }
         }
         public global::H3Game.UnityEngine.Terrain? GetTerrain(int tileX, int tileZ)
@@ -778,7 +778,7 @@ namespace H3Game.UnityEngine.TerrainUtils
         }
         public global::H3Lib.Unity.Vector3 m_patchSize { get => _f0.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.UnityEngine.TerrainUtils.TerrainMapStatusCode m_errorCode { get => _f1.Get<global::H3Game.UnityEngine.TerrainUtils.TerrainMapStatusCode>(Ptr); set => _f1.Set(Ptr, value); }
-        public nint m_terrainTiles { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.UnityEngine.TerrainUtils.TerrainTileCoord, global::H3Game.UnityEngine.Terrain?>? m_terrainTiles { get => global::H3Lib.GameDictionary<global::H3Game.UnityEngine.TerrainUtils.TerrainTileCoord, global::H3Game.UnityEngine.Terrain?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TerrainUtils.TerrainTileCoord>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Terrain.From)); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of TerrainMap, for Hook.Install.</summary>
         public static class Methods
         {
@@ -834,12 +834,12 @@ namespace H3Game.UnityEngine.TerrainUtils
         {
             _m2.InvokeRaw(0, null);
         }
-        public static nint CollectTerrains(bool onlyAutoConnectedTerrains)
+        public static global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TerrainUtils.TerrainMap?>? CollectTerrains(bool onlyAutoConnectedTerrains)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&onlyAutoConnectedTerrains);
             nint __r = _m4.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TerrainUtils.TerrainMap?>.From(__r, global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TerrainUtils.TerrainMap.From));
         }
         public static void AutoConnect()
         {

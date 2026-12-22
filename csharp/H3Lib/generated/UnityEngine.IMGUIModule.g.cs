@@ -3080,8 +3080,8 @@ namespace H3Game.UnityEngine
                 _m50.InvokeRaw(0, __a);
             }
         }
-        public static nint s_StoredLayouts { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
-        public static nint s_StoredWindows { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.GUILayoutUtility_LayoutCache?>? s_StoredLayouts { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.GUILayoutUtility_LayoutCache?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GUILayoutUtility_LayoutCache.From)); set => _f0.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.GUILayoutUtility_LayoutCache?>? s_StoredWindows { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.GUILayoutUtility_LayoutCache?>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GUILayoutUtility_LayoutCache.From)); set => _f1.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.GUILayoutUtility_LayoutCache? current { get => global::H3Game.UnityEngine.GUILayoutUtility_LayoutCache.From(_f2.GetStaticObject()); set => _f2.SetStaticObject((nint)value); }
         public static global::H3Lib.Unity.Rect kDummyRect { get => _f3.GetStatic<global::H3Lib.Unity.Rect>(); set => _f3.SetStatic(value); }
         public static global::H3Game.UnityEngine.GUIStyle? s_SpaceStyle { get => global::H3Game.UnityEngine.GUIStyle.From(_f4.GetStaticObject()); set => _f4.SetStaticObject((nint)value); }
@@ -3942,7 +3942,7 @@ namespace H3Game.UnityEngine
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.GUIStyle?>? m_CustomStyles { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.GUIStyle?>.From(_f24.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GUIStyle.From)); set => _f24.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GUISettings? m_Settings { get => global::H3Game.UnityEngine.GUISettings.From(_f25.GetObject(Ptr)); set => _f25.SetObject(Ptr, (nint)value); }
         public static global::H3Game.UnityEngine.GUIStyle? ms_Error { get => global::H3Game.UnityEngine.GUIStyle.From(_f26.GetStaticObject()); set => _f26.SetStaticObject((nint)value); }
-        public nint m_Styles { get => _f27.GetObject(Ptr); set => _f27.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.GUIStyle?>? m_Styles { get => global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.GUIStyle?>.From(_f27.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GUIStyle.From)); set => _f27.SetObject(Ptr, (nint)value); }
         public static global::H3Game.UnityEngine.GUISkin_SkinChangedDelegate? m_SkinChanged { get => global::H3Game.UnityEngine.GUISkin_SkinChangedDelegate.From(_f28.GetStaticObject()); set => _f28.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.GUISkin? current { get => global::H3Game.UnityEngine.GUISkin.From(_f29.GetStaticObject()); set => _f29.SetStaticObject((nint)value); }
         /// <summary>The game methods of GUISkin, for Hook.Install.</summary>
@@ -3998,7 +3998,7 @@ namespace H3Game.UnityEngine
             nint __r = _m0.InvokeRaw(0, __a);
             return __r;
         }
-        public static nint s_StateCache { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<int, nint>? s_StateCache { get => global::H3Lib.GameDictionary<int, nint>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Pointer); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of GUIStateObjects, for Hook.Install.</summary>
         public static class Methods
         {
@@ -6402,7 +6402,7 @@ namespace H3Game.UnityEngine
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public nint tuple { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public static nint textHandles { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.IMGUITextHandle?>? textHandles { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.IMGUITextHandle?>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.IMGUITextHandle.From)); set => _f1.SetStaticObject((nint)value); }
         public static nint textHandlesTuple { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         public static float lastCleanupTime { get => _f3.GetStatic<float>(); set => _f3.SetStatic(value); }
         public static int newHandlesSinceCleanup { get => _f4.GetStatic<int>(); set => _f4.SetStatic(value); }

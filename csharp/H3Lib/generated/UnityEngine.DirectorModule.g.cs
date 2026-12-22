@@ -407,7 +407,7 @@ namespace H3Game.UnityEngine.Playables
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint s_SystemTypes { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
-        public static nint s_Delegates { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.Playables.PlayableSystems_PlayableSystemDelegate?>? s_Delegates { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.Playables.PlayableSystems_PlayableSystemDelegate?>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Playables.PlayableSystems_PlayableSystemDelegate.From)); set => _f1.SetStaticObject((nint)value); }
         public static nint s_RWLock { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         /// <summary>The game methods of PlayableSystems, for Hook.Install.</summary>
         public static class Methods

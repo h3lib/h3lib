@@ -2079,7 +2079,7 @@ namespace H3Game.Unity.Hierarchy
             nint __r = _m26.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static nint s_SystemFilters { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<string?>? s_SystemFilters { get => global::H3Lib.GameSet<string?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.String); set => _f0.SetStaticObject((nint)value); }
         public static global::H3Game.Unity.Hierarchy.HierarchySearchQueryDescriptor? s_Empty { get => global::H3Game.Unity.Hierarchy.HierarchySearchQueryDescriptor.From(_f1.GetStaticObject()); set => _f1.SetStaticObject((nint)value); }
         public static global::H3Game.Unity.Hierarchy.HierarchySearchQueryDescriptor? s_InvalidQuery { get => global::H3Game.Unity.Hierarchy.HierarchySearchQueryDescriptor.From(_f2.GetStaticObject()); set => _f2.SetStaticObject((nint)value); }
         public string m_Query { get => global::H3Lib.Il2Cpp.ToManaged(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }

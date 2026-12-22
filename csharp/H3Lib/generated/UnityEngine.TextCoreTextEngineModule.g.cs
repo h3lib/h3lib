@@ -1455,7 +1455,7 @@ namespace H3Game.UnityEngine.TextCore
         }
         public static global::H3Lib.Unity.Color32 k_HighlightColor { get => _f0.GetStatic<global::H3Lib.Unity.Color32>(); set => _f0.SetStatic(value); }
         public static char k_PrivateArea { get => _f1.GetStatic<char>(); set => _f1.SetStatic(value); }
-        public static nint s_FontAssetCache { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<string, nint>? s_FontAssetCache { get => global::H3Lib.GameDictionary<string, nint>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<nint>()); set => _f2.SetStaticObject((nint)value); }
         public static nint s_SpriteAssetCache { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.RichTextTagParser_TagTypeInfo?>? TagsInfo { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.RichTextTagParser_TagTypeInfo?>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.RichTextTagParser_TagTypeInfo.From)); set => _f4.SetStaticObject((nint)value); }
         /// <summary>The game methods of RichTextTagParser, for Hook.Install.</summary>
@@ -2656,12 +2656,12 @@ namespace H3Game.UnityEngine.TextCore.Text
                 _m26.InvokeRaw(Ptr, __a);
             }
         }
-        public nint glyphLookupTable
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Glyph?>? glyphLookupTable
         {
             get
             {
                 nint __r = _m28.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Glyph?>.From(__r, global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Glyph.From));
             }
         }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.Character?>? characterTable
@@ -2678,12 +2678,12 @@ namespace H3Game.UnityEngine.TextCore.Text
                 _m32.InvokeRaw(Ptr, __a);
             }
         }
-        public nint characterLookupTable
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.Character?>? characterLookupTable
         {
             get
             {
                 nint __r = _m34.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.Character?>.From(__r, global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.Character.From));
             }
         }
         public global::H3Game.UnityEngine.Texture2D? atlasTexture
@@ -3796,9 +3796,9 @@ namespace H3Game.UnityEngine.TextCore.Text
         public int m_FamilyNameHashCode { get => _f8.Get<int>(Ptr); set => _f8.Set(Ptr, value); }
         public int m_StyleNameHashCode { get => _f9.Get<int>(Ptr); set => _f9.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>? m_GlyphTable { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>.From(_f10.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Glyph.From)); set => _f10.SetObject(Ptr, (nint)value); }
-        public nint m_GlyphLookupDictionary { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Glyph?>? m_GlyphLookupDictionary { get => global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Glyph?>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Glyph.From)); set => _f11.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.Character?>? m_CharacterTable { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.Character?>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.Character.From)); set => _f12.SetObject(Ptr, (nint)value); }
-        public nint m_CharacterLookupDictionary { get => _f13.GetObject(Ptr); set => _f13.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.Character?>? m_CharacterLookupDictionary { get => global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.Character?>.From(_f13.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.Character.From)); set => _f13.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Texture2D? m_AtlasTexture { get => global::H3Game.UnityEngine.Texture2D.From(_f14.GetObject(Ptr)); set => _f14.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.Texture2D?>? m_AtlasTextures { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Texture2D?>.From(_f15.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Texture2D.From)); set => _f15.SetObject(Ptr, (nint)value); }
         public int m_AtlasTextureIndex { get => _f16.Get<int>(Ptr); set => _f16.Set(Ptr, value); }
@@ -3828,11 +3828,11 @@ namespace H3Game.UnityEngine.TextCore.Text
         public global::H3Lib.GameList<uint>? m_GlyphIndexList { get => global::H3Lib.GameList<uint>.From(_f40.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f40.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<uint>? m_GlyphIndexListNewlyAdded { get => global::H3Lib.GameList<uint>.From(_f41.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f41.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<uint>? m_GlyphsToAdd { get => global::H3Lib.GameList<uint>.From(_f42.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f42.SetObject(Ptr, (nint)value); }
-        public nint m_GlyphsToAddLookup { get => _f43.GetObject(Ptr); set => _f43.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<uint>? m_GlyphsToAddLookup { get => global::H3Lib.GameSet<uint>.From(_f43.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f43.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.Character?>? m_CharactersToAdd { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.Character?>.From(_f44.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.Character.From)); set => _f44.SetObject(Ptr, (nint)value); }
-        public nint m_CharactersToAddLookup { get => _f45.GetObject(Ptr); set => _f45.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<uint>? m_CharactersToAddLookup { get => global::H3Lib.GameSet<uint>.From(_f45.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f45.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<uint>? s_MissingCharacterList { get => global::H3Lib.GameList<uint>.From(_f46.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f46.SetObject(Ptr, (nint)value); }
-        public nint m_MissingUnicodesFromFontFile { get => _f47.GetObject(Ptr); set => _f47.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<uint>? m_MissingUnicodesFromFontFile { get => global::H3Lib.GameSet<uint>.From(_f47.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f47.SetObject(Ptr, (nint)value); }
         public nint m_VariantGlyphIndexes { get => _f48.GetObject(Ptr); set => _f48.SetObject(Ptr, value); }
         public bool m_IsClone { get => _f49.Get<bool>(Ptr); set => _f49.Set(Ptr, value); }
         public static nint s_CallbackInstances { get => _f50.GetStaticObject(); set => _f50.SetStaticObject(value); }
@@ -3847,15 +3847,15 @@ namespace H3Game.UnityEngine.TextCore.Text
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_ClearFontAssetDataMarker { get => _f59.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f59.SetStatic(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_UpdateFontAssetDataMarker { get => _f60.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f60.SetStatic(value); }
         public static string s_DefaultMaterialSuffix { get => global::H3Lib.Il2Cpp.ToManaged(_f61.GetStaticObject()); set => _f61.SetStaticObject(value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
-        public static nint k_SearchedFontAssetLookup { get => _f62.GetStaticObject(); set => _f62.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<int>? k_SearchedFontAssetLookup { get => global::H3Lib.GameSet<int>.From(_f62.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f62.SetStaticObject((nint)value); }
         public static global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? k_FontAssets_FontFeaturesUpdateQueue { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>.From(_f63.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From)); set => _f63.SetStaticObject((nint)value); }
-        public static nint k_FontAssets_FontFeaturesUpdateQueueLookup { get => _f64.GetStaticObject(); set => _f64.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<int>? k_FontAssets_FontFeaturesUpdateQueueLookup { get => global::H3Lib.GameSet<int>.From(_f64.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f64.SetStaticObject((nint)value); }
         public static global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? k_FontAssets_KerningUpdateQueue { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>.From(_f65.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From)); set => _f65.SetStaticObject((nint)value); }
-        public static nint k_FontAssets_KerningUpdateQueueLookup { get => _f66.GetStaticObject(); set => _f66.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<int>? k_FontAssets_KerningUpdateQueueLookup { get => global::H3Lib.GameSet<int>.From(_f66.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f66.SetStaticObject((nint)value); }
         public static global::H3Lib.GameList<global::H3Game.UnityEngine.Texture2D?>? k_FontAssets_AtlasTexturesUpdateQueue { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Texture2D?>.From(_f67.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Texture2D.From)); set => _f67.SetStaticObject((nint)value); }
-        public static nint k_FontAssets_AtlasTexturesUpdateQueueLookup { get => _f68.GetStaticObject(); set => _f68.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<int>? k_FontAssets_AtlasTexturesUpdateQueueLookup { get => global::H3Lib.GameSet<int>.From(_f68.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f68.SetStaticObject((nint)value); }
         public static global::H3Lib.GameArray<uint>? k_GlyphIndexArray { get => global::H3Lib.GameArray<uint>.From(_f69.GetStaticObject(), global::H3Lib.GameItem.Value<uint>()); set => _f69.SetStaticObject((nint)value); }
-        public static nint visitedFontAssets { get => _f70.GetStaticObject(); set => _f70.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<int>? visitedFontAssets { get => global::H3Lib.GameSet<int>.From(_f70.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f70.SetStaticObject((nint)value); }
         /// <summary>The game methods of FontAsset, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4037,7 +4037,7 @@ namespace H3Game.UnityEngine.TextCore.Text
             __a[0] = (nint)fontAsset;
             _m4.InvokeRaw(0, __a);
         }
-        public static nint visitedFontAssets { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? visitedFontAssets { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From)); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of FontAssetFactory, for Hook.Install.</summary>
         public static class Methods
         {
@@ -4197,7 +4197,7 @@ namespace H3Game.UnityEngine.TextCore.Text
                 return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint k_SearchedAssets { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<int>? k_SearchedAssets { get => global::H3Lib.GameSet<int>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of FontAssetUtilities, for Hook.Install.</summary>
         public static class Methods
         {
@@ -4291,10 +4291,10 @@ namespace H3Game.UnityEngine.TextCore.Text
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? m_GlyphPairAdjustmentRecords { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>()); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>? m_MarkToBaseAdjustmentRecords { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>()); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>? m_MarkToMarkAdjustmentRecords { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>()); set => _f4.SetObject(Ptr, (nint)value); }
-        public nint m_LigatureSubstitutionRecordLookup { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint m_GlyphPairAdjustmentRecordLookup { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
-        public nint m_MarkToBaseAdjustmentRecordLookup { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint m_MarkToMarkAdjustmentRecordLookup { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<uint, global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>?>? m_LigatureSubstitutionRecordLookup { get => global::H3Lib.GameDictionary<uint, global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>?>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>.From(__p, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>()))); set => _f5.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? m_GlyphPairAdjustmentRecordLookup { get => global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>()); set => _f6.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>? m_MarkToBaseAdjustmentRecordLookup { get => global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>()); set => _f7.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>? m_MarkToMarkAdjustmentRecordLookup { get => global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>()); set => _f8.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of FontFeatureTable, for Hook.Install.</summary>
         public static class Methods
         {
@@ -4689,7 +4689,7 @@ namespace H3Game.UnityEngine.TextCore.Text
             __a[1] = (nint)destination;
             _m4.InvokeRaw(0, __a);
         }
-        public static nint s_FallbackMaterials { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<long, global::H3Game.UnityEngine.Material?>? s_FallbackMaterials { get => global::H3Lib.GameDictionary<long, global::H3Game.UnityEngine.Material?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<long>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From)); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of MaterialManager, for Hook.Install.</summary>
         public static class Methods
         {
@@ -4721,26 +4721,26 @@ namespace H3Game.UnityEngine.TextCore.Text
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("AddMaterialReference", "UnityEngine.Material", "UnityEngine.TextCore.Text.FontAsset", "UnityEngine.TextCore.Text.MaterialReference[]&", "System.Collections.Generic.Dictionary<System.Int32,System.Int32>")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("AddMaterialReference", "UnityEngine.Material", "UnityEngine.TextCore.Text.SpriteAsset", "UnityEngine.TextCore.Text.MaterialReference[]&", "System.Collections.Generic.Dictionary<System.Int32,System.Int32>")) : __m2;
-        public static int AddMaterialReference(global::H3Game.UnityEngine.Material? material, global::H3Game.UnityEngine.TextCore.Text.FontAsset? fontAsset, ref global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.MaterialReference>? materialReferences, nint materialReferenceIndexLookup)
+        public static int AddMaterialReference(global::H3Game.UnityEngine.Material? material, global::H3Game.UnityEngine.TextCore.Text.FontAsset? fontAsset, ref global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.MaterialReference>? materialReferences, global::H3Lib.GameDictionary<int, int>? materialReferenceIndexLookup)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)material;
             __a[1] = (nint)fontAsset;
             nint __v2 = (nint)materialReferences;
             __a[2] = (nint)(&__v2);
-            __a[3] = materialReferenceIndexLookup;
+            __a[3] = (nint)materialReferenceIndexLookup;
             nint __r = _m0.InvokeRaw(0, __a);
             materialReferences = global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.MaterialReference>.From(__v2, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.Text.MaterialReference>());
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int AddMaterialReference(global::H3Game.UnityEngine.Material? material, global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? spriteAsset, ref global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.MaterialReference>? materialReferences, nint materialReferenceIndexLookup)
+        public static int AddMaterialReference(global::H3Game.UnityEngine.Material? material, global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? spriteAsset, ref global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.MaterialReference>? materialReferences, global::H3Lib.GameDictionary<int, int>? materialReferenceIndexLookup)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)material;
             __a[1] = (nint)spriteAsset;
             nint __v2 = (nint)materialReferences;
             __a[2] = (nint)(&__v2);
-            __a[3] = materialReferenceIndexLookup;
+            __a[3] = (nint)materialReferenceIndexLookup;
             nint __r = _m2.InvokeRaw(0, __a);
             materialReferences = global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.MaterialReference>.From(__v2, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.Text.MaterialReference>());
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -4947,10 +4947,10 @@ namespace H3Game.UnityEngine.TextCore.Text
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.UnityEngine.TextCore.Text.MaterialReferenceManager? s_Instance { get => global::H3Game.UnityEngine.TextCore.Text.MaterialReferenceManager.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
-        public nint m_FontMaterialReferenceLookup { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint m_FontAssetReferenceLookup { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint m_SpriteAssetReferenceLookup { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint m_ColorGradientReferenceLookup { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.Material?>? m_FontMaterialReferenceLookup { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.Material?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? m_FontAssetReferenceLookup { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.FontAsset?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From)); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.SpriteAsset?>? m_SpriteAssetReferenceLookup { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.SpriteAsset?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.SpriteAsset.From)); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.TextColorGradient?>? m_ColorGradientReferenceLookup { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.TextColorGradient?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.TextColorGradient.From)); set => _f4.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of MaterialReferenceManager, for Hook.Install.</summary>
         public static class Methods
         {
@@ -5414,17 +5414,17 @@ namespace H3Game.UnityEngine.TextCore.Text
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
-        public nint spriteCharacterLookupTable
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.SpriteCharacter?>? spriteCharacterLookupTable
         {
             get
             {
                 nint __r = _m20.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.SpriteCharacter?>.From(__r, global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.SpriteCharacter.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
@@ -5484,7 +5484,7 @@ namespace H3Game.UnityEngine.TextCore.Text
                 return global::H3Game.UnityEngine.TextCore.Text.SpriteAsset.From(__r);
             }
         }
-        public static global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? SearchForSpriteByUnicodeInternal(global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteAsset?>? spriteAssets, uint unicode, bool includeFallbacks, nint searchedSpriteAssets, ref int spriteIndex)
+        public static global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? SearchForSpriteByUnicodeInternal(global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteAsset?>? spriteAssets, uint unicode, bool includeFallbacks, global::H3Lib.GameSet<int>? searchedSpriteAssets, ref int spriteIndex)
         {
             fixed (int* __p4 = &spriteIndex)
             {
@@ -5492,13 +5492,13 @@ namespace H3Game.UnityEngine.TextCore.Text
                 __a[0] = (nint)spriteAssets;
                 __a[1] = (nint)(&unicode);
                 __a[2] = (nint)(&includeFallbacks);
-                __a[3] = searchedSpriteAssets;
+                __a[3] = (nint)searchedSpriteAssets;
                 __a[4] = (nint)__p4;
                 nint __r = _m40.InvokeRaw(0, __a);
                 return global::H3Game.UnityEngine.TextCore.Text.SpriteAsset.From(__r);
             }
         }
-        public static global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? SearchForSpriteByUnicodeInternal(global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? spriteAsset, uint unicode, bool includeFallbacks, nint searchedSpriteAssets, ref int spriteIndex)
+        public static global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? SearchForSpriteByUnicodeInternal(global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? spriteAsset, uint unicode, bool includeFallbacks, global::H3Lib.GameSet<int>? searchedSpriteAssets, ref int spriteIndex)
         {
             fixed (int* __p4 = &spriteIndex)
             {
@@ -5506,7 +5506,7 @@ namespace H3Game.UnityEngine.TextCore.Text
                 __a[0] = (nint)spriteAsset;
                 __a[1] = (nint)(&unicode);
                 __a[2] = (nint)(&includeFallbacks);
-                __a[3] = searchedSpriteAssets;
+                __a[3] = (nint)searchedSpriteAssets;
                 __a[4] = (nint)__p4;
                 nint __r = _m42.InvokeRaw(0, __a);
                 return global::H3Game.UnityEngine.TextCore.Text.SpriteAsset.From(__r);
@@ -5526,7 +5526,7 @@ namespace H3Game.UnityEngine.TextCore.Text
                 return global::H3Game.UnityEngine.TextCore.Text.SpriteAsset.From(__r);
             }
         }
-        public static global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? SearchForSpriteByHashCodeInternal(global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteAsset?>? spriteAssets, int hashCode, bool searchFallbacks, nint searchedSpriteAssets, ref int spriteIndex)
+        public static global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? SearchForSpriteByHashCodeInternal(global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteAsset?>? spriteAssets, int hashCode, bool searchFallbacks, global::H3Lib.GameSet<int>? searchedSpriteAssets, ref int spriteIndex)
         {
             fixed (int* __p4 = &spriteIndex)
             {
@@ -5534,13 +5534,13 @@ namespace H3Game.UnityEngine.TextCore.Text
                 __a[0] = (nint)spriteAssets;
                 __a[1] = (nint)(&hashCode);
                 __a[2] = (nint)(&searchFallbacks);
-                __a[3] = searchedSpriteAssets;
+                __a[3] = (nint)searchedSpriteAssets;
                 __a[4] = (nint)__p4;
                 nint __r = _m46.InvokeRaw(0, __a);
                 return global::H3Game.UnityEngine.TextCore.Text.SpriteAsset.From(__r);
             }
         }
-        public static global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? SearchForSpriteByHashCodeInternal(global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? spriteAsset, int hashCode, bool searchFallbacks, nint searchedSpriteAssets, ref int spriteIndex)
+        public static global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? SearchForSpriteByHashCodeInternal(global::H3Game.UnityEngine.TextCore.Text.SpriteAsset? spriteAsset, int hashCode, bool searchFallbacks, global::H3Lib.GameSet<int>? searchedSpriteAssets, ref int spriteIndex)
         {
             fixed (int* __p4 = &spriteIndex)
             {
@@ -5548,7 +5548,7 @@ namespace H3Game.UnityEngine.TextCore.Text
                 __a[0] = (nint)spriteAsset;
                 __a[1] = (nint)(&hashCode);
                 __a[2] = (nint)(&searchFallbacks);
-                __a[3] = searchedSpriteAssets;
+                __a[3] = (nint)searchedSpriteAssets;
                 __a[4] = (nint)__p4;
                 nint __r = _m48.InvokeRaw(0, __a);
                 return global::H3Game.UnityEngine.TextCore.Text.SpriteAsset.From(__r);
@@ -5566,14 +5566,14 @@ namespace H3Game.UnityEngine.TextCore.Text
         {
             _m54.InvokeRaw(Ptr, null);
         }
-        public nint m_NameLookup { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint m_GlyphIndexLookup { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, int>? m_NameLookup { get => global::H3Lib.GameDictionary<int, int>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Value<int>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<uint, int>? m_GlyphIndexLookup { get => global::H3Lib.GameDictionary<uint, int>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Value<int>()); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.TextCore.FaceInfo m_FaceInfo { get => _f2.Get<global::H3Game.UnityEngine.TextCore.FaceInfo>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Texture? m_SpriteAtlasTexture { get => global::H3Game.UnityEngine.Texture.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteCharacter?>? m_SpriteCharacterTable { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteCharacter?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.SpriteCharacter.From)); set => _f4.SetObject(Ptr, (nint)value); }
-        public nint m_SpriteCharacterLookup { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.SpriteCharacter?>? m_SpriteCharacterLookup { get => global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.SpriteCharacter?>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.SpriteCharacter.From)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteGlyph?>? m_SpriteGlyphTable { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteGlyph?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.SpriteGlyph.From)); set => _f6.SetObject(Ptr, (nint)value); }
-        public nint m_SpriteGlyphLookup { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.SpriteGlyph?>? m_SpriteGlyphLookup { get => global::H3Lib.GameDictionary<uint, global::H3Game.UnityEngine.TextCore.Text.SpriteGlyph?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.SpriteGlyph.From)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteAsset?>? fallbackSpriteAssets { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.SpriteAsset?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.SpriteAsset.From)); set => _f8.SetObject(Ptr, (nint)value); }
         public bool m_IsSpriteAssetLookupTablesDirty { get => _f9.Get<bool>(Ptr); set => _f9.Set(Ptr, value); }
         /// <summary>The game methods of SpriteAsset, for Hook.Install.</summary>
@@ -7273,7 +7273,7 @@ namespace H3Game.UnityEngine.TextCore.Text
         public float m_PageAscender { get => _f92.Get<float>(Ptr); set => _f92.Set(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.RichTextTagAttribute>? m_XmlAttribute { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.RichTextTagAttribute>.From(_f93.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.Text.RichTextTagAttribute>()); set => _f93.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<float>? m_AttributeParameterValues { get => global::H3Lib.GameArray<float>.From(_f94.GetObject(Ptr), global::H3Lib.GameItem.Value<float>()); set => _f94.SetObject(Ptr, (nint)value); }
-        public nint m_MaterialReferenceIndexLookup { get => _f95.GetObject(Ptr); set => _f95.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, int>? m_MaterialReferenceIndexLookup { get => global::H3Lib.GameDictionary<int, int>.From(_f95.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Value<int>()); set => _f95.SetObject(Ptr, (nint)value); }
         public bool m_IsCalculatingPreferredValues { get => _f96.Get<bool>(Ptr); set => _f96.Set(Ptr, value); }
         public bool m_TintSprite { get => _f97.Get<bool>(Ptr); set => _f97.Set(Ptr, value); }
         public global::H3Game.UnityEngine.TextCore.Text.TextGenerator_SpecialCharacter m_Ellipsis { get => _f98.Get<global::H3Game.UnityEngine.TextCore.Text.TextGenerator_SpecialCharacter>(Ptr); set => _f98.Set(Ptr, value); }
@@ -7951,8 +7951,8 @@ namespace H3Game.UnityEngine.TextCore.Text
         }
         public static global::H3Lib.Unity.Vector2 largePositiveVector2 { get => _f0.GetStatic<global::H3Lib.Unity.Vector2>(); set => _f0.SetStatic(value); }
         public static global::H3Lib.Unity.Vector2 largeNegativeVector2 { get => _f1.GetStatic<global::H3Lib.Unity.Vector2>(); set => _f1.SetStatic(value); }
-        public static nint k_EmojiLookup { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
-        public static nint k_EmojiPresentationFormLookup { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<uint>? k_EmojiLookup { get => global::H3Lib.GameSet<uint>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.Value<uint>()); set => _f2.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameSet<uint>? k_EmojiPresentationFormLookup { get => global::H3Lib.GameSet<uint>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Value<uint>()); set => _f3.SetStaticObject((nint)value); }
         /// <summary>The game methods of TextGeneratorUtilities, for Hook.Install.</summary>
         public static class Methods
         {
@@ -9258,16 +9258,15 @@ namespace H3Game.UnityEngine.TextCore.Text
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.TextCore.Text.NativeTextInfo*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public bool HasMissingGlyphs(global::H3Game.UnityEngine.TextCore.Text.NativeTextInfo textInfo, ref nint missingGlyphsPerFontAsset)
+        public bool HasMissingGlyphs(global::H3Game.UnityEngine.TextCore.Text.NativeTextInfo textInfo, ref global::H3Lib.GameDictionary<int, global::H3Lib.GameSet<uint>?>? missingGlyphsPerFontAsset)
         {
-            fixed (nint* __p1 = &missingGlyphsPerFontAsset)
-            {
-                nint* __a = stackalloc nint[2];
-                __a[0] = (nint)(&textInfo);
-                __a[1] = (nint)__p1;
-                nint __r = _m4.InvokeRaw(Ptr, __a);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&textInfo);
+            nint __v1 = (nint)missingGlyphsPerFontAsset;
+            __a[1] = (nint)(&__v1);
+            nint __r = _m4.InvokeRaw(Ptr, __a);
+            missingGlyphsPerFontAsset = global::H3Lib.GameDictionary<int, global::H3Lib.GameSet<uint>?>.From(__v1, global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(__p => global::H3Lib.GameSet<uint>.From(__p, global::H3Lib.GameItem.Value<uint>())));
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void ProcessMeshInfos(global::H3Game.UnityEngine.TextCore.Text.NativeTextInfo textInfo, global::H3Game.UnityEngine.TextCore.NativeTextGenerationSettings settings, ref global::H3Lib.GameList<global::H3Lib.GameList<global::H3Lib.GameList<int>?>?>? textElementIndicesByMesh, ref global::H3Lib.GameList<bool>? hasMultipleColorsByMesh, bool uvsAreGenerated)
         {
@@ -9484,9 +9483,9 @@ namespace H3Game.UnityEngine.TextCore.Text
             __a[0] = (nint)fontAsset;
             _m0.InvokeRaw(0, __a);
         }
-        public static nint s_FontAssetReferences { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
-        public static nint s_FontAssetNameReferenceLookup { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
-        public static nint s_FontAssetFamilyNameAndStyleReferenceLookup { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.TextResourceManager_FontAssetRef>? s_FontAssetReferences { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.TextResourceManager_FontAssetRef>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.Text.TextResourceManager_FontAssetRef>()); set => _f0.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? s_FontAssetNameReferenceLookup { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.FontAsset?>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From)); set => _f1.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameDictionary<long, global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? s_FontAssetFamilyNameAndStyleReferenceLookup { get => global::H3Lib.GameDictionary<long, global::H3Game.UnityEngine.TextCore.Text.FontAsset?>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.Value<long>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From)); set => _f2.SetStaticObject((nint)value); }
         public static global::H3Lib.GameList<int>? s_FontAssetRemovalList { get => global::H3Lib.GameList<int>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f3.SetStaticObject((nint)value); }
         public static int k_RegularStyleHashCode { get => _f4.GetStatic<int>(); set => _f4.SetStatic(value); }
         /// <summary>The game methods of TextResourceManager, for Hook.Install.</summary>
@@ -10393,7 +10392,7 @@ namespace H3Game.UnityEngine.TextCore.Text
         public string m_DefaultColorGradientPresetsPath { get => global::H3Lib.Il2Cpp.ToManaged(_f16.GetObject(Ptr)); set => _f16.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.UnityEngine.TextCore.Text.UnicodeLineBreakingRules? m_UnicodeLineBreakingRules { get => global::H3Game.UnityEngine.TextCore.Text.UnicodeLineBreakingRules.From(_f17.GetObject(Ptr)); set => _f17.SetObject(Ptr, (nint)value); }
         public bool m_DisplayWarnings { get => _f18.Get<bool>(Ptr); set => _f18.Set(Ptr, value); }
-        public nint m_FontLookup { get => _f19.GetObject(Ptr); set => _f19.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? m_FontLookup { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.FontAsset?>.From(_f19.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From)); set => _f19.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.TextSettings_FontReferenceMap>? m_FontReferences { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.TextSettings_FontReferenceMap>.From(_f20.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.Text.TextSettings_FontReferenceMap>()); set => _f20.SetObject(Ptr, (nint)value); }
         public nint m_NativeTextSettings { get => _f21.Get<nint>(Ptr); set => _f21.Set(Ptr, value); }
         public bool m_IsNativeTextSettingsDirty { get => _f22.Get<bool>(Ptr); set => _f22.Set(Ptr, value); }
@@ -10852,7 +10851,7 @@ namespace H3Game.UnityEngine.TextCore.Text
             _m10.InvokeRaw(Ptr, null);
         }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.TextStyle?>? m_StyleList { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.TextStyle?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.TextStyle.From)); set => _f0.SetObject(Ptr, (nint)value); }
-        public nint m_StyleLookupDictionary { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.TextStyle?>? m_StyleLookupDictionary { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.TextCore.Text.TextStyle?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.TextStyle.From)); set => _f1.SetObject(Ptr, (nint)value); }
         public nint styleLookupLock { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         /// <summary>The game methods of TextStyleSheet, for Hook.Install.</summary>
         public static new class Methods
@@ -10957,20 +10956,20 @@ namespace H3Game.UnityEngine.TextCore.Text
         static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("m_LeadingCharactersLookup")) : __f4;
         static global::H3Lib.Il2CppField __f5;
         static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("m_FollowingCharactersLookup")) : __f5;
-        public nint leadingCharactersLookup
+        public global::H3Lib.GameSet<uint>? leadingCharactersLookup
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<uint>.From(__r, global::H3Lib.GameItem.Value<uint>());
             }
         }
-        public nint followingCharactersLookup
+        public global::H3Lib.GameSet<uint>? followingCharactersLookup
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<uint>.From(__r, global::H3Lib.GameItem.Value<uint>());
             }
         }
         public bool useModernHangulLineBreakingRules
@@ -10985,19 +10984,19 @@ namespace H3Game.UnityEngine.TextCore.Text
         {
             _m6.InvokeRaw(Ptr, null);
         }
-        public static nint GetCharacters(global::H3Game.UnityEngine.TextAsset? file)
+        public static global::H3Lib.GameSet<uint>? GetCharacters(global::H3Game.UnityEngine.TextAsset? file)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)file;
             nint __r = _m8.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<uint>.From(__r, global::H3Lib.GameItem.Value<uint>());
         }
         public global::H3Game.UnityEngine.TextAsset? m_UnicodeLineBreakingRules { get => global::H3Game.UnityEngine.TextAsset.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.TextAsset? m_LeadingCharacters { get => global::H3Game.UnityEngine.TextAsset.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.TextAsset? m_FollowingCharacters { get => global::H3Game.UnityEngine.TextAsset.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public bool m_UseModernHangulLineBreakingRules { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
-        public nint m_LeadingCharactersLookup { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint m_FollowingCharactersLookup { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<uint>? m_LeadingCharactersLookup { get => global::H3Lib.GameSet<uint>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<uint>? m_FollowingCharactersLookup { get => global::H3Lib.GameSet<uint>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f5.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of UnicodeLineBreakingRules, for Hook.Install.</summary>
         public static class Methods
         {

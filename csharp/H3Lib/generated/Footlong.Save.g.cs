@@ -220,7 +220,7 @@ namespace H3Game.Footlong.Save
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public string _rootFolder { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
-        public nint _loadedSaveComponents { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, nint>? _loadedSaveComponents { get => global::H3Lib.GameDictionary<string, nint>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Pointer); set => _f1.SetObject(Ptr, (nint)value); }
         public bool _disposed { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker s_saveMarker { get => _f3.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f3.SetStatic(value); }
         /// <summary>The game methods of SaveDataScope, for Hook.Install.</summary>

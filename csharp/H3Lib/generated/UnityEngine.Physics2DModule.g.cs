@@ -2304,12 +2304,12 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
                 return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
-        public nint NameMap
+        public global::H3Lib.GameDictionary<string, int>? NameMap
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, int>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<int>());
             }
         }
         public static global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsLayers_LayerNames? DefaultLayerNames
@@ -2329,7 +2329,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
             _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public global::H3Lib.GameArray<string?>? m_Names { get => global::H3Lib.GameArray<string?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f0.SetObject(Ptr, (nint)value); }
-        public nint m_NameMap { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, int>? m_NameMap { get => global::H3Lib.GameDictionary<string, int>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<int>()); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of PhysicsLayers_LayerNames, for Hook.Install.</summary>
         public static class Methods
         {

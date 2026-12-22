@@ -2581,7 +2581,7 @@ namespace H3Game.UnityEngine.EventSystems
             __a[1] = (nint)pointerEvent;
             _m28.InvokeRaw(Ptr, __a);
         }
-        public nint m_PointerData { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.EventSystems.PointerEventData?>? m_PointerData { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.EventSystems.PointerEventData?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.PointerEventData.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.EventSystems.PointerInputModule_MouseState? m_MouseState { get => global::H3Game.UnityEngine.EventSystems.PointerInputModule_MouseState.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of PointerInputModule, for Hook.Install.</summary>
         public static new class Methods
@@ -3193,7 +3193,7 @@ namespace H3Game.UnityEngine.EventSystems
         public global::H3Lib.Unity.Vector2 m_LastMousePosition { get => _f3.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f3.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector2 m_MousePosition { get => _f4.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Game.UnityEngine.GameObject? m_CurrentFocusedGameObject { get => global::H3Game.UnityEngine.GameObject.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
-        public nint m_InputPointerEvents { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.EventSystems.PointerEventData?>? m_InputPointerEvents { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.EventSystems.PointerEventData?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.PointerEventData.From)); set => _f6.SetObject(Ptr, (nint)value); }
         public string m_HorizontalAxis { get => global::H3Lib.Il2Cpp.ToManaged(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public string m_VerticalAxis { get => global::H3Lib.Il2Cpp.ToManaged(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public string m_SubmitButton { get => global::H3Lib.Il2Cpp.ToManaged(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
@@ -6172,7 +6172,7 @@ namespace H3Game.UnityEngine.UI
             __a[0] = (nint)t;
             _m4.InvokeRaw(0, __a);
         }
-        public static nint m_Tracked { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Font, global::H3Lib.GameSet<global::H3Game.UnityEngine.UI.Text?>?>? m_Tracked { get => global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Font, global::H3Lib.GameSet<global::H3Game.UnityEngine.UI.Text?>?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Font.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameSet<global::H3Game.UnityEngine.UI.Text?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Text.From)))); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of FontUpdateTracker, for Hook.Install.</summary>
         public static class Methods
         {
@@ -11991,8 +11991,8 @@ namespace H3Game.UnityEngine.UI
         }
         public global::H3Game.UnityEngine.UI.RectangularVertexClipper? m_VertexClipper { get => global::H3Game.UnityEngine.UI.RectangularVertexClipper.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.RectTransform? m_RectTransform { get => global::H3Game.UnityEngine.RectTransform.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
-        public nint m_MaskableTargets { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint m_ClipTargets { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.UI.MaskableGraphic?>? m_MaskableTargets { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.UI.MaskableGraphic?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.MaskableGraphic.From)); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<nint>? m_ClipTargets { get => global::H3Lib.GameSet<nint>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Pointer); set => _f3.SetObject(Ptr, (nint)value); }
         public bool m_ShouldRecalculateClipRects { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.UI.RectMask2D?>? m_Clippers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.RectMask2D?>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.RectMask2D.From)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Lib.Unity.Rect m_LastClipRectCanvasSpace { get => _f6.Get<global::H3Lib.Unity.Rect>(Ptr); set => _f6.Set(Ptr, value); }
@@ -17956,7 +17956,7 @@ namespace H3Game.UnityEngine.UIElements
         public bool m_Enabled { get => _f7.Get<bool>(Ptr); set => _f7.Set(Ptr, value); }
         public bool m_IsTrackingPanels { get => _f8.Get<bool>(Ptr); set => _f8.Set(Ptr, value); }
         public global::H3Game.UnityEngine.GameObject? m_WorldSpaceGo { get => global::H3Game.UnityEngine.GameObject.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
-        public nint trackedPanels { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.UIElements.BaseRuntimePanel?>? trackedPanels { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.UIElements.BaseRuntimePanel?>.From(_f10.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseRuntimePanel.From)); set => _f10.SetObject(Ptr, (nint)value); }
         public nint destroyedActions { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
         public global::H3Game.UnityEngine.UIElements.PanelInputConfiguration_Settings m_InputSettings { get => _f12.Get<global::H3Game.UnityEngine.UIElements.PanelInputConfiguration_Settings>(Ptr); set => _f12.Set(Ptr, value); }
         public bool m_OldOverrideUIToolkitEvents { get => _f13.Get<bool>(Ptr); set => _f13.Set(Ptr, value); }

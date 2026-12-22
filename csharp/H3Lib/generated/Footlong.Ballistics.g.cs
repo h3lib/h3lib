@@ -2816,7 +2816,7 @@ namespace H3Game.Footlong.Ballistics
         {
             _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public nint _renderers { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Unity.Entities.Entity, global::H3Game.Footlong.Ballistics.TrailRenderData?>? _renderers { get => global::H3Lib.GameDictionary<global::H3Game.Unity.Entities.Entity, global::H3Game.Footlong.Ballistics.TrailRenderData?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Unity.Entities.Entity>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Ballistics.TrailRenderData.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public nint _activeTrails { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_TypeHandle __TypeHandle { get => _f2.Get<global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_TypeHandle>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.Unity.Entities.EntityQuery __query_1390960735_0 { get => _f3.Get<global::H3Game.Unity.Entities.EntityQuery>(Ptr); set => _f3.Set(Ptr, value); }
@@ -8109,7 +8109,7 @@ namespace H3Game.Footlong.Ballistics
         {
             _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public nint _renderers { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Unity.Entities.Entity, global::H3Game.Footlong.Ballistics.VfxTrailRenderData?>? _renderers { get => global::H3Lib.GameDictionary<global::H3Game.Unity.Entities.Entity, global::H3Game.Footlong.Ballistics.VfxTrailRenderData?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Unity.Entities.Entity>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Ballistics.VfxTrailRenderData.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public nint _activeTrails { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_TypeHandle __TypeHandle { get => _f2.Get<global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_TypeHandle>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.Unity.Entities.EntityQuery __query_1237298735_0 { get => _f3.Get<global::H3Game.Unity.Entities.EntityQuery>(Ptr); set => _f3.Set(Ptr, value); }

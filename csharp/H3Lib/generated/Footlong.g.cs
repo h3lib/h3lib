@@ -115,12 +115,12 @@ namespace H3Game
         static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("levelRewardQueue")) : __f9;
         static global::H3Lib.Il2CppField __f10;
         static global::H3Lib.Il2CppField _f10 => __f10.IsNull ? (__f10 = M.Class.Field("toastQueue")) : __f10;
-        public nint Localizations
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.SavedActivityType, global::H3Game.ActivityTracker_SavedActivityLocalization>? Localizations
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<global::H3Game.Footlong.SavedActivityType, global::H3Game.ActivityTracker_SavedActivityLocalization>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Footlong.SavedActivityType>(), global::H3Lib.GameItem.Struct<global::H3Game.ActivityTracker_SavedActivityLocalization>());
             }
         }
         public nint Activities
@@ -203,7 +203,7 @@ namespace H3Game
         public nint OnActivitiesChanged { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer suppressPopups { get => _f5.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f5.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.ActivityTracker_SavedActivityLocalization>? _localizations { get => global::H3Lib.GameList<global::H3Game.ActivityTracker_SavedActivityLocalization>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.ActivityTracker_SavedActivityLocalization>()); set => _f6.SetObject(Ptr, (nint)value); }
-        public nint _localizationsLookup { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.SavedActivityType, global::H3Game.ActivityTracker_SavedActivityLocalization>? _localizationsLookup { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.SavedActivityType, global::H3Game.ActivityTracker_SavedActivityLocalization>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.SavedActivityType>(), global::H3Lib.GameItem.Struct<global::H3Game.ActivityTracker_SavedActivityLocalization>()); set => _f7.SetObject(Ptr, (nint)value); }
         public nint workOrderRewardQueue { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
         public nint levelRewardQueue { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
         public nint toastQueue { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
@@ -566,7 +566,7 @@ namespace H3Game
             nint __r = _m52.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _soundsLookup { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.FMOD.Studio.EventInstance, global::H3Game.Audio_PlayingSound?>? _soundsLookup { get => global::H3Lib.GameDictionary<global::H3Game.FMOD.Studio.EventInstance, global::H3Game.Audio_PlayingSound?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.FMOD.Studio.EventInstance>(), global::H3Lib.GameItem.Object(global::H3Game.Audio_PlayingSound.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Audio_PlayingSound?>? _deferredSounds { get => global::H3Lib.GameList<global::H3Game.Audio_PlayingSound?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Audio_PlayingSound.From)); set => _f1.SetObject(Ptr, (nint)value); }
         public int _activeEventCount { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.FMOD.Studio.Bus _busMaster { get => _f3.Get<global::H3Game.FMOD.Studio.Bus>(Ptr); set => _f3.Set(Ptr, value); }
@@ -575,7 +575,7 @@ namespace H3Game
         public global::H3Game.FMOD.Studio.VCA _vcaSoundEffects { get => _f6.Get<global::H3Game.FMOD.Studio.VCA>(Ptr); set => _f6.Set(Ptr, value); }
         public static nint CachedCallbackDelegate { get => _f7.GetStaticObject(); set => _f7.SetStaticObject(value); }
         public static nint CallbackQueue { get => _f8.GetStaticObject(); set => _f8.SetStaticObject(value); }
-        public static nint LoadedBanks { get => _f9.GetStaticObject(); set => _f9.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.FmodBankDef, global::H3Game.Audio_LoadedBankData?>? LoadedBanks { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.FmodBankDef, global::H3Game.Audio_LoadedBankData?>.From(_f9.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.FmodBankDef.From)!, global::H3Lib.GameItem.Object(global::H3Game.Audio_LoadedBankData.From)); set => _f9.SetStaticObject((nint)value); }
         public global::H3Game.UnityEngine.LayerMask _occlusionLayerMask { get => _f10.Get<global::H3Game.UnityEngine.LayerMask>(Ptr); set => _f10.Set(Ptr, value); }
         public global::H3Game.Audio_OcclusionCurves? _nearOcclusionCurves { get => global::H3Game.Audio_OcclusionCurves.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
         public global::H3Game.Audio_OcclusionCurves? _midOcclusionCurves { get => global::H3Game.Audio_OcclusionCurves.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
@@ -6828,17 +6828,17 @@ namespace H3Game
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint CompletedLessons
+        public global::H3Lib.GameSet<string?>? CompletedLessons
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<string?>.From(__r, global::H3Lib.GameItem.String);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m4.InvokeRaw(Ptr, __a);
             }
         }
@@ -8015,10 +8015,10 @@ namespace H3Game
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Lib.GameList<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
         }
-        public static void DisplayPoints(nint points, float radius, global::H3Lib.Unity.Color color)
+        public static void DisplayPoints(global::H3Lib.GameSet<global::H3Lib.Unity.Vector3>? points, float radius, global::H3Lib.Unity.Color color)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)(&radius);
             __a[2] = (nint)(&color);
             _m2.InvokeRaw(0, __a);
@@ -8149,39 +8149,39 @@ namespace H3Game
             __a[3] = (nint)(&color);
             _m32.InvokeRaw(0, __a);
         }
-        public static nint GeneratePointsFromPlane(global::H3Game.UnityEngine.Transform? planeTrans)
+        public static global::H3Lib.GameSet<global::H3Lib.Unity.Vector3>? GeneratePointsFromPlane(global::H3Game.UnityEngine.Transform? planeTrans)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)planeTrans;
             nint __r = _m34.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
         }
-        public static nint GenerateRandomPoints2D(int seed, float halfSquareSize, int numberOfPoints)
+        public static global::H3Lib.GameSet<global::H3Lib.Unity.Vector2>? GenerateRandomPoints2D(int seed, float halfSquareSize, int numberOfPoints)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&seed);
             __a[1] = (nint)(&halfSquareSize);
             __a[2] = (nint)(&numberOfPoints);
             nint __r = _m36.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Lib.Unity.Vector2>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector2>());
         }
-        public static nint GenerateRandomPoints3D(int seed, float halfCubeSize, int numberOfPoints)
+        public static global::H3Lib.GameSet<global::H3Lib.Unity.Vector3>? GenerateRandomPoints3D(int seed, float halfCubeSize, int numberOfPoints)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&seed);
             __a[1] = (nint)(&halfCubeSize);
             __a[2] = (nint)(&numberOfPoints);
             nint __r = _m38.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
         }
-        public static nint GenerateRandomPointsOnSphere(int seed, float radius, int numberOfPoints)
+        public static global::H3Lib.GameSet<global::H3Lib.Unity.Vector3>? GenerateRandomPointsOnSphere(int seed, float radius, int numberOfPoints)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&seed);
             __a[1] = (nint)(&radius);
             __a[2] = (nint)(&numberOfPoints);
             nint __r = _m40.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
         }
         public static void DebugDrawCircle(global::H3Lib.Unity.Vector3 center, float radius, global::H3Lib.Unity.Color color)
         {
@@ -9101,36 +9101,36 @@ namespace H3Game
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint SeenWorkOrdersRefs
+        public global::H3Lib.GameSet<string?>? SeenWorkOrdersRefs
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
-        public nint CompletedWorkOrdersRefs
+        public global::H3Lib.GameSet<string?>? CompletedWorkOrdersRefs
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
-        public nint UnlockedWorkOrdersRefs
+        public global::H3Lib.GameSet<string?>? UnlockedWorkOrdersRefs
         {
             get
             {
                 nint __r = _m6.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
-        public nint RunningWorkOrdersRefs
+        public global::H3Lib.GameSet<string?>? RunningWorkOrdersRefs
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
         public global::H3Lib.GameList<global::H3Game.WorkOrderManager_WorkOrderSaveData_TransientWorkOrderSaveData?>? TransientWorkOrdersProcTemplate
@@ -9141,44 +9141,44 @@ namespace H3Game
                 return global::H3Lib.GameList<global::H3Game.WorkOrderManager_WorkOrderSaveData_TransientWorkOrderSaveData?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.WorkOrderManager_WorkOrderSaveData_TransientWorkOrderSaveData.From));
             }
         }
-        public nint CompletedObjectives
+        public global::H3Lib.GameSet<string?>? CompletedObjectives
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
-        public nint UnlockedObjectives
+        public global::H3Lib.GameSet<string?>? UnlockedObjectives
         {
             get
             {
                 nint __r = _m14.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
-        public nint ObjectiveProgress
+        public global::H3Lib.GameDictionary<string, int>? ObjectiveProgress
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, int>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<int>());
             }
         }
-        public nint ObjectiveProgressTarget
+        public global::H3Lib.GameDictionary<string, int>? ObjectiveProgressTarget
         {
             get
             {
                 nint __r = _m18.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, int>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<int>());
             }
         }
-        public nint UnlockedWorkOrderGroups
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, int>? UnlockedWorkOrderGroups
         {
             get
             {
                 nint __r = _m20.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, int>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ExternalReference>(), global::H3Lib.GameItem.Value<int>());
             }
         }
     }
@@ -9707,7 +9707,7 @@ namespace H3Game.Footlong
         public nint onSosigSpawned { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Sosig?>? sosigs { get => global::H3Lib.GameList<global::H3Game.Footlong.Sosig?>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From)); set => _f12.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.AIManager_SosigSquad?>? squads { get => global::H3Lib.GameList<global::H3Game.Footlong.AIManager_SosigSquad?>.From(_f13.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.AIManager_SosigSquad.From)); set => _f13.SetObject(Ptr, (nint)value); }
-        public nint globalVoiceLineCooldowns { get => _f14.GetObject(Ptr); set => _f14.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.SosigVoiceLine, global::H3Game.Footlong.BoolTimer>? globalVoiceLineCooldowns { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.SosigVoiceLine, global::H3Game.Footlong.BoolTimer>.From(_f14.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigVoiceLine.From)!, global::H3Lib.GameItem.Value<global::H3Game.Footlong.BoolTimer>()); set => _f14.SetObject(Ptr, (nint)value); }
         public int squadTicker { get => _f15.Get<int>(Ptr); set => _f15.Set(Ptr, value); }
         /// <summary>The game methods of AIManager, for Hook.Install.</summary>
         public static new class Methods
@@ -10921,7 +10921,7 @@ namespace H3Game.Footlong
         {
             _m4.InvokeRaw(Ptr, null);
         }
-        public nint particles { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.AmbientParticlesDef, global::H3Game.Footlong.AmbientParticleManager_ParticleState?>? particles { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.AmbientParticlesDef, global::H3Game.Footlong.AmbientParticleManager_ParticleState?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.AmbientParticlesDef.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.AmbientParticleManager_ParticleState.From)); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of AmbientParticleManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -12066,7 +12066,7 @@ namespace H3Game.Footlong
         public int StorageGridSizeIncrease { get => _f5.Get<int>(Ptr); set => _f5.Set(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.Footlong.GrabPoint?>? NonAttachableGrabPoints { get => global::H3Lib.GameArray<global::H3Game.Footlong.GrabPoint?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.GrabPoint.From)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<global::H3Game.Footlong.GrabPoint?>? NonLaserGrabbable { get => global::H3Lib.GameArray<global::H3Game.Footlong.GrabPoint?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.GrabPoint.From)); set => _f7.SetObject(Ptr, (nint)value); }
-        public nint _ownColliders { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.Collider?>? _ownColliders { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.Collider?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Attachment_MountedState _mountState { get => _f9.Get<global::H3Game.Footlong.Attachment_MountedState>(Ptr); set => _f9.Set(Ptr, value); }
         public global::H3Game.Footlong.Attachment_HoveringMount _hovering { get => _f10.Get<global::H3Game.Footlong.Attachment_HoveringMount>(Ptr); set => _f10.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Attachment_FoundMount?>? _hoveringMounts { get => global::H3Lib.GameList<global::H3Game.Footlong.Attachment_FoundMount?>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Attachment_FoundMount.From)); set => _f11.SetObject(Ptr, (nint)value); }
@@ -17471,8 +17471,8 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.LayerMask _layermask { get => _f4.Get<global::H3Game.UnityEngine.LayerMask>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>? _sounds { get => global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.FMODUnity.EventReference>()); set => _f5.SetObject(Ptr, (nint)value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? _overlapBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f6.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f6.SetStaticObject((nint)value); }
-        public static nint _overlapRBs { get => _f7.GetStaticObject(); set => _f7.SetStaticObject(value); }
-        public static nint _overlapMachines { get => _f8.GetStaticObject(); set => _f8.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>? _overlapRBs { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>.From(_f7.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Rigidbody.From)); set => _f7.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameSet<nint>? _overlapMachines { get => global::H3Lib.GameSet<nint>.From(_f8.GetStaticObject(), global::H3Lib.GameItem.Pointer); set => _f8.SetStaticObject((nint)value); }
         /// <summary>The game methods of ChaffExplosion, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -19399,7 +19399,7 @@ namespace H3Game.Footlong
             nint __r = _m12.InvokeRaw(Ptr, null);
             return global::H3Lib.GameList<global::H3Lib.GameArray<global::H3Game.Footlong.VirtualRigidbody?>?>.From(__r, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<global::H3Game.Footlong.VirtualRigidbody?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VirtualRigidbody.From))));
         }
-        public nint Visited { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.GameObject?>? Visited { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.GameObject?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>? ToVisit { get => global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<nint>? Storages { get => global::H3Lib.GameList<nint>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Pointer); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Lib.GameList<global::H3Game.Footlong.VirtualRigidbody?>?>? _bodies { get => global::H3Lib.GameList<global::H3Lib.GameList<global::H3Game.Footlong.VirtualRigidbody?>?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.Footlong.VirtualRigidbody?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VirtualRigidbody.From)))); set => _f3.SetObject(Ptr, (nint)value); }
@@ -20931,7 +20931,7 @@ namespace H3Game.Footlong
         public global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>? _sounds { get => global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.FMODUnity.EventReference>()); set => _f7.SetObject(Ptr, (nint)value); }
         public static global::H3Game.UnityEngine.RaycastHit _hit { get => _f8.GetStatic<global::H3Game.UnityEngine.RaycastHit>(); set => _f8.SetStatic(value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? _overlapBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f9.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f9.SetStaticObject((nint)value); }
-        public static nint _sosigs { get => _f10.GetStaticObject(); set => _f10.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<global::H3Game.Footlong.Sosig?>? _sosigs { get => global::H3Lib.GameSet<global::H3Game.Footlong.Sosig?>.From(_f10.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From)); set => _f10.SetStaticObject((nint)value); }
         /// <summary>The game methods of CryoExplosion, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -25914,7 +25914,7 @@ namespace H3Game.Footlong
             }
         }
         public static global::H3Game.UnityEngine.Mesh? _cubeMesh { get => global::H3Game.UnityEngine.Mesh.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
-        public static nint _unlitColorMaterials { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<global::H3Lib.Unity.Color, global::H3Game.UnityEngine.Material?>? _unlitColorMaterials { get => global::H3Lib.GameDictionary<global::H3Lib.Unity.Color, global::H3Game.UnityEngine.Material?>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Color>(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From)); set => _f1.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.Mesh? _axisMesh { get => global::H3Game.UnityEngine.Mesh.From(_f2.GetStaticObject()); set => _f2.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.Material? _axisMaterial { get => global::H3Game.UnityEngine.Material.From(_f3.GetStaticObject()); set => _f3.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.RenderParams _axisRenderParams { get => _f4.GetStatic<global::H3Game.UnityEngine.RenderParams>(); set => _f4.SetStatic(value); }
@@ -28584,7 +28584,7 @@ namespace H3Game.Footlong
         public static int prop_PingFade { get => _f24.GetStatic<int>(); set => _f24.SetStatic(value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_MapMesh?>? meshes { get => global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_MapMesh?>.From(_f25.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityMap3D_MapMesh.From)); set => _f25.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_HallLayer?>? hallLayers { get => global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_HallLayer?>.From(_f26.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityMap3D_HallLayer.From)); set => _f26.SetObject(Ptr, (nint)value); }
-        public nint hallLayerLookup { get => _f27.GetObject(Ptr); set => _f27.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.Footlong.FacilityMap3D_HallLayer?>? hallLayerLookup { get => global::H3Lib.GameDictionary<int, global::H3Game.Footlong.FacilityMap3D_HallLayer?>.From(_f27.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityMap3D_HallLayer.From)); set => _f27.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_MapMeshHallChunk?>? hallChunks { get => global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_MapMeshHallChunk?>.From(_f28.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityMap3D_MapMeshHallChunk.From)); set => _f28.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_MapMeshRoom?>? rooms { get => global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_MapMeshRoom?>.From(_f29.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityMap3D_MapMeshRoom.From)); set => _f29.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Bounds mapBounds { get => _f30.Get<global::H3Game.UnityEngine.Bounds>(Ptr); set => _f30.Set(Ptr, value); }
@@ -28593,7 +28593,7 @@ namespace H3Game.Footlong
         public bool explorationDirty { get => _f33.Get<bool>(Ptr); set => _f33.Set(Ptr, value); }
         public bool updatingExploration { get => _f34.Get<bool>(Ptr); set => _f34.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_IconInstance?>? iconPool { get => global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_IconInstance?>.From(_f35.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityMap3D_IconInstance.From)); set => _f35.SetObject(Ptr, (nint)value); }
-        public nint iconMaterials { get => _f36.GetObject(Ptr); set => _f36.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.MapIconDef, global::H3Game.UnityEngine.Material?>? iconMaterials { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.MapIconDef, global::H3Game.UnityEngine.Material?>.From(_f36.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.MapIconDef.From)!, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From)); set => _f36.SetObject(Ptr, (nint)value); }
         public bool pinging { get => _f37.Get<bool>(Ptr); set => _f37.Set(Ptr, value); }
         public float pingTime { get => _f38.Get<float>(Ptr); set => _f38.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector3 pingPosition { get => _f39.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f39.Set(Ptr, value); }
@@ -28642,7 +28642,7 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("explorationFalloff")) : __f3;
         public global::H3Game.Footlong.PCG.GeneratedLevel_Layer? layer { get => global::H3Game.Footlong.PCG.GeneratedLevel_Layer.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_MapMeshHallChunk?>? chunks { get => global::H3Lib.GameList<global::H3Game.Footlong.FacilityMap3D_MapMeshHallChunk?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityMap3D_MapMeshHallChunk.From)); set => _f1.SetObject(Ptr, (nint)value); }
-        public nint chunkLookup { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Vector2Int, global::H3Game.Footlong.FacilityMap3D_MapMeshHallChunk?>? chunkLookup { get => global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Vector2Int, global::H3Game.Footlong.FacilityMap3D_MapMeshHallChunk?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Vector2Int>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityMap3D_MapMeshHallChunk.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public nint explorationFalloff { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
     }
 
@@ -32686,12 +32686,12 @@ namespace H3Game.Footlong
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint Flags
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, int>? Flags
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, int>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ExternalReference>(), global::H3Lib.GameItem.Value<int>());
             }
         }
     }
@@ -34004,7 +34004,7 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Content.DamageSource damageSource { get => _f8.Get<global::H3Game.Footlong.Content.DamageSource>(Ptr); set => _f8.Set(Ptr, value); }
         public global::H3Game.FMODUnity.EventReference sound { get => _f9.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f9.Set(Ptr, value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? overlapBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f10.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f10.SetStaticObject((nint)value); }
-        public static nint overlapRBs { get => _f11.GetStaticObject(); set => _f11.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>? overlapRBs { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>.From(_f11.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Rigidbody.From)); set => _f11.SetStaticObject((nint)value); }
         /// <summary>The game methods of ForceExplosion, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -36846,8 +36846,8 @@ namespace H3Game.Footlong
         public global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>? _soundsImplosion { get => global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.FMODUnity.EventReference>()); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Game.FMODUnity.EventReference _soundImplosionLoop { get => _f9.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f9.Set(Ptr, value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? _overlapBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f10.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f10.SetStaticObject((nint)value); }
-        public nint _RBs { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
-        public nint _sosigs { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>? _RBs { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Rigidbody.From)); set => _f11.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.Sosig?>? _sosigs { get => global::H3Lib.GameSet<global::H3Game.Footlong.Sosig?>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From)); set => _f12.SetObject(Ptr, (nint)value); }
         public bool _exploded { get => _f13.Get<bool>(Ptr); set => _f13.Set(Ptr, value); }
         public bool _imploded { get => _f14.Get<bool>(Ptr); set => _f14.Set(Ptr, value); }
         public double _implosionStartTime { get => _f15.Get<double>(Ptr); set => _f15.Set(Ptr, value); }
@@ -40654,7 +40654,7 @@ namespace H3Game.Footlong
             _m12.InvokeRaw(Ptr, null);
         }
         public global::H3Game.HapticsClipsSO? hapticsClipsSO { get => global::H3Game.HapticsClipsSO.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public nint clipDictionary { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, nint>? clipDictionary { get => global::H3Lib.GameDictionary<string, nint>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Pointer); set => _f1.SetObject(Ptr, (nint)value); }
         public nint player { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public bool supported { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>The game methods of Haptic, for Hook.Install.</summary>
@@ -46331,7 +46331,7 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.MenuLinkedObjectController? linkedObjectController { get => global::H3Game.Footlong.MenuLinkedObjectController.From(_f35.GetObject(Ptr)); set => _f35.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.BoolTimer doNotDrop { get => _f36.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f36.Set(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer doNotGrab { get => _f37.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f37.Set(Ptr, value); }
-        public nint holdingItemDefs { get => _f38.GetObject(Ptr); set => _f38.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>? holdingItemDefs { get => global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>.From(_f38.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f38.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Interactable? oldHoveringInteractable { get => global::H3Game.Footlong.Interactable.From(_f39.GetObject(Ptr)); set => _f39.SetObject(Ptr, (nint)value); }
         public nint distanceGrabHovering { get => _f40.GetObject(Ptr); set => _f40.SetObject(Ptr, value); }
         public global::H3Game.Footlong.GrabPoint? oldHoveringGrabPoint { get => global::H3Game.Footlong.GrabPoint.From(_f41.GetObject(Ptr)); set => _f41.SetObject(Ptr, (nint)value); }
@@ -55643,10 +55643,10 @@ namespace H3Game.Footlong
         {
             _m234.InvokeRaw(Ptr, null);
         }
-        public static void RecursivelyFindAffixedMagazines(nint set, global::H3Game.Footlong.Magazine? magazine)
+        public static void RecursivelyFindAffixedMagazines(global::H3Lib.GameSet<global::H3Game.Footlong.Magazine?>? set, global::H3Game.Footlong.Magazine? magazine)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = set;
+            __a[0] = (nint)set;
             __a[1] = (nint)magazine;
             _m236.InvokeRaw(0, __a);
         }
@@ -55792,14 +55792,14 @@ namespace H3Game.Footlong
         public float _curInsertedMomentOfInertia { get => _f78.Get<float>(Ptr); set => _f78.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Magazine?>? _compoundAffixments { get => global::H3Lib.GameList<global::H3Game.Footlong.Magazine?>.From(_f79.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Magazine.From)); set => _f79.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Magazine_CompoundMagazineGroup? Parent { get => global::H3Game.Footlong.Magazine_CompoundMagazineGroup.From(_f80.GetObject(Ptr)); set => _f80.SetObject(Ptr, (nint)value); }
-        public nint PalmingComponents { get => _f81.GetObject(Ptr); set => _f81.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.MagazinePalming?>? PalmingComponents { get => global::H3Lib.GameSet<global::H3Game.Footlong.MagazinePalming?>.From(_f81.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MagazinePalming.From)); set => _f81.SetObject(Ptr, (nint)value); }
         public bool playRoundInsertSoundOnInsert { get => _f82.Get<bool>(Ptr); set => _f82.Set(Ptr, value); }
         public bool buttonRemoveInputLocked { get => _f83.Get<bool>(Ptr); set => _f83.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Pose round0ExtractPoseOffset { get => _f84.Get<global::H3Game.UnityEngine.Pose>(Ptr); set => _f84.Set(Ptr, value); }
         public global::H3Game.Footlong.Magazine_ButtonRemoveState buttonRemoveState { get => _f85.Get<global::H3Game.Footlong.Magazine_ButtonRemoveState>(Ptr); set => _f85.Set(Ptr, value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? storageOverlapBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f86.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f86.SetStaticObject((nint)value); }
         public global::H3Game.Footlong.Magazine_RoundInterpolationState roundInterpolationState { get => _f87.Get<global::H3Game.Footlong.Magazine_RoundInterpolationState>(Ptr); set => _f87.Set(Ptr, value); }
-        public nint magReleaseInteractionIDsHashset { get => _f88.GetObject(Ptr); set => _f88.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<string?>? magReleaseInteractionIDsHashset { get => global::H3Lib.GameSet<string?>.From(_f88.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f88.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of Magazine, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -56183,7 +56183,7 @@ namespace H3Game.Footlong
         }
         public global::H3Lib.GameList<global::H3Game.Footlong.Magazine?>? Magazines { get => global::H3Lib.GameList<global::H3Game.Footlong.Magazine?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Magazine.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.CompoundMagazine?>? CompoundMagazineComponents { get => global::H3Lib.GameList<global::H3Game.Footlong.CompoundMagazine?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.CompoundMagazine.From)); set => _f1.SetObject(Ptr, (nint)value); }
-        public nint MagazineTransforms { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Transform, int>? MagazineTransforms { get => global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Transform, int>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Transform.From)!, global::H3Lib.GameItem.Value<int>()); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Transform? _referenceTransform { get => global::H3Game.UnityEngine.Transform.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Lib.Unity.Vector3 _centerOfMassOffset { get => _f4.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f4.Set(Ptr, value); }
         public float _summedBaseMassGrams { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
@@ -57512,14 +57512,14 @@ namespace H3Game.Footlong
         {
             _m22.InvokeRaw(Ptr, null);
         }
-        public bool CheckForPalmableMagazine(nint foundPalmable, global::H3Game.Footlong.InteractionHand? hand, int grabIndex, ref int foundPrimaryPalmingIndex, ref global::H3Game.Footlong.MagazinePalming? foundSecondaryPalming, ref int foundSecondaryPalmingIndex, ref bool foundSecondaryIsReversed)
+        public bool CheckForPalmableMagazine(global::H3Lib.GameSet<global::H3Game.Footlong.MagazinePalming?>? foundPalmable, global::H3Game.Footlong.InteractionHand? hand, int grabIndex, ref int foundPrimaryPalmingIndex, ref global::H3Game.Footlong.MagazinePalming? foundSecondaryPalming, ref int foundSecondaryPalmingIndex, ref bool foundSecondaryIsReversed)
         {
             fixed (int* __p3 = &foundPrimaryPalmingIndex)
             fixed (int* __p5 = &foundSecondaryPalmingIndex)
             fixed (bool* __p6 = &foundSecondaryIsReversed)
             {
                 nint* __a = stackalloc nint[7];
-                __a[0] = foundPalmable;
+                __a[0] = (nint)foundPalmable;
                 __a[1] = (nint)hand;
                 __a[2] = (nint)(&grabIndex);
                 __a[3] = (nint)__p3;
@@ -58355,7 +58355,7 @@ namespace H3Game.Footlong
         {
             _m0.InvokeRaw(Ptr, null);
         }
-        public nint MagazinePalmingComponents { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.MagazinePalming?>? MagazinePalmingComponents { get => global::H3Lib.GameSet<global::H3Game.Footlong.MagazinePalming?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MagazinePalming.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public bool MarkedForDestroy { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public bool Destroyed { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         /// <summary>The game methods of MagazinePalmingRoot, for Hook.Install.</summary>
@@ -59913,7 +59913,7 @@ namespace H3Game.Footlong
         public global::H3Lib.GameList<global::H3Game.Footlong.MagazineReleaseTrigger?>? magReleaseTriggers { get => global::H3Lib.GameList<global::H3Game.Footlong.MagazineReleaseTrigger?>.From(_f67.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MagazineReleaseTrigger.From)); set => _f67.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.MagazineWellCollisionSensor? collisionSensor { get => global::H3Game.Footlong.MagazineWellCollisionSensor.From(_f68.GetObject(Ptr)); set => _f68.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.MagazineWellTrigger?>? triggers { get => global::H3Lib.GameList<global::H3Game.Footlong.MagazineWellTrigger?>.From(_f69.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MagazineWellTrigger.From)); set => _f69.SetObject(Ptr, (nint)value); }
-        public nint magazineReleaseInteractionDict { get => _f70.GetObject(Ptr); set => _f70.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, int>? magazineReleaseInteractionDict { get => global::H3Lib.GameDictionary<string, int>.From(_f70.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<int>()); set => _f70.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of MagazineWell, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -61099,7 +61099,7 @@ namespace H3Game.Footlong
         }
         public string TreeID { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.UnityEngine.LayerMask GrabbableColliderLayers { get => _f1.Get<global::H3Game.UnityEngine.LayerMask>(Ptr); set => _f1.Set(Ptr, value); }
-        public static nint Trees { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<string, global::H3Lib.GameList<global::H3Game.Footlong.MeatmasTree?>?>? Trees { get => global::H3Lib.GameDictionary<string, global::H3Lib.GameList<global::H3Game.Footlong.MeatmasTree?>?>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.Footlong.MeatmasTree?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.MeatmasTree.From)))); set => _f2.SetStaticObject((nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.MeatmasTree_OrnamentProxy?>? _attachedOrnaments { get => global::H3Lib.GameList<global::H3Game.Footlong.MeatmasTree_OrnamentProxy?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MeatmasTree_OrnamentProxy.From)); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VirtualRigidbody? _vrb { get => global::H3Game.Footlong.VirtualRigidbody.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Interactable? _interactable { get => global::H3Game.Footlong.Interactable.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
@@ -64353,9 +64353,9 @@ namespace H3Game.Footlong
         }
         public global::H3Game.UnityEngine.Light? light { get => global::H3Game.UnityEngine.Light.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.BoolTimer muzzleConfetti { get => _f1.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f1.Set(Ptr, value); }
-        public nint pool { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint simplePool { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint simplePoolConfetti { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.MuzzleVFXProfile, global::H3Lib.GameArray<global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>?>?>? pool { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.MuzzleVFXProfile, global::H3Lib.GameArray<global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>?>?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.MuzzleVFXProfile.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>?>.From(__p, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)))))); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.MuzzleFlashSimpleProfile, global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>?>? simplePool { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.MuzzleFlashSimpleProfile, global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MuzzleFlashSimpleProfile.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)))); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.MuzzleFlashSimpleProfile, global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>?>? simplePoolConfetti { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.MuzzleFlashSimpleProfile, global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MuzzleFlashSimpleProfile.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)))); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.MuzzleFlashManager_LightFlash>? lightFlashes { get => global::H3Lib.GameList<global::H3Game.Footlong.MuzzleFlashManager_LightFlash>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.MuzzleFlashManager_LightFlash>()); set => _f5.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of MuzzleFlashManager, for Hook.Install.</summary>
         public static new class Methods
@@ -65342,7 +65342,7 @@ namespace H3Game.Footlong
         }
         public static global::H3Lib.GameList<global::H3Game.Footlong.ObjectImpacts_QueuedImpactEvent>? QueuedImpactEvents { get => global::H3Lib.GameList<global::H3Game.Footlong.ObjectImpacts_QueuedImpactEvent>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.Footlong.ObjectImpacts_QueuedImpactEvent>()); set => _f0.SetStaticObject((nint)value); }
         public static nint DeduplicationIndex { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
-        public static nint IgnoredColliders { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Collider, global::H3Game.Footlong.ObjectImpacts_IgnoredColliderData?>? IgnoredColliders { get => global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Collider, global::H3Game.Footlong.ObjectImpacts_IgnoredColliderData?>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.ObjectImpacts_IgnoredColliderData.From)); set => _f2.SetStaticObject((nint)value); }
         /// <summary>The game methods of ObjectImpacts, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -65779,7 +65779,8 @@ namespace H3Game.Footlong
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "OnlineServices").Nested("CloudScriptResult").Nested("Response").Nested("Data"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint response;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __response;
+        public global::H3Lib.GameDictionary<string, nint>? response { get => global::H3Lib.GameDictionary<string, nint>.From(__response, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Pointer); set => __response = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public bool success;
         [global::System.Runtime.InteropServices.FieldOffset(16)] public nint __reasonCode;
         public string? reasonCode { get => global::H3Lib.Il2Cpp.ToManaged(__reasonCode); set => __reasonCode = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
@@ -68188,20 +68189,20 @@ namespace H3Game.Footlong
                 _m26.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Levels
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, global::H3Game.Footlong.PlayStatsFacilityLevel?>? Levels
         {
             get
             {
                 nint __r = _m28.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, global::H3Game.Footlong.PlayStatsFacilityLevel?>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ExternalReference>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PlayStatsFacilityLevel.From));
             }
         }
-        public nint Biomes
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, global::H3Game.Footlong.PlayStatsFacilityBiome?>? Biomes
         {
             get
             {
                 nint __r = _m30.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, global::H3Game.Footlong.PlayStatsFacilityBiome?>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ExternalReference>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PlayStatsFacilityBiome.From));
             }
         }
     }
@@ -68517,20 +68518,20 @@ namespace H3Game.Footlong
                 _m4.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Kills
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, int>? Kills
         {
             get
             {
                 nint __r = _m6.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, int>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ExternalReference>(), global::H3Lib.GameItem.Value<int>());
             }
         }
-        public nint GameModes
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, global::H3Game.Footlong.PlayStatsGameMode?>? GameModes
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, global::H3Game.Footlong.PlayStatsGameMode?>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ExternalReference>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PlayStatsGameMode.From));
             }
         }
         public int ShotsFired
@@ -69854,7 +69855,7 @@ namespace H3Game.Footlong
         public float _heldWeightGrams { get => _f61.Get<float>(Ptr); set => _f61.Set(Ptr, value); }
         public float _storedWeightGrams { get => _f62.Get<float>(Ptr); set => _f62.Set(Ptr, value); }
         public global::H3Game.Footlong.CarryWeightsSO_WeightClass _currentWeightClass { get => _f63.Get<global::H3Game.Footlong.CarryWeightsSO_WeightClass>(Ptr); set => _f63.Set(Ptr, value); }
-        public nint _subhitboxArmor { get => _f64.GetObject(Ptr); set => _f64.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemWearableDef_PlayerSubHitbox, global::H3Game.Footlong.Content.PlayerArmorDef?>? _subhitboxArmor { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemWearableDef_PlayerSubHitbox, global::H3Game.Footlong.Content.PlayerArmorDef?>.From(_f64.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.ItemWearableDef_PlayerSubHitbox>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.PlayerArmorDef.From)); set => _f64.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.BoolTimer lenientFallDamageCooldownTimer { get => _f65.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f65.Set(Ptr, value); }
         public global::H3Game.Footlong.PauseMenu? PauseMenu { get => global::H3Game.Footlong.PauseMenu.From(_f66.GetObject(Ptr)); set => _f66.SetObject(Ptr, (nint)value); }
         public bool resetTrackerOnStart { get => _f67.Get<bool>(Ptr); set => _f67.Set(Ptr, value); }
@@ -73086,7 +73087,7 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.UI.RawImage? overview { get => global::H3Game.UnityEngine.UI.RawImage.From(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, (nint)value); }
         public int overviewResolution { get => _f11.Get<int>(Ptr); set => _f11.Set(Ptr, value); }
         public global::H3Game.UnityEngine.RenderTexture? overviewRT { get => global::H3Game.UnityEngine.RenderTexture.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
-        public nint graphicPool { get => _f13.GetObject(Ptr); set => _f13.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.UnityEngine.GameObject, global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>?>? graphicPool { get => global::H3Lib.GameDictionary<global::H3Game.UnityEngine.GameObject, global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>?>.From(_f13.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Graphic.From)))); set => _f13.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of ProcGenLoadingUI, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -76268,18 +76269,17 @@ namespace H3Game.Footlong
         {
             _m42.InvokeRaw(Ptr, null);
         }
-        public void RecursiveFindFirearms(global::H3Game.Footlong.VirtualRigidbody? toCheck, ref nint checkedVRBs, ref global::H3Lib.GameList<global::H3Game.Footlong.FirearmBase?>? firearms)
+        public void RecursiveFindFirearms(global::H3Game.Footlong.VirtualRigidbody? toCheck, ref global::H3Lib.GameSet<global::H3Game.Footlong.VirtualRigidbody?>? checkedVRBs, ref global::H3Lib.GameList<global::H3Game.Footlong.FirearmBase?>? firearms)
         {
-            fixed (nint* __p1 = &checkedVRBs)
-            {
-                nint* __a = stackalloc nint[3];
-                __a[0] = (nint)toCheck;
-                __a[1] = (nint)__p1;
-                nint __v2 = (nint)firearms;
-                __a[2] = (nint)(&__v2);
-                _m44.InvokeRaw(Ptr, __a);
-                firearms = global::H3Lib.GameList<global::H3Game.Footlong.FirearmBase?>.From(__v2, global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmBase.From));
-            }
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)toCheck;
+            nint __v1 = (nint)checkedVRBs;
+            __a[1] = (nint)(&__v1);
+            nint __v2 = (nint)firearms;
+            __a[2] = (nint)(&__v2);
+            _m44.InvokeRaw(Ptr, __a);
+            checkedVRBs = global::H3Lib.GameSet<global::H3Game.Footlong.VirtualRigidbody?>.From(__v1, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VirtualRigidbody.From));
+            firearms = global::H3Lib.GameList<global::H3Game.Footlong.FirearmBase?>.From(__v2, global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmBase.From));
         }
         public global::H3Game.Footlong.VirtualRigidbody? _virtualRigidbody { get => global::H3Game.Footlong.VirtualRigidbody.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.MeshRenderer? _lensRenderer { get => global::H3Game.UnityEngine.MeshRenderer.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
@@ -78039,7 +78039,7 @@ namespace H3Game.Footlong
         public float ejectorPosNrm { get => _f59.Get<float>(Ptr); set => _f59.Set(Ptr, value); }
         public float releaseLatchPosNrm { get => _f60.Get<float>(Ptr); set => _f60.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.RevolverEjectorTrigger?>? externalEjectorTriggers { get => global::H3Lib.GameList<global::H3Game.Footlong.RevolverEjectorTrigger?>.From(_f61.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.RevolverEjectorTrigger.From)); set => _f61.SetObject(Ptr, (nint)value); }
-        public nint speedloaderSockets { get => _f62.GetObject(Ptr); set => _f62.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.RevolverSpeedloaderSocket?>? speedloaderSockets { get => global::H3Lib.GameSet<global::H3Game.Footlong.RevolverSpeedloaderSocket?>.From(_f62.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.RevolverSpeedloaderSocket.From)); set => _f62.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Round?>? ejectedRoundsBuffer { get => global::H3Lib.GameList<global::H3Game.Footlong.Round?>.From(_f63.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Round.From)); set => _f63.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of Revolver_RevolverCylinder, for Hook.Install.</summary>
         public static class Methods
@@ -79307,8 +79307,8 @@ namespace H3Game.Footlong
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.Footlong.Revolver? _revolver { get => global::H3Game.Footlong.Revolver.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public nint _hoveringSpeedloaderColliders { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _hoveringSpeedloaders { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.Collider?>? _hoveringSpeedloaderColliders { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.Collider?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.RevolverSpeedloader?>? _hoveringSpeedloaders { get => global::H3Lib.GameSet<global::H3Game.Footlong.RevolverSpeedloader?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.RevolverSpeedloader.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.RevolverSpeedloader? _insertedSpeedloader { get => global::H3Game.Footlong.RevolverSpeedloader.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of RevolverSpeedloaderSocket, for Hook.Install.</summary>
         public static new class Methods
@@ -81036,7 +81036,7 @@ namespace H3Game.Footlong
             __a[1] = (nint)(&mode);
             _m4.InvokeRaw(0, __a);
         }
-        public static nint Cache { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemRoundDef, global::H3Game.Footlong.RoundModelCache_CachedRoundModels?>? Cache { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemRoundDef, global::H3Game.Footlong.RoundModelCache_CachedRoundModels?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemRoundDef.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.RoundModelCache_CachedRoundModels.From)); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of RoundModelCache, for Hook.Install.</summary>
         public static class Methods
         {
@@ -81783,12 +81783,12 @@ namespace H3Game.Footlong
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Payload
+        public global::H3Lib.GameDictionary<string, nint>? Payload
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, nint>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Pointer);
             }
         }
         public global::H3Game.Footlong.SavedActivityType Type
@@ -81928,12 +81928,12 @@ namespace H3Game.Footlong
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint ScannedScannables
+        public global::H3Lib.GameSet<global::H3Game.Footlong.Content.ExternalReference>? ScannedScannables
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<global::H3Game.Footlong.Content.ExternalReference>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ExternalReference>());
             }
         }
     }
@@ -83467,18 +83467,17 @@ namespace H3Game.Footlong
         {
             _m116.InvokeRaw(Ptr, null);
         }
-        public void RecursiveFindFirearms(global::H3Game.Footlong.VirtualRigidbody? toCheck, ref nint checkedVRBs, ref global::H3Lib.GameList<global::H3Game.Footlong.FirearmBase?>? firearms)
+        public void RecursiveFindFirearms(global::H3Game.Footlong.VirtualRigidbody? toCheck, ref global::H3Lib.GameSet<global::H3Game.Footlong.VirtualRigidbody?>? checkedVRBs, ref global::H3Lib.GameList<global::H3Game.Footlong.FirearmBase?>? firearms)
         {
-            fixed (nint* __p1 = &checkedVRBs)
-            {
-                nint* __a = stackalloc nint[3];
-                __a[0] = (nint)toCheck;
-                __a[1] = (nint)__p1;
-                nint __v2 = (nint)firearms;
-                __a[2] = (nint)(&__v2);
-                _m118.InvokeRaw(Ptr, __a);
-                firearms = global::H3Lib.GameList<global::H3Game.Footlong.FirearmBase?>.From(__v2, global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmBase.From));
-            }
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)toCheck;
+            nint __v1 = (nint)checkedVRBs;
+            __a[1] = (nint)(&__v1);
+            nint __v2 = (nint)firearms;
+            __a[2] = (nint)(&__v2);
+            _m118.InvokeRaw(Ptr, __a);
+            checkedVRBs = global::H3Lib.GameSet<global::H3Game.Footlong.VirtualRigidbody?>.From(__v1, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VirtualRigidbody.From));
+            firearms = global::H3Lib.GameList<global::H3Game.Footlong.FirearmBase?>.From(__v2, global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmBase.From));
         }
         public float UnitToDegreeFactor()
         {
@@ -85514,7 +85513,7 @@ namespace H3Game.Footlong
         public float lastAlertStartTime { get => _f18.Get<float>(Ptr); set => _f18.Set(Ptr, value); }
         public float lastAlertEndTime { get => _f19.Get<float>(Ptr); set => _f19.Set(Ptr, value); }
         public global::H3Game.Footlong.MusicController_Envelope? _intensityEnvelope { get => global::H3Game.Footlong.MusicController_Envelope.From(_f20.GetObject(Ptr)); set => _f20.SetObject(Ptr, (nint)value); }
-        public nint responders { get => _f21.GetObject(Ptr); set => _f21.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.SosigExtruder, global::H3Game.Footlong.SecuritySystem_RespondingSosig?>? responders { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.SosigExtruder, global::H3Game.Footlong.SecuritySystem_RespondingSosig?>.From(_f21.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigExtruder.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.SecuritySystem_RespondingSosig.From)); set => _f21.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of SecuritySystem, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -85908,8 +85907,8 @@ namespace H3Game.Footlong
         public global::H3Lib.GameArray<global::H3Game.Footlong.FirearmModules.InternalMagazine?>? internalMagazines { get => global::H3Lib.GameArray<global::H3Game.Footlong.FirearmModules.InternalMagazine?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmModules.InternalMagazine.From)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.FirearmModules.FireControlGroup? fireControlGroup { get => global::H3Game.Footlong.FirearmModules.FireControlGroup.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public float timescale { get => _f6.Get<float>(Ptr); set => _f6.Set(Ptr, value); }
-        public nint barrelIndexBoltBreechDict { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint barrelBoltBreechDict { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.Footlong.SelfLoadingFirearm_BoltBreech>? barrelIndexBoltBreechDict { get => global::H3Lib.GameDictionary<int, global::H3Game.Footlong.SelfLoadingFirearm_BoltBreech>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Value<global::H3Game.Footlong.SelfLoadingFirearm_BoltBreech>()); set => _f7.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.FirearmModules.Barrel, global::H3Game.Footlong.SelfLoadingFirearm_BoltBreech>? barrelBoltBreechDict { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.FirearmModules.Barrel, global::H3Game.Footlong.SelfLoadingFirearm_BoltBreech>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmModules.Barrel.From)!, global::H3Lib.GameItem.Value<global::H3Game.Footlong.SelfLoadingFirearm_BoltBreech>()); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<global::H3Game.Footlong.ILoadable_LoadableRoundHolder>? _loadableRoundHolders { get => global::H3Lib.GameArray<global::H3Game.Footlong.ILoadable_LoadableRoundHolder>.From(_f9.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.Footlong.ILoadable_LoadableRoundHolder>()); set => _f9.SetObject(Ptr, (nint)value); }
         public nint AfterUpdate { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
         /// <summary>The game methods of SelfLoadingFirearm, for Hook.Install.</summary>
@@ -86203,7 +86202,7 @@ namespace H3Game.Footlong
             return global::H3Game.SettingsSO_Setting.From(__r);
         }
         public global::H3Game.SettingsSO? settingsSO { get => global::H3Game.SettingsSO.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public nint settings { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Game.SettingsSO_Setting?>? settings { get => global::H3Lib.GameDictionary<string, global::H3Game.SettingsSO_Setting?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.SettingsSO_Setting.From)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.SettingsSO_SettingsCategory?>? settingsCatogories { get => global::H3Lib.GameList<global::H3Game.SettingsSO_SettingsCategory?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.SettingsSO_SettingsCategory.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public nint OnSettingsChanged { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         public global::H3Game.Footlong.Settings_SettingsSaveData? _saveData { get => global::H3Game.Footlong.Settings_SettingsSaveData.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
@@ -86248,12 +86247,12 @@ namespace H3Game.Footlong
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint Settings
+        public global::H3Lib.GameDictionary<string, nint>? Settings
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, nint>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Pointer);
             }
         }
     }
@@ -87674,7 +87673,7 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Content.ItemDef? fallbackAmmo { get => global::H3Game.Footlong.Content.ItemDef.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.FMODUnity.EventReference spawnSound { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
         public static nint rounds { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
-        public static nint roundLookup { get => _f4.GetStaticObject(); set => _f4.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemFirearmDef, global::H3Game.Footlong.Content.ItemDef?>? roundLookup { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemFirearmDef, global::H3Game.Footlong.Content.ItemDef?>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemFirearmDef.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f4.SetStaticObject((nint)value); }
         /// <summary>The game methods of SmartAmmoSpawner, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -89273,7 +89272,7 @@ namespace H3Game.Footlong
         public int maxSosigsAtOnce { get => _f3.Get<int>(Ptr); set => _f3.Set(Ptr, value); }
         public float repeatDistractTime { get => _f4.Get<float>(Ptr); set => _f4.Set(Ptr, value); }
         public float distractProbability { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
-        public nint recentlyDistractedSosigs { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Sosig, float>? recentlyDistractedSosigs { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Sosig, float>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From)!, global::H3Lib.GameItem.Value<float>()); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Sosig?>? inRangeSosigs { get => global::H3Lib.GameList<global::H3Game.Footlong.Sosig?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Sosig?>? distractedSosigs { get => global::H3Lib.GameList<global::H3Game.Footlong.Sosig?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From)); set => _f8.SetObject(Ptr, (nint)value); }
         public int sosigTicker { get => _f9.Get<int>(Ptr); set => _f9.Set(Ptr, value); }
@@ -92527,10 +92526,10 @@ namespace H3Game.Footlong
             __a[1] = (nint)(&value);
             _m2.InvokeRaw(Ptr, __a);
         }
-        public void SetFlags(nint flagDict)
+        public void SetFlags(global::H3Lib.GameDictionary<string, bool>? flagDict)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = flagDict;
+            __a[0] = (nint)flagDict;
             _m4.InvokeRaw(Ptr, __a);
         }
         public bool ShouldShowNotification()
@@ -93162,7 +93161,7 @@ namespace H3Game.Footlong
         public float sqrDist { get => _f17.Get<float>(Ptr); set => _f17.Set(Ptr, value); }
         public bool interacting { get => _f18.Get<bool>(Ptr); set => _f18.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.SosigNPCConversation?>? runtimeConversations { get => global::H3Lib.GameList<global::H3Game.Footlong.SosigNPCConversation?>.From(_f19.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigNPCConversation.From)); set => _f19.SetObject(Ptr, (nint)value); }
-        public nint flags { get => _f20.GetObject(Ptr); set => _f20.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, bool>? flags { get => global::H3Lib.GameDictionary<string, bool>.From(_f20.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<bool>()); set => _f20.SetObject(Ptr, (nint)value); }
         public nint updateFlags { get => _f21.GetObject(Ptr); set => _f21.SetObject(Ptr, value); }
         public global::H3Game.UnityEngine.GameObject? notification { get => global::H3Game.UnityEngine.GameObject.From(_f22.GetObject(Ptr)); set => _f22.SetObject(Ptr, (nint)value); }
         public bool pendingNotification { get => _f23.Get<bool>(Ptr); set => _f23.Set(Ptr, value); }
@@ -98775,7 +98774,7 @@ namespace H3Game.Footlong
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint storeStates { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, global::H3Game.Footlong.Store_SavedState?>? storeStates { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ExternalReference, global::H3Game.Footlong.Store_SavedState?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ExternalReference>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Store_SavedState.From)); set => _f0.SetObject(Ptr, (nint)value); }
     }
 
     // Footlong.StoreShelf (Footlong.dll)
@@ -100112,7 +100111,7 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.FirearmModules.CyclicBolt? _cyclicBolt { get => global::H3Game.Footlong.FirearmModules.CyclicBolt.From(_f35.GetObject(Ptr)); set => _f35.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.StripperClipSocket_CyclicBoltBlock? _cyclicBoltEvent { get => global::H3Game.Footlong.StripperClipSocket_CyclicBoltBlock.From(_f36.GetObject(Ptr)); set => _f36.SetObject(Ptr, (nint)value); }
         public bool _canPlaySeatSound { get => _f37.Get<bool>(Ptr); set => _f37.Set(Ptr, value); }
-        public nint _triggers { get => _f38.GetObject(Ptr); set => _f38.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.StripperClipSocketTrigger?>? _triggers { get => global::H3Lib.GameSet<global::H3Game.Footlong.StripperClipSocketTrigger?>.From(_f38.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.StripperClipSocketTrigger.From)); set => _f38.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of StripperClipSocket, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -100344,7 +100343,7 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.LayerMask _layermaskSosig { get => _f4.Get<global::H3Game.UnityEngine.LayerMask>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>? _sounds { get => global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.FMODUnity.EventReference>()); set => _f5.SetObject(Ptr, (nint)value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? _overlapBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f6.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f6.SetStaticObject((nint)value); }
-        public static nint _sosigs { get => _f7.GetStaticObject(); set => _f7.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<global::H3Game.Footlong.Sosig?>? _sosigs { get => global::H3Lib.GameSet<global::H3Game.Footlong.Sosig?>.From(_f7.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From)); set => _f7.SetStaticObject((nint)value); }
         /// <summary>The game methods of StunExplosion, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -102407,7 +102406,7 @@ namespace H3Game.Footlong
         public float originalMass { get => _f45.Get<float>(Ptr); set => _f45.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector3 appliedCharacterVelocity { get => _f46.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f46.Set(Ptr, value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? storageHoverBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f47.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f47.SetStaticObject((nint)value); }
-        public nint _colliderImpactSoundIndex { get => _f48.GetObject(Ptr); set => _f48.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Collider, int>? _colliderImpactSoundIndex { get => global::H3Lib.GameDictionary<global::H3Game.UnityEngine.Collider, int>.From(_f48.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)!, global::H3Lib.GameItem.Value<int>()); set => _f48.SetObject(Ptr, (nint)value); }
         public float _lastImpactSound { get => _f49.Get<float>(Ptr); set => _f49.Set(Ptr, value); }
         public global::H3Game.Footlong.IAudioImpactController_ObjectImpactedDelegate? ObjectImpacted { get => global::H3Game.Footlong.IAudioImpactController_ObjectImpactedDelegate.From(_f50.GetObject(Ptr)); set => _f50.SetObject(Ptr, (nint)value); }
         public bool canDistantGrabWhileKinematic { get => _f51.Get<bool>(Ptr); set => _f51.Set(Ptr, value); }
@@ -103623,7 +103622,7 @@ namespace H3Game.Footlong
         public float spawnFlash { get => _f50.Get<float>(Ptr); set => _f50.Set(Ptr, value); }
         public float fillFlash { get => _f51.Get<float>(Ptr); set => _f51.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Transform? fillParticleFollow { get => global::H3Game.UnityEngine.Transform.From(_f52.GetObject(Ptr)); set => _f52.SetObject(Ptr, (nint)value); }
-        public nint updatedRBs { get => _f53.GetObject(Ptr); set => _f53.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>? updatedRBs { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>.From(_f53.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Rigidbody.From)); set => _f53.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of TippyTerminal, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -104212,8 +104211,8 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.GrabPoint? source { get => global::H3Game.Footlong.GrabPoint.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.GrabPoint? destination { get => global::H3Game.Footlong.GrabPoint.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<global::H3Game.Footlong.TransferGrabPoseBlending_PoseSet>? poseSets { get => global::H3Lib.GameArray<global::H3Game.Footlong.TransferGrabPoseBlending_PoseSet>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.Footlong.TransferGrabPoseBlending_PoseSet>()); set => _f2.SetObject(Ptr, (nint)value); }
-        public nint poseValueSet { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint checkedPoses { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, float>? poseValueSet { get => global::H3Lib.GameDictionary<string, float>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<float>()); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<string?>? checkedPoses { get => global::H3Lib.GameSet<string?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f4.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of TransferGrabPoseBlending, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -105996,7 +105995,7 @@ namespace H3Game.Footlong
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.Transform?>? _senseVolumes { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Transform?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Transform.From)); set => _f1.SetObject(Ptr, (nint)value); }
         public bool _senseStorageContents { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? _overlapBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f3.SetObject(Ptr, (nint)value); }
-        public nint _objectsToCheck { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.GameObject?>? _objectsToCheck { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.GameObject?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.CompoundBodyUtility_ConnectedBodies? _connectedBodies { get => global::H3Game.Footlong.CompoundBodyUtility_ConnectedBodies.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Rigidbody? _sensorBody { get => global::H3Game.UnityEngine.Rigidbody.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public float _timer { get => _f7.Get<float>(Ptr); set => _f7.Set(Ptr, value); }
@@ -107735,8 +107734,8 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.LayerMask _layermask { get => _f4.Get<global::H3Game.UnityEngine.LayerMask>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>? _sounds { get => global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.FMODUnity.EventReference>()); set => _f5.SetObject(Ptr, (nint)value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? _overlapBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f6.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f6.SetStaticObject((nint)value); }
-        public static nint _overlapRBs { get => _f7.GetStaticObject(); set => _f7.SetStaticObject(value); }
-        public static nint _overlapMachines { get => _f8.GetStaticObject(); set => _f8.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>? _overlapRBs { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.Rigidbody?>.From(_f7.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Rigidbody.From)); set => _f7.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameSet<nint>? _overlapMachines { get => global::H3Lib.GameSet<nint>.From(_f8.GetStaticObject(), global::H3Lib.GameItem.Pointer); set => _f8.SetStaticObject((nint)value); }
         /// <summary>The game methods of VoltExplosion, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -109269,7 +109268,7 @@ namespace H3Game.Footlong
         public global::H3Lib.Unity.Vector3 alignTargetPos { get => _f14.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f14.Set(Ptr, value); }
         public global::H3Lib.Unity.Quaternion alignTargetRot { get => _f15.Get<global::H3Lib.Unity.Quaternion>(Ptr); set => _f15.Set(Ptr, value); }
         public nint OnStorageChanged { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
-        public nint wornPockets { get => _f17.GetObject(Ptr); set => _f17.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.Pocket?>? wornPockets { get => global::H3Lib.GameSet<global::H3Game.Footlong.Pocket?>.From(_f17.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Pocket.From)); set => _f17.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Storable? m_harnessed { get => global::H3Game.Footlong.Storable.From(_f18.GetObject(Ptr)); set => _f18.SetObject(Ptr, (nint)value); }
         public bool _isEasingIn { get => _f19.Get<bool>(Ptr); set => _f19.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Coroutine? _easeInCoroutine { get => global::H3Game.UnityEngine.Coroutine.From(_f20.GetObject(Ptr)); set => _f20.SetObject(Ptr, (nint)value); }
@@ -111246,7 +111245,7 @@ namespace H3Game.Footlong
             __a[0] = (nint)scanned;
             _m4.InvokeRaw(Ptr, __a);
         }
-        public nint _scanWikiLookup { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ScannableDef, global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>?>? _scanWikiLookup { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ScannableDef, global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ScannableDef.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.WienRpedia.WikiPage.From)))); set => _f0.SetObject(Ptr, (nint)value); }
         public nint onUnlockedPage { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public nint onFullyScannedPage { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         /// <summary>The game methods of WikiManager, for Hook.Install.</summary>
@@ -113687,7 +113686,7 @@ namespace H3Game.Footlong
             _m8.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.Footlong.WristMenuStatusEffectIcon? _source { get => global::H3Game.Footlong.WristMenuStatusEffectIcon.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public nint _pairs { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.StatusEffect, global::H3Game.Footlong.WristMenuStatusEffectIcon?>? _pairs { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.StatusEffect, global::H3Game.Footlong.WristMenuStatusEffectIcon?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.StatusEffect.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.WristMenuStatusEffectIcon.From)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of WristMenuStatusEffects, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -118202,7 +118201,7 @@ namespace H3Game.Footlong.AI
         }
         public global::H3Game.Footlong.AI.SosigBrain_Memory_HitMemory lastHit { get => _f0.Get<global::H3Game.Footlong.AI.SosigBrain_Memory_HitMemory>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.Footlong.AI.SosigBrain_Memory_SoundMemory lastSound { get => _f1.Get<global::H3Game.Footlong.AI.SosigBrain_Memory_SoundMemory>(Ptr); set => _f1.Set(Ptr, value); }
-        public nint neutralThreatLevels { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Unity.Entities.Entity, global::H3Game.Footlong.AI.SosigBrain_Memory_NeutralThreatLevel?>? neutralThreatLevels { get => global::H3Lib.GameDictionary<global::H3Game.Unity.Entities.Entity, global::H3Game.Footlong.AI.SosigBrain_Memory_NeutralThreatLevel?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Unity.Entities.Entity>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.AI.SosigBrain_Memory_NeutralThreatLevel.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.BoolTimer neutralThreatNoDecay { get => _f3.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f3.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Unity.Entities.Entity>? forgetThreatBuffer { get => global::H3Lib.GameList<global::H3Game.Unity.Entities.Entity>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Unity.Entities.Entity>()); set => _f4.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of SosigBrain_Memory, for Hook.Install.</summary>
@@ -118783,7 +118782,7 @@ namespace H3Game.Footlong.AI
         public float _bluntCapRefillTime { get => _f14.Get<float>(Ptr); set => _f14.Set(Ptr, value); }
         public float _bluntMustardDamageCapCur { get => _f15.Get<float>(Ptr); set => _f15.Set(Ptr, value); }
         public float _bluntIntegrityDamageCapCur { get => _f16.Get<float>(Ptr); set => _f16.Set(Ptr, value); }
-        public nint cutStates { get => _f17.GetObject(Ptr); set => _f17.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.MeleeBlade_Cut, global::H3Game.Footlong.AI.SosigLink_CutState>? cutStates { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.MeleeBlade_Cut, global::H3Game.Footlong.AI.SosigLink_CutState>.From(_f17.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MeleeBlade_Cut.From)!, global::H3Lib.GameItem.Value<global::H3Game.Footlong.AI.SosigLink_CutState>()); set => _f17.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.BoolTimer cutVFXDelay { get => _f18.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f18.Set(Ptr, value); }
         /// <summary>The game methods of SosigLink, for Hook.Install.</summary>
         public static new class Methods
@@ -119791,20 +119790,20 @@ namespace H3Game.Footlong.Challenge
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint Scores
+        public global::H3Lib.GameDictionary<string, int>? Scores
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, int>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<int>());
             }
         }
-        public nint Medals
+        public global::H3Lib.GameDictionary<string, int>? Medals
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, int>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<int>());
             }
         }
     }
@@ -125255,7 +125254,7 @@ namespace H3Game.Footlong.FirearmModules
         public bool canPlayBoltCatchSound { get => _f55.Get<bool>(Ptr); set => _f55.Set(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer rearHitSoundCooldown { get => _f56.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f56.Set(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer boltCatchHitSoundCooldown { get => _f57.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f57.Set(Ptr, value); }
-        public nint allBarrelIndices { get => _f58.GetObject(Ptr); set => _f58.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<int>? allBarrelIndices { get => global::H3Lib.GameSet<int>.From(_f58.GetObject(Ptr), global::H3Lib.GameItem.Value<int>()); set => _f58.SetObject(Ptr, (nint)value); }
         public float attachedBarrelMassKg { get => _f59.Get<float>(Ptr); set => _f59.Set(Ptr, value); }
         public float barrelAttachmentMomentumScale { get => _f60.Get<float>(Ptr); set => _f60.Set(Ptr, value); }
         /// <summary>The game methods of CyclicBolt, for Hook.Install.</summary>
@@ -133884,8 +133883,8 @@ namespace H3Game.Footlong.PCG
         public global::H3Game.Footlong.PCG.LevelLayout? layout { get => global::H3Game.Footlong.PCG.LevelLayout.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.ProcGen.FacilitySosig?>? sosigs { get => global::H3Lib.GameList<global::H3Game.Footlong.ProcGen.FacilitySosig?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.ProcGen.FacilitySosig.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<global::H3Game.Footlong.PCG.GeneratedLevel_Layer?>? layers { get => global::H3Lib.GameArray<global::H3Game.Footlong.PCG.GeneratedLevel_Layer?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PCG.GeneratedLevel_Layer.From)); set => _f3.SetObject(Ptr, (nint)value); }
-        public nint layerLookup { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint layerIndexLookup { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.Footlong.PCG.GeneratedLevel_Layer?>? layerLookup { get => global::H3Lib.GameDictionary<int, global::H3Game.Footlong.PCG.GeneratedLevel_Layer?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PCG.GeneratedLevel_Layer.From)); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<int, int>? layerIndexLookup { get => global::H3Lib.GameDictionary<int, int>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Value<int>()); set => _f5.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of GeneratedLevel, for Hook.Install.</summary>
         public static class Methods
         {
@@ -134779,7 +134778,7 @@ namespace H3Game.Footlong.PCG
         public nint cancelTokenSource { get => _f24.GetObject(Ptr); set => _f24.SetObject(Ptr, value); }
         public global::H3Game.Footlong.PCG.LevelLayout? layout { get => global::H3Game.Footlong.PCG.LevelLayout.From(_f25.GetObject(Ptr)); set => _f25.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.PCG.GeneratedLevel? level { get => global::H3Game.Footlong.PCG.GeneratedLevel.From(_f26.GetObject(Ptr)); set => _f26.SetObject(Ptr, (nint)value); }
-        public nint loadedHallwayTilesets { get => _f27.GetObject(Ptr); set => _f27.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.PCG.HallwayTileset?>? loadedHallwayTilesets { get => global::H3Lib.GameSet<global::H3Game.Footlong.PCG.HallwayTileset?>.From(_f27.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PCG.HallwayTileset.From)); set => _f27.SetObject(Ptr, (nint)value); }
         public static global::H3Game.UnityEngine.Material? _hallMaskMat { get => global::H3Game.UnityEngine.Material.From(_f28.GetStaticObject()); set => _f28.SetStaticObject((nint)value); }
         public global::H3Game.Footlong.PCG.GridLightmap? lightmap { get => global::H3Game.Footlong.PCG.GridLightmap.From(_f29.GetObject(Ptr)); set => _f29.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Awaitable? curLightingTask { get => global::H3Game.UnityEngine.Awaitable.From(_f30.GetObject(Ptr)); set => _f30.SetObject(Ptr, (nint)value); }
@@ -135374,8 +135373,8 @@ namespace H3Game.Footlong.PCG
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.Vector4>? _entranceColorScratch { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Vector4>.From(_f18.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Vector4>()); set => _f18.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.ComputeBuffer?>? _retiredBuffers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.ComputeBuffer?>.From(_f19.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.ComputeBuffer.From)); set => _f19.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.RenderTexture?>? _retiredRenderTextures { get => global::H3Lib.GameList<global::H3Game.UnityEngine.RenderTexture?>.From(_f20.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.RenderTexture.From)); set => _f20.SetObject(Ptr, (nint)value); }
-        public nint _roomLerps { get => _f21.GetObject(Ptr); set => _f21.SetObject(Ptr, value); }
-        public nint _hallLerps { get => _f22.GetObject(Ptr); set => _f22.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.PCG.RoomInstance, global::H3Game.Footlong.PCG.GridLightmap_RoomLerpState?>? _roomLerps { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.PCG.RoomInstance, global::H3Game.Footlong.PCG.GridLightmap_RoomLerpState?>.From(_f21.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PCG.RoomInstance.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.PCG.GridLightmap_RoomLerpState.From)); set => _f21.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.PCG.GeneratedLevel_Layer, global::H3Game.Footlong.PCG.GridLightmap_HallLerpState?>? _hallLerps { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.PCG.GeneratedLevel_Layer, global::H3Game.Footlong.PCG.GridLightmap_HallLerpState?>.From(_f22.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PCG.GeneratedLevel_Layer.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.PCG.GridLightmap_HallLerpState.From)); set => _f22.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.PCG.RoomInstance?>? _roomRemoveScratch { get => global::H3Lib.GameList<global::H3Game.Footlong.PCG.RoomInstance?>.From(_f23.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PCG.RoomInstance.From)); set => _f23.SetObject(Ptr, (nint)value); }
         public nint _roomCandidates { get => _f24.GetObject(Ptr); set => _f24.SetObject(Ptr, value); }
         public nint _hallCandidates { get => _f25.GetObject(Ptr); set => _f25.SetObject(Ptr, value); }
@@ -141215,10 +141214,10 @@ namespace H3Game.Footlong.Serialization
             nint __r = _m8.InvokeRaw(0, null);
             return global::H3Game.Footlong.Serialization.SavedSceneState.From(__r);
         }
-        public static void CollectObjectsRecursively(nint visited, global::H3Lib.GameList<global::H3Game.Footlong.Serialization.SerializableObjectRoot?>? objectsToSerialize, global::H3Game.UnityEngine.GameObject? obj, global::H3Game.Footlong.VirtualRigidbody? vrb)
+        public static void CollectObjectsRecursively(global::H3Lib.GameSet<global::H3Game.UnityEngine.GameObject?>? visited, global::H3Lib.GameList<global::H3Game.Footlong.Serialization.SerializableObjectRoot?>? objectsToSerialize, global::H3Game.UnityEngine.GameObject? obj, global::H3Game.Footlong.VirtualRigidbody? vrb)
         {
             nint* __a = stackalloc nint[4];
-            __a[0] = visited;
+            __a[0] = (nint)visited;
             __a[1] = (nint)objectsToSerialize;
             __a[2] = (nint)obj;
             __a[3] = (nint)vrb;
@@ -141995,7 +141994,7 @@ namespace H3Game.Footlong.SharedUI
         public float _snapSpeed { get => _f10.Get<float>(Ptr); set => _f10.Set(Ptr, value); }
         public float _snapVelocityThreshold { get => _f11.Get<float>(Ptr); set => _f11.Set(Ptr, value); }
         public float _zOffsetInMiddle { get => _f12.Get<float>(Ptr); set => _f12.Set(Ptr, value); }
-        public nint _cachedChildren { get => _f13.GetObject(Ptr); set => _f13.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.UnityEngine.RectTransform?>? _cachedChildren { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.RectTransform?>.From(_f13.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.RectTransform.From)); set => _f13.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.UI.LayoutGroup? _layoutGroup { get => global::H3Game.UnityEngine.UI.LayoutGroup.From(_f14.GetObject(Ptr)); set => _f14.SetObject(Ptr, (nint)value); }
         public bool _isSnapping { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
         public float _targetContentLocalPos { get => _f16.Get<float>(Ptr); set => _f16.Set(Ptr, value); }
@@ -142319,7 +142318,7 @@ namespace H3Game.Footlong.SharedUI
         public global::H3Game.UnityEngine.Events.UnityEvent? OnHover { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? OnExit { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? OnClick { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
-        public nint _currentPointers { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<int>? _currentPointers { get => global::H3Lib.GameSet<int>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<int>()); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.RectTransform? _rectTransform { get => global::H3Game.UnityEngine.RectTransform.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Lib.Unity.Vector3 _lastPos { get => _f9.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f9.Set(Ptr, value); }
         /// <summary>The game methods of ReactiveButton, for Hook.Install.</summary>
@@ -142433,7 +142432,7 @@ namespace H3Game.Footlong.SharedUI
         public global::H3Game.UnityEngine.Events.UnityEvent? OnHover { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? OnExit { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? OnClick { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
-        public nint _currentPointers { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<int>? _currentPointers { get => global::H3Lib.GameSet<int>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Value<int>()); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.RectTransform? _rectTransform { get => global::H3Game.UnityEngine.RectTransform.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of ReactivePseudoButton, for Hook.Install.</summary>
         public static new class Methods
@@ -142775,7 +142774,7 @@ namespace H3Game.Footlong.StructuredLearning.CategoryPanel
         public global::H3Game.TMPro.TMP_Text? _rootHeader { get => global::H3Game.TMPro.TMP_Text.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Game.I2.Loc.LocalizedString _rootHeaderText { get => _f3.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f3.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Transform? _buttonContainer { get => global::H3Game.UnityEngine.Transform.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
-        public nint _categoryMap { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanel_CertificationCategory?>? _categoryMap { get => global::H3Lib.GameDictionary<string, global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanel_CertificationCategory?>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanel_CertificationCategory.From)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanel_CertificationCategory?>? _categories { get => global::H3Lib.GameList<global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanel_CertificationCategory?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanel_CertificationCategory.From)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanelLessonButton? _lessonButtonPrefab { get => global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanelLessonButton.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanelCategory? _categoryPanelPrefab { get => global::H3Game.Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanelCategory.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
@@ -145274,7 +145273,7 @@ namespace H3Game.Footlong.VendOS
         public global::H3Game.Footlong.SharedUI.GetHitToUISpace? _shootUIHandler { get => global::H3Game.Footlong.SharedUI.GetHitToUISpace.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.CanvasGroup? _appCanvasGroup { get => global::H3Game.UnityEngine.CanvasGroup.From(_f14.GetObject(Ptr)); set => _f14.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GameObject? _warningScreen { get => global::H3Game.UnityEngine.GameObject.From(_f15.GetObject(Ptr)); set => _f15.SetObject(Ptr, (nint)value); }
-        public nint _unlockedApps { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.App?>? _unlockedApps { get => global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.App?>.From(_f16.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.App.From)); set => _f16.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.App? _homeApp { get => global::H3Game.Footlong.VendOS.App.From(_f17.GetObject(Ptr)); set => _f17.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GameObject? _resourcesContainer { get => global::H3Game.UnityEngine.GameObject.From(_f18.GetObject(Ptr)); set => _f18.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Vendo? _vendo { get => global::H3Game.Footlong.Vendo.From(_f19.GetObject(Ptr)); set => _f19.SetObject(Ptr, (nint)value); }
@@ -145409,12 +145408,12 @@ namespace H3Game.Footlong.VendOS
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint UploadedItems
+        public global::H3Lib.GameSet<global::H3Game.Footlong.Content.ExternalReference>? UploadedItems
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<global::H3Game.Footlong.Content.ExternalReference>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ExternalReference>());
             }
         }
     }
@@ -145521,7 +145520,7 @@ namespace H3Game.Footlong.VendOS.ChipR
         {
             _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public nint _flavorParameters { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Lib.GameDictionary<string, global::H3Lib.GameArray<string?>?>?>? _flavorParameters { get => global::H3Lib.GameDictionary<string, global::H3Lib.GameDictionary<string, global::H3Lib.GameArray<string?>?>?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameDictionary<string, global::H3Lib.GameArray<string?>?>.From(__p, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<string?>.From(__p, global::H3Lib.GameItem.String))))); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.ChipR.ChipRLabel? _header { get => global::H3Game.Footlong.VendOS.ChipR.ChipRLabel.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.ChipR.ChipRLabel? _line { get => global::H3Game.Footlong.VendOS.ChipR.ChipRLabel.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.ChipR.ChipRLabel? _minorHeader { get => global::H3Game.Footlong.VendOS.ChipR.ChipRLabel.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
@@ -145542,8 +145541,8 @@ namespace H3Game.Footlong.VendOS.ChipR
         public global::H3Game.UnityEngine.GameObject? _mustUploadInHubText { get => global::H3Game.UnityEngine.GameObject.From(_f18.GetObject(Ptr)); set => _f18.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GameObject? _noChipText { get => global::H3Game.UnityEngine.GameObject.From(_f19.GetObject(Ptr)); set => _f19.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GameObject? _noNewItemsText { get => global::H3Game.UnityEngine.GameObject.From(_f20.GetObject(Ptr)); set => _f20.SetObject(Ptr, (nint)value); }
-        public nint _currentChipItems { get => _f21.GetObject(Ptr); set => _f21.SetObject(Ptr, value); }
-        public nint ItemsToUpload { get => _f22.GetObject(Ptr); set => _f22.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>? _currentChipItems { get => global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>.From(_f21.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f21.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>? ItemsToUpload { get => global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>.From(_f22.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f22.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.ChipR.UploadPanel? _uploadPanel { get => global::H3Game.Footlong.VendOS.ChipR.UploadPanel.From(_f23.GetObject(Ptr)); set => _f23.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of ChipR, for Hook.Install.</summary>
         public static new class Methods
@@ -145621,18 +145620,18 @@ namespace H3Game.Footlong.VendOS.ChipR
         {
             _m0.InvokeRaw(Ptr, null);
         }
-        public void StartUpload(global::H3Game.Footlong.VendOS.ChipR.ChipR? chipr, nint items)
+        public void StartUpload(global::H3Game.Footlong.VendOS.ChipR.ChipR? chipr, global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>? items)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)chipr;
-            __a[1] = items;
+            __a[1] = (nint)items;
             _m2.InvokeRaw(Ptr, __a);
         }
-        public nint DoUpload(global::H3Game.Footlong.VendOS.ChipR.ChipR? chipr, nint items)
+        public nint DoUpload(global::H3Game.Footlong.VendOS.ChipR.ChipR? chipr, global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>? items)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)chipr;
-            __a[1] = items;
+            __a[1] = (nint)items;
             nint __r = _m4.InvokeRaw(Ptr, __a);
             return __r;
         }
@@ -145778,10 +145777,10 @@ namespace H3Game.Footlong.VendOS.ConfiguR
         public global::H3Game.UnityEngine.Transform? _inputContainer { get => global::H3Game.UnityEngine.Transform.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public bool _showHiddenCategories { get => _f7.Get<bool>(Ptr); set => _f7.Set(Ptr, value); }
         public string _homeCat { get => global::H3Lib.Il2Cpp.ToManaged(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
-        public nint _tabInputs { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
-        public nint _tabs { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Lib.GameSet<global::H3Game.UnityEngine.GameObject?>?>? _tabInputs { get => global::H3Lib.GameDictionary<string, global::H3Lib.GameSet<global::H3Game.UnityEngine.GameObject?>?>.From(_f9.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameSet<global::H3Game.UnityEngine.GameObject?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)))); set => _f9.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.UI.Button?>? _tabs { get => global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.UI.Button?>.From(_f10.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Button.From)); set => _f10.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.ConfiguR.ConfiguR_InitializationState _initializationState { get => _f11.Get<global::H3Game.Footlong.VendOS.ConfiguR.ConfiguR_InitializationState>(Ptr); set => _f11.Set(Ptr, value); }
-        public nint _inputs { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Lib.GameList<global::H3Game.Footlong.VendOS.ConfiguR.ConfiguR_InputData>?>? _inputs { get => global::H3Lib.GameDictionary<string, global::H3Lib.GameList<global::H3Game.Footlong.VendOS.ConfiguR.ConfiguR_InputData>?>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.Footlong.VendOS.ConfiguR.ConfiguR_InputData>.From(__p, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.VendOS.ConfiguR.ConfiguR_InputData>()))); set => _f12.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<string?>? _turnModes { get => global::H3Lib.GameArray<string?>.From(_f13.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f13.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<string?>? _teleportModes { get => global::H3Lib.GameArray<string?>.From(_f14.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f14.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<string?>? _smoothMoveModes { get => global::H3Lib.GameArray<string?>.From(_f15.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f15.SetObject(Ptr, (nint)value); }
@@ -146649,7 +146648,7 @@ namespace H3Game.Footlong.VendOS.Home
         }
         public global::H3Game.Footlong.VendOS.Home.AppLauncher? _appLauncher { get => global::H3Game.Footlong.VendOS.Home.AppLauncher.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.UI.GridLayoutGroup? _appGrid { get => global::H3Game.UnityEngine.UI.GridLayoutGroup.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
-        public nint _launchers { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.VendOS.App, global::H3Game.Footlong.VendOS.Home.AppLauncher?>? _launchers { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.VendOS.App, global::H3Game.Footlong.VendOS.Home.AppLauncher?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.App.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.Home.AppLauncher.From)); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of VendOSHome, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -146754,11 +146753,11 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
             __a[0] = directory;
             _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public void CollectItemsRecursively(global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemSpawnerDef?>? items, nint addedItems, nint directory, bool applyFilter)
+        public void CollectItemsRecursively(global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemSpawnerDef?>? items, global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemSpawnerDef?>? addedItems, nint directory, bool applyFilter)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)items;
-            __a[1] = addedItems;
+            __a[1] = (nint)addedItems;
             __a[2] = directory;
             __a[3] = (nint)(&applyFilter);
             _m6.InvokeRaw(Ptr, __a);
@@ -147723,8 +147722,8 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
         public int _lastExperience { get => _f13.Get<int>(Ptr); set => _f13.Set(Ptr, value); }
         public bool _builtItemsDirectory { get => _f14.Get<bool>(Ptr); set => _f14.Set(Ptr, value); }
         public bool _builtVault { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
-        public nint _itemDirectories { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
-        public nint _cachedDirectories { get => _f17.GetObject(Ptr); set => _f17.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemDef, global::H3Lib.GameArray<string?>?>? _itemDirectories { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemDef, global::H3Lib.GameArray<string?>?>.From(_f16.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<string?>.From(__p, global::H3Lib.GameItem.String))); set => _f16.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner_DirectoryMode, global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemDef, global::H3Lib.GameArray<global::H3Lib.GameArray<string?>?>?>?>? _cachedDirectories { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner_DirectoryMode, global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemDef, global::H3Lib.GameArray<global::H3Lib.GameArray<string?>?>?>?>.From(_f17.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner_DirectoryMode>(), global::H3Lib.GameItem.Object(__p => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemDef, global::H3Lib.GameArray<global::H3Lib.GameArray<string?>?>?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<global::H3Lib.GameArray<string?>?>.From(__p, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<string?>.From(__p, global::H3Lib.GameItem.String))))))); set => _f17.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner_ItemSpawnerState _state { get => _f18.Get<global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner_ItemSpawnerState>(Ptr); set => _f18.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Awaitable? _providerInitializationTask { get => global::H3Game.UnityEngine.Awaitable.From(_f19.GetObject(Ptr)); set => _f19.SetObject(Ptr, (nint)value); }
         public nint _currentDirectoryProvider { get => _f20.GetObject(Ptr); set => _f20.SetObject(Ptr, value); }
@@ -147733,7 +147732,7 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
         public global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner_DirectoryMode _currentDirectoryMode { get => _f23.Get<global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner_DirectoryMode>(Ptr); set => _f23.Set(Ptr, value); }
         public global::H3Game.UnityEngine.GameObject? _vaultContainer { get => global::H3Game.UnityEngine.GameObject.From(_f24.GetObject(Ptr)); set => _f24.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GameObject? _armoryContainer { get => global::H3Game.UnityEngine.GameObject.From(_f25.GetObject(Ptr)); set => _f25.SetObject(Ptr, (nint)value); }
-        public nint _chipItems { get => _f26.GetObject(Ptr); set => _f26.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>? _chipItems { get => global::H3Lib.GameSet<global::H3Game.Footlong.Content.ItemDef?>.From(_f26.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f26.SetObject(Ptr, (nint)value); }
         public bool _chipsLoaded { get => _f27.Get<bool>(Ptr); set => _f27.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? _levelUpRewardsItems { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(_f28.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f28.SetObject(Ptr, (nint)value); }
         public global::H3Game.I2.Loc.LocalizedString _homeDirectoryName { get => _f29.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f29.Set(Ptr, value); }
@@ -147925,7 +147924,7 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
         public global::H3Game.UnityEngine.GameObject? _itemPrefab { get => global::H3Game.UnityEngine.GameObject.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public int _initialPoolSize { get => _f1.Get<int>(Ptr); set => _f1.Set(Ptr, value); }
         public nint _loopScrollRect { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint _viewCache { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerItem?>? _viewCache { get => global::H3Lib.GameDictionary<int, global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerItem?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerItem.From)); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner? _itemSpawner { get => global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public nint _pool { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
         public global::H3Game.Footlong.VendOS.ItemSpawner.DirectoryItemSpawnerPage_FilteredDirectoryListing? _directory { get => global::H3Game.Footlong.VendOS.ItemSpawner.DirectoryItemSpawnerPage_FilteredDirectoryListing.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
@@ -148014,7 +148013,7 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
         public global::H3Game.UnityEngine.CanvasGroup? _canvasGroup { get => global::H3Game.UnityEngine.CanvasGroup.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Coroutine? _showHideCoroutine { get => global::H3Game.UnityEngine.Coroutine.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public float _lastScanTime { get => _f6.Get<float>(Ptr); set => _f6.Set(Ptr, value); }
-        public nint _fillableInfos { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<nint, global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerEmptyableInfo?>? _fillableInfos { get => global::H3Lib.GameDictionary<nint, global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerEmptyableInfo?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Pointer, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerEmptyableInfo.From)); set => _f7.SetObject(Ptr, (nint)value); }
         public nint _fillableInfoQueue { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
         /// <summary>The game methods of ItemSpawnerEmptyItemModal, for Hook.Install.</summary>
         public static new class Methods
@@ -148106,7 +148105,7 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
         public global::H3Game.TMPro.TMP_Text? _unloadText { get => global::H3Game.TMPro.TMP_Text.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
         public int _amountToUnLoad { get => _f12.Get<int>(Ptr); set => _f12.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Coroutine? _showCoroutine { get => global::H3Game.UnityEngine.Coroutine.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
-        public static nint _checkedRoundHolders { get => _f14.GetStaticObject(); set => _f14.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<global::H3Game.Footlong.RoundHolder?>? _checkedRoundHolders { get => global::H3Lib.GameSet<global::H3Game.Footlong.RoundHolder?>.From(_f14.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.RoundHolder.From)); set => _f14.SetStaticObject((nint)value); }
         /// <summary>The game methods of ItemSpawnerEmptyableInfo, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -148296,7 +148295,7 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
         public global::H3Game.UnityEngine.CanvasGroup? _canvasGroup { get => global::H3Game.UnityEngine.CanvasGroup.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Coroutine? _showHideCoroutine { get => global::H3Game.UnityEngine.Coroutine.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public float _lastScanTime { get => _f7.Get<float>(Ptr); set => _f7.Set(Ptr, value); }
-        public nint _fillableInfos { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<nint, global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerFillableInfo?>? _fillableInfos { get => global::H3Lib.GameDictionary<nint, global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerFillableInfo?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Pointer, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerFillableInfo.From)); set => _f8.SetObject(Ptr, (nint)value); }
         public nint _fillableInfoQueue { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
         public int Meat { get => _f10.Get<int>(Ptr); set => _f10.Set(Ptr, value); }
         public global::H3Game.UnityEngine.GameObject? _meatContainer { get => global::H3Game.UnityEngine.GameObject.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
@@ -148450,7 +148449,7 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
         public global::H3Game.TMPro.TMP_Text? _spawnText { get => global::H3Game.TMPro.TMP_Text.From(_f19.GetObject(Ptr)); set => _f19.SetObject(Ptr, (nint)value); }
         public int _amountToLoad { get => _f20.Get<int>(Ptr); set => _f20.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Coroutine? _showCoroutine { get => global::H3Game.UnityEngine.Coroutine.From(_f21.GetObject(Ptr)); set => _f21.SetObject(Ptr, (nint)value); }
-        public static nint _checkedRoundHolders { get => _f22.GetStaticObject(); set => _f22.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<global::H3Game.Footlong.RoundHolder?>? _checkedRoundHolders { get => global::H3Lib.GameSet<global::H3Game.Footlong.RoundHolder?>.From(_f22.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.RoundHolder.From)); set => _f22.SetStaticObject((nint)value); }
         /// <summary>The game methods of ItemSpawnerFillableInfo, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -148497,7 +148496,7 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
             nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r;
         }
-        public nint _createdDirectoryMappings { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemSpawnerFolder, global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerFolderProvider_Directory?>? _createdDirectoryMappings { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ItemSpawnerFolder, global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerFolderProvider_Directory?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemSpawnerFolder.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawnerFolderProvider_Directory.From)); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of ItemSpawnerFolderProvider, for Hook.Install.</summary>
         public static class Methods
         {
@@ -150668,12 +150667,12 @@ namespace H3Game.Footlong.VendOS.UpgradR
         static global::H3Lib.Il2CppField _f16 => __f16.IsNull ? (__f16 = M.Class.Field("_rectTransform")) : __f16;
         static global::H3Lib.Il2CppField __f17;
         static global::H3Lib.Il2CppField _f17 => __f17.IsNull ? (__f17 = M.Class.Field("_sb")) : __f17;
-        public nint Upgrades
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.BaseUpgradeCategoryDef, global::H3Lib.GameList<global::H3Game.Footlong.Content.BaseUpgradeDef?>?>? Upgrades
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.BaseUpgradeCategoryDef, global::H3Lib.GameList<global::H3Game.Footlong.Content.BaseUpgradeDef?>?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.BaseUpgradeCategoryDef.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.Footlong.Content.BaseUpgradeDef?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.BaseUpgradeDef.From))));
             }
         }
         public void ResetUpgrades()
@@ -150746,9 +150745,9 @@ namespace H3Game.Footlong.VendOS.UpgradR
         public global::H3Game.UnityEngine.UI.ScrollRect? _upgradeScroll { get => global::H3Game.UnityEngine.UI.ScrollRect.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.UpgradR.UpgradeModal? _upgradeModal { get => global::H3Game.Footlong.VendOS.UpgradR.UpgradeModal.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.UpgradR.CheatModal? _cheatModal { get => global::H3Game.Footlong.VendOS.UpgradR.CheatModal.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
-        public nint _categories { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.UpgradR.UpgradableCategory?>? _categories { get => global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.UpgradR.UpgradableCategory?>.From(_f10.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.UpgradR.UpgradableCategory.From)); set => _f10.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Content.BaseUpgradeCategoryDef?>? _hiddenCategories { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.BaseUpgradeCategoryDef?>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.BaseUpgradeCategoryDef.From)); set => _f11.SetObject(Ptr, (nint)value); }
-        public nint _categoryPages { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.BaseUpgradeCategoryDef, global::H3Game.Footlong.VendOS.UpgradR.UpgradR_CategoryPage?>? _categoryPages { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.BaseUpgradeCategoryDef, global::H3Game.Footlong.VendOS.UpgradR.UpgradR_CategoryPage?>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.BaseUpgradeCategoryDef.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.UpgradR.UpgradR_CategoryPage.From)); set => _f12.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendOS.UpgradR.UpgradR_CategoryPage? _visiblePage { get => global::H3Game.Footlong.VendOS.UpgradR.UpgradR_CategoryPage.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Content.BaseUpgradeCategoryDef? _currentCategory { get => global::H3Game.Footlong.Content.BaseUpgradeCategoryDef.From(_f14.GetObject(Ptr)); set => _f14.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Content.BaseUpgradeCategoryDef? _firstCategory { get => global::H3Game.Footlong.Content.BaseUpgradeCategoryDef.From(_f15.GetObject(Ptr)); set => _f15.SetObject(Ptr, (nint)value); }
@@ -151681,20 +151680,20 @@ namespace H3Game.Footlong.VendOS.WienRpedia
         static global::H3Lib.Il2CppField _f14 => __f14.IsNull ? (__f14 = M.Class.Field("TitleComparer")) : __f14;
         static global::H3Lib.Il2CppField __f15;
         static global::H3Lib.Il2CppField _f15 => __f15.IsNull ? (__f15 = M.Class.Field("_minSetTags")) : __f15;
-        public nint MinSetTags
+        public global::H3Lib.GameSet<string?>? MinSetTags
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameSet<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
-        public nint PageLookups
+        public global::H3Lib.GameDictionary<string, global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>? PageLookups
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.WienRpedia.WikiPage.From));
             }
         }
         public global::H3Lib.GameList<string?>? DefaultPages
@@ -151772,14 +151771,14 @@ namespace H3Game.Footlong.VendOS.WienRpedia
         public global::H3Game.Footlong.VendOS.WienRpedia.WienRPediaDonationBanner? _donationBanner { get => global::H3Game.Footlong.VendOS.WienRpedia.WienRPediaDonationBanner.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public bool _initialized { get => _f6.Get<bool>(Ptr); set => _f6.Set(Ptr, value); }
         public string _currentPage { get => global::H3Lib.Il2Cpp.ToManaged(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
-        public nint _activePointers { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<global::H3Game.UnityEngine.EventSystems.PointerEventData, int>? _activePointers { get => global::H3Lib.GameDictionary<global::H3Game.UnityEngine.EventSystems.PointerEventData, int>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.PointerEventData.From)!, global::H3Lib.GameItem.Value<int>()); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Game.TMPro.TMP_Text? _hoveredTMP { get => global::H3Game.TMPro.TMP_Text.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
-        public nint _pageLookup { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>? _pageLookup { get => global::H3Lib.GameDictionary<string, global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>.From(_f10.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.WienRpedia.WikiPage.From)); set => _f10.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<string?>? _defaultPages { get => global::H3Lib.GameList<string?>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f11.SetObject(Ptr, (nint)value); }
-        public nint _tagLookup { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Lib.GameList<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>?>? _tagLookup { get => global::H3Lib.GameDictionary<string, global::H3Lib.GameList<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>?>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.WienRpedia.WikiPage.From)))); set => _f12.SetObject(Ptr, (nint)value); }
         public string _lastLanguage { get => global::H3Lib.Il2Cpp.ToManaged(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public static global::H3Game.Footlong.VendOS.WienRpedia.WikiPage_WikiPageTitleComparer? TitleComparer { get => global::H3Game.Footlong.VendOS.WienRpedia.WikiPage_WikiPageTitleComparer.From(_f14.GetStaticObject()); set => _f14.SetStaticObject((nint)value); }
-        public nint _minSetTags { get => _f15.GetObject(Ptr); set => _f15.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<string?>? _minSetTags { get => global::H3Lib.GameSet<string?>.From(_f15.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f15.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of WienRpedia, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -151851,7 +151850,7 @@ namespace H3Game.Footlong.VendOS.WienRpedia
             _m4.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.Footlong.VendOS.WienRpedia.WienRPediaDefinitionChip? _wienRPediaDefinitionChipPrefab { get => global::H3Game.Footlong.VendOS.WienRpedia.WienRPediaDefinitionChip.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public nint _chips { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Game.Footlong.VendOS.WienRpedia.WienRPediaDefinitionChip?>? _chips { get => global::H3Lib.GameDictionary<string, global::H3Game.Footlong.VendOS.WienRpedia.WienRPediaDefinitionChip?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.WienRpedia.WienRPediaDefinitionChip.From)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Coroutine? _wiggleTween { get => global::H3Game.UnityEngine.Coroutine.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of WienRpediaDefinitionList, for Hook.Install.</summary>
         public static new class Methods
@@ -151995,7 +151994,7 @@ namespace H3Game.Footlong.VendOS.WienRpedia
         }
         public global::H3Game.UnityEngine.UI.Image? _highlightPrefab { get => global::H3Game.UnityEngine.UI.Image.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Image?>? _availableImages { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Image?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Image.From)); set => _f1.SetObject(Ptr, (nint)value); }
-        public nint _activeHighlights { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<int, global::H3Lib.GameSet<global::H3Game.UnityEngine.UI.Image?>?>? _activeHighlights { get => global::H3Lib.GameDictionary<int, global::H3Lib.GameSet<global::H3Game.UnityEngine.UI.Image?>?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(__p => global::H3Lib.GameSet<global::H3Game.UnityEngine.UI.Image?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Image.From)))); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Lib.Unity.Vector2 _highlightOffset { get => _f3.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>The game methods of WienRpediaLinkHighlighter, for Hook.Install.</summary>
         public static new class Methods
@@ -152715,10 +152714,10 @@ namespace H3Game.Footlong.WorkOrders
         public nint _loopScrollRect { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public global::H3Game.Footlong.WorkOrders.WristMenuWorkOrderPage? _workOrderPage { get => global::H3Game.Footlong.WorkOrders.WristMenuWorkOrderPage.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.WristMenuCountBubble? _workOrderCountBubble { get => global::H3Game.Footlong.WristMenuCountBubble.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
-        public nint _currentValidSet { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint _viewCache { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData?>? _currentValidSet { get => global::H3Lib.GameSet<global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData?>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData.From)); set => _f5.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameDictionary<int, global::H3Game.Footlong.WorkOrders.WorkOrderUIItem?>? _viewCache { get => global::H3Lib.GameDictionary<int, global::H3Game.Footlong.WorkOrders.WorkOrderUIItem?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.WorkOrders.WorkOrderUIItem.From)); set => _f6.SetObject(Ptr, (nint)value); }
         public nint _pool { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint _data { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData?>? _data { get => global::H3Lib.GameSet<global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData.From)); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData?>? _dataList { get => global::H3Lib.GameList<global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData?>.From(_f9.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData.From)); set => _f9.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.CanvasGroup? _canvasGroup { get => global::H3Game.UnityEngine.CanvasGroup.From(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Coroutine? _showTween { get => global::H3Game.UnityEngine.Coroutine.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
@@ -153488,12 +153487,12 @@ namespace H3Game.Habrador_Computational_Geometry
                 return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.Edge3>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Edge3>());
             }
         }
-        public nint GetCorners()
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? GetCorners()
         {
             fixed (AABB3* __s = &this)
             {
                 nint __r = _m4.InvokeRaw((nint)__s, null);
-                return __r;
+                return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector3>());
             }
         }
         /// <summary>The game methods of AABB3, for Hook.Install.</summary>
@@ -153874,10 +153873,10 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m0.InvokeRaw(Ptr, null);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.Edge3>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Edge3>());
         }
-        public nint GetCorners()
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? GetCorners()
         {
             nint __r = _m2.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector3>());
         }
         public global::H3Game.Habrador_Computational_Geometry.MyVector3 topFR { get => _f0.Get<global::H3Game.Habrador_Computational_Geometry.MyVector3>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.Habrador_Computational_Geometry.MyVector3 topFL { get => _f1.Get<global::H3Game.Habrador_Computational_Geometry.MyVector3>(Ptr); set => _f1.Set(Ptr, value); }
@@ -154083,12 +154082,12 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("IsEdgeInListOfEdges", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.HalfEdge2>", "Habrador_Computational_Geometry.MyVector2", "Habrador_Computational_Geometry.MyVector2")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
         static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("IsEdgeCrossingEdge", "Habrador_Computational_Geometry.MyVector2", "Habrador_Computational_Geometry.MyVector2", "Habrador_Computational_Geometry.MyVector2", "Habrador_Computational_Geometry.MyVector2")) : __m22;
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? GenerateTriangulation(nint points, global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? hull, nint holes, bool shouldRemoveTriangles, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? GenerateTriangulation(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? hull, global::H3Lib.GameSet<global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>?>? holes, bool shouldRemoveTriangles, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
         {
             nint* __a = stackalloc nint[5];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)hull;
-            __a[2] = holes;
+            __a[2] = (nint)holes;
             __a[3] = (nint)(&shouldRemoveTriangles);
             __a[4] = (nint)triangleData;
             nint __r = _m0.InvokeRaw(0, __a);
@@ -154128,26 +154127,26 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[1] = (nint)constraints;
             _m8.InvokeRaw(0, __a);
         }
-        public static nint FindTrianglesWithinConstraint(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData, global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? constraints)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace2?>? FindTrianglesWithinConstraint(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData, global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? constraints)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)triangleData;
             __a[1] = (nint)constraints;
             nint __r = _m10.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace2?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace2.From));
         }
-        public static nint FindAllConstraintEdges(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? constraints, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge2?>? FindAllConstraintEdges(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? constraints, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)constraints;
             __a[1] = (nint)triangleData;
             nint __r = _m12.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge2?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdge2.From));
         }
-        public static nint FindIntersectingEdges_BruteForce(nint edges, global::H3Game.Habrador_Computational_Geometry.MyVector2 c_p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 c_p2)
+        public static nint FindIntersectingEdges_BruteForce(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge2?>? edges, global::H3Game.Habrador_Computational_Geometry.MyVector2 c_p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 c_p2)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = edges;
+            __a[0] = (nint)edges;
             __a[1] = (nint)(&c_p1);
             __a[2] = (nint)(&c_p2);
             nint __r = _m14.InvokeRaw(0, __a);
@@ -154172,10 +154171,10 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m18.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static bool IsEdgeInListOfEdges(nint edges, global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2)
+        public static bool IsEdgeInListOfEdges(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge2?>? edges, global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = edges;
+            __a[0] = (nint)edges;
             __a[1] = (nint)(&p1);
             __a[2] = (nint)(&p2);
             nint __r = _m20.InvokeRaw(0, __a);
@@ -154242,40 +154241,40 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Lib.GameList<global::H3Game.UnityEngine.Mesh?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Mesh.From));
         }
-        public static void AddHolesToMeshes(nint newMeshesO, nint newMeshesI, nint allHoles)
+        public static void AddHolesToMeshes(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3?>? newMeshesO, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3?>? newMeshesI, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Hole?>? allHoles)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = newMeshesO;
-            __a[1] = newMeshesI;
-            __a[2] = allHoles;
+            __a[0] = (nint)newMeshesO;
+            __a[1] = (nint)newMeshesI;
+            __a[2] = (nint)allHoles;
             _m2.InvokeRaw(0, __a);
         }
-        public static nint SeparateMeshIslands(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? meshData)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3?>? SeparateMeshIslands(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? meshData)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)meshData;
             nint __r = _m4.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3.From));
         }
-        public static nint FillHoles(nint holeEdgesI, nint holeEdgesO, global::H3Game.Habrador_Computational_Geometry.OrientedPlane3? orientedCutPlane, global::H3Game.UnityEngine.Transform? meshTrans, global::H3Game.Habrador_Computational_Geometry.MyVector3 planeNormal)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Hole?>? FillHoles(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? holeEdgesI, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? holeEdgesO, global::H3Game.Habrador_Computational_Geometry.OrientedPlane3? orientedCutPlane, global::H3Game.UnityEngine.Transform? meshTrans, global::H3Game.Habrador_Computational_Geometry.MyVector3 planeNormal)
         {
             nint* __a = stackalloc nint[5];
-            __a[0] = holeEdgesI;
-            __a[1] = holeEdgesO;
+            __a[0] = (nint)holeEdgesI;
+            __a[1] = (nint)holeEdgesO;
             __a[2] = (nint)orientedCutPlane;
             __a[3] = (nint)meshTrans;
             __a[4] = (nint)(&planeNormal);
             nint __r = _m6.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Hole?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.Hole.From));
         }
-        public static nint IdentifySeparateHoles(nint cutEdges)
+        public static global::H3Lib.GameSet<global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>?>? IdentifySeparateHoles(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? cutEdges)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = cutEdges;
+            __a[0] = (nint)cutEdges;
             nint __r = _m8.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>?>.From(__r, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdge3.From))));
         }
-        public static void CutTriangleOneOutside(global::H3Game.Habrador_Computational_Geometry.MyMeshVertex O1, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex I1, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex I2, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? newMeshO, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? newMeshI, nint newEdgesI, nint newEdgesO, global::H3Game.Habrador_Computational_Geometry.Plane3? cutPlane)
+        public static void CutTriangleOneOutside(global::H3Game.Habrador_Computational_Geometry.MyMeshVertex O1, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex I1, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex I2, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? newMeshO, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? newMeshI, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? newEdgesI, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? newEdgesO, global::H3Game.Habrador_Computational_Geometry.Plane3? cutPlane)
         {
             nint* __a = stackalloc nint[8];
             __a[0] = (nint)(&O1);
@@ -154283,12 +154282,12 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[2] = (nint)(&I2);
             __a[3] = (nint)newMeshO;
             __a[4] = (nint)newMeshI;
-            __a[5] = newEdgesI;
-            __a[6] = newEdgesO;
+            __a[5] = (nint)newEdgesI;
+            __a[6] = (nint)newEdgesO;
             __a[7] = (nint)cutPlane;
             _m10.InvokeRaw(0, __a);
         }
-        public static void CutTriangleTwoOutside(global::H3Game.Habrador_Computational_Geometry.MyMeshVertex O1, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex O2, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex I1, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? newMeshO, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? newMeshI, nint newEdgesI, nint newEdgesO, global::H3Game.Habrador_Computational_Geometry.Plane3? cutPlane)
+        public static void CutTriangleTwoOutside(global::H3Game.Habrador_Computational_Geometry.MyMeshVertex O1, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex O2, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex I1, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? newMeshO, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? newMeshI, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? newEdgesI, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? newEdgesO, global::H3Game.Habrador_Computational_Geometry.Plane3? cutPlane)
         {
             nint* __a = stackalloc nint[8];
             __a[0] = (nint)(&O1);
@@ -154296,19 +154295,19 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[2] = (nint)(&I1);
             __a[3] = (nint)newMeshO;
             __a[4] = (nint)newMeshI;
-            __a[5] = newEdgesI;
-            __a[6] = newEdgesO;
+            __a[5] = (nint)newEdgesI;
+            __a[6] = (nint)newEdgesO;
             __a[7] = (nint)cutPlane;
             _m12.InvokeRaw(0, __a);
         }
-        public static void AddTriangleToMesh(global::H3Game.Habrador_Computational_Geometry.MyMeshVertex v1, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex v2, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex v3, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? mesh, nint newEdges)
+        public static void AddTriangleToMesh(global::H3Game.Habrador_Computational_Geometry.MyMeshVertex v1, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex v2, global::H3Game.Habrador_Computational_Geometry.MyMeshVertex v3, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? mesh, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? newEdges)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&v1);
             __a[1] = (nint)(&v2);
             __a[2] = (nint)(&v3);
             __a[3] = (nint)mesh;
-            __a[4] = newEdges;
+            __a[4] = (nint)newEdges;
             _m14.InvokeRaw(0, __a);
         }
         public static bool ArePointsOnOneSideOfPlane(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector3>? points, global::H3Game.Habrador_Computational_Geometry.Plane3? plane)
@@ -154343,10 +154342,10 @@ namespace H3Game.Habrador_Computational_Geometry
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("DisplayEdgesWithNoOpposite", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.HalfEdge3>", "UnityEngine.Transform", "UnityEngine.Color", "System.Single")) : __m0;
-        public static void DisplayEdgesWithNoOpposite(nint edges, global::H3Game.UnityEngine.Transform? trans, global::H3Lib.Unity.Color color, float timer)
+        public static void DisplayEdgesWithNoOpposite(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? edges, global::H3Game.UnityEngine.Transform? trans, global::H3Lib.Unity.Color color, float timer)
         {
             nint* __a = stackalloc nint[4];
-            __a[0] = edges;
+            __a[0] = (nint)edges;
             __a[1] = (nint)trans;
             __a[2] = (nint)(&color);
             __a[3] = (nint)(&timer);
@@ -154368,12 +154367,12 @@ namespace H3Game.Habrador_Computational_Geometry
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GenerateVoronoiDiagram", "Habrador_Computational_Geometry.HalfEdgeData3")) : __m0;
-        public static nint GenerateVoronoiDiagram(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? delaunayTriangulation)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell3?>? GenerateVoronoiDiagram(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? delaunayTriangulation)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)delaunayTriangulation;
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell3?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.VoronoiCell3.From));
         }
         /// <summary>The game methods of Delaunay3DToVoronoiAlgorithm, for Hook.Install.</summary>
         public static class Methods
@@ -154393,10 +154392,10 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GenerateTriangulation", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.MyVector2>", "Habrador_Computational_Geometry.HalfEdgeData2")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("FlipEdges", "Habrador_Computational_Geometry.HalfEdgeData2")) : __m2;
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? GenerateTriangulation(nint points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? GenerateTriangulation(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)triangleData;
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2.From(__r);
@@ -154430,10 +154429,10 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("AddTrianglesOppositePToStack", "Habrador_Computational_Geometry.MyVector2", "System.Collections.Generic.Stack<Habrador_Computational_Geometry.HalfEdge2>", "Habrador_Computational_Geometry.HalfEdgeData2")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("RemoveSuperTriangle", "Habrador_Computational_Geometry.Triangle2", "Habrador_Computational_Geometry.HalfEdgeData2")) : __m6;
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? GenerateTriangulation(nint points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangulationData)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? GenerateTriangulation(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangulationData)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)triangulationData;
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2.From(__r);
@@ -154528,18 +154527,18 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("TryFindCell", "Habrador_Computational_Geometry.VoronoiEdge2", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.VoronoiCell2>")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("TryAddVoronoiEdgeFromTriangleEdge", "Habrador_Computational_Geometry.HalfEdge2", "Habrador_Computational_Geometry.MyVector2", "System.Collections.Generic.List<Habrador_Computational_Geometry.VoronoiEdge2>")) : __m4;
-        public static nint GenerateVoronoiDiagram(nint sites)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell2?>? GenerateVoronoiDiagram(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? sites)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = sites;
+            __a[0] = (nint)sites;
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell2?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.VoronoiCell2.From));
         }
-        public static global::H3Game.Habrador_Computational_Geometry.VoronoiCell2? TryFindCell(global::H3Game.Habrador_Computational_Geometry.VoronoiEdge2? e, nint voronoiCells)
+        public static global::H3Game.Habrador_Computational_Geometry.VoronoiCell2? TryFindCell(global::H3Game.Habrador_Computational_Geometry.VoronoiEdge2? e, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell2?>? voronoiCells)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)e;
-            __a[1] = voronoiCells;
+            __a[1] = (nint)voronoiCells;
             nint __r = _m2.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.VoronoiCell2.From(__r);
         }
@@ -155091,14 +155090,14 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("faces")) : __f1;
         static global::H3Lib.Il2CppField __f2;
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("edges")) : __f2;
-        public nint GetUniqueEdges()
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge2?>? GetUniqueEdges()
         {
             nint __r = _m0.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge2?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdge2.From));
         }
-        public nint vertices { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint faces { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint edges { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeVertex2?>? vertices { get => global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeVertex2?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdgeVertex2.From)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace2?>? faces { get => global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace2?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace2.From)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge2?>? edges { get => global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge2?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdge2.From)); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of HalfEdgeData2, for Hook.Install.</summary>
         public static class Methods
         {
@@ -155147,10 +155146,10 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("faces")) : __f1;
         static global::H3Lib.Il2CppField __f2;
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("edges")) : __f2;
-        public nint GetUniqueEdges()
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? GetUniqueEdges()
         {
             nint __r = _m0.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdge3.From));
         }
         public void ConnectAllEdgesSlow()
         {
@@ -155166,11 +155165,11 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[0] = (nint)e;
             _m6.InvokeRaw(Ptr, __a);
         }
-        public void TryFindOppositeEdge(global::H3Game.Habrador_Computational_Geometry.HalfEdge3? e, nint otherEdges)
+        public void TryFindOppositeEdge(global::H3Game.Habrador_Computational_Geometry.HalfEdge3? e, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? otherEdges)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)e;
-            __a[1] = otherEdges;
+            __a[1] = (nint)otherEdges;
             _m8.InvokeRaw(Ptr, __a);
         }
         public void MergeMesh(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? otherMesh)
@@ -155187,19 +155186,19 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m12.InvokeRaw(Ptr, __a);
             return global::H3Game.Habrador_Computational_Geometry.MyMesh.From(__r);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.MyMesh? ConvertToMyMesh(string meshName, nint faces, global::H3Game.Habrador_Computational_Geometry.MyMesh_MeshStyle meshStyle)
+        public static global::H3Game.Habrador_Computational_Geometry.MyMesh? ConvertToMyMesh(string meshName, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>? faces, global::H3Game.Habrador_Computational_Geometry.MyMesh_MeshStyle meshStyle)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = meshName == null ? 0 : global::H3Lib.Il2Cpp.String(meshName);
-            __a[1] = faces;
+            __a[1] = (nint)faces;
             __a[2] = (nint)(&meshStyle);
             nint __r = _m14.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.MyMesh.From(__r);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? GenerateHalfEdgeDataFromFaces(nint faces)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? GenerateHalfEdgeDataFromFaces(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>? faces)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = faces;
+            __a[0] = (nint)faces;
             nint __r = _m16.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3.From(__r);
         }
@@ -155229,14 +155228,14 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[0] = (nint)f;
             _m22.InvokeRaw(Ptr, __a);
         }
-        public nint ContractTriangleHalfEdge(global::H3Game.Habrador_Computational_Geometry.HalfEdge3? e, global::H3Game.Habrador_Computational_Geometry.MyVector3 mergePos, nint timer)
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? ContractTriangleHalfEdge(global::H3Game.Habrador_Computational_Geometry.HalfEdge3? e, global::H3Game.Habrador_Computational_Geometry.MyVector3 mergePos, nint timer)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)e;
             __a[1] = (nint)(&mergePos);
             __a[2] = timer;
             nint __r = _m24.InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdge3.From));
         }
         public void RemoveTriangleAndConnectOppositeSides(global::H3Game.Habrador_Computational_Geometry.HalfEdge3? e)
         {
@@ -155244,9 +155243,9 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[0] = (nint)e;
             _m26.InvokeRaw(Ptr, __a);
         }
-        public nint verts { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint faces { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint edges { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeVertex3?>? verts { get => global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeVertex3?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdgeVertex3.From)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>? faces { get => global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3.From)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? edges { get => global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdge3.From)); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of HalfEdgeData3, for Hook.Install.</summary>
         public static class Methods
         {
@@ -155339,13 +155338,13 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[2] = (nint)data;
             _m2.InvokeRaw(0, __a);
         }
-        public static void CreateNewFace(global::H3Game.Habrador_Computational_Geometry.HalfEdge2? e_old, global::H3Game.Habrador_Computational_Geometry.MyVector2 splitPosition, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? data, nint newEdges)
+        public static void CreateNewFace(global::H3Game.Habrador_Computational_Geometry.HalfEdge2? e_old, global::H3Game.Habrador_Computational_Geometry.MyVector2 splitPosition, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? data, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge2?>? newEdges)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)e_old;
             __a[1] = (nint)(&splitPosition);
             __a[2] = (nint)data;
-            __a[3] = newEdges;
+            __a[3] = (nint)newEdges;
             _m4.InvokeRaw(0, __a);
         }
         public static void DeleteTriangleFace(global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace2? t, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? data, bool shouldSetOppositeToNull)
@@ -155396,12 +155395,12 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("normal")) : __f1;
         static global::H3Lib.Il2CppField __f2;
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("edge")) : __f2;
-        public nint GetEdgesPointingToVertex(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? meshData)
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? GetEdgesPointingToVertex(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? meshData)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)meshData;
             nint __r = _m0.InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdge3.From));
         }
         public global::H3Game.Habrador_Computational_Geometry.MyVector3 position { get => _f0.Get<global::H3Game.Habrador_Computational_Geometry.MyVector3>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.Habrador_Computational_Geometry.MyVector3 normal { get => _f1.Get<global::H3Game.Habrador_Computational_Geometry.MyVector3>(Ptr); set => _f1.Set(Ptr, value); }
@@ -155422,12 +155421,12 @@ namespace H3Game.Habrador_Computational_Geometry
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OrientTrianglesClockwise", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.Triangle2>")) : __m0;
-        public static nint OrientTrianglesClockwise(nint triangles)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? OrientTrianglesClockwise(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? triangles)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = triangles;
+            __a[0] = (nint)triangles;
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         /// <summary>The game methods of HelpMethods, for Hook.Install.</summary>
         public static class Methods
@@ -155779,63 +155778,63 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("FindEdgeFurthestApart", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.MyVector3>")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("FindPointFurthestFromEdge", "Habrador_Computational_Geometry.Edge3", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.MyVector3>")) : __m12;
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? GenerateConvexHull(nint points, bool removeUnwantedTriangles, global::H3Game.Habrador_Computational_Geometry.Normalizer3? normalizer)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? GenerateConvexHull(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? points, bool removeUnwantedTriangles, global::H3Game.Habrador_Computational_Geometry.Normalizer3? normalizer)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)(&removeUnwantedTriangles);
             __a[2] = (nint)normalizer;
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3.From(__r);
         }
-        public static void FindVisibleTrianglesAndBorderEdgesFromPoint(global::H3Game.Habrador_Computational_Geometry.MyVector3 p, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? convexHull, ref nint visibleTriangles, ref nint borderEdges)
+        public static void FindVisibleTrianglesAndBorderEdgesFromPoint(global::H3Game.Habrador_Computational_Geometry.MyVector3 p, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? convexHull, ref global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>? visibleTriangles, ref global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? borderEdges)
         {
-            fixed (nint* __p2 = &visibleTriangles)
-            fixed (nint* __p3 = &borderEdges)
-            {
-                nint* __a = stackalloc nint[4];
-                __a[0] = (nint)(&p);
-                __a[1] = (nint)convexHull;
-                __a[2] = (nint)__p2;
-                __a[3] = (nint)__p3;
-                _m2.InvokeRaw(0, __a);
-            }
+            nint* __a = stackalloc nint[4];
+            __a[0] = (nint)(&p);
+            __a[1] = (nint)convexHull;
+            nint __v2 = (nint)visibleTriangles;
+            __a[2] = (nint)(&__v2);
+            nint __v3 = (nint)borderEdges;
+            __a[3] = (nint)(&__v3);
+            _m2.InvokeRaw(0, __a);
+            visibleTriangles = global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>.From(__v2, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3.From));
+            borderEdges = global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>.From(__v3, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdge3.From));
         }
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3? FindVisibleTriangleFromPoint(global::H3Game.Habrador_Computational_Geometry.MyVector3 p, nint triangles)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3? FindVisibleTriangleFromPoint(global::H3Game.Habrador_Computational_Geometry.MyVector3 p, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>? triangles)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&p);
-            __a[1] = triangles;
+            __a[1] = (nint)triangles;
             nint __r = _m4.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3.From(__r);
         }
-        public static void BuildFirstTetrahedron(nint points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? convexHull)
+        public static void BuildFirstTetrahedron(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? convexHull)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)convexHull;
             _m6.InvokeRaw(0, __a);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.MyVector3 FindPointFurthestAwayFromPlane(nint points, global::H3Game.Habrador_Computational_Geometry.Plane3? plane)
+        public static global::H3Game.Habrador_Computational_Geometry.MyVector3 FindPointFurthestAwayFromPlane(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? points, global::H3Game.Habrador_Computational_Geometry.Plane3? plane)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)plane;
             nint __r = _m8.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.Habrador_Computational_Geometry.MyVector3*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.Edge3 FindEdgeFurthestApart(nint pointsHashSet)
+        public static global::H3Game.Habrador_Computational_Geometry.Edge3 FindEdgeFurthestApart(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? pointsHashSet)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = pointsHashSet;
+            __a[0] = (nint)pointsHashSet;
             nint __r = _m10.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.Habrador_Computational_Geometry.Edge3*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.MyVector3 FindPointFurthestFromEdge(global::H3Game.Habrador_Computational_Geometry.Edge3 edge, nint pointsHashSet)
+        public static global::H3Game.Habrador_Computational_Geometry.MyVector3 FindPointFurthestFromEdge(global::H3Game.Habrador_Computational_Geometry.Edge3 edge, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? pointsHashSet)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&edge);
-            __a[1] = pointsHashSet;
+            __a[1] = (nint)pointsHashSet;
             nint __r = _m12.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.Habrador_Computational_Geometry.MyVector3*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -156175,10 +156174,10 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3.From(__r);
         }
-        public static global::H3Game.UnityEngine.Matrix4x4 CalculateQMatrix(nint edgesPointingToVertex, bool normalizeTriangles)
+        public static global::H3Game.UnityEngine.Matrix4x4 CalculateQMatrix(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdge3?>? edgesPointingToVertex, bool normalizeTriangles)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = edgesPointingToVertex;
+            __a[0] = (nint)edgesPointingToVertex;
             __a[1] = (nint)(&normalizeTriangles);
             nint __r = _m2.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.Matrix4x4*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -156631,6 +156630,8 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UnNormalize", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.Triangle2>")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
         static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("UnNormalize", "Habrador_Computational_Geometry.HalfEdgeData2")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("UnNormalize", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.VoronoiCell2>")) : __m16;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("dMax")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -156656,12 +156657,12 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m4.InvokeRaw(Ptr, __a);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector2>());
         }
-        public nint Normalize(nint points)
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? Normalize(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = points;
+            __a[0] = (nint)points;
             nint __r = _m6.InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector2>());
         }
         public global::H3Game.Habrador_Computational_Geometry.MyVector2 UnNormalize(global::H3Game.Habrador_Computational_Geometry.MyVector2 point)
         {
@@ -156677,12 +156678,12 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m10.InvokeRaw(Ptr, __a);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector2>());
         }
-        public nint UnNormalize(nint normalized)
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? UnNormalize(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? normalized)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = normalized;
+            __a[0] = (nint)normalized;
             nint __r = _m12.InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         public global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? UnNormalize(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? data)
         {
@@ -156690,6 +156691,13 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[0] = (nint)data;
             nint __r = _m14.InvokeRaw(Ptr, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2.From(__r);
+        }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell2?>? UnNormalize(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell2?>? data)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)data;
+            nint __r = _m16.InvokeRaw(Ptr, __a);
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell2?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.VoronoiCell2.From));
         }
         public float dMax { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.Habrador_Computational_Geometry.AABB2 boundingBox { get => _f1.Get<global::H3Game.Habrador_Computational_Geometry.AABB2>(Ptr); set => _f1.Set(Ptr, value); }
@@ -156704,6 +156712,7 @@ namespace H3Game.Habrador_Computational_Geometry
             public static global::H3Lib.Il2CppMethod UnNormalize_1 => _m10;
             public static global::H3Lib.Il2CppMethod UnNormalize_2 => _m12;
             public static global::H3Lib.Il2CppMethod UnNormalize_3 => _m14;
+            public static global::H3Lib.Il2CppMethod UnNormalize_4 => _m16;
         }
     }
 
@@ -156725,13 +156734,19 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod __m8;
         static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Normalize", "Habrador_Computational_Geometry.HalfEdgeData3")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UnNormalize", "Habrador_Computational_Geometry.MyVector3")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Normalize", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.HalfEdgeFace3>")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UnNormalize", "System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector3>")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UnNormalize", "Habrador_Computational_Geometry.MyVector3")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("UnNormalize", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.Triangle3>")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("UnNormalize", "System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector3>")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("UnNormalize", "Habrador_Computational_Geometry.HalfEdgeData3")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("UnNormalize", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.Triangle3>")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("UnNormalize", "Habrador_Computational_Geometry.HalfEdgeData3")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("UnNormalize", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.HalfEdgeFace3>")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("UnNormalize", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.VoronoiCell3>")) : __m22;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("dMax")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -156757,12 +156772,12 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m4.InvokeRaw(Ptr, __a);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector3>());
         }
-        public nint Normalize(nint points)
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? Normalize(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? points)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = points;
+            __a[0] = (nint)points;
             nint __r = _m6.InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector3>());
         }
         public global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? Normalize(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? data)
         {
@@ -156771,33 +156786,54 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m8.InvokeRaw(Ptr, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3.From(__r);
         }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>? Normalize(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>? data)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)data;
+            nint __r = _m10.InvokeRaw(Ptr, __a);
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3.From));
+        }
         public global::H3Game.Habrador_Computational_Geometry.MyVector3 UnNormalize(global::H3Game.Habrador_Computational_Geometry.MyVector3 point)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&point);
-            nint __r = _m10.InvokeRaw(Ptr, __a);
+            nint __r = _m12.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Game.Habrador_Computational_Geometry.MyVector3*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector3>? UnNormalize(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector3>? normalized)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)normalized;
-            nint __r = _m12.InvokeRaw(Ptr, __a);
+            nint __r = _m14.InvokeRaw(Ptr, __a);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector3>());
         }
-        public nint UnNormalize(nint normalized)
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle3>? UnNormalize(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle3>? normalized)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = normalized;
-            nint __r = _m14.InvokeRaw(Ptr, __a);
-            return __r;
+            __a[0] = (nint)normalized;
+            nint __r = _m16.InvokeRaw(Ptr, __a);
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle3>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle3>());
         }
         public global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? UnNormalize(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? data)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)data;
-            nint __r = _m16.InvokeRaw(Ptr, __a);
+            nint __r = _m18.InvokeRaw(Ptr, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3.From(__r);
+        }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>? UnNormalize(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>? data)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)data;
+            nint __r = _m20.InvokeRaw(Ptr, __a);
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.HalfEdgeFace3.From));
+        }
+        public global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell3?>? UnNormalize(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell3?>? data)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)data;
+            nint __r = _m22.InvokeRaw(Ptr, __a);
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell3?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.VoronoiCell3.From));
         }
         public float dMax { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.Habrador_Computational_Geometry.AABB3 boundingBox { get => _f1.Get<global::H3Game.Habrador_Computational_Geometry.AABB3>(Ptr); set => _f1.Set(Ptr, value); }
@@ -156809,10 +156845,13 @@ namespace H3Game.Habrador_Computational_Geometry
             public static global::H3Lib.Il2CppMethod Normalize_1 => _m4;
             public static global::H3Lib.Il2CppMethod Normalize_2 => _m6;
             public static global::H3Lib.Il2CppMethod Normalize_3 => _m8;
-            public static global::H3Lib.Il2CppMethod UnNormalize => _m10;
-            public static global::H3Lib.Il2CppMethod UnNormalize_1 => _m12;
-            public static global::H3Lib.Il2CppMethod UnNormalize_2 => _m14;
-            public static global::H3Lib.Il2CppMethod UnNormalize_3 => _m16;
+            public static global::H3Lib.Il2CppMethod Normalize_4 => _m10;
+            public static global::H3Lib.Il2CppMethod UnNormalize => _m12;
+            public static global::H3Lib.Il2CppMethod UnNormalize_1 => _m14;
+            public static global::H3Lib.Il2CppMethod UnNormalize_2 => _m16;
+            public static global::H3Lib.Il2CppMethod UnNormalize_3 => _m18;
+            public static global::H3Lib.Il2CppMethod UnNormalize_4 => _m20;
+            public static global::H3Lib.Il2CppMethod UnNormalize_5 => _m22;
         }
     }
 
@@ -157094,35 +157133,35 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m2.InvokeRaw(0, __a);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector2>());
         }
-        public static global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? CreateSubConvexHUll(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p3, nint pointsToAdd)
+        public static global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? CreateSubConvexHUll(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p3, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? pointsToAdd)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&p1);
             __a[1] = (nint)(&p3);
-            __a[2] = pointsToAdd;
+            __a[2] = (nint)pointsToAdd;
             nint __r = _m4.InvokeRaw(0, __a);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector2>());
         }
-        public static void RemovePointsWithinTriangle(global::H3Game.Habrador_Computational_Geometry.Triangle2 t, nint points)
+        public static void RemovePointsWithinTriangle(global::H3Game.Habrador_Computational_Geometry.Triangle2 t, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&t);
-            __a[1] = points;
+            __a[1] = (nint)points;
             _m6.InvokeRaw(0, __a);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.MyVector2 FindPointFurthestFromEdge(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, nint points)
+        public static global::H3Game.Habrador_Computational_Geometry.MyVector2 FindPointFurthestFromEdge(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&p1);
             __a[1] = (nint)(&p2);
-            __a[2] = points;
+            __a[2] = (nint)points;
             nint __r = _m8.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.Habrador_Computational_Geometry.MyVector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static void DisplayPoints(nint points, global::H3Game.Habrador_Computational_Geometry.Normalizer2? normalizer)
+        public static void DisplayPoints(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, global::H3Game.Habrador_Computational_Geometry.Normalizer2? normalizer)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)normalizer;
             _m10.InvokeRaw(0, __a);
         }
@@ -157436,13 +157475,13 @@ namespace H3Game.Habrador_Computational_Geometry
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("TriangulatePoints", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.MyVector2>", "System.Boolean")) : __m0;
-        public static nint TriangulatePoints(nint points, bool addColinearPoints)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? TriangulatePoints(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, bool addColinearPoints)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)(&addColinearPoints);
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         /// <summary>The game methods of TriangleSplittingAlgorithm, for Hook.Install.</summary>
         public static class Methods
@@ -157464,29 +157503,29 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("SplitTriangleEdge", "Habrador_Computational_Geometry.Triangle2", "Habrador_Computational_Geometry.MyVector2", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.Triangle2>")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("GetTriangles", "System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector2>", "Habrador_Computational_Geometry.MyVector2")) : __m4;
-        public static nint GetTriangles(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? pointsOnHull, bool addColinearPoints)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? GetTriangles(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? pointsOnHull, bool addColinearPoints)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)pointsOnHull;
             __a[1] = (nint)(&addColinearPoints);
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static void SplitTriangleEdge(global::H3Game.Habrador_Computational_Geometry.Triangle2 t, global::H3Game.Habrador_Computational_Geometry.MyVector2 p, nint triangles)
+        public static void SplitTriangleEdge(global::H3Game.Habrador_Computational_Geometry.Triangle2 t, global::H3Game.Habrador_Computational_Geometry.MyVector2 p, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? triangles)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&t);
             __a[1] = (nint)(&p);
-            __a[2] = triangles;
+            __a[2] = (nint)triangles;
             _m2.InvokeRaw(0, __a);
         }
-        public static nint GetTriangles(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, global::H3Game.Habrador_Computational_Geometry.MyVector2 pointInside)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? GetTriangles(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, global::H3Game.Habrador_Computational_Geometry.MyVector2 pointInside)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)points;
             __a[1] = (nint)(&pointInside);
             nint __r = _m4.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         /// <summary>The game methods of TriangulateConvexHull, for Hook.Install.</summary>
         public static class Methods
@@ -157526,19 +157565,19 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("TriangulatePoints", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.MyVector2>")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("TriangulatePointsConvexHull", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.MyVector2>")) : __m2;
-        public static nint TriangulatePoints(nint pointsHashset)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? TriangulatePoints(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? pointsHashset)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = pointsHashset;
+            __a[0] = (nint)pointsHashset;
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint TriangulatePointsConvexHull(nint points)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? TriangulatePointsConvexHull(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = points;
+            __a[0] = (nint)points;
             nint __r = _m2.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         /// <summary>The game methods of VisibleEdgesTriangulationAlgorithm, for Hook.Install.</summary>
         public static class Methods
@@ -157631,25 +157670,25 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("CanFormConvexHull_2d", "System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector2>")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
         static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("CanFormConvexHull_3d", "System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector3>")) : __m8;
-        public static global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? JarvisMarch_2D(nint points)
+        public static global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? JarvisMarch_2D(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = points;
+            __a[0] = (nint)points;
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector2>());
         }
-        public static global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? Quickhull_2D(nint points, bool includeColinearPoints)
+        public static global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? Quickhull_2D(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, bool includeColinearPoints)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)(&includeColinearPoints);
             nint __r = _m2.InvokeRaw(0, __a);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector2>());
         }
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? Iterative_3D(nint points, bool removeUnwantedTriangles, global::H3Game.Habrador_Computational_Geometry.Normalizer3? normalizer)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? Iterative_3D(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector3>? points, bool removeUnwantedTriangles, global::H3Game.Habrador_Computational_Geometry.Normalizer3? normalizer)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)(&removeUnwantedTriangles);
             __a[2] = (nint)normalizer;
             nint __r = _m4.InvokeRaw(0, __a);
@@ -157746,28 +157785,28 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("PointByPoint", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.MyVector2>", "Habrador_Computational_Geometry.HalfEdgeData2")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("ConstrainedBySloan", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.MyVector2>", "System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector2>", "System.Collections.Generic.HashSet<System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector2>>", "System.Boolean", "Habrador_Computational_Geometry.HalfEdgeData2")) : __m4;
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? FlippingEdges(nint points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? FlippingEdges(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)triangleData;
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2.From(__r);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? PointByPoint(nint points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? PointByPoint(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)triangleData;
             nint __r = _m2.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2.From(__r);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? ConstrainedBySloan(nint points, global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? hull, nint holes, bool shouldRemoveTriangles, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? ConstrainedBySloan(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? hull, global::H3Lib.GameSet<global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>?>? holes, bool shouldRemoveTriangles, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? triangleData)
         {
             nint* __a = stackalloc nint[5];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)hull;
-            __a[2] = holes;
+            __a[2] = (nint)holes;
             __a[3] = (nint)(&shouldRemoveTriangles);
             __a[4] = (nint)triangleData;
             nint __r = _m4.InvokeRaw(0, __a);
@@ -157813,30 +157852,30 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("CountLinkedVertices", "Habrador_Computational_Geometry.LinkedVertex")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
         static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("DisplayVertices", "System.Collections.Generic.List<Habrador_Computational_Geometry.LinkedVertex>")) : __m22;
-        public static nint Triangulate(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? vertices, global::H3Lib.GameList<global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>?>? allHoleVertices, bool optimizeTriangles)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? Triangulate(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? vertices, global::H3Lib.GameList<global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>?>? allHoleVertices, bool optimizeTriangles)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)vertices;
             __a[1] = (nint)allHoleVertices;
             __a[2] = (nint)(&optimizeTriangles);
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static void OptimizeTriangle(global::H3Game.Habrador_Computational_Geometry.Triangle2 t, nint triangulation)
+        public static void OptimizeTriangle(global::H3Game.Habrador_Computational_Geometry.Triangle2 t, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? triangulation)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&t);
-            __a[1] = triangulation;
+            __a[1] = (nint)triangulation;
             _m2.InvokeRaw(0, __a);
         }
-        public static void FindEdgeInTriangulation(global::H3Game.Habrador_Computational_Geometry.Triangle2 tNew, nint triangulation, ref bool hasOppositeEdge, ref global::H3Game.Habrador_Computational_Geometry.Triangle2 tOpposite, ref global::H3Game.Habrador_Computational_Geometry.Edge2? edgeToSwap)
+        public static void FindEdgeInTriangulation(global::H3Game.Habrador_Computational_Geometry.Triangle2 tNew, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? triangulation, ref bool hasOppositeEdge, ref global::H3Game.Habrador_Computational_Geometry.Triangle2 tOpposite, ref global::H3Game.Habrador_Computational_Geometry.Edge2? edgeToSwap)
         {
             fixed (bool* __p2 = &hasOppositeEdge)
             fixed (global::H3Game.Habrador_Computational_Geometry.Triangle2* __p3 = &tOpposite)
             {
                 nint* __a = stackalloc nint[5];
                 __a[0] = (nint)(&tNew);
-                __a[1] = triangulation;
+                __a[1] = (nint)triangulation;
                 __a[2] = (nint)__p2;
                 __a[3] = (nint)__p3;
                 nint __v4 = (nint)edgeToSwap;
@@ -157845,28 +157884,28 @@ namespace H3Game.Habrador_Computational_Geometry
                 edgeToSwap = global::H3Game.Habrador_Computational_Geometry.Edge2.From(__v4);
             }
         }
-        public static void ReconfigureAdjacentVertex(global::H3Game.Habrador_Computational_Geometry.LinkedVertex? v, nint convexVerts, nint reflectVerts, nint earVerts)
+        public static void ReconfigureAdjacentVertex(global::H3Game.Habrador_Computational_Geometry.LinkedVertex? v, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.LinkedVertex?>? convexVerts, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.LinkedVertex?>? reflectVerts, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.LinkedVertex?>? earVerts)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)v;
-            __a[1] = convexVerts;
-            __a[2] = reflectVerts;
-            __a[3] = earVerts;
+            __a[1] = (nint)convexVerts;
+            __a[2] = (nint)reflectVerts;
+            __a[3] = (nint)earVerts;
             _m6.InvokeRaw(0, __a);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.LinkedVertex? GetEarVertex(nint earVertices, bool optimizeTriangles)
+        public static global::H3Game.Habrador_Computational_Geometry.LinkedVertex? GetEarVertex(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.LinkedVertex?>? earVertices, bool optimizeTriangles)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = earVertices;
+            __a[0] = (nint)earVertices;
             __a[1] = (nint)(&optimizeTriangles);
             nint __r = _m8.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.LinkedVertex.From(__r);
         }
-        public static bool IsVertexEar(global::H3Game.Habrador_Computational_Geometry.LinkedVertex? vertex, nint reflectVertices)
+        public static bool IsVertexEar(global::H3Game.Habrador_Computational_Geometry.LinkedVertex? vertex, global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.LinkedVertex?>? reflectVertices)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)vertex;
-            __a[1] = reflectVertices;
+            __a[1] = (nint)reflectVertices;
             nint __r = _m10.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -157952,24 +157991,24 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ConnectedLineSegments", "System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector2>", "System.Single", "System.Boolean")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Arrow", "Habrador_Computational_Geometry.MyVector2", "Habrador_Computational_Geometry.MyVector2", "System.Single", "System.Single")) : __m10;
-        public static nint GenerateGrid(float width, int cells)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? GenerateGrid(float width, int cells)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&width);
             __a[1] = (nint)(&cells);
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint Circle(global::H3Game.Habrador_Computational_Geometry.MyVector2 center, float radius, int resolution)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? Circle(global::H3Game.Habrador_Computational_Geometry.MyVector2 center, float radius, int resolution)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&center);
             __a[1] = (nint)(&radius);
             __a[2] = (nint)(&resolution);
             nint __r = _m2.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint CircleHollow(global::H3Game.Habrador_Computational_Geometry.MyVector2 center, float innerRadius, int resolution, float width)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? CircleHollow(global::H3Game.Habrador_Computational_Geometry.MyVector2 center, float innerRadius, int resolution, float width)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&center);
@@ -157977,27 +158016,27 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[2] = (nint)(&resolution);
             __a[3] = (nint)(&width);
             nint __r = _m4.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint LineSegment(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, float width)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? LineSegment(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, float width)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&p1);
             __a[1] = (nint)(&p2);
             __a[2] = (nint)(&width);
             nint __r = _m6.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint ConnectedLineSegments(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, float width, bool isConnected)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? ConnectedLineSegments(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, float width, bool isConnected)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)points;
             __a[1] = (nint)(&width);
             __a[2] = (nint)(&isConnected);
             nint __r = _m8.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint Arrow(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, float lineWidth, float arrowSize)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? Arrow(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, float lineWidth, float arrowSize)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&p1);
@@ -158005,7 +158044,7 @@ namespace H3Game.Habrador_Computational_Geometry
             __a[2] = (nint)(&lineWidth);
             __a[3] = (nint)(&arrowSize);
             nint __r = _m10.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         /// <summary>The game methods of _GenerateMesh, for Hook.Install.</summary>
         public static class Methods
@@ -158196,10 +158235,10 @@ namespace H3Game.Habrador_Computational_Geometry
             nint __r = _m28.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.Habrador_Computational_Geometry.MyVector3*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static global::H3Game.Habrador_Computational_Geometry.Triangle2 GenerateSupertriangle(nint points)
+        public static global::H3Game.Habrador_Computational_Geometry.Triangle2 GenerateSupertriangle(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = points;
+            __a[0] = (nint)points;
             nint __r = _m30.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.Habrador_Computational_Geometry.Triangle2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -158602,47 +158641,47 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Triangle3ToMesh", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.Triangle3>")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Triangles2ToMesh", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.Triangle2>", "System.Boolean", "System.Single")) : __m10;
-        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? Triangle2ToHalfEdge2(nint triangles, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? data)
+        public static global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? Triangle2ToHalfEdge2(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? triangles, global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? data)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = triangles;
+            __a[0] = (nint)triangles;
             __a[1] = (nint)data;
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2.From(__r);
         }
-        public static nint HalfEdge2ToTriangle2(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? data)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? HalfEdge2ToTriangle2(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData2? data)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)data;
             nint __r = _m2.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint MeshToTriangle2(global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>? meshVertices, global::H3Lib.GameArray<int>? meshTriangles)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? MeshToTriangle2(global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>? meshVertices, global::H3Lib.GameArray<int>? meshTriangles)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)meshVertices;
             __a[1] = (nint)meshTriangles;
             nint __r = _m4.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static global::H3Game.UnityEngine.Mesh? Triangle3ToCompressedMesh(nint triangles)
+        public static global::H3Game.UnityEngine.Mesh? Triangle3ToCompressedMesh(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle3>? triangles)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = triangles;
+            __a[0] = (nint)triangles;
             nint __r = _m6.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.Mesh.From(__r);
         }
-        public static global::H3Game.UnityEngine.Mesh? Triangle3ToMesh(nint triangles)
+        public static global::H3Game.UnityEngine.Mesh? Triangle3ToMesh(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle3>? triangles)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = triangles;
+            __a[0] = (nint)triangles;
             nint __r = _m8.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.Mesh.From(__r);
         }
-        public static global::H3Game.UnityEngine.Mesh? Triangles2ToMesh(nint triangles, bool useCompressedMesh, float meshHeight)
+        public static global::H3Game.UnityEngine.Mesh? Triangles2ToMesh(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? triangles, bool useCompressedMesh, float meshHeight)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = triangles;
+            __a[0] = (nint)triangles;
             __a[1] = (nint)(&useCompressedMesh);
             __a[2] = (nint)(&meshHeight);
             nint __r = _m10.InvokeRaw(0, __a);
@@ -158675,36 +158714,36 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("PointsOnConvexHull", "System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector2>", "System.Boolean")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("PointsOnConvexHull", "System.Collections.Generic.List<Habrador_Computational_Geometry.MyVector2>", "Habrador_Computational_Geometry.MyVector2")) : __m6;
-        public static nint TriangleSplitting(nint points, bool addColinearPoints)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? TriangleSplitting(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, bool addColinearPoints)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = points;
+            __a[0] = (nint)points;
             __a[1] = (nint)(&addColinearPoints);
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint VisibleEdgesTriangulation(nint points)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? VisibleEdgesTriangulation(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = points;
+            __a[0] = (nint)points;
             nint __r = _m2.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint PointsOnConvexHull(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? pointsOnConvexHull, bool addColinearPoints)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? PointsOnConvexHull(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? pointsOnConvexHull, bool addColinearPoints)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)pointsOnConvexHull;
             __a[1] = (nint)(&addColinearPoints);
             nint __r = _m4.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint PointsOnConvexHull(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? pointsOnConvexHull, global::H3Game.Habrador_Computational_Geometry.MyVector2 insidePoint)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? PointsOnConvexHull(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? pointsOnConvexHull, global::H3Game.Habrador_Computational_Geometry.MyVector2 insidePoint)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)pointsOnConvexHull;
             __a[1] = (nint)(&insidePoint);
             nint __r = _m6.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         /// <summary>The game methods of _TriangulatePoints, for Hook.Install.</summary>
         public static class Methods
@@ -158727,19 +158766,19 @@ namespace H3Game.Habrador_Computational_Geometry
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("DelaunyToVoronoi", "System.Collections.Generic.HashSet<Habrador_Computational_Geometry.MyVector2>")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Delaunay3DToVoronoi", "Habrador_Computational_Geometry.HalfEdgeData3")) : __m2;
-        public static nint DelaunyToVoronoi(nint sites)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell2?>? DelaunyToVoronoi(global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.MyVector2>? sites)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = sites;
+            __a[0] = (nint)sites;
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell2?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.VoronoiCell2.From));
         }
-        public static nint Delaunay3DToVoronoi(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? delaunayTriangulation)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell3?>? Delaunay3DToVoronoi(global::H3Game.Habrador_Computational_Geometry.HalfEdgeData3? delaunayTriangulation)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)delaunayTriangulation;
             nint __r = _m2.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.VoronoiCell3?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Habrador_Computational_Geometry.VoronoiCell3.From));
         }
         /// <summary>The game methods of _Voronoi, for Hook.Install.</summary>
         public static class Methods
@@ -158875,13 +158914,13 @@ namespace H3Game.Habrador_Computational_Geometry.MeshAlgorithms
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GenerateGrid", "System.Single", "System.Int32")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ConvertArrayPos", "System.Int32", "System.Int32", "System.Int32")) : __m2;
-        public static nint GenerateGrid(float width, int cells)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? GenerateGrid(float width, int cells)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&width);
             __a[1] = (nint)(&cells);
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         public static int ConvertArrayPos(int width, int row, int col)
         {
@@ -158927,16 +158966,16 @@ namespace H3Game.Habrador_Computational_Geometry.MeshAlgorithms
         static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("GetAverageNormal", "Habrador_Computational_Geometry.MyVector2", "Habrador_Computational_Geometry.MyVector2", "Habrador_Computational_Geometry.MyVector2")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
         static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("Arrow", "Habrador_Computational_Geometry.MyVector2", "Habrador_Computational_Geometry.MyVector2", "System.Single", "System.Single")) : __m18;
-        public static nint Circle(global::H3Game.Habrador_Computational_Geometry.MyVector2 center, float radius, int resolution)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? Circle(global::H3Game.Habrador_Computational_Geometry.MyVector2 center, float radius, int resolution)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&center);
             __a[1] = (nint)(&radius);
             __a[2] = (nint)(&resolution);
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint CircleHollow(global::H3Game.Habrador_Computational_Geometry.MyVector2 center, float innerRadius, int resolution, float width)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? CircleHollow(global::H3Game.Habrador_Computational_Geometry.MyVector2 center, float innerRadius, int resolution, float width)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&center);
@@ -158944,7 +158983,7 @@ namespace H3Game.Habrador_Computational_Geometry.MeshAlgorithms
             __a[2] = (nint)(&resolution);
             __a[3] = (nint)(&width);
             nint __r = _m2.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         public static global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? GenerateCirclePoints(global::H3Game.Habrador_Computational_Geometry.MyVector2 center, float radius, int resolution)
         {
@@ -158955,16 +158994,16 @@ namespace H3Game.Habrador_Computational_Geometry.MeshAlgorithms
             nint __r = _m4.InvokeRaw(0, __a);
             return global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.MyVector2>());
         }
-        public static nint LineSegment(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, float width)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? LineSegment(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, float width)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&p1);
             __a[1] = (nint)(&p2);
             __a[2] = (nint)(&width);
             nint __r = _m6.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint LineSegment(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1_T, global::H3Game.Habrador_Computational_Geometry.MyVector2 p1_B, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2_T, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2_B)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? LineSegment(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1_T, global::H3Game.Habrador_Computational_Geometry.MyVector2 p1_B, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2_T, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2_B)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&p1_T);
@@ -158972,16 +159011,16 @@ namespace H3Game.Habrador_Computational_Geometry.MeshAlgorithms
             __a[2] = (nint)(&p2_T);
             __a[3] = (nint)(&p2_B);
             nint __r = _m8.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
-        public static nint ConnectedLineSegments(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, float width, bool isConnected)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? ConnectedLineSegments(global::H3Lib.GameList<global::H3Game.Habrador_Computational_Geometry.MyVector2>? points, float width, bool isConnected)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)points;
             __a[1] = (nint)(&width);
             __a[2] = (nint)(&isConnected);
             nint __r = _m10.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         public static global::H3Game.Habrador_Computational_Geometry.MyVector2 GetIntersectionPoint(global::H3Game.Habrador_Computational_Geometry.MyVector2 a, global::H3Game.Habrador_Computational_Geometry.MyVector2 b, global::H3Game.Habrador_Computational_Geometry.MyVector2 c, float halfWidth, bool isTopPoint)
         {
@@ -159011,7 +159050,7 @@ namespace H3Game.Habrador_Computational_Geometry.MeshAlgorithms
             nint __r = _m16.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.Habrador_Computational_Geometry.MyVector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint Arrow(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, float lineWidth, float arrowSize)
+        public static global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>? Arrow(global::H3Game.Habrador_Computational_Geometry.MyVector2 p1, global::H3Game.Habrador_Computational_Geometry.MyVector2 p2, float lineWidth, float arrowSize)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&p1);
@@ -159019,7 +159058,7 @@ namespace H3Game.Habrador_Computational_Geometry.MeshAlgorithms
             __a[2] = (nint)(&lineWidth);
             __a[3] = (nint)(&arrowSize);
             nint __r = _m18.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameSet<global::H3Game.Habrador_Computational_Geometry.Triangle2>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Habrador_Computational_Geometry.Triangle2>());
         }
         /// <summary>The game methods of Shapes, for Hook.Install.</summary>
         public static class Methods
@@ -161224,8 +161263,8 @@ namespace H3Game.Reflector
             __a[1] = (nint)outputCubemap;
             _m62.InvokeRaw(Ptr, __a);
         }
-        public static nint instances { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
-        public static nint targets { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameSet<global::H3Game.Reflector.ReflectorProbe?>? instances { get => global::H3Lib.GameSet<global::H3Game.Reflector.ReflectorProbe?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Reflector.ReflectorProbe.From)); set => _f0.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameDictionary<int, global::H3Game.Reflector.ReflectorProbe_RenderPair>? targets { get => global::H3Lib.GameDictionary<int, global::H3Game.Reflector.ReflectorProbe_RenderPair>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Struct<global::H3Game.Reflector.ReflectorProbe_RenderPair>()); set => _f1.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.Camera? renderCamera { get => global::H3Game.UnityEngine.Camera.From(_f2.GetStaticObject()); set => _f2.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.Material? mirror { get => global::H3Game.UnityEngine.Material.From(_f3.GetStaticObject()); set => _f3.SetStaticObject((nint)value); }
         public static global::H3Lib.GameArray<global::H3Lib.Unity.Quaternion>? orientations { get => global::H3Lib.GameArray<global::H3Lib.Unity.Quaternion>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Quaternion>()); set => _f4.SetStaticObject((nint)value); }
@@ -161306,7 +161345,8 @@ namespace H3Game.Reflector
         public global::H3Game.UnityEngine.RenderTexture? render { get => global::H3Game.UnityEngine.RenderTexture.From(__render); set => __render = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __mirror;
         public global::H3Game.UnityEngine.RenderTexture? mirror { get => global::H3Game.UnityEngine.RenderTexture.From(__mirror); set => __mirror = (nint)value; }
-        [global::System.Runtime.InteropServices.FieldOffset(16)] public nint reflections;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public nint __reflections;
+        public global::H3Lib.GameSet<global::H3Game.Reflector.ReflectorProbe?>? reflections { get => global::H3Lib.GameSet<global::H3Game.Reflector.ReflectorProbe?>.From(__reflections, global::H3Lib.GameItem.Object(global::H3Game.Reflector.ReflectorProbe.From)); set => __reflections = (nint)value; }
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Render")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -161337,14 +161377,14 @@ namespace H3Game.Reflector
                 }
             }
         }
-        public nint Reflections
+        public global::H3Lib.GameSet<global::H3Game.Reflector.ReflectorProbe?>? Reflections
         {
             get
             {
                 fixed (ReflectorProbe_RenderPair* __s = &this)
                 {
                     nint __r = _m4.InvokeRaw((nint)__s, null);
-                    return __r;
+                    return global::H3Lib.GameSet<global::H3Game.Reflector.ReflectorProbe?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Reflector.ReflectorProbe.From));
                 }
             }
         }

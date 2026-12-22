@@ -4657,7 +4657,7 @@ namespace H3Game.UnityEngine.Android
             _m0.InvokeRaw(Ptr, __a);
         }
         public nint m_Callback { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint m_AssetPacks { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.Android.AndroidAssetPackStatus>? m_AssetPacks { get => global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.Android.AndroidAssetPackStatus>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Android.AndroidAssetPackStatus>()); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of AndroidAssetPacks_AssetPackManagerDownloadStatusCallback, for Hook.Install.</summary>
         public static new class Methods
         {

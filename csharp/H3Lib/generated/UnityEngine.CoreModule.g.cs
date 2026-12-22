@@ -11518,7 +11518,7 @@ namespace H3Game.UnityEngine
             return __r == 0 ? default : *(double*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.UnityEngine.ExpressionEvaluator_PcgRandom s_Random { get => _f0.GetStatic<global::H3Game.UnityEngine.ExpressionEvaluator_PcgRandom>(); set => _f0.SetStatic(value); }
-        public static nint s_Operators { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.ExpressionEvaluator_Operator?>? s_Operators { get => global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.ExpressionEvaluator_Operator?>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.ExpressionEvaluator_Operator.From)); set => _f1.SetStaticObject((nint)value); }
         /// <summary>The game methods of ExpressionEvaluator, for Hook.Install.</summary>
         public static class Methods
         {
@@ -14638,7 +14638,7 @@ namespace H3Game.UnityEngine
             _m144.InvokeRaw(0, __a);
         }
         public static int kMaxDrawMeshInstanceCount { get => _f0.GetStatic<int>(); set => _f0.SetStatic(value); }
-        public static nint s_RenderInstancedDataLayouts { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.RenderInstancedDataLayout>? s_RenderInstancedDataLayouts { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.RenderInstancedDataLayout>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RenderInstancedDataLayout>()); set => _f1.SetStaticObject((nint)value); }
         /// <summary>The game methods of Graphics, for Hook.Install.</summary>
         public static class Methods
         {

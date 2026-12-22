@@ -64,12 +64,12 @@ namespace H3Game.UnityEngine
                 return __r;
             }
         }
-        public nint headers
+        public global::H3Lib.GameDictionary<string, string?>? headers
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameDictionary<string, string?>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.String);
             }
         }
         public global::H3Lib.GameArray<byte>? data
@@ -1280,25 +1280,25 @@ namespace H3Game.UnityEngine.Networking
             __a[1] = (nint)formData;
             _m98.InvokeRaw(0, __a);
         }
-        public static global::H3Game.UnityEngine.Networking.UnityWebRequest? Post(string uri, nint formFields)
+        public static global::H3Game.UnityEngine.Networking.UnityWebRequest? Post(string uri, global::H3Lib.GameDictionary<string, string?>? formFields)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = uri == null ? 0 : global::H3Lib.Il2Cpp.String(uri);
-            __a[1] = formFields;
+            __a[1] = (nint)formFields;
             nint __r = _m100.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.Networking.UnityWebRequest.From(__r);
         }
-        public static void SetupPost(global::H3Game.UnityEngine.Networking.UnityWebRequest? request, nint formFields)
+        public static void SetupPost(global::H3Game.UnityEngine.Networking.UnityWebRequest? request, global::H3Lib.GameDictionary<string, string?>? formFields)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)request;
-            __a[1] = formFields;
+            __a[1] = (nint)formFields;
             _m102.InvokeRaw(0, __a);
         }
-        public static global::H3Lib.GameArray<byte>? SerializeSimpleForm(nint formFields)
+        public static global::H3Lib.GameArray<byte>? SerializeSimpleForm(global::H3Lib.GameDictionary<string, string?>? formFields)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = formFields;
+            __a[0] = (nint)formFields;
             nint __r = _m104.InvokeRaw(0, __a);
             return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }

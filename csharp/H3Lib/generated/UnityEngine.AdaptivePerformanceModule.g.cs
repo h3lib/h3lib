@@ -1876,7 +1876,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         }
         public static global::H3Game.Unity.Profiling.ProfilerCategory AdaptivePerformanceProfilerCategory { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerCategory>(); set => _f0.SetStatic(value); }
         public static int kScalerDataTag { get => _f1.GetStatic<int>(); set => _f1.SetStatic(value); }
-        public static nint scalerInfos { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
+        public static global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceProfilerStats_ScalerInfo>? scalerInfos { get => global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceProfilerStats_ScalerInfo>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceProfilerStats_ScalerInfo>()); set => _f2.SetStaticObject((nint)value); }
         /// <summary>The game methods of AdaptivePerformanceProfilerStats, for Hook.Install.</summary>
         public static class Methods
         {

@@ -336,8 +336,9 @@ GameLoop.Run(() =>
 
 ### Go to another scene
 
-**Tested** with the hub, the Indoor Range and the Proving Grounds. From the hub, the game only lets the player's things
-come along into Facility runs. Leaving a Facility run like this probably loses it.
+**Tested** with the hub, the Indoor Range and the Proving Grounds. What the player wears and has on the sling comes along,
+also from the hub into the sandbox, which the game itself doesn't allow. Add `keepItems: false` for the place's usual gear
+instead; the hub gives the player's own back. Leaving a Facility run like this probably loses it.
 
 ```csharp
 Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>

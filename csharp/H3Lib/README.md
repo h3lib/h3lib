@@ -241,8 +241,9 @@ seen to do its work.
 `GiveMoney`, `TakeMoney`, `GiveExperience`, `Hurt` and dying change the player's **save**. Money and
 experience are not tested in the game.
 
-`GameWorld.LoadScene(GameWorld.FindScene("Indoor Range")!)` goes to another scene. From the hub, the game only lets the
-player's things come along into Facility runs. The Facility needs such a run, or it is empty:
+`GameWorld.LoadScene(GameWorld.FindScene("Indoor Range")!)` goes to another scene, with what the
+player wears and has on the sling, also from the hub into the sandbox, which the game itself doesn't allow. With
+`keepItems: false` they get that place's usual gear, and their own back in the hub. The Facility needs such a run, or it is empty:
 `GameWorld.StartFacility(level, seed)` starts one as free play does, and `Facility.I?.State` says when it is ready.
 
 ## The wrist menu

@@ -182,10 +182,10 @@ public static class GameWorld
         return all.Find(s => Is(s.Name)) ?? all.Find(s => Is(s.name)) ?? all.Find(s => Is(s.RefId.RefId));
     }
 
-    // Goes to another scene, as the game does it: with its loading screen, in the background. keepItems is for
-    // what the player wears and holds, but from the hub the game only lets that into Facility runs, not into the
-    // sandbox, trials or certifications. The Facility needs a run first: see StartFacility. False if the game is
-    // already loading one. GameLoop.WhenSceneChanges tells
+    // Goes to another scene, as the game does it: with its loading screen, in the background. keepItems takes along what
+    // the player wears and has on the sling, also from the hub into the sandbox, where the game itself doesn't let it.
+    // Without it, the player gets the usual gear of that place; the hub gives back what they had there. The Facility
+    // needs a run first: see StartFacility. False if the game is already loading one. GameLoop.WhenSceneChanges tells
     // when you are there.
     public static bool LoadScene(SceneDef scene, bool keepItems = true, bool keepHealth = false)
     {

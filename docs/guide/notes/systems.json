@@ -1048,7 +1048,7 @@
   "use": "FLSceneManager.SceneTransitionAsync(CommonSceneDefs.Hub, true, true);   // to the hub, keeping your things",
   "members": {
    "SceneTransitionAsync": {
-    "note": "Goes to a scene, with the loading screen: `GameWorld.LoadScene`. The two switches are for the player's things and health, but from the hub the game only lets things into Facility runs, not into the sandbox, trials or certifications. The Facility needs a run first: `GameWorld.StartFacility`.",
+    "note": "Goes to a scene, with the loading screen: `GameWorld.LoadScene`. The two switches are for the player's things and health, and the first also works from the hub into the sandbox, which the game itself doesn't allow. The Facility needs a run first: `GameWorld.StartFacility`.",
     "sure": "tested"
    },
    "_currentScene": {
@@ -1152,8 +1152,8 @@
     "sure": "clear"
    },
    "KeepPlayerStateFromHub": {
-    "note": "Whether the player's things come along from the hub: only into Facility runs.",
-    "sure": "clear"
+    "note": "Whether the player's things come along from the hub; false for the sandbox. Changing it does nothing when a mod loads the scene: there only LoadScene's keepItems counts. Probably read by the game's own menus.",
+    "sure": "tested"
    }
   }
  },

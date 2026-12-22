@@ -18,6 +18,8 @@ static class LevelTests
 {
     static string[] levels = [];
     static string die = "";
+    static bool keep = true;
+    static string carry = "";   // "carry=on" or "off": swaps what is on the sling for a gun, with KeepPlayerStateFromHub so; "keep=no": LoadScene without keepItems
     static int next;
     static Action<string, bool> check = null!;
     static Action<string> photo = null!;
@@ -34,6 +36,8 @@ static class LevelTests
         Config config = Config.Load(ModData.Combine("apptest.cfg"));
         levels = config.Get("level", "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         die = config.Get("die", "");
+        carry = config.Get("carry", "");
+        keep = config.Get("keep", "") != "no";
         if (!On) return;
         GamePlayer.WhenHurt(d => heard.Add($"hurt {d.amount:0.#}"));
         GamePlayer.WhenDies(_ => heard.Add("died"));
@@ -69,6 +73,7 @@ static class LevelTests
         if (scene.Name == "Start Screen") return;
         if (arrived)
         {
+            if (next == 0 && carry != "") After(12, "a gun on the sling", Sling);
             if (next == 0) After(14, "leaving the hub", Leave)   /* the auto hub mod moves the player there for 9 s */;
             else Log.Info("a scene we didn't ask for");
             return;
@@ -81,6 +86,7 @@ static class LevelTests
         check($"arrived in {scene.Name}", scene.Name == wanted);
         After(5, wanted, () =>
         {
+            if (carry != "") Log.Info($"carry {carry}, in {wanted}: {Carried()}");
             Log.Info($"{wanted}: heard {Heard()}; holding {GameItems.Held(ControllerHand.Right)?.name}, guns here {string.Join(", ", GameObjects.All<FirearmBase>().Select(g => g.name))}; health {GamePlayer.Health}; player at {GamePlayer.Position}");
             check($"a player in {wanted}", Player.I != null && GamePlayer.IsAlive);
             if (last) After(2, "the end", finish);
@@ -90,6 +96,27 @@ static class LevelTests
     }
 
     // To the next one, with a gun in the hand.
+    static string Carried()
+    {
+        Player player = Player.I!;
+        IEnumerable<string> worn = new[] { player.wearableSlots!.belt, player.wearableSlots.chest, player.wearableSlots.backpack }
+            .Select(slot => slot?.Worn is { } w ? w.gameObject!.name : "nothing");
+        Pocket? sling = player.pockets?.rifleSling;
+        return $"sling {(sling?.Occupied == true ? sling.GetMainStored()?.gameObject!.name : "empty")}; belt, chest, back: {string.Join(", ", worn)}";
+    }
+
+    static void Sling()
+    {
+        GameModeDef mode = GameWorld.FindScene(levels[0])!.GameMode!;
+        Log.Info($"{mode.name}.KeepPlayerStateFromHub was {mode.KeepPlayerStateFromHub}, now {carry}; before: {Carried()}");
+        mode.KeepPlayerStateFromHub = carry == "on";
+        Pocket sling = Player.I!.pockets!.rifleSling!;
+        if (sling.GetMainStored() is { } old) sling.Remove(old);
+        Storable gun = GameItems.SpawnInFront(GameItems.Find("AK74")!)!.GetComponentInChildren<Storable>()!;
+        sling.Store(gun, false, true, false);
+        check($"on the sling: {Carried()}", sling.GetMainStored()?.gameObject!.name.Contains("AK74") == true);
+    }
+
     static void Leave()
     {
         string to = next < levels.Length ? levels[next] : "Hub";
@@ -104,7 +131,7 @@ static class LevelTests
             StartRun();
             return;
         }
-        check($"LoadScene {to}", GameWorld.LoadScene(GameWorld.FindScene(to)!));
+        check($"LoadScene {to}", GameWorld.LoadScene(GameWorld.FindScene(to)!, keep));
         check("not twice", !GameWorld.LoadScene(GameWorld.FindScene(to)!));
     }
 

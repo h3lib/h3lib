@@ -489,8 +489,8 @@
   "sure": "clear",
   "members": {
    "rifleSling": {
-    "note": "The slot on your shoulder for a long gun.",
-    "sure": "clear"
+    "note": "The sling every player has. Remove(old), then Store(storable, false, true, false) hangs a thing on it.",
+    "sure": "tested"
    },
    "GetPocket": {
     "note": "Finds a pocket by its tag.",

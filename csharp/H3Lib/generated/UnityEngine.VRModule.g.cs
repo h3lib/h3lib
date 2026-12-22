@@ -157,12 +157,12 @@ namespace H3Game.UnityEngine.XR
                 return global::H3Lib.Il2Cpp.ToManaged(__r);
             }
         }
-        public static nint supportedDevices
+        public static global::H3Lib.GameArray<string?>? supportedDevices
         {
             get
             {
                 nint __r = _m24.InvokeRaw(0, null);
-                return __r;
+                return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
         public static void get_eyeTextureDesc_Injected(ref global::H3Game.UnityEngine.RenderTextureDescriptor ret)

@@ -706,73 +706,81 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
         static global::H3Lib.Il2CppMethod __m60;
         static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("GetLigatureSubstitutionRecords", "System.Collections.Generic.List<System.UInt32>")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("PopulateLigatureSubstitutionRecordMarshallingArray", "System.UInt32[]", "System.Int32&")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("GetLigatureSubstitutionRecords", "System.UInt32[]")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("GetLigatureSubstitutionRecordsFromMarshallingArray", "UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord[]")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("PopulateLigatureSubstitutionRecordMarshallingArray", "System.UInt32[]", "System.Int32&")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("GetGlyphPairAdjustmentTable", "System.UInt32[]")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("GetLigatureSubstitutionRecordsFromMarshallingArray", "UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord[]")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("PopulatePairAdjustmentRecordMarshallingArray_from_KernTable", "System.UInt32[]", "System.Int32&")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("GetGlyphPairAdjustmentTable", "System.UInt32[]")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("GetAllPairAdjustmentRecords")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("PopulatePairAdjustmentRecordMarshallingArray_from_KernTable", "System.UInt32[]", "System.Int32&")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("GetPairAdjustmentRecords", "System.Collections.Generic.List<System.UInt32>")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("GetAllPairAdjustmentRecords")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("PopulatePairAdjustmentRecordMarshallingArray", "System.UInt32[]", "System.Int32&")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("GetPairAdjustmentRecords", "System.Collections.Generic.List<System.UInt32>")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("GetAllMarkToBaseAdjustmentRecords")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("GetPairAdjustmentRecords", "System.UInt32[]")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("GetMarkToBaseAdjustmentRecords", "System.Collections.Generic.List<System.UInt32>")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("PopulatePairAdjustmentRecordMarshallingArray", "System.UInt32[]", "System.Int32&")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("PopulateMarkToBaseAdjustmentRecordMarshallingArray", "System.UInt32[]", "System.Int32&")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("GetAllMarkToBaseAdjustmentRecords")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("GetAllMarkToMarkAdjustmentRecords")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("GetMarkToBaseAdjustmentRecords", "System.Collections.Generic.List<System.UInt32>")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("GetMarkToMarkAdjustmentRecords", "System.Collections.Generic.List<System.UInt32>")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("GetMarkToBaseAdjustmentRecords", "System.UInt32[]")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("PopulateMarkToMarkAdjustmentRecordMarshallingArray", "System.UInt32[]", "System.Int32&")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("PopulateMarkToBaseAdjustmentRecordMarshallingArray", "System.UInt32[]", "System.Int32&")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("GlyphIndexToMarshallingArray", "System.UInt32", "System.UInt32[]&")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("GetAllMarkToMarkAdjustmentRecords")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("ResetAtlasTexture", "UnityEngine.Texture2D")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("GetMarkToMarkAdjustmentRecords", "System.Collections.Generic.List<System.UInt32>")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("LoadFontFace_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("GetMarkToMarkAdjustmentRecords", "System.UInt32[]")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("LoadFontFace_With_Size_And_FaceIndex_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32", "System.Int32")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("PopulateMarkToMarkAdjustmentRecordMarshallingArray", "System.UInt32[]", "System.Int32&")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("LoadFontFace_With_Size_and_FaceIndex_FromFont_Internal_Injected", "System.IntPtr", "System.Int32", "System.Int32")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("GlyphIndexToMarshallingArray", "System.UInt32", "System.UInt32[]&")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("LoadFontFace_With_Size_by_FamilyName_and_StyleName_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("ResetAtlasTexture", "UnityEngine.Texture2D")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("TryGetSystemFontReference_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.TextCore.LowLevel.FontReference&")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("LoadFontFace_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("TryAddGlyphToTexture_Internal_Injected", "System.UInt32", "System.Int32", "UnityEngine.TextCore.LowLevel.GlyphPackingMode", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&", "UnityEngine.TextCore.LowLevel.GlyphRenderMode", "System.IntPtr", "UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct&")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("LoadFontFace_With_Size_And_FaceIndex_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32", "System.Int32")) : __m102;
         static global::H3Lib.Il2CppMethod __m104;
-        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("TryAddGlyphsToTexture_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32", "UnityEngine.TextCore.LowLevel.GlyphPackingMode", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&", "UnityEngine.TextCore.LowLevel.GlyphRenderMode", "System.IntPtr", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&")) : __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("LoadFontFace_With_Size_and_FaceIndex_FromFont_Internal_Injected", "System.IntPtr", "System.Int32", "System.Int32")) : __m104;
         static global::H3Lib.Il2CppMethod __m106;
-        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("PopulateLigatureSubstitutionRecordMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("LoadFontFace_With_Size_by_FamilyName_and_StyleName_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32")) : __m106;
         static global::H3Lib.Il2CppMethod __m108;
-        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("PopulatePairAdjustmentRecordMarshallingArray_from_KernTable_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m108;
+        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("TryGetSystemFontReference_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.TextCore.LowLevel.FontReference&")) : __m108;
         static global::H3Lib.Il2CppMethod __m110;
-        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("GetAllPairAdjustmentRecords_Injected", "UnityEngine.Bindings.BlittableArrayWrapper&")) : __m110;
+        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("TryAddGlyphToTexture_Internal_Injected", "System.UInt32", "System.Int32", "UnityEngine.TextCore.LowLevel.GlyphPackingMode", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&", "UnityEngine.TextCore.LowLevel.GlyphRenderMode", "System.IntPtr", "UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct&")) : __m110;
         static global::H3Lib.Il2CppMethod __m112;
-        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("PopulatePairAdjustmentRecordMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m112;
+        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("TryAddGlyphsToTexture_Internal_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32", "UnityEngine.TextCore.LowLevel.GlyphPackingMode", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&", "UnityEngine.TextCore.LowLevel.GlyphRenderMode", "System.IntPtr", "UnityEngine.Bindings.BlittableArrayWrapper&", "System.Int32&")) : __m112;
         static global::H3Lib.Il2CppMethod __m114;
-        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("GetPairAdjustmentRecordsFromMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m114;
+        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("PopulateLigatureSubstitutionRecordMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m114;
         static global::H3Lib.Il2CppMethod __m116;
-        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("GetAllMarkToBaseAdjustmentRecords_Injected", "UnityEngine.Bindings.BlittableArrayWrapper&")) : __m116;
+        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("PopulatePairAdjustmentRecordMarshallingArray_from_KernTable_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m116;
         static global::H3Lib.Il2CppMethod __m118;
-        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("PopulateMarkToBaseAdjustmentRecordMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m118;
+        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("GetAllPairAdjustmentRecords_Injected", "UnityEngine.Bindings.BlittableArrayWrapper&")) : __m118;
         static global::H3Lib.Il2CppMethod __m120;
-        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("GetMarkToBaseAdjustmentRecordsFromMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m120;
+        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("PopulatePairAdjustmentRecordMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m120;
         static global::H3Lib.Il2CppMethod __m122;
-        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("GetAllMarkToMarkAdjustmentRecords_Injected", "UnityEngine.Bindings.BlittableArrayWrapper&")) : __m122;
+        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("GetPairAdjustmentRecordsFromMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m122;
         static global::H3Lib.Il2CppMethod __m124;
-        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("PopulateMarkToMarkAdjustmentRecordMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m124;
+        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("GetAllMarkToBaseAdjustmentRecords_Injected", "UnityEngine.Bindings.BlittableArrayWrapper&")) : __m124;
         static global::H3Lib.Il2CppMethod __m126;
-        static global::H3Lib.Il2CppMethod _m126 => __m126.IsNull ? (__m126 = M.Class.Method("GetMarkToMarkAdjustmentRecordsFromMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m126;
+        static global::H3Lib.Il2CppMethod _m126 => __m126.IsNull ? (__m126 = M.Class.Method("PopulateMarkToBaseAdjustmentRecordMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m126;
         static global::H3Lib.Il2CppMethod __m128;
-        static global::H3Lib.Il2CppMethod _m128 => __m128.IsNull ? (__m128 = M.Class.Method("ResetAtlasTexture_Injected", "System.IntPtr")) : __m128;
+        static global::H3Lib.Il2CppMethod _m128 => __m128.IsNull ? (__m128 = M.Class.Method("GetMarkToBaseAdjustmentRecordsFromMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m128;
+        static global::H3Lib.Il2CppMethod __m130;
+        static global::H3Lib.Il2CppMethod _m130 => __m130.IsNull ? (__m130 = M.Class.Method("GetAllMarkToMarkAdjustmentRecords_Injected", "UnityEngine.Bindings.BlittableArrayWrapper&")) : __m130;
+        static global::H3Lib.Il2CppMethod __m132;
+        static global::H3Lib.Il2CppMethod _m132 => __m132.IsNull ? (__m132 = M.Class.Method("PopulateMarkToMarkAdjustmentRecordMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32&")) : __m132;
+        static global::H3Lib.Il2CppMethod __m134;
+        static global::H3Lib.Il2CppMethod _m134 => __m134.IsNull ? (__m134 = M.Class.Method("GetMarkToMarkAdjustmentRecordsFromMarshallingArray_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m134;
+        static global::H3Lib.Il2CppMethod __m136;
+        static global::H3Lib.Il2CppMethod _m136 => __m136.IsNull ? (__m136 = M.Class.Method("ResetAtlasTexture_Injected", "System.IntPtr")) : __m136;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("s_Glyphs")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -917,15 +925,15 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint GetFontFaces()
+        public static global::H3Lib.GameArray<string?>? GetFontFaces()
         {
             nint __r = _m30.InvokeRaw(0, null);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
-        public static nint GetFontFaces_Internal()
+        public static global::H3Lib.GameArray<string?>? GetFontFaces_Internal()
         {
             nint __r = _m32.InvokeRaw(0, null);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
         public static uint GetVariantGlyphIndex(uint unicode, uint variantSelectorUnicode)
         {
@@ -994,14 +1002,14 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             __a[0] = (nint)(&shouldUploadImmediately);
             _m46.InvokeRaw(0, __a);
         }
-        public static bool TryAddGlyphToTexture(uint glyphIndex, int padding, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPackingMode packingMode, nint freeGlyphRects, nint usedGlyphRects, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode renderMode, global::H3Game.UnityEngine.Texture2D? texture, ref global::H3Game.UnityEngine.TextCore.Glyph? glyph)
+        public static bool TryAddGlyphToTexture(uint glyphIndex, int padding, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPackingMode packingMode, global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>? freeGlyphRects, global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>? usedGlyphRects, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode renderMode, global::H3Game.UnityEngine.Texture2D? texture, ref global::H3Game.UnityEngine.TextCore.Glyph? glyph)
         {
             nint* __a = stackalloc nint[8];
             __a[0] = (nint)(&glyphIndex);
             __a[1] = (nint)(&padding);
             __a[2] = (nint)(&packingMode);
-            __a[3] = freeGlyphRects;
-            __a[4] = usedGlyphRects;
+            __a[3] = (nint)freeGlyphRects;
+            __a[4] = (nint)usedGlyphRects;
             __a[5] = (nint)(&renderMode);
             __a[6] = (nint)texture;
             nint __v7 = (nint)glyph;
@@ -1010,7 +1018,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             glyph = global::H3Game.UnityEngine.TextCore.Glyph.From(__v7);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static bool TryAddGlyphToTexture_Internal(uint glyphIndex, int padding, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPackingMode packingMode, nint freeGlyphRects, ref int freeGlyphRectCount, nint usedGlyphRects, ref int usedGlyphRectCount, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode renderMode, global::H3Game.UnityEngine.Texture2D? texture, ref global::H3Game.UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct glyph)
+        public static bool TryAddGlyphToTexture_Internal(uint glyphIndex, int padding, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPackingMode packingMode, global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.GlyphRect>? freeGlyphRects, ref int freeGlyphRectCount, global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.GlyphRect>? usedGlyphRects, ref int usedGlyphRectCount, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode renderMode, global::H3Game.UnityEngine.Texture2D? texture, ref global::H3Game.UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct glyph)
         {
             fixed (int* __p4 = &freeGlyphRectCount)
             fixed (int* __p6 = &usedGlyphRectCount)
@@ -1020,9 +1028,9 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 __a[0] = (nint)(&glyphIndex);
                 __a[1] = (nint)(&padding);
                 __a[2] = (nint)(&packingMode);
-                __a[3] = freeGlyphRects;
+                __a[3] = (nint)freeGlyphRects;
                 __a[4] = (nint)__p4;
-                __a[5] = usedGlyphRects;
+                __a[5] = (nint)usedGlyphRects;
                 __a[6] = (nint)__p6;
                 __a[7] = (nint)(&renderMode);
                 __a[8] = (nint)texture;
@@ -1031,184 +1039,210 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static bool TryAddGlyphsToTexture(nint glyphIndexes, int padding, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPackingMode packingMode, nint freeGlyphRects, nint usedGlyphRects, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode renderMode, global::H3Game.UnityEngine.Texture2D? texture, ref nint glyphs)
+        public static bool TryAddGlyphsToTexture(global::H3Lib.GameList<uint>? glyphIndexes, int padding, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPackingMode packingMode, global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>? freeGlyphRects, global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>? usedGlyphRects, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode renderMode, global::H3Game.UnityEngine.Texture2D? texture, ref global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Glyph?>? glyphs)
         {
-            fixed (nint* __p7 = &glyphs)
-            {
-                nint* __a = stackalloc nint[8];
-                __a[0] = glyphIndexes;
-                __a[1] = (nint)(&padding);
-                __a[2] = (nint)(&packingMode);
-                __a[3] = freeGlyphRects;
-                __a[4] = usedGlyphRects;
-                __a[5] = (nint)(&renderMode);
-                __a[6] = (nint)texture;
-                __a[7] = (nint)__p7;
-                nint __r = _m52.InvokeRaw(0, __a);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
+            nint* __a = stackalloc nint[8];
+            __a[0] = (nint)glyphIndexes;
+            __a[1] = (nint)(&padding);
+            __a[2] = (nint)(&packingMode);
+            __a[3] = (nint)freeGlyphRects;
+            __a[4] = (nint)usedGlyphRects;
+            __a[5] = (nint)(&renderMode);
+            __a[6] = (nint)texture;
+            nint __v7 = (nint)glyphs;
+            __a[7] = (nint)(&__v7);
+            nint __r = _m52.InvokeRaw(0, __a);
+            glyphs = global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Glyph?>.From(__v7, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Glyph.From));
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static bool TryAddGlyphsToTexture_Internal(nint glyphIndex, int padding, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPackingMode packingMode, nint freeGlyphRects, ref int freeGlyphRectCount, nint usedGlyphRects, ref int usedGlyphRectCount, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode renderMode, global::H3Game.UnityEngine.Texture2D? texture, nint glyphs, ref int glyphCount)
+        public static bool TryAddGlyphsToTexture_Internal(global::H3Lib.GameArray<uint>? glyphIndex, int padding, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPackingMode packingMode, global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.GlyphRect>? freeGlyphRects, ref int freeGlyphRectCount, global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.GlyphRect>? usedGlyphRects, ref int usedGlyphRectCount, global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode renderMode, global::H3Game.UnityEngine.Texture2D? texture, global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct>? glyphs, ref int glyphCount)
         {
             fixed (int* __p4 = &freeGlyphRectCount)
             fixed (int* __p6 = &usedGlyphRectCount)
             fixed (int* __p10 = &glyphCount)
             {
                 nint* __a = stackalloc nint[11];
-                __a[0] = glyphIndex;
+                __a[0] = (nint)glyphIndex;
                 __a[1] = (nint)(&padding);
                 __a[2] = (nint)(&packingMode);
-                __a[3] = freeGlyphRects;
+                __a[3] = (nint)freeGlyphRects;
                 __a[4] = (nint)__p4;
-                __a[5] = usedGlyphRects;
+                __a[5] = (nint)usedGlyphRects;
                 __a[6] = (nint)__p6;
                 __a[7] = (nint)(&renderMode);
                 __a[8] = (nint)texture;
-                __a[9] = glyphs;
+                __a[9] = (nint)glyphs;
                 __a[10] = (nint)__p10;
                 nint __r = _m54.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint GetAllLigatureSubstitutionRecords()
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>? GetAllLigatureSubstitutionRecords()
         {
             nint __r = _m56.InvokeRaw(0, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>());
         }
-        public static nint GetLigatureSubstitutionRecords(uint glyphIndex)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>? GetLigatureSubstitutionRecords(uint glyphIndex)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&glyphIndex);
             nint __r = _m58.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>());
         }
-        public static nint GetLigatureSubstitutionRecords(nint glyphIndexes)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>? GetLigatureSubstitutionRecords(global::H3Lib.GameList<uint>? glyphIndexes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = glyphIndexes;
+            __a[0] = (nint)glyphIndexes;
             nint __r = _m60.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>());
         }
-        public static int PopulateLigatureSubstitutionRecordMarshallingArray(nint glyphIndexes, ref int recordCount)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>? GetLigatureSubstitutionRecords(global::H3Lib.GameArray<uint>? glyphIndexes)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)glyphIndexes;
+            nint __r = _m62.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>());
+        }
+        public static int PopulateLigatureSubstitutionRecordMarshallingArray(global::H3Lib.GameArray<uint>? glyphIndexes, ref int recordCount)
         {
             fixed (int* __p1 = &recordCount)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = glyphIndexes;
+                __a[0] = (nint)glyphIndexes;
                 __a[1] = (nint)__p1;
-                nint __r = _m62.InvokeRaw(0, __a);
+                nint __r = _m64.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int GetLigatureSubstitutionRecordsFromMarshallingArray(nint ligatureSubstitutionRecords)
+        public static int GetLigatureSubstitutionRecordsFromMarshallingArray(global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>? ligatureSubstitutionRecords)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = ligatureSubstitutionRecords;
-            nint __r = _m64.InvokeRaw(0, __a);
+            __a[0] = (nint)ligatureSubstitutionRecords;
+            nint __r = _m66.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint GetGlyphPairAdjustmentTable(nint glyphIndexes)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? GetGlyphPairAdjustmentTable(global::H3Lib.GameArray<uint>? glyphIndexes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = glyphIndexes;
-            nint __r = _m66.InvokeRaw(0, __a);
-            return __r;
+            __a[0] = (nint)glyphIndexes;
+            nint __r = _m68.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>());
         }
-        public static int PopulatePairAdjustmentRecordMarshallingArray_from_KernTable(nint glyphIndexes, ref int recordCount)
+        public static int PopulatePairAdjustmentRecordMarshallingArray_from_KernTable(global::H3Lib.GameArray<uint>? glyphIndexes, ref int recordCount)
         {
             fixed (int* __p1 = &recordCount)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = glyphIndexes;
+                __a[0] = (nint)glyphIndexes;
                 __a[1] = (nint)__p1;
-                nint __r = _m68.InvokeRaw(0, __a);
+                nint __r = _m70.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint GetAllPairAdjustmentRecords()
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? GetAllPairAdjustmentRecords()
         {
-            nint __r = _m70.InvokeRaw(0, null);
-            return __r;
+            nint __r = _m72.InvokeRaw(0, null);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>());
         }
-        public static nint GetPairAdjustmentRecords(nint glyphIndexes)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? GetPairAdjustmentRecords(global::H3Lib.GameList<uint>? glyphIndexes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = glyphIndexes;
-            nint __r = _m72.InvokeRaw(0, __a);
-            return __r;
+            __a[0] = (nint)glyphIndexes;
+            nint __r = _m74.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>());
         }
-        public static int PopulatePairAdjustmentRecordMarshallingArray(nint glyphIndexes, ref int recordCount)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? GetPairAdjustmentRecords(global::H3Lib.GameArray<uint>? glyphIndexes)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)glyphIndexes;
+            nint __r = _m76.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>());
+        }
+        public static int PopulatePairAdjustmentRecordMarshallingArray(global::H3Lib.GameArray<uint>? glyphIndexes, ref int recordCount)
         {
             fixed (int* __p1 = &recordCount)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = glyphIndexes;
+                __a[0] = (nint)glyphIndexes;
                 __a[1] = (nint)__p1;
-                nint __r = _m74.InvokeRaw(0, __a);
+                nint __r = _m78.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint GetAllMarkToBaseAdjustmentRecords()
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>? GetAllMarkToBaseAdjustmentRecords()
         {
-            nint __r = _m76.InvokeRaw(0, null);
-            return __r;
+            nint __r = _m80.InvokeRaw(0, null);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>());
         }
-        public static nint GetMarkToBaseAdjustmentRecords(nint glyphIndexes)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>? GetMarkToBaseAdjustmentRecords(global::H3Lib.GameList<uint>? glyphIndexes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = glyphIndexes;
-            nint __r = _m78.InvokeRaw(0, __a);
-            return __r;
+            __a[0] = (nint)glyphIndexes;
+            nint __r = _m82.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>());
         }
-        public static int PopulateMarkToBaseAdjustmentRecordMarshallingArray(nint glyphIndexes, ref int recordCount)
-        {
-            fixed (int* __p1 = &recordCount)
-            {
-                nint* __a = stackalloc nint[2];
-                __a[0] = glyphIndexes;
-                __a[1] = (nint)__p1;
-                nint __r = _m80.InvokeRaw(0, __a);
-                return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
-        }
-        public static nint GetAllMarkToMarkAdjustmentRecords()
-        {
-            nint __r = _m82.InvokeRaw(0, null);
-            return __r;
-        }
-        public static nint GetMarkToMarkAdjustmentRecords(nint glyphIndexes)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>? GetMarkToBaseAdjustmentRecords(global::H3Lib.GameArray<uint>? glyphIndexes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = glyphIndexes;
+            __a[0] = (nint)glyphIndexes;
             nint __r = _m84.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>());
         }
-        public static int PopulateMarkToMarkAdjustmentRecordMarshallingArray(nint glyphIndexes, ref int recordCount)
+        public static int PopulateMarkToBaseAdjustmentRecordMarshallingArray(global::H3Lib.GameArray<uint>? glyphIndexes, ref int recordCount)
         {
             fixed (int* __p1 = &recordCount)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = glyphIndexes;
+                __a[0] = (nint)glyphIndexes;
                 __a[1] = (nint)__p1;
                 nint __r = _m86.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static void GlyphIndexToMarshallingArray(uint glyphIndex, ref nint dstArray)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>? GetAllMarkToMarkAdjustmentRecords()
         {
-            fixed (nint* __p1 = &dstArray)
+            nint __r = _m88.InvokeRaw(0, null);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>());
+        }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>? GetMarkToMarkAdjustmentRecords(global::H3Lib.GameList<uint>? glyphIndexes)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)glyphIndexes;
+            nint __r = _m90.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>());
+        }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>? GetMarkToMarkAdjustmentRecords(global::H3Lib.GameArray<uint>? glyphIndexes)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)glyphIndexes;
+            nint __r = _m92.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>());
+        }
+        public static int PopulateMarkToMarkAdjustmentRecordMarshallingArray(global::H3Lib.GameArray<uint>? glyphIndexes, ref int recordCount)
+        {
+            fixed (int* __p1 = &recordCount)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = (nint)(&glyphIndex);
+                __a[0] = (nint)glyphIndexes;
                 __a[1] = (nint)__p1;
-                _m88.InvokeRaw(0, __a);
+                nint __r = _m94.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
+        }
+        public static void GlyphIndexToMarshallingArray(uint glyphIndex, ref global::H3Lib.GameArray<uint>? dstArray)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&glyphIndex);
+            nint __v1 = (nint)dstArray;
+            __a[1] = (nint)(&__v1);
+            _m96.InvokeRaw(0, __a);
+            dstArray = global::H3Lib.GameArray<uint>.From(__v1, global::H3Lib.GameItem.Value<uint>());
         }
         public static void ResetAtlasTexture(global::H3Game.UnityEngine.Texture2D? texture)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)texture;
-            _m90.InvokeRaw(0, __a);
+            _m98.InvokeRaw(0, __a);
         }
         public static int LoadFontFace_Internal_Injected(ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper filePath)
         {
@@ -1216,7 +1250,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                nint __r = _m92.InvokeRaw(0, __a);
+                nint __r = _m100.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1228,7 +1262,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)(&pointSize);
                 __a[2] = (nint)(&faceIndex);
-                nint __r = _m94.InvokeRaw(0, __a);
+                nint __r = _m102.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1238,7 +1272,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             __a[0] = (nint)(&font);
             __a[1] = (nint)(&pointSize);
             __a[2] = (nint)(&faceIndex);
-            nint __r = _m96.InvokeRaw(0, __a);
+            nint __r = _m104.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int LoadFontFace_With_Size_by_FamilyName_and_StyleName_Internal_Injected(ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper familyName, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper styleName, int pointSize)
@@ -1250,7 +1284,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)__p1;
                 __a[2] = (nint)(&pointSize);
-                nint __r = _m98.InvokeRaw(0, __a);
+                nint __r = _m106.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1264,7 +1298,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)__p1;
                 __a[2] = (nint)__p2;
-                nint __r = _m100.InvokeRaw(0, __a);
+                nint __r = _m108.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1287,7 +1321,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 __a[7] = (nint)(&renderMode);
                 __a[8] = (nint)(&texture);
                 __a[9] = (nint)__p9;
-                nint __r = _m102.InvokeRaw(0, __a);
+                nint __r = _m110.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1313,7 +1347,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 __a[8] = (nint)(&texture);
                 __a[9] = (nint)__p9;
                 __a[10] = (nint)__p10;
-                nint __r = _m104.InvokeRaw(0, __a);
+                nint __r = _m112.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1325,7 +1359,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)__p1;
-                nint __r = _m106.InvokeRaw(0, __a);
+                nint __r = _m114.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1337,7 +1371,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)__p1;
-                nint __r = _m108.InvokeRaw(0, __a);
+                nint __r = _m116.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1347,7 +1381,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                _m110.InvokeRaw(0, __a);
+                _m118.InvokeRaw(0, __a);
             }
         }
         public static int PopulatePairAdjustmentRecordMarshallingArray_Injected(ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper glyphIndexes, ref int recordCount)
@@ -1358,7 +1392,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)__p1;
-                nint __r = _m112.InvokeRaw(0, __a);
+                nint __r = _m120.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1368,7 +1402,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                nint __r = _m114.InvokeRaw(0, __a);
+                nint __r = _m122.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1378,7 +1412,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                _m116.InvokeRaw(0, __a);
+                _m124.InvokeRaw(0, __a);
             }
         }
         public static int PopulateMarkToBaseAdjustmentRecordMarshallingArray_Injected(ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper glyphIndexes, ref int recordCount)
@@ -1389,7 +1423,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)__p1;
-                nint __r = _m118.InvokeRaw(0, __a);
+                nint __r = _m126.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1399,7 +1433,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                nint __r = _m120.InvokeRaw(0, __a);
+                nint __r = _m128.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1409,7 +1443,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                _m122.InvokeRaw(0, __a);
+                _m130.InvokeRaw(0, __a);
             }
         }
         public static int PopulateMarkToMarkAdjustmentRecordMarshallingArray_Injected(ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper glyphIndexes, ref int recordCount)
@@ -1420,7 +1454,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)__p1;
-                nint __r = _m124.InvokeRaw(0, __a);
+                nint __r = _m132.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1430,7 +1464,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                nint __r = _m126.InvokeRaw(0, __a);
+                nint __r = _m134.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1438,18 +1472,18 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&texture);
-            _m128.InvokeRaw(0, __a);
+            _m136.InvokeRaw(0, __a);
         }
-        public static nint s_Glyphs { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
-        public static nint s_GlyphIndexes_MarshallingArray_A { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
-        public static nint s_GlyphMarshallingStruct_IN { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
-        public static nint s_GlyphMarshallingStruct_OUT { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
-        public static nint s_FreeGlyphRects { get => _f4.GetStaticObject(); set => _f4.SetStaticObject(value); }
-        public static nint s_UsedGlyphRects { get => _f5.GetStaticObject(); set => _f5.SetStaticObject(value); }
-        public static nint s_LigatureSubstitutionRecords_MarshallingArray { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
-        public static nint s_PairAdjustmentRecords_MarshallingArray { get => _f7.GetStaticObject(); set => _f7.SetStaticObject(value); }
-        public static nint s_MarkToBaseAdjustmentRecords_MarshallingArray { get => _f8.GetStaticObject(); set => _f8.SetStaticObject(value); }
-        public static nint s_MarkToMarkAdjustmentRecords_MarshallingArray { get => _f9.GetStaticObject(); set => _f9.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Glyph?>? s_Glyphs { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Glyph?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Glyph.From)); set => _f0.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<uint>? s_GlyphIndexes_MarshallingArray_A { get => global::H3Lib.GameArray<uint>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<uint>()); set => _f1.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct>? s_GlyphMarshallingStruct_IN { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct>()); set => _f2.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct>? s_GlyphMarshallingStruct_OUT { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct>()); set => _f3.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.GlyphRect>? s_FreeGlyphRects { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.GlyphRect>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.GlyphRect>()); set => _f4.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.GlyphRect>? s_UsedGlyphRects { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.GlyphRect>.From(_f5.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.GlyphRect>()); set => _f5.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>? s_LigatureSubstitutionRecords_MarshallingArray { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>.From(_f6.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>()); set => _f6.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? s_PairAdjustmentRecords_MarshallingArray { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>.From(_f7.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>()); set => _f7.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>? s_MarkToBaseAdjustmentRecords_MarshallingArray { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>.From(_f8.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>()); set => _f8.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>? s_MarkToMarkAdjustmentRecords_MarshallingArray { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>.From(_f9.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>()); set => _f9.SetStaticObject((nint)value); }
         public static nint s_GlyphLookupDictionary { get => _f10.GetStaticObject(); set => _f10.SetStaticObject(value); }
         /// <summary>The game methods of FontEngine, for Hook.Install.</summary>
         public static class Methods
@@ -1485,40 +1519,44 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
             public static global::H3Lib.Il2CppMethod GetAllLigatureSubstitutionRecords => _m56;
             public static global::H3Lib.Il2CppMethod GetLigatureSubstitutionRecords => _m58;
             public static global::H3Lib.Il2CppMethod GetLigatureSubstitutionRecords_1 => _m60;
-            public static global::H3Lib.Il2CppMethod PopulateLigatureSubstitutionRecordMarshallingArray => _m62;
-            public static global::H3Lib.Il2CppMethod GetLigatureSubstitutionRecordsFromMarshallingArray => _m64;
-            public static global::H3Lib.Il2CppMethod GetGlyphPairAdjustmentTable => _m66;
-            public static global::H3Lib.Il2CppMethod PopulatePairAdjustmentRecordMarshallingArray_from_KernTable => _m68;
-            public static global::H3Lib.Il2CppMethod GetAllPairAdjustmentRecords => _m70;
-            public static global::H3Lib.Il2CppMethod GetPairAdjustmentRecords => _m72;
-            public static global::H3Lib.Il2CppMethod PopulatePairAdjustmentRecordMarshallingArray_1 => _m74;
-            public static global::H3Lib.Il2CppMethod GetAllMarkToBaseAdjustmentRecords => _m76;
-            public static global::H3Lib.Il2CppMethod GetMarkToBaseAdjustmentRecords => _m78;
-            public static global::H3Lib.Il2CppMethod PopulateMarkToBaseAdjustmentRecordMarshallingArray => _m80;
-            public static global::H3Lib.Il2CppMethod GetAllMarkToMarkAdjustmentRecords => _m82;
-            public static global::H3Lib.Il2CppMethod GetMarkToMarkAdjustmentRecords => _m84;
-            public static global::H3Lib.Il2CppMethod PopulateMarkToMarkAdjustmentRecordMarshallingArray => _m86;
-            public static global::H3Lib.Il2CppMethod GlyphIndexToMarshallingArray => _m88;
-            public static global::H3Lib.Il2CppMethod ResetAtlasTexture => _m90;
-            public static global::H3Lib.Il2CppMethod LoadFontFace_Internal_Injected => _m92;
-            public static global::H3Lib.Il2CppMethod LoadFontFace_With_Size_And_FaceIndex_Internal_Injected => _m94;
-            public static global::H3Lib.Il2CppMethod LoadFontFace_With_Size_and_FaceIndex_FromFont_Internal_Injected => _m96;
-            public static global::H3Lib.Il2CppMethod LoadFontFace_With_Size_by_FamilyName_and_StyleName_Internal_Injected => _m98;
-            public static global::H3Lib.Il2CppMethod TryGetSystemFontReference_Internal_Injected => _m100;
-            public static global::H3Lib.Il2CppMethod TryAddGlyphToTexture_Internal_Injected => _m102;
-            public static global::H3Lib.Il2CppMethod TryAddGlyphsToTexture_Internal_Injected => _m104;
-            public static global::H3Lib.Il2CppMethod PopulateLigatureSubstitutionRecordMarshallingArray_Injected => _m106;
-            public static global::H3Lib.Il2CppMethod PopulatePairAdjustmentRecordMarshallingArray_from_KernTable_Injected => _m108;
-            public static global::H3Lib.Il2CppMethod GetAllPairAdjustmentRecords_Injected => _m110;
-            public static global::H3Lib.Il2CppMethod PopulatePairAdjustmentRecordMarshallingArray_Injected => _m112;
-            public static global::H3Lib.Il2CppMethod GetPairAdjustmentRecordsFromMarshallingArray_Injected => _m114;
-            public static global::H3Lib.Il2CppMethod GetAllMarkToBaseAdjustmentRecords_Injected => _m116;
-            public static global::H3Lib.Il2CppMethod PopulateMarkToBaseAdjustmentRecordMarshallingArray_Injected => _m118;
-            public static global::H3Lib.Il2CppMethod GetMarkToBaseAdjustmentRecordsFromMarshallingArray_Injected => _m120;
-            public static global::H3Lib.Il2CppMethod GetAllMarkToMarkAdjustmentRecords_Injected => _m122;
-            public static global::H3Lib.Il2CppMethod PopulateMarkToMarkAdjustmentRecordMarshallingArray_Injected => _m124;
-            public static global::H3Lib.Il2CppMethod GetMarkToMarkAdjustmentRecordsFromMarshallingArray_Injected => _m126;
-            public static global::H3Lib.Il2CppMethod ResetAtlasTexture_Injected => _m128;
+            public static global::H3Lib.Il2CppMethod GetLigatureSubstitutionRecords_2 => _m62;
+            public static global::H3Lib.Il2CppMethod PopulateLigatureSubstitutionRecordMarshallingArray => _m64;
+            public static global::H3Lib.Il2CppMethod GetLigatureSubstitutionRecordsFromMarshallingArray => _m66;
+            public static global::H3Lib.Il2CppMethod GetGlyphPairAdjustmentTable => _m68;
+            public static global::H3Lib.Il2CppMethod PopulatePairAdjustmentRecordMarshallingArray_from_KernTable => _m70;
+            public static global::H3Lib.Il2CppMethod GetAllPairAdjustmentRecords => _m72;
+            public static global::H3Lib.Il2CppMethod GetPairAdjustmentRecords => _m74;
+            public static global::H3Lib.Il2CppMethod GetPairAdjustmentRecords_1 => _m76;
+            public static global::H3Lib.Il2CppMethod PopulatePairAdjustmentRecordMarshallingArray_1 => _m78;
+            public static global::H3Lib.Il2CppMethod GetAllMarkToBaseAdjustmentRecords => _m80;
+            public static global::H3Lib.Il2CppMethod GetMarkToBaseAdjustmentRecords => _m82;
+            public static global::H3Lib.Il2CppMethod GetMarkToBaseAdjustmentRecords_1 => _m84;
+            public static global::H3Lib.Il2CppMethod PopulateMarkToBaseAdjustmentRecordMarshallingArray => _m86;
+            public static global::H3Lib.Il2CppMethod GetAllMarkToMarkAdjustmentRecords => _m88;
+            public static global::H3Lib.Il2CppMethod GetMarkToMarkAdjustmentRecords => _m90;
+            public static global::H3Lib.Il2CppMethod GetMarkToMarkAdjustmentRecords_1 => _m92;
+            public static global::H3Lib.Il2CppMethod PopulateMarkToMarkAdjustmentRecordMarshallingArray => _m94;
+            public static global::H3Lib.Il2CppMethod GlyphIndexToMarshallingArray => _m96;
+            public static global::H3Lib.Il2CppMethod ResetAtlasTexture => _m98;
+            public static global::H3Lib.Il2CppMethod LoadFontFace_Internal_Injected => _m100;
+            public static global::H3Lib.Il2CppMethod LoadFontFace_With_Size_And_FaceIndex_Internal_Injected => _m102;
+            public static global::H3Lib.Il2CppMethod LoadFontFace_With_Size_and_FaceIndex_FromFont_Internal_Injected => _m104;
+            public static global::H3Lib.Il2CppMethod LoadFontFace_With_Size_by_FamilyName_and_StyleName_Internal_Injected => _m106;
+            public static global::H3Lib.Il2CppMethod TryGetSystemFontReference_Internal_Injected => _m108;
+            public static global::H3Lib.Il2CppMethod TryAddGlyphToTexture_Internal_Injected => _m110;
+            public static global::H3Lib.Il2CppMethod TryAddGlyphsToTexture_Internal_Injected => _m112;
+            public static global::H3Lib.Il2CppMethod PopulateLigatureSubstitutionRecordMarshallingArray_Injected => _m114;
+            public static global::H3Lib.Il2CppMethod PopulatePairAdjustmentRecordMarshallingArray_from_KernTable_Injected => _m116;
+            public static global::H3Lib.Il2CppMethod GetAllPairAdjustmentRecords_Injected => _m118;
+            public static global::H3Lib.Il2CppMethod PopulatePairAdjustmentRecordMarshallingArray_Injected => _m120;
+            public static global::H3Lib.Il2CppMethod GetPairAdjustmentRecordsFromMarshallingArray_Injected => _m122;
+            public static global::H3Lib.Il2CppMethod GetAllMarkToBaseAdjustmentRecords_Injected => _m124;
+            public static global::H3Lib.Il2CppMethod PopulateMarkToBaseAdjustmentRecordMarshallingArray_Injected => _m126;
+            public static global::H3Lib.Il2CppMethod GetMarkToBaseAdjustmentRecordsFromMarshallingArray_Injected => _m128;
+            public static global::H3Lib.Il2CppMethod GetAllMarkToMarkAdjustmentRecords_Injected => _m130;
+            public static global::H3Lib.Il2CppMethod PopulateMarkToMarkAdjustmentRecordMarshallingArray_Injected => _m132;
+            public static global::H3Lib.Il2CppMethod GetMarkToMarkAdjustmentRecordsFromMarshallingArray_Injected => _m134;
+            public static global::H3Lib.Il2CppMethod ResetAtlasTexture_Injected => _m136;
         }
     }
 
@@ -1918,7 +1956,8 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.TextCore.LowLevel", "LigatureSubstitutionRecord"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint m_ComponentGlyphIDs;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __m_ComponentGlyphIDs;
+        public global::H3Lib.GameArray<uint>? m_ComponentGlyphIDs { get => global::H3Lib.GameArray<uint>.From(__m_ComponentGlyphIDs, global::H3Lib.GameItem.Value<uint>()); set => __m_ComponentGlyphIDs = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public uint m_LigatureGlyphID;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_componentGlyphIDs")) : __m0;
@@ -1928,14 +1967,14 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_ligatureGlyphID")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("set_ligatureGlyphID", "System.UInt32")) : __m6;
-        public nint componentGlyphIDs
+        public global::H3Lib.GameArray<uint>? componentGlyphIDs
         {
             get
             {
                 fixed (LigatureSubstitutionRecord* __s = &this)
                 {
                     nint __r = _m0.InvokeRaw((nint)__s, null);
-                    return __r;
+                    return global::H3Lib.GameArray<uint>.From(__r, global::H3Lib.GameItem.Value<uint>());
                 }
             }
             set
@@ -1943,7 +1982,7 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
                 fixed (LigatureSubstitutionRecord* __s = &this)
                 {
                     nint* __a = stackalloc nint[1];
-                    __a[0] = value;
+                    __a[0] = (nint)value;
                     _m2.InvokeRaw((nint)__s, __a);
                 }
             }
@@ -2251,7 +2290,8 @@ namespace H3Game.UnityEngine.TextCore.LowLevel
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.TextCore.LowLevel", "MultipleSubstitutionRecord"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         [global::System.Runtime.InteropServices.FieldOffset(0)] public uint m_TargetGlyphID;
-        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint m_SubstituteGlyphIDs;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __m_SubstituteGlyphIDs;
+        public global::H3Lib.GameArray<uint>? m_SubstituteGlyphIDs { get => global::H3Lib.GameArray<uint>.From(__m_SubstituteGlyphIDs, global::H3Lib.GameItem.Value<uint>()); set => __m_SubstituteGlyphIDs = (nint)value; }
     }
 
 }

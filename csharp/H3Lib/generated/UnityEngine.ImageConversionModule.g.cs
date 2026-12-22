@@ -26,33 +26,33 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("EncodeToJPG_Injected", "System.IntPtr", "System.Int32", "UnityEngine.Bindings.BlittableArrayWrapper&")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("LoadImage_Injected", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Boolean")) : __m12;
-        public static nint EncodeToPNG(global::H3Game.UnityEngine.Texture2D? tex)
+        public static global::H3Lib.GameArray<byte>? EncodeToPNG(global::H3Game.UnityEngine.Texture2D? tex)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)tex;
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
-        public static nint EncodeToJPG(global::H3Game.UnityEngine.Texture2D? tex, int quality)
+        public static global::H3Lib.GameArray<byte>? EncodeToJPG(global::H3Game.UnityEngine.Texture2D? tex, int quality)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)tex;
             __a[1] = (nint)(&quality);
             nint __r = _m2.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
-        public static nint EncodeToJPG(global::H3Game.UnityEngine.Texture2D? tex)
+        public static global::H3Lib.GameArray<byte>? EncodeToJPG(global::H3Game.UnityEngine.Texture2D? tex)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)tex;
             nint __r = _m4.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
-        public static bool LoadImage(global::H3Game.UnityEngine.Texture2D? tex, nint data)
+        public static bool LoadImage(global::H3Game.UnityEngine.Texture2D? tex, global::H3Lib.GameArray<byte>? data)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)tex;
-            __a[1] = data;
+            __a[1] = (nint)data;
             nint __r = _m6.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }

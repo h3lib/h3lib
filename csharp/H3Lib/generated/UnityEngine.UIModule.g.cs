@@ -1348,48 +1348,48 @@ namespace H3Game.UnityEngine
             nint __r = _m50.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.Material.From(__r);
         }
-        public static void SplitUIVertexStreams(nint verts, nint positions, nint colors, nint uv0S, nint uv1S, nint uv2S, nint uv3S, nint normals, nint tangents, nint indices)
+        public static void SplitUIVertexStreams(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? verts, global::H3Lib.GameList<global::H3Lib.Unity.Vector3>? positions, global::H3Lib.GameList<global::H3Lib.Unity.Color32>? colors, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv0S, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv1S, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv2S, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv3S, global::H3Lib.GameList<global::H3Lib.Unity.Vector3>? normals, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? tangents, global::H3Lib.GameList<int>? indices)
         {
             nint* __a = stackalloc nint[10];
-            __a[0] = verts;
-            __a[1] = positions;
-            __a[2] = colors;
-            __a[3] = uv0S;
-            __a[4] = uv1S;
-            __a[5] = uv2S;
-            __a[6] = uv3S;
-            __a[7] = normals;
-            __a[8] = tangents;
-            __a[9] = indices;
+            __a[0] = (nint)verts;
+            __a[1] = (nint)positions;
+            __a[2] = (nint)colors;
+            __a[3] = (nint)uv0S;
+            __a[4] = (nint)uv1S;
+            __a[5] = (nint)uv2S;
+            __a[6] = (nint)uv3S;
+            __a[7] = (nint)normals;
+            __a[8] = (nint)tangents;
+            __a[9] = (nint)indices;
             _m52.InvokeRaw(0, __a);
         }
-        public static void CreateUIVertexStream(nint verts, nint positions, nint colors, nint uv0S, nint uv1S, nint uv2S, nint uv3S, nint normals, nint tangents, nint indices)
+        public static void CreateUIVertexStream(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? verts, global::H3Lib.GameList<global::H3Lib.Unity.Vector3>? positions, global::H3Lib.GameList<global::H3Lib.Unity.Color32>? colors, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv0S, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv1S, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv2S, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv3S, global::H3Lib.GameList<global::H3Lib.Unity.Vector3>? normals, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? tangents, global::H3Lib.GameList<int>? indices)
         {
             nint* __a = stackalloc nint[10];
-            __a[0] = verts;
-            __a[1] = positions;
-            __a[2] = colors;
-            __a[3] = uv0S;
-            __a[4] = uv1S;
-            __a[5] = uv2S;
-            __a[6] = uv3S;
-            __a[7] = normals;
-            __a[8] = tangents;
-            __a[9] = indices;
+            __a[0] = (nint)verts;
+            __a[1] = (nint)positions;
+            __a[2] = (nint)colors;
+            __a[3] = (nint)uv0S;
+            __a[4] = (nint)uv1S;
+            __a[5] = (nint)uv2S;
+            __a[6] = (nint)uv3S;
+            __a[7] = (nint)normals;
+            __a[8] = (nint)tangents;
+            __a[9] = (nint)indices;
             _m54.InvokeRaw(0, __a);
         }
-        public static void AddUIVertexStream(nint verts, nint positions, nint colors, nint uv0S, nint uv1S, nint uv2S, nint uv3S, nint normals, nint tangents)
+        public static void AddUIVertexStream(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? verts, global::H3Lib.GameList<global::H3Lib.Unity.Vector3>? positions, global::H3Lib.GameList<global::H3Lib.Unity.Color32>? colors, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv0S, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv1S, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv2S, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? uv3S, global::H3Lib.GameList<global::H3Lib.Unity.Vector3>? normals, global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? tangents)
         {
             nint* __a = stackalloc nint[9];
-            __a[0] = verts;
-            __a[1] = positions;
-            __a[2] = colors;
-            __a[3] = uv0S;
-            __a[4] = uv1S;
-            __a[5] = uv2S;
-            __a[6] = uv3S;
-            __a[7] = normals;
-            __a[8] = tangents;
+            __a[0] = (nint)verts;
+            __a[1] = (nint)positions;
+            __a[2] = (nint)colors;
+            __a[3] = (nint)uv0S;
+            __a[4] = (nint)uv1S;
+            __a[5] = (nint)uv2S;
+            __a[6] = (nint)uv3S;
+            __a[7] = (nint)normals;
+            __a[8] = (nint)tangents;
             _m56.InvokeRaw(0, __a);
         }
         public static void SplitIndicesStreamsInternal(nint verts, nint indices)
@@ -1854,7 +1854,7 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint s_Corners { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? s_Corners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of RectTransformUtility, for Hook.Install.</summary>
         public static class Methods
         {

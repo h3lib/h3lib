@@ -447,9 +447,9 @@ namespace H3Game.UnityEngine
         }
         public static nint beforeReloadSubsystems { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         public static nint afterReloadSubsystems { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
-        public static nint s_IntegratedSubsystems { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
-        public static nint s_StandaloneSubsystems { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
-        public static nint s_DeprecatedSubsystems { get => _f4.GetStaticObject(); set => _f4.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.IntegratedSubsystem?>? s_IntegratedSubsystems { get => global::H3Lib.GameList<global::H3Game.UnityEngine.IntegratedSubsystem?>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.IntegratedSubsystem.From)); set => _f2.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemWithProvider?>? s_StandaloneSubsystems { get => global::H3Lib.GameList<global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemWithProvider?>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemWithProvider.From)); set => _f3.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.Subsystem?>? s_DeprecatedSubsystems { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Subsystem?>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Subsystem.From)); set => _f4.SetStaticObject((nint)value); }
         public static nint reloadSubsytemsStarted { get => _f5.GetStaticObject(); set => _f5.SetStaticObject(value); }
         public static nint reloadSubsytemsCompleted { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
         /// <summary>The game methods of SubsystemManager, for Hook.Install.</summary>
@@ -536,9 +536,9 @@ namespace H3Game.UnityEngine.SubsystemsImplementation
                 _m10.InvokeRaw(0, __a);
             }
         }
-        public static nint s_IntegratedDescriptors { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
-        public static nint s_StandaloneDescriptors { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
-        public static nint s_DeprecatedDescriptors { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.IntegratedSubsystemDescriptor?>? s_IntegratedDescriptors { get => global::H3Lib.GameList<global::H3Game.UnityEngine.IntegratedSubsystemDescriptor?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.IntegratedSubsystemDescriptor.From)); set => _f0.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemDescriptorWithProvider?>? s_StandaloneDescriptors { get => global::H3Lib.GameList<global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemDescriptorWithProvider?>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemDescriptorWithProvider.From)); set => _f1.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.SubsystemDescriptor?>? s_DeprecatedDescriptors { get => global::H3Lib.GameList<global::H3Game.UnityEngine.SubsystemDescriptor?>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.SubsystemDescriptor.From)); set => _f2.SetStaticObject((nint)value); }
         /// <summary>The game methods of SubsystemDescriptorStore, for Hook.Install.</summary>
         public static class Methods
         {

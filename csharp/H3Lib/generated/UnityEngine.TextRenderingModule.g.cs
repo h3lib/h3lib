@@ -110,15 +110,15 @@ namespace H3Game.UnityEngine
             nint __r = _m14.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint GetPathsToOSFonts()
+        public static global::H3Lib.GameArray<string?>? GetPathsToOSFonts()
         {
             nint __r = _m16.InvokeRaw(0, null);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
-        public static nint GetOSFallbacks()
+        public static global::H3Lib.GameArray<string?>? GetOSFallbacks()
         {
             nint __r = _m18.InvokeRaw(0, null);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
         public static void Internal_CreateFont(global::H3Game.UnityEngine.Font? self, string name)
         {
@@ -516,22 +516,22 @@ namespace H3Game.UnityEngine
         {
             _m18.InvokeRaw(Ptr, null);
         }
-        public void GetCharacters(nint characters)
+        public void GetCharacters(global::H3Lib.GameList<global::H3Game.UnityEngine.UICharInfo>? characters)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = characters;
+            __a[0] = (nint)characters;
             _m20.InvokeRaw(Ptr, __a);
         }
-        public void GetLines(nint lines)
+        public void GetLines(global::H3Lib.GameList<global::H3Game.UnityEngine.UILineInfo>? lines)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = lines;
+            __a[0] = (nint)lines;
             _m22.InvokeRaw(Ptr, __a);
         }
-        public void GetVertices(nint vertices)
+        public void GetVertices(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? vertices)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = vertices;
+            __a[0] = (nint)vertices;
             _m24.InvokeRaw(Ptr, __a);
         }
         public float GetPreferredWidth(string str, global::H3Game.UnityEngine.TextGenerationSettings settings)
@@ -756,9 +756,9 @@ namespace H3Game.UnityEngine
         public global::H3Game.UnityEngine.TextGenerationSettings m_LastSettings { get => _f2.Get<global::H3Game.UnityEngine.TextGenerationSettings>(Ptr); set => _f2.Set(Ptr, value); }
         public bool m_HasGenerated { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
         public global::H3Game.UnityEngine.TextGenerationError m_LastValid { get => _f4.Get<global::H3Game.UnityEngine.TextGenerationError>(Ptr); set => _f4.Set(Ptr, value); }
-        public nint m_Verts { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint m_Characters { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
-        public nint m_Lines { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? m_Verts { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIVertex>()); set => _f5.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UICharInfo>? m_Characters { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UICharInfo>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UICharInfo>()); set => _f6.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UILineInfo>? m_Lines { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UILineInfo>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UILineInfo>()); set => _f7.SetObject(Ptr, (nint)value); }
         public bool m_CachedVerts { get => _f8.Get<bool>(Ptr); set => _f8.Set(Ptr, value); }
         public bool m_CachedCharacters { get => _f9.Get<bool>(Ptr); set => _f9.Set(Ptr, value); }
         public bool m_CachedLines { get => _f10.Get<bool>(Ptr); set => _f10.Set(Ptr, value); }

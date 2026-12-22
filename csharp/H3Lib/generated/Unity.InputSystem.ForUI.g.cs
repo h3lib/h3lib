@@ -378,7 +378,7 @@ namespace H3Game.UnityEngine.InputSystem.Plugins.InputForUI
         public global::H3Game.UnityEngine.InputSystem.InputAction? m_RightClickAction { get => global::H3Game.UnityEngine.InputSystem.InputAction.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.InputSystem.InputAction? m_ScrollWheelAction { get => global::H3Game.UnityEngine.InputSystem.InputAction.From(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.InputSystem.InputAction? m_NextPreviousAction { get => global::H3Game.UnityEngine.InputSystem.InputAction.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
-        public nint m_Events { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.InputForUI.Event>? m_Events { get => global::H3Lib.GameList<global::H3Game.UnityEngine.InputForUI.Event>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputForUI.Event>()); set => _f12.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.InputForUI.PointerState m_MouseState { get => _f13.Get<global::H3Game.UnityEngine.InputForUI.PointerState>(Ptr); set => _f13.Set(Ptr, value); }
         public global::H3Game.UnityEngine.InputForUI.PointerState m_PenState { get => _f14.Get<global::H3Game.UnityEngine.InputForUI.PointerState>(Ptr); set => _f14.Set(Ptr, value); }
         public bool m_SeenPenEvents { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }

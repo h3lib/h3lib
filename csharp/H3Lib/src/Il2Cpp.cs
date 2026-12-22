@@ -44,6 +44,7 @@ public static unsafe class Il2Cpp
         public static delegate* unmanaged<nint, int> string_length;
         public static delegate* unmanaged<nint, char*> string_chars;
         public static delegate* unmanaged<nint, nuint, nint> array_new;
+        public static delegate* unmanaged<nint, nint> class_get_element_class;
         public static delegate* unmanaged<nint, nint, void*, void> field_get_value;
         public static delegate* unmanaged<nint, nint, void*, void> field_set_value;
         public static delegate* unmanaged<nint, nuint> field_get_offset;
@@ -140,6 +141,7 @@ public static unsafe class Il2Cpp
         Api.string_new_utf16 = (delegate* unmanaged<char*, int, nint>)R("string_new_utf16");
         Api.string_length = (delegate* unmanaged<nint, int>)R("string_length");
         Api.string_chars = (delegate* unmanaged<nint, char*>)R("string_chars");
+        Api.class_get_element_class = (delegate* unmanaged<nint, nint>)R("class_get_element_class");
         Api.array_new = (delegate* unmanaged<nint, nuint, nint>)R("array_new");
         Api.field_get_value = (delegate* unmanaged<nint, nint, void*, void>)R("field_get_value");
         Api.field_set_value = (delegate* unmanaged<nint, nint, void*, void>)R("field_set_value");
@@ -217,7 +219,7 @@ public static unsafe class Il2Cpp
     public static void SetArrayItem(nint array, int index, nint item) =>
         Api.gc_wbarrier_set_field(array, ArrayData<nint>(array) + index, item);
 
-    // New game string[].
+    // New game string[], as a pointer. GameArray.Strings gives a typed one.
     public static nint StringArray(IReadOnlyList<string> strings)
     {
         nint array = Api.array_new(Il2CppClass.Find("System", "String").Ptr, (nuint)strings.Count);

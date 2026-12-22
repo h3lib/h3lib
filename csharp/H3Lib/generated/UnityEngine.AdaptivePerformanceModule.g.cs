@@ -16,11 +16,11 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Debug", "System.String", "System.Object[]")) : __m0;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("enabled")) : __f0;
-        public static void Debug(string format, nint args)
+        public static void Debug(string format, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = format == null ? 0 : global::H3Lib.Il2Cpp.String(format);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m0.InvokeRaw(0, __a);
         }
         public static bool enabled { get => _f0.GetStatic<bool>(); set => _f0.SetStatic(value); }
@@ -262,8 +262,8 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         {
             _m8.InvokeRaw(Ptr, null);
         }
-        public nint m_defaultDistances { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint m_scaledDistances { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<float>? m_defaultDistances { get => global::H3Lib.GameArray<float>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<float>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<float>? m_scaledDistances { get => global::H3Lib.GameArray<float>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<float>()); set => _f1.SetObject(Ptr, (nint)value); }
         public bool init { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Camera? m_cachedCamera { get => global::H3Game.UnityEngine.Camera.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of AdaptiveLayerCulling, for Hook.Install.</summary>
@@ -657,32 +657,29 @@ namespace H3Game.UnityEngine.AdaptivePerformance
                 _m8.InvokeRaw(Ptr, __a);
             }
         }
-        public void GetAppliedScalers(ref nint scalers)
+        public void GetAppliedScalers(ref global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>? scalers)
         {
-            fixed (nint* __p0 = &scalers)
-            {
-                nint* __a = stackalloc nint[1];
-                __a[0] = (nint)__p0;
-                _m10.InvokeRaw(Ptr, __a);
-            }
+            nint* __a = stackalloc nint[1];
+            nint __v0 = (nint)scalers;
+            __a[0] = (nint)(&__v0);
+            _m10.InvokeRaw(Ptr, __a);
+            scalers = global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>.From(__v0, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler.From));
         }
-        public void GetUnappliedScalers(ref nint scalers)
+        public void GetUnappliedScalers(ref global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>? scalers)
         {
-            fixed (nint* __p0 = &scalers)
-            {
-                nint* __a = stackalloc nint[1];
-                __a[0] = (nint)__p0;
-                _m12.InvokeRaw(Ptr, __a);
-            }
+            nint* __a = stackalloc nint[1];
+            nint __v0 = (nint)scalers;
+            __a[0] = (nint)(&__v0);
+            _m12.InvokeRaw(Ptr, __a);
+            scalers = global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>.From(__v0, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler.From));
         }
-        public void GetDisabledScalers(ref nint scalers)
+        public void GetDisabledScalers(ref global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>? scalers)
         {
-            fixed (nint* __p0 = &scalers)
-            {
-                nint* __a = stackalloc nint[1];
-                __a[0] = (nint)__p0;
-                _m14.InvokeRaw(Ptr, __a);
-            }
+            nint* __a = stackalloc nint[1];
+            nint __v0 = (nint)scalers;
+            __a[0] = (nint)(&__v0);
+            _m14.InvokeRaw(Ptr, __a);
+            scalers = global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>.From(__v0, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler.From));
         }
         public void UnapplyAllScalers()
         {
@@ -749,9 +746,9 @@ namespace H3Game.UnityEngine.AdaptivePerformance
             __a[0] = (nint)scaler;
             _m40.InvokeRaw(Ptr, __a);
         }
-        public nint m_UnappliedScalers { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint m_AppliedScalers { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint m_DisabledScalers { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>? m_UnappliedScalers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler.From)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>? m_AppliedScalers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler.From)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>? m_DisabledScalers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.AdaptivePerformance.ThermalStateTracker? m_ThermalStateTracker { get => global::H3Game.UnityEngine.AdaptivePerformance.ThermalStateTracker.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.AdaptivePerformance.PerformanceStateTracker? m_PerformanceStateTracker { get => global::H3Game.UnityEngine.AdaptivePerformance.PerformanceStateTracker.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerEfficiencyTracker? m_ScalerEfficiencyTracker { get => global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerEfficiencyTracker.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
@@ -1719,17 +1716,17 @@ namespace H3Game.UnityEngine.AdaptivePerformance
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
-        public nint loaders
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceLoader?>? loaders
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceLoader?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceLoader.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
@@ -1787,7 +1784,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         public bool m_InitializationComplete { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
         public bool m_AutomaticLoading { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public bool m_AutomaticRunning { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
-        public nint m_Loaders { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceLoader?>? m_Loaders { get => global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceLoader?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceLoader.From)); set => _f3.SetObject(Ptr, (nint)value); }
         public static global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceLoader? s_ActiveLoader { get => global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceLoader.From(_f4.GetStaticObject()); set => _f4.SetStaticObject((nint)value); }
         /// <summary>The game methods of AdaptivePerformanceManagerSettings, for Hook.Install.</summary>
         public static new class Methods
@@ -4010,7 +4007,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         {
             _m4.InvokeRaw(Ptr, null);
         }
-        public nint m_FrameTimings { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.FrameTiming>? m_FrameTimings { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.FrameTiming>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.FrameTiming>()); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of CpuTimeProvider, for Hook.Install.</summary>
         public static class Methods
         {
@@ -4395,7 +4392,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         {
             _m4.InvokeRaw(Ptr, null);
         }
-        public nint m_FrameTiming { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.FrameTiming>? m_FrameTiming { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.FrameTiming>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.FrameTiming>()); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of GpuTimeProvider, for Hook.Install.</summary>
         public static class Methods
         {
@@ -4627,10 +4624,10 @@ namespace H3Game.UnityEngine.AdaptivePerformance
             nint __r = _m34.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint GetAvailableScalerProfiles()
+        public global::H3Lib.GameArray<string?>? GetAvailableScalerProfiles()
         {
             nint __r = _m36.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
         public void OnEnable()
         {
@@ -4643,7 +4640,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         public int m_StatsLoggingFrequencyInFrames { get => _f4.Get<int>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexerSettings? m_IndexerSettings { get => global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexerSettings.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerSettings? m_ScalerSettings { get => global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerSettings.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
-        public nint m_scalerProfileList { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerProfile?>? m_scalerProfileList { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerProfile?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerProfile.From)); set => _f7.SetObject(Ptr, (nint)value); }
         public int m_DefaultScalerProfilerIndex { get => _f8.Get<int>(Ptr); set => _f8.Set(Ptr, value); }
         public int k_AssetVersion { get => _f9.Get<int>(Ptr); set => _f9.Set(Ptr, value); }
         /// <summary>The game methods of IAdaptivePerformanceSettings, for Hook.Install.</summary>
@@ -5319,7 +5316,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         {
             _m10.InvokeRaw(Ptr, null);
         }
-        public nint m_Values { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<float>? m_Values { get => global::H3Lib.GameArray<float>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<float>()); set => _f0.SetObject(Ptr, (nint)value); }
         public int m_NumValues { get => _f1.Get<int>(Ptr); set => _f1.Set(Ptr, value); }
         public int m_LastIndex { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
         public float m_AverageValue { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
@@ -5445,8 +5442,8 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         public double m_SumY { get => _f2.Get<double>(Ptr); set => _f2.Set(Ptr, value); }
         public double m_SumXY { get => _f3.Get<double>(Ptr); set => _f3.Set(Ptr, value); }
         public double m_SumXX { get => _f4.Get<double>(Ptr); set => _f4.Set(Ptr, value); }
-        public nint m_TimeStamps { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint m_Temperature { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<float>? m_TimeStamps { get => global::H3Lib.GameArray<float>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<float>()); set => _f5.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<float>? m_Temperature { get => global::H3Lib.GameArray<float>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<float>()); set => _f6.SetObject(Ptr, (nint)value); }
         public int m_NumValues { get => _f7.Get<int>(Ptr); set => _f7.Set(Ptr, value); }
         public int m_NextValueIndex { get => _f8.Get<int>(Ptr); set => _f8.Set(Ptr, value); }
         public int m_OldestValueIndex { get => _f9.Get<int>(Ptr); set => _f9.Set(Ptr, value); }
@@ -6139,10 +6136,10 @@ namespace H3Game.UnityEngine.AdaptivePerformance.Provider
             nint __r = _m0.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystemDescriptor.From(__r);
         }
-        public static nint GetRegisteredDescriptors()
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystemDescriptor?>? GetRegisteredDescriptors()
         {
             nint __r = _m2.InvokeRaw(0, null);
-            return __r;
+            return global::H3Lib.GameList<global::H3Game.UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystemDescriptor?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystemDescriptor.From));
         }
         /// <summary>The game methods of AdaptivePerformanceSubsystemRegistry, for Hook.Install.</summary>
         public static class Methods

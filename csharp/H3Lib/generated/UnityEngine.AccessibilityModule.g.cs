@@ -70,7 +70,7 @@ namespace H3Game.UnityEngine.Accessibility
             _m10.InvokeRaw(Ptr, null);
         }
         public nint m_Nodes { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint m_RootNodes { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.Accessibility.AccessibilityNode?>? m_RootNodes { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Accessibility.AccessibilityNode?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Accessibility.AccessibilityNode.From)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of AccessibilityHierarchy, for Hook.Install.</summary>
         public static class Methods
         {
@@ -291,10 +291,10 @@ namespace H3Game.UnityEngine.Accessibility
         {
             _m24.InvokeRaw(0, null);
         }
-        public static nint Internal_GetRootNodeIds()
+        public static global::H3Lib.GameArray<int>? Internal_GetRootNodeIds()
         {
             nint __r = _m26.InvokeRaw(0, null);
-            return __r;
+            return global::H3Lib.GameArray<int>.From(__r, global::H3Lib.GameItem.Value<int>());
         }
         public static bool Internal_GetNode(int nodeId, ref global::H3Game.UnityEngine.Accessibility.AccessibilityNodeData nodeData)
         {
@@ -918,7 +918,7 @@ namespace H3Game.UnityEngine.Accessibility
         public nint scrolled { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         public nint dismissed { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
         public global::H3Game.UnityEngine.Accessibility.AccessibilityHierarchy? m_Hierarchy { get => global::H3Game.UnityEngine.Accessibility.AccessibilityHierarchy.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
-        public nint childList { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.Accessibility.AccessibilityNode?>? childList { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Accessibility.AccessibilityNode?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Accessibility.AccessibilityNode.From)); set => _f7.SetObject(Ptr, (nint)value); }
         public string m_Label { get => global::H3Lib.Il2Cpp.ToManaged(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public string m_Value { get => global::H3Lib.Il2Cpp.ToManaged(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public string m_Hint { get => global::H3Lib.Il2Cpp.ToManaged(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
@@ -952,7 +952,8 @@ namespace H3Game.UnityEngine.Accessibility
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.Accessibility", "AccessibilityNodeData"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint childIds_field;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __childIds_field;
+        public global::H3Lib.GameArray<int>? childIds_field { get => global::H3Lib.GameArray<int>.From(__childIds_field, global::H3Lib.GameItem.Value<int>()); set => __childIds_field = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __label_field;
         public string? label_field { get => global::H3Lib.Il2Cpp.ToManaged(__label_field); set => __label_field = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
         [global::System.Runtime.InteropServices.FieldOffset(16)] public nint __value_field;
@@ -999,14 +1000,14 @@ namespace H3Game.UnityEngine.Accessibility
         static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("set_implementsScrolled", "System.Boolean")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
         static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("set_implementsDismissed", "System.Boolean")) : __m28;
-        public nint childIds
+        public global::H3Lib.GameArray<int>? childIds
         {
             set
             {
                 fixed (AccessibilityNodeData* __s = &this)
                 {
                     nint* __a = stackalloc nint[1];
-                    __a[0] = value;
+                    __a[0] = (nint)value;
                     _m0.InvokeRaw((nint)__s, __a);
                 }
             }

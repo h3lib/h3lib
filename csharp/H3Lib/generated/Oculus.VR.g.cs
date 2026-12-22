@@ -13,14 +13,18 @@ namespace H3Game
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         [global::System.Runtime.InteropServices.FieldOffset(0)] public int Status;
         [global::System.Runtime.InteropServices.FieldOffset(4)] public global::H3Game.OVRPlugin_Posef RootPose;
-        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint BoneRotations;
-        [global::System.Runtime.InteropServices.FieldOffset(40)] public nint BonePositions;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint __BoneRotations;
+        public global::H3Lib.GameArray<global::H3Game.OVRPlugin_Quatf>? BoneRotations { get => global::H3Lib.GameArray<global::H3Game.OVRPlugin_Quatf>.From(__BoneRotations, global::H3Lib.GameItem.Value<global::H3Game.OVRPlugin_Quatf>()); set => __BoneRotations = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public nint __BonePositions;
+        public global::H3Lib.GameArray<global::H3Game.OVRPlugin_Vector3f>? BonePositions { get => global::H3Lib.GameArray<global::H3Game.OVRPlugin_Vector3f>.From(__BonePositions, global::H3Lib.GameItem.Value<global::H3Game.OVRPlugin_Vector3f>()); set => __BonePositions = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(48)] public int Pinches;
-        [global::System.Runtime.InteropServices.FieldOffset(56)] public nint PinchStrength;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public nint __PinchStrength;
+        public global::H3Lib.GameArray<float>? PinchStrength { get => global::H3Lib.GameArray<float>.From(__PinchStrength, global::H3Lib.GameItem.Value<float>()); set => __PinchStrength = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(64)] public global::H3Game.OVRPlugin_Posef PointerPose;
         [global::System.Runtime.InteropServices.FieldOffset(92)] public float HandScale;
         [global::System.Runtime.InteropServices.FieldOffset(96)] public int HandConfidence;
-        [global::System.Runtime.InteropServices.FieldOffset(104)] public nint FingerConfidences;
+        [global::System.Runtime.InteropServices.FieldOffset(104)] public nint __FingerConfidences;
+        public global::H3Lib.GameArray<int>? FingerConfidences { get => global::H3Lib.GameArray<int>.From(__FingerConfidences, global::H3Lib.GameItem.Value<int>()); set => __FingerConfidences = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(112)] public double RequestedTimeStamp;
         [global::System.Runtime.InteropServices.FieldOffset(120)] public double SampleTimeStamp;
     }

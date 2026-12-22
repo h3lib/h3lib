@@ -239,7 +239,8 @@ namespace H3Game.UnityEngine.Tilemaps
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.Tilemaps", "TileAnimationData"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint m_AnimatedSprites;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __m_AnimatedSprites;
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Sprite?>? m_AnimatedSprites { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Sprite?>.From(__m_AnimatedSprites, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Sprite.From)); set => __m_AnimatedSprites = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public float m_AnimationSpeed;
         [global::System.Runtime.InteropServices.FieldOffset(12)] public float m_AnimationStartTime;
         [global::System.Runtime.InteropServices.FieldOffset(16)] public global::H3Game.UnityEngine.Tilemaps.TileAnimationFlags m_Flags;
@@ -597,10 +598,10 @@ namespace H3Game.UnityEngine.Tilemaps
             nint __r = _m8.InvokeRaw(0, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public void HandleSyncTileCallback(nint syncTiles)
+        public void HandleSyncTileCallback(global::H3Lib.GameArray<global::H3Game.UnityEngine.Tilemaps.Tilemap_SyncTile>? syncTiles)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = syncTiles;
+            __a[0] = (nint)syncTiles;
             _m10.InvokeRaw(Ptr, __a);
         }
         public void HandlePositionsChangedCallback(int count, nint positionsIntPtr)
@@ -610,10 +611,10 @@ namespace H3Game.UnityEngine.Tilemaps
             __a[1] = (nint)(&positionsIntPtr);
             _m12.InvokeRaw(Ptr, __a);
         }
-        public void SendTilemapTileChangedCallback(nint syncTiles)
+        public void SendTilemapTileChangedCallback(global::H3Lib.GameArray<global::H3Game.UnityEngine.Tilemaps.Tilemap_SyncTile>? syncTiles)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = syncTiles;
+            __a[0] = (nint)syncTiles;
             _m14.InvokeRaw(Ptr, __a);
         }
         public void RefreshTile(global::H3Game.UnityEngine.Vector3Int position)
@@ -647,10 +648,10 @@ namespace H3Game.UnityEngine.Tilemaps
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
-        public void DoSyncTileCallback(nint syncTiles)
+        public void DoSyncTileCallback(global::H3Lib.GameArray<global::H3Game.UnityEngine.Tilemaps.Tilemap_SyncTile>? syncTiles)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = syncTiles;
+            __a[0] = (nint)syncTiles;
             _m24.InvokeRaw(Ptr, __a);
         }
         public void DoPositionsChangedCallback(int count, nint positionsIntPtr)

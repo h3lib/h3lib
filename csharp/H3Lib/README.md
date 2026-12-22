@@ -1,4 +1,4 @@
-# H3Lib (C#) 0.8
+# H3Lib (C#) 0.9
 
 Write H3VR2 mods in C#. H3Lib is the C# side of [h3lib](../../h3lib): the same il2cpp access,
 hooks, logging and config, plus typed wrappers for every class of the game's own code, generated
@@ -123,6 +123,8 @@ Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-v
 | `field.GetObject(obj)` / `SetObject(obj, value)` | Fields holding objects (classes, strings, arrays). |
 | `field.Get<T>(obj)` / `Set<T>(obj, value)` | Value-type fields. |
 | `Hook.Install(method, replacement, o => orig = ...)` | Swaps the method's code pointer; hands you the old one first, to call as the original. Chains with other mods' hooks, C++ or C#. |
+| `GameArray<T>`, `GameList<T>` | The game's arrays and `List<T>`s, as the wrappers give them (0.9; they were `nint` before): `foreach`, LINQ, `list[i]`, `Count`, and `Add`, `Insert`, `RemoveAt`, `Clear` for lists. They are the game's own, not copies. `array.Resized(n)` makes a longer or shorter one. |
+| `GameArray.Of(itemClass, values)`, `GameArray.Strings(...)` | New arrays to give the game. Old code that set an array from an `nint` needs `GameArray<T>.From(ptr, GameItem...)`. |
 | `GcHandle`, `GcHandle.KeepForever(obj)` | Keep a game object alive across frames. Freeing one crashed before 0.5 (handles are pointers in Unity 6, and were cut to 32 bits). |
 | `VendoApp`, `VendoApp.Register<T>()` | Your own vendo app, built from an empty page: see below. |
 | `GameDelegate.UnityAction(target, action)` | A C# `Action` as a delegate the game can call, for `button.onClick!.AddListener(...)`. |

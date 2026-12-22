@@ -54,12 +54,12 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint activeTerrains
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Terrain?>? activeTerrains
         {
             get
             {
                 nint __r = _m6.InvokeRaw(0, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Terrain?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Terrain.From));
             }
         }
         public void SetNeighbors(global::H3Game.UnityEngine.Terrain? left, global::H3Game.UnityEngine.Terrain? top, global::H3Game.UnityEngine.Terrain? right, global::H3Game.UnityEngine.Terrain? bottom)
@@ -327,28 +327,28 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(global::H3Lib.Unity.Vector3*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint treeInstances
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.TreeInstance>? treeInstances
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.TreeInstance>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TreeInstance>());
             }
         }
-        public nint treePrototypes
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.TreePrototype?>? treePrototypes
         {
             get
             {
                 nint __r = _m14.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.TreePrototype?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TreePrototype.From));
             }
         }
-        public nint users
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Terrain?>? users
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Terrain?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Terrain.From));
             }
         }
         public static int GetBoundaryValue(global::H3Game.UnityEngine.TerrainData_BoundaryValueType type)
@@ -398,10 +398,10 @@ namespace H3Game.UnityEngine
             nint __r = _m26.InvokeRaw(Ptr, __a);
             return __r;
         }
-        public nint Internal_GetTreeInstances()
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.TreeInstance>? Internal_GetTreeInstances()
         {
             nint __r = _m28.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TreeInstance>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TreeInstance>());
         }
         public float GetAlphamapResolutionInternal()
         {
@@ -474,12 +474,12 @@ namespace H3Game.UnityEngine
                 _m44.InvokeRaw(0, __a);
             }
         }
-        public static nint get_treePrototypes_Injected(nint _unity_self)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.TreePrototype?>? get_treePrototypes_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
             nint __r = _m46.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.TreePrototype?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TreePrototype.From));
         }
         public static float GetAlphamapResolutionInternal_Injected(nint _unity_self)
         {
@@ -488,12 +488,12 @@ namespace H3Game.UnityEngine
             nint __r = _m48.InvokeRaw(0, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint get_users_Injected(nint _unity_self)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Terrain?>? get_users_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
             nint __r = _m50.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Terrain?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Terrain.From));
         }
         public static int k_MaximumResolution { get => _f0.GetStatic<int>(); set => _f0.SetStatic(value); }
         public static int k_MinimumDetailResolutionPerPatch { get => _f1.GetStatic<int>(); set => _f1.SetStatic(value); }

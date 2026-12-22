@@ -2199,71 +2199,71 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ExpandWidth", "System.Boolean")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
         static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("ExpandHeight", "System.Boolean")) : __m44;
-        public static void Label(string text, nint options)
+        public static void Label(string text, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
-            __a[1] = options;
+            __a[1] = (nint)options;
             _m0.InvokeRaw(0, __a);
         }
-        public static void Label(string text, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static void Label(string text, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
             __a[1] = (nint)style;
-            __a[2] = options;
+            __a[2] = (nint)options;
             _m2.InvokeRaw(0, __a);
         }
-        public static void DoLabel(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static void DoLabel(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)content;
             __a[1] = (nint)style;
-            __a[2] = options;
+            __a[2] = (nint)options;
             _m4.InvokeRaw(0, __a);
         }
-        public static bool Button(string text, nint options)
+        public static bool Button(string text, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
-            __a[1] = options;
+            __a[1] = (nint)options;
             nint __r = _m6.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static bool Button(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static bool Button(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)content;
             __a[1] = (nint)style;
-            __a[2] = options;
+            __a[2] = (nint)options;
             nint __r = _m8.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static bool DoButton(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static bool DoButton(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)content;
             __a[1] = (nint)style;
-            __a[2] = options;
+            __a[2] = (nint)options;
             nint __r = _m10.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static string TextArea(string text, nint options)
+        public static string TextArea(string text, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
-            __a[1] = options;
+            __a[1] = (nint)options;
             nint __r = _m12.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static string DoTextField(string text, int maxLength, bool multiline, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static string DoTextField(string text, int maxLength, bool multiline, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
             __a[1] = (nint)(&maxLength);
             __a[2] = (nint)(&multiline);
             __a[3] = (nint)style;
-            __a[4] = options;
+            __a[4] = (nint)options;
             nint __r = _m14.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
@@ -2273,37 +2273,37 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)(&pixels);
             _m16.InvokeRaw(0, __a);
         }
-        public static void BeginHorizontal(nint options)
+        public static void BeginHorizontal(global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = options;
+            __a[0] = (nint)options;
             _m18.InvokeRaw(0, __a);
         }
-        public static void BeginHorizontal(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static void BeginHorizontal(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)content;
             __a[1] = (nint)style;
-            __a[2] = options;
+            __a[2] = (nint)options;
             _m20.InvokeRaw(0, __a);
         }
         public static void EndHorizontal()
         {
             _m22.InvokeRaw(0, null);
         }
-        public static void BeginVertical(global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static void BeginVertical(global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)style;
-            __a[1] = options;
+            __a[1] = (nint)options;
             _m24.InvokeRaw(0, __a);
         }
-        public static void BeginVertical(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static void BeginVertical(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)content;
             __a[1] = (nint)style;
-            __a[2] = options;
+            __a[2] = (nint)options;
             _m26.InvokeRaw(0, __a);
         }
         public static void EndVertical()
@@ -2544,10 +2544,10 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)style;
             _m24.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public void ApplyOptions(nint options)
+        public void ApplyOptions(global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = options;
+            __a[0] = (nint)options;
             _m26.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public string ToString_()
@@ -2690,10 +2690,10 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public void ApplyOptions(nint options)
+        public void ApplyOptions(global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = options;
+            __a[0] = (nint)options;
             _m8.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void ApplyStyleSettings(global::H3Game.UnityEngine.GUIStyle? style)
@@ -2749,7 +2749,7 @@ namespace H3Game.UnityEngine
             nint __r = _m28.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public nint entries { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.GUILayoutEntry?>? entries { get => global::H3Lib.GameList<global::H3Game.UnityEngine.GUILayoutEntry?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GUILayoutEntry.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public bool isVertical { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public bool resetCoords { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public float spacing { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
@@ -2960,12 +2960,12 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)cache;
             _m18.InvokeRaw(0, __a);
         }
-        public static void BeginWindow(int windowID, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static void BeginWindow(int windowID, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&windowID);
             __a[1] = (nint)style;
-            __a[2] = options;
+            __a[2] = (nint)options;
             _m20.InvokeRaw(0, __a);
         }
         public static void Layout()
@@ -3002,11 +3002,11 @@ namespace H3Game.UnityEngine
             nint __r = _m32.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.GUILayoutGroup.From(__r);
         }
-        public static global::H3Game.UnityEngine.GUILayoutGroup? BeginLayoutGroup(global::H3Game.UnityEngine.GUIStyle? style, nint options, nint layoutType)
+        public static global::H3Game.UnityEngine.GUILayoutGroup? BeginLayoutGroup(global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options, nint layoutType)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)style;
-            __a[1] = options;
+            __a[1] = (nint)options;
             __a[2] = layoutType;
             nint __r = _m34.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.GUILayoutGroup.From(__r);
@@ -3015,35 +3015,35 @@ namespace H3Game.UnityEngine
         {
             _m36.InvokeRaw(0, null);
         }
-        public static global::H3Lib.Unity.Rect GetRect(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static global::H3Lib.Unity.Rect GetRect(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)content;
             __a[1] = (nint)style;
-            __a[2] = options;
+            __a[2] = (nint)options;
             nint __r = _m38.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Rect*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static global::H3Lib.Unity.Rect DoGetRect(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static global::H3Lib.Unity.Rect DoGetRect(global::H3Game.UnityEngine.GUIContent? content, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)content;
             __a[1] = (nint)style;
-            __a[2] = options;
+            __a[2] = (nint)options;
             nint __r = _m40.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Rect*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static global::H3Lib.Unity.Rect GetRect(float width, float height, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static global::H3Lib.Unity.Rect GetRect(float width, float height, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&width);
             __a[1] = (nint)(&height);
             __a[2] = (nint)style;
-            __a[3] = options;
+            __a[3] = (nint)options;
             nint __r = _m42.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Rect*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static global::H3Lib.Unity.Rect DoGetRect(float minWidth, float maxWidth, float minHeight, float maxHeight, global::H3Game.UnityEngine.GUIStyle? style, nint options)
+        public static global::H3Lib.Unity.Rect DoGetRect(float minWidth, float maxWidth, float minHeight, float maxHeight, global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.GameArray<global::H3Game.UnityEngine.GUILayoutOption?>? options)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&minWidth);
@@ -3051,7 +3051,7 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&minHeight);
             __a[3] = (nint)(&maxHeight);
             __a[4] = (nint)style;
-            __a[5] = options;
+            __a[5] = (nint)options;
             nint __r = _m44.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Rect*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -3846,17 +3846,17 @@ namespace H3Game.UnityEngine
                 _m94.InvokeRaw(Ptr, __a);
             }
         }
-        public nint customStyles
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.GUIStyle?>? customStyles
         {
             get
             {
                 nint __r = _m96.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.GUIStyle?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GUIStyle.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m98.InvokeRaw(Ptr, __a);
             }
         }
@@ -3939,7 +3939,7 @@ namespace H3Game.UnityEngine
         public global::H3Game.UnityEngine.GUIStyle? m_verticalScrollbarUpButton { get => global::H3Game.UnityEngine.GUIStyle.From(_f21.GetObject(Ptr)); set => _f21.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GUIStyle? m_verticalScrollbarDownButton { get => global::H3Game.UnityEngine.GUIStyle.From(_f22.GetObject(Ptr)); set => _f22.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GUIStyle? m_ScrollView { get => global::H3Game.UnityEngine.GUIStyle.From(_f23.GetObject(Ptr)); set => _f23.SetObject(Ptr, (nint)value); }
-        public nint m_CustomStyles { get => _f24.GetObject(Ptr); set => _f24.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.GUIStyle?>? m_CustomStyles { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.GUIStyle?>.From(_f24.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GUIStyle.From)); set => _f24.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GUISettings? m_Settings { get => global::H3Game.UnityEngine.GUISettings.From(_f25.GetObject(Ptr)); set => _f25.SetObject(Ptr, (nint)value); }
         public static global::H3Game.UnityEngine.GUIStyle? ms_Error { get => global::H3Game.UnityEngine.GUIStyle.From(_f26.GetStaticObject()); set => _f26.SetStaticObject((nint)value); }
         public nint m_Styles { get => _f27.GetObject(Ptr); set => _f27.SetObject(Ptr, value); }
@@ -4815,9 +4815,8 @@ namespace H3Game.UnityEngine
             nint __r = _m136.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static void GetMeshInfo(global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.Unity.Color color, string content, global::H3Lib.Unity.Rect rect, ref nint meshInfos, ref global::H3Lib.Unity.Vector2 dimensions, ref int generationId)
+        public static void GetMeshInfo(global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.Unity.Color color, string content, global::H3Lib.Unity.Rect rect, ref global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.MeshInfoBindings>? meshInfos, ref global::H3Lib.Unity.Vector2 dimensions, ref int generationId)
         {
-            fixed (nint* __p4 = &meshInfos)
             fixed (global::H3Lib.Unity.Vector2* __p5 = &dimensions)
             fixed (int* __p6 = &generationId)
             {
@@ -4826,10 +4825,12 @@ namespace H3Game.UnityEngine
                 __a[1] = (nint)(&color);
                 __a[2] = content == null ? 0 : global::H3Lib.Il2Cpp.String(content);
                 __a[3] = (nint)(&rect);
-                __a[4] = (nint)__p4;
+                nint __v4 = (nint)meshInfos;
+                __a[4] = (nint)(&__v4);
                 __a[5] = (nint)__p5;
                 __a[6] = (nint)__p6;
                 _m138.InvokeRaw(0, __a);
+                meshInfos = global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.Text.MeshInfoBindings>.From(__v4, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.TextCore.Text.MeshInfoBindings>());
             }
         }
         public static void GetDimensions(global::H3Game.UnityEngine.GUIStyle? style, global::H3Lib.Unity.Color color, string content, global::H3Lib.Unity.Rect rect, ref global::H3Lib.Unity.Vector2 dimensions)
@@ -6555,19 +6556,19 @@ namespace H3Game.UnityEngine
                 return global::H3Game.UnityEngine.RuntimeTextSettings.From(__r);
             }
         }
-        public nint GetStaticFallbackOSFontAsset()
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? GetStaticFallbackOSFontAsset()
         {
             nint __r = _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From));
         }
-        public void SetStaticFallbackOSFontAsset(nint fontAssets)
+        public void SetStaticFallbackOSFontAsset(global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? fontAssets)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = fontAssets;
+            __a[0] = (nint)fontAssets;
             _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public static global::H3Game.UnityEngine.RuntimeTextSettings? s_DefaultTextSettings { get => global::H3Game.UnityEngine.RuntimeTextSettings.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
-        public static nint s_FallbackOSFontAssetIMGUIInternal { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>? s_FallbackOSFontAssetIMGUIInternal { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Text.FontAsset?>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From)); set => _f1.SetStaticObject((nint)value); }
         /// <summary>The game methods of RuntimeTextSettings, for Hook.Install.</summary>
         public static new class Methods
         {

@@ -303,7 +303,7 @@ namespace H3Game.UnityEngine.InputForUI
             nint __r = _m30.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.InputForUI.Event*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint TypesWithState { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.InputForUI.Event_Type>? TypesWithState { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.InputForUI.Event_Type>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputForUI.Event_Type>()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of Event, for Hook.Install.</summary>
         public static class Methods
         {
@@ -645,7 +645,7 @@ namespace H3Game.UnityEngine.InputForUI
         public static bool s_focusChangedRegistered { get => _f3.GetStatic<bool>(); set => _f3.SetStatic(value); }
         public static bool m_IsEnabled { get => _f4.GetStatic<bool>(); set => _f4.SetStatic(value); }
         public static bool m_IsInitialized { get => _f5.GetStatic<bool>(); set => _f5.SetStatic(value); }
-        public static nint _registrations { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.InputForUI.EventProvider_Registration>? _registrations { get => global::H3Lib.GameList<global::H3Game.UnityEngine.InputForUI.EventProvider_Registration>.From(_f6.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputForUI.EventProvider_Registration>()); set => _f6.SetStaticObject((nint)value); }
         /// <summary>The game methods of EventProvider, for Hook.Install.</summary>
         public static class Methods
         {
@@ -679,7 +679,8 @@ namespace H3Game.UnityEngine.InputForUI
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.InputForUI", "EventSanitizer"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint _sanitizers;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint ___sanitizers;
+        public global::H3Lib.GameArray<nint>? _sanitizers { get => global::H3Lib.GameArray<nint>.From(___sanitizers, global::H3Lib.GameItem.Pointer); set => ___sanitizers = (nint)value; }
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Reset")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;

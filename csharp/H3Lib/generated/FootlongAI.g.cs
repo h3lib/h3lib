@@ -422,8 +422,8 @@ namespace H3Game.Footlong.AI
             __a[2] = (nint)(&dist);
             _m6.InvokeRaw(0, __a);
         }
-        public static nint _lines { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
-        public static nint _capBuffer { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? _lines { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f0.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? _capBuffer { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f1.SetStaticObject((nint)value); }
         public static int _lineCount { get => _f2.GetStatic<int>(); set => _f2.SetStatic(value); }
         /// <summary>The game methods of AIGizmos, for Hook.Install.</summary>
         public static class Methods

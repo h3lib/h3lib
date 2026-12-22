@@ -1028,33 +1028,35 @@ namespace H3Game.Unity.Entities
         static global::H3Lib.Il2CppMethod __m82;
         static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("CreateEntityQuery", "Unity.Entities.ComponentType[]")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("CreateEntityQuery", "Unity.Entities.EntityQueryBuilder&")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("CreateEntityQuery", "Unity.Entities.EntityQueryDesc[]")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("CreateEntityQueryUnowned", "Unity.Entities.EntityQueryBuilder&")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("CreateEntityQuery", "Unity.Entities.EntityQueryBuilder&")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("GetEntityQueryMask", "Unity.Entities.EntityQuery")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("CreateEntityQueryUnowned", "Unity.Entities.EntityQueryBuilder&")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("Exists", "Unity.Entities.Entity")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("GetEntityQueryMask", "Unity.Entities.EntityQuery")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("GetChunkVersionHash", "Unity.Entities.Entity")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("Exists", "Unity.Entities.Entity")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("BeforeStructuralChange")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("GetChunkVersionHash", "Unity.Entities.Entity")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("IsQueryValid", "Unity.Entities.EntityQuery")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("BeforeStructuralChange")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("GetName", "Unity.Entities.Entity")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("IsQueryValid", "Unity.Entities.EntityQuery")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("GetName", "Unity.Entities.Entity", "Unity.Collections.FixedString64Bytes&")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("GetName", "Unity.Entities.Entity")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("SetName", "Unity.Entities.Entity", "Unity.Collections.FixedString64Bytes")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("GetName", "Unity.Entities.Entity", "Unity.Collections.FixedString64Bytes&")) : __m102;
         static global::H3Lib.Il2CppMethod __m104;
-        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("GetEntityByEntityIndex", "System.Int32")) : __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("SetName", "Unity.Entities.Entity", "Unity.Collections.FixedString64Bytes")) : __m104;
         static global::H3Lib.Il2CppMethod __m106;
-        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("GetNameIndexByEntityIndex", "System.Int32")) : __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("GetEntityByEntityIndex", "System.Int32")) : __m106;
         static global::H3Lib.Il2CppMethod __m108;
-        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("CanBeginExclusiveEntityTransaction")) : __m108;
+        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("GetNameIndexByEntityIndex", "System.Int32")) : __m108;
         static global::H3Lib.Il2CppMethod __m110;
-        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("EndExclusiveEntityTransaction")) : __m110;
+        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("CanBeginExclusiveEntityTransaction")) : __m110;
+        static global::H3Lib.Il2CppMethod __m112;
+        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("EndExclusiveEntityTransaction")) : __m112;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("k_ProfileMoveSharedComponents")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -1448,18 +1450,17 @@ namespace H3Game.Unity.Entities
                 return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityQuery*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public global::H3Game.Unity.Entities.EntityQuery CreateEntityQuery(ref global::H3Game.Unity.Entities.EntityQueryBuilder queriesDesc)
+        public global::H3Game.Unity.Entities.EntityQuery CreateEntityQuery(global::H3Lib.GameArray<nint>? queriesDesc)
         {
-            fixed (global::H3Game.Unity.Entities.EntityQueryBuilder* __p0 = &queriesDesc)
             fixed (EntityManager* __s = &this)
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = (nint)__p0;
+                __a[0] = (nint)queriesDesc;
                 nint __r = _m84.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityQuery*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public global::H3Game.Unity.Entities.EntityQuery CreateEntityQueryUnowned(ref global::H3Game.Unity.Entities.EntityQueryBuilder queriesDesc)
+        public global::H3Game.Unity.Entities.EntityQuery CreateEntityQuery(ref global::H3Game.Unity.Entities.EntityQueryBuilder queriesDesc)
         {
             fixed (global::H3Game.Unity.Entities.EntityQueryBuilder* __p0 = &queriesDesc)
             fixed (EntityManager* __s = &this)
@@ -1470,13 +1471,24 @@ namespace H3Game.Unity.Entities
                 return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityQuery*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
+        public global::H3Game.Unity.Entities.EntityQuery CreateEntityQueryUnowned(ref global::H3Game.Unity.Entities.EntityQueryBuilder queriesDesc)
+        {
+            fixed (global::H3Game.Unity.Entities.EntityQueryBuilder* __p0 = &queriesDesc)
+            fixed (EntityManager* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                nint __r = _m88.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityQuery*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public global::H3Game.Unity.Entities.EntityQueryMask GetEntityQueryMask(global::H3Game.Unity.Entities.EntityQuery query)
         {
             fixed (EntityManager* __s = &this)
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&query);
-                nint __r = _m88.InvokeRaw((nint)__s, __a);
+                nint __r = _m90.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityQueryMask*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1486,7 +1498,7 @@ namespace H3Game.Unity.Entities
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&entity);
-                nint __r = _m90.InvokeRaw((nint)__s, __a);
+                nint __r = _m92.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1496,7 +1508,7 @@ namespace H3Game.Unity.Entities
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&entity);
-                nint __r = _m92.InvokeRaw((nint)__s, __a);
+                nint __r = _m94.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1504,7 +1516,7 @@ namespace H3Game.Unity.Entities
         {
             fixed (EntityManager* __s = &this)
             {
-                _m94.InvokeRaw((nint)__s, null);
+                _m96.InvokeRaw((nint)__s, null);
             }
         }
         public bool IsQueryValid(global::H3Game.Unity.Entities.EntityQuery query)
@@ -1513,7 +1525,7 @@ namespace H3Game.Unity.Entities
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&query);
-                nint __r = _m96.InvokeRaw((nint)__s, __a);
+                nint __r = _m98.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1523,7 +1535,7 @@ namespace H3Game.Unity.Entities
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&entity);
-                nint __r = _m98.InvokeRaw((nint)__s, __a);
+                nint __r = _m100.InvokeRaw((nint)__s, __a);
                 return global::H3Lib.Il2Cpp.ToManaged(__r);
             }
         }
@@ -1535,7 +1547,7 @@ namespace H3Game.Unity.Entities
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&entity);
                 __a[1] = (nint)__p1;
-                _m100.InvokeRaw((nint)__s, __a);
+                _m102.InvokeRaw((nint)__s, __a);
             }
         }
         public void SetName(global::H3Game.Unity.Entities.Entity entity, global::H3Game.Unity.Collections.FixedString64Bytes name)
@@ -1545,7 +1557,7 @@ namespace H3Game.Unity.Entities
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&entity);
                 __a[1] = (nint)(&name);
-                _m102.InvokeRaw((nint)__s, __a);
+                _m104.InvokeRaw((nint)__s, __a);
             }
         }
         public global::H3Game.Unity.Entities.Entity GetEntityByEntityIndex(int index)
@@ -1554,7 +1566,7 @@ namespace H3Game.Unity.Entities
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&index);
-                nint __r = _m104.InvokeRaw((nint)__s, __a);
+                nint __r = _m106.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(global::H3Game.Unity.Entities.Entity*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1564,7 +1576,7 @@ namespace H3Game.Unity.Entities
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&index);
-                nint __r = _m106.InvokeRaw((nint)__s, __a);
+                nint __r = _m108.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1572,7 +1584,7 @@ namespace H3Game.Unity.Entities
         {
             fixed (EntityManager* __s = &this)
             {
-                nint __r = _m108.InvokeRaw((nint)__s, null);
+                nint __r = _m110.InvokeRaw((nint)__s, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1580,7 +1592,7 @@ namespace H3Game.Unity.Entities
         {
             fixed (EntityManager* __s = &this)
             {
-                _m110.InvokeRaw((nint)__s, null);
+                _m112.InvokeRaw((nint)__s, null);
             }
         }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_ProfileMoveSharedComponents { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
@@ -1620,19 +1632,20 @@ namespace H3Game.Unity.Entities
             public static global::H3Lib.Il2CppMethod GetAssignableComponentTypes_1 => _m80;
             public static global::H3Lib.Il2CppMethod CreateEntityQuery => _m82;
             public static global::H3Lib.Il2CppMethod CreateEntityQuery_1 => _m84;
-            public static global::H3Lib.Il2CppMethod CreateEntityQueryUnowned => _m86;
-            public static global::H3Lib.Il2CppMethod GetEntityQueryMask => _m88;
-            public static global::H3Lib.Il2CppMethod Exists => _m90;
-            public static global::H3Lib.Il2CppMethod GetChunkVersionHash => _m92;
-            public static global::H3Lib.Il2CppMethod BeforeStructuralChange => _m94;
-            public static global::H3Lib.Il2CppMethod IsQueryValid => _m96;
-            public static global::H3Lib.Il2CppMethod GetName => _m98;
-            public static global::H3Lib.Il2CppMethod GetName_1 => _m100;
-            public static global::H3Lib.Il2CppMethod SetName => _m102;
-            public static global::H3Lib.Il2CppMethod GetEntityByEntityIndex => _m104;
-            public static global::H3Lib.Il2CppMethod GetNameIndexByEntityIndex => _m106;
-            public static global::H3Lib.Il2CppMethod CanBeginExclusiveEntityTransaction => _m108;
-            public static global::H3Lib.Il2CppMethod EndExclusiveEntityTransaction => _m110;
+            public static global::H3Lib.Il2CppMethod CreateEntityQuery_2 => _m86;
+            public static global::H3Lib.Il2CppMethod CreateEntityQueryUnowned => _m88;
+            public static global::H3Lib.Il2CppMethod GetEntityQueryMask => _m90;
+            public static global::H3Lib.Il2CppMethod Exists => _m92;
+            public static global::H3Lib.Il2CppMethod GetChunkVersionHash => _m94;
+            public static global::H3Lib.Il2CppMethod BeforeStructuralChange => _m96;
+            public static global::H3Lib.Il2CppMethod IsQueryValid => _m98;
+            public static global::H3Lib.Il2CppMethod GetName => _m100;
+            public static global::H3Lib.Il2CppMethod GetName_1 => _m102;
+            public static global::H3Lib.Il2CppMethod SetName => _m104;
+            public static global::H3Lib.Il2CppMethod GetEntityByEntityIndex => _m106;
+            public static global::H3Lib.Il2CppMethod GetNameIndexByEntityIndex => _m108;
+            public static global::H3Lib.Il2CppMethod CanBeginExclusiveEntityTransaction => _m110;
+            public static global::H3Lib.Il2CppMethod EndExclusiveEntityTransaction => _m112;
         }
     }
 
@@ -1971,12 +1984,12 @@ namespace H3Game.Unity.Entities
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint GetEntityQueryDescs()
+        public global::H3Lib.GameArray<nint>? GetEntityQueryDescs()
         {
             fixed (EntityQuery* __s = &this)
             {
                 nint __r = _m58.InvokeRaw((nint)__s, null);
-                return __r;
+                return global::H3Lib.GameArray<nint>.From(__r, global::H3Lib.GameItem.Pointer);
             }
         }
         public nint GetEntityQueryDesc()
@@ -2625,13 +2638,15 @@ namespace H3Game.Unity.Entities
         static global::H3Lib.Il2CppMethod __m96;
         static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("GetEntityQuery", "Unity.Entities.ComponentType[]")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("GetEntityQuery", "Unity.Entities.EntityQueryBuilder&")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("GetEntityQuery", "Unity.Entities.EntityQueryDesc[]")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("GetEntityTypeHandle")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("GetEntityQuery", "Unity.Entities.EntityQueryBuilder&")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("RequireForUpdate", "Unity.Entities.EntityQuery")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("GetEntityTypeHandle")) : __m102;
         static global::H3Lib.Il2CppMethod __m104;
-        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("RequireAnyForUpdate", "Unity.Entities.EntityQuery[]")) : __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("RequireForUpdate", "Unity.Entities.EntityQuery")) : __m104;
+        static global::H3Lib.Il2CppMethod __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("RequireAnyForUpdate", "Unity.Entities.EntityQuery[]")) : __m106;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("ms_SystemIDAllocator")) : __f0;
         public int UnmanagedMetaIndex
@@ -3053,12 +3068,12 @@ namespace H3Game.Unity.Entities
                 _m90.InvokeRaw((nint)__s, __a);
             }
         }
-        public global::H3Game.Unity.Entities.EntityQuery GetEntityQueryInternal(nint desc)
+        public global::H3Game.Unity.Entities.EntityQuery GetEntityQueryInternal(global::H3Lib.GameArray<nint>? desc)
         {
             fixed (SystemState* __s = &this)
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = desc;
+                __a[0] = (nint)desc;
                 nint __r = _m92.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityQuery*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
@@ -3083,6 +3098,16 @@ namespace H3Game.Unity.Entities
                 return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityQuery*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
+        public global::H3Game.Unity.Entities.EntityQuery GetEntityQuery(global::H3Lib.GameArray<nint>? queryDesc)
+        {
+            fixed (SystemState* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)queryDesc;
+                nint __r = _m98.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityQuery*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public global::H3Game.Unity.Entities.EntityQuery GetEntityQuery(ref global::H3Game.Unity.Entities.EntityQueryBuilder builder)
         {
             fixed (global::H3Game.Unity.Entities.EntityQueryBuilder* __p0 = &builder)
@@ -3090,7 +3115,7 @@ namespace H3Game.Unity.Entities
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                nint __r = _m98.InvokeRaw((nint)__s, __a);
+                nint __r = _m100.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityQuery*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -3098,7 +3123,7 @@ namespace H3Game.Unity.Entities
         {
             fixed (SystemState* __s = &this)
             {
-                nint __r = _m100.InvokeRaw((nint)__s, null);
+                nint __r = _m102.InvokeRaw((nint)__s, null);
                 return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityTypeHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -3108,16 +3133,16 @@ namespace H3Game.Unity.Entities
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&query);
-                _m102.InvokeRaw((nint)__s, __a);
+                _m104.InvokeRaw((nint)__s, __a);
             }
         }
-        public void RequireAnyForUpdate(nint queries)
+        public void RequireAnyForUpdate(global::H3Lib.GameArray<global::H3Game.Unity.Entities.EntityQuery>? queries)
         {
             fixed (SystemState* __s = &this)
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = queries;
-                _m104.InvokeRaw((nint)__s, __a);
+                __a[0] = (nint)queries;
+                _m106.InvokeRaw((nint)__s, __a);
             }
         }
         public static int ms_SystemIDAllocator { get => _f0.GetStatic<int>(); set => _f0.SetStatic(value); }
@@ -3153,9 +3178,10 @@ namespace H3Game.Unity.Entities
             public static global::H3Lib.Il2CppMethod GetEntityQueryInternal_1 => _m94;
             public static global::H3Lib.Il2CppMethod GetEntityQuery => _m96;
             public static global::H3Lib.Il2CppMethod GetEntityQuery_1 => _m98;
-            public static global::H3Lib.Il2CppMethod GetEntityTypeHandle => _m100;
-            public static global::H3Lib.Il2CppMethod RequireForUpdate => _m102;
-            public static global::H3Lib.Il2CppMethod RequireAnyForUpdate => _m104;
+            public static global::H3Lib.Il2CppMethod GetEntityQuery_2 => _m100;
+            public static global::H3Lib.Il2CppMethod GetEntityTypeHandle => _m102;
+            public static global::H3Lib.Il2CppMethod RequireForUpdate => _m104;
+            public static global::H3Lib.Il2CppMethod RequireAnyForUpdate => _m106;
         }
     }
 

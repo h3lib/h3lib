@@ -634,12 +634,12 @@ namespace H3Game.UnityEngine
             nint __r = _m66.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint NewObject(nint clazz, nint methodID, nint args)
+        public static nint NewObject(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m68.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -708,10 +708,10 @@ namespace H3Game.UnityEngine
             nint __r = _m84.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint NewString(nint chars)
+        public static nint NewString(global::H3Lib.GameArray<char>? chars)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = chars;
+            __a[0] = (nint)chars;
             nint __r = _m86.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -757,111 +757,111 @@ namespace H3Game.UnityEngine
             nint __r = _m98.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static string CallStringMethod(nint obj, nint methodID, nint args)
+        public static string CallStringMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m100.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static nint CallObjectMethod(nint obj, nint methodID, nint args)
+        public static nint CallObjectMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m102.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int CallIntMethod(nint obj, nint methodID, nint args)
+        public static int CallIntMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m104.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static bool CallBooleanMethod(nint obj, nint methodID, nint args)
+        public static bool CallBooleanMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m106.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static short CallShortMethod(nint obj, nint methodID, nint args)
+        public static short CallShortMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m108.InvokeRaw(0, __a);
             return __r == 0 ? default : *(short*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static byte CallByteMethod(nint obj, nint methodID, nint args)
+        public static byte CallByteMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m110.InvokeRaw(0, __a);
             return __r == 0 ? default : *(byte*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static sbyte CallSByteMethod(nint obj, nint methodID, nint args)
+        public static sbyte CallSByteMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m112.InvokeRaw(0, __a);
             return __r == 0 ? default : *(sbyte*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static char CallCharMethod(nint obj, nint methodID, nint args)
+        public static char CallCharMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m114.InvokeRaw(0, __a);
             return __r == 0 ? default : *(char*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static float CallFloatMethod(nint obj, nint methodID, nint args)
+        public static float CallFloatMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m116.InvokeRaw(0, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static double CallDoubleMethod(nint obj, nint methodID, nint args)
+        public static double CallDoubleMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m118.InvokeRaw(0, __a);
             return __r == 0 ? default : *(double*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static long CallLongMethod(nint obj, nint methodID, nint args)
+        public static long CallLongMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m120.InvokeRaw(0, __a);
             return __r == 0 ? default : *(long*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static void CallVoidMethod(nint obj, nint methodID, nint args)
+        public static void CallVoidMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             _m122.InvokeRaw(0, __a);
         }
         public static string GetStringField(nint obj, nint fieldID)
@@ -1048,111 +1048,111 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&val);
             _m168.InvokeRaw(0, __a);
         }
-        public static string CallStaticStringMethod(nint clazz, nint methodID, nint args)
+        public static string CallStaticStringMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m170.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static nint CallStaticObjectMethod(nint clazz, nint methodID, nint args)
+        public static nint CallStaticObjectMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m172.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int CallStaticIntMethod(nint clazz, nint methodID, nint args)
+        public static int CallStaticIntMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m174.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static bool CallStaticBooleanMethod(nint clazz, nint methodID, nint args)
+        public static bool CallStaticBooleanMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m176.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static short CallStaticShortMethod(nint clazz, nint methodID, nint args)
+        public static short CallStaticShortMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m178.InvokeRaw(0, __a);
             return __r == 0 ? default : *(short*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static byte CallStaticByteMethod(nint clazz, nint methodID, nint args)
+        public static byte CallStaticByteMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m180.InvokeRaw(0, __a);
             return __r == 0 ? default : *(byte*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static sbyte CallStaticSByteMethod(nint clazz, nint methodID, nint args)
+        public static sbyte CallStaticSByteMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m182.InvokeRaw(0, __a);
             return __r == 0 ? default : *(sbyte*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static char CallStaticCharMethod(nint clazz, nint methodID, nint args)
+        public static char CallStaticCharMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m184.InvokeRaw(0, __a);
             return __r == 0 ? default : *(char*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static float CallStaticFloatMethod(nint clazz, nint methodID, nint args)
+        public static float CallStaticFloatMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m186.InvokeRaw(0, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static double CallStaticDoubleMethod(nint clazz, nint methodID, nint args)
+        public static double CallStaticDoubleMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m188.InvokeRaw(0, __a);
             return __r == 0 ? default : *(double*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static long CallStaticLongMethod(nint clazz, nint methodID, nint args)
+        public static long CallStaticLongMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m190.InvokeRaw(0, __a);
             return __r == 0 ? default : *(long*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static void CallStaticVoidMethod(nint clazz, nint methodID, nint args)
+        public static void CallStaticVoidMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             _m192.InvokeRaw(0, __a);
         }
         public static string GetStaticStringField(nint clazz, nint fieldID)
@@ -1339,160 +1339,160 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&val);
             _m238.InvokeRaw(0, __a);
         }
-        public static nint ConvertToBooleanArray(nint array)
+        public static nint ConvertToBooleanArray(global::H3Lib.GameArray<bool>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m240.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToBooleanArray(nint array)
+        public static nint ToBooleanArray(global::H3Lib.GameArray<bool>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m242.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToByteArray(nint array)
+        public static nint ToByteArray(global::H3Lib.GameArray<byte>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m244.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToSByteArray(nint array)
+        public static nint ToSByteArray(global::H3Lib.GameArray<sbyte>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m246.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToCharArray(nint array)
+        public static nint ToCharArray(global::H3Lib.GameArray<char>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m248.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToShortArray(nint array)
+        public static nint ToShortArray(global::H3Lib.GameArray<short>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m250.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToIntArray(nint array)
+        public static nint ToIntArray(global::H3Lib.GameArray<int>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m252.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToLongArray(nint array)
+        public static nint ToLongArray(global::H3Lib.GameArray<long>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m254.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToFloatArray(nint array)
+        public static nint ToFloatArray(global::H3Lib.GameArray<float>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m256.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToDoubleArray(nint array)
+        public static nint ToDoubleArray(global::H3Lib.GameArray<double>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m258.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToObjectArray(nint array, nint arrayClass)
+        public static nint ToObjectArray(global::H3Lib.GameArray<nint>? array, nint arrayClass)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = array;
+            __a[0] = (nint)array;
             __a[1] = (nint)(&arrayClass);
             nint __r = _m260.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToObjectArray(nint array)
+        public static nint ToObjectArray(global::H3Lib.GameArray<nint>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m262.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint FromBooleanArray(nint array)
+        public static global::H3Lib.GameArray<bool>? FromBooleanArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m264.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<bool>.From(__r, global::H3Lib.GameItem.Value<bool>());
         }
-        public static nint FromByteArray(nint array)
+        public static global::H3Lib.GameArray<byte>? FromByteArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m266.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
-        public static nint FromSByteArray(nint array)
+        public static global::H3Lib.GameArray<sbyte>? FromSByteArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m268.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<sbyte>.From(__r, global::H3Lib.GameItem.Value<sbyte>());
         }
-        public static nint FromCharArray(nint array)
+        public static global::H3Lib.GameArray<char>? FromCharArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m270.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<char>.From(__r, global::H3Lib.GameItem.Value<char>());
         }
-        public static nint FromShortArray(nint array)
+        public static global::H3Lib.GameArray<short>? FromShortArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m272.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<short>.From(__r, global::H3Lib.GameItem.Value<short>());
         }
-        public static nint FromIntArray(nint array)
+        public static global::H3Lib.GameArray<int>? FromIntArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m274.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<int>.From(__r, global::H3Lib.GameItem.Value<int>());
         }
-        public static nint FromLongArray(nint array)
+        public static global::H3Lib.GameArray<long>? FromLongArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m276.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<long>.From(__r, global::H3Lib.GameItem.Value<long>());
         }
-        public static nint FromFloatArray(nint array)
+        public static global::H3Lib.GameArray<float>? FromFloatArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m278.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<float>.From(__r, global::H3Lib.GameItem.Value<float>());
         }
-        public static nint FromDoubleArray(nint array)
+        public static global::H3Lib.GameArray<double>? FromDoubleArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m280.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<double>.From(__r, global::H3Lib.GameItem.Value<double>());
         }
-        public static nint FromObjectArray(nint array)
+        public static global::H3Lib.GameArray<nint>? FromObjectArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m282.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<nint>.From(__r, global::H3Lib.GameItem.Value<nint>());
         }
         public static int GetArrayLength(nint array)
         {
@@ -1748,11 +1748,11 @@ namespace H3Game.UnityEngine
             nint __r = _m348.InvokeRaw(0, __a);
             return __r == 0 ? default : *(long*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RegisterNatives(nint clazz, nint methods)
+        public static int RegisterNatives(nint clazz, global::H3Lib.GameArray<global::H3Game.UnityEngine.JNINativeMethod>? methods)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&clazz);
-            __a[1] = methods;
+            __a[1] = (nint)methods;
             nint __r = _m350.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -2303,41 +2303,43 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod __m34;
         static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetSignature", "System.Object")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("Box", "UnityEngine.jvalue", "System.String", "System.String")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("GetSignature", "System.Object[]")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("Box", "System.SByte")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("Box", "UnityEngine.jvalue", "System.String", "System.String")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("Box", "System.Int16")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("Box", "System.SByte")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("Box", "System.Int32")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("Box", "System.Int16")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("Box", "System.Int64")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("Box", "System.Int32")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("Box", "System.Single")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("Box", "System.Int64")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("Box", "System.Double")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("Box", "System.Single")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("Box", "System.Char")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("Box", "System.Double")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("Box", "System.Boolean")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("Box", "System.Char")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("GetUnboxMethod", "System.IntPtr", "System.String", "System.String")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("Box", "System.Boolean")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("Unbox", "System.IntPtr", "System.SByte&")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("GetUnboxMethod", "System.IntPtr", "System.String", "System.String")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("Unbox", "System.IntPtr", "System.Int16&")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("Unbox", "System.IntPtr", "System.SByte&")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("Unbox", "System.IntPtr", "System.Int32&")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("Unbox", "System.IntPtr", "System.Int16&")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("Unbox", "System.IntPtr", "System.Int64&")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("Unbox", "System.IntPtr", "System.Int32&")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("Unbox", "System.IntPtr", "System.Single&")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("Unbox", "System.IntPtr", "System.Int64&")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("Unbox", "System.IntPtr", "System.Double&")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("Unbox", "System.IntPtr", "System.Single&")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("Unbox", "System.IntPtr", "System.Char&")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("Unbox", "System.IntPtr", "System.Double&")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("Unbox", "System.IntPtr", "System.Boolean&")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("Unbox", "System.IntPtr", "System.Char&")) : __m70;
+        static global::H3Lib.Il2CppMethod __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("Unbox", "System.IntPtr", "System.Boolean&")) : __m72;
         public static bool debug
         {
             get
@@ -2442,34 +2444,34 @@ namespace H3Game.UnityEngine
             nint __r = _m24.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint CreateJNIArgArray(nint args)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? CreateJNIArgArray(global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = args;
+            __a[0] = (nint)args;
             nint __r = _m26.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.jvalue>());
         }
-        public static void DeleteJNIArgArray(nint args, nint jniArgs)
+        public static void DeleteJNIArgArray(global::H3Lib.GameArray<nint>? args, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? jniArgs)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = args;
-            __a[1] = jniArgs;
+            __a[0] = (nint)args;
+            __a[1] = (nint)jniArgs;
             _m28.InvokeRaw(0, __a);
         }
-        public static nint GetConstructorID(nint jclass, nint args)
+        public static nint GetConstructorID(nint jclass, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&jclass);
-            __a[1] = args;
+            __a[1] = (nint)args;
             nint __r = _m30.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint GetMethodID(nint jclass, string methodName, nint args, bool isStatic)
+        public static nint GetMethodID(nint jclass, string methodName, global::H3Lib.GameArray<nint>? args, bool isStatic)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&jclass);
             __a[1] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
-            __a[2] = args;
+            __a[2] = (nint)args;
             __a[3] = (nint)(&isStatic);
             nint __r = _m32.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -2481,69 +2483,76 @@ namespace H3Game.UnityEngine
             nint __r = _m34.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
+        public static string GetSignature(global::H3Lib.GameArray<nint>? args)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)args;
+            nint __r = _m36.InvokeRaw(0, __a);
+            return global::H3Lib.Il2Cpp.ToManaged(__r);
+        }
         public static nint Box(global::H3Game.UnityEngine.jvalue val, string boxedClass, string signature)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&val);
             __a[1] = boxedClass == null ? 0 : global::H3Lib.Il2Cpp.String(boxedClass);
             __a[2] = signature == null ? 0 : global::H3Lib.Il2Cpp.String(signature);
-            nint __r = _m36.InvokeRaw(0, __a);
+            nint __r = _m38.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint Box(sbyte value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m38.InvokeRaw(0, __a);
+            nint __r = _m40.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint Box(short value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m40.InvokeRaw(0, __a);
+            nint __r = _m42.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint Box(int value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m42.InvokeRaw(0, __a);
+            nint __r = _m44.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint Box(long value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m44.InvokeRaw(0, __a);
+            nint __r = _m46.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint Box(float value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m46.InvokeRaw(0, __a);
+            nint __r = _m48.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint Box(double value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m48.InvokeRaw(0, __a);
+            nint __r = _m50.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint Box(char value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m50.InvokeRaw(0, __a);
+            nint __r = _m52.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint Box(bool value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m52.InvokeRaw(0, __a);
+            nint __r = _m54.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static nint GetUnboxMethod(nint obj, string methodName, string signature)
@@ -2552,7 +2561,7 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)(&obj);
             __a[1] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
             __a[2] = signature == null ? 0 : global::H3Lib.Il2Cpp.String(signature);
-            nint __r = _m54.InvokeRaw(0, __a);
+            nint __r = _m56.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Unbox(nint obj, ref sbyte value)
@@ -2562,7 +2571,7 @@ namespace H3Game.UnityEngine
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&obj);
                 __a[1] = (nint)__p1;
-                _m56.InvokeRaw(0, __a);
+                _m58.InvokeRaw(0, __a);
             }
         }
         public static void Unbox(nint obj, ref short value)
@@ -2572,7 +2581,7 @@ namespace H3Game.UnityEngine
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&obj);
                 __a[1] = (nint)__p1;
-                _m58.InvokeRaw(0, __a);
+                _m60.InvokeRaw(0, __a);
             }
         }
         public static void Unbox(nint obj, ref int value)
@@ -2582,7 +2591,7 @@ namespace H3Game.UnityEngine
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&obj);
                 __a[1] = (nint)__p1;
-                _m60.InvokeRaw(0, __a);
+                _m62.InvokeRaw(0, __a);
             }
         }
         public static void Unbox(nint obj, ref long value)
@@ -2592,7 +2601,7 @@ namespace H3Game.UnityEngine
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&obj);
                 __a[1] = (nint)__p1;
-                _m62.InvokeRaw(0, __a);
+                _m64.InvokeRaw(0, __a);
             }
         }
         public static void Unbox(nint obj, ref float value)
@@ -2602,7 +2611,7 @@ namespace H3Game.UnityEngine
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&obj);
                 __a[1] = (nint)__p1;
-                _m64.InvokeRaw(0, __a);
+                _m66.InvokeRaw(0, __a);
             }
         }
         public static void Unbox(nint obj, ref double value)
@@ -2612,7 +2621,7 @@ namespace H3Game.UnityEngine
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&obj);
                 __a[1] = (nint)__p1;
-                _m66.InvokeRaw(0, __a);
+                _m68.InvokeRaw(0, __a);
             }
         }
         public static void Unbox(nint obj, ref char value)
@@ -2622,7 +2631,7 @@ namespace H3Game.UnityEngine
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&obj);
                 __a[1] = (nint)__p1;
-                _m68.InvokeRaw(0, __a);
+                _m70.InvokeRaw(0, __a);
             }
         }
         public static void Unbox(nint obj, ref bool value)
@@ -2632,7 +2641,7 @@ namespace H3Game.UnityEngine
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&obj);
                 __a[1] = (nint)__p1;
-                _m70.InvokeRaw(0, __a);
+                _m72.InvokeRaw(0, __a);
             }
         }
         /// <summary>The game methods of AndroidJNIHelper, for Hook.Install.</summary>
@@ -2654,24 +2663,25 @@ namespace H3Game.UnityEngine
             public static global::H3Lib.Il2CppMethod GetConstructorID_2 => _m30;
             public static global::H3Lib.Il2CppMethod GetMethodID_3 => _m32;
             public static global::H3Lib.Il2CppMethod GetSignature => _m34;
-            public static global::H3Lib.Il2CppMethod Box => _m36;
-            public static global::H3Lib.Il2CppMethod Box_1 => _m38;
-            public static global::H3Lib.Il2CppMethod Box_2 => _m40;
-            public static global::H3Lib.Il2CppMethod Box_3 => _m42;
-            public static global::H3Lib.Il2CppMethod Box_4 => _m44;
-            public static global::H3Lib.Il2CppMethod Box_5 => _m46;
-            public static global::H3Lib.Il2CppMethod Box_6 => _m48;
-            public static global::H3Lib.Il2CppMethod Box_7 => _m50;
-            public static global::H3Lib.Il2CppMethod Box_8 => _m52;
-            public static global::H3Lib.Il2CppMethod GetUnboxMethod => _m54;
-            public static global::H3Lib.Il2CppMethod Unbox => _m56;
-            public static global::H3Lib.Il2CppMethod Unbox_1 => _m58;
-            public static global::H3Lib.Il2CppMethod Unbox_2 => _m60;
-            public static global::H3Lib.Il2CppMethod Unbox_3 => _m62;
-            public static global::H3Lib.Il2CppMethod Unbox_4 => _m64;
-            public static global::H3Lib.Il2CppMethod Unbox_5 => _m66;
-            public static global::H3Lib.Il2CppMethod Unbox_6 => _m68;
-            public static global::H3Lib.Il2CppMethod Unbox_7 => _m70;
+            public static global::H3Lib.Il2CppMethod GetSignature_1 => _m36;
+            public static global::H3Lib.Il2CppMethod Box => _m38;
+            public static global::H3Lib.Il2CppMethod Box_1 => _m40;
+            public static global::H3Lib.Il2CppMethod Box_2 => _m42;
+            public static global::H3Lib.Il2CppMethod Box_3 => _m44;
+            public static global::H3Lib.Il2CppMethod Box_4 => _m46;
+            public static global::H3Lib.Il2CppMethod Box_5 => _m48;
+            public static global::H3Lib.Il2CppMethod Box_6 => _m50;
+            public static global::H3Lib.Il2CppMethod Box_7 => _m52;
+            public static global::H3Lib.Il2CppMethod Box_8 => _m54;
+            public static global::H3Lib.Il2CppMethod GetUnboxMethod => _m56;
+            public static global::H3Lib.Il2CppMethod Unbox => _m58;
+            public static global::H3Lib.Il2CppMethod Unbox_1 => _m60;
+            public static global::H3Lib.Il2CppMethod Unbox_2 => _m62;
+            public static global::H3Lib.Il2CppMethod Unbox_3 => _m64;
+            public static global::H3Lib.Il2CppMethod Unbox_4 => _m66;
+            public static global::H3Lib.Il2CppMethod Unbox_5 => _m68;
+            public static global::H3Lib.Il2CppMethod Unbox_6 => _m70;
+            public static global::H3Lib.Il2CppMethod Unbox_7 => _m72;
         }
     }
 
@@ -3097,21 +3107,21 @@ namespace H3Game.UnityEngine
             nint __r = _m66.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint CallStaticObjectMethod(nint clazz, nint methodID, nint args)
+        public static nint CallStaticObjectMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m68.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static string CallStaticStringMethod(nint clazz, nint methodID, nint args)
+        public static string CallStaticStringMethod(nint clazz, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&clazz);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m70.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
@@ -3275,146 +3285,146 @@ namespace H3Game.UnityEngine
             nint __r = _m110.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint CallObjectMethod(nint obj, nint methodID, nint args)
+        public static nint CallObjectMethod(nint obj, nint methodID, global::H3Lib.GameArray<global::H3Game.UnityEngine.jvalue>? args)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&obj);
             __a[1] = (nint)(&methodID);
-            __a[2] = args;
+            __a[2] = (nint)args;
             nint __r = _m112.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint FromCharArray(nint array)
+        public static global::H3Lib.GameArray<char>? FromCharArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m114.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<char>.From(__r, global::H3Lib.GameItem.Value<char>());
         }
-        public static nint FromDoubleArray(nint array)
+        public static global::H3Lib.GameArray<double>? FromDoubleArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m116.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<double>.From(__r, global::H3Lib.GameItem.Value<double>());
         }
-        public static nint FromFloatArray(nint array)
+        public static global::H3Lib.GameArray<float>? FromFloatArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m118.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<float>.From(__r, global::H3Lib.GameItem.Value<float>());
         }
-        public static nint FromLongArray(nint array)
+        public static global::H3Lib.GameArray<long>? FromLongArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m120.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<long>.From(__r, global::H3Lib.GameItem.Value<long>());
         }
-        public static nint FromShortArray(nint array)
+        public static global::H3Lib.GameArray<short>? FromShortArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m122.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<short>.From(__r, global::H3Lib.GameItem.Value<short>());
         }
-        public static nint FromByteArray(nint array)
+        public static global::H3Lib.GameArray<byte>? FromByteArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m124.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
-        public static nint FromSByteArray(nint array)
+        public static global::H3Lib.GameArray<sbyte>? FromSByteArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m126.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<sbyte>.From(__r, global::H3Lib.GameItem.Value<sbyte>());
         }
-        public static nint FromBooleanArray(nint array)
+        public static global::H3Lib.GameArray<bool>? FromBooleanArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m128.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<bool>.From(__r, global::H3Lib.GameItem.Value<bool>());
         }
-        public static nint FromIntArray(nint array)
+        public static global::H3Lib.GameArray<int>? FromIntArray(nint array)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&array);
             nint __r = _m130.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<int>.From(__r, global::H3Lib.GameItem.Value<int>());
         }
-        public static nint ToObjectArray(nint array, nint type)
+        public static nint ToObjectArray(global::H3Lib.GameArray<nint>? array, nint type)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = array;
+            __a[0] = (nint)array;
             __a[1] = (nint)(&type);
             nint __r = _m132.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToCharArray(nint array)
+        public static nint ToCharArray(global::H3Lib.GameArray<char>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m134.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToDoubleArray(nint array)
+        public static nint ToDoubleArray(global::H3Lib.GameArray<double>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m136.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToFloatArray(nint array)
+        public static nint ToFloatArray(global::H3Lib.GameArray<float>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m138.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToLongArray(nint array)
+        public static nint ToLongArray(global::H3Lib.GameArray<long>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m140.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToShortArray(nint array)
+        public static nint ToShortArray(global::H3Lib.GameArray<short>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m142.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToByteArray(nint array)
+        public static nint ToByteArray(global::H3Lib.GameArray<byte>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m144.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToSByteArray(nint array)
+        public static nint ToSByteArray(global::H3Lib.GameArray<sbyte>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m146.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToBooleanArray(nint array)
+        public static nint ToBooleanArray(global::H3Lib.GameArray<bool>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m148.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToIntArray(nint array)
+        public static nint ToIntArray(global::H3Lib.GameArray<int>? array)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = array;
+            __a[0] = (nint)array;
             nint __r = _m150.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -3622,32 +3632,32 @@ namespace H3Game.UnityEngine
         {
             _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public void Call(string methodName, nint args)
+        public void Call(string methodName, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m2.InvokeRaw(Ptr, __a);
         }
-        public void Call(nint methodID, nint args)
+        public void Call(nint methodID, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&methodID);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m4.InvokeRaw(Ptr, __a);
         }
-        public void CallStatic(string methodName, nint args)
+        public void CallStatic(string methodName, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m6.InvokeRaw(Ptr, __a);
         }
-        public void CallStatic(nint methodID, nint args)
+        public void CallStatic(nint methodID, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&methodID);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m8.InvokeRaw(Ptr, __a);
         }
         public nint GetRawObject()
@@ -3671,27 +3681,27 @@ namespace H3Game.UnityEngine
             __a[0] = msg == null ? 0 : global::H3Lib.Il2Cpp.String(msg);
             _m16.InvokeRaw(Ptr, __a);
         }
-        public void DebugPrint(string call, string methodName, string signature, nint args)
+        public void DebugPrint(string call, string methodName, string signature, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = call == null ? 0 : global::H3Lib.Il2Cpp.String(call);
             __a[1] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
             __a[2] = signature == null ? 0 : global::H3Lib.Il2Cpp.String(signature);
-            __a[3] = args;
+            __a[3] = (nint)args;
             _m18.InvokeRaw(Ptr, __a);
         }
-        public void _AndroidJavaObject(string className, nint args)
+        public void _AndroidJavaObject(string className, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = className == null ? 0 : global::H3Lib.Il2Cpp.String(className);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m20.InvokeRaw(Ptr, __a);
         }
-        public void _AndroidJavaObject(nint constructorID, nint args)
+        public void _AndroidJavaObject(nint constructorID, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&constructorID);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m22.InvokeRaw(Ptr, __a);
         }
         public void Finalize_()
@@ -3704,32 +3714,32 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)(&disposing);
             _m26.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public void _Call(string methodName, nint args)
+        public void _Call(string methodName, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m28.InvokeRaw(Ptr, __a);
         }
-        public void _Call(nint methodID, nint args)
+        public void _Call(nint methodID, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&methodID);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m30.InvokeRaw(Ptr, __a);
         }
-        public void _CallStatic(string methodName, nint args)
+        public void _CallStatic(string methodName, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m32.InvokeRaw(Ptr, __a);
         }
-        public void _CallStatic(nint methodID, nint args)
+        public void _CallStatic(nint methodID, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&methodID);
-            __a[1] = args;
+            __a[1] = (nint)args;
             _m34.InvokeRaw(Ptr, __a);
         }
         public static global::H3Game.UnityEngine.AndroidJavaObject? AndroidJavaObjectDeleteLocalRef(nint jobject)
@@ -3821,15 +3831,19 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.String", "System.Object[]")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("equals", "UnityEngine.AndroidJavaObject")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.String", "UnityEngine.AndroidJavaObject[]")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("hashCode")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Invoke", "System.String", "System.IntPtr")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("toString")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("equals", "UnityEngine.AndroidJavaObject")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("GetProxyObject")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("hashCode")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("GetRawProxy")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("toString")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("GetProxyObject")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("GetRawProxy")) : __m16;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("javaInterface")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -3842,39 +3856,55 @@ namespace H3Game.UnityEngine
         {
             _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public global::H3Game.UnityEngine.AndroidJavaObject? Invoke(string methodName, nint args)
+        public global::H3Game.UnityEngine.AndroidJavaObject? Invoke(string methodName, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
-            __a[1] = args;
+            __a[1] = (nint)args;
             nint __r = _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.AndroidJavaObject.From(__r);
+        }
+        public global::H3Game.UnityEngine.AndroidJavaObject? Invoke(string methodName, global::H3Lib.GameArray<global::H3Game.UnityEngine.AndroidJavaObject?>? javaArgs)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
+            __a[1] = (nint)javaArgs;
+            nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            return global::H3Game.UnityEngine.AndroidJavaObject.From(__r);
+        }
+        public nint Invoke(string methodName, nint javaArgs)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
+            __a[1] = (nint)(&javaArgs);
+            nint __r = _m6.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool equals(global::H3Game.UnityEngine.AndroidJavaObject? obj)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)obj;
-            nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m8.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int hashCode()
         {
-            nint __r = _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public string toString()
         {
-            nint __r = _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public global::H3Game.UnityEngine.AndroidJavaObject? GetProxyObject()
         {
-            nint __r = _m10.InvokeRaw(Ptr, null);
+            nint __r = _m14.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.AndroidJavaObject.From(__r);
         }
         public nint GetRawProxy()
         {
-            nint __r = _m12.InvokeRaw(Ptr, null);
+            nint __r = _m16.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.AndroidJavaClass? javaInterface { get => global::H3Game.UnityEngine.AndroidJavaClass.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -3886,11 +3916,13 @@ namespace H3Game.UnityEngine
         {
             public static global::H3Lib.Il2CppMethod Finalize_ => _m0;
             public static global::H3Lib.Il2CppMethod Invoke => _m2;
-            public static global::H3Lib.Il2CppMethod equals => _m4;
-            public static global::H3Lib.Il2CppMethod hashCode => _m6;
-            public static global::H3Lib.Il2CppMethod toString => _m8;
-            public static global::H3Lib.Il2CppMethod GetProxyObject => _m10;
-            public static global::H3Lib.Il2CppMethod GetRawProxy => _m12;
+            public static global::H3Lib.Il2CppMethod Invoke_1 => _m4;
+            public static global::H3Lib.Il2CppMethod Invoke_2 => _m6;
+            public static global::H3Lib.Il2CppMethod equals => _m8;
+            public static global::H3Lib.Il2CppMethod hashCode => _m10;
+            public static global::H3Lib.Il2CppMethod toString => _m12;
+            public static global::H3Lib.Il2CppMethod GetProxyObject => _m14;
+            public static global::H3Lib.Il2CppMethod GetRawProxy => _m16;
         }
     }
 
@@ -4191,6 +4223,8 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("GetFieldID", "System.IntPtr", "System.String", "System.String", "System.Boolean")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
         static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("GetSignature", "System.Object")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GetSignature", "System.Object[]")) : __m28;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("FRAME_SIZE_FOR_ARRAYS")) : __f0;
         public static nint CreateJavaProxy(nint player, nint delegateHandle, global::H3Game.UnityEngine.AndroidJavaProxy? proxy)
@@ -4246,20 +4280,20 @@ namespace H3Game.UnityEngine
             nint __r = _m12.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint GetConstructorID(nint jclass, nint args)
+        public static nint GetConstructorID(nint jclass, global::H3Lib.GameArray<nint>? args)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&jclass);
-            __a[1] = args;
+            __a[1] = (nint)args;
             nint __r = _m14.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint GetMethodID(nint jclass, string methodName, nint args, bool isStatic)
+        public static nint GetMethodID(nint jclass, string methodName, global::H3Lib.GameArray<nint>? args, bool isStatic)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&jclass);
             __a[1] = methodName == null ? 0 : global::H3Lib.Il2Cpp.String(methodName);
-            __a[2] = args;
+            __a[2] = (nint)args;
             __a[3] = (nint)(&isStatic);
             nint __r = _m16.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -4309,6 +4343,13 @@ namespace H3Game.UnityEngine
             nint __r = _m26.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
+        public static string GetSignature(global::H3Lib.GameArray<nint>? args)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)args;
+            nint __r = _m28.InvokeRaw(0, __a);
+            return global::H3Lib.Il2Cpp.ToManaged(__r);
+        }
         public static int FRAME_SIZE_FOR_ARRAYS { get => _f0.GetStatic<int>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of _AndroidJNIHelper, for Hook.Install.</summary>
         public static class Methods
@@ -4327,6 +4368,7 @@ namespace H3Game.UnityEngine
             public static global::H3Lib.Il2CppMethod GetMethodIDFallback => _m22;
             public static global::H3Lib.Il2CppMethod GetFieldID => _m24;
             public static global::H3Lib.Il2CppMethod GetSignature => _m26;
+            public static global::H3Lib.Il2CppMethod GetSignature_1 => _m28;
         }
     }
 
@@ -4665,18 +4707,18 @@ namespace H3Game.UnityEngine.Android
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("m_States")) : __f2;
         static global::H3Lib.Il2CppField __f3;
         static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("m_Size")) : __f3;
-        public void onStatusResult(long totalBytes, nint assetPackNames, nint assetPackStatuses, nint assetPackErrorCodes)
+        public void onStatusResult(long totalBytes, global::H3Lib.GameArray<string?>? assetPackNames, global::H3Lib.GameArray<int>? assetPackStatuses, global::H3Lib.GameArray<int>? assetPackErrorCodes)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&totalBytes);
-            __a[1] = assetPackNames;
-            __a[2] = assetPackStatuses;
-            __a[3] = assetPackErrorCodes;
+            __a[1] = (nint)assetPackNames;
+            __a[2] = (nint)assetPackStatuses;
+            __a[3] = (nint)assetPackErrorCodes;
             _m0.InvokeRaw(Ptr, __a);
         }
         public nint m_Callback { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint m_AssetPackNames { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint m_States { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<string?>? m_AssetPackNames { get => global::H3Lib.GameList<string?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.Android.AndroidAssetPackState?>? m_States { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Android.AndroidAssetPackState?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Android.AndroidAssetPackState.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public long m_Size { get => _f3.Get<long>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>The game methods of AndroidAssetPacks_AssetPackManagerStatusQueryCallback, for Hook.Install.</summary>
         public static new class Methods
@@ -4926,12 +4968,12 @@ namespace H3Game.UnityEngine.Android
                 return global::H3Lib.Il2Cpp.ToManaged(__r);
             }
         }
-        public nint locales
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Android.AndroidLocale?>? locales
         {
             get
             {
                 nint __r = _m40.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Android.AndroidLocale?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Android.AndroidLocale.From));
             }
         }
         public global::H3Game.UnityEngine.Android.AndroidColorModeHdr colorModeHdr
@@ -5221,10 +5263,10 @@ namespace H3Game.UnityEngine.Android
             __a[1] = (nint)callbacks;
             _m4.InvokeRaw(0, __a);
         }
-        public static void RequestUserPermissions(nint permissions, global::H3Game.UnityEngine.Android.PermissionCallbacks? callbacks)
+        public static void RequestUserPermissions(global::H3Lib.GameArray<string?>? permissions, global::H3Game.UnityEngine.Android.PermissionCallbacks? callbacks)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = permissions;
+            __a[0] = (nint)permissions;
             __a[1] = (nint)callbacks;
             _m6.InvokeRaw(0, __a);
         }

@@ -1322,7 +1322,7 @@ namespace H3Game.UnityEngine.AI
         static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("UpdateNavMeshDataListInternal_Injected", "System.IntPtr", "UnityEngine.AI.NavMeshBuildSettings&", "System.Object", "UnityEngine.Bounds&")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
         static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("UpdateNavMeshDataAsyncListInternal_Injected", "System.IntPtr", "UnityEngine.AI.NavMeshBuildSettings&", "System.Object", "UnityEngine.Bounds&")) : __m18;
-        public static void CollectSources(global::H3Game.UnityEngine.Bounds includedWorldBounds, int includedLayerMask, global::H3Game.UnityEngine.AI.NavMeshCollectGeometry geometry, int defaultArea, bool generateLinksByDefault, nint markups, bool includeOnlyMarkedObjects, nint results)
+        public static void CollectSources(global::H3Game.UnityEngine.Bounds includedWorldBounds, int includedLayerMask, global::H3Game.UnityEngine.AI.NavMeshCollectGeometry geometry, int defaultArea, bool generateLinksByDefault, global::H3Lib.GameList<global::H3Game.UnityEngine.AI.NavMeshBuildMarkup>? markups, bool includeOnlyMarkedObjects, global::H3Lib.GameList<global::H3Game.UnityEngine.AI.NavMeshBuildSource>? results)
         {
             nint* __a = stackalloc nint[8];
             __a[0] = (nint)(&includedWorldBounds);
@@ -1330,12 +1330,12 @@ namespace H3Game.UnityEngine.AI
             __a[2] = (nint)(&geometry);
             __a[3] = (nint)(&defaultArea);
             __a[4] = (nint)(&generateLinksByDefault);
-            __a[5] = markups;
+            __a[5] = (nint)markups;
             __a[6] = (nint)(&includeOnlyMarkedObjects);
-            __a[7] = results;
+            __a[7] = (nint)results;
             _m0.InvokeRaw(0, __a);
         }
-        public static void CollectSources(global::H3Game.UnityEngine.Transform? root, int includedLayerMask, global::H3Game.UnityEngine.AI.NavMeshCollectGeometry geometry, int defaultArea, bool generateLinksByDefault, nint markups, bool includeOnlyMarkedObjects, nint results)
+        public static void CollectSources(global::H3Game.UnityEngine.Transform? root, int includedLayerMask, global::H3Game.UnityEngine.AI.NavMeshCollectGeometry geometry, int defaultArea, bool generateLinksByDefault, global::H3Lib.GameList<global::H3Game.UnityEngine.AI.NavMeshBuildMarkup>? markups, bool includeOnlyMarkedObjects, global::H3Lib.GameList<global::H3Game.UnityEngine.AI.NavMeshBuildSource>? results)
         {
             nint* __a = stackalloc nint[8];
             __a[0] = (nint)root;
@@ -1343,12 +1343,12 @@ namespace H3Game.UnityEngine.AI
             __a[2] = (nint)(&geometry);
             __a[3] = (nint)(&defaultArea);
             __a[4] = (nint)(&generateLinksByDefault);
-            __a[5] = markups;
+            __a[5] = (nint)markups;
             __a[6] = (nint)(&includeOnlyMarkedObjects);
-            __a[7] = results;
+            __a[7] = (nint)results;
             _m2.InvokeRaw(0, __a);
         }
-        public static nint CollectSourcesInternal(int includedLayerMask, global::H3Game.UnityEngine.Bounds includedWorldBounds, global::H3Game.UnityEngine.Transform? root, bool useBounds, global::H3Game.UnityEngine.AI.NavMeshCollectGeometry geometry, int defaultArea, bool generateLinksByDefault, nint markups, bool includeOnlyMarkedObjects)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.AI.NavMeshBuildSource>? CollectSourcesInternal(int includedLayerMask, global::H3Game.UnityEngine.Bounds includedWorldBounds, global::H3Game.UnityEngine.Transform? root, bool useBounds, global::H3Game.UnityEngine.AI.NavMeshCollectGeometry geometry, int defaultArea, bool generateLinksByDefault, global::H3Lib.GameArray<global::H3Game.UnityEngine.AI.NavMeshBuildMarkup>? markups, bool includeOnlyMarkedObjects)
         {
             nint* __a = stackalloc nint[9];
             __a[0] = (nint)(&includedLayerMask);
@@ -1358,16 +1358,16 @@ namespace H3Game.UnityEngine.AI
             __a[4] = (nint)(&geometry);
             __a[5] = (nint)(&defaultArea);
             __a[6] = (nint)(&generateLinksByDefault);
-            __a[7] = markups;
+            __a[7] = (nint)markups;
             __a[8] = (nint)(&includeOnlyMarkedObjects);
             nint __r = _m4.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.AI.NavMeshBuildSource>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.AI.NavMeshBuildSource>());
         }
-        public static global::H3Game.UnityEngine.AI.NavMeshData? BuildNavMeshData(global::H3Game.UnityEngine.AI.NavMeshBuildSettings buildSettings, nint sources, global::H3Game.UnityEngine.Bounds localBounds, global::H3Lib.Unity.Vector3 position, global::H3Lib.Unity.Quaternion rotation)
+        public static global::H3Game.UnityEngine.AI.NavMeshData? BuildNavMeshData(global::H3Game.UnityEngine.AI.NavMeshBuildSettings buildSettings, global::H3Lib.GameList<global::H3Game.UnityEngine.AI.NavMeshBuildSource>? sources, global::H3Game.UnityEngine.Bounds localBounds, global::H3Lib.Unity.Vector3 position, global::H3Lib.Unity.Quaternion rotation)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&buildSettings);
-            __a[1] = sources;
+            __a[1] = (nint)sources;
             __a[2] = (nint)(&localBounds);
             __a[3] = (nint)(&position);
             __a[4] = (nint)(&rotation);
@@ -1384,12 +1384,12 @@ namespace H3Game.UnityEngine.AI
             nint __r = _m8.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static global::H3Game.UnityEngine.AsyncOperation? UpdateNavMeshDataAsync(global::H3Game.UnityEngine.AI.NavMeshData? data, global::H3Game.UnityEngine.AI.NavMeshBuildSettings buildSettings, nint sources, global::H3Game.UnityEngine.Bounds localBounds)
+        public static global::H3Game.UnityEngine.AsyncOperation? UpdateNavMeshDataAsync(global::H3Game.UnityEngine.AI.NavMeshData? data, global::H3Game.UnityEngine.AI.NavMeshBuildSettings buildSettings, global::H3Lib.GameList<global::H3Game.UnityEngine.AI.NavMeshBuildSource>? sources, global::H3Game.UnityEngine.Bounds localBounds)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)data;
             __a[1] = (nint)(&buildSettings);
-            __a[2] = sources;
+            __a[2] = (nint)sources;
             __a[3] = (nint)(&localBounds);
             nint __r = _m10.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.AsyncOperation.From(__r);
@@ -1848,12 +1848,12 @@ namespace H3Game.UnityEngine.AI
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_Ptr")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("m_Corners")) : __f1;
-        public nint corners
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? corners
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
             }
         }
         public global::H3Game.UnityEngine.AI.NavMeshPathStatus status
@@ -1879,10 +1879,10 @@ namespace H3Game.UnityEngine.AI
             __a[0] = (nint)(&ptr);
             _m8.InvokeRaw(0, __a);
         }
-        public nint CalculateCornersInternal()
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? CalculateCornersInternal()
         {
             nint __r = _m10.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
         }
         public void ClearCornersInternal()
         {
@@ -1920,7 +1920,7 @@ namespace H3Game.UnityEngine.AI
             return __r == 0 ? default : *(global::H3Game.UnityEngine.AI.NavMeshPathStatus*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public nint m_Ptr { get => _f0.Get<nint>(Ptr); set => _f0.Set(Ptr, value); }
-        public nint m_Corners { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_Corners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of NavMeshPath, for Hook.Install.</summary>
         public static class Methods
         {

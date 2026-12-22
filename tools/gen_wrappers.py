@@ -20,7 +20,8 @@ Members whose types the wrappers can't express (pointers, generic structs, gener
 by-ref returns) are left out; the counts are printed.
 
 Types: primitives and enums as themselves, string as string, Vector3 & co as H3Lib.Unity structs,
-wrapped classes as their wrapper, any other object as nint.
+wrapped classes as their wrapper, arrays and List<T> as H3Lib.GameArray<T> and GameList<T>, any other
+object as nint.
 """
 
 import json
@@ -54,6 +55,7 @@ STRUCTS = {
     "UnityEngine.Rect": "global::H3Lib.Unity.Rect",
 }
 # Generic types that are structs; the dump leaves out the .NET base library, so name them here.
+LIST = "System.Collections.Generic.List<"
 VALUETYPE_GENERICS = re.compile(r"^(System\.(Nullable|ValueTuple|Span|ReadOnlySpan|Memory|ReadOnlyMemory|ArraySegment)`|"
                                 r"System\.Collections\.Generic\.(KeyValuePair|List`1/Enumerator|Dictionary`2/Enumerator)|"
                                 r"Unity\.Collections\.|Unity\.Entities\.|Unity\.Mathematics\.)")
@@ -77,6 +79,7 @@ class Gen:
             self.classes[self.key(c)] = c
         self.prefixes = prefixes
         self.skipped = defaultdict(int)
+        self.items = {}      # C# type of an array or list -> how its items are stored (a GameItem)
         self.wrap = {}       # game full name -> C# full type name (wrapper classes)
         self.enums = {}      # game full name -> C# full type name
         self.cs_name = {}    # game full name -> (C# namespace, C# simple name)
@@ -126,10 +129,25 @@ class Gen:
                 types.append(m["ret"])
                 types += [p["type"] for p in m["params"]]
         for t in types:
-            k = self.class_key(t)
+            k = self.by_dotted.get(self.innermost(t["name"])) if self.item_of(t["name"].rstrip("&")) else self.class_key(t)
             sc = self.classes.get(k) if k else None
             if sc is not None and sc["kind"] == "struct" and k not in STRUCTS and self.nameable(sc):
                 yield k
+
+    @staticmethod
+    def item_of(name):
+        """The game's name of the items of an array or list type, or None."""
+        if name.endswith("[]"):
+            return name[:-2]
+        if name.startswith(LIST) and name.endswith(">"):
+            return name[len(LIST):-1]
+        return None
+
+    def innermost(self, name):
+        name = name.rstrip("&")
+        while (inner := self.item_of(name)) is not None:
+            name = inner
+        return name
 
     def class_key(self, t):
         if t.get("byref"):
@@ -181,6 +199,60 @@ class Gen:
             return PRIM_BY_NAME.get(c.get("enumBase", "System.Int32"), "int")
         return None
 
+    def collection(self, name):
+        """The C# type of an array or list, or None if we don't know how its items are stored."""
+        inner = self.item_of(name)
+        if inner is None:
+            return None
+        if inner in PRIM_BY_NAME:
+            tt, item = PRIM_BY_NAME[inner], None
+        elif inner == "System.String":
+            tt, item = "string?", "String"
+        elif inner == "System.Object":
+            tt, item = "nint", "Pointer"
+        elif self.item_of(inner) is not None:
+            tt = self.collection(inner)
+            if tt is None:
+                return None
+            item = f"Object(__p => {self.from_expr(tt, '__p')})"
+        else:
+            k = self.by_dotted.get(inner)
+            c = self.classes.get(k) if k else None
+            if c is None:
+                return None
+            m = self.map_type({"name": inner, "class": k, "kind": 17 if c["kind"] in ("struct", "enum") else 18})
+            if m is None:
+                return None
+            tt, how = m
+            if how == "wrap":
+                item = f"Object({tt.rstrip('?')}.From)"
+            elif how == "ptr":
+                item = "Pointer"
+            else:
+                item = f"Struct<{tt}>()" if self.has_objects(k) else None
+        full = f"global::H3Lib.{'GameArray' if name.endswith('[]') else 'GameList'}<{tt}>"
+        self.items[full] = "global::H3Lib.GameItem." + (item or f"Value<{tt}>()")
+        return full + "?"
+
+    def has_objects(self, k):
+        """Whether a struct has objects in it, or something we don't know."""
+        c = self.classes.get(k)
+        if c is None:
+            return True
+        if c["kind"] == "enum" or k in STRUCTS:
+            return False
+        for f in c["fields"]:
+            if f.get("static") or f.get("literal") or f["type"]["kind"] in PRIMS:
+                continue
+            if f["type"]["kind"] != 17 or self.has_objects(f["type"].get("class")):
+                return True
+        return False
+
+    def from_expr(self, tt, ptr):
+        """C# wrapping the pointer as the class, array or list type tt (which ends in ?)."""
+        full = tt[:-1]
+        return f"{full}.From({ptr}, {self.items[full]})" if full in self.items else f"{full}.From({ptr})"
+
     def map_type(self, t, allow_void=False):
         """(C# type, how) or None. how: void prim enum struct string wrap ptr"""
         if t.get("byref"):
@@ -193,6 +265,9 @@ class Gen:
         if k == 14:
             return "string", "string"
         cls = t.get("class")
+        if k == 29 or (k == 21 and t["name"].startswith(LIST)):
+            tt = self.collection(t["name"])
+            return (tt, "wrap") if tt else ("nint", "ptr")
         if k == 17:
             if cls in self.enums:
                 return self.enums[cls], "enum"
@@ -232,7 +307,8 @@ class Gen:
             if not re.match(r"^System\.(Collections\.Generic\.(List|Dictionary|HashSet|Queue|Stack|IEnumerable|IList)|Action|Func)<", inner["name"]) \
                     or not inner["name"].endswith(">"):
                 return None
-            return "nint", "ptr", True
+            m = self.map_type(inner)
+            return (m[0], m[1], True) if m and m[1] == "wrap" else ("nint", "ptr", True)
         m = self.map_type(inner)
         return m and (m[0], m[1], True)
 
@@ -300,7 +376,7 @@ class Gen:
                     elif how == "wrap":
                         lines.append(f"nint __v{i} = (nint){pn};")
                         lines.append(f"__a[{i}] = (nint)(&__v{i});")
-                        post.append(f"{pn} = {pt.rstrip('?')}.From(__v{i});")
+                        post.append(f"{pn} = {self.from_expr(pt, f'__v{i}')};")
                     else:
                         lines.append(f"nint __v{i} = {pn} == null ? 0 : global::H3Lib.Il2Cpp.String({pn}), __o{i} = __v{i};")
                         lines.append(f"__a[{i}] = (nint)(&__v{i});")
@@ -332,7 +408,7 @@ class Gen:
             elif how == "string":
                 lines.append("return global::H3Lib.Il2Cpp.ToManaged(__r);")
             elif how == "wrap":
-                lines.append(f"return {rt.rstrip('?')}.From(__r);")
+                lines.append(f"return {self.from_expr(rt, '__r')};")
             else:
                 lines.append("return __r;")
         if fixed:
@@ -386,7 +462,7 @@ class Gen:
                     raw = "__" + name.lstrip("@")
                     out.append(f"{at}public nint {raw};")
                     if how == "wrap":
-                        g, st_ = f"{tt.rstrip('?')}.From({raw})", f"{raw} = (nint)value"
+                        g, st_ = self.from_expr(tt, raw), f"{raw} = (nint)value"
                     else:
                         tt, g, st_ = "string?", f"global::H3Lib.Il2Cpp.ToManaged({raw})", f"{raw} = value == null ? 0 : global::H3Lib.Il2Cpp.String(value)"
                     out.append(f"    public {tt} {name} {{ get => {g}; set => {st_}; }}")
@@ -510,7 +586,7 @@ class Gen:
                 elif how == "string":
                     g, s = f"global::H3Lib.Il2Cpp.ToManaged({fr}.GetStaticObject())", f"{fr}.SetStaticObject(value == null ? 0 : global::H3Lib.Il2Cpp.String(value))"
                 elif how == "wrap":
-                    g, s = f"{tt.rstrip('?')}.From({fr}.GetStaticObject())", f"{fr}.SetStaticObject((nint)value)"
+                    g, s = self.from_expr(tt, f"{fr}.GetStaticObject()"), f"{fr}.SetStaticObject((nint)value)"
                 else:
                     g, s = f"{fr}.GetStaticObject()", f"{fr}.SetStaticObject(value)"
             else:
@@ -519,7 +595,7 @@ class Gen:
                 elif how == "string":
                     g, s = f"global::H3Lib.Il2Cpp.ToManaged({fr}.GetObject(Ptr))", f"{fr}.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value))"
                 elif how == "wrap":
-                    g, s = f"{tt.rstrip('?')}.From({fr}.GetObject(Ptr))", f"{fr}.SetObject(Ptr, (nint)value)"
+                    g, s = self.from_expr(tt, f"{fr}.GetObject(Ptr)"), f"{fr}.SetObject(Ptr, (nint)value)"
                 else:
                     g, s = f"{fr}.GetObject(Ptr)", f"{fr}.SetObject(Ptr, value)"
             members.append(f"    public {st}{tt} {name} {{ get => {g}; set => {s}; }}")

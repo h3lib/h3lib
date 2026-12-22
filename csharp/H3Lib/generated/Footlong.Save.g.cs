@@ -34,19 +34,19 @@ namespace H3Game.Footlong.Save
             __a[1] = contents == null ? 0 : global::H3Lib.Il2Cpp.String(contents);
             _m2.InvokeRaw(0, __a);
         }
-        public static string ReadCompressedBytes(nint data)
+        public static string ReadCompressedBytes(global::H3Lib.GameArray<byte>? data)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = data;
+            __a[0] = (nint)data;
             nint __r = _m4.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static nint WriteCompressedBytes(string data)
+        public static global::H3Lib.GameArray<byte>? WriteCompressedBytes(string data)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = data == null ? 0 : global::H3Lib.Il2Cpp.String(data);
             nint __r = _m6.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
         /// <summary>The game methods of CompressionUtils, for Hook.Install.</summary>
         public static class Methods

@@ -72,12 +72,12 @@ namespace H3Game.UnityEngine
                 return __r;
             }
         }
-        public nint data
+        public global::H3Lib.GameArray<byte>? data
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
             }
         }
         public void AddField(string fieldName, string value)
@@ -102,37 +102,37 @@ namespace H3Game.UnityEngine
             __a[1] = (nint)(&i);
             _m10.InvokeRaw(Ptr, __a);
         }
-        public void AddBinaryData(string fieldName, nint contents, string fileName)
+        public void AddBinaryData(string fieldName, global::H3Lib.GameArray<byte>? contents, string fileName)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = fieldName == null ? 0 : global::H3Lib.Il2Cpp.String(fieldName);
-            __a[1] = contents;
+            __a[1] = (nint)contents;
             __a[2] = fileName == null ? 0 : global::H3Lib.Il2Cpp.String(fileName);
             _m12.InvokeRaw(Ptr, __a);
         }
-        public void AddBinaryData(string fieldName, nint contents, string fileName, string mimeType)
+        public void AddBinaryData(string fieldName, global::H3Lib.GameArray<byte>? contents, string fileName, string mimeType)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = fieldName == null ? 0 : global::H3Lib.Il2Cpp.String(fieldName);
-            __a[1] = contents;
+            __a[1] = (nint)contents;
             __a[2] = fileName == null ? 0 : global::H3Lib.Il2Cpp.String(fileName);
             __a[3] = mimeType == null ? 0 : global::H3Lib.Il2Cpp.String(mimeType);
             _m14.InvokeRaw(Ptr, __a);
         }
-        public nint formData { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint fieldNames { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint fileNames { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint types { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint boundary { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Lib.GameArray<byte>?>? formData { get => global::H3Lib.GameList<global::H3Lib.GameArray<byte>?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<byte>.From(__p, global::H3Lib.GameItem.Value<byte>()))); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<string?>? fieldNames { get => global::H3Lib.GameList<string?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<string?>? fileNames { get => global::H3Lib.GameList<string?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<string?>? types { get => global::H3Lib.GameList<string?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<byte>? boundary { get => global::H3Lib.GameArray<byte>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<byte>()); set => _f4.SetObject(Ptr, (nint)value); }
         public bool containsFiles { get => _f5.Get<bool>(Ptr); set => _f5.Set(Ptr, value); }
-        public static nint dDash { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
-        public static nint crlf { get => _f7.GetStaticObject(); set => _f7.SetStaticObject(value); }
-        public static nint contentTypeHeader { get => _f8.GetStaticObject(); set => _f8.SetStaticObject(value); }
-        public static nint dispositionHeader { get => _f9.GetStaticObject(); set => _f9.SetStaticObject(value); }
-        public static nint endQuote { get => _f10.GetStaticObject(); set => _f10.SetStaticObject(value); }
-        public static nint fileNameField { get => _f11.GetStaticObject(); set => _f11.SetStaticObject(value); }
-        public static nint ampersand { get => _f12.GetStaticObject(); set => _f12.SetStaticObject(value); }
-        public static nint equal { get => _f13.GetStaticObject(); set => _f13.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<byte>? dDash { get => global::H3Lib.GameArray<byte>.From(_f6.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f6.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? crlf { get => global::H3Lib.GameArray<byte>.From(_f7.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f7.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? contentTypeHeader { get => global::H3Lib.GameArray<byte>.From(_f8.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f8.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? dispositionHeader { get => global::H3Lib.GameArray<byte>.From(_f9.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f9.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? endQuote { get => global::H3Lib.GameArray<byte>.From(_f10.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f10.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? fileNameField { get => global::H3Lib.GameArray<byte>.From(_f11.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f11.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? ampersand { get => global::H3Lib.GameArray<byte>.From(_f12.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f12.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? equal { get => global::H3Lib.GameArray<byte>.From(_f13.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f13.SetStaticObject((nint)value); }
         /// <summary>The game methods of WWWForm, for Hook.Install.</summary>
         public static class Methods
         {
@@ -193,22 +193,22 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("qpSpace")) : __f7;
         static global::H3Lib.Il2CppField __f8;
         static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("qpForbidden")) : __f8;
-        public static byte Hex2Byte(nint b, int offset)
+        public static byte Hex2Byte(global::H3Lib.GameArray<byte>? b, int offset)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = b;
+            __a[0] = (nint)b;
             __a[1] = (nint)(&offset);
             nint __r = _m0.InvokeRaw(0, __a);
             return __r == 0 ? default : *(byte*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static void Byte2Hex(byte b, nint hexChars, ref byte byte0, ref byte byte1)
+        public static void Byte2Hex(byte b, global::H3Lib.GameArray<byte>? hexChars, ref byte byte0, ref byte byte1)
         {
             fixed (byte* __p2 = &byte0)
             fixed (byte* __p3 = &byte1)
             {
                 nint* __a = stackalloc nint[4];
                 __a[0] = (nint)(&b);
-                __a[1] = hexChars;
+                __a[1] = (nint)hexChars;
                 __a[2] = (nint)__p2;
                 __a[3] = (nint)__p3;
                 _m2.InvokeRaw(0, __a);
@@ -229,12 +229,12 @@ namespace H3Game.UnityEngine
             nint __r = _m6.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static nint DataEncode(nint toEncode)
+        public static global::H3Lib.GameArray<byte>? DataEncode(global::H3Lib.GameArray<byte>? toEncode)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = toEncode;
+            __a[0] = (nint)toEncode;
             nint __r = _m8.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
         public static string QPEncode(string toEncode, nint e)
         {
@@ -244,49 +244,49 @@ namespace H3Game.UnityEngine
             nint __r = _m10.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static nint Encode(nint input, byte escapeChar, nint space, nint forbidden, bool uppercase)
+        public static global::H3Lib.GameArray<byte>? Encode(global::H3Lib.GameArray<byte>? input, byte escapeChar, global::H3Lib.GameArray<byte>? space, global::H3Lib.GameArray<byte>? forbidden, bool uppercase)
         {
             nint* __a = stackalloc nint[5];
-            __a[0] = input;
+            __a[0] = (nint)input;
             __a[1] = (nint)(&escapeChar);
-            __a[2] = space;
-            __a[3] = forbidden;
+            __a[2] = (nint)space;
+            __a[3] = (nint)forbidden;
             __a[4] = (nint)(&uppercase);
             nint __r = _m12.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
-        public static bool ByteArrayContains(nint array, byte b)
+        public static bool ByteArrayContains(global::H3Lib.GameArray<byte>? array, byte b)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = array;
+            __a[0] = (nint)array;
             __a[1] = (nint)(&b);
             nint __r = _m14.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint URLDecode(nint toEncode)
+        public static global::H3Lib.GameArray<byte>? URLDecode(global::H3Lib.GameArray<byte>? toEncode)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = toEncode;
+            __a[0] = (nint)toEncode;
             nint __r = _m16.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
-        public static bool ByteSubArrayEquals(nint array, int index, nint comperand)
+        public static bool ByteSubArrayEquals(global::H3Lib.GameArray<byte>? array, int index, global::H3Lib.GameArray<byte>? comperand)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = array;
+            __a[0] = (nint)array;
             __a[1] = (nint)(&index);
-            __a[2] = comperand;
+            __a[2] = (nint)comperand;
             nint __r = _m18.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint Decode(nint input, byte escapeChar, nint space)
+        public static global::H3Lib.GameArray<byte>? Decode(global::H3Lib.GameArray<byte>? input, byte escapeChar, global::H3Lib.GameArray<byte>? space)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = input;
+            __a[0] = (nint)input;
             __a[1] = (nint)(&escapeChar);
-            __a[2] = space;
+            __a[2] = (nint)space;
             nint __r = _m20.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
         public static bool SevenBitClean(string s, nint e)
         {
@@ -296,15 +296,15 @@ namespace H3Game.UnityEngine
             nint __r = _m22.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ucHexChars { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
-        public static nint lcHexChars { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<byte>? ucHexChars { get => global::H3Lib.GameArray<byte>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f0.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? lcHexChars { get => global::H3Lib.GameArray<byte>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f1.SetStaticObject((nint)value); }
         public static byte urlEscapeChar { get => _f2.GetStatic<byte>(); set => _f2.SetStatic(value); }
-        public static nint urlSpace { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
-        public static nint dataSpace { get => _f4.GetStaticObject(); set => _f4.SetStaticObject(value); }
-        public static nint urlForbidden { get => _f5.GetStaticObject(); set => _f5.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<byte>? urlSpace { get => global::H3Lib.GameArray<byte>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f3.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? dataSpace { get => global::H3Lib.GameArray<byte>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f4.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? urlForbidden { get => global::H3Lib.GameArray<byte>.From(_f5.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f5.SetStaticObject((nint)value); }
         public static byte qpEscapeChar { get => _f6.GetStatic<byte>(); set => _f6.SetStatic(value); }
-        public static nint qpSpace { get => _f7.GetStaticObject(); set => _f7.SetStaticObject(value); }
-        public static nint qpForbidden { get => _f8.GetStaticObject(); set => _f8.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<byte>? qpSpace { get => global::H3Lib.GameArray<byte>.From(_f7.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f7.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<byte>? qpForbidden { get => global::H3Lib.GameArray<byte>.From(_f8.GetStaticObject(), global::H3Lib.GameItem.Value<byte>()); set => _f8.SetStaticObject((nint)value); }
         /// <summary>The game methods of WWWTranscoder, for Hook.Install.</summary>
         public static class Methods
         {
@@ -365,17 +365,17 @@ namespace H3Game.UnityEngine.Networking
         {
             _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public bool ValidateCertificate(nint certificateData)
+        public bool ValidateCertificate(global::H3Lib.GameArray<byte>? certificateData)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = certificateData;
+            __a[0] = (nint)certificateData;
             nint __r = _m6.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool ValidateCertificateNative(nint certificateData)
+        public bool ValidateCertificateNative(global::H3Lib.GameArray<byte>? certificateData)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = certificateData;
+            __a[0] = (nint)certificateData;
             nint __r = _m8.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -483,12 +483,12 @@ namespace H3Game.UnityEngine.Networking
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint data
+        public global::H3Lib.GameArray<byte>? data
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
             }
         }
         public string text
@@ -516,10 +516,10 @@ namespace H3Game.UnityEngine.Networking
             nint __r = _m12.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint GetData()
+        public global::H3Lib.GameArray<byte>? GetData()
         {
             nint __r = _m14.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
         public string GetText()
         {
@@ -536,10 +536,10 @@ namespace H3Game.UnityEngine.Networking
             nint __r = _m20.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public bool ReceiveData(nint data, int dataLength)
+        public bool ReceiveData(global::H3Lib.GameArray<byte>? data, int dataLength)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = data;
+            __a[0] = (nint)data;
             __a[1] = (nint)(&dataLength);
             nint __r = _m22.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -565,12 +565,12 @@ namespace H3Game.UnityEngine.Networking
             nint __r = _m30.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint InternalGetByteArray(global::H3Game.UnityEngine.Networking.DownloadHandler? dh)
+        public static global::H3Lib.GameArray<byte>? InternalGetByteArray(global::H3Game.UnityEngine.Networking.DownloadHandler? dh)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)dh;
             nint __r = _m32.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
         public static void ReleaseFromScripting_Injected(nint _unity_self)
         {
@@ -725,10 +725,10 @@ namespace H3Game.UnityEngine.Networking
             __a[1] = (nint)(&append);
             _m4.InvokeRaw(Ptr, __a);
         }
-        public nint GetData()
+        public global::H3Lib.GameArray<byte>? GetData()
         {
             nint __r = _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
         public string GetText()
         {
@@ -1295,12 +1295,12 @@ namespace H3Game.UnityEngine.Networking
             __a[1] = formFields;
             _m102.InvokeRaw(0, __a);
         }
-        public static nint SerializeSimpleForm(nint formFields)
+        public static global::H3Lib.GameArray<byte>? SerializeSimpleForm(nint formFields)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = formFields;
             nint __r = _m104.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<byte>.From(__r, global::H3Lib.GameItem.Value<byte>());
         }
         public static void GetWebErrorString_Injected(global::H3Game.UnityEngine.Networking.UnityWebRequest_UnityWebRequestError err, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper ret)
         {

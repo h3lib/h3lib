@@ -323,10 +323,10 @@ namespace H3Game.Footlong.Platforms.Meta
             nint __r = _m42.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public nint GetOwnedDlc()
+        public global::H3Lib.GameArray<string?>? GetOwnedDlc()
         {
             nint __r = _m44.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
         public nint PromptPurchaseDlc(string sku)
         {
@@ -365,7 +365,7 @@ namespace H3Game.Footlong.Platforms.Meta
         public nint _onlineServicesProvider { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint _user { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public nint _userProof { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint _ownedDlc { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<string?>? _ownedDlc { get => global::H3Lib.GameList<string?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.HandPoseAsset? handPoseFist { get => global::H3Game.Footlong.HandPoseAsset.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public string a { get => global::H3Lib.Il2Cpp.ToManaged(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.OVRPlugin_HandState handStateLeft { get => _f6.Get<global::H3Game.OVRPlugin_HandState>(Ptr); set => _f6.Set(Ptr, value); }

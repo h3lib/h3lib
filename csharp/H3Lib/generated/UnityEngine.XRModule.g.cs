@@ -442,7 +442,7 @@ namespace H3Game.UnityEngine.XR
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint s_InputSubsystemCache { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.XR.XRInputSubsystem?>? s_InputSubsystemCache { get => global::H3Lib.GameList<global::H3Game.UnityEngine.XR.XRInputSubsystem?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.XR.XRInputSubsystem.From)); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of InputDevice, for Hook.Install.</summary>
         public static class Methods
         {
@@ -552,24 +552,24 @@ namespace H3Game.UnityEngine.XR
             nint __r = _m0.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.XR.InputDevice*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static void GetDevicesAtXRNode(global::H3Game.UnityEngine.XR.XRNode node, nint inputDevices)
+        public static void GetDevicesAtXRNode(global::H3Game.UnityEngine.XR.XRNode node, global::H3Lib.GameList<global::H3Game.UnityEngine.XR.InputDevice>? inputDevices)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&node);
-            __a[1] = inputDevices;
+            __a[1] = (nint)inputDevices;
             _m2.InvokeRaw(0, __a);
         }
-        public static void GetDevices(nint inputDevices)
+        public static void GetDevices(global::H3Lib.GameList<global::H3Game.UnityEngine.XR.InputDevice>? inputDevices)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = inputDevices;
+            __a[0] = (nint)inputDevices;
             _m4.InvokeRaw(0, __a);
         }
-        public static void GetDevicesWithCharacteristics(global::H3Game.UnityEngine.XR.InputDeviceCharacteristics desiredCharacteristics, nint inputDevices)
+        public static void GetDevicesWithCharacteristics(global::H3Game.UnityEngine.XR.InputDeviceCharacteristics desiredCharacteristics, global::H3Lib.GameList<global::H3Game.UnityEngine.XR.InputDevice>? inputDevices)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&desiredCharacteristics);
-            __a[1] = inputDevices;
+            __a[1] = (nint)inputDevices;
             _m6.InvokeRaw(0, __a);
         }
         public static void add_deviceConnected(nint value)
@@ -615,10 +615,10 @@ namespace H3Game.UnityEngine.XR
             __a[1] = (nint)(&change);
             _m20.InvokeRaw(0, __a);
         }
-        public static void GetDevices_Internal(nint inputDevices)
+        public static void GetDevices_Internal(global::H3Lib.GameList<global::H3Game.UnityEngine.XR.InputDevice>? inputDevices)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = inputDevices;
+            __a[0] = (nint)inputDevices;
             _m22.InvokeRaw(0, __a);
         }
         public static bool SendHapticImpulse(ulong deviceId, uint channel, float amplitude, float duration)
@@ -832,7 +832,7 @@ namespace H3Game.UnityEngine.XR
                 _m60.InvokeRaw(0, __a);
             }
         }
-        public static nint s_InputDeviceList { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.XR.InputDevice>? s_InputDeviceList { get => global::H3Lib.GameList<global::H3Game.UnityEngine.XR.InputDevice>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.XR.InputDevice>()); set => _f0.SetStaticObject((nint)value); }
         public static nint deviceConnected { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static nint deviceDisconnected { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         public static nint deviceConfigChanged { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
@@ -979,16 +979,16 @@ namespace H3Game.UnityEngine.XR
             __a[3] = (nint)(&tracked);
             _m4.InvokeRaw(0, __a);
         }
-        public static void GetNodeStates(nint nodeStates)
+        public static void GetNodeStates(global::H3Lib.GameList<global::H3Game.UnityEngine.XR.XRNodeState>? nodeStates)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = nodeStates;
+            __a[0] = (nint)nodeStates;
             _m6.InvokeRaw(0, __a);
         }
-        public static void GetNodeStates_Internal(nint nodeStates)
+        public static void GetNodeStates_Internal(global::H3Lib.GameList<global::H3Game.UnityEngine.XR.XRNodeState>? nodeStates)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = nodeStates;
+            __a[0] = (nint)nodeStates;
             _m8.InvokeRaw(0, __a);
         }
         public static ulong GetDeviceIdAtXRNode(global::H3Game.UnityEngine.XR.XRNode node)
@@ -998,11 +998,11 @@ namespace H3Game.UnityEngine.XR
             nint __r = _m10.InvokeRaw(0, __a);
             return __r == 0 ? default : *(ulong*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static void GetDeviceIdsAtXRNode_Internal(global::H3Game.UnityEngine.XR.XRNode node, nint deviceIds)
+        public static void GetDeviceIdsAtXRNode_Internal(global::H3Game.UnityEngine.XR.XRNode node, global::H3Lib.GameList<ulong>? deviceIds)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&node);
-            __a[1] = deviceIds;
+            __a[1] = (nint)deviceIds;
             _m12.InvokeRaw(0, __a);
         }
         public static void GetNodeStates_Internal_Injected(ref global::H3Game.UnityEngine.Bindings.BlittableListWrapper nodeStates)
@@ -2110,7 +2110,7 @@ namespace H3Game.UnityEngine.XR
         }
         public nint trackingOriginUpdated { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint boundaryChanged { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint m_DeviceIdsCache { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<ulong>? m_DeviceIdsCache { get => global::H3Lib.GameList<ulong>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<ulong>()); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of XRInputSubsystem, for Hook.Install.</summary>
         public static new class Methods
         {

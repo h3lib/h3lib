@@ -1192,8 +1192,10 @@ namespace H3Game.UnityEngine
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine", "HumanDescription"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint human;
-        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint skeleton;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __human;
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.HumanBone>? human { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.HumanBone>.From(__human, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.HumanBone>()); set => __human = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __skeleton;
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.SkeletonBone>? skeleton { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.SkeletonBone>.From(__skeleton, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SkeletonBone>()); set => __skeleton = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(16)] public float m_ArmTwist;
         [global::System.Runtime.InteropServices.FieldOffset(20)] public float m_ForeArmTwist;
         [global::System.Runtime.InteropServices.FieldOffset(24)] public float m_UpperLegTwist;

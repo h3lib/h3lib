@@ -201,18 +201,18 @@ namespace H3Game.UnityEngine
             __a[4] = (nint)(&stream);
             _m16.InvokeRaw(Ptr, __a);
         }
-        public bool GetData(nint data, int offsetSamples)
+        public bool GetData(global::H3Lib.GameArray<float>? data, int offsetSamples)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = data;
+            __a[0] = (nint)data;
             __a[1] = (nint)(&offsetSamples);
             nint __r = _m18.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool SetData(nint data, int offsetSamples)
+        public bool SetData(global::H3Lib.GameArray<float>? data, int offsetSamples)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = data;
+            __a[0] = (nint)data;
             __a[1] = (nint)(&offsetSamples);
             nint __r = _m20.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -265,10 +265,10 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)value;
             _m32.InvokeRaw(Ptr, __a);
         }
-        public void InvokePCMReaderCallback_Internal(nint data)
+        public void InvokePCMReaderCallback_Internal(global::H3Lib.GameArray<float>? data)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = data;
+            __a[0] = (nint)data;
             _m34.InvokeRaw(Ptr, __a);
         }
         public void InvokePCMSetPositionCallback_Internal(int position)
@@ -397,10 +397,10 @@ namespace H3Game.UnityEngine
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Invoke", "System.Single[]")) : __m0;
-        public void Invoke(nint data)
+        public void Invoke(global::H3Lib.GameArray<float>? data)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = data;
+            __a[0] = (nint)data;
             _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         /// <summary>The game methods of AudioClip_PCMReaderCallback, for Hook.Install.</summary>

@@ -186,12 +186,8 @@ public static unsafe class VendoApps
             throw new ArgumentException($"{pixels.Length} pixels for a {width}x{height} sprite");
 
         UnityEngine.Texture2D tex = NewTexture(width, height);
-        nint array = Il2Cpp.Api.array_new(Il2CppClass.Find("UnityEngine", "Color32").Ptr, (nuint)pixels.Length);
-        using (new GcHandle(array))
-        {
-            pixels.CopyTo(new Span<Color32>(Il2Cpp.ArrayData<Color32>(array), pixels.Length));
-            tex.SetPixels32(array);
-        }
+        GameArray<Color32> array = GameArray.Of(Il2CppClass.Find("UnityEngine", "Color32"), pixels);
+        using (new GcHandle(array)) tex.SetPixels32(array);
         return SpriteOf(tex);
     }
 

@@ -269,7 +269,7 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("Colors")) : __f2;
         public global::H3Game.TMPro.Compute_DistanceTransform_EventTypes EventType { get => _f0.Get<global::H3Game.TMPro.Compute_DistanceTransform_EventTypes>(Ptr); set => _f0.Set(Ptr, value); }
         public float ProgressPercentage { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
-        public nint Colors { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Color>? Colors { get => global::H3Lib.GameArray<global::H3Lib.Unity.Color>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Color>()); set => _f2.SetObject(Ptr, (nint)value); }
     }
 
     public enum Compute_DistanceTransform_EventTypes : int
@@ -906,7 +906,7 @@ namespace H3Game.TMPro
         {
             _m10.InvokeRaw(Ptr, null);
         }
-        public nint kerningPairs { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.KerningPair?>? kerningPairs { get => global::H3Lib.GameList<global::H3Game.TMPro.KerningPair?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.KerningPair.From)); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of KerningTable, for Hook.Install.</summary>
         public static class Methods
         {
@@ -925,7 +925,8 @@ namespace H3Game.TMPro
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("TMPro", "LigatureSubstitutionRecord"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint m_ComponentGlyphIDs;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __m_ComponentGlyphIDs;
+        public global::H3Lib.GameArray<uint>? m_ComponentGlyphIDs { get => global::H3Lib.GameArray<uint>.From(__m_ComponentGlyphIDs, global::H3Lib.GameItem.Value<uint>()); set => __m_ComponentGlyphIDs = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public uint m_LigatureGlyphID;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_componentGlyphIDs")) : __m0;
@@ -935,14 +936,14 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_ligatureGlyphID")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("set_ligatureGlyphID", "System.UInt32")) : __m6;
-        public nint componentGlyphIDs
+        public global::H3Lib.GameArray<uint>? componentGlyphIDs
         {
             get
             {
                 fixed (LigatureSubstitutionRecord* __s = &this)
                 {
                     nint __r = _m0.InvokeRaw((nint)__s, null);
-                    return __r;
+                    return global::H3Lib.GameArray<uint>.From(__r, global::H3Lib.GameItem.Value<uint>());
                 }
             }
             set
@@ -950,7 +951,7 @@ namespace H3Game.TMPro
                 fixed (LigatureSubstitutionRecord* __s = &this)
                 {
                     nint* __a = stackalloc nint[1];
-                    __a[0] = value;
+                    __a[0] = (nint)value;
                     _m2.InvokeRaw((nint)__s, __a);
                 }
             }
@@ -1365,7 +1366,8 @@ namespace H3Game.TMPro
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("TMPro", "MarkupElement"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint m_Attributes;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __m_Attributes;
+        public global::H3Lib.GameArray<global::H3Game.TMPro.MarkupAttribute>? m_Attributes { get => global::H3Lib.GameArray<global::H3Game.TMPro.MarkupAttribute>.From(__m_Attributes, global::H3Lib.GameItem.Value<global::H3Game.TMPro.MarkupAttribute>()); set => __m_Attributes = (nint)value; }
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_NameHashCode")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -1466,14 +1468,14 @@ namespace H3Game.TMPro
                 }
             }
         }
-        public nint Attributes
+        public global::H3Lib.GameArray<global::H3Game.TMPro.MarkupAttribute>? Attributes
         {
             get
             {
                 fixed (MarkupElement* __s = &this)
                 {
                     nint __r = _m16.InvokeRaw((nint)__s, null);
-                    return __r;
+                    return global::H3Lib.GameArray<global::H3Game.TMPro.MarkupAttribute>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.TMPro.MarkupAttribute>());
                 }
             }
             set
@@ -1481,7 +1483,7 @@ namespace H3Game.TMPro
                 fixed (MarkupElement* __s = &this)
                 {
                     nint* __a = stackalloc nint[1];
-                    __a[0] = value;
+                    __a[0] = (nint)value;
                     _m18.InvokeRaw((nint)__s, __a);
                 }
             }
@@ -1674,39 +1676,37 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("AddMaterialReference", "UnityEngine.Material", "TMPro.TMP_FontAsset", "TMPro.MaterialReference[]&", "System.Collections.Generic.Dictionary<System.Int32,System.Int32>")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("AddMaterialReference", "UnityEngine.Material", "TMPro.TMP_SpriteAsset", "TMPro.MaterialReference[]&", "System.Collections.Generic.Dictionary<System.Int32,System.Int32>")) : __m4;
-        public static bool Contains(nint materialReferences, global::H3Game.TMPro.TMP_FontAsset? fontAsset)
+        public static bool Contains(global::H3Lib.GameArray<global::H3Game.TMPro.MaterialReference>? materialReferences, global::H3Game.TMPro.TMP_FontAsset? fontAsset)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = materialReferences;
+            __a[0] = (nint)materialReferences;
             __a[1] = (nint)fontAsset;
             nint __r = _m0.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int AddMaterialReference(global::H3Game.UnityEngine.Material? material, global::H3Game.TMPro.TMP_FontAsset? fontAsset, ref nint materialReferences, nint materialReferenceIndexLookup)
+        public static int AddMaterialReference(global::H3Game.UnityEngine.Material? material, global::H3Game.TMPro.TMP_FontAsset? fontAsset, ref global::H3Lib.GameArray<global::H3Game.TMPro.MaterialReference>? materialReferences, nint materialReferenceIndexLookup)
         {
-            fixed (nint* __p2 = &materialReferences)
-            {
-                nint* __a = stackalloc nint[4];
-                __a[0] = (nint)material;
-                __a[1] = (nint)fontAsset;
-                __a[2] = (nint)__p2;
-                __a[3] = materialReferenceIndexLookup;
-                nint __r = _m2.InvokeRaw(0, __a);
-                return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
+            nint* __a = stackalloc nint[4];
+            __a[0] = (nint)material;
+            __a[1] = (nint)fontAsset;
+            nint __v2 = (nint)materialReferences;
+            __a[2] = (nint)(&__v2);
+            __a[3] = materialReferenceIndexLookup;
+            nint __r = _m2.InvokeRaw(0, __a);
+            materialReferences = global::H3Lib.GameArray<global::H3Game.TMPro.MaterialReference>.From(__v2, global::H3Lib.GameItem.Struct<global::H3Game.TMPro.MaterialReference>());
+            return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int AddMaterialReference(global::H3Game.UnityEngine.Material? material, global::H3Game.TMPro.TMP_SpriteAsset? spriteAsset, ref nint materialReferences, nint materialReferenceIndexLookup)
+        public static int AddMaterialReference(global::H3Game.UnityEngine.Material? material, global::H3Game.TMPro.TMP_SpriteAsset? spriteAsset, ref global::H3Lib.GameArray<global::H3Game.TMPro.MaterialReference>? materialReferences, nint materialReferenceIndexLookup)
         {
-            fixed (nint* __p2 = &materialReferences)
-            {
-                nint* __a = stackalloc nint[4];
-                __a[0] = (nint)material;
-                __a[1] = (nint)spriteAsset;
-                __a[2] = (nint)__p2;
-                __a[3] = materialReferenceIndexLookup;
-                nint __r = _m4.InvokeRaw(0, __a);
-                return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
+            nint* __a = stackalloc nint[4];
+            __a[0] = (nint)material;
+            __a[1] = (nint)spriteAsset;
+            nint __v2 = (nint)materialReferences;
+            __a[2] = (nint)(&__v2);
+            __a[3] = materialReferenceIndexLookup;
+            nint __r = _m4.InvokeRaw(0, __a);
+            materialReferences = global::H3Lib.GameArray<global::H3Game.TMPro.MaterialReference>.From(__v2, global::H3Lib.GameItem.Struct<global::H3Game.TMPro.MaterialReference>());
+            return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         /// <summary>The game methods of MaterialReference, for Hook.Install.</summary>
         public static class Methods
@@ -1992,7 +1992,8 @@ namespace H3Game.TMPro
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("TMPro", "MultipleSubstitutionRecord"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         [global::System.Runtime.InteropServices.FieldOffset(0)] public uint m_TargetGlyphID;
-        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint m_SubstituteGlyphIDs;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __m_SubstituteGlyphIDs;
+        public global::H3Lib.GameArray<uint>? m_SubstituteGlyphIDs { get => global::H3Lib.GameArray<uint>.From(__m_SubstituteGlyphIDs, global::H3Lib.GameItem.Value<uint>()); set => __m_SubstituteGlyphIDs = (nint)value; }
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_targetGlyphID")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -2021,14 +2022,14 @@ namespace H3Game.TMPro
                 }
             }
         }
-        public nint substituteGlyphIDs
+        public global::H3Lib.GameArray<uint>? substituteGlyphIDs
         {
             get
             {
                 fixed (MultipleSubstitutionRecord* __s = &this)
                 {
                     nint __r = _m4.InvokeRaw((nint)__s, null);
-                    return __r;
+                    return global::H3Lib.GameArray<uint>.From(__r, global::H3Lib.GameItem.Value<uint>());
                 }
             }
             set
@@ -2036,7 +2037,7 @@ namespace H3Game.TMPro
                 fixed (MultipleSubstitutionRecord* __s = &this)
                 {
                     nint* __a = stackalloc nint[1];
-                    __a[0] = value;
+                    __a[0] = (nint)value;
                     _m6.InvokeRaw((nint)__s, __a);
                 }
             }
@@ -2313,10 +2314,10 @@ namespace H3Game.TMPro
             nint __r = _m14.InvokeRaw(0, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static float GetPadding(nint materials, bool enableExtraPadding, bool isBold)
+        public static float GetPadding(global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? materials, bool enableExtraPadding, bool isBold)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = materials;
+            __a[0] = (nint)materials;
             __a[1] = (nint)(&enableExtraPadding);
             __a[2] = (nint)(&isBold);
             nint __r = _m16.InvokeRaw(0, __a);
@@ -2899,51 +2900,55 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppMethod __m58;
         static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("AddOptions", "System.Collections.Generic.List<TMPro.TMP_Dropdown.OptionData>")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("ClearOptions")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("AddOptions", "System.Collections.Generic.List<System.String>")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("SetupTemplate")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("AddOptions", "System.Collections.Generic.List<UnityEngine.Sprite>")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("OnPointerClick", "UnityEngine.EventSystems.PointerEventData")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("ClearOptions")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("OnSubmit", "UnityEngine.EventSystems.BaseEventData")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("SetupTemplate")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("OnCancel", "UnityEngine.EventSystems.BaseEventData")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("OnPointerClick", "UnityEngine.EventSystems.PointerEventData")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("Show")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("OnSubmit", "UnityEngine.EventSystems.BaseEventData")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("IsEverythingValue", "System.Int32", "System.Int32")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("OnCancel", "UnityEngine.EventSystems.BaseEventData")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("EverythingValue", "System.Int32")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("Show")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("CreateBlocker", "UnityEngine.Canvas")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("IsEverythingValue", "System.Int32", "System.Int32")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("DestroyBlocker", "UnityEngine.GameObject")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("EverythingValue", "System.Int32")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("CreateDropdownList", "UnityEngine.GameObject")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("CreateBlocker", "UnityEngine.Canvas")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("DestroyDropdownList", "UnityEngine.GameObject")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("DestroyBlocker", "UnityEngine.GameObject")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("CreateItem", "TMPro.TMP_Dropdown.DropdownItem")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("CreateDropdownList", "UnityEngine.GameObject")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("DestroyItem", "TMPro.TMP_Dropdown.DropdownItem")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("DestroyDropdownList", "UnityEngine.GameObject")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("AddItem", "TMPro.TMP_Dropdown.OptionData", "System.Boolean", "TMPro.TMP_Dropdown.DropdownItem", "System.Collections.Generic.List<TMPro.TMP_Dropdown.DropdownItem>")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("CreateItem", "TMPro.TMP_Dropdown.DropdownItem")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("AlphaFadeList", "System.Single", "System.Single")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("DestroyItem", "TMPro.TMP_Dropdown.DropdownItem")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("AlphaFadeList", "System.Single", "System.Single", "System.Single")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("AddItem", "TMPro.TMP_Dropdown.OptionData", "System.Boolean", "TMPro.TMP_Dropdown.DropdownItem", "System.Collections.Generic.List<TMPro.TMP_Dropdown.DropdownItem>")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("SetAlpha", "System.Single")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("AlphaFadeList", "System.Single", "System.Single")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("Hide")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("AlphaFadeList", "System.Single", "System.Single", "System.Single")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("DelayedDestroyDropdownList", "System.Single")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("SetAlpha", "System.Single")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("ImmediateDestroyDropdownList")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("Hide")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("OnSelectItem", "UnityEngine.UI.Toggle")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("DelayedDestroyDropdownList", "System.Single")) : __m102;
         static global::H3Lib.Il2CppMethod __m104;
-        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("FirstActiveFlagIndex", "System.Int32")) : __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("ImmediateDestroyDropdownList")) : __m104;
+        static global::H3Lib.Il2CppMethod __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("OnSelectItem", "UnityEngine.UI.Toggle")) : __m106;
+        static global::H3Lib.Il2CppMethod __m108;
+        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("FirstActiveFlagIndex", "System.Int32")) : __m108;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("k_NothingOption")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -3070,17 +3075,17 @@ namespace H3Game.TMPro
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
-        public nint options
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_OptionData?>? options
         {
             get
             {
                 nint __r = _m24.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_OptionData?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Dropdown_OptionData.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m26.InvokeRaw(Ptr, __a);
             }
         }
@@ -3177,104 +3182,116 @@ namespace H3Game.TMPro
         {
             _m56.InvokeRaw(Ptr, null);
         }
-        public void AddOptions(nint options)
+        public void AddOptions(global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_OptionData?>? options)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = options;
+            __a[0] = (nint)options;
             _m58.InvokeRaw(Ptr, __a);
+        }
+        public void AddOptions(global::H3Lib.GameList<string?>? options)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)options;
+            _m60.InvokeRaw(Ptr, __a);
+        }
+        public void AddOptions(global::H3Lib.GameList<global::H3Game.UnityEngine.Sprite?>? options)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)options;
+            _m62.InvokeRaw(Ptr, __a);
         }
         public void ClearOptions()
         {
-            _m60.InvokeRaw(Ptr, null);
+            _m64.InvokeRaw(Ptr, null);
         }
         public void SetupTemplate()
         {
-            _m62.InvokeRaw(Ptr, null);
+            _m66.InvokeRaw(Ptr, null);
         }
         public void OnPointerClick(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)eventData;
-            _m64.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m68.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void OnSubmit(global::H3Game.UnityEngine.EventSystems.BaseEventData? eventData)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)eventData;
-            _m66.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m70.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void OnCancel(global::H3Game.UnityEngine.EventSystems.BaseEventData? eventData)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)eventData;
-            _m68.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m72.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void Show()
         {
-            _m70.InvokeRaw(Ptr, null);
+            _m74.InvokeRaw(Ptr, null);
         }
         public static bool IsEverythingValue(int count, int value)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&count);
             __a[1] = (nint)(&value);
-            nint __r = _m72.InvokeRaw(0, __a);
+            nint __r = _m76.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int EverythingValue(int count)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&count);
-            nint __r = _m74.InvokeRaw(0, __a);
+            nint __r = _m78.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.GameObject? CreateBlocker(global::H3Game.UnityEngine.Canvas? rootCanvas)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)rootCanvas;
-            nint __r = _m76.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m80.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.GameObject.From(__r);
         }
         public void DestroyBlocker(global::H3Game.UnityEngine.GameObject? blocker)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)blocker;
-            _m78.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m82.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.GameObject? CreateDropdownList(global::H3Game.UnityEngine.GameObject? template)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)template;
-            nint __r = _m80.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m84.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.GameObject.From(__r);
         }
         public void DestroyDropdownList(global::H3Game.UnityEngine.GameObject? dropdownList)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)dropdownList;
-            _m82.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m86.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public global::H3Game.TMPro.TMP_Dropdown_DropdownItem? CreateItem(global::H3Game.TMPro.TMP_Dropdown_DropdownItem? itemTemplate)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)itemTemplate;
-            nint __r = _m84.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m88.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.TMPro.TMP_Dropdown_DropdownItem.From(__r);
         }
         public void DestroyItem(global::H3Game.TMPro.TMP_Dropdown_DropdownItem? item)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)item;
-            _m86.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m90.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public global::H3Game.TMPro.TMP_Dropdown_DropdownItem? AddItem(global::H3Game.TMPro.TMP_Dropdown_OptionData? data, bool selected, global::H3Game.TMPro.TMP_Dropdown_DropdownItem? itemTemplate, nint items)
+        public global::H3Game.TMPro.TMP_Dropdown_DropdownItem? AddItem(global::H3Game.TMPro.TMP_Dropdown_OptionData? data, bool selected, global::H3Game.TMPro.TMP_Dropdown_DropdownItem? itemTemplate, global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_DropdownItem?>? items)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)data;
             __a[1] = (nint)(&selected);
             __a[2] = (nint)itemTemplate;
-            __a[3] = items;
-            nint __r = _m88.InvokeRaw(Ptr, __a);
+            __a[3] = (nint)items;
+            nint __r = _m92.InvokeRaw(Ptr, __a);
             return global::H3Game.TMPro.TMP_Dropdown_DropdownItem.From(__r);
         }
         public void AlphaFadeList(float duration, float alpha)
@@ -3282,7 +3299,7 @@ namespace H3Game.TMPro
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&duration);
             __a[1] = (nint)(&alpha);
-            _m90.InvokeRaw(Ptr, __a);
+            _m94.InvokeRaw(Ptr, __a);
         }
         public void AlphaFadeList(float duration, float start, float end)
         {
@@ -3290,40 +3307,40 @@ namespace H3Game.TMPro
             __a[0] = (nint)(&duration);
             __a[1] = (nint)(&start);
             __a[2] = (nint)(&end);
-            _m92.InvokeRaw(Ptr, __a);
+            _m96.InvokeRaw(Ptr, __a);
         }
         public void SetAlpha(float alpha)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&alpha);
-            _m94.InvokeRaw(Ptr, __a);
+            _m98.InvokeRaw(Ptr, __a);
         }
         public void Hide()
         {
-            _m96.InvokeRaw(Ptr, null);
+            _m100.InvokeRaw(Ptr, null);
         }
         public nint DelayedDestroyDropdownList(float delay)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&delay);
-            nint __r = _m98.InvokeRaw(Ptr, __a);
+            nint __r = _m102.InvokeRaw(Ptr, __a);
             return __r;
         }
         public void ImmediateDestroyDropdownList()
         {
-            _m100.InvokeRaw(Ptr, null);
+            _m104.InvokeRaw(Ptr, null);
         }
         public void OnSelectItem(global::H3Game.UnityEngine.UI.Toggle? toggle)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)toggle;
-            _m102.InvokeRaw(Ptr, __a);
+            _m106.InvokeRaw(Ptr, __a);
         }
         public static int FirstActiveFlagIndex(int value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m104.InvokeRaw(0, __a);
+            nint __r = _m108.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.TMPro.TMP_Dropdown_OptionData? k_NothingOption { get => global::H3Game.TMPro.TMP_Dropdown_OptionData.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
@@ -3342,7 +3359,7 @@ namespace H3Game.TMPro
         public float m_AlphaFadeSpeed { get => _f13.Get<float>(Ptr); set => _f13.Set(Ptr, value); }
         public global::H3Game.UnityEngine.GameObject? m_Dropdown { get => global::H3Game.UnityEngine.GameObject.From(_f14.GetObject(Ptr)); set => _f14.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GameObject? m_Blocker { get => global::H3Game.UnityEngine.GameObject.From(_f15.GetObject(Ptr)); set => _f15.SetObject(Ptr, (nint)value); }
-        public nint m_Items { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_DropdownItem?>? m_Items { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_DropdownItem?>.From(_f16.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Dropdown_DropdownItem.From)); set => _f16.SetObject(Ptr, (nint)value); }
         public nint m_AlphaTweenRunner { get => _f17.GetObject(Ptr); set => _f17.SetObject(Ptr, value); }
         public bool validTemplate { get => _f18.Get<bool>(Ptr); set => _f18.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Coroutine? m_Coroutine { get => global::H3Game.UnityEngine.Coroutine.From(_f19.GetObject(Ptr)); set => _f19.SetObject(Ptr, (nint)value); }
@@ -3357,29 +3374,31 @@ namespace H3Game.TMPro
             public static global::H3Lib.Il2CppMethod OnDisable => _m54;
             public static global::H3Lib.Il2CppMethod RefreshShownValue => _m56;
             public static global::H3Lib.Il2CppMethod AddOptions => _m58;
-            public static global::H3Lib.Il2CppMethod ClearOptions => _m60;
-            public static global::H3Lib.Il2CppMethod SetupTemplate => _m62;
-            public static global::H3Lib.Il2CppMethod OnPointerClick => _m64;
-            public static global::H3Lib.Il2CppMethod OnSubmit => _m66;
-            public static global::H3Lib.Il2CppMethod OnCancel => _m68;
-            public static global::H3Lib.Il2CppMethod Show => _m70;
-            public static global::H3Lib.Il2CppMethod IsEverythingValue => _m72;
-            public static global::H3Lib.Il2CppMethod EverythingValue => _m74;
-            public static global::H3Lib.Il2CppMethod CreateBlocker => _m76;
-            public static global::H3Lib.Il2CppMethod DestroyBlocker => _m78;
-            public static global::H3Lib.Il2CppMethod CreateDropdownList => _m80;
-            public static global::H3Lib.Il2CppMethod DestroyDropdownList => _m82;
-            public static global::H3Lib.Il2CppMethod CreateItem => _m84;
-            public static global::H3Lib.Il2CppMethod DestroyItem => _m86;
-            public static global::H3Lib.Il2CppMethod AddItem => _m88;
-            public static global::H3Lib.Il2CppMethod AlphaFadeList => _m90;
-            public static global::H3Lib.Il2CppMethod AlphaFadeList_1 => _m92;
-            public static global::H3Lib.Il2CppMethod SetAlpha => _m94;
-            public static global::H3Lib.Il2CppMethod Hide => _m96;
-            public static global::H3Lib.Il2CppMethod DelayedDestroyDropdownList => _m98;
-            public static global::H3Lib.Il2CppMethod ImmediateDestroyDropdownList => _m100;
-            public static global::H3Lib.Il2CppMethod OnSelectItem => _m102;
-            public static global::H3Lib.Il2CppMethod FirstActiveFlagIndex => _m104;
+            public static global::H3Lib.Il2CppMethod AddOptions_1 => _m60;
+            public static global::H3Lib.Il2CppMethod AddOptions_2 => _m62;
+            public static global::H3Lib.Il2CppMethod ClearOptions => _m64;
+            public static global::H3Lib.Il2CppMethod SetupTemplate => _m66;
+            public static global::H3Lib.Il2CppMethod OnPointerClick => _m68;
+            public static global::H3Lib.Il2CppMethod OnSubmit => _m70;
+            public static global::H3Lib.Il2CppMethod OnCancel => _m72;
+            public static global::H3Lib.Il2CppMethod Show => _m74;
+            public static global::H3Lib.Il2CppMethod IsEverythingValue => _m76;
+            public static global::H3Lib.Il2CppMethod EverythingValue => _m78;
+            public static global::H3Lib.Il2CppMethod CreateBlocker => _m80;
+            public static global::H3Lib.Il2CppMethod DestroyBlocker => _m82;
+            public static global::H3Lib.Il2CppMethod CreateDropdownList => _m84;
+            public static global::H3Lib.Il2CppMethod DestroyDropdownList => _m86;
+            public static global::H3Lib.Il2CppMethod CreateItem => _m88;
+            public static global::H3Lib.Il2CppMethod DestroyItem => _m90;
+            public static global::H3Lib.Il2CppMethod AddItem => _m92;
+            public static global::H3Lib.Il2CppMethod AlphaFadeList => _m94;
+            public static global::H3Lib.Il2CppMethod AlphaFadeList_1 => _m96;
+            public static global::H3Lib.Il2CppMethod SetAlpha => _m98;
+            public static global::H3Lib.Il2CppMethod Hide => _m100;
+            public static global::H3Lib.Il2CppMethod DelayedDestroyDropdownList => _m102;
+            public static global::H3Lib.Il2CppMethod ImmediateDestroyDropdownList => _m104;
+            public static global::H3Lib.Il2CppMethod OnSelectItem => _m106;
+            public static global::H3Lib.Il2CppMethod FirstActiveFlagIndex => _m108;
         }
     }
 
@@ -3592,21 +3611,21 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("set_options", "System.Collections.Generic.List<TMPro.TMP_Dropdown.OptionData>")) : __m2;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_Options")) : __f0;
-        public nint options
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_OptionData?>? options
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_OptionData?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Dropdown_OptionData.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint m_Options { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_OptionData?>? m_Options { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Dropdown_OptionData?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Dropdown_OptionData.From)); set => _f0.SetObject(Ptr, (nint)value); }
     }
 
     // TMPro.TMP_DynamicFontAssetUtilities (Unity.TextMeshPro.dll)
@@ -3673,7 +3692,7 @@ namespace H3Game.TMPro
         }
         public static global::H3Game.TMPro.TMP_DynamicFontAssetUtilities? s_Instance { get => global::H3Game.TMPro.TMP_DynamicFontAssetUtilities.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         public nint s_SystemFontLookup { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint s_SystemFontPaths { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<string?>? s_SystemFontPaths { get => global::H3Lib.GameArray<string?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f2.SetObject(Ptr, (nint)value); }
         public uint s_RegularStyleNameHashCode { get => _f3.Get<uint>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>The game methods of TMP_DynamicFontAssetUtilities, for Hook.Install.</summary>
         public static class Methods
@@ -4154,17 +4173,17 @@ namespace H3Game.TMPro
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
-        public nint glyphTable
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>? glyphTable
         {
             get
             {
                 nint __r = _m20.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Glyph.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
@@ -4176,17 +4195,17 @@ namespace H3Game.TMPro
                 return __r;
             }
         }
-        public nint characterTable
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Character?>? characterTable
         {
             get
             {
                 nint __r = _m26.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.TMP_Character?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Character.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m28.InvokeRaw(Ptr, __a);
             }
         }
@@ -4206,17 +4225,17 @@ namespace H3Game.TMPro
                 return global::H3Game.UnityEngine.Texture2D.From(__r);
             }
         }
-        public nint atlasTextures
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Texture2D?>? atlasTextures
         {
             get
             {
                 nint __r = _m34.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Texture2D?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Texture2D.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m36.InvokeRaw(Ptr, __a);
             }
         }
@@ -4326,31 +4345,31 @@ namespace H3Game.TMPro
                 _m66.InvokeRaw(Ptr, __a);
             }
         }
-        public nint usedGlyphRects
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>? usedGlyphRects
         {
             get
             {
                 nint __r = _m68.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.GlyphRect>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m70.InvokeRaw(Ptr, __a);
             }
         }
-        public nint freeGlyphRects
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>? freeGlyphRects
         {
             get
             {
                 nint __r = _m72.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.GlyphRect>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m74.InvokeRaw(Ptr, __a);
             }
         }
@@ -4368,31 +4387,31 @@ namespace H3Game.TMPro
                 _m78.InvokeRaw(Ptr, __a);
             }
         }
-        public nint fallbackFontAssetTable
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>? fallbackFontAssetTable
         {
             get
             {
                 nint __r = _m80.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_FontAsset.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m82.InvokeRaw(Ptr, __a);
             }
         }
-        public nint fontWeightTable
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_FontWeightPair>? fontWeightTable
         {
             get
             {
                 nint __r = _m84.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.TMPro.TMP_FontWeightPair>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_FontWeightPair>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m86.InvokeRaw(Ptr, __a);
             }
         }
@@ -4604,29 +4623,27 @@ namespace H3Game.TMPro
             nint __r = _m146.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool HasCharacters(string text, ref nint missingCharacters)
+        public bool HasCharacters(string text, ref global::H3Lib.GameList<char>? missingCharacters)
         {
-            fixed (nint* __p1 = &missingCharacters)
-            {
-                nint* __a = stackalloc nint[2];
-                __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
-                __a[1] = (nint)__p1;
-                nint __r = _m148.InvokeRaw(Ptr, __a);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
+            nint* __a = stackalloc nint[2];
+            __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
+            nint __v1 = (nint)missingCharacters;
+            __a[1] = (nint)(&__v1);
+            nint __r = _m148.InvokeRaw(Ptr, __a);
+            missingCharacters = global::H3Lib.GameList<char>.From(__v1, global::H3Lib.GameItem.Value<char>());
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool HasCharacters(string text, ref nint missingCharacters, bool searchFallbacks, bool tryAddCharacter)
+        public bool HasCharacters(string text, ref global::H3Lib.GameArray<uint>? missingCharacters, bool searchFallbacks, bool tryAddCharacter)
         {
-            fixed (nint* __p1 = &missingCharacters)
-            {
-                nint* __a = stackalloc nint[4];
-                __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
-                __a[1] = (nint)__p1;
-                __a[2] = (nint)(&searchFallbacks);
-                __a[3] = (nint)(&tryAddCharacter);
-                nint __r = _m150.InvokeRaw(Ptr, __a);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
+            nint* __a = stackalloc nint[4];
+            __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
+            nint __v1 = (nint)missingCharacters;
+            __a[1] = (nint)(&__v1);
+            __a[2] = (nint)(&searchFallbacks);
+            __a[3] = (nint)(&tryAddCharacter);
+            nint __r = _m150.InvokeRaw(Ptr, __a);
+            missingCharacters = global::H3Lib.GameArray<uint>.From(__v1, global::H3Lib.GameItem.Value<uint>());
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool HasCharacters(string text)
         {
@@ -4642,12 +4659,12 @@ namespace H3Game.TMPro
             nint __r = _m154.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static nint GetCharactersArray(global::H3Game.TMPro.TMP_FontAsset? fontAsset)
+        public static global::H3Lib.GameArray<int>? GetCharactersArray(global::H3Game.TMPro.TMP_FontAsset? fontAsset)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)fontAsset;
             nint __r = _m156.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<int>.From(__r, global::H3Lib.GameItem.Value<int>());
         }
         public uint GetGlyphIndex(uint unicode)
         {
@@ -4688,25 +4705,24 @@ namespace H3Game.TMPro
         {
             _m170.InvokeRaw(0, null);
         }
-        public bool TryAddCharacters(nint unicodes, bool includeFontFeatures)
+        public bool TryAddCharacters(global::H3Lib.GameArray<uint>? unicodes, bool includeFontFeatures)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = unicodes;
+            __a[0] = (nint)unicodes;
             __a[1] = (nint)(&includeFontFeatures);
             nint __r = _m172.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool TryAddCharacters(nint unicodes, ref nint missingUnicodes, bool includeFontFeatures)
+        public bool TryAddCharacters(global::H3Lib.GameArray<uint>? unicodes, ref global::H3Lib.GameArray<uint>? missingUnicodes, bool includeFontFeatures)
         {
-            fixed (nint* __p1 = &missingUnicodes)
-            {
-                nint* __a = stackalloc nint[3];
-                __a[0] = unicodes;
-                __a[1] = (nint)__p1;
-                __a[2] = (nint)(&includeFontFeatures);
-                nint __r = _m174.InvokeRaw(Ptr, __a);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)unicodes;
+            nint __v1 = (nint)missingUnicodes;
+            __a[1] = (nint)(&__v1);
+            __a[2] = (nint)(&includeFontFeatures);
+            nint __r = _m174.InvokeRaw(Ptr, __a);
+            missingUnicodes = global::H3Lib.GameArray<uint>.From(__v1, global::H3Lib.GameItem.Value<uint>());
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool TryAddCharacters(string characters, bool includeFontFeatures)
         {
@@ -4803,42 +4819,42 @@ namespace H3Game.TMPro
         {
             _m204.InvokeRaw(Ptr, null);
         }
-        public void AddLigatureSubstitutionRecords(nint records)
+        public void AddLigatureSubstitutionRecords(global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord>? records)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = records;
+            __a[0] = (nint)records;
             _m206.InvokeRaw(Ptr, __a);
         }
         public void UpdateGlyphAdjustmentRecords()
         {
             _m208.InvokeRaw(Ptr, null);
         }
-        public void AddPairAdjustmentRecords(nint records)
+        public void AddPairAdjustmentRecords(global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? records)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = records;
+            __a[0] = (nint)records;
             _m210.InvokeRaw(Ptr, __a);
         }
-        public void UpdateGlyphAdjustmentRecords(nint glyphIndexes)
+        public void UpdateGlyphAdjustmentRecords(global::H3Lib.GameArray<uint>? glyphIndexes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = glyphIndexes;
+            __a[0] = (nint)glyphIndexes;
             _m212.InvokeRaw(Ptr, __a);
         }
         public void UpdateDiacriticalMarkAdjustmentRecords()
         {
             _m214.InvokeRaw(Ptr, null);
         }
-        public void AddMarkToBaseAdjustmentRecords(nint records)
+        public void AddMarkToBaseAdjustmentRecords(global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord>? records)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = records;
+            __a[0] = (nint)records;
             _m216.InvokeRaw(Ptr, __a);
         }
-        public void AddMarkToMarkAdjustmentRecords(nint records)
+        public void AddMarkToMarkAdjustmentRecords(global::H3Lib.GameArray<global::H3Game.UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord>? records)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = records;
+            __a[0] = (nint)records;
             _m218.InvokeRaw(Ptr, __a);
         }
         public void UpdateFontAssetData()
@@ -4889,12 +4905,12 @@ namespace H3Game.TMPro
         public bool InternalDynamicOS { get => _f5.Get<bool>(Ptr); set => _f5.Set(Ptr, value); }
         public int m_FamilyNameHashCode { get => _f6.Get<int>(Ptr); set => _f6.Set(Ptr, value); }
         public int m_StyleNameHashCode { get => _f7.Get<int>(Ptr); set => _f7.Set(Ptr, value); }
-        public nint m_GlyphTable { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>? m_GlyphTable { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Glyph.From)); set => _f8.SetObject(Ptr, (nint)value); }
         public nint m_GlyphLookupDictionary { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
-        public nint m_CharacterTable { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Character?>? m_CharacterTable { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Character?>.From(_f10.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Character.From)); set => _f10.SetObject(Ptr, (nint)value); }
         public nint m_CharacterLookupDictionary { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
         public global::H3Game.UnityEngine.Texture2D? m_AtlasTexture { get => global::H3Game.UnityEngine.Texture2D.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
-        public nint m_AtlasTextures { get => _f13.GetObject(Ptr); set => _f13.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Texture2D?>? m_AtlasTextures { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Texture2D?>.From(_f13.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Texture2D.From)); set => _f13.SetObject(Ptr, (nint)value); }
         public int m_AtlasTextureIndex { get => _f14.Get<int>(Ptr); set => _f14.Set(Ptr, value); }
         public bool m_IsMultiAtlasTexturesEnabled { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
         public bool m_GetFontFeatures { get => _f16.Get<bool>(Ptr); set => _f16.Set(Ptr, value); }
@@ -4903,13 +4919,13 @@ namespace H3Game.TMPro
         public int m_AtlasHeight { get => _f19.Get<int>(Ptr); set => _f19.Set(Ptr, value); }
         public int m_AtlasPadding { get => _f20.Get<int>(Ptr); set => _f20.Set(Ptr, value); }
         public global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode m_AtlasRenderMode { get => _f21.Get<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphRenderMode>(Ptr); set => _f21.Set(Ptr, value); }
-        public nint m_UsedGlyphRects { get => _f22.GetObject(Ptr); set => _f22.SetObject(Ptr, value); }
-        public nint m_FreeGlyphRects { get => _f23.GetObject(Ptr); set => _f23.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>? m_UsedGlyphRects { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>.From(_f22.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.GlyphRect>()); set => _f22.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>? m_FreeGlyphRects { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.GlyphRect>.From(_f23.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.GlyphRect>()); set => _f23.SetObject(Ptr, (nint)value); }
         public global::H3Game.TMPro.TMP_FontFeatureTable? m_FontFeatureTable { get => global::H3Game.TMPro.TMP_FontFeatureTable.From(_f24.GetObject(Ptr)); set => _f24.SetObject(Ptr, (nint)value); }
         public bool m_ShouldReimportFontFeatures { get => _f25.Get<bool>(Ptr); set => _f25.Set(Ptr, value); }
-        public nint m_FallbackFontAssetTable { get => _f26.GetObject(Ptr); set => _f26.SetObject(Ptr, value); }
-        public nint m_FontWeightTable { get => _f27.GetObject(Ptr); set => _f27.SetObject(Ptr, value); }
-        public nint fontWeights { get => _f28.GetObject(Ptr); set => _f28.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>? m_FallbackFontAssetTable { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>.From(_f26.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_FontAsset.From)); set => _f26.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_FontWeightPair>? m_FontWeightTable { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_FontWeightPair>.From(_f27.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_FontWeightPair>()); set => _f27.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_FontWeightPair>? fontWeights { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_FontWeightPair>.From(_f28.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_FontWeightPair>()); set => _f28.SetObject(Ptr, (nint)value); }
         public float normalStyle { get => _f29.Get<float>(Ptr); set => _f29.Set(Ptr, value); }
         public float normalSpacingOffset { get => _f30.Get<float>(Ptr); set => _f30.Set(Ptr, value); }
         public float boldStyle { get => _f31.Get<float>(Ptr); set => _f31.Set(Ptr, value); }
@@ -4918,9 +4934,9 @@ namespace H3Game.TMPro
         public byte tabSize { get => _f34.Get<byte>(Ptr); set => _f34.Set(Ptr, value); }
         public bool IsFontAssetLookupTablesDirty { get => _f35.Get<bool>(Ptr); set => _f35.Set(Ptr, value); }
         public global::H3Game.TMPro.FaceInfo_Legacy? m_fontInfo { get => global::H3Game.TMPro.FaceInfo_Legacy.From(_f36.GetObject(Ptr)); set => _f36.SetObject(Ptr, (nint)value); }
-        public nint m_glyphInfoList { get => _f37.GetObject(Ptr); set => _f37.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Glyph?>? m_glyphInfoList { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Glyph?>.From(_f37.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Glyph.From)); set => _f37.SetObject(Ptr, (nint)value); }
         public global::H3Game.TMPro.KerningTable? m_KerningTable { get => global::H3Game.TMPro.KerningTable.From(_f38.GetObject(Ptr)); set => _f38.SetObject(Ptr, (nint)value); }
-        public nint fallbackFontAssets { get => _f39.GetObject(Ptr); set => _f39.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>? fallbackFontAssets { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>.From(_f39.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_FontAsset.From)); set => _f39.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Texture2D? atlas { get => global::H3Game.UnityEngine.Texture2D.From(_f40.GetObject(Ptr)); set => _f40.SetObject(Ptr, (nint)value); }
         public static nint s_CallbackInstances { get => _f41.GetStaticObject(); set => _f41.SetStaticObject(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_ReadFontAssetDefinitionMarker { get => _f42.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f42.SetStatic(value); }
@@ -4935,21 +4951,21 @@ namespace H3Game.TMPro
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_UpdateFontAssetDataMarker { get => _f51.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f51.SetStatic(value); }
         public static string s_DefaultMaterialSuffix { get => global::H3Lib.Il2Cpp.ToManaged(_f52.GetStaticObject()); set => _f52.SetStaticObject(value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public static nint k_SearchedFontAssetLookup { get => _f53.GetStaticObject(); set => _f53.SetStaticObject(value); }
-        public static nint k_FontAssets_FontFeaturesUpdateQueue { get => _f54.GetStaticObject(); set => _f54.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>? k_FontAssets_FontFeaturesUpdateQueue { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>.From(_f54.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_FontAsset.From)); set => _f54.SetStaticObject((nint)value); }
         public static nint k_FontAssets_FontFeaturesUpdateQueueLookup { get => _f55.GetStaticObject(); set => _f55.SetStaticObject(value); }
-        public static nint k_FontAssets_AtlasTexturesUpdateQueue { get => _f56.GetStaticObject(); set => _f56.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.Texture2D?>? k_FontAssets_AtlasTexturesUpdateQueue { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Texture2D?>.From(_f56.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Texture2D.From)); set => _f56.SetStaticObject((nint)value); }
         public static nint k_FontAssets_AtlasTexturesUpdateQueueLookup { get => _f57.GetStaticObject(); set => _f57.SetStaticObject(value); }
-        public nint m_GlyphsToRender { get => _f58.GetObject(Ptr); set => _f58.SetObject(Ptr, value); }
-        public nint m_GlyphsRendered { get => _f59.GetObject(Ptr); set => _f59.SetObject(Ptr, value); }
-        public nint m_GlyphIndexList { get => _f60.GetObject(Ptr); set => _f60.SetObject(Ptr, value); }
-        public nint m_GlyphIndexListNewlyAdded { get => _f61.GetObject(Ptr); set => _f61.SetObject(Ptr, value); }
-        public nint m_GlyphsToAdd { get => _f62.GetObject(Ptr); set => _f62.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>? m_GlyphsToRender { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>.From(_f58.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Glyph.From)); set => _f58.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>? m_GlyphsRendered { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.Glyph?>.From(_f59.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Glyph.From)); set => _f59.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<uint>? m_GlyphIndexList { get => global::H3Lib.GameList<uint>.From(_f60.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f60.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<uint>? m_GlyphIndexListNewlyAdded { get => global::H3Lib.GameList<uint>.From(_f61.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f61.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<uint>? m_GlyphsToAdd { get => global::H3Lib.GameList<uint>.From(_f62.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f62.SetObject(Ptr, (nint)value); }
         public nint m_GlyphsToAddLookup { get => _f63.GetObject(Ptr); set => _f63.SetObject(Ptr, value); }
-        public nint m_CharactersToAdd { get => _f64.GetObject(Ptr); set => _f64.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Character?>? m_CharactersToAdd { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Character?>.From(_f64.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Character.From)); set => _f64.SetObject(Ptr, (nint)value); }
         public nint m_CharactersToAddLookup { get => _f65.GetObject(Ptr); set => _f65.SetObject(Ptr, value); }
-        public nint s_MissingCharacterList { get => _f66.GetObject(Ptr); set => _f66.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<uint>? s_MissingCharacterList { get => global::H3Lib.GameList<uint>.From(_f66.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f66.SetObject(Ptr, (nint)value); }
         public nint m_MissingUnicodesFromFontFile { get => _f67.GetObject(Ptr); set => _f67.SetObject(Ptr, value); }
-        public static nint k_GlyphIndexArray { get => _f68.GetStaticObject(); set => _f68.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<uint>? k_GlyphIndexArray { get => global::H3Lib.GameArray<uint>.From(_f68.GetStaticObject(), global::H3Lib.GameItem.Value<uint>()); set => _f68.SetStaticObject((nint)value); }
         /// <summary>The game methods of TMP_FontAsset, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -5113,14 +5129,14 @@ namespace H3Game.TMPro
                 return global::H3Game.TMPro.TMP_Character.From(__r);
             }
         }
-        public static global::H3Game.TMPro.TMP_Character? GetCharacterFromFontAssets(uint unicode, global::H3Game.TMPro.TMP_FontAsset? sourceFontAsset, nint fontAssets, bool includeFallbacks, global::H3Game.TMPro.FontStyles fontStyle, global::H3Game.TMPro.FontWeight fontWeight, ref bool isAlternativeTypeface)
+        public static global::H3Game.TMPro.TMP_Character? GetCharacterFromFontAssets(uint unicode, global::H3Game.TMPro.TMP_FontAsset? sourceFontAsset, global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>? fontAssets, bool includeFallbacks, global::H3Game.TMPro.FontStyles fontStyle, global::H3Game.TMPro.FontWeight fontWeight, ref bool isAlternativeTypeface)
         {
             fixed (bool* __p6 = &isAlternativeTypeface)
             {
                 nint* __a = stackalloc nint[7];
                 __a[0] = (nint)(&unicode);
                 __a[1] = (nint)sourceFontAsset;
-                __a[2] = fontAssets;
+                __a[2] = (nint)fontAssets;
                 __a[3] = (nint)(&includeFallbacks);
                 __a[4] = (nint)(&fontStyle);
                 __a[5] = (nint)(&fontWeight);
@@ -5129,14 +5145,14 @@ namespace H3Game.TMPro
                 return global::H3Game.TMPro.TMP_Character.From(__r);
             }
         }
-        public static global::H3Game.TMPro.TMP_TextElement? GetTextElementFromTextAssets(uint unicode, global::H3Game.TMPro.TMP_FontAsset? sourceFontAsset, nint textAssets, bool includeFallbacks, global::H3Game.TMPro.FontStyles fontStyle, global::H3Game.TMPro.FontWeight fontWeight, ref bool isAlternativeTypeface)
+        public static global::H3Game.TMPro.TMP_TextElement? GetTextElementFromTextAssets(uint unicode, global::H3Game.TMPro.TMP_FontAsset? sourceFontAsset, global::H3Lib.GameList<global::H3Game.TMPro.TMP_Asset?>? textAssets, bool includeFallbacks, global::H3Game.TMPro.FontStyles fontStyle, global::H3Game.TMPro.FontWeight fontWeight, ref bool isAlternativeTypeface)
         {
             fixed (bool* __p6 = &isAlternativeTypeface)
             {
                 nint* __a = stackalloc nint[7];
                 __a[0] = (nint)(&unicode);
                 __a[1] = (nint)sourceFontAsset;
-                __a[2] = textAssets;
+                __a[2] = (nint)textAssets;
                 __a[3] = (nint)(&includeFallbacks);
                 __a[4] = (nint)(&fontStyle);
                 __a[5] = (nint)(&fontWeight);
@@ -5174,12 +5190,12 @@ namespace H3Game.TMPro
                 return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static uint GetCodePoint(nint codesPoints, ref int index)
+        public static uint GetCodePoint(global::H3Lib.GameArray<uint>? codesPoints, ref int index)
         {
             fixed (int* __p1 = &index)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = codesPoints;
+                __a[0] = (nint)codesPoints;
                 __a[1] = (nint)__p1;
                 nint __r = _m18.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -5253,73 +5269,73 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("m_MarkToBaseAdjustmentRecordLookup")) : __f7;
         static global::H3Lib.Il2CppField __f8;
         static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("m_MarkToMarkAdjustmentRecordLookup")) : __f8;
-        public nint multipleSubstitutionRecords
+        public global::H3Lib.GameList<global::H3Game.TMPro.MultipleSubstitutionRecord>? multipleSubstitutionRecords
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.MultipleSubstitutionRecord>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.TMPro.MultipleSubstitutionRecord>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint ligatureRecords
+        public global::H3Lib.GameList<global::H3Game.TMPro.LigatureSubstitutionRecord>? ligatureRecords
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.LigatureSubstitutionRecord>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.TMPro.LigatureSubstitutionRecord>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
-        public nint glyphPairAdjustmentRecords
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? glyphPairAdjustmentRecords
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
-        public nint MarkToBaseAdjustmentRecords
+        public global::H3Lib.GameList<global::H3Game.TMPro.MarkToBaseAdjustmentRecord>? MarkToBaseAdjustmentRecords
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.MarkToBaseAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.TMPro.MarkToBaseAdjustmentRecord>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m14.InvokeRaw(Ptr, __a);
             }
         }
-        public nint MarkToMarkAdjustmentRecords
+        public global::H3Lib.GameList<global::H3Game.TMPro.MarkToMarkAdjustmentRecord>? MarkToMarkAdjustmentRecords
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.MarkToMarkAdjustmentRecord>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.TMPro.MarkToMarkAdjustmentRecord>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
@@ -5335,11 +5351,11 @@ namespace H3Game.TMPro
         {
             _m24.InvokeRaw(Ptr, null);
         }
-        public nint m_MultipleSubstitutionRecords { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint m_LigatureSubstitutionRecords { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint m_GlyphPairAdjustmentRecords { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint m_MarkToBaseAdjustmentRecords { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint m_MarkToMarkAdjustmentRecords { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.MultipleSubstitutionRecord>? m_MultipleSubstitutionRecords { get => global::H3Lib.GameList<global::H3Game.TMPro.MultipleSubstitutionRecord>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.MultipleSubstitutionRecord>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.LigatureSubstitutionRecord>? m_LigatureSubstitutionRecords { get => global::H3Lib.GameList<global::H3Game.TMPro.LigatureSubstitutionRecord>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.LigatureSubstitutionRecord>()); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>? m_GlyphPairAdjustmentRecords { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord>()); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.MarkToBaseAdjustmentRecord>? m_MarkToBaseAdjustmentRecords { get => global::H3Lib.GameList<global::H3Game.TMPro.MarkToBaseAdjustmentRecord>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.TMPro.MarkToBaseAdjustmentRecord>()); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.MarkToMarkAdjustmentRecord>? m_MarkToMarkAdjustmentRecords { get => global::H3Lib.GameList<global::H3Game.TMPro.MarkToMarkAdjustmentRecord>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.TMPro.MarkToMarkAdjustmentRecord>()); set => _f4.SetObject(Ptr, (nint)value); }
         public nint m_LigatureSubstitutionRecordLookup { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
         public nint m_GlyphPairAdjustmentRecordLookup { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
         public nint m_MarkToBaseAdjustmentRecordLookup { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
@@ -5439,10 +5455,10 @@ namespace H3Game.TMPro
             character = global::H3Game.TMPro.TMP_Character.From(__v2);
             return global::H3Game.TMPro.TMP_FontAsset.From(__r);
         }
-        public static global::H3Game.TMPro.TMP_FontAsset? SearchForCharacter(nint fonts, uint unicode, ref global::H3Game.TMPro.TMP_Character? character)
+        public static global::H3Game.TMPro.TMP_FontAsset? SearchForCharacter(global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>? fonts, uint unicode, ref global::H3Game.TMPro.TMP_Character? character)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = fonts;
+            __a[0] = (nint)fonts;
             __a[1] = (nint)(&unicode);
             nint __v2 = (nint)character;
             __a[2] = (nint)(&__v2);
@@ -5461,10 +5477,10 @@ namespace H3Game.TMPro
             character = global::H3Game.TMPro.TMP_Character.From(__v2);
             return global::H3Game.TMPro.TMP_FontAsset.From(__r);
         }
-        public static global::H3Game.TMPro.TMP_FontAsset? SearchForCharacterInternal(nint fonts, uint unicode, ref global::H3Game.TMPro.TMP_Character? character)
+        public static global::H3Game.TMPro.TMP_FontAsset? SearchForCharacterInternal(global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>? fonts, uint unicode, ref global::H3Game.TMPro.TMP_Character? character)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = fonts;
+            __a[0] = (nint)fonts;
             __a[1] = (nint)(&unicode);
             nint __v2 = (nint)character;
             __a[2] = (nint)(&__v2);
@@ -5472,7 +5488,7 @@ namespace H3Game.TMPro
             character = global::H3Game.TMPro.TMP_Character.From(__v2);
             return global::H3Game.TMPro.TMP_FontAsset.From(__r);
         }
-        public static nint k_searchedFontAssets { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<int>? k_searchedFontAssets { get => global::H3Lib.GameList<int>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of TMP_FontUtilities, for Hook.Install.</summary>
         public static class Methods
         {
@@ -7890,10 +7906,10 @@ namespace H3Game.TMPro
         {
             _m456.InvokeRaw(Ptr, null);
         }
-        public void SetToCustomIfContentTypeIsNot(nint allowedContentTypes)
+        public void SetToCustomIfContentTypeIsNot(global::H3Lib.GameArray<global::H3Game.TMPro.TMP_InputField_ContentType>? allowedContentTypes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = allowedContentTypes;
+            __a[0] = (nint)allowedContentTypes;
             _m458.InvokeRaw(Ptr, __a);
         }
         public void SetToCustom()
@@ -7934,7 +7950,7 @@ namespace H3Game.TMPro
             _m472.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.TouchScreenKeyboard? m_SoftKeyboard { get => global::H3Game.UnityEngine.TouchScreenKeyboard.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public static nint kSeparators { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<char>? kSeparators { get => global::H3Lib.GameArray<char>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<char>()); set => _f1.SetStaticObject((nint)value); }
         public static bool s_IsQuestDeviceEvaluated { get => _f2.GetStatic<bool>(); set => _f2.SetStatic(value); }
         public static bool s_IsQuestDevice { get => _f3.GetStatic<bool>(); set => _f3.SetStatic(value); }
         public global::H3Game.UnityEngine.RectTransform? m_RectTransform { get => global::H3Game.UnityEngine.RectTransform.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
@@ -7984,7 +8000,7 @@ namespace H3Game.TMPro
         public int m_CaretPosition { get => _f48.Get<int>(Ptr); set => _f48.Set(Ptr, value); }
         public int m_CaretSelectPosition { get => _f49.Get<int>(Ptr); set => _f49.Set(Ptr, value); }
         public global::H3Game.UnityEngine.RectTransform? caretRectTrans { get => global::H3Game.UnityEngine.RectTransform.From(_f50.GetObject(Ptr)); set => _f50.SetObject(Ptr, (nint)value); }
-        public nint m_CursorVerts { get => _f51.GetObject(Ptr); set => _f51.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.UIVertex>? m_CursorVerts { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.UIVertex>.From(_f51.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIVertex>()); set => _f51.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.CanvasRenderer? m_CachedInputRenderer { get => global::H3Game.UnityEngine.CanvasRenderer.From(_f52.GetObject(Ptr)); set => _f52.SetObject(Ptr, (nint)value); }
         public global::H3Lib.Unity.Vector2 m_LastPosition { get => _f53.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f53.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Mesh? m_Mesh { get => global::H3Game.UnityEngine.Mesh.From(_f54.GetObject(Ptr)); set => _f54.SetObject(Ptr, (nint)value); }
@@ -8368,7 +8384,8 @@ namespace H3Game.TMPro
         [global::System.Runtime.InteropServices.FieldOffset(16)] public int linkIdLength;
         [global::System.Runtime.InteropServices.FieldOffset(20)] public int linkTextfirstCharacterIndex;
         [global::System.Runtime.InteropServices.FieldOffset(24)] public int linkTextLength;
-        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint linkID;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint __linkID;
+        public global::H3Lib.GameArray<char>? linkID { get => global::H3Lib.GameArray<char>.From(__linkID, global::H3Lib.GameItem.Value<char>()); set => __linkID = (nint)value; }
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("SetLinkID", "System.Char[]", "System.Int32", "System.Int32")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -8377,12 +8394,12 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("GetLink")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("GetLinkID")) : __m6;
-        public void SetLinkID(nint text, int startIndex, int length)
+        public void SetLinkID(global::H3Lib.GameArray<char>? text, int startIndex, int length)
         {
             fixed (TMP_LinkInfo* __s = &this)
             {
                 nint* __a = stackalloc nint[3];
-                __a[0] = text;
+                __a[0] = (nint)text;
                 __a[1] = (nint)(&startIndex);
                 __a[2] = (nint)(&length);
                 _m0.InvokeRaw((nint)__s, __a);
@@ -8602,10 +8619,10 @@ namespace H3Game.TMPro
             __a[1] = (nint)destination;
             _m36.InvokeRaw(0, __a);
         }
-        public static nint m_materialList { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.TMPro.TMP_MaterialManager_MaskingMaterial?>? m_materialList { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_MaterialManager_MaskingMaterial?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_MaterialManager_MaskingMaterial.From)); set => _f0.SetStaticObject((nint)value); }
         public static nint m_fallbackMaterials { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static nint m_fallbackMaterialLookup { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
-        public static nint m_fallbackCleanupList { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.TMPro.TMP_MaterialManager_FallbackMaterial?>? m_fallbackCleanupList { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_MaterialManager_FallbackMaterial?>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_MaterialManager_FallbackMaterial.From)); set => _f3.SetStaticObject((nint)value); }
         public static bool isFallbackListDirty { get => _f4.GetStatic<bool>(); set => _f4.SetStatic(value); }
         /// <summary>The game methods of TMP_MaterialManager, for Hook.Install.</summary>
         public static class Methods
@@ -8738,13 +8755,20 @@ namespace H3Game.TMPro
         [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __mesh;
         public global::H3Game.UnityEngine.Mesh? mesh { get => global::H3Game.UnityEngine.Mesh.From(__mesh); set => __mesh = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public int vertexCount;
-        [global::System.Runtime.InteropServices.FieldOffset(16)] public nint vertices;
-        [global::System.Runtime.InteropServices.FieldOffset(24)] public nint normals;
-        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint tangents;
-        [global::System.Runtime.InteropServices.FieldOffset(40)] public nint uvs0;
-        [global::System.Runtime.InteropServices.FieldOffset(48)] public nint uvs2;
-        [global::System.Runtime.InteropServices.FieldOffset(56)] public nint colors32;
-        [global::System.Runtime.InteropServices.FieldOffset(64)] public nint triangles;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public nint __vertices;
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? vertices { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(__vertices, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => __vertices = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public nint __normals;
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? normals { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(__normals, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => __normals = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint __tangents;
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Vector4>? tangents { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Vector4>.From(__tangents, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Vector4>()); set => __tangents = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public nint __uvs0;
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Vector4>? uvs0 { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Vector4>.From(__uvs0, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Vector4>()); set => __uvs0 = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public nint __uvs2;
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>? uvs2 { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>.From(__uvs2, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector2>()); set => __uvs2 = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public nint __colors32;
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Color32>? colors32 { get => global::H3Lib.GameArray<global::H3Lib.Unity.Color32>.From(__colors32, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Color32>()); set => __colors32 = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public nint __triangles;
+        public global::H3Lib.GameArray<int>? triangles { get => global::H3Lib.GameArray<int>.From(__triangles, global::H3Lib.GameItem.Value<int>()); set => __triangles = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(72)] public nint __material;
         public global::H3Game.UnityEngine.Material? material { get => global::H3Game.UnityEngine.Material.From(__material); set => __material = (nint)value; }
         static global::H3Lib.Il2CppMethod __m0;
@@ -9166,7 +9190,7 @@ namespace H3Game.TMPro
         public static nint s_FontAssetReferences { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static nint s_FontAssetNameReferenceLookup { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         public static nint s_FontAssetFamilyNameAndStyleReferenceLookup { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
-        public static nint s_FontAssetRemovalList { get => _f4.GetStaticObject(); set => _f4.SetStaticObject(value); }
+        public static global::H3Lib.GameList<int>? s_FontAssetRemovalList { get => global::H3Lib.GameList<int>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f4.SetStaticObject((nint)value); }
         public static int k_RegularStyleHashCode { get => _f5.GetStatic<int>(); set => _f5.SetStatic(value); }
         /// <summary>The game methods of TMP_ResourceManager, for Hook.Install.</summary>
         public static class Methods
@@ -9487,12 +9511,12 @@ namespace H3Game.TMPro
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint fontFeatures
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>? fontFeatures
         {
             get
             {
                 nint __r = _m6.InvokeRaw(0, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>());
             }
         }
         public static bool enableExtraPadding
@@ -9649,17 +9673,17 @@ namespace H3Game.TMPro
                 _m46.InvokeRaw(0, __a);
             }
         }
-        public static nint fallbackFontAssets
+        public static global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>? fallbackFontAssets
         {
             get
             {
                 nint __r = _m48.InvokeRaw(0, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_FontAsset.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m50.InvokeRaw(0, __a);
             }
         }
@@ -9729,17 +9753,17 @@ namespace H3Game.TMPro
                 _m68.InvokeRaw(0, __a);
             }
         }
-        public static nint emojiFallbackTextAssets
+        public static global::H3Lib.GameList<global::H3Game.TMPro.TMP_Asset?>? emojiFallbackTextAssets
         {
             get
             {
                 nint __r = _m70.InvokeRaw(0, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.TMP_Asset?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Asset.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m72.InvokeRaw(0, __a);
             }
         }
@@ -9872,7 +9896,7 @@ namespace H3Game.TMPro
         public static string s_CurrentAssetVersion { get => global::H3Lib.Il2Cpp.ToManaged(_f2.GetStaticObject()); set => _f2.SetStaticObject(value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.TMPro.TextWrappingModes m_TextWrappingMode { get => _f3.Get<global::H3Game.TMPro.TextWrappingModes>(Ptr); set => _f3.Set(Ptr, value); }
         public bool m_enableKerning { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
-        public nint m_ActiveFontFeatures { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>? m_ActiveFontFeatures { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>()); set => _f5.SetObject(Ptr, (nint)value); }
         public bool m_enableExtraPadding { get => _f6.Get<bool>(Ptr); set => _f6.Set(Ptr, value); }
         public bool m_enableTintAllSprites { get => _f7.Get<bool>(Ptr); set => _f7.Set(Ptr, value); }
         public bool m_enableParseEscapeCharacters { get => _f8.Get<bool>(Ptr); set => _f8.Set(Ptr, value); }
@@ -9890,14 +9914,14 @@ namespace H3Game.TMPro
         public global::H3Lib.Unity.Vector2 m_defaultTextMeshProUITextContainerSize { get => _f20.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f20.Set(Ptr, value); }
         public bool m_autoSizeTextContainer { get => _f21.Get<bool>(Ptr); set => _f21.Set(Ptr, value); }
         public bool m_IsTextObjectScaleStatic { get => _f22.Get<bool>(Ptr); set => _f22.Set(Ptr, value); }
-        public nint m_fallbackFontAssets { get => _f23.GetObject(Ptr); set => _f23.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>? m_fallbackFontAssets { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_FontAsset?>.From(_f23.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_FontAsset.From)); set => _f23.SetObject(Ptr, (nint)value); }
         public bool m_matchMaterialPreset { get => _f24.Get<bool>(Ptr); set => _f24.Set(Ptr, value); }
         public bool m_HideSubTextObjects { get => _f25.Get<bool>(Ptr); set => _f25.Set(Ptr, value); }
         public global::H3Game.TMPro.TMP_SpriteAsset? m_defaultSpriteAsset { get => global::H3Game.TMPro.TMP_SpriteAsset.From(_f26.GetObject(Ptr)); set => _f26.SetObject(Ptr, (nint)value); }
         public string m_defaultSpriteAssetPath { get => global::H3Lib.Il2Cpp.ToManaged(_f27.GetObject(Ptr)); set => _f27.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public bool m_enableEmojiSupport { get => _f28.Get<bool>(Ptr); set => _f28.Set(Ptr, value); }
         public uint m_MissingCharacterSpriteUnicode { get => _f29.Get<uint>(Ptr); set => _f29.Set(Ptr, value); }
-        public nint m_EmojiFallbackTextAssets { get => _f30.GetObject(Ptr); set => _f30.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Asset?>? m_EmojiFallbackTextAssets { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Asset?>.From(_f30.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Asset.From)); set => _f30.SetObject(Ptr, (nint)value); }
         public string m_defaultColorGradientPresetsPath { get => global::H3Lib.Il2Cpp.ToManaged(_f31.GetObject(Ptr)); set => _f31.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.TMPro.TMP_StyleSheet? m_defaultStyleSheet { get => global::H3Game.TMPro.TMP_StyleSheet.From(_f32.GetObject(Ptr)); set => _f32.SetObject(Ptr, (nint)value); }
         public string m_StyleSheetsResourcePath { get => global::H3Lib.Il2Cpp.ToManaged(_f33.GetObject(Ptr)); set => _f33.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
@@ -10105,17 +10129,17 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("m_IsSpriteAssetLookupTablesDirty")) : __f9;
         static global::H3Lib.Il2CppField __f10;
         static global::H3Lib.Il2CppField _f10 => __f10.IsNull ? (__f10 = M.Class.Field("k_searchedSpriteAssets")) : __f10;
-        public nint spriteCharacterTable
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteCharacter?>? spriteCharacterTable
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteCharacter?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_SpriteCharacter.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
@@ -10133,17 +10157,17 @@ namespace H3Game.TMPro
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
-        public nint spriteGlyphTable
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteGlyph?>? spriteGlyphTable
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteGlyph?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_SpriteGlyph.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
@@ -10194,12 +10218,12 @@ namespace H3Game.TMPro
                 return global::H3Game.TMPro.TMP_SpriteAsset.From(__r);
             }
         }
-        public static global::H3Game.TMPro.TMP_SpriteAsset? SearchForSpriteByUnicodeInternal(nint spriteAssets, uint unicode, bool includeFallbacks, ref int spriteIndex)
+        public static global::H3Game.TMPro.TMP_SpriteAsset? SearchForSpriteByUnicodeInternal(global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteAsset?>? spriteAssets, uint unicode, bool includeFallbacks, ref int spriteIndex)
         {
             fixed (int* __p3 = &spriteIndex)
             {
                 nint* __a = stackalloc nint[4];
-                __a[0] = spriteAssets;
+                __a[0] = (nint)spriteAssets;
                 __a[1] = (nint)(&unicode);
                 __a[2] = (nint)(&includeFallbacks);
                 __a[3] = (nint)__p3;
@@ -10233,12 +10257,12 @@ namespace H3Game.TMPro
                 return global::H3Game.TMPro.TMP_SpriteAsset.From(__r);
             }
         }
-        public static global::H3Game.TMPro.TMP_SpriteAsset? SearchForSpriteByHashCodeInternal(nint spriteAssets, int hashCode, bool searchFallbacks, ref int spriteIndex)
+        public static global::H3Game.TMPro.TMP_SpriteAsset? SearchForSpriteByHashCodeInternal(global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteAsset?>? spriteAssets, int hashCode, bool searchFallbacks, ref int spriteIndex)
         {
             fixed (int* __p3 = &spriteIndex)
             {
                 nint* __a = stackalloc nint[4];
-                __a[0] = spriteAssets;
+                __a[0] = (nint)spriteAssets;
                 __a[1] = (nint)(&hashCode);
                 __a[2] = (nint)(&searchFallbacks);
                 __a[3] = (nint)__p3;
@@ -10278,12 +10302,12 @@ namespace H3Game.TMPro
         public nint m_NameLookup { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint m_GlyphIndexLookup { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public global::H3Game.UnityEngine.Texture? spriteSheet { get => global::H3Game.UnityEngine.Texture.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
-        public nint m_SpriteCharacterTable { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteCharacter?>? m_SpriteCharacterTable { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteCharacter?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_SpriteCharacter.From)); set => _f3.SetObject(Ptr, (nint)value); }
         public nint m_SpriteCharacterLookup { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint m_GlyphTable { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteGlyph?>? m_GlyphTable { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteGlyph?>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_SpriteGlyph.From)); set => _f5.SetObject(Ptr, (nint)value); }
         public nint m_SpriteGlyphLookup { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
-        public nint spriteInfoList { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint fallbackSpriteAssets { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Sprite?>? spriteInfoList { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Sprite?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Sprite.From)); set => _f7.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteAsset?>? fallbackSpriteAssets { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_SpriteAsset?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_SpriteAsset.From)); set => _f8.SetObject(Ptr, (nint)value); }
         public bool m_IsSpriteAssetLookupTablesDirty { get => _f9.Get<bool>(Ptr); set => _f9.Set(Ptr, value); }
         public static nint k_searchedSpriteAssets { get => _f10.GetStaticObject(); set => _f10.SetStaticObject(value); }
         /// <summary>The game methods of TMP_SpriteAsset, for Hook.Install.</summary>
@@ -10454,20 +10478,20 @@ namespace H3Game.TMPro
                 return global::H3Lib.Il2Cpp.ToManaged(__r);
             }
         }
-        public nint styleOpeningTagArray
+        public global::H3Lib.GameArray<uint>? styleOpeningTagArray
         {
             get
             {
                 nint __r = _m14.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<uint>.From(__r, global::H3Lib.GameItem.Value<uint>());
             }
         }
-        public nint styleClosingTagArray
+        public global::H3Lib.GameArray<uint>? styleClosingTagArray
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<uint>.From(__r, global::H3Lib.GameItem.Value<uint>());
             }
         }
         public void RefreshStyle()
@@ -10479,8 +10503,8 @@ namespace H3Game.TMPro
         public int m_HashCode { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
         public string m_OpeningDefinition { get => global::H3Lib.Il2Cpp.ToManaged(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public string m_ClosingDefinition { get => global::H3Lib.Il2Cpp.ToManaged(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
-        public nint m_OpeningTagArray { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint m_ClosingTagArray { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<uint>? m_OpeningTagArray { get => global::H3Lib.GameArray<uint>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f5.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<uint>? m_ClosingTagArray { get => global::H3Lib.GameArray<uint>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<uint>()); set => _f6.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of TMP_Style, for Hook.Install.</summary>
         public static class Methods
         {
@@ -10511,12 +10535,12 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_StyleList")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("m_StyleLookupDictionary")) : __f1;
-        public nint styles
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Style?>? styles
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.TMPro.TMP_Style?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Style.From));
             }
         }
         public void Reset()
@@ -10545,7 +10569,7 @@ namespace H3Game.TMPro
         {
             _m10.InvokeRaw(Ptr, null);
         }
-        public nint m_StyleList { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Style?>? m_StyleList { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Style?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Style.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public nint m_StyleLookupDictionary { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         /// <summary>The game methods of TMP_StyleSheet, for Hook.Install.</summary>
         public static new class Methods
@@ -11796,203 +11820,209 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppMethod __m410;
         static global::H3Lib.Il2CppMethod _m410 => __m410.IsNull ? (__m410 = M.Class.Method("PopulateTextBackingArray", "System.Text.StringBuilder", "System.Int32", "System.Int32")) : __m410;
         static global::H3Lib.Il2CppMethod __m412;
-        static global::H3Lib.Il2CppMethod _m412 => __m412.IsNull ? (__m412 = M.Class.Method("PopulateTextProcessingArray")) : __m412;
+        static global::H3Lib.Il2CppMethod _m412 => __m412.IsNull ? (__m412 = M.Class.Method("PopulateTextBackingArray", "System.Char[]", "System.Int32", "System.Int32")) : __m412;
         static global::H3Lib.Il2CppMethod __m414;
-        static global::H3Lib.Il2CppMethod _m414 => __m414.IsNull ? (__m414 = M.Class.Method("SetTextInternal", "System.String")) : __m414;
+        static global::H3Lib.Il2CppMethod _m414 => __m414.IsNull ? (__m414 = M.Class.Method("PopulateTextProcessingArray")) : __m414;
         static global::H3Lib.Il2CppMethod __m416;
-        static global::H3Lib.Il2CppMethod _m416 => __m416.IsNull ? (__m416 = M.Class.Method("SetText", "System.String")) : __m416;
+        static global::H3Lib.Il2CppMethod _m416 => __m416.IsNull ? (__m416 = M.Class.Method("SetTextInternal", "System.String")) : __m416;
         static global::H3Lib.Il2CppMethod __m418;
-        static global::H3Lib.Il2CppMethod _m418 => __m418.IsNull ? (__m418 = M.Class.Method("SetText", "System.String", "System.Boolean")) : __m418;
+        static global::H3Lib.Il2CppMethod _m418 => __m418.IsNull ? (__m418 = M.Class.Method("SetText", "System.String")) : __m418;
         static global::H3Lib.Il2CppMethod __m420;
-        static global::H3Lib.Il2CppMethod _m420 => __m420.IsNull ? (__m420 = M.Class.Method("SetText", "System.String", "System.Single")) : __m420;
+        static global::H3Lib.Il2CppMethod _m420 => __m420.IsNull ? (__m420 = M.Class.Method("SetText", "System.String", "System.Boolean")) : __m420;
         static global::H3Lib.Il2CppMethod __m422;
-        static global::H3Lib.Il2CppMethod _m422 => __m422.IsNull ? (__m422 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single")) : __m422;
+        static global::H3Lib.Il2CppMethod _m422 => __m422.IsNull ? (__m422 = M.Class.Method("SetText", "System.String", "System.Single")) : __m422;
         static global::H3Lib.Il2CppMethod __m424;
-        static global::H3Lib.Il2CppMethod _m424 => __m424.IsNull ? (__m424 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single")) : __m424;
+        static global::H3Lib.Il2CppMethod _m424 => __m424.IsNull ? (__m424 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single")) : __m424;
         static global::H3Lib.Il2CppMethod __m426;
-        static global::H3Lib.Il2CppMethod _m426 => __m426.IsNull ? (__m426 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single")) : __m426;
+        static global::H3Lib.Il2CppMethod _m426 => __m426.IsNull ? (__m426 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single")) : __m426;
         static global::H3Lib.Il2CppMethod __m428;
-        static global::H3Lib.Il2CppMethod _m428 => __m428.IsNull ? (__m428 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m428;
+        static global::H3Lib.Il2CppMethod _m428 => __m428.IsNull ? (__m428 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single")) : __m428;
         static global::H3Lib.Il2CppMethod __m430;
-        static global::H3Lib.Il2CppMethod _m430 => __m430.IsNull ? (__m430 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m430;
+        static global::H3Lib.Il2CppMethod _m430 => __m430.IsNull ? (__m430 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m430;
         static global::H3Lib.Il2CppMethod __m432;
-        static global::H3Lib.Il2CppMethod _m432 => __m432.IsNull ? (__m432 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m432;
+        static global::H3Lib.Il2CppMethod _m432 => __m432.IsNull ? (__m432 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m432;
         static global::H3Lib.Il2CppMethod __m434;
-        static global::H3Lib.Il2CppMethod _m434 => __m434.IsNull ? (__m434 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m434;
+        static global::H3Lib.Il2CppMethod _m434 => __m434.IsNull ? (__m434 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m434;
         static global::H3Lib.Il2CppMethod __m436;
-        static global::H3Lib.Il2CppMethod _m436 => __m436.IsNull ? (__m436 = M.Class.Method("SetText", "System.Text.StringBuilder")) : __m436;
+        static global::H3Lib.Il2CppMethod _m436 => __m436.IsNull ? (__m436 = M.Class.Method("SetText", "System.String", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m436;
         static global::H3Lib.Il2CppMethod __m438;
-        static global::H3Lib.Il2CppMethod _m438 => __m438.IsNull ? (__m438 = M.Class.Method("SetText", "System.Text.StringBuilder", "System.Int32", "System.Int32")) : __m438;
+        static global::H3Lib.Il2CppMethod _m438 => __m438.IsNull ? (__m438 = M.Class.Method("SetText", "System.Text.StringBuilder")) : __m438;
         static global::H3Lib.Il2CppMethod __m440;
-        static global::H3Lib.Il2CppMethod _m440 => __m440.IsNull ? (__m440 = M.Class.Method("SetCharArray", "System.Char[]")) : __m440;
+        static global::H3Lib.Il2CppMethod _m440 => __m440.IsNull ? (__m440 = M.Class.Method("SetText", "System.Text.StringBuilder", "System.Int32", "System.Int32")) : __m440;
         static global::H3Lib.Il2CppMethod __m442;
-        static global::H3Lib.Il2CppMethod _m442 => __m442.IsNull ? (__m442 = M.Class.Method("SetCharArray", "System.Char[]", "System.Int32", "System.Int32")) : __m442;
+        static global::H3Lib.Il2CppMethod _m442 => __m442.IsNull ? (__m442 = M.Class.Method("SetText", "System.Char[]")) : __m442;
         static global::H3Lib.Il2CppMethod __m444;
-        static global::H3Lib.Il2CppMethod _m444 => __m444.IsNull ? (__m444 = M.Class.Method("GetStyle", "System.Int32")) : __m444;
+        static global::H3Lib.Il2CppMethod _m444 => __m444.IsNull ? (__m444 = M.Class.Method("SetText", "System.Char[]", "System.Int32", "System.Int32")) : __m444;
         static global::H3Lib.Il2CppMethod __m446;
-        static global::H3Lib.Il2CppMethod _m446 => __m446.IsNull ? (__m446 = M.Class.Method("InsertOpeningTextStyle", "TMPro.TMP_Style", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m446;
+        static global::H3Lib.Il2CppMethod _m446 => __m446.IsNull ? (__m446 = M.Class.Method("SetCharArray", "System.Char[]")) : __m446;
         static global::H3Lib.Il2CppMethod __m448;
-        static global::H3Lib.Il2CppMethod _m448 => __m448.IsNull ? (__m448 = M.Class.Method("InsertClosingTextStyle", "TMPro.TMP_Style", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m448;
+        static global::H3Lib.Il2CppMethod _m448 => __m448.IsNull ? (__m448 = M.Class.Method("SetCharArray", "System.Char[]", "System.Int32", "System.Int32")) : __m448;
         static global::H3Lib.Il2CppMethod __m450;
-        static global::H3Lib.Il2CppMethod _m450 => __m450.IsNull ? (__m450 = M.Class.Method("InsertTextStyleInTextProcessingArray", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&", "System.UInt32[]")) : __m450;
+        static global::H3Lib.Il2CppMethod _m450 => __m450.IsNull ? (__m450 = M.Class.Method("GetStyle", "System.Int32")) : __m450;
         static global::H3Lib.Il2CppMethod __m452;
-        static global::H3Lib.Il2CppMethod _m452 => __m452.IsNull ? (__m452 = M.Class.Method("ReplaceOpeningStyleTag", "TMPro.TMP_Text.TextBackingContainer&", "System.Int32", "System.Int32&", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m452;
+        static global::H3Lib.Il2CppMethod _m452 => __m452.IsNull ? (__m452 = M.Class.Method("InsertOpeningTextStyle", "TMPro.TMP_Style", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m452;
         static global::H3Lib.Il2CppMethod __m454;
-        static global::H3Lib.Il2CppMethod _m454 => __m454.IsNull ? (__m454 = M.Class.Method("ReplaceOpeningStyleTag", "System.UInt32[]&", "System.Int32", "System.Int32&", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m454;
+        static global::H3Lib.Il2CppMethod _m454 => __m454.IsNull ? (__m454 = M.Class.Method("InsertClosingTextStyle", "TMPro.TMP_Style", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m454;
         static global::H3Lib.Il2CppMethod __m456;
-        static global::H3Lib.Il2CppMethod _m456 => __m456.IsNull ? (__m456 = M.Class.Method("ReplaceClosingStyleTag", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m456;
+        static global::H3Lib.Il2CppMethod _m456 => __m456.IsNull ? (__m456 = M.Class.Method("InsertTextStyleInTextProcessingArray", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&", "System.UInt32[]")) : __m456;
         static global::H3Lib.Il2CppMethod __m458;
-        static global::H3Lib.Il2CppMethod _m458 => __m458.IsNull ? (__m458 = M.Class.Method("InsertOpeningStyleTag", "TMPro.TMP_Style", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m458;
+        static global::H3Lib.Il2CppMethod _m458 => __m458.IsNull ? (__m458 = M.Class.Method("ReplaceOpeningStyleTag", "TMPro.TMP_Text.TextBackingContainer&", "System.Int32", "System.Int32&", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m458;
         static global::H3Lib.Il2CppMethod __m460;
-        static global::H3Lib.Il2CppMethod _m460 => __m460.IsNull ? (__m460 = M.Class.Method("InsertClosingStyleTag", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m460;
+        static global::H3Lib.Il2CppMethod _m460 => __m460.IsNull ? (__m460 = M.Class.Method("ReplaceOpeningStyleTag", "System.UInt32[]&", "System.Int32", "System.Int32&", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m460;
         static global::H3Lib.Il2CppMethod __m462;
-        static global::H3Lib.Il2CppMethod _m462 => __m462.IsNull ? (__m462 = M.Class.Method("GetMarkupTagHashCode", "System.UInt32[]", "System.Int32")) : __m462;
+        static global::H3Lib.Il2CppMethod _m462 => __m462.IsNull ? (__m462 = M.Class.Method("ReplaceClosingStyleTag", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m462;
         static global::H3Lib.Il2CppMethod __m464;
-        static global::H3Lib.Il2CppMethod _m464 => __m464.IsNull ? (__m464 = M.Class.Method("GetMarkupTagHashCode", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m464;
+        static global::H3Lib.Il2CppMethod _m464 => __m464.IsNull ? (__m464 = M.Class.Method("InsertOpeningStyleTag", "TMPro.TMP_Style", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m464;
         static global::H3Lib.Il2CppMethod __m466;
-        static global::H3Lib.Il2CppMethod _m466 => __m466.IsNull ? (__m466 = M.Class.Method("GetStyleHashCode", "System.UInt32[]&", "System.Int32", "System.Int32&")) : __m466;
+        static global::H3Lib.Il2CppMethod _m466 => __m466.IsNull ? (__m466 = M.Class.Method("InsertClosingStyleTag", "TMPro.TMP_Text.TextProcessingElement[]&", "System.Int32&")) : __m466;
         static global::H3Lib.Il2CppMethod __m468;
-        static global::H3Lib.Il2CppMethod _m468 => __m468.IsNull ? (__m468 = M.Class.Method("GetStyleHashCode", "TMPro.TMP_Text.TextBackingContainer&", "System.Int32", "System.Int32&")) : __m468;
+        static global::H3Lib.Il2CppMethod _m468 => __m468.IsNull ? (__m468 = M.Class.Method("GetMarkupTagHashCode", "System.UInt32[]", "System.Int32")) : __m468;
         static global::H3Lib.Il2CppMethod __m470;
-        static global::H3Lib.Il2CppMethod _m470 => __m470.IsNull ? (__m470 = M.Class.Method("AddFloatToInternalTextBackingArray", "System.Single", "System.Int32", "System.Int32", "System.Int32&")) : __m470;
+        static global::H3Lib.Il2CppMethod _m470 => __m470.IsNull ? (__m470 = M.Class.Method("GetMarkupTagHashCode", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m470;
         static global::H3Lib.Il2CppMethod __m472;
-        static global::H3Lib.Il2CppMethod _m472 => __m472.IsNull ? (__m472 = M.Class.Method("AddIntegerToInternalTextBackingArray", "System.Double", "System.Int32", "System.Int32&")) : __m472;
+        static global::H3Lib.Il2CppMethod _m472 => __m472.IsNull ? (__m472 = M.Class.Method("GetStyleHashCode", "System.UInt32[]&", "System.Int32", "System.Int32&")) : __m472;
         static global::H3Lib.Il2CppMethod __m474;
-        static global::H3Lib.Il2CppMethod _m474 => __m474.IsNull ? (__m474 = M.Class.Method("InternalTextBackingArrayToString")) : __m474;
+        static global::H3Lib.Il2CppMethod _m474 => __m474.IsNull ? (__m474 = M.Class.Method("GetStyleHashCode", "TMPro.TMP_Text.TextBackingContainer&", "System.Int32", "System.Int32&")) : __m474;
         static global::H3Lib.Il2CppMethod __m476;
-        static global::H3Lib.Il2CppMethod _m476 => __m476.IsNull ? (__m476 = M.Class.Method("SetArraySizes", "TMPro.TMP_Text.TextProcessingElement[]")) : __m476;
+        static global::H3Lib.Il2CppMethod _m476 => __m476.IsNull ? (__m476 = M.Class.Method("AddFloatToInternalTextBackingArray", "System.Single", "System.Int32", "System.Int32", "System.Int32&")) : __m476;
         static global::H3Lib.Il2CppMethod __m478;
-        static global::H3Lib.Il2CppMethod _m478 => __m478.IsNull ? (__m478 = M.Class.Method("GetPreferredValues")) : __m478;
+        static global::H3Lib.Il2CppMethod _m478 => __m478.IsNull ? (__m478 = M.Class.Method("AddIntegerToInternalTextBackingArray", "System.Double", "System.Int32", "System.Int32&")) : __m478;
         static global::H3Lib.Il2CppMethod __m480;
-        static global::H3Lib.Il2CppMethod _m480 => __m480.IsNull ? (__m480 = M.Class.Method("GetPreferredValues", "System.Single", "System.Single")) : __m480;
+        static global::H3Lib.Il2CppMethod _m480 => __m480.IsNull ? (__m480 = M.Class.Method("InternalTextBackingArrayToString")) : __m480;
         static global::H3Lib.Il2CppMethod __m482;
-        static global::H3Lib.Il2CppMethod _m482 => __m482.IsNull ? (__m482 = M.Class.Method("GetPreferredValues", "System.String")) : __m482;
+        static global::H3Lib.Il2CppMethod _m482 => __m482.IsNull ? (__m482 = M.Class.Method("SetArraySizes", "TMPro.TMP_Text.TextProcessingElement[]")) : __m482;
         static global::H3Lib.Il2CppMethod __m484;
-        static global::H3Lib.Il2CppMethod _m484 => __m484.IsNull ? (__m484 = M.Class.Method("GetPreferredValues", "System.String", "System.Single", "System.Single")) : __m484;
+        static global::H3Lib.Il2CppMethod _m484 => __m484.IsNull ? (__m484 = M.Class.Method("GetPreferredValues")) : __m484;
         static global::H3Lib.Il2CppMethod __m486;
-        static global::H3Lib.Il2CppMethod _m486 => __m486.IsNull ? (__m486 = M.Class.Method("GetPreferredWidth")) : __m486;
+        static global::H3Lib.Il2CppMethod _m486 => __m486.IsNull ? (__m486 = M.Class.Method("GetPreferredValues", "System.Single", "System.Single")) : __m486;
         static global::H3Lib.Il2CppMethod __m488;
-        static global::H3Lib.Il2CppMethod _m488 => __m488.IsNull ? (__m488 = M.Class.Method("GetPreferredWidth", "UnityEngine.Vector2")) : __m488;
+        static global::H3Lib.Il2CppMethod _m488 => __m488.IsNull ? (__m488 = M.Class.Method("GetPreferredValues", "System.String")) : __m488;
         static global::H3Lib.Il2CppMethod __m490;
-        static global::H3Lib.Il2CppMethod _m490 => __m490.IsNull ? (__m490 = M.Class.Method("GetPreferredWidth", "UnityEngine.Vector2", "TMPro.TextWrappingModes")) : __m490;
+        static global::H3Lib.Il2CppMethod _m490 => __m490.IsNull ? (__m490 = M.Class.Method("GetPreferredValues", "System.String", "System.Single", "System.Single")) : __m490;
         static global::H3Lib.Il2CppMethod __m492;
-        static global::H3Lib.Il2CppMethod _m492 => __m492.IsNull ? (__m492 = M.Class.Method("GetPreferredHeight")) : __m492;
+        static global::H3Lib.Il2CppMethod _m492 => __m492.IsNull ? (__m492 = M.Class.Method("GetPreferredWidth")) : __m492;
         static global::H3Lib.Il2CppMethod __m494;
-        static global::H3Lib.Il2CppMethod _m494 => __m494.IsNull ? (__m494 = M.Class.Method("GetPreferredHeight", "UnityEngine.Vector2")) : __m494;
+        static global::H3Lib.Il2CppMethod _m494 => __m494.IsNull ? (__m494 = M.Class.Method("GetPreferredWidth", "UnityEngine.Vector2")) : __m494;
         static global::H3Lib.Il2CppMethod __m496;
-        static global::H3Lib.Il2CppMethod _m496 => __m496.IsNull ? (__m496 = M.Class.Method("GetRenderedValues")) : __m496;
+        static global::H3Lib.Il2CppMethod _m496 => __m496.IsNull ? (__m496 = M.Class.Method("GetPreferredWidth", "UnityEngine.Vector2", "TMPro.TextWrappingModes")) : __m496;
         static global::H3Lib.Il2CppMethod __m498;
-        static global::H3Lib.Il2CppMethod _m498 => __m498.IsNull ? (__m498 = M.Class.Method("GetRenderedValues", "System.Boolean")) : __m498;
+        static global::H3Lib.Il2CppMethod _m498 => __m498.IsNull ? (__m498 = M.Class.Method("GetPreferredHeight")) : __m498;
         static global::H3Lib.Il2CppMethod __m500;
-        static global::H3Lib.Il2CppMethod _m500 => __m500.IsNull ? (__m500 = M.Class.Method("GetRenderedWidth")) : __m500;
+        static global::H3Lib.Il2CppMethod _m500 => __m500.IsNull ? (__m500 = M.Class.Method("GetPreferredHeight", "UnityEngine.Vector2")) : __m500;
         static global::H3Lib.Il2CppMethod __m502;
-        static global::H3Lib.Il2CppMethod _m502 => __m502.IsNull ? (__m502 = M.Class.Method("GetRenderedWidth", "System.Boolean")) : __m502;
+        static global::H3Lib.Il2CppMethod _m502 => __m502.IsNull ? (__m502 = M.Class.Method("GetRenderedValues")) : __m502;
         static global::H3Lib.Il2CppMethod __m504;
-        static global::H3Lib.Il2CppMethod _m504 => __m504.IsNull ? (__m504 = M.Class.Method("GetRenderedHeight")) : __m504;
+        static global::H3Lib.Il2CppMethod _m504 => __m504.IsNull ? (__m504 = M.Class.Method("GetRenderedValues", "System.Boolean")) : __m504;
         static global::H3Lib.Il2CppMethod __m506;
-        static global::H3Lib.Il2CppMethod _m506 => __m506.IsNull ? (__m506 = M.Class.Method("GetRenderedHeight", "System.Boolean")) : __m506;
+        static global::H3Lib.Il2CppMethod _m506 => __m506.IsNull ? (__m506 = M.Class.Method("GetRenderedWidth")) : __m506;
         static global::H3Lib.Il2CppMethod __m508;
-        static global::H3Lib.Il2CppMethod _m508 => __m508.IsNull ? (__m508 = M.Class.Method("CalculatePreferredValues", "System.Single&", "UnityEngine.Vector2", "System.Boolean", "TMPro.TextWrappingModes")) : __m508;
+        static global::H3Lib.Il2CppMethod _m508 => __m508.IsNull ? (__m508 = M.Class.Method("GetRenderedWidth", "System.Boolean")) : __m508;
         static global::H3Lib.Il2CppMethod __m510;
-        static global::H3Lib.Il2CppMethod _m510 => __m510.IsNull ? (__m510 = M.Class.Method("GetCompoundBounds")) : __m510;
+        static global::H3Lib.Il2CppMethod _m510 => __m510.IsNull ? (__m510 = M.Class.Method("GetRenderedHeight")) : __m510;
         static global::H3Lib.Il2CppMethod __m512;
-        static global::H3Lib.Il2CppMethod _m512 => __m512.IsNull ? (__m512 = M.Class.Method("GetCanvasSpaceClippingRect")) : __m512;
+        static global::H3Lib.Il2CppMethod _m512 => __m512.IsNull ? (__m512 = M.Class.Method("GetRenderedHeight", "System.Boolean")) : __m512;
         static global::H3Lib.Il2CppMethod __m514;
-        static global::H3Lib.Il2CppMethod _m514 => __m514.IsNull ? (__m514 = M.Class.Method("GetTextBounds")) : __m514;
+        static global::H3Lib.Il2CppMethod _m514 => __m514.IsNull ? (__m514 = M.Class.Method("CalculatePreferredValues", "System.Single&", "UnityEngine.Vector2", "System.Boolean", "TMPro.TextWrappingModes")) : __m514;
         static global::H3Lib.Il2CppMethod __m516;
-        static global::H3Lib.Il2CppMethod _m516 => __m516.IsNull ? (__m516 = M.Class.Method("GetTextBounds", "System.Boolean")) : __m516;
+        static global::H3Lib.Il2CppMethod _m516 => __m516.IsNull ? (__m516 = M.Class.Method("GetCompoundBounds")) : __m516;
         static global::H3Lib.Il2CppMethod __m518;
-        static global::H3Lib.Il2CppMethod _m518 => __m518.IsNull ? (__m518 = M.Class.Method("AdjustLineOffset", "System.Int32", "System.Int32", "System.Single")) : __m518;
+        static global::H3Lib.Il2CppMethod _m518 => __m518.IsNull ? (__m518 = M.Class.Method("GetCanvasSpaceClippingRect")) : __m518;
         static global::H3Lib.Il2CppMethod __m520;
-        static global::H3Lib.Il2CppMethod _m520 => __m520.IsNull ? (__m520 = M.Class.Method("ResizeLineExtents", "System.Int32")) : __m520;
+        static global::H3Lib.Il2CppMethod _m520 => __m520.IsNull ? (__m520 = M.Class.Method("GetTextBounds")) : __m520;
         static global::H3Lib.Il2CppMethod __m522;
-        static global::H3Lib.Il2CppMethod _m522 => __m522.IsNull ? (__m522 = M.Class.Method("GetTextInfo", "System.String")) : __m522;
+        static global::H3Lib.Il2CppMethod _m522 => __m522.IsNull ? (__m522 = M.Class.Method("GetTextBounds", "System.Boolean")) : __m522;
         static global::H3Lib.Il2CppMethod __m524;
-        static global::H3Lib.Il2CppMethod _m524 => __m524.IsNull ? (__m524 = M.Class.Method("ComputeMarginSize")) : __m524;
+        static global::H3Lib.Il2CppMethod _m524 => __m524.IsNull ? (__m524 = M.Class.Method("AdjustLineOffset", "System.Int32", "System.Int32", "System.Single")) : __m524;
         static global::H3Lib.Il2CppMethod __m526;
-        static global::H3Lib.Il2CppMethod _m526 => __m526.IsNull ? (__m526 = M.Class.Method("InsertNewLine", "System.Int32", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Boolean&", "System.Single&")) : __m526;
+        static global::H3Lib.Il2CppMethod _m526 => __m526.IsNull ? (__m526 = M.Class.Method("ResizeLineExtents", "System.Int32")) : __m526;
         static global::H3Lib.Il2CppMethod __m528;
-        static global::H3Lib.Il2CppMethod _m528 => __m528.IsNull ? (__m528 = M.Class.Method("SaveWordWrappingState", "TMPro.WordWrapState&", "System.Int32", "System.Int32")) : __m528;
+        static global::H3Lib.Il2CppMethod _m528 => __m528.IsNull ? (__m528 = M.Class.Method("GetTextInfo", "System.String")) : __m528;
         static global::H3Lib.Il2CppMethod __m530;
-        static global::H3Lib.Il2CppMethod _m530 => __m530.IsNull ? (__m530 = M.Class.Method("RestoreWordWrappingState", "TMPro.WordWrapState&")) : __m530;
+        static global::H3Lib.Il2CppMethod _m530 => __m530.IsNull ? (__m530 = M.Class.Method("ComputeMarginSize")) : __m530;
         static global::H3Lib.Il2CppMethod __m532;
-        static global::H3Lib.Il2CppMethod _m532 => __m532.IsNull ? (__m532 = M.Class.Method("SaveGlyphVertexInfo", "System.Single", "System.Single", "UnityEngine.Color32")) : __m532;
+        static global::H3Lib.Il2CppMethod _m532 => __m532.IsNull ? (__m532 = M.Class.Method("InsertNewLine", "System.Int32", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Boolean&", "System.Single&")) : __m532;
         static global::H3Lib.Il2CppMethod __m534;
-        static global::H3Lib.Il2CppMethod _m534 => __m534.IsNull ? (__m534 = M.Class.Method("SaveSpriteVertexInfo", "UnityEngine.Color32")) : __m534;
+        static global::H3Lib.Il2CppMethod _m534 => __m534.IsNull ? (__m534 = M.Class.Method("SaveWordWrappingState", "TMPro.WordWrapState&", "System.Int32", "System.Int32")) : __m534;
         static global::H3Lib.Il2CppMethod __m536;
-        static global::H3Lib.Il2CppMethod _m536 => __m536.IsNull ? (__m536 = M.Class.Method("FillCharacterVertexBuffers", "System.Int32")) : __m536;
+        static global::H3Lib.Il2CppMethod _m536 => __m536.IsNull ? (__m536 = M.Class.Method("RestoreWordWrappingState", "TMPro.WordWrapState&")) : __m536;
         static global::H3Lib.Il2CppMethod __m538;
-        static global::H3Lib.Il2CppMethod _m538 => __m538.IsNull ? (__m538 = M.Class.Method("FillCharacterVertexBuffers", "System.Int32", "System.Boolean")) : __m538;
+        static global::H3Lib.Il2CppMethod _m538 => __m538.IsNull ? (__m538 = M.Class.Method("SaveGlyphVertexInfo", "System.Single", "System.Single", "UnityEngine.Color32")) : __m538;
         static global::H3Lib.Il2CppMethod __m540;
-        static global::H3Lib.Il2CppMethod _m540 => __m540.IsNull ? (__m540 = M.Class.Method("FillSpriteVertexBuffers", "System.Int32")) : __m540;
+        static global::H3Lib.Il2CppMethod _m540 => __m540.IsNull ? (__m540 = M.Class.Method("SaveSpriteVertexInfo", "UnityEngine.Color32")) : __m540;
         static global::H3Lib.Il2CppMethod __m542;
-        static global::H3Lib.Il2CppMethod _m542 => __m542.IsNull ? (__m542 = M.Class.Method("DrawUnderlineMesh", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Int32&", "System.Single", "System.Single", "System.Single", "System.Single", "UnityEngine.Color32")) : __m542;
+        static global::H3Lib.Il2CppMethod _m542 => __m542.IsNull ? (__m542 = M.Class.Method("FillCharacterVertexBuffers", "System.Int32")) : __m542;
         static global::H3Lib.Il2CppMethod __m544;
-        static global::H3Lib.Il2CppMethod _m544 => __m544.IsNull ? (__m544 = M.Class.Method("DrawTextHighlight", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Int32&", "UnityEngine.Color32")) : __m544;
+        static global::H3Lib.Il2CppMethod _m544 => __m544.IsNull ? (__m544 = M.Class.Method("FillCharacterVertexBuffers", "System.Int32", "System.Boolean")) : __m544;
         static global::H3Lib.Il2CppMethod __m546;
-        static global::H3Lib.Il2CppMethod _m546 => __m546.IsNull ? (__m546 = M.Class.Method("LoadDefaultSettings")) : __m546;
+        static global::H3Lib.Il2CppMethod _m546 => __m546.IsNull ? (__m546 = M.Class.Method("FillSpriteVertexBuffers", "System.Int32")) : __m546;
         static global::H3Lib.Il2CppMethod __m548;
-        static global::H3Lib.Il2CppMethod _m548 => __m548.IsNull ? (__m548 = M.Class.Method("GetSpecialCharacters", "TMPro.TMP_FontAsset")) : __m548;
+        static global::H3Lib.Il2CppMethod _m548 => __m548.IsNull ? (__m548 = M.Class.Method("DrawUnderlineMesh", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Int32&", "System.Single", "System.Single", "System.Single", "System.Single", "UnityEngine.Color32")) : __m548;
         static global::H3Lib.Il2CppMethod __m550;
-        static global::H3Lib.Il2CppMethod _m550 => __m550.IsNull ? (__m550 = M.Class.Method("GetEllipsisSpecialCharacter", "TMPro.TMP_FontAsset")) : __m550;
+        static global::H3Lib.Il2CppMethod _m550 => __m550.IsNull ? (__m550 = M.Class.Method("DrawTextHighlight", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Int32&", "UnityEngine.Color32")) : __m550;
         static global::H3Lib.Il2CppMethod __m552;
-        static global::H3Lib.Il2CppMethod _m552 => __m552.IsNull ? (__m552 = M.Class.Method("GetUnderlineSpecialCharacter", "TMPro.TMP_FontAsset")) : __m552;
+        static global::H3Lib.Il2CppMethod _m552 => __m552.IsNull ? (__m552 = M.Class.Method("LoadDefaultSettings")) : __m552;
         static global::H3Lib.Il2CppMethod __m554;
-        static global::H3Lib.Il2CppMethod _m554 => __m554.IsNull ? (__m554 = M.Class.Method("ReplaceTagWithCharacter", "System.Int32[]", "System.Int32", "System.Int32", "System.Char")) : __m554;
+        static global::H3Lib.Il2CppMethod _m554 => __m554.IsNull ? (__m554 = M.Class.Method("GetSpecialCharacters", "TMPro.TMP_FontAsset")) : __m554;
         static global::H3Lib.Il2CppMethod __m556;
-        static global::H3Lib.Il2CppMethod _m556 => __m556.IsNull ? (__m556 = M.Class.Method("GetFontAssetForWeight", "System.Int32")) : __m556;
+        static global::H3Lib.Il2CppMethod _m556 => __m556.IsNull ? (__m556 = M.Class.Method("GetEllipsisSpecialCharacter", "TMPro.TMP_FontAsset")) : __m556;
         static global::H3Lib.Il2CppMethod __m558;
-        static global::H3Lib.Il2CppMethod _m558 => __m558.IsNull ? (__m558 = M.Class.Method("GetTextElement", "System.UInt32", "TMPro.TMP_FontAsset", "TMPro.FontStyles", "TMPro.FontWeight", "System.Boolean&")) : __m558;
+        static global::H3Lib.Il2CppMethod _m558 => __m558.IsNull ? (__m558 = M.Class.Method("GetUnderlineSpecialCharacter", "TMPro.TMP_FontAsset")) : __m558;
         static global::H3Lib.Il2CppMethod __m560;
-        static global::H3Lib.Il2CppMethod _m560 => __m560.IsNull ? (__m560 = M.Class.Method("SetActiveSubMeshes", "System.Boolean")) : __m560;
+        static global::H3Lib.Il2CppMethod _m560 => __m560.IsNull ? (__m560 = M.Class.Method("ReplaceTagWithCharacter", "System.Int32[]", "System.Int32", "System.Int32", "System.Char")) : __m560;
         static global::H3Lib.Il2CppMethod __m562;
-        static global::H3Lib.Il2CppMethod _m562 => __m562.IsNull ? (__m562 = M.Class.Method("DestroySubMeshObjects")) : __m562;
+        static global::H3Lib.Il2CppMethod _m562 => __m562.IsNull ? (__m562 = M.Class.Method("GetFontAssetForWeight", "System.Int32")) : __m562;
         static global::H3Lib.Il2CppMethod __m564;
-        static global::H3Lib.Il2CppMethod _m564 => __m564.IsNull ? (__m564 = M.Class.Method("ClearMesh")) : __m564;
+        static global::H3Lib.Il2CppMethod _m564 => __m564.IsNull ? (__m564 = M.Class.Method("GetTextElement", "System.UInt32", "TMPro.TMP_FontAsset", "TMPro.FontStyles", "TMPro.FontWeight", "System.Boolean&")) : __m564;
         static global::H3Lib.Il2CppMethod __m566;
-        static global::H3Lib.Il2CppMethod _m566 => __m566.IsNull ? (__m566 = M.Class.Method("ClearMesh", "System.Boolean")) : __m566;
+        static global::H3Lib.Il2CppMethod _m566 => __m566.IsNull ? (__m566 = M.Class.Method("SetActiveSubMeshes", "System.Boolean")) : __m566;
         static global::H3Lib.Il2CppMethod __m568;
-        static global::H3Lib.Il2CppMethod _m568 => __m568.IsNull ? (__m568 = M.Class.Method("GetParsedText")) : __m568;
+        static global::H3Lib.Il2CppMethod _m568 => __m568.IsNull ? (__m568 = M.Class.Method("DestroySubMeshObjects")) : __m568;
         static global::H3Lib.Il2CppMethod __m570;
-        static global::H3Lib.Il2CppMethod _m570 => __m570.IsNull ? (__m570 = M.Class.Method("IsSelfOrLinkedAncestor", "TMPro.TMP_Text")) : __m570;
+        static global::H3Lib.Il2CppMethod _m570 => __m570.IsNull ? (__m570 = M.Class.Method("ClearMesh")) : __m570;
         static global::H3Lib.Il2CppMethod __m572;
-        static global::H3Lib.Il2CppMethod _m572 => __m572.IsNull ? (__m572 = M.Class.Method("ReleaseLinkedTextComponent", "TMPro.TMP_Text")) : __m572;
+        static global::H3Lib.Il2CppMethod _m572 => __m572.IsNull ? (__m572 = M.Class.Method("ClearMesh", "System.Boolean")) : __m572;
         static global::H3Lib.Il2CppMethod __m574;
-        static global::H3Lib.Il2CppMethod _m574 => __m574.IsNull ? (__m574 = M.Class.Method("DoMissingGlyphCallback", "System.Int32", "System.Int32", "TMPro.TMP_FontAsset")) : __m574;
+        static global::H3Lib.Il2CppMethod _m574 => __m574.IsNull ? (__m574 = M.Class.Method("GetParsedText")) : __m574;
         static global::H3Lib.Il2CppMethod __m576;
-        static global::H3Lib.Il2CppMethod _m576 => __m576.IsNull ? (__m576 = M.Class.Method("PackUV", "System.Single", "System.Single", "System.Single")) : __m576;
+        static global::H3Lib.Il2CppMethod _m576 => __m576.IsNull ? (__m576 = M.Class.Method("IsSelfOrLinkedAncestor", "TMPro.TMP_Text")) : __m576;
         static global::H3Lib.Il2CppMethod __m578;
-        static global::H3Lib.Il2CppMethod _m578 => __m578.IsNull ? (__m578 = M.Class.Method("PackUV", "System.Single", "System.Single")) : __m578;
+        static global::H3Lib.Il2CppMethod _m578 => __m578.IsNull ? (__m578 = M.Class.Method("ReleaseLinkedTextComponent", "TMPro.TMP_Text")) : __m578;
         static global::H3Lib.Il2CppMethod __m580;
-        static global::H3Lib.Il2CppMethod _m580 => __m580.IsNull ? (__m580 = M.Class.Method("InternalUpdate")) : __m580;
+        static global::H3Lib.Il2CppMethod _m580 => __m580.IsNull ? (__m580 = M.Class.Method("DoMissingGlyphCallback", "System.Int32", "System.Int32", "TMPro.TMP_FontAsset")) : __m580;
         static global::H3Lib.Il2CppMethod __m582;
-        static global::H3Lib.Il2CppMethod _m582 => __m582.IsNull ? (__m582 = M.Class.Method("HexToInt", "System.Char")) : __m582;
+        static global::H3Lib.Il2CppMethod _m582 => __m582.IsNull ? (__m582 = M.Class.Method("PackUV", "System.Single", "System.Single", "System.Single")) : __m582;
         static global::H3Lib.Il2CppMethod __m584;
-        static global::H3Lib.Il2CppMethod _m584 => __m584.IsNull ? (__m584 = M.Class.Method("IsValidUTF16", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m584;
+        static global::H3Lib.Il2CppMethod _m584 => __m584.IsNull ? (__m584 = M.Class.Method("PackUV", "System.Single", "System.Single")) : __m584;
         static global::H3Lib.Il2CppMethod __m586;
-        static global::H3Lib.Il2CppMethod _m586 => __m586.IsNull ? (__m586 = M.Class.Method("GetUTF16", "System.UInt32[]", "System.Int32")) : __m586;
+        static global::H3Lib.Il2CppMethod _m586 => __m586.IsNull ? (__m586 = M.Class.Method("InternalUpdate")) : __m586;
         static global::H3Lib.Il2CppMethod __m588;
-        static global::H3Lib.Il2CppMethod _m588 => __m588.IsNull ? (__m588 = M.Class.Method("GetUTF16", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m588;
+        static global::H3Lib.Il2CppMethod _m588 => __m588.IsNull ? (__m588 = M.Class.Method("HexToInt", "System.Char")) : __m588;
         static global::H3Lib.Il2CppMethod __m590;
-        static global::H3Lib.Il2CppMethod _m590 => __m590.IsNull ? (__m590 = M.Class.Method("IsValidUTF32", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m590;
+        static global::H3Lib.Il2CppMethod _m590 => __m590.IsNull ? (__m590 = M.Class.Method("IsValidUTF16", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m590;
         static global::H3Lib.Il2CppMethod __m592;
-        static global::H3Lib.Il2CppMethod _m592 => __m592.IsNull ? (__m592 = M.Class.Method("GetUTF32", "System.UInt32[]", "System.Int32")) : __m592;
+        static global::H3Lib.Il2CppMethod _m592 => __m592.IsNull ? (__m592 = M.Class.Method("GetUTF16", "System.UInt32[]", "System.Int32")) : __m592;
         static global::H3Lib.Il2CppMethod __m594;
-        static global::H3Lib.Il2CppMethod _m594 => __m594.IsNull ? (__m594 = M.Class.Method("GetUTF32", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m594;
+        static global::H3Lib.Il2CppMethod _m594 => __m594.IsNull ? (__m594 = M.Class.Method("GetUTF16", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m594;
         static global::H3Lib.Il2CppMethod __m596;
-        static global::H3Lib.Il2CppMethod _m596 => __m596.IsNull ? (__m596 = M.Class.Method("HexCharsToColor", "System.Char[]", "System.Int32")) : __m596;
+        static global::H3Lib.Il2CppMethod _m596 => __m596.IsNull ? (__m596 = M.Class.Method("IsValidUTF32", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m596;
         static global::H3Lib.Il2CppMethod __m598;
-        static global::H3Lib.Il2CppMethod _m598 => __m598.IsNull ? (__m598 = M.Class.Method("HexCharsToColor", "System.Char[]", "System.Int32", "System.Int32")) : __m598;
+        static global::H3Lib.Il2CppMethod _m598 => __m598.IsNull ? (__m598 = M.Class.Method("GetUTF32", "System.UInt32[]", "System.Int32")) : __m598;
         static global::H3Lib.Il2CppMethod __m600;
-        static global::H3Lib.Il2CppMethod _m600 => __m600.IsNull ? (__m600 = M.Class.Method("GetAttributeParameters", "System.Char[]", "System.Int32", "System.Int32", "System.Single[]&")) : __m600;
+        static global::H3Lib.Il2CppMethod _m600 => __m600.IsNull ? (__m600 = M.Class.Method("GetUTF32", "TMPro.TMP_Text.TextBackingContainer", "System.Int32")) : __m600;
         static global::H3Lib.Il2CppMethod __m602;
-        static global::H3Lib.Il2CppMethod _m602 => __m602.IsNull ? (__m602 = M.Class.Method("ConvertToFloat", "System.Char[]", "System.Int32", "System.Int32")) : __m602;
+        static global::H3Lib.Il2CppMethod _m602 => __m602.IsNull ? (__m602 = M.Class.Method("HexCharsToColor", "System.Char[]", "System.Int32")) : __m602;
         static global::H3Lib.Il2CppMethod __m604;
-        static global::H3Lib.Il2CppMethod _m604 => __m604.IsNull ? (__m604 = M.Class.Method("ConvertToFloat", "System.Char[]", "System.Int32", "System.Int32", "System.Int32&")) : __m604;
+        static global::H3Lib.Il2CppMethod _m604 => __m604.IsNull ? (__m604 = M.Class.Method("HexCharsToColor", "System.Char[]", "System.Int32", "System.Int32")) : __m604;
         static global::H3Lib.Il2CppMethod __m606;
-        static global::H3Lib.Il2CppMethod _m606 => __m606.IsNull ? (__m606 = M.Class.Method("ClearMarkupTagAttributes")) : __m606;
+        static global::H3Lib.Il2CppMethod _m606 => __m606.IsNull ? (__m606 = M.Class.Method("GetAttributeParameters", "System.Char[]", "System.Int32", "System.Int32", "System.Single[]&")) : __m606;
         static global::H3Lib.Il2CppMethod __m608;
-        static global::H3Lib.Il2CppMethod _m608 => __m608.IsNull ? (__m608 = M.Class.Method("ValidateHtmlTag", "TMPro.TMP_Text.TextProcessingElement[]", "System.Int32", "System.Int32&")) : __m608;
+        static global::H3Lib.Il2CppMethod _m608 => __m608.IsNull ? (__m608 = M.Class.Method("ConvertToFloat", "System.Char[]", "System.Int32", "System.Int32")) : __m608;
+        static global::H3Lib.Il2CppMethod __m610;
+        static global::H3Lib.Il2CppMethod _m610 => __m610.IsNull ? (__m610 = M.Class.Method("ConvertToFloat", "System.Char[]", "System.Int32", "System.Int32", "System.Int32&")) : __m610;
+        static global::H3Lib.Il2CppMethod __m612;
+        static global::H3Lib.Il2CppMethod _m612 => __m612.IsNull ? (__m612 = M.Class.Method("ClearMarkupTagAttributes")) : __m612;
+        static global::H3Lib.Il2CppMethod __m614;
+        static global::H3Lib.Il2CppMethod _m614 => __m614.IsNull ? (__m614 = M.Class.Method("ValidateHtmlTag", "TMPro.TMP_Text.TextProcessingElement[]", "System.Int32", "System.Int32&")) : __m614;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_text")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -12511,17 +12541,17 @@ namespace H3Game.TMPro
                 _m18.ForObject(Ptr).InvokeRaw(Ptr, __a);
             }
         }
-        public nint fontSharedMaterials
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? fontSharedMaterials
         {
             get
             {
                 nint __r = _m20.ForObject(Ptr).InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m22.ForObject(Ptr).InvokeRaw(Ptr, __a);
             }
         }
@@ -12539,17 +12569,17 @@ namespace H3Game.TMPro
                 _m26.InvokeRaw(Ptr, __a);
             }
         }
-        public nint fontMaterials
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? fontMaterials
         {
             get
             {
                 nint __r = _m28.ForObject(Ptr).InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m30.ForObject(Ptr).InvokeRaw(Ptr, __a);
             }
         }
@@ -13083,17 +13113,17 @@ namespace H3Game.TMPro
                 _m180.InvokeRaw(Ptr, __a);
             }
         }
-        public nint fontFeatures
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>? fontFeatures
         {
             get
             {
                 nint __r = _m182.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m184.InvokeRaw(Ptr, __a);
             }
         }
@@ -13684,23 +13714,23 @@ namespace H3Game.TMPro
             __a[0] = (nint)mat;
             _m350.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public nint GetSharedMaterials()
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? GetSharedMaterials()
         {
             nint __r = _m352.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From));
         }
-        public void SetSharedMaterials(nint materials)
+        public void SetSharedMaterials(global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? materials)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = materials;
+            __a[0] = (nint)materials;
             _m354.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public nint GetMaterials(nint mats)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? GetMaterials(global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? mats)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = mats;
+            __a[0] = (nint)mats;
             nint __r = _m356.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From));
         }
         public global::H3Game.UnityEngine.Material? CreateMaterialInstance(global::H3Game.UnityEngine.Material? source)
         {
@@ -13721,10 +13751,10 @@ namespace H3Game.TMPro
             __a[0] = (nint)(&order);
             _m362.InvokeRaw(Ptr, __a);
         }
-        public void SetTextSortingOrder(nint order)
+        public void SetTextSortingOrder(global::H3Lib.GameArray<int>? order)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = order;
+            __a[0] = (nint)order;
             _m364.InvokeRaw(Ptr, __a);
         }
         public void SetFaceColor(global::H3Lib.Unity.Color32 color)
@@ -13769,10 +13799,10 @@ namespace H3Game.TMPro
             nint __r = _m380.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint GetTextContainerLocalCorners()
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? GetTextContainerLocalCorners()
         {
             nint __r = _m382.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
         }
         public void ForceMeshUpdate(bool ignoreActiveState, bool forceTextReparsing)
         {
@@ -13798,10 +13828,10 @@ namespace H3Game.TMPro
         {
             _m390.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public void SetVertices(nint vertices)
+        public void SetVertices(global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? vertices)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = vertices;
+            __a[0] = (nint)vertices;
             _m392.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void UpdateMeshPadding()
@@ -13868,35 +13898,43 @@ namespace H3Game.TMPro
             __a[2] = (nint)(&length);
             _m410.InvokeRaw(Ptr, __a);
         }
+        public void PopulateTextBackingArray(global::H3Lib.GameArray<char>? sourceText, int start, int length)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)sourceText;
+            __a[1] = (nint)(&start);
+            __a[2] = (nint)(&length);
+            _m412.InvokeRaw(Ptr, __a);
+        }
         public void PopulateTextProcessingArray()
         {
-            _m412.InvokeRaw(Ptr, null);
+            _m414.InvokeRaw(Ptr, null);
         }
         public void SetTextInternal(string sourceText)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = sourceText == null ? 0 : global::H3Lib.Il2Cpp.String(sourceText);
-            _m414.InvokeRaw(Ptr, __a);
+            _m416.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = sourceText == null ? 0 : global::H3Lib.Il2Cpp.String(sourceText);
-            _m416.InvokeRaw(Ptr, __a);
+            _m418.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText, bool syncTextInputBox)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = sourceText == null ? 0 : global::H3Lib.Il2Cpp.String(sourceText);
             __a[1] = (nint)(&syncTextInputBox);
-            _m418.InvokeRaw(Ptr, __a);
+            _m420.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText, float arg0)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = sourceText == null ? 0 : global::H3Lib.Il2Cpp.String(sourceText);
             __a[1] = (nint)(&arg0);
-            _m420.InvokeRaw(Ptr, __a);
+            _m422.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText, float arg0, float arg1)
         {
@@ -13904,7 +13942,7 @@ namespace H3Game.TMPro
             __a[0] = sourceText == null ? 0 : global::H3Lib.Il2Cpp.String(sourceText);
             __a[1] = (nint)(&arg0);
             __a[2] = (nint)(&arg1);
-            _m422.InvokeRaw(Ptr, __a);
+            _m424.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText, float arg0, float arg1, float arg2)
         {
@@ -13913,7 +13951,7 @@ namespace H3Game.TMPro
             __a[1] = (nint)(&arg0);
             __a[2] = (nint)(&arg1);
             __a[3] = (nint)(&arg2);
-            _m424.InvokeRaw(Ptr, __a);
+            _m426.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText, float arg0, float arg1, float arg2, float arg3)
         {
@@ -13923,7 +13961,7 @@ namespace H3Game.TMPro
             __a[2] = (nint)(&arg1);
             __a[3] = (nint)(&arg2);
             __a[4] = (nint)(&arg3);
-            _m426.InvokeRaw(Ptr, __a);
+            _m428.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText, float arg0, float arg1, float arg2, float arg3, float arg4)
         {
@@ -13934,7 +13972,7 @@ namespace H3Game.TMPro
             __a[3] = (nint)(&arg2);
             __a[4] = (nint)(&arg3);
             __a[5] = (nint)(&arg4);
-            _m428.InvokeRaw(Ptr, __a);
+            _m430.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText, float arg0, float arg1, float arg2, float arg3, float arg4, float arg5)
         {
@@ -13946,7 +13984,7 @@ namespace H3Game.TMPro
             __a[4] = (nint)(&arg3);
             __a[5] = (nint)(&arg4);
             __a[6] = (nint)(&arg5);
-            _m430.InvokeRaw(Ptr, __a);
+            _m432.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText, float arg0, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6)
         {
@@ -13959,7 +13997,7 @@ namespace H3Game.TMPro
             __a[5] = (nint)(&arg4);
             __a[6] = (nint)(&arg5);
             __a[7] = (nint)(&arg6);
-            _m432.InvokeRaw(Ptr, __a);
+            _m434.InvokeRaw(Ptr, __a);
         }
         public void SetText(string sourceText, float arg0, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7)
         {
@@ -13973,13 +14011,13 @@ namespace H3Game.TMPro
             __a[6] = (nint)(&arg5);
             __a[7] = (nint)(&arg6);
             __a[8] = (nint)(&arg7);
-            _m434.InvokeRaw(Ptr, __a);
+            _m436.InvokeRaw(Ptr, __a);
         }
         public void SetText(nint sourceText)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = sourceText;
-            _m436.InvokeRaw(Ptr, __a);
+            _m438.InvokeRaw(Ptr, __a);
         }
         public void SetText(nint sourceText, int start, int length)
         {
@@ -13987,139 +14025,162 @@ namespace H3Game.TMPro
             __a[0] = sourceText;
             __a[1] = (nint)(&start);
             __a[2] = (nint)(&length);
-            _m438.InvokeRaw(Ptr, __a);
-        }
-        public void SetCharArray(nint sourceText)
-        {
-            nint* __a = stackalloc nint[1];
-            __a[0] = sourceText;
             _m440.InvokeRaw(Ptr, __a);
         }
-        public void SetCharArray(nint sourceText, int start, int length)
+        public void SetText(global::H3Lib.GameArray<char>? sourceText)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)sourceText;
+            _m442.InvokeRaw(Ptr, __a);
+        }
+        public void SetText(global::H3Lib.GameArray<char>? sourceText, int start, int length)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = sourceText;
+            __a[0] = (nint)sourceText;
             __a[1] = (nint)(&start);
             __a[2] = (nint)(&length);
-            _m442.InvokeRaw(Ptr, __a);
+            _m444.InvokeRaw(Ptr, __a);
+        }
+        public void SetCharArray(global::H3Lib.GameArray<char>? sourceText)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)sourceText;
+            _m446.InvokeRaw(Ptr, __a);
+        }
+        public void SetCharArray(global::H3Lib.GameArray<char>? sourceText, int start, int length)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)sourceText;
+            __a[1] = (nint)(&start);
+            __a[2] = (nint)(&length);
+            _m448.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.TMPro.TMP_Style? GetStyle(int hashCode)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&hashCode);
-            nint __r = _m444.InvokeRaw(Ptr, __a);
+            nint __r = _m450.InvokeRaw(Ptr, __a);
             return global::H3Game.TMPro.TMP_Style.From(__r);
         }
-        public void InsertOpeningTextStyle(global::H3Game.TMPro.TMP_Style? style, ref nint charBuffer, ref int writeIndex)
+        public void InsertOpeningTextStyle(global::H3Game.TMPro.TMP_Style? style, ref global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? charBuffer, ref int writeIndex)
         {
-            fixed (nint* __p1 = &charBuffer)
             fixed (int* __p2 = &writeIndex)
             {
                 nint* __a = stackalloc nint[3];
                 __a[0] = (nint)style;
-                __a[1] = (nint)__p1;
+                nint __v1 = (nint)charBuffer;
+                __a[1] = (nint)(&__v1);
                 __a[2] = (nint)__p2;
-                _m446.InvokeRaw(Ptr, __a);
+                _m452.InvokeRaw(Ptr, __a);
+                charBuffer = global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>.From(__v1, global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_Text_TextProcessingElement>());
             }
         }
-        public void InsertClosingTextStyle(global::H3Game.TMPro.TMP_Style? style, ref nint charBuffer, ref int writeIndex)
+        public void InsertClosingTextStyle(global::H3Game.TMPro.TMP_Style? style, ref global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? charBuffer, ref int writeIndex)
         {
-            fixed (nint* __p1 = &charBuffer)
             fixed (int* __p2 = &writeIndex)
             {
                 nint* __a = stackalloc nint[3];
                 __a[0] = (nint)style;
-                __a[1] = (nint)__p1;
+                nint __v1 = (nint)charBuffer;
+                __a[1] = (nint)(&__v1);
                 __a[2] = (nint)__p2;
-                _m448.InvokeRaw(Ptr, __a);
+                _m454.InvokeRaw(Ptr, __a);
+                charBuffer = global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>.From(__v1, global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_Text_TextProcessingElement>());
             }
         }
-        public void InsertTextStyleInTextProcessingArray(ref nint charBuffer, ref int writeIndex, nint styleDefinition)
+        public void InsertTextStyleInTextProcessingArray(ref global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? charBuffer, ref int writeIndex, global::H3Lib.GameArray<uint>? styleDefinition)
         {
-            fixed (nint* __p0 = &charBuffer)
             fixed (int* __p1 = &writeIndex)
             {
                 nint* __a = stackalloc nint[3];
-                __a[0] = (nint)__p0;
+                nint __v0 = (nint)charBuffer;
+                __a[0] = (nint)(&__v0);
                 __a[1] = (nint)__p1;
-                __a[2] = styleDefinition;
-                _m450.InvokeRaw(Ptr, __a);
+                __a[2] = (nint)styleDefinition;
+                _m456.InvokeRaw(Ptr, __a);
+                charBuffer = global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>.From(__v0, global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_Text_TextProcessingElement>());
             }
         }
-        public bool ReplaceOpeningStyleTag(ref global::H3Game.TMPro.TMP_Text_TextBackingContainer sourceText, int srcIndex, ref int srcOffset, ref nint charBuffer, ref int writeIndex)
+        public bool ReplaceOpeningStyleTag(ref global::H3Game.TMPro.TMP_Text_TextBackingContainer sourceText, int srcIndex, ref int srcOffset, ref global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? charBuffer, ref int writeIndex)
         {
             fixed (global::H3Game.TMPro.TMP_Text_TextBackingContainer* __p0 = &sourceText)
             fixed (int* __p2 = &srcOffset)
-            fixed (nint* __p3 = &charBuffer)
             fixed (int* __p4 = &writeIndex)
             {
                 nint* __a = stackalloc nint[5];
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)(&srcIndex);
                 __a[2] = (nint)__p2;
-                __a[3] = (nint)__p3;
+                nint __v3 = (nint)charBuffer;
+                __a[3] = (nint)(&__v3);
                 __a[4] = (nint)__p4;
-                nint __r = _m452.InvokeRaw(Ptr, __a);
+                nint __r = _m458.InvokeRaw(Ptr, __a);
+                charBuffer = global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>.From(__v3, global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_Text_TextProcessingElement>());
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public bool ReplaceOpeningStyleTag(ref nint sourceText, int srcIndex, ref int srcOffset, ref nint charBuffer, ref int writeIndex)
+        public bool ReplaceOpeningStyleTag(ref global::H3Lib.GameArray<uint>? sourceText, int srcIndex, ref int srcOffset, ref global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? charBuffer, ref int writeIndex)
         {
-            fixed (nint* __p0 = &sourceText)
             fixed (int* __p2 = &srcOffset)
-            fixed (nint* __p3 = &charBuffer)
             fixed (int* __p4 = &writeIndex)
             {
                 nint* __a = stackalloc nint[5];
-                __a[0] = (nint)__p0;
+                nint __v0 = (nint)sourceText;
+                __a[0] = (nint)(&__v0);
                 __a[1] = (nint)(&srcIndex);
                 __a[2] = (nint)__p2;
-                __a[3] = (nint)__p3;
+                nint __v3 = (nint)charBuffer;
+                __a[3] = (nint)(&__v3);
                 __a[4] = (nint)__p4;
-                nint __r = _m454.InvokeRaw(Ptr, __a);
+                nint __r = _m460.InvokeRaw(Ptr, __a);
+                sourceText = global::H3Lib.GameArray<uint>.From(__v0, global::H3Lib.GameItem.Value<uint>());
+                charBuffer = global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>.From(__v3, global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_Text_TextProcessingElement>());
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public void ReplaceClosingStyleTag(ref nint charBuffer, ref int writeIndex)
+        public void ReplaceClosingStyleTag(ref global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? charBuffer, ref int writeIndex)
         {
-            fixed (nint* __p0 = &charBuffer)
             fixed (int* __p1 = &writeIndex)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = (nint)__p0;
+                nint __v0 = (nint)charBuffer;
+                __a[0] = (nint)(&__v0);
                 __a[1] = (nint)__p1;
-                _m456.InvokeRaw(Ptr, __a);
+                _m462.InvokeRaw(Ptr, __a);
+                charBuffer = global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>.From(__v0, global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_Text_TextProcessingElement>());
             }
         }
-        public void InsertOpeningStyleTag(global::H3Game.TMPro.TMP_Style? style, ref nint charBuffer, ref int writeIndex)
+        public void InsertOpeningStyleTag(global::H3Game.TMPro.TMP_Style? style, ref global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? charBuffer, ref int writeIndex)
         {
-            fixed (nint* __p1 = &charBuffer)
             fixed (int* __p2 = &writeIndex)
             {
                 nint* __a = stackalloc nint[3];
                 __a[0] = (nint)style;
-                __a[1] = (nint)__p1;
+                nint __v1 = (nint)charBuffer;
+                __a[1] = (nint)(&__v1);
                 __a[2] = (nint)__p2;
-                _m458.InvokeRaw(Ptr, __a);
+                _m464.InvokeRaw(Ptr, __a);
+                charBuffer = global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>.From(__v1, global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_Text_TextProcessingElement>());
             }
         }
-        public void InsertClosingStyleTag(ref nint charBuffer, ref int writeIndex)
+        public void InsertClosingStyleTag(ref global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? charBuffer, ref int writeIndex)
         {
-            fixed (nint* __p0 = &charBuffer)
             fixed (int* __p1 = &writeIndex)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = (nint)__p0;
+                nint __v0 = (nint)charBuffer;
+                __a[0] = (nint)(&__v0);
                 __a[1] = (nint)__p1;
-                _m460.InvokeRaw(Ptr, __a);
+                _m466.InvokeRaw(Ptr, __a);
+                charBuffer = global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>.From(__v0, global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_Text_TextProcessingElement>());
             }
         }
-        public int GetMarkupTagHashCode(nint styleDefinition, int readIndex)
+        public int GetMarkupTagHashCode(global::H3Lib.GameArray<uint>? styleDefinition, int readIndex)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = styleDefinition;
+            __a[0] = (nint)styleDefinition;
             __a[1] = (nint)(&readIndex);
-            nint __r = _m462.InvokeRaw(Ptr, __a);
+            nint __r = _m468.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int GetMarkupTagHashCode(global::H3Game.TMPro.TMP_Text_TextBackingContainer styleDefinition, int readIndex)
@@ -14127,19 +14188,20 @@ namespace H3Game.TMPro
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&styleDefinition);
             __a[1] = (nint)(&readIndex);
-            nint __r = _m464.InvokeRaw(Ptr, __a);
+            nint __r = _m470.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public int GetStyleHashCode(ref nint text, int index, ref int closeIndex)
+        public int GetStyleHashCode(ref global::H3Lib.GameArray<uint>? text, int index, ref int closeIndex)
         {
-            fixed (nint* __p0 = &text)
             fixed (int* __p2 = &closeIndex)
             {
                 nint* __a = stackalloc nint[3];
-                __a[0] = (nint)__p0;
+                nint __v0 = (nint)text;
+                __a[0] = (nint)(&__v0);
                 __a[1] = (nint)(&index);
                 __a[2] = (nint)__p2;
-                nint __r = _m466.InvokeRaw(Ptr, __a);
+                nint __r = _m472.InvokeRaw(Ptr, __a);
+                text = global::H3Lib.GameArray<uint>.From(__v0, global::H3Lib.GameItem.Value<uint>());
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -14152,7 +14214,7 @@ namespace H3Game.TMPro
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)(&index);
                 __a[2] = (nint)__p2;
-                nint __r = _m468.InvokeRaw(Ptr, __a);
+                nint __r = _m474.InvokeRaw(Ptr, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -14165,7 +14227,7 @@ namespace H3Game.TMPro
                 __a[1] = (nint)(&padding);
                 __a[2] = (nint)(&precision);
                 __a[3] = (nint)__p3;
-                _m470.InvokeRaw(Ptr, __a);
+                _m476.InvokeRaw(Ptr, __a);
             }
         }
         public void AddIntegerToInternalTextBackingArray(double number, int padding, ref int writeIndex)
@@ -14176,24 +14238,24 @@ namespace H3Game.TMPro
                 __a[0] = (nint)(&number);
                 __a[1] = (nint)(&padding);
                 __a[2] = (nint)__p2;
-                _m472.InvokeRaw(Ptr, __a);
+                _m478.InvokeRaw(Ptr, __a);
             }
         }
         public string InternalTextBackingArrayToString()
         {
-            nint __r = _m474.InvokeRaw(Ptr, null);
+            nint __r = _m480.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public int SetArraySizes(nint unicodeChars)
+        public int SetArraySizes(global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? unicodeChars)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = unicodeChars;
-            nint __r = _m476.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            __a[0] = (nint)unicodeChars;
+            nint __r = _m482.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Lib.Unity.Vector2 GetPreferredValues()
         {
-            nint __r = _m478.InvokeRaw(Ptr, null);
+            nint __r = _m484.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(global::H3Lib.Unity.Vector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Lib.Unity.Vector2 GetPreferredValues(float width, float height)
@@ -14201,14 +14263,14 @@ namespace H3Game.TMPro
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&width);
             __a[1] = (nint)(&height);
-            nint __r = _m480.InvokeRaw(Ptr, __a);
+            nint __r = _m486.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Vector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Lib.Unity.Vector2 GetPreferredValues(string text)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
-            nint __r = _m482.InvokeRaw(Ptr, __a);
+            nint __r = _m488.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Vector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Lib.Unity.Vector2 GetPreferredValues(string text, float width, float height)
@@ -14217,19 +14279,19 @@ namespace H3Game.TMPro
             __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
             __a[1] = (nint)(&width);
             __a[2] = (nint)(&height);
-            nint __r = _m484.InvokeRaw(Ptr, __a);
+            nint __r = _m490.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Vector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetPreferredWidth()
         {
-            nint __r = _m486.InvokeRaw(Ptr, null);
+            nint __r = _m492.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetPreferredWidth(global::H3Lib.Unity.Vector2 margin)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&margin);
-            nint __r = _m488.InvokeRaw(Ptr, __a);
+            nint __r = _m494.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetPreferredWidth(global::H3Lib.Unity.Vector2 margin, global::H3Game.TMPro.TextWrappingModes wrapMode)
@@ -14237,55 +14299,55 @@ namespace H3Game.TMPro
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&margin);
             __a[1] = (nint)(&wrapMode);
-            nint __r = _m490.InvokeRaw(Ptr, __a);
+            nint __r = _m496.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetPreferredHeight()
         {
-            nint __r = _m492.InvokeRaw(Ptr, null);
+            nint __r = _m498.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetPreferredHeight(global::H3Lib.Unity.Vector2 margin)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&margin);
-            nint __r = _m494.InvokeRaw(Ptr, __a);
+            nint __r = _m500.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Lib.Unity.Vector2 GetRenderedValues()
         {
-            nint __r = _m496.InvokeRaw(Ptr, null);
+            nint __r = _m502.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(global::H3Lib.Unity.Vector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Lib.Unity.Vector2 GetRenderedValues(bool onlyVisibleCharacters)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&onlyVisibleCharacters);
-            nint __r = _m498.InvokeRaw(Ptr, __a);
+            nint __r = _m504.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Vector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetRenderedWidth()
         {
-            nint __r = _m500.InvokeRaw(Ptr, null);
+            nint __r = _m506.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetRenderedWidth(bool onlyVisibleCharacters)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&onlyVisibleCharacters);
-            nint __r = _m502.InvokeRaw(Ptr, __a);
+            nint __r = _m508.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetRenderedHeight()
         {
-            nint __r = _m504.InvokeRaw(Ptr, null);
+            nint __r = _m510.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetRenderedHeight(bool onlyVisibleCharacters)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&onlyVisibleCharacters);
-            nint __r = _m506.InvokeRaw(Ptr, __a);
+            nint __r = _m512.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Lib.Unity.Vector2 CalculatePreferredValues(ref float fontSize, global::H3Lib.Unity.Vector2 marginSize, bool isTextAutoSizingEnabled, global::H3Game.TMPro.TextWrappingModes textWrapMode)
@@ -14297,30 +14359,30 @@ namespace H3Game.TMPro
                 __a[1] = (nint)(&marginSize);
                 __a[2] = (nint)(&isTextAutoSizingEnabled);
                 __a[3] = (nint)(&textWrapMode);
-                nint __r = _m508.ForObject(Ptr).InvokeRaw(Ptr, __a);
+                nint __r = _m514.ForObject(Ptr).InvokeRaw(Ptr, __a);
                 return __r == 0 ? default : *(global::H3Lib.Unity.Vector2*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
         public global::H3Game.UnityEngine.Bounds GetCompoundBounds()
         {
-            nint __r = _m510.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m516.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.Bounds*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Lib.Unity.Rect GetCanvasSpaceClippingRect()
         {
-            nint __r = _m512.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m518.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(global::H3Lib.Unity.Rect*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.Bounds GetTextBounds()
         {
-            nint __r = _m514.InvokeRaw(Ptr, null);
+            nint __r = _m520.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.Bounds*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.Bounds GetTextBounds(bool onlyVisibleCharacters)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&onlyVisibleCharacters);
-            nint __r = _m516.InvokeRaw(Ptr, __a);
+            nint __r = _m522.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.Bounds*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void AdjustLineOffset(int startIndex, int endIndex, float offset)
@@ -14329,24 +14391,24 @@ namespace H3Game.TMPro
             __a[0] = (nint)(&startIndex);
             __a[1] = (nint)(&endIndex);
             __a[2] = (nint)(&offset);
-            _m518.InvokeRaw(Ptr, __a);
+            _m524.InvokeRaw(Ptr, __a);
         }
         public void ResizeLineExtents(int size)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&size);
-            _m520.InvokeRaw(Ptr, __a);
+            _m526.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.TMPro.TMP_TextInfo? GetTextInfo(string text)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
-            nint __r = _m522.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m528.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.TMPro.TMP_TextInfo.From(__r);
         }
         public void ComputeMarginSize()
         {
-            _m524.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m530.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void InsertNewLine(int i, float baseScale, float currentElementScale, float currentEmScale, float boldSpacingAdjustment, float characterSpacingAdjustment, float width, float lineGap, ref bool isMaxVisibleDescenderSet, ref float maxVisibleDescender)
         {
@@ -14364,7 +14426,7 @@ namespace H3Game.TMPro
                 __a[7] = (nint)(&lineGap);
                 __a[8] = (nint)__p8;
                 __a[9] = (nint)__p9;
-                _m526.InvokeRaw(Ptr, __a);
+                _m532.InvokeRaw(Ptr, __a);
             }
         }
         public void SaveWordWrappingState(ref global::H3Game.TMPro.WordWrapState state, int index, int count)
@@ -14375,7 +14437,7 @@ namespace H3Game.TMPro
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)(&index);
                 __a[2] = (nint)(&count);
-                _m528.InvokeRaw(Ptr, __a);
+                _m534.InvokeRaw(Ptr, __a);
             }
         }
         public int RestoreWordWrappingState(ref global::H3Game.TMPro.WordWrapState state)
@@ -14384,7 +14446,7 @@ namespace H3Game.TMPro
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                nint __r = _m530.InvokeRaw(Ptr, __a);
+                nint __r = _m536.InvokeRaw(Ptr, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -14394,32 +14456,32 @@ namespace H3Game.TMPro
             __a[0] = (nint)(&padding);
             __a[1] = (nint)(&style_padding);
             __a[2] = (nint)(&vertexColor);
-            _m532.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m538.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void SaveSpriteVertexInfo(global::H3Lib.Unity.Color32 vertexColor)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&vertexColor);
-            _m534.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m540.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void FillCharacterVertexBuffers(int i)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&i);
-            _m536.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m542.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void FillCharacterVertexBuffers(int i, bool isVolumetric)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&i);
             __a[1] = (nint)(&isVolumetric);
-            _m538.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m544.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void FillSpriteVertexBuffers(int i)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&i);
-            _m540.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m546.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void DrawUnderlineMesh(global::H3Lib.Unity.Vector3 start, global::H3Lib.Unity.Vector3 end, ref int index, float startScale, float endScale, float maxScale, float sdfScale, global::H3Lib.Unity.Color32 underlineColor)
         {
@@ -14434,7 +14496,7 @@ namespace H3Game.TMPro
                 __a[5] = (nint)(&maxScale);
                 __a[6] = (nint)(&sdfScale);
                 __a[7] = (nint)(&underlineColor);
-                _m542.ForObject(Ptr).InvokeRaw(Ptr, __a);
+                _m548.ForObject(Ptr).InvokeRaw(Ptr, __a);
             }
         }
         public void DrawTextHighlight(global::H3Lib.Unity.Vector3 start, global::H3Lib.Unity.Vector3 end, ref int index, global::H3Lib.Unity.Color32 highlightColor)
@@ -14446,45 +14508,45 @@ namespace H3Game.TMPro
                 __a[1] = (nint)(&end);
                 __a[2] = (nint)__p2;
                 __a[3] = (nint)(&highlightColor);
-                _m544.ForObject(Ptr).InvokeRaw(Ptr, __a);
+                _m550.ForObject(Ptr).InvokeRaw(Ptr, __a);
             }
         }
         public void LoadDefaultSettings()
         {
-            _m546.InvokeRaw(Ptr, null);
+            _m552.InvokeRaw(Ptr, null);
         }
         public void GetSpecialCharacters(global::H3Game.TMPro.TMP_FontAsset? fontAsset)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)fontAsset;
-            _m548.InvokeRaw(Ptr, __a);
+            _m554.InvokeRaw(Ptr, __a);
         }
         public void GetEllipsisSpecialCharacter(global::H3Game.TMPro.TMP_FontAsset? fontAsset)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)fontAsset;
-            _m550.InvokeRaw(Ptr, __a);
+            _m556.InvokeRaw(Ptr, __a);
         }
         public void GetUnderlineSpecialCharacter(global::H3Game.TMPro.TMP_FontAsset? fontAsset)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)fontAsset;
-            _m552.InvokeRaw(Ptr, __a);
+            _m558.InvokeRaw(Ptr, __a);
         }
-        public void ReplaceTagWithCharacter(nint chars, int insertionIndex, int tagLength, char c)
+        public void ReplaceTagWithCharacter(global::H3Lib.GameArray<int>? chars, int insertionIndex, int tagLength, char c)
         {
             nint* __a = stackalloc nint[4];
-            __a[0] = chars;
+            __a[0] = (nint)chars;
             __a[1] = (nint)(&insertionIndex);
             __a[2] = (nint)(&tagLength);
             __a[3] = (nint)(&c);
-            _m554.InvokeRaw(Ptr, __a);
+            _m560.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.TMPro.TMP_FontAsset? GetFontAssetForWeight(int fontWeight)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&fontWeight);
-            nint __r = _m556.InvokeRaw(Ptr, __a);
+            nint __r = _m562.InvokeRaw(Ptr, __a);
             return global::H3Game.TMPro.TMP_FontAsset.From(__r);
         }
         public global::H3Game.TMPro.TMP_TextElement? GetTextElement(uint unicode, global::H3Game.TMPro.TMP_FontAsset? fontAsset, global::H3Game.TMPro.FontStyles fontStyle, global::H3Game.TMPro.FontWeight fontWeight, ref bool isUsingAlternativeTypeface)
@@ -14497,7 +14559,7 @@ namespace H3Game.TMPro
                 __a[2] = (nint)(&fontStyle);
                 __a[3] = (nint)(&fontWeight);
                 __a[4] = (nint)__p4;
-                nint __r = _m558.InvokeRaw(Ptr, __a);
+                nint __r = _m564.InvokeRaw(Ptr, __a);
                 return global::H3Game.TMPro.TMP_TextElement.From(__r);
             }
         }
@@ -14505,39 +14567,39 @@ namespace H3Game.TMPro
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&state);
-            _m560.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m566.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void DestroySubMeshObjects()
         {
-            _m562.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m568.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ClearMesh()
         {
-            _m564.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m570.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ClearMesh(bool uploadGeometry)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&uploadGeometry);
-            _m566.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m572.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public string GetParsedText()
         {
-            nint __r = _m568.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m574.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public bool IsSelfOrLinkedAncestor(global::H3Game.TMPro.TMP_Text? targetTextComponent)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)targetTextComponent;
-            nint __r = _m570.InvokeRaw(Ptr, __a);
+            nint __r = _m576.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void ReleaseLinkedTextComponent(global::H3Game.TMPro.TMP_Text? targetTextComponent)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)targetTextComponent;
-            _m572.InvokeRaw(Ptr, __a);
+            _m578.InvokeRaw(Ptr, __a);
         }
         public void DoMissingGlyphCallback(int unicode, int stringIndex, global::H3Game.TMPro.TMP_FontAsset? fontAsset)
         {
@@ -14545,7 +14607,7 @@ namespace H3Game.TMPro
             __a[0] = (nint)(&unicode);
             __a[1] = (nint)(&stringIndex);
             __a[2] = (nint)fontAsset;
-            _m574.InvokeRaw(Ptr, __a);
+            _m580.InvokeRaw(Ptr, __a);
         }
         public global::H3Lib.Unity.Vector2 PackUV(float x, float y, float scale)
         {
@@ -14553,7 +14615,7 @@ namespace H3Game.TMPro
             __a[0] = (nint)(&x);
             __a[1] = (nint)(&y);
             __a[2] = (nint)(&scale);
-            nint __r = _m576.InvokeRaw(Ptr, __a);
+            nint __r = _m582.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Vector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float PackUV(float x, float y)
@@ -14561,18 +14623,18 @@ namespace H3Game.TMPro
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&x);
             __a[1] = (nint)(&y);
-            nint __r = _m578.InvokeRaw(Ptr, __a);
+            nint __r = _m584.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void InternalUpdate()
         {
-            _m580.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m586.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public uint HexToInt(char hex)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&hex);
-            nint __r = _m582.InvokeRaw(Ptr, __a);
+            nint __r = _m588.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool IsValidUTF16(global::H3Game.TMPro.TMP_Text_TextBackingContainer text, int index)
@@ -14580,15 +14642,15 @@ namespace H3Game.TMPro
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&text);
             __a[1] = (nint)(&index);
-            nint __r = _m584.InvokeRaw(Ptr, __a);
+            nint __r = _m590.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public uint GetUTF16(nint text, int i)
+        public uint GetUTF16(global::H3Lib.GameArray<uint>? text, int i)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = text;
+            __a[0] = (nint)text;
             __a[1] = (nint)(&i);
-            nint __r = _m586.InvokeRaw(Ptr, __a);
+            nint __r = _m592.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public uint GetUTF16(global::H3Game.TMPro.TMP_Text_TextBackingContainer text, int i)
@@ -14596,7 +14658,7 @@ namespace H3Game.TMPro
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&text);
             __a[1] = (nint)(&i);
-            nint __r = _m588.InvokeRaw(Ptr, __a);
+            nint __r = _m594.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool IsValidUTF32(global::H3Game.TMPro.TMP_Text_TextBackingContainer text, int index)
@@ -14604,15 +14666,15 @@ namespace H3Game.TMPro
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&text);
             __a[1] = (nint)(&index);
-            nint __r = _m590.InvokeRaw(Ptr, __a);
+            nint __r = _m596.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public uint GetUTF32(nint text, int i)
+        public uint GetUTF32(global::H3Lib.GameArray<uint>? text, int i)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = text;
+            __a[0] = (nint)text;
             __a[1] = (nint)(&i);
-            nint __r = _m592.InvokeRaw(Ptr, __a);
+            nint __r = _m598.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public uint GetUTF32(global::H3Game.TMPro.TMP_Text_TextBackingContainer text, int i)
@@ -14620,74 +14682,73 @@ namespace H3Game.TMPro
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&text);
             __a[1] = (nint)(&i);
-            nint __r = _m594.InvokeRaw(Ptr, __a);
+            nint __r = _m600.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public global::H3Lib.Unity.Color32 HexCharsToColor(nint hexChars, int tagCount)
+        public global::H3Lib.Unity.Color32 HexCharsToColor(global::H3Lib.GameArray<char>? hexChars, int tagCount)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = hexChars;
+            __a[0] = (nint)hexChars;
             __a[1] = (nint)(&tagCount);
-            nint __r = _m596.InvokeRaw(Ptr, __a);
-            return __r == 0 ? default : *(global::H3Lib.Unity.Color32*)global::H3Lib.Il2Cpp.Unbox(__r);
-        }
-        public global::H3Lib.Unity.Color32 HexCharsToColor(nint hexChars, int startIndex, int length)
-        {
-            nint* __a = stackalloc nint[3];
-            __a[0] = hexChars;
-            __a[1] = (nint)(&startIndex);
-            __a[2] = (nint)(&length);
-            nint __r = _m598.InvokeRaw(Ptr, __a);
-            return __r == 0 ? default : *(global::H3Lib.Unity.Color32*)global::H3Lib.Il2Cpp.Unbox(__r);
-        }
-        public int GetAttributeParameters(nint chars, int startIndex, int length, ref nint parameters)
-        {
-            fixed (nint* __p3 = &parameters)
-            {
-                nint* __a = stackalloc nint[4];
-                __a[0] = chars;
-                __a[1] = (nint)(&startIndex);
-                __a[2] = (nint)(&length);
-                __a[3] = (nint)__p3;
-                nint __r = _m600.InvokeRaw(Ptr, __a);
-                return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
-        }
-        public float ConvertToFloat(nint chars, int startIndex, int length)
-        {
-            nint* __a = stackalloc nint[3];
-            __a[0] = chars;
-            __a[1] = (nint)(&startIndex);
-            __a[2] = (nint)(&length);
             nint __r = _m602.InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(global::H3Lib.Unity.Color32*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public global::H3Lib.Unity.Color32 HexCharsToColor(global::H3Lib.GameArray<char>? hexChars, int startIndex, int length)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)hexChars;
+            __a[1] = (nint)(&startIndex);
+            __a[2] = (nint)(&length);
+            nint __r = _m604.InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(global::H3Lib.Unity.Color32*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public int GetAttributeParameters(global::H3Lib.GameArray<char>? chars, int startIndex, int length, ref global::H3Lib.GameArray<float>? parameters)
+        {
+            nint* __a = stackalloc nint[4];
+            __a[0] = (nint)chars;
+            __a[1] = (nint)(&startIndex);
+            __a[2] = (nint)(&length);
+            nint __v3 = (nint)parameters;
+            __a[3] = (nint)(&__v3);
+            nint __r = _m606.InvokeRaw(Ptr, __a);
+            parameters = global::H3Lib.GameArray<float>.From(__v3, global::H3Lib.GameItem.Value<float>());
+            return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public float ConvertToFloat(global::H3Lib.GameArray<char>? chars, int startIndex, int length)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)chars;
+            __a[1] = (nint)(&startIndex);
+            __a[2] = (nint)(&length);
+            nint __r = _m608.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public float ConvertToFloat(nint chars, int startIndex, int length, ref int lastIndex)
+        public float ConvertToFloat(global::H3Lib.GameArray<char>? chars, int startIndex, int length, ref int lastIndex)
         {
             fixed (int* __p3 = &lastIndex)
             {
                 nint* __a = stackalloc nint[4];
-                __a[0] = chars;
+                __a[0] = (nint)chars;
                 __a[1] = (nint)(&startIndex);
                 __a[2] = (nint)(&length);
                 __a[3] = (nint)__p3;
-                nint __r = _m604.InvokeRaw(Ptr, __a);
+                nint __r = _m610.InvokeRaw(Ptr, __a);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
         public void ClearMarkupTagAttributes()
         {
-            _m606.InvokeRaw(Ptr, null);
+            _m612.InvokeRaw(Ptr, null);
         }
-        public bool ValidateHtmlTag(nint chars, int startIndex, ref int endIndex)
+        public bool ValidateHtmlTag(global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? chars, int startIndex, ref int endIndex)
         {
             fixed (int* __p2 = &endIndex)
             {
                 nint* __a = stackalloc nint[3];
-                __a[0] = chars;
+                __a[0] = (nint)chars;
                 __a[1] = (nint)(&startIndex);
                 __a[2] = (nint)__p2;
-                nint __r = _m608.InvokeRaw(Ptr, __a);
+                nint __r = _m614.InvokeRaw(Ptr, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -14700,12 +14761,12 @@ namespace H3Game.TMPro
         public bool m_isSDFShader { get => _f6.Get<bool>(Ptr); set => _f6.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Material? m_sharedMaterial { get => global::H3Game.UnityEngine.Material.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Material? m_currentMaterial { get => global::H3Game.UnityEngine.Material.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
-        public static nint m_materialReferences { get => _f9.GetStaticObject(); set => _f9.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Game.TMPro.MaterialReference>? m_materialReferences { get => global::H3Lib.GameArray<global::H3Game.TMPro.MaterialReference>.From(_f9.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.MaterialReference>()); set => _f9.SetStaticObject((nint)value); }
         public static nint m_materialReferenceIndexLookup { get => _f10.GetStaticObject(); set => _f10.SetStaticObject(value); }
         public int m_currentMaterialIndex { get => _f11.Get<int>(Ptr); set => _f11.Set(Ptr, value); }
-        public nint m_fontSharedMaterials { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? m_fontSharedMaterials { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From)); set => _f12.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Material? m_fontMaterial { get => global::H3Game.UnityEngine.Material.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
-        public nint m_fontMaterials { get => _f14.GetObject(Ptr); set => _f14.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? m_fontMaterials { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(_f14.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From)); set => _f14.SetObject(Ptr, (nint)value); }
         public bool m_isMaterialDirty { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
         public global::H3Lib.Unity.Color32 m_fontColor32 { get => _f16.Get<global::H3Lib.Unity.Color32>(Ptr); set => _f16.Set(Ptr, value); }
         public global::H3Lib.Unity.Color m_fontColor { get => _f17.Get<global::H3Lib.Unity.Color>(Ptr); set => _f17.Set(Ptr, value); }
@@ -14752,7 +14813,7 @@ namespace H3Game.TMPro
         public global::H3Game.TMPro.VerticalAlignmentOptions m_VerticalAlignment { get => _f58.Get<global::H3Game.TMPro.VerticalAlignmentOptions>(Ptr); set => _f58.Set(Ptr, value); }
         public global::H3Game.TMPro.TextAlignmentOptions m_textAlignment { get => _f59.Get<global::H3Game.TMPro.TextAlignmentOptions>(Ptr); set => _f59.Set(Ptr, value); }
         public global::H3Game.TMPro.HorizontalAlignmentOptions m_lineJustification { get => _f60.Get<global::H3Game.TMPro.HorizontalAlignmentOptions>(Ptr); set => _f60.Set(Ptr, value); }
-        public nint m_textContainerLocalCorners { get => _f61.GetObject(Ptr); set => _f61.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_textContainerLocalCorners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f61.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f61.SetObject(Ptr, (nint)value); }
         public float m_characterSpacing { get => _f62.Get<float>(Ptr); set => _f62.Set(Ptr, value); }
         public float m_cSpacing { get => _f63.Get<float>(Ptr); set => _f63.Set(Ptr, value); }
         public float m_monoSpacing { get => _f64.Get<float>(Ptr); set => _f64.Set(Ptr, value); }
@@ -14779,7 +14840,7 @@ namespace H3Game.TMPro
         public bool m_isTextTruncated { get => _f85.Get<bool>(Ptr); set => _f85.Set(Ptr, value); }
         public bool m_enableKerning { get => _f86.Get<bool>(Ptr); set => _f86.Set(Ptr, value); }
         public int m_LastBaseGlyphIndex { get => _f87.Get<int>(Ptr); set => _f87.Set(Ptr, value); }
-        public nint m_ActiveFontFeatures { get => _f88.GetObject(Ptr); set => _f88.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>? m_ActiveFontFeatures { get => global::H3Lib.GameList<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>.From(_f88.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.TextCore.OTL_FeatureTag>()); set => _f88.SetObject(Ptr, (nint)value); }
         public bool m_enableExtraPadding { get => _f89.Get<bool>(Ptr); set => _f89.Set(Ptr, value); }
         public bool checkPaddingRequired { get => _f90.Get<bool>(Ptr); set => _f90.Set(Ptr, value); }
         public bool m_isRichText { get => _f91.Get<bool>(Ptr); set => _f91.Set(Ptr, value); }
@@ -14846,18 +14907,18 @@ namespace H3Game.TMPro
         public bool m_isWaitingOnResourceLoad { get => _f152.Get<bool>(Ptr); set => _f152.Set(Ptr, value); }
         public global::H3Game.TMPro.TMP_Text_TextInputSources m_inputSource { get => _f153.Get<global::H3Game.TMPro.TMP_Text_TextInputSources>(Ptr); set => _f153.Set(Ptr, value); }
         public float m_fontScaleMultiplier { get => _f154.Get<float>(Ptr); set => _f154.Set(Ptr, value); }
-        public static nint m_htmlTag { get => _f155.GetStaticObject(); set => _f155.SetStaticObject(value); }
-        public static nint m_xmlAttribute { get => _f156.GetStaticObject(); set => _f156.SetStaticObject(value); }
-        public static nint m_attributeParameterValues { get => _f157.GetStaticObject(); set => _f157.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<char>? m_htmlTag { get => global::H3Lib.GameArray<char>.From(_f155.GetStaticObject(), global::H3Lib.GameItem.Value<char>()); set => _f155.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.TMPro.RichTextTagAttribute>? m_xmlAttribute { get => global::H3Lib.GameArray<global::H3Game.TMPro.RichTextTagAttribute>.From(_f156.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.TMPro.RichTextTagAttribute>()); set => _f156.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<float>? m_attributeParameterValues { get => global::H3Lib.GameArray<float>.From(_f157.GetStaticObject(), global::H3Lib.GameItem.Value<float>()); set => _f157.SetStaticObject((nint)value); }
         public float tag_LineIndent { get => _f158.Get<float>(Ptr); set => _f158.Set(Ptr, value); }
         public float tag_Indent { get => _f159.Get<float>(Ptr); set => _f159.Set(Ptr, value); }
         public bool tag_NoParsing { get => _f160.Get<bool>(Ptr); set => _f160.Set(Ptr, value); }
         public bool m_isTextLayoutPhase { get => _f161.Get<bool>(Ptr); set => _f161.Set(Ptr, value); }
         public global::H3Lib.Unity.Quaternion m_FXRotation { get => _f162.Get<global::H3Lib.Unity.Quaternion>(Ptr); set => _f162.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector3 m_FXScale { get => _f163.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f163.Set(Ptr, value); }
-        public nint m_TextProcessingArray { get => _f164.GetObject(Ptr); set => _f164.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? m_TextProcessingArray { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>.From(_f164.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_Text_TextProcessingElement>()); set => _f164.SetObject(Ptr, (nint)value); }
         public int m_InternalTextProcessingArraySize { get => _f165.Get<int>(Ptr); set => _f165.Set(Ptr, value); }
-        public nint m_internalCharacterInfo { get => _f166.GetObject(Ptr); set => _f166.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_CharacterInfo>? m_internalCharacterInfo { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_CharacterInfo>.From(_f166.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_CharacterInfo>()); set => _f166.SetObject(Ptr, (nint)value); }
         public int m_totalCharacterCount { get => _f167.Get<int>(Ptr); set => _f167.Set(Ptr, value); }
         public static global::H3Game.TMPro.WordWrapState m_SavedWordWrapState { get => _f168.GetStatic<global::H3Game.TMPro.WordWrapState>(); set => _f168.SetStatic(value); }
         public static global::H3Game.TMPro.WordWrapState m_SavedLineState { get => _f169.GetStatic<global::H3Game.TMPro.WordWrapState>(); set => _f169.SetStatic(value); }
@@ -14960,105 +15021,108 @@ namespace H3Game.TMPro
             public static global::H3Lib.Il2CppMethod PopulateTextBackingArray => _m406;
             public static global::H3Lib.Il2CppMethod PopulateTextBackingArray_1 => _m408;
             public static global::H3Lib.Il2CppMethod PopulateTextBackingArray_2 => _m410;
-            public static global::H3Lib.Il2CppMethod PopulateTextProcessingArray => _m412;
-            public static global::H3Lib.Il2CppMethod SetTextInternal => _m414;
-            public static global::H3Lib.Il2CppMethod SetText => _m416;
-            public static global::H3Lib.Il2CppMethod SetText_1 => _m418;
-            public static global::H3Lib.Il2CppMethod SetText_2 => _m420;
-            public static global::H3Lib.Il2CppMethod SetText_3 => _m422;
-            public static global::H3Lib.Il2CppMethod SetText_4 => _m424;
-            public static global::H3Lib.Il2CppMethod SetText_5 => _m426;
-            public static global::H3Lib.Il2CppMethod SetText_6 => _m428;
-            public static global::H3Lib.Il2CppMethod SetText_7 => _m430;
-            public static global::H3Lib.Il2CppMethod SetText_8 => _m432;
-            public static global::H3Lib.Il2CppMethod SetText_9 => _m434;
-            public static global::H3Lib.Il2CppMethod SetText_10 => _m436;
-            public static global::H3Lib.Il2CppMethod SetText_11 => _m438;
-            public static global::H3Lib.Il2CppMethod SetCharArray => _m440;
-            public static global::H3Lib.Il2CppMethod SetCharArray_1 => _m442;
-            public static global::H3Lib.Il2CppMethod GetStyle => _m444;
-            public static global::H3Lib.Il2CppMethod InsertOpeningTextStyle => _m446;
-            public static global::H3Lib.Il2CppMethod InsertClosingTextStyle => _m448;
-            public static global::H3Lib.Il2CppMethod InsertTextStyleInTextProcessingArray => _m450;
-            public static global::H3Lib.Il2CppMethod ReplaceOpeningStyleTag => _m452;
-            public static global::H3Lib.Il2CppMethod ReplaceOpeningStyleTag_1 => _m454;
-            public static global::H3Lib.Il2CppMethod ReplaceClosingStyleTag => _m456;
-            public static global::H3Lib.Il2CppMethod InsertOpeningStyleTag => _m458;
-            public static global::H3Lib.Il2CppMethod InsertClosingStyleTag => _m460;
-            public static global::H3Lib.Il2CppMethod GetMarkupTagHashCode => _m462;
-            public static global::H3Lib.Il2CppMethod GetMarkupTagHashCode_1 => _m464;
-            public static global::H3Lib.Il2CppMethod GetStyleHashCode => _m466;
-            public static global::H3Lib.Il2CppMethod GetStyleHashCode_1 => _m468;
-            public static global::H3Lib.Il2CppMethod AddFloatToInternalTextBackingArray => _m470;
-            public static global::H3Lib.Il2CppMethod AddIntegerToInternalTextBackingArray => _m472;
-            public static global::H3Lib.Il2CppMethod InternalTextBackingArrayToString => _m474;
-            public static global::H3Lib.Il2CppMethod SetArraySizes => _m476;
-            public static global::H3Lib.Il2CppMethod GetPreferredValues => _m478;
-            public static global::H3Lib.Il2CppMethod GetPreferredValues_1 => _m480;
-            public static global::H3Lib.Il2CppMethod GetPreferredValues_2 => _m482;
-            public static global::H3Lib.Il2CppMethod GetPreferredValues_3 => _m484;
-            public static global::H3Lib.Il2CppMethod GetPreferredWidth => _m486;
-            public static global::H3Lib.Il2CppMethod GetPreferredWidth_1 => _m488;
-            public static global::H3Lib.Il2CppMethod GetPreferredWidth_2 => _m490;
-            public static global::H3Lib.Il2CppMethod GetPreferredHeight => _m492;
-            public static global::H3Lib.Il2CppMethod GetPreferredHeight_1 => _m494;
-            public static global::H3Lib.Il2CppMethod GetRenderedValues => _m496;
-            public static global::H3Lib.Il2CppMethod GetRenderedValues_1 => _m498;
-            public static global::H3Lib.Il2CppMethod GetRenderedWidth => _m500;
-            public static global::H3Lib.Il2CppMethod GetRenderedWidth_1 => _m502;
-            public static global::H3Lib.Il2CppMethod GetRenderedHeight => _m504;
-            public static global::H3Lib.Il2CppMethod GetRenderedHeight_1 => _m506;
-            public static global::H3Lib.Il2CppMethod CalculatePreferredValues => _m508;
-            public static global::H3Lib.Il2CppMethod GetCompoundBounds => _m510;
-            public static global::H3Lib.Il2CppMethod GetCanvasSpaceClippingRect => _m512;
-            public static global::H3Lib.Il2CppMethod GetTextBounds => _m514;
-            public static global::H3Lib.Il2CppMethod GetTextBounds_1 => _m516;
-            public static global::H3Lib.Il2CppMethod AdjustLineOffset => _m518;
-            public static global::H3Lib.Il2CppMethod ResizeLineExtents => _m520;
-            public static global::H3Lib.Il2CppMethod GetTextInfo => _m522;
-            public static global::H3Lib.Il2CppMethod ComputeMarginSize => _m524;
-            public static global::H3Lib.Il2CppMethod InsertNewLine => _m526;
-            public static global::H3Lib.Il2CppMethod SaveWordWrappingState => _m528;
-            public static global::H3Lib.Il2CppMethod RestoreWordWrappingState => _m530;
-            public static global::H3Lib.Il2CppMethod SaveGlyphVertexInfo => _m532;
-            public static global::H3Lib.Il2CppMethod SaveSpriteVertexInfo => _m534;
-            public static global::H3Lib.Il2CppMethod FillCharacterVertexBuffers => _m536;
-            public static global::H3Lib.Il2CppMethod FillCharacterVertexBuffers_1 => _m538;
-            public static global::H3Lib.Il2CppMethod FillSpriteVertexBuffers => _m540;
-            public static global::H3Lib.Il2CppMethod DrawUnderlineMesh => _m542;
-            public static global::H3Lib.Il2CppMethod DrawTextHighlight => _m544;
-            public static global::H3Lib.Il2CppMethod LoadDefaultSettings => _m546;
-            public static global::H3Lib.Il2CppMethod GetSpecialCharacters => _m548;
-            public static global::H3Lib.Il2CppMethod GetEllipsisSpecialCharacter => _m550;
-            public static global::H3Lib.Il2CppMethod GetUnderlineSpecialCharacter => _m552;
-            public static global::H3Lib.Il2CppMethod ReplaceTagWithCharacter => _m554;
-            public static global::H3Lib.Il2CppMethod GetFontAssetForWeight => _m556;
-            public static global::H3Lib.Il2CppMethod GetTextElement => _m558;
-            public static global::H3Lib.Il2CppMethod SetActiveSubMeshes => _m560;
-            public static global::H3Lib.Il2CppMethod DestroySubMeshObjects => _m562;
-            public static global::H3Lib.Il2CppMethod ClearMesh => _m564;
-            public static global::H3Lib.Il2CppMethod ClearMesh_1 => _m566;
-            public static global::H3Lib.Il2CppMethod GetParsedText => _m568;
-            public static global::H3Lib.Il2CppMethod IsSelfOrLinkedAncestor => _m570;
-            public static global::H3Lib.Il2CppMethod ReleaseLinkedTextComponent => _m572;
-            public static global::H3Lib.Il2CppMethod DoMissingGlyphCallback => _m574;
-            public static global::H3Lib.Il2CppMethod PackUV => _m576;
-            public static global::H3Lib.Il2CppMethod PackUV_1 => _m578;
-            public static global::H3Lib.Il2CppMethod InternalUpdate => _m580;
-            public static global::H3Lib.Il2CppMethod HexToInt => _m582;
-            public static global::H3Lib.Il2CppMethod IsValidUTF16 => _m584;
-            public static global::H3Lib.Il2CppMethod GetUTF16 => _m586;
-            public static global::H3Lib.Il2CppMethod GetUTF16_1 => _m588;
-            public static global::H3Lib.Il2CppMethod IsValidUTF32 => _m590;
-            public static global::H3Lib.Il2CppMethod GetUTF32 => _m592;
-            public static global::H3Lib.Il2CppMethod GetUTF32_1 => _m594;
-            public static global::H3Lib.Il2CppMethod HexCharsToColor => _m596;
-            public static global::H3Lib.Il2CppMethod HexCharsToColor_1 => _m598;
-            public static global::H3Lib.Il2CppMethod GetAttributeParameters => _m600;
-            public static global::H3Lib.Il2CppMethod ConvertToFloat => _m602;
-            public static global::H3Lib.Il2CppMethod ConvertToFloat_1 => _m604;
-            public static global::H3Lib.Il2CppMethod ClearMarkupTagAttributes => _m606;
-            public static global::H3Lib.Il2CppMethod ValidateHtmlTag => _m608;
+            public static global::H3Lib.Il2CppMethod PopulateTextBackingArray_3 => _m412;
+            public static global::H3Lib.Il2CppMethod PopulateTextProcessingArray => _m414;
+            public static global::H3Lib.Il2CppMethod SetTextInternal => _m416;
+            public static global::H3Lib.Il2CppMethod SetText => _m418;
+            public static global::H3Lib.Il2CppMethod SetText_1 => _m420;
+            public static global::H3Lib.Il2CppMethod SetText_2 => _m422;
+            public static global::H3Lib.Il2CppMethod SetText_3 => _m424;
+            public static global::H3Lib.Il2CppMethod SetText_4 => _m426;
+            public static global::H3Lib.Il2CppMethod SetText_5 => _m428;
+            public static global::H3Lib.Il2CppMethod SetText_6 => _m430;
+            public static global::H3Lib.Il2CppMethod SetText_7 => _m432;
+            public static global::H3Lib.Il2CppMethod SetText_8 => _m434;
+            public static global::H3Lib.Il2CppMethod SetText_9 => _m436;
+            public static global::H3Lib.Il2CppMethod SetText_10 => _m438;
+            public static global::H3Lib.Il2CppMethod SetText_11 => _m440;
+            public static global::H3Lib.Il2CppMethod SetText_12 => _m442;
+            public static global::H3Lib.Il2CppMethod SetText_13 => _m444;
+            public static global::H3Lib.Il2CppMethod SetCharArray => _m446;
+            public static global::H3Lib.Il2CppMethod SetCharArray_1 => _m448;
+            public static global::H3Lib.Il2CppMethod GetStyle => _m450;
+            public static global::H3Lib.Il2CppMethod InsertOpeningTextStyle => _m452;
+            public static global::H3Lib.Il2CppMethod InsertClosingTextStyle => _m454;
+            public static global::H3Lib.Il2CppMethod InsertTextStyleInTextProcessingArray => _m456;
+            public static global::H3Lib.Il2CppMethod ReplaceOpeningStyleTag => _m458;
+            public static global::H3Lib.Il2CppMethod ReplaceOpeningStyleTag_1 => _m460;
+            public static global::H3Lib.Il2CppMethod ReplaceClosingStyleTag => _m462;
+            public static global::H3Lib.Il2CppMethod InsertOpeningStyleTag => _m464;
+            public static global::H3Lib.Il2CppMethod InsertClosingStyleTag => _m466;
+            public static global::H3Lib.Il2CppMethod GetMarkupTagHashCode => _m468;
+            public static global::H3Lib.Il2CppMethod GetMarkupTagHashCode_1 => _m470;
+            public static global::H3Lib.Il2CppMethod GetStyleHashCode => _m472;
+            public static global::H3Lib.Il2CppMethod GetStyleHashCode_1 => _m474;
+            public static global::H3Lib.Il2CppMethod AddFloatToInternalTextBackingArray => _m476;
+            public static global::H3Lib.Il2CppMethod AddIntegerToInternalTextBackingArray => _m478;
+            public static global::H3Lib.Il2CppMethod InternalTextBackingArrayToString => _m480;
+            public static global::H3Lib.Il2CppMethod SetArraySizes => _m482;
+            public static global::H3Lib.Il2CppMethod GetPreferredValues => _m484;
+            public static global::H3Lib.Il2CppMethod GetPreferredValues_1 => _m486;
+            public static global::H3Lib.Il2CppMethod GetPreferredValues_2 => _m488;
+            public static global::H3Lib.Il2CppMethod GetPreferredValues_3 => _m490;
+            public static global::H3Lib.Il2CppMethod GetPreferredWidth => _m492;
+            public static global::H3Lib.Il2CppMethod GetPreferredWidth_1 => _m494;
+            public static global::H3Lib.Il2CppMethod GetPreferredWidth_2 => _m496;
+            public static global::H3Lib.Il2CppMethod GetPreferredHeight => _m498;
+            public static global::H3Lib.Il2CppMethod GetPreferredHeight_1 => _m500;
+            public static global::H3Lib.Il2CppMethod GetRenderedValues => _m502;
+            public static global::H3Lib.Il2CppMethod GetRenderedValues_1 => _m504;
+            public static global::H3Lib.Il2CppMethod GetRenderedWidth => _m506;
+            public static global::H3Lib.Il2CppMethod GetRenderedWidth_1 => _m508;
+            public static global::H3Lib.Il2CppMethod GetRenderedHeight => _m510;
+            public static global::H3Lib.Il2CppMethod GetRenderedHeight_1 => _m512;
+            public static global::H3Lib.Il2CppMethod CalculatePreferredValues => _m514;
+            public static global::H3Lib.Il2CppMethod GetCompoundBounds => _m516;
+            public static global::H3Lib.Il2CppMethod GetCanvasSpaceClippingRect => _m518;
+            public static global::H3Lib.Il2CppMethod GetTextBounds => _m520;
+            public static global::H3Lib.Il2CppMethod GetTextBounds_1 => _m522;
+            public static global::H3Lib.Il2CppMethod AdjustLineOffset => _m524;
+            public static global::H3Lib.Il2CppMethod ResizeLineExtents => _m526;
+            public static global::H3Lib.Il2CppMethod GetTextInfo => _m528;
+            public static global::H3Lib.Il2CppMethod ComputeMarginSize => _m530;
+            public static global::H3Lib.Il2CppMethod InsertNewLine => _m532;
+            public static global::H3Lib.Il2CppMethod SaveWordWrappingState => _m534;
+            public static global::H3Lib.Il2CppMethod RestoreWordWrappingState => _m536;
+            public static global::H3Lib.Il2CppMethod SaveGlyphVertexInfo => _m538;
+            public static global::H3Lib.Il2CppMethod SaveSpriteVertexInfo => _m540;
+            public static global::H3Lib.Il2CppMethod FillCharacterVertexBuffers => _m542;
+            public static global::H3Lib.Il2CppMethod FillCharacterVertexBuffers_1 => _m544;
+            public static global::H3Lib.Il2CppMethod FillSpriteVertexBuffers => _m546;
+            public static global::H3Lib.Il2CppMethod DrawUnderlineMesh => _m548;
+            public static global::H3Lib.Il2CppMethod DrawTextHighlight => _m550;
+            public static global::H3Lib.Il2CppMethod LoadDefaultSettings => _m552;
+            public static global::H3Lib.Il2CppMethod GetSpecialCharacters => _m554;
+            public static global::H3Lib.Il2CppMethod GetEllipsisSpecialCharacter => _m556;
+            public static global::H3Lib.Il2CppMethod GetUnderlineSpecialCharacter => _m558;
+            public static global::H3Lib.Il2CppMethod ReplaceTagWithCharacter => _m560;
+            public static global::H3Lib.Il2CppMethod GetFontAssetForWeight => _m562;
+            public static global::H3Lib.Il2CppMethod GetTextElement => _m564;
+            public static global::H3Lib.Il2CppMethod SetActiveSubMeshes => _m566;
+            public static global::H3Lib.Il2CppMethod DestroySubMeshObjects => _m568;
+            public static global::H3Lib.Il2CppMethod ClearMesh => _m570;
+            public static global::H3Lib.Il2CppMethod ClearMesh_1 => _m572;
+            public static global::H3Lib.Il2CppMethod GetParsedText => _m574;
+            public static global::H3Lib.Il2CppMethod IsSelfOrLinkedAncestor => _m576;
+            public static global::H3Lib.Il2CppMethod ReleaseLinkedTextComponent => _m578;
+            public static global::H3Lib.Il2CppMethod DoMissingGlyphCallback => _m580;
+            public static global::H3Lib.Il2CppMethod PackUV => _m582;
+            public static global::H3Lib.Il2CppMethod PackUV_1 => _m584;
+            public static global::H3Lib.Il2CppMethod InternalUpdate => _m586;
+            public static global::H3Lib.Il2CppMethod HexToInt => _m588;
+            public static global::H3Lib.Il2CppMethod IsValidUTF16 => _m590;
+            public static global::H3Lib.Il2CppMethod GetUTF16 => _m592;
+            public static global::H3Lib.Il2CppMethod GetUTF16_1 => _m594;
+            public static global::H3Lib.Il2CppMethod IsValidUTF32 => _m596;
+            public static global::H3Lib.Il2CppMethod GetUTF32 => _m598;
+            public static global::H3Lib.Il2CppMethod GetUTF32_1 => _m600;
+            public static global::H3Lib.Il2CppMethod HexCharsToColor => _m602;
+            public static global::H3Lib.Il2CppMethod HexCharsToColor_1 => _m604;
+            public static global::H3Lib.Il2CppMethod GetAttributeParameters => _m606;
+            public static global::H3Lib.Il2CppMethod ConvertToFloat => _m608;
+            public static global::H3Lib.Il2CppMethod ConvertToFloat_1 => _m610;
+            public static global::H3Lib.Il2CppMethod ClearMarkupTagAttributes => _m612;
+            public static global::H3Lib.Il2CppMethod ValidateHtmlTag => _m614;
         }
     }
 
@@ -15144,7 +15208,8 @@ namespace H3Game.TMPro
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("TMPro", "TMP_Text").Nested("TextBackingContainer"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint m_Array;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __m_Array;
+        public global::H3Lib.GameArray<uint>? m_Array { get => global::H3Lib.GameArray<uint>.From(__m_Array, global::H3Lib.GameItem.Value<uint>()); set => __m_Array = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public int m_Index;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Text")) : __m0;
@@ -15160,14 +15225,14 @@ namespace H3Game.TMPro
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_Item", "System.Int32", "System.UInt32")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Resize", "System.Int32")) : __m12;
-        public nint Text
+        public global::H3Lib.GameArray<uint>? Text
         {
             get
             {
                 fixed (TMP_Text_TextBackingContainer* __s = &this)
                 {
                     nint __r = _m0.InvokeRaw((nint)__s, null);
-                    return __r;
+                    return global::H3Lib.GameArray<uint>.From(__r, global::H3Lib.GameItem.Value<uint>());
                 }
             }
         }
@@ -15514,10 +15579,10 @@ namespace H3Game.TMPro
             __a[0] = (nint)(&isVolumetric);
             _m8.InvokeRaw(Ptr, __a);
         }
-        public void ClearUnusedVertices(nint materials)
+        public void ClearUnusedVertices(global::H3Lib.GameArray<global::H3Game.TMPro.MaterialReference>? materials)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = materials;
+            __a[0] = (nint)materials;
             _m10.InvokeRaw(Ptr, __a);
         }
         public void ClearLineInfo()
@@ -15528,10 +15593,10 @@ namespace H3Game.TMPro
         {
             _m14.InvokeRaw(Ptr, null);
         }
-        public nint CopyMeshInfoVertexData()
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_MeshInfo>? CopyMeshInfoVertexData()
         {
             nint __r = _m16.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.TMPro.TMP_MeshInfo>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_MeshInfo>());
         }
         public static global::H3Lib.Unity.Vector2 k_InfinityVectorPositive { get => _f0.GetStatic<global::H3Lib.Unity.Vector2>(); set => _f0.SetStatic(value); }
         public static global::H3Lib.Unity.Vector2 k_InfinityVectorNegative { get => _f1.GetStatic<global::H3Lib.Unity.Vector2>(); set => _f1.SetStatic(value); }
@@ -15544,13 +15609,13 @@ namespace H3Game.TMPro
         public int lineCount { get => _f8.Get<int>(Ptr); set => _f8.Set(Ptr, value); }
         public int pageCount { get => _f9.Get<int>(Ptr); set => _f9.Set(Ptr, value); }
         public int materialCount { get => _f10.Get<int>(Ptr); set => _f10.Set(Ptr, value); }
-        public nint characterInfo { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
-        public nint wordInfo { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
-        public nint linkInfo { get => _f13.GetObject(Ptr); set => _f13.SetObject(Ptr, value); }
-        public nint lineInfo { get => _f14.GetObject(Ptr); set => _f14.SetObject(Ptr, value); }
-        public nint pageInfo { get => _f15.GetObject(Ptr); set => _f15.SetObject(Ptr, value); }
-        public nint meshInfo { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
-        public nint m_CachedMeshInfo { get => _f17.GetObject(Ptr); set => _f17.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_CharacterInfo>? characterInfo { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_CharacterInfo>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_CharacterInfo>()); set => _f11.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_WordInfo>? wordInfo { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_WordInfo>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_WordInfo>()); set => _f12.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_LinkInfo>? linkInfo { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_LinkInfo>.From(_f13.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_LinkInfo>()); set => _f13.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_LineInfo>? lineInfo { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_LineInfo>.From(_f14.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_LineInfo>()); set => _f14.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_PageInfo>? pageInfo { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_PageInfo>.From(_f15.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.TMPro.TMP_PageInfo>()); set => _f15.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_MeshInfo>? meshInfo { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_MeshInfo>.From(_f16.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_MeshInfo>()); set => _f16.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_MeshInfo>? m_CachedMeshInfo { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_MeshInfo>.From(_f17.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.TMP_MeshInfo>()); set => _f17.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of TMP_TextInfo, for Hook.Install.</summary>
         public static class Methods
         {
@@ -16043,7 +16108,7 @@ namespace H3Game.TMPro
             nint __r = _m48.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint m_rectWorldCorners { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_rectWorldCorners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of TMP_TextUtilities, for Hook.Install.</summary>
         public static class Methods
         {
@@ -16248,13 +16313,13 @@ namespace H3Game.TMPro
         }
         public static global::H3Game.TMPro.TMP_UpdateManager? s_Instance { get => global::H3Game.TMPro.TMP_UpdateManager.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         public nint m_LayoutQueueLookup { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint m_LayoutRebuildQueue { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Text?>? m_LayoutRebuildQueue { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Text?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Text.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public nint m_GraphicQueueLookup { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint m_GraphicRebuildQueue { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Text?>? m_GraphicRebuildQueue { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Text?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Text.From)); set => _f4.SetObject(Ptr, (nint)value); }
         public nint m_InternalUpdateLookup { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint m_InternalUpdateQueue { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Text?>? m_InternalUpdateQueue { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Text?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Text.From)); set => _f6.SetObject(Ptr, (nint)value); }
         public nint m_CullingUpdateLookup { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint m_CullingUpdateQueue { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.TMP_Text?>? m_CullingUpdateQueue { get => global::H3Lib.GameList<global::H3Game.TMPro.TMP_Text?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Text.From)); set => _f8.SetObject(Ptr, (nint)value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_RegisterTextObjectForUpdateMarker { get => _f9.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f9.SetStatic(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_RegisterTextElementForGraphicRebuildMarker { get => _f10.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f10.SetStatic(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_RegisterTextElementForCullingUpdateMarker { get => _f11.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f11.SetStatic(value); }
@@ -16379,9 +16444,9 @@ namespace H3Game.TMPro
             _m18.InvokeRaw(Ptr, __a);
         }
         public static global::H3Game.TMPro.TMP_UpdateRegistry? s_Instance { get => global::H3Game.TMPro.TMP_UpdateRegistry.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
-        public nint m_LayoutRebuildQueue { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<nint>? m_LayoutRebuildQueue { get => global::H3Lib.GameList<nint>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Pointer); set => _f1.SetObject(Ptr, (nint)value); }
         public nint m_LayoutQueueLookup { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint m_GraphicRebuildQueue { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<nint>? m_GraphicRebuildQueue { get => global::H3Lib.GameList<nint>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Pointer); set => _f3.SetObject(Ptr, (nint)value); }
         public nint m_GraphicQueueLookup { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         /// <summary>The game methods of TMP_UpdateRegistry, for Hook.Install.</summary>
         public static class Methods
@@ -16673,38 +16738,38 @@ namespace H3Game.TMPro
             nint __r = _m0.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint ToIntArray(string text)
+        public static global::H3Lib.GameArray<int>? ToIntArray(string text)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = text == null ? 0 : global::H3Lib.Il2Cpp.String(text);
             nint __r = _m2.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<int>.From(__r, global::H3Lib.GameItem.Value<int>());
         }
-        public static string ArrayToString(nint chars)
+        public static string ArrayToString(global::H3Lib.GameArray<char>? chars)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = chars;
+            __a[0] = (nint)chars;
             nint __r = _m4.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static string IntToString(nint unicodes)
+        public static string IntToString(global::H3Lib.GameArray<int>? unicodes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = unicodes;
+            __a[0] = (nint)unicodes;
             nint __r = _m6.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static string UintToString(nint unicodes)
+        public static string UintToString(global::H3Lib.GameList<uint>? unicodes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = unicodes;
+            __a[0] = (nint)unicodes;
             nint __r = _m8.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static string IntToString(nint unicodes, int start, int length)
+        public static string IntToString(global::H3Lib.GameArray<int>? unicodes, int start, int length)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = unicodes;
+            __a[0] = (nint)unicodes;
             __a[1] = (nint)(&start);
             __a[2] = (nint)(&length);
             nint __r = _m10.InvokeRaw(0, __a);
@@ -17124,20 +17189,20 @@ namespace H3Game.TMPro
                 _m34.InvokeRaw(Ptr, __a);
             }
         }
-        public nint corners
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? corners
         {
             get
             {
                 nint __r = _m36.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
             }
         }
-        public nint worldCorners
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? worldCorners
         {
             get
             {
                 nint __r = _m38.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
             }
         }
         public global::H3Game.UnityEngine.Vector4 margins
@@ -17221,8 +17286,8 @@ namespace H3Game.TMPro
         public bool m_isDefaultWidth { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         public bool m_isDefaultHeight { get => _f5.Get<bool>(Ptr); set => _f5.Set(Ptr, value); }
         public bool m_isAutoFitting { get => _f6.Get<bool>(Ptr); set => _f6.Set(Ptr, value); }
-        public nint m_corners { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint m_worldCorners { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_corners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f7.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_worldCorners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Vector4 m_margins { get => _f9.Get<global::H3Game.UnityEngine.Vector4>(Ptr); set => _f9.Set(Ptr, value); }
         public global::H3Game.UnityEngine.RectTransform? m_rectTransform { get => global::H3Game.UnityEngine.RectTransform.From(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, (nint)value); }
         public static global::H3Lib.Unity.Vector2 k_defaultSize { get => _f11.GetStatic<global::H3Lib.Unity.Vector2>(); set => _f11.SetStatic(value); }
@@ -17765,12 +17830,12 @@ namespace H3Game.TMPro
             nint __r = _m92.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.Material.From(__r);
         }
-        public nint GetMaterials(nint mats)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? GetMaterials(global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? mats)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = mats;
+            __a[0] = (nint)mats;
             nint __r = _m94.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From));
         }
         public void SetSharedMaterial(global::H3Game.UnityEngine.Material? mat)
         {
@@ -17778,15 +17843,15 @@ namespace H3Game.TMPro
             __a[0] = (nint)mat;
             _m96.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public nint GetSharedMaterials()
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? GetSharedMaterials()
         {
             nint __r = _m98.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From));
         }
-        public void SetSharedMaterials(nint materials)
+        public void SetSharedMaterials(global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? materials)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = materials;
+            __a[0] = (nint)materials;
             _m100.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void SetOutlineThickness(float thickness)
@@ -17823,10 +17888,10 @@ namespace H3Game.TMPro
         {
             _m114.InvokeRaw(Ptr, null);
         }
-        public int SetArraySizes(nint textProcessingArray)
+        public int SetArraySizes(global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? textProcessingArray)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = textProcessingArray;
+            __a[0] = (nint)textProcessingArray;
             nint __r = _m116.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -17858,10 +17923,10 @@ namespace H3Game.TMPro
         {
             _m130.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public nint GetTextContainerLocalCorners()
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? GetTextContainerLocalCorners()
         {
             nint __r = _m132.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
         }
         public void SetMeshFilters(bool state)
         {
@@ -17919,10 +17984,10 @@ namespace H3Game.TMPro
         public bool m_isFirstAllocation { get => _f8.Get<bool>(Ptr); set => _f8.Set(Ptr, value); }
         public int m_max_characters { get => _f9.Get<int>(Ptr); set => _f9.Set(Ptr, value); }
         public int m_max_numberOfLines { get => _f10.Get<int>(Ptr); set => _f10.Set(Ptr, value); }
-        public nint m_subTextObjects { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_SubMesh?>? m_subTextObjects { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_SubMesh?>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_SubMesh.From)); set => _f11.SetObject(Ptr, (nint)value); }
         public global::H3Game.TMPro.MaskingTypes m_maskType { get => _f12.Get<global::H3Game.TMPro.MaskingTypes>(Ptr); set => _f12.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Matrix4x4 m_EnvMapMatrix { get => _f13.Get<global::H3Game.UnityEngine.Matrix4x4>(Ptr); set => _f13.Set(Ptr, value); }
-        public nint m_RectTransformCorners { get => _f14.GetObject(Ptr); set => _f14.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_RectTransformCorners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f14.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f14.SetObject(Ptr, (nint)value); }
         public bool m_isRegisteredForEvents { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_GenerateTextMarker { get => _f16.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f16.SetStatic(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_SetArraySizesMarker { get => _f17.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f17.SetStatic(value); }
@@ -18497,12 +18562,12 @@ namespace H3Game.TMPro
             nint __r = _m90.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.Material.From(__r);
         }
-        public nint GetMaterials(nint mats)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? GetMaterials(global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? mats)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = mats;
+            __a[0] = (nint)mats;
             nint __r = _m92.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From));
         }
         public void SetSharedMaterial(global::H3Game.UnityEngine.Material? mat)
         {
@@ -18510,15 +18575,15 @@ namespace H3Game.TMPro
             __a[0] = (nint)mat;
             _m94.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public nint GetSharedMaterials()
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? GetSharedMaterials()
         {
             nint __r = _m96.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From));
         }
-        public void SetSharedMaterials(nint materials)
+        public void SetSharedMaterials(global::H3Lib.GameArray<global::H3Game.UnityEngine.Material?>? materials)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = materials;
+            __a[0] = (nint)materials;
             _m98.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void SetOutlineThickness(float thickness)
@@ -18557,10 +18622,10 @@ namespace H3Game.TMPro
             __a[0] = (nint)(&size);
             _m112.InvokeRaw(Ptr, __a);
         }
-        public int SetArraySizes(nint textProcessingArray)
+        public int SetArraySizes(global::H3Lib.GameArray<global::H3Game.TMPro.TMP_Text_TextProcessingElement>? textProcessingArray)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = textProcessingArray;
+            __a[0] = (nint)textProcessingArray;
             nint __r = _m114.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -18596,10 +18661,10 @@ namespace H3Game.TMPro
         {
             _m130.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public nint GetTextContainerLocalCorners()
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? GetTextContainerLocalCorners()
         {
             nint __r = _m132.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(__r, global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>());
         }
         public void SetActiveSubMeshes(bool state)
         {
@@ -18635,9 +18700,9 @@ namespace H3Game.TMPro
         public bool m_ValidRect { get => _f5.Get<bool>(Ptr); set => _f5.Set(Ptr, value); }
         public nint OnPreRenderText { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
         public bool m_hasFontAssetChanged { get => _f7.Get<bool>(Ptr); set => _f7.Set(Ptr, value); }
-        public nint m_subTextObjects { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.TMPro.TMP_SubMeshUI?>? m_subTextObjects { get => global::H3Lib.GameArray<global::H3Game.TMPro.TMP_SubMeshUI?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_SubMeshUI.From)); set => _f8.SetObject(Ptr, (nint)value); }
         public float m_previousLossyScaleY { get => _f9.Get<float>(Ptr); set => _f9.Set(Ptr, value); }
-        public nint m_RectTransformCorners { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_RectTransformCorners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f10.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f10.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.CanvasRenderer? m_canvasRenderer { get => global::H3Game.UnityEngine.CanvasRenderer.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Canvas? m_canvas { get => global::H3Game.UnityEngine.Canvas.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
         public float m_CanvasScaleFactor { get => _f13.Get<float>(Ptr); set => _f13.Set(Ptr, value); }
@@ -19089,7 +19154,7 @@ namespace H3Game.TMPro.SpriteAssetUtilities
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("frames")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("meta")) : __f1;
-        public nint frames { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.TMPro.SpriteAssetUtilities.TexturePacker_JsonArray_Frame>? frames { get => global::H3Lib.GameList<global::H3Game.TMPro.SpriteAssetUtilities.TexturePacker_JsonArray_Frame>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.TMPro.SpriteAssetUtilities.TexturePacker_JsonArray_Frame>()); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.TMPro.SpriteAssetUtilities.TexturePacker_JsonArray_Meta meta { get => _f1.Get<global::H3Game.TMPro.SpriteAssetUtilities.TexturePacker_JsonArray_Meta>(Ptr); set => _f1.Set(Ptr, value); }
     }
 

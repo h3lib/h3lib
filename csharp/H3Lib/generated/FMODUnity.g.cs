@@ -921,13 +921,13 @@ namespace H3Game.FMOD.Studio
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public int setParametersByIDs(nint ids, nint values, int count, bool ignoreseekspeed)
+        public int setParametersByIDs(nint ids, global::H3Lib.GameArray<float>? values, int count, bool ignoreseekspeed)
         {
             fixed (EventInstance* __s = &this)
             {
                 nint* __a = stackalloc nint[4];
                 __a[0] = ids;
-                __a[1] = values;
+                __a[1] = (nint)values;
                 __a[2] = (nint)(&count);
                 __a[3] = (nint)(&ignoreseekspeed);
                 nint __r = _m46.InvokeRaw((nint)__s, __a);
@@ -1299,46 +1299,46 @@ namespace H3Game.FMOD.Studio
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_EventInstance_GetParameterByName(nint _event, nint name, ref float value, ref float finalvalue)
+        public static int FMOD_Studio_EventInstance_GetParameterByName(nint _event, global::H3Lib.GameArray<byte>? name, ref float value, ref float finalvalue)
         {
             fixed (float* __p2 = &value)
             fixed (float* __p3 = &finalvalue)
             {
                 nint* __a = stackalloc nint[4];
                 __a[0] = (nint)(&_event);
-                __a[1] = name;
+                __a[1] = (nint)name;
                 __a[2] = (nint)__p2;
                 __a[3] = (nint)__p3;
                 nint __r = _m118.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_EventInstance_SetParameterByName(nint _event, nint name, float value, bool ignoreseekspeed)
+        public static int FMOD_Studio_EventInstance_SetParameterByName(nint _event, global::H3Lib.GameArray<byte>? name, float value, bool ignoreseekspeed)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&_event);
-            __a[1] = name;
+            __a[1] = (nint)name;
             __a[2] = (nint)(&value);
             __a[3] = (nint)(&ignoreseekspeed);
             nint __r = _m120.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int FMOD_Studio_EventInstance_SetParameterByNameWithLabel(nint _event, nint name, nint label, bool ignoreseekspeed)
+        public static int FMOD_Studio_EventInstance_SetParameterByNameWithLabel(nint _event, global::H3Lib.GameArray<byte>? name, global::H3Lib.GameArray<byte>? label, bool ignoreseekspeed)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&_event);
-            __a[1] = name;
-            __a[2] = label;
+            __a[1] = (nint)name;
+            __a[2] = (nint)label;
             __a[3] = (nint)(&ignoreseekspeed);
             nint __r = _m122.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int FMOD_Studio_EventInstance_SetParametersByIDs(nint _event, nint ids, nint values, int count, bool ignoreseekspeed)
+        public static int FMOD_Studio_EventInstance_SetParametersByIDs(nint _event, nint ids, global::H3Lib.GameArray<float>? values, int count, bool ignoreseekspeed)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&_event);
             __a[1] = ids;
-            __a[2] = values;
+            __a[2] = (nint)values;
             __a[3] = (nint)(&count);
             __a[4] = (nint)(&ignoreseekspeed);
             nint __r = _m124.InvokeRaw(0, __a);
@@ -1758,13 +1758,13 @@ namespace H3Game.FMOD.Studio
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public int setParametersByIDs(nint ids, nint values, int count, bool ignoreseekspeed)
+        public int setParametersByIDs(nint ids, global::H3Lib.GameArray<float>? values, int count, bool ignoreseekspeed)
         {
             fixed (System* __s = &this)
             {
                 nint* __a = stackalloc nint[4];
                 __a[0] = ids;
-                __a[1] = values;
+                __a[1] = (nint)values;
                 __a[2] = (nint)(&count);
                 __a[3] = (nint)(&ignoreseekspeed);
                 nint __r = _m18.InvokeRaw((nint)__s, __a);
@@ -2084,49 +2084,49 @@ namespace H3Game.FMOD.Studio
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_System_GetEvent(nint system, nint path, ref nint _event)
+        public static int FMOD_Studio_System_GetEvent(nint system, global::H3Lib.GameArray<byte>? path, ref nint _event)
         {
             fixed (nint* __p2 = &_event)
             {
                 nint* __a = stackalloc nint[3];
                 __a[0] = (nint)(&system);
-                __a[1] = path;
+                __a[1] = (nint)path;
                 __a[2] = (nint)__p2;
                 nint __r = _m80.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_System_GetBus(nint system, nint path, ref nint bus)
+        public static int FMOD_Studio_System_GetBus(nint system, global::H3Lib.GameArray<byte>? path, ref nint bus)
         {
             fixed (nint* __p2 = &bus)
             {
                 nint* __a = stackalloc nint[3];
                 __a[0] = (nint)(&system);
-                __a[1] = path;
+                __a[1] = (nint)path;
                 __a[2] = (nint)__p2;
                 nint __r = _m82.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_System_GetVCA(nint system, nint path, ref nint vca)
+        public static int FMOD_Studio_System_GetVCA(nint system, global::H3Lib.GameArray<byte>? path, ref nint vca)
         {
             fixed (nint* __p2 = &vca)
             {
                 nint* __a = stackalloc nint[3];
                 __a[0] = (nint)(&system);
-                __a[1] = path;
+                __a[1] = (nint)path;
                 __a[2] = (nint)__p2;
                 nint __r = _m84.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_System_GetBank(nint system, nint path, ref nint bank)
+        public static int FMOD_Studio_System_GetBank(nint system, global::H3Lib.GameArray<byte>? path, ref nint bank)
         {
             fixed (nint* __p2 = &bank)
             {
                 nint* __a = stackalloc nint[3];
                 __a[0] = (nint)(&system);
-                __a[1] = path;
+                __a[1] = (nint)path;
                 __a[2] = (nint)__p2;
                 nint __r = _m86.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -2184,13 +2184,13 @@ namespace H3Game.FMOD.Studio
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_System_GetParameterLabelByName(nint system, nint name, int labelindex, nint label, int size, ref int retrieved)
+        public static int FMOD_Studio_System_GetParameterLabelByName(nint system, global::H3Lib.GameArray<byte>? name, int labelindex, nint label, int size, ref int retrieved)
         {
             fixed (int* __p5 = &retrieved)
             {
                 nint* __a = stackalloc nint[6];
                 __a[0] = (nint)(&system);
-                __a[1] = name;
+                __a[1] = (nint)name;
                 __a[2] = (nint)(&labelindex);
                 __a[3] = (nint)(&label);
                 __a[4] = (nint)(&size);
@@ -2199,58 +2199,58 @@ namespace H3Game.FMOD.Studio
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_System_SetParametersByIDs(nint system, nint ids, nint values, int count, bool ignoreseekspeed)
+        public static int FMOD_Studio_System_SetParametersByIDs(nint system, nint ids, global::H3Lib.GameArray<float>? values, int count, bool ignoreseekspeed)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&system);
             __a[1] = ids;
-            __a[2] = values;
+            __a[2] = (nint)values;
             __a[3] = (nint)(&count);
             __a[4] = (nint)(&ignoreseekspeed);
             nint __r = _m98.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int FMOD_Studio_System_GetParameterByName(nint system, nint name, ref float value, ref float finalvalue)
+        public static int FMOD_Studio_System_GetParameterByName(nint system, global::H3Lib.GameArray<byte>? name, ref float value, ref float finalvalue)
         {
             fixed (float* __p2 = &value)
             fixed (float* __p3 = &finalvalue)
             {
                 nint* __a = stackalloc nint[4];
                 __a[0] = (nint)(&system);
-                __a[1] = name;
+                __a[1] = (nint)name;
                 __a[2] = (nint)__p2;
                 __a[3] = (nint)__p3;
                 nint __r = _m100.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_System_SetParameterByName(nint system, nint name, float value, bool ignoreseekspeed)
+        public static int FMOD_Studio_System_SetParameterByName(nint system, global::H3Lib.GameArray<byte>? name, float value, bool ignoreseekspeed)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&system);
-            __a[1] = name;
+            __a[1] = (nint)name;
             __a[2] = (nint)(&value);
             __a[3] = (nint)(&ignoreseekspeed);
             nint __r = _m102.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int FMOD_Studio_System_SetParameterByNameWithLabel(nint system, nint name, nint label, bool ignoreseekspeed)
+        public static int FMOD_Studio_System_SetParameterByNameWithLabel(nint system, global::H3Lib.GameArray<byte>? name, global::H3Lib.GameArray<byte>? label, bool ignoreseekspeed)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&system);
-            __a[1] = name;
-            __a[2] = label;
+            __a[1] = (nint)name;
+            __a[2] = (nint)label;
             __a[3] = (nint)(&ignoreseekspeed);
             nint __r = _m104.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int FMOD_Studio_System_LookupID(nint system, nint path, ref global::H3Game.FMOD.GUID id)
+        public static int FMOD_Studio_System_LookupID(nint system, global::H3Lib.GameArray<byte>? path, ref global::H3Game.FMOD.GUID id)
         {
             fixed (global::H3Game.FMOD.GUID* __p2 = &id)
             {
                 nint* __a = stackalloc nint[3];
                 __a[0] = (nint)(&system);
-                __a[1] = path;
+                __a[1] = (nint)path;
                 __a[2] = (nint)__p2;
                 nint __r = _m106.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -2311,13 +2311,13 @@ namespace H3Game.FMOD.Studio
             nint __r = _m116.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int FMOD_Studio_System_LoadBankFile(nint system, nint filename, uint flags, ref nint bank)
+        public static int FMOD_Studio_System_LoadBankFile(nint system, global::H3Lib.GameArray<byte>? filename, uint flags, ref nint bank)
         {
             fixed (nint* __p3 = &bank)
             {
                 nint* __a = stackalloc nint[4];
                 __a[0] = (nint)(&system);
-                __a[1] = filename;
+                __a[1] = (nint)filename;
                 __a[2] = (nint)(&flags);
                 __a[3] = (nint)__p3;
                 nint __r = _m118.InvokeRaw(0, __a);
@@ -2360,11 +2360,11 @@ namespace H3Game.FMOD.Studio
             nint __r = _m126.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int FMOD_Studio_System_StartCommandCapture(nint system, nint filename, uint flags)
+        public static int FMOD_Studio_System_StartCommandCapture(nint system, global::H3Lib.GameArray<byte>? filename, uint flags)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&system);
-            __a[1] = filename;
+            __a[1] = (nint)filename;
             __a[2] = (nint)(&flags);
             nint __r = _m128.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -2376,13 +2376,13 @@ namespace H3Game.FMOD.Studio
             nint __r = _m130.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int FMOD_Studio_System_LoadCommandReplay(nint system, nint filename, uint flags, ref nint replay)
+        public static int FMOD_Studio_System_LoadCommandReplay(nint system, global::H3Lib.GameArray<byte>? filename, uint flags, ref nint replay)
         {
             fixed (nint* __p3 = &replay)
             {
                 nint* __a = stackalloc nint[4];
                 __a[0] = (nint)(&system);
-                __a[1] = filename;
+                __a[1] = (nint)filename;
                 __a[2] = (nint)(&flags);
                 __a[3] = (nint)__p3;
                 nint __r = _m132.InvokeRaw(0, __a);
@@ -2400,13 +2400,13 @@ namespace H3Game.FMOD.Studio
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int FMOD_Studio_System_GetBankList(nint system, nint array, int capacity, ref int count)
+        public static int FMOD_Studio_System_GetBankList(nint system, global::H3Lib.GameArray<nint>? array, int capacity, ref int count)
         {
             fixed (int* __p3 = &count)
             {
                 nint* __a = stackalloc nint[4];
                 __a[0] = (nint)(&system);
-                __a[1] = array;
+                __a[1] = (nint)array;
                 __a[2] = (nint)(&capacity);
                 __a[3] = (nint)__p3;
                 nint __r = _m136.InvokeRaw(0, __a);

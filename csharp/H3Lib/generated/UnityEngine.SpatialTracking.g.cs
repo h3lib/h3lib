@@ -103,7 +103,7 @@ namespace H3Game.UnityEngine.SpatialTracking
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.SpatialTracking.PoseDataFlags*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint nodeStates { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.XR.XRNodeState>? nodeStates { get => global::H3Lib.GameList<global::H3Game.UnityEngine.XR.XRNodeState>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.XR.XRNodeState>()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of PoseDataSource, for Hook.Install.</summary>
         public static class Methods
         {
@@ -443,7 +443,7 @@ namespace H3Game.UnityEngine.SpatialTracking
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("DeviceData")) : __f0;
-        public static nint DeviceData { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.SpatialTracking.TrackedPoseDriverDataDescription_PoseData>? DeviceData { get => global::H3Lib.GameList<global::H3Game.UnityEngine.SpatialTracking.TrackedPoseDriverDataDescription_PoseData>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SpatialTracking.TrackedPoseDriverDataDescription_PoseData>()); set => _f0.SetStaticObject((nint)value); }
     }
 
     // UnityEngine.SpatialTracking.TrackedPoseDriverDataDescription/PoseData (UnityEngine.SpatialTracking.dll)
@@ -452,8 +452,10 @@ namespace H3Game.UnityEngine.SpatialTracking
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.SpatialTracking", "TrackedPoseDriverDataDescription").Nested("PoseData"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint PoseNames;
-        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Poses;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __PoseNames;
+        public global::H3Lib.GameList<string?>? PoseNames { get => global::H3Lib.GameList<string?>.From(__PoseNames, global::H3Lib.GameItem.String); set => __PoseNames = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __Poses;
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.SpatialTracking.TrackedPoseDriver_TrackedPose>? Poses { get => global::H3Lib.GameList<global::H3Game.UnityEngine.SpatialTracking.TrackedPoseDriver_TrackedPose>.From(__Poses, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.SpatialTracking.TrackedPoseDriver_TrackedPose>()); set => __Poses = (nint)value; }
     }
 
 }

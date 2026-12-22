@@ -267,19 +267,13 @@ public abstract unsafe class VendoApp(string name, Color color)
     static void MakeShootable(VendOS vendos, UnityEngine.GameObject go)
     {
         H3Game.Footlong.SharedUI.GetHitToUISpace? handler = vendos._shootUIHandler;
-        nint old = handler == null ? 0 : handler._canvases;
-        if (handler == null || old == 0) return;
+        if (handler?._canvases == null) return;
         // Without destroyed ones, such as a copied app we replaced.
-        var canvases = new List<nint>();
-        for (int i = 0; i < Il2Cpp.ArrayLength(old); i++)
-        {
-            nint canvas = Il2Cpp.ArrayData<nint>(old)[i];
-            if (canvas != 0 && UnityEngine.Object.IsNativeObjectAlive(new UnityEngine.Object(canvas))) canvases.Add(canvas);
-        }
-        nint grown = Il2Cpp.Api.array_new(UnityEngine.Canvas.GameClass.Ptr, (nuint)canvases.Count + 1);
-        for (int i = 0; i < canvases.Count; i++) Il2Cpp.SetArrayItem(grown, i, canvases[i]);
-        Il2Cpp.SetArrayItem(grown, canvases.Count, go.GetComponent(UnityEngine.Canvas.GameClass.TypeObject));
-        handler._canvases = grown;
+        var canvases = new List<UnityEngine.Canvas?>();
+        foreach (UnityEngine.Canvas? canvas in handler._canvases)
+            if (canvas != null && UnityEngine.Object.IsNativeObjectAlive(canvas)) canvases.Add(canvas);
+        canvases.Add(UnityEngine.Canvas.From(go.GetComponent(UnityEngine.Canvas.GameClass.TypeObject)));
+        handler._canvases = GameArray.Of(UnityEngine.Canvas.GameClass, UnityEngine.Canvas.From, canvases);
     }
 
     // The canvas and the two raycasters (mouse-like pointers, VR hands) every app has, set up like FivR's.

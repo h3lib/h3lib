@@ -200,14 +200,14 @@ namespace H3Game.Unity.Hierarchy
                 return __r == 0 ? default : *(global::H3Game.Unity.Hierarchy.HierarchyNode*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint GetChildren(ref global::H3Game.Unity.Hierarchy.HierarchyNode node)
+        public global::H3Lib.GameArray<global::H3Game.Unity.Hierarchy.HierarchyNode>? GetChildren(ref global::H3Game.Unity.Hierarchy.HierarchyNode node)
         {
             fixed (global::H3Game.Unity.Hierarchy.HierarchyNode* __p0 = &node)
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
                 nint __r = _m22.InvokeRaw(Ptr, __a);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Unity.Hierarchy.HierarchyNode>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Unity.Hierarchy.HierarchyNode>());
             }
         }
         public global::H3Game.Unity.Hierarchy.HierarchyNodeChildren EnumerateChildren(ref global::H3Game.Unity.Hierarchy.HierarchyNode node)
@@ -1717,7 +1717,8 @@ namespace H3Game.Unity.Hierarchy
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Unity.Hierarchy", "HierarchyNodeTypeHandlerBaseEnumerable").Nested("Enumerator"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint m_Handlers;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __m_Handlers;
+        public global::H3Lib.GameArray<nint>? m_Handlers { get => global::H3Lib.GameArray<nint>.From(__m_Handlers, global::H3Lib.GameItem.Value<nint>()); set => __m_Handlers = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public int m_Count;
         [global::System.Runtime.InteropServices.FieldOffset(12)] public int m_Index;
         static global::H3Lib.Il2CppMethod __m0;
@@ -1920,7 +1921,7 @@ namespace H3Game.Unity.Hierarchy
             nint __r = _m12.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public static nint s_WhiteSpaces { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<char>? s_WhiteSpaces { get => global::H3Lib.GameArray<char>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<char>()); set => _f0.SetStaticObject((nint)value); }
         public static global::H3Game.Unity.Hierarchy.HierarchySearchFilter s_Invalid { get => _f1.GetStatic<global::H3Game.Unity.Hierarchy.HierarchySearchFilter>(); set => _f1.SetStatic(value); }
         /// <summary>The game methods of HierarchySearchFilter, for Hook.Install.</summary>
         public static class Methods
@@ -1985,45 +1986,45 @@ namespace H3Game.Unity.Hierarchy
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("s_InvalidQuery")) : __f2;
         static global::H3Lib.Il2CppField __f3;
         static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("m_Query")) : __f3;
-        public nint SystemFilters
+        public global::H3Lib.GameArray<global::H3Game.Unity.Hierarchy.HierarchySearchFilter>? SystemFilters
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Unity.Hierarchy.HierarchySearchFilter>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Unity.Hierarchy.HierarchySearchFilter>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Filters
+        public global::H3Lib.GameArray<global::H3Game.Unity.Hierarchy.HierarchySearchFilter>? Filters
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Unity.Hierarchy.HierarchySearchFilter>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Unity.Hierarchy.HierarchySearchFilter>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
-        public nint TextValues
+        public global::H3Lib.GameArray<string?>? TextValues
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m10.InvokeRaw(Ptr, __a);
             }
         }

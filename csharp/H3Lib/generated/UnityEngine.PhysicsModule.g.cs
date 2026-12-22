@@ -1202,12 +1202,12 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint contacts
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.ContactPoint>? contacts
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.ContactPoint>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.ContactPoint>());
             }
         }
         public void Reuse(ref global::H3Game.UnityEngine.ContactPairHeader header, ref global::H3Game.UnityEngine.ContactPair pair)
@@ -1231,7 +1231,7 @@ namespace H3Game.UnityEngine
         public global::H3Game.UnityEngine.ContactPairHeader m_Header { get => _f0.Get<global::H3Game.UnityEngine.ContactPairHeader>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.UnityEngine.ContactPair m_Pair { get => _f1.Get<global::H3Game.UnityEngine.ContactPair>(Ptr); set => _f1.Set(Ptr, value); }
         public bool m_Flipped { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
-        public nint m_LegacyContacts { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.ContactPoint>? m_LegacyContacts { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.ContactPoint>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.ContactPoint>()); set => _f3.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of Collision, for Hook.Install.</summary>
         public static class Methods
         {
@@ -2741,12 +2741,12 @@ namespace H3Game.UnityEngine
                 }
             }
         }
-        public int ExtractContactsArray(nint managedContainer, bool flipped)
+        public int ExtractContactsArray(global::H3Lib.GameArray<global::H3Game.UnityEngine.ContactPoint>? managedContainer, bool flipped)
         {
             fixed (ContactPair* __s = &this)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = managedContainer;
+                __a[0] = (nint)managedContainer;
                 __a[1] = (nint)(&flipped);
                 nint __r = _m18.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -4823,7 +4823,7 @@ namespace H3Game.UnityEngine
             nint __r = _m74.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint Internal_RaycastAll(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Game.UnityEngine.Ray ray, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? Internal_RaycastAll(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Game.UnityEngine.Ray ray, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&physicsScene);
@@ -4832,9 +4832,9 @@ namespace H3Game.UnityEngine
             __a[3] = (nint)(&mask);
             __a[4] = (nint)(&queryTriggerInteraction);
             nint __r = _m76.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint RaycastAll(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? RaycastAll(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&origin);
@@ -4843,9 +4843,9 @@ namespace H3Game.UnityEngine
             __a[3] = (nint)(&layerMask);
             __a[4] = (nint)(&queryTriggerInteraction);
             nint __r = _m78.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint RaycastAll(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float maxDistance, int layerMask)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? RaycastAll(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float maxDistance, int layerMask)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&origin);
@@ -4853,26 +4853,26 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&maxDistance);
             __a[3] = (nint)(&layerMask);
             nint __r = _m80.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint RaycastAll(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float maxDistance)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? RaycastAll(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float maxDistance)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&origin);
             __a[1] = (nint)(&direction);
             __a[2] = (nint)(&maxDistance);
             nint __r = _m82.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint RaycastAll(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? RaycastAll(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&origin);
             __a[1] = (nint)(&direction);
             nint __r = _m84.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint RaycastAll(global::H3Game.UnityEngine.Ray ray, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? RaycastAll(global::H3Game.UnityEngine.Ray ray, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&ray);
@@ -4880,113 +4880,113 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&layerMask);
             __a[3] = (nint)(&queryTriggerInteraction);
             nint __r = _m86.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint RaycastAll(global::H3Game.UnityEngine.Ray ray, float maxDistance, int layerMask)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? RaycastAll(global::H3Game.UnityEngine.Ray ray, float maxDistance, int layerMask)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&ray);
             __a[1] = (nint)(&maxDistance);
             __a[2] = (nint)(&layerMask);
             nint __r = _m88.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint RaycastAll(global::H3Game.UnityEngine.Ray ray, float maxDistance)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? RaycastAll(global::H3Game.UnityEngine.Ray ray, float maxDistance)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&ray);
             __a[1] = (nint)(&maxDistance);
             nint __r = _m90.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint RaycastAll(global::H3Game.UnityEngine.Ray ray)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? RaycastAll(global::H3Game.UnityEngine.Ray ray)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&ray);
             nint __r = _m92.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static int RaycastNonAlloc(global::H3Game.UnityEngine.Ray ray, nint results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int RaycastNonAlloc(global::H3Game.UnityEngine.Ray ray, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&ray);
-            __a[1] = results;
+            __a[1] = (nint)results;
             __a[2] = (nint)(&maxDistance);
             __a[3] = (nint)(&layerMask);
             __a[4] = (nint)(&queryTriggerInteraction);
             nint __r = _m94.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RaycastNonAlloc(global::H3Game.UnityEngine.Ray ray, nint results, float maxDistance, int layerMask)
+        public static int RaycastNonAlloc(global::H3Game.UnityEngine.Ray ray, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float maxDistance, int layerMask)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&ray);
-            __a[1] = results;
+            __a[1] = (nint)results;
             __a[2] = (nint)(&maxDistance);
             __a[3] = (nint)(&layerMask);
             nint __r = _m96.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RaycastNonAlloc(global::H3Game.UnityEngine.Ray ray, nint results, float maxDistance)
+        public static int RaycastNonAlloc(global::H3Game.UnityEngine.Ray ray, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float maxDistance)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&ray);
-            __a[1] = results;
+            __a[1] = (nint)results;
             __a[2] = (nint)(&maxDistance);
             nint __r = _m98.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RaycastNonAlloc(global::H3Game.UnityEngine.Ray ray, nint results)
+        public static int RaycastNonAlloc(global::H3Game.UnityEngine.Ray ray, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&ray);
-            __a[1] = results;
+            __a[1] = (nint)results;
             nint __r = _m100.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RaycastNonAlloc(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, nint results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int RaycastNonAlloc(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&origin);
             __a[1] = (nint)(&direction);
-            __a[2] = results;
+            __a[2] = (nint)results;
             __a[3] = (nint)(&maxDistance);
             __a[4] = (nint)(&layerMask);
             __a[5] = (nint)(&queryTriggerInteraction);
             nint __r = _m102.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RaycastNonAlloc(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, nint results, float maxDistance, int layerMask)
+        public static int RaycastNonAlloc(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float maxDistance, int layerMask)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&origin);
             __a[1] = (nint)(&direction);
-            __a[2] = results;
+            __a[2] = (nint)results;
             __a[3] = (nint)(&maxDistance);
             __a[4] = (nint)(&layerMask);
             nint __r = _m104.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RaycastNonAlloc(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, nint results, float maxDistance)
+        public static int RaycastNonAlloc(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float maxDistance)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&origin);
             __a[1] = (nint)(&direction);
-            __a[2] = results;
+            __a[2] = (nint)results;
             __a[3] = (nint)(&maxDistance);
             nint __r = _m106.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RaycastNonAlloc(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, nint results)
+        public static int RaycastNonAlloc(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&origin);
             __a[1] = (nint)(&direction);
-            __a[2] = results;
+            __a[2] = (nint)results;
             nint __r = _m108.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint Query_SphereCastAll(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 origin, float radius, global::H3Lib.Unity.Vector3 direction, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? Query_SphereCastAll(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 origin, float radius, global::H3Lib.Unity.Vector3 direction, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[7];
             __a[0] = (nint)(&physicsScene);
@@ -4997,9 +4997,9 @@ namespace H3Game.UnityEngine
             __a[5] = (nint)(&mask);
             __a[6] = (nint)(&queryTriggerInteraction);
             nint __r = _m110.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint SphereCastAll(global::H3Lib.Unity.Vector3 origin, float radius, global::H3Lib.Unity.Vector3 direction, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? SphereCastAll(global::H3Lib.Unity.Vector3 origin, float radius, global::H3Lib.Unity.Vector3 direction, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&origin);
@@ -5009,9 +5009,9 @@ namespace H3Game.UnityEngine
             __a[4] = (nint)(&layerMask);
             __a[5] = (nint)(&queryTriggerInteraction);
             nint __r = _m112.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint SphereCastAll(global::H3Game.UnityEngine.Ray ray, float radius, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? SphereCastAll(global::H3Game.UnityEngine.Ray ray, float radius, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&ray);
@@ -5020,9 +5020,9 @@ namespace H3Game.UnityEngine
             __a[3] = (nint)(&layerMask);
             __a[4] = (nint)(&queryTriggerInteraction);
             nint __r = _m114.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint SphereCastAll(global::H3Game.UnityEngine.Ray ray, float radius, float maxDistance, int layerMask)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? SphereCastAll(global::H3Game.UnityEngine.Ray ray, float radius, float maxDistance, int layerMask)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&ray);
@@ -5030,9 +5030,9 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&maxDistance);
             __a[3] = (nint)(&layerMask);
             nint __r = _m116.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
-        public static nint OverlapSphere_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 position, float radius, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? OverlapSphere_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 position, float radius, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&physicsScene);
@@ -5041,9 +5041,9 @@ namespace H3Game.UnityEngine
             __a[3] = (nint)(&layerMask);
             __a[4] = (nint)(&queryTriggerInteraction);
             nint __r = _m118.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From));
         }
-        public static nint OverlapSphere(global::H3Lib.Unity.Vector3 position, float radius, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? OverlapSphere(global::H3Lib.Unity.Vector3 position, float radius, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&position);
@@ -5051,16 +5051,16 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&layerMask);
             __a[3] = (nint)(&queryTriggerInteraction);
             nint __r = _m120.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From));
         }
-        public static nint OverlapSphere(global::H3Lib.Unity.Vector3 position, float radius, int layerMask)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? OverlapSphere(global::H3Lib.Unity.Vector3 position, float radius, int layerMask)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&position);
             __a[1] = (nint)(&radius);
             __a[2] = (nint)(&layerMask);
             nint __r = _m122.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From));
         }
         public static void SyncTransforms()
         {
@@ -5102,23 +5102,23 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int OverlapSphereNonAlloc(global::H3Lib.Unity.Vector3 position, float radius, nint results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int OverlapSphereNonAlloc(global::H3Lib.Unity.Vector3 position, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&position);
             __a[1] = (nint)(&radius);
-            __a[2] = results;
+            __a[2] = (nint)results;
             __a[3] = (nint)(&layerMask);
             __a[4] = (nint)(&queryTriggerInteraction);
             nint __r = _m130.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int OverlapSphereNonAlloc(global::H3Lib.Unity.Vector3 position, float radius, nint results, int layerMask)
+        public static int OverlapSphereNonAlloc(global::H3Lib.Unity.Vector3 position, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&position);
             __a[1] = (nint)(&radius);
-            __a[2] = results;
+            __a[2] = (nint)results;
             __a[3] = (nint)(&layerMask);
             nint __r = _m132.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -5144,14 +5144,14 @@ namespace H3Game.UnityEngine
             nint __r = _m136.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int CapsuleCastNonAlloc(global::H3Lib.Unity.Vector3 point1, global::H3Lib.Unity.Vector3 point2, float radius, global::H3Lib.Unity.Vector3 direction, nint results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int CapsuleCastNonAlloc(global::H3Lib.Unity.Vector3 point1, global::H3Lib.Unity.Vector3 point2, float radius, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[8];
             __a[0] = (nint)(&point1);
             __a[1] = (nint)(&point2);
             __a[2] = (nint)(&radius);
             __a[3] = (nint)(&direction);
-            __a[4] = results;
+            __a[4] = (nint)results;
             __a[5] = (nint)(&maxDistance);
             __a[6] = (nint)(&layerMask);
             __a[7] = (nint)(&queryTriggerInteraction);
@@ -5214,7 +5214,7 @@ namespace H3Game.UnityEngine
             nint __r = _m148.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint OverlapBox_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, global::H3Lib.Unity.Quaternion orientation, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? OverlapBox_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, global::H3Lib.Unity.Quaternion orientation, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&physicsScene);
@@ -5224,9 +5224,9 @@ namespace H3Game.UnityEngine
             __a[4] = (nint)(&layerMask);
             __a[5] = (nint)(&queryTriggerInteraction);
             nint __r = _m150.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From));
         }
-        public static nint OverlapBox(global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, global::H3Lib.Unity.Quaternion orientation, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? OverlapBox(global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, global::H3Lib.Unity.Quaternion orientation, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&center);
@@ -5235,49 +5235,49 @@ namespace H3Game.UnityEngine
             __a[3] = (nint)(&layerMask);
             __a[4] = (nint)(&queryTriggerInteraction);
             nint __r = _m152.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From));
         }
-        public static int OverlapBoxNonAlloc(global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, nint results, global::H3Lib.Unity.Quaternion orientation, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int OverlapBoxNonAlloc(global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, global::H3Lib.Unity.Quaternion orientation, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&center);
             __a[1] = (nint)(&halfExtents);
-            __a[2] = results;
+            __a[2] = (nint)results;
             __a[3] = (nint)(&orientation);
             __a[4] = (nint)(&mask);
             __a[5] = (nint)(&queryTriggerInteraction);
             nint __r = _m154.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int OverlapBoxNonAlloc(global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, nint results, global::H3Lib.Unity.Quaternion orientation)
+        public static int OverlapBoxNonAlloc(global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, global::H3Lib.Unity.Quaternion orientation)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&center);
             __a[1] = (nint)(&halfExtents);
-            __a[2] = results;
+            __a[2] = (nint)results;
             __a[3] = (nint)(&orientation);
             nint __r = _m156.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int OverlapCapsuleNonAlloc(global::H3Lib.Unity.Vector3 point0, global::H3Lib.Unity.Vector3 point1, float radius, nint results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int OverlapCapsuleNonAlloc(global::H3Lib.Unity.Vector3 point0, global::H3Lib.Unity.Vector3 point1, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&point0);
             __a[1] = (nint)(&point1);
             __a[2] = (nint)(&radius);
-            __a[3] = results;
+            __a[3] = (nint)results;
             __a[4] = (nint)(&layerMask);
             __a[5] = (nint)(&queryTriggerInteraction);
             nint __r = _m158.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int OverlapCapsuleNonAlloc(global::H3Lib.Unity.Vector3 point0, global::H3Lib.Unity.Vector3 point1, float radius, nint results, int layerMask)
+        public static int OverlapCapsuleNonAlloc(global::H3Lib.Unity.Vector3 point0, global::H3Lib.Unity.Vector3 point1, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&point0);
             __a[1] = (nint)(&point1);
             __a[2] = (nint)(&radius);
-            __a[3] = results;
+            __a[3] = (nint)results;
             __a[4] = (nint)(&layerMask);
             nint __r = _m160.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -5429,7 +5429,7 @@ namespace H3Game.UnityEngine
                 _m192.InvokeRaw(0, __a);
             }
         }
-        public static nint OverlapSphere_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 position, float radius, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? OverlapSphere_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 position, float radius, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (global::H3Game.UnityEngine.PhysicsScene* __p0 = &physicsScene)
             fixed (global::H3Lib.Unity.Vector3* __p1 = &position)
@@ -5441,7 +5441,7 @@ namespace H3Game.UnityEngine
                 __a[3] = (nint)(&layerMask);
                 __a[4] = (nint)(&queryTriggerInteraction);
                 nint __r = _m194.InvokeRaw(0, __a);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From));
             }
         }
         public static bool Query_ComputePenetration_Injected(nint colliderA, ref global::H3Lib.Unity.Vector3 positionA, ref global::H3Lib.Unity.Quaternion rotationA, nint colliderB, ref global::H3Lib.Unity.Vector3 positionB, ref global::H3Lib.Unity.Quaternion rotationB, ref global::H3Lib.Unity.Vector3 direction, ref float distance)
@@ -5516,7 +5516,7 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint OverlapBox_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 center, ref global::H3Lib.Unity.Vector3 halfExtents, ref global::H3Lib.Unity.Quaternion orientation, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? OverlapBox_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 center, ref global::H3Lib.Unity.Vector3 halfExtents, ref global::H3Lib.Unity.Quaternion orientation, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (global::H3Game.UnityEngine.PhysicsScene* __p0 = &physicsScene)
             fixed (global::H3Lib.Unity.Vector3* __p1 = &center)
@@ -5531,7 +5531,7 @@ namespace H3Game.UnityEngine
                 __a[4] = (nint)(&layerMask);
                 __a[5] = (nint)(&queryTriggerInteraction);
                 nint __r = _m204.InvokeRaw(0, __a);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From));
             }
         }
         public static void BakeMesh_Injected(ref global::H3Game.UnityEngine.EntityId meshEntityId, bool convex, global::H3Game.UnityEngine.MeshColliderCookingOptions cookingOptions)
@@ -6014,14 +6014,14 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public int Raycast(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, nint raycastHits, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public int Raycast(global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? raycastHits, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (PhysicsScene* __s = &this)
             {
                 nint* __a = stackalloc nint[6];
                 __a[0] = (nint)(&origin);
                 __a[1] = (nint)(&direction);
-                __a[2] = raycastHits;
+                __a[2] = (nint)raycastHits;
                 __a[3] = (nint)(&maxDistance);
                 __a[4] = (nint)(&layerMask);
                 __a[5] = (nint)(&queryTriggerInteraction);
@@ -6029,12 +6029,12 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int Internal_RaycastNonAlloc(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Game.UnityEngine.Ray ray, nint raycastHits, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int Internal_RaycastNonAlloc(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Game.UnityEngine.Ray ray, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? raycastHits, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&physicsScene);
             __a[1] = (nint)(&ray);
-            __a[2] = raycastHits;
+            __a[2] = (nint)raycastHits;
             __a[3] = (nint)(&maxDistance);
             __a[4] = (nint)(&mask);
             __a[5] = (nint)(&queryTriggerInteraction);
@@ -6095,7 +6095,7 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int Internal_CapsuleCastNonAlloc(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 p0, global::H3Lib.Unity.Vector3 p1, float radius, global::H3Lib.Unity.Vector3 direction, nint raycastHits, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int Internal_CapsuleCastNonAlloc(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 p0, global::H3Lib.Unity.Vector3 p1, float radius, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? raycastHits, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[9];
             __a[0] = (nint)(&physicsScene);
@@ -6103,14 +6103,14 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&p1);
             __a[3] = (nint)(&radius);
             __a[4] = (nint)(&direction);
-            __a[5] = raycastHits;
+            __a[5] = (nint)raycastHits;
             __a[6] = (nint)(&maxDistance);
             __a[7] = (nint)(&mask);
             __a[8] = (nint)(&queryTriggerInteraction);
             nint __r = _m24.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public int CapsuleCast(global::H3Lib.Unity.Vector3 point1, global::H3Lib.Unity.Vector3 point2, float radius, global::H3Lib.Unity.Vector3 direction, nint results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public int CapsuleCast(global::H3Lib.Unity.Vector3 point1, global::H3Lib.Unity.Vector3 point2, float radius, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (PhysicsScene* __s = &this)
             {
@@ -6119,7 +6119,7 @@ namespace H3Game.UnityEngine
                 __a[1] = (nint)(&point2);
                 __a[2] = (nint)(&radius);
                 __a[3] = (nint)(&direction);
-                __a[4] = results;
+                __a[4] = (nint)results;
                 __a[5] = (nint)(&maxDistance);
                 __a[6] = (nint)(&layerMask);
                 __a[7] = (nint)(&queryTriggerInteraction);
@@ -6127,20 +6127,20 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int OverlapCapsuleNonAlloc_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 point0, global::H3Lib.Unity.Vector3 point1, float radius, nint results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int OverlapCapsuleNonAlloc_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 point0, global::H3Lib.Unity.Vector3 point1, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[7];
             __a[0] = (nint)(&physicsScene);
             __a[1] = (nint)(&point0);
             __a[2] = (nint)(&point1);
             __a[3] = (nint)(&radius);
-            __a[4] = results;
+            __a[4] = (nint)results;
             __a[5] = (nint)(&layerMask);
             __a[6] = (nint)(&queryTriggerInteraction);
             nint __r = _m28.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public int OverlapCapsule(global::H3Lib.Unity.Vector3 point0, global::H3Lib.Unity.Vector3 point1, float radius, nint results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public int OverlapCapsule(global::H3Lib.Unity.Vector3 point0, global::H3Lib.Unity.Vector3 point1, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (PhysicsScene* __s = &this)
             {
@@ -6148,7 +6148,7 @@ namespace H3Game.UnityEngine
                 __a[0] = (nint)(&point0);
                 __a[1] = (nint)(&point1);
                 __a[2] = (nint)(&radius);
-                __a[3] = results;
+                __a[3] = (nint)results;
                 __a[4] = (nint)(&layerMask);
                 __a[5] = (nint)(&queryTriggerInteraction);
                 nint __r = _m30.InvokeRaw((nint)__s, __a);
@@ -6206,21 +6206,21 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int Internal_SphereCastNonAlloc(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 origin, float radius, global::H3Lib.Unity.Vector3 direction, nint raycastHits, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int Internal_SphereCastNonAlloc(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 origin, float radius, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? raycastHits, float maxDistance, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[8];
             __a[0] = (nint)(&physicsScene);
             __a[1] = (nint)(&origin);
             __a[2] = (nint)(&radius);
             __a[3] = (nint)(&direction);
-            __a[4] = raycastHits;
+            __a[4] = (nint)raycastHits;
             __a[5] = (nint)(&maxDistance);
             __a[6] = (nint)(&mask);
             __a[7] = (nint)(&queryTriggerInteraction);
             nint __r = _m38.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public int SphereCast(global::H3Lib.Unity.Vector3 origin, float radius, global::H3Lib.Unity.Vector3 direction, nint results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public int SphereCast(global::H3Lib.Unity.Vector3 origin, float radius, global::H3Lib.Unity.Vector3 direction, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float maxDistance, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (PhysicsScene* __s = &this)
             {
@@ -6228,7 +6228,7 @@ namespace H3Game.UnityEngine
                 __a[0] = (nint)(&origin);
                 __a[1] = (nint)(&radius);
                 __a[2] = (nint)(&direction);
-                __a[3] = results;
+                __a[3] = (nint)results;
                 __a[4] = (nint)(&maxDistance);
                 __a[5] = (nint)(&layerMask);
                 __a[6] = (nint)(&queryTriggerInteraction);
@@ -6236,53 +6236,53 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int OverlapSphereNonAlloc_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 position, float radius, nint results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int OverlapSphereNonAlloc_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 position, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&physicsScene);
             __a[1] = (nint)(&position);
             __a[2] = (nint)(&radius);
-            __a[3] = results;
+            __a[3] = (nint)results;
             __a[4] = (nint)(&layerMask);
             __a[5] = (nint)(&queryTriggerInteraction);
             nint __r = _m42.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public int OverlapSphere(global::H3Lib.Unity.Vector3 position, float radius, nint results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public int OverlapSphere(global::H3Lib.Unity.Vector3 position, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (PhysicsScene* __s = &this)
             {
                 nint* __a = stackalloc nint[5];
                 __a[0] = (nint)(&position);
                 __a[1] = (nint)(&radius);
-                __a[2] = results;
+                __a[2] = (nint)results;
                 __a[3] = (nint)(&layerMask);
                 __a[4] = (nint)(&queryTriggerInteraction);
                 nint __r = _m44.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int OverlapBoxNonAlloc_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, nint results, global::H3Lib.Unity.Quaternion orientation, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int OverlapBoxNonAlloc_Internal(global::H3Game.UnityEngine.PhysicsScene physicsScene, global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, global::H3Lib.Unity.Quaternion orientation, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             nint* __a = stackalloc nint[7];
             __a[0] = (nint)(&physicsScene);
             __a[1] = (nint)(&center);
             __a[2] = (nint)(&halfExtents);
-            __a[3] = results;
+            __a[3] = (nint)results;
             __a[4] = (nint)(&orientation);
             __a[5] = (nint)(&mask);
             __a[6] = (nint)(&queryTriggerInteraction);
             nint __r = _m46.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public int OverlapBox(global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, nint results, global::H3Lib.Unity.Quaternion orientation, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public int OverlapBox(global::H3Lib.Unity.Vector3 center, global::H3Lib.Unity.Vector3 halfExtents, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, global::H3Lib.Unity.Quaternion orientation, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (PhysicsScene* __s = &this)
             {
                 nint* __a = stackalloc nint[6];
                 __a[0] = (nint)(&center);
                 __a[1] = (nint)(&halfExtents);
-                __a[2] = results;
+                __a[2] = (nint)results;
                 __a[3] = (nint)(&orientation);
                 __a[4] = (nint)(&layerMask);
                 __a[5] = (nint)(&queryTriggerInteraction);
@@ -6393,7 +6393,7 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int OverlapCapsuleNonAlloc_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 point0, ref global::H3Lib.Unity.Vector3 point1, float radius, nint results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int OverlapCapsuleNonAlloc_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 point0, ref global::H3Lib.Unity.Vector3 point1, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (global::H3Game.UnityEngine.PhysicsScene* __p0 = &physicsScene)
             fixed (global::H3Lib.Unity.Vector3* __p1 = &point0)
@@ -6404,7 +6404,7 @@ namespace H3Game.UnityEngine
                 __a[1] = (nint)__p1;
                 __a[2] = (nint)__p2;
                 __a[3] = (nint)(&radius);
-                __a[4] = results;
+                __a[4] = (nint)results;
                 __a[5] = (nint)(&layerMask);
                 __a[6] = (nint)(&queryTriggerInteraction);
                 nint __r = _m62.InvokeRaw(0, __a);
@@ -6451,7 +6451,7 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int OverlapSphereNonAlloc_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 position, float radius, nint results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int OverlapSphereNonAlloc_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 position, float radius, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, int layerMask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (global::H3Game.UnityEngine.PhysicsScene* __p0 = &physicsScene)
             fixed (global::H3Lib.Unity.Vector3* __p1 = &position)
@@ -6460,14 +6460,14 @@ namespace H3Game.UnityEngine
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)__p1;
                 __a[2] = (nint)(&radius);
-                __a[3] = results;
+                __a[3] = (nint)results;
                 __a[4] = (nint)(&layerMask);
                 __a[5] = (nint)(&queryTriggerInteraction);
                 nint __r = _m68.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int OverlapBoxNonAlloc_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 center, ref global::H3Lib.Unity.Vector3 halfExtents, nint results, ref global::H3Lib.Unity.Quaternion orientation, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
+        public static int OverlapBoxNonAlloc_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene physicsScene, ref global::H3Lib.Unity.Vector3 center, ref global::H3Lib.Unity.Vector3 halfExtents, global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? results, ref global::H3Lib.Unity.Quaternion orientation, int mask, global::H3Game.UnityEngine.QueryTriggerInteraction queryTriggerInteraction)
         {
             fixed (global::H3Game.UnityEngine.PhysicsScene* __p0 = &physicsScene)
             fixed (global::H3Lib.Unity.Vector3* __p1 = &center)
@@ -6478,7 +6478,7 @@ namespace H3Game.UnityEngine
                 __a[0] = (nint)__p0;
                 __a[1] = (nint)__p1;
                 __a[2] = (nint)__p2;
-                __a[3] = results;
+                __a[3] = (nint)results;
                 __a[4] = (nint)__p4;
                 __a[5] = (nint)(&mask);
                 __a[6] = (nint)(&queryTriggerInteraction);

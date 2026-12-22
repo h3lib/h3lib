@@ -46,8 +46,8 @@ namespace H3Game.UnityEngine
         public global::H3Lib.Unity.Vector2 m_RelativeVelocity { get => _f4.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f4.Set(Ptr, value); }
         public int m_Enabled { get => _f5.Get<int>(Ptr); set => _f5.Set(Ptr, value); }
         public int m_ContactCount { get => _f6.Get<int>(Ptr); set => _f6.Set(Ptr, value); }
-        public nint m_ReusedContacts { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint m_LegacyContacts { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.ContactPoint2D>? m_ReusedContacts { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.ContactPoint2D>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.ContactPoint2D>()); set => _f7.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.ContactPoint2D>? m_LegacyContacts { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.ContactPoint2D>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.ContactPoint2D>()); set => _f8.SetObject(Ptr, (nint)value); }
     }
 
     // UnityEngine.ContactFilter2D (UnityEngine.Physics2DModule.dll)
@@ -170,23 +170,25 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod __m16;
         static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Raycast", "UnityEngine.Vector2", "UnityEngine.Vector2", "UnityEngine.ContactFilter2D", "UnityEngine.RaycastHit2D[]", "System.Single")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("GetRayIntersection", "UnityEngine.Ray", "System.Single", "System.Int32")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("Raycast", "UnityEngine.Vector2", "UnityEngine.Vector2", "UnityEngine.ContactFilter2D", "System.Collections.Generic.List<UnityEngine.RaycastHit2D>", "System.Single")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetRayIntersectionAll", "UnityEngine.Ray")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetRayIntersection", "UnityEngine.Ray", "System.Single", "System.Int32")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("GetRayIntersectionAll", "UnityEngine.Ray", "System.Single")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("GetRayIntersectionAll", "UnityEngine.Ray")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("GetRayIntersectionAll", "UnityEngine.Ray", "System.Single", "System.Int32")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("GetRayIntersectionAll", "UnityEngine.Ray", "System.Single")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("GetRayIntersectionAll_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single", "System.Int32")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("GetRayIntersectionAll", "UnityEngine.Ray", "System.Single", "System.Int32")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GetRayIntersectionNonAlloc", "UnityEngine.Ray", "UnityEngine.RaycastHit2D[]", "System.Single", "System.Int32")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GetRayIntersectionAll_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single", "System.Int32")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("GetRayIntersectionNonAlloc", "UnityEngine.Ray", "UnityEngine.RaycastHit2D[]")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("GetRayIntersectionNonAlloc", "UnityEngine.Ray", "UnityEngine.RaycastHit2D[]", "System.Single", "System.Int32")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("GetRayIntersectionNonAlloc", "UnityEngine.Ray", "UnityEngine.RaycastHit2D[]", "System.Single")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("GetRayIntersectionNonAlloc", "UnityEngine.Ray", "UnityEngine.RaycastHit2D[]")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetRayIntersectionAll_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector3&", "UnityEngine.Vector3&", "System.Single", "System.Int32", "UnityEngine.Bindings.BlittableArrayWrapper&")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetRayIntersectionNonAlloc", "UnityEngine.Ray", "UnityEngine.RaycastHit2D[]", "System.Single")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("GetRayIntersectionAll_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector3&", "UnityEngine.Vector3&", "System.Single", "System.Int32", "UnityEngine.Bindings.BlittableArrayWrapper&")) : __m36;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_LastDisabledRigidbody2D")) : __f0;
         public static global::H3Game.UnityEngine.PhysicsScene2D defaultPhysicsScene
@@ -255,25 +257,36 @@ namespace H3Game.UnityEngine
             nint __r = _m12.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.RaycastHit2D*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int Raycast(global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, global::H3Game.UnityEngine.ContactFilter2D contactFilter, nint results)
+        public static int Raycast(global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, global::H3Game.UnityEngine.ContactFilter2D contactFilter, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&origin);
             __a[1] = (nint)(&direction);
             __a[2] = (nint)(&contactFilter);
-            __a[3] = results;
+            __a[3] = (nint)results;
             nint __r = _m14.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int Raycast(global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, global::H3Game.UnityEngine.ContactFilter2D contactFilter, nint results, float distance)
+        public static int Raycast(global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, global::H3Game.UnityEngine.ContactFilter2D contactFilter, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results, float distance)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&origin);
             __a[1] = (nint)(&direction);
             __a[2] = (nint)(&contactFilter);
-            __a[3] = results;
+            __a[3] = (nint)results;
             __a[4] = (nint)(&distance);
             nint __r = _m16.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static int Raycast(global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, global::H3Game.UnityEngine.ContactFilter2D contactFilter, global::H3Lib.GameList<global::H3Game.UnityEngine.RaycastHit2D>? results, float distance)
+        {
+            nint* __a = stackalloc nint[5];
+            __a[0] = (nint)(&origin);
+            __a[1] = (nint)(&direction);
+            __a[2] = (nint)(&contactFilter);
+            __a[3] = (nint)results;
+            __a[4] = (nint)(&distance);
+            nint __r = _m18.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.UnityEngine.RaycastHit2D GetRayIntersection(global::H3Game.UnityEngine.Ray ray, float distance, int layerMask)
@@ -282,34 +295,34 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)(&ray);
             __a[1] = (nint)(&distance);
             __a[2] = (nint)(&layerMask);
-            nint __r = _m18.InvokeRaw(0, __a);
+            nint __r = _m20.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.RaycastHit2D*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint GetRayIntersectionAll(global::H3Game.UnityEngine.Ray ray)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? GetRayIntersectionAll(global::H3Game.UnityEngine.Ray ray)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&ray);
-            nint __r = _m20.InvokeRaw(0, __a);
-            return __r;
+            nint __r = _m22.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit2D>());
         }
-        public static nint GetRayIntersectionAll(global::H3Game.UnityEngine.Ray ray, float distance)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? GetRayIntersectionAll(global::H3Game.UnityEngine.Ray ray, float distance)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&ray);
             __a[1] = (nint)(&distance);
-            nint __r = _m22.InvokeRaw(0, __a);
-            return __r;
+            nint __r = _m24.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit2D>());
         }
-        public static nint GetRayIntersectionAll(global::H3Game.UnityEngine.Ray ray, float distance, int layerMask)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? GetRayIntersectionAll(global::H3Game.UnityEngine.Ray ray, float distance, int layerMask)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&ray);
             __a[1] = (nint)(&distance);
             __a[2] = (nint)(&layerMask);
-            nint __r = _m24.InvokeRaw(0, __a);
-            return __r;
+            nint __r = _m26.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit2D>());
         }
-        public static nint GetRayIntersectionAll_Internal(global::H3Game.UnityEngine.PhysicsScene2D physicsScene, global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float distance, int layerMask)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? GetRayIntersectionAll_Internal(global::H3Game.UnityEngine.PhysicsScene2D physicsScene, global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float distance, int layerMask)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)(&physicsScene);
@@ -317,34 +330,34 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&direction);
             __a[3] = (nint)(&distance);
             __a[4] = (nint)(&layerMask);
-            nint __r = _m26.InvokeRaw(0, __a);
-            return __r;
+            nint __r = _m28.InvokeRaw(0, __a);
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit2D>());
         }
-        public static int GetRayIntersectionNonAlloc(global::H3Game.UnityEngine.Ray ray, nint results, float distance, int layerMask)
+        public static int GetRayIntersectionNonAlloc(global::H3Game.UnityEngine.Ray ray, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results, float distance, int layerMask)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&ray);
-            __a[1] = results;
+            __a[1] = (nint)results;
             __a[2] = (nint)(&distance);
             __a[3] = (nint)(&layerMask);
-            nint __r = _m28.InvokeRaw(0, __a);
-            return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
-        }
-        public static int GetRayIntersectionNonAlloc(global::H3Game.UnityEngine.Ray ray, nint results)
-        {
-            nint* __a = stackalloc nint[2];
-            __a[0] = (nint)(&ray);
-            __a[1] = results;
             nint __r = _m30.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int GetRayIntersectionNonAlloc(global::H3Game.UnityEngine.Ray ray, nint results, float distance)
+        public static int GetRayIntersectionNonAlloc(global::H3Game.UnityEngine.Ray ray, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&ray);
+            __a[1] = (nint)results;
+            nint __r = _m32.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static int GetRayIntersectionNonAlloc(global::H3Game.UnityEngine.Ray ray, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results, float distance)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&ray);
-            __a[1] = results;
+            __a[1] = (nint)results;
             __a[2] = (nint)(&distance);
-            nint __r = _m32.InvokeRaw(0, __a);
+            nint __r = _m34.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void GetRayIntersectionAll_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene2D physicsScene, ref global::H3Lib.Unity.Vector3 origin, ref global::H3Lib.Unity.Vector3 direction, float distance, int layerMask, ref global::H3Game.UnityEngine.Bindings.BlittableArrayWrapper ret)
@@ -361,10 +374,10 @@ namespace H3Game.UnityEngine
                 __a[3] = (nint)(&distance);
                 __a[4] = (nint)(&layerMask);
                 __a[5] = (nint)__p5;
-                _m34.InvokeRaw(0, __a);
+                _m36.InvokeRaw(0, __a);
             }
         }
-        public static nint m_LastDisabledRigidbody2D { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.Rigidbody2D?>? m_LastDisabledRigidbody2D { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Rigidbody2D?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Rigidbody2D.From)); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of Physics2D, for Hook.Install.</summary>
         public static class Methods
         {
@@ -375,15 +388,16 @@ namespace H3Game.UnityEngine
             public static global::H3Lib.Il2CppMethod Raycast_4 => _m12;
             public static global::H3Lib.Il2CppMethod Raycast_5 => _m14;
             public static global::H3Lib.Il2CppMethod Raycast_6 => _m16;
-            public static global::H3Lib.Il2CppMethod GetRayIntersection => _m18;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll => _m20;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll_1 => _m22;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll_2 => _m24;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll_Internal => _m26;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionNonAlloc => _m28;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionNonAlloc_1 => _m30;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionNonAlloc_2 => _m32;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll_Internal_Injected => _m34;
+            public static global::H3Lib.Il2CppMethod Raycast_7 => _m18;
+            public static global::H3Lib.Il2CppMethod GetRayIntersection => _m20;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll => _m22;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll_1 => _m24;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll_2 => _m26;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll_Internal => _m28;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionNonAlloc => _m30;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionNonAlloc_1 => _m32;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionNonAlloc_2 => _m34;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionAll_Internal_Injected => _m36;
         }
     }
 
@@ -405,31 +419,33 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod __m8;
         static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Raycast", "UnityEngine.Vector2", "UnityEngine.Vector2", "System.Single", "UnityEngine.ContactFilter2D", "UnityEngine.RaycastHit2D[]")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Raycast_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector2", "UnityEngine.Vector2", "System.Single", "UnityEngine.ContactFilter2D")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Raycast", "UnityEngine.Vector2", "UnityEngine.Vector2", "System.Single", "UnityEngine.ContactFilter2D", "System.Collections.Generic.List<UnityEngine.RaycastHit2D>")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("RaycastArray_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector2", "UnityEngine.Vector2", "System.Single", "UnityEngine.ContactFilter2D", "UnityEngine.RaycastHit2D[]")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Raycast_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector2", "UnityEngine.Vector2", "System.Single", "UnityEngine.ContactFilter2D")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("RaycastList_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector2", "UnityEngine.Vector2", "System.Single", "UnityEngine.ContactFilter2D", "System.Collections.Generic.List<UnityEngine.RaycastHit2D>")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("RaycastArray_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector2", "UnityEngine.Vector2", "System.Single", "UnityEngine.ContactFilter2D", "UnityEngine.RaycastHit2D[]")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("GetRayIntersection", "UnityEngine.Ray", "System.Single", "System.Int32")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("RaycastList_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector2", "UnityEngine.Vector2", "System.Single", "UnityEngine.ContactFilter2D", "System.Collections.Generic.List<UnityEngine.RaycastHit2D>")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("GetRayIntersection", "UnityEngine.Ray", "System.Single", "UnityEngine.RaycastHit2D[]", "System.Int32")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("GetRayIntersection", "UnityEngine.Ray", "System.Single", "System.Int32")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetRayIntersection_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single", "System.Int32")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetRayIntersection", "UnityEngine.Ray", "System.Single", "UnityEngine.RaycastHit2D[]", "System.Int32")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("GetRayIntersectionArray_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single", "System.Int32", "UnityEngine.RaycastHit2D[]")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("GetRayIntersection_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single", "System.Int32")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("IsValid_Internal_Injected", "UnityEngine.PhysicsScene2D&")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("GetRayIntersectionArray_Internal", "UnityEngine.PhysicsScene2D", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single", "System.Int32", "UnityEngine.RaycastHit2D[]")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("Raycast_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector2&", "UnityEngine.Vector2&", "System.Single", "UnityEngine.ContactFilter2D&", "UnityEngine.RaycastHit2D&")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("IsValid_Internal_Injected", "UnityEngine.PhysicsScene2D&")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("RaycastArray_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector2&", "UnityEngine.Vector2&", "System.Single", "UnityEngine.ContactFilter2D&", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("Raycast_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector2&", "UnityEngine.Vector2&", "System.Single", "UnityEngine.ContactFilter2D&", "UnityEngine.RaycastHit2D&")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("RaycastList_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector2&", "UnityEngine.Vector2&", "System.Single", "UnityEngine.ContactFilter2D&", "UnityEngine.Bindings.BlittableListWrapper&")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("RaycastArray_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector2&", "UnityEngine.Vector2&", "System.Single", "UnityEngine.ContactFilter2D&", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("GetRayIntersection_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector3&", "UnityEngine.Vector3&", "System.Single", "System.Int32", "UnityEngine.RaycastHit2D&")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("RaycastList_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector2&", "UnityEngine.Vector2&", "System.Single", "UnityEngine.ContactFilter2D&", "UnityEngine.Bindings.BlittableListWrapper&")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetRayIntersectionArray_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector3&", "UnityEngine.Vector3&", "System.Single", "System.Int32", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetRayIntersection_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector3&", "UnityEngine.Vector3&", "System.Single", "System.Int32", "UnityEngine.RaycastHit2D&")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("GetRayIntersectionArray_Internal_Injected", "UnityEngine.PhysicsScene2D&", "UnityEngine.Vector3&", "UnityEngine.Vector3&", "System.Single", "System.Int32", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m36;
         public bool IsValid()
         {
             fixed (PhysicsScene2D* __s = &this)
@@ -471,7 +487,7 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.RaycastHit2D*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public int Raycast(global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, float distance, global::H3Game.UnityEngine.ContactFilter2D contactFilter, nint results)
+        public int Raycast(global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, float distance, global::H3Game.UnityEngine.ContactFilter2D contactFilter, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results)
         {
             fixed (PhysicsScene2D* __s = &this)
             {
@@ -480,8 +496,22 @@ namespace H3Game.UnityEngine
                 __a[1] = (nint)(&direction);
                 __a[2] = (nint)(&distance);
                 __a[3] = (nint)(&contactFilter);
-                __a[4] = results;
+                __a[4] = (nint)results;
                 nint __r = _m8.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public int Raycast(global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, float distance, global::H3Game.UnityEngine.ContactFilter2D contactFilter, global::H3Lib.GameList<global::H3Game.UnityEngine.RaycastHit2D>? results)
+        {
+            fixed (PhysicsScene2D* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&origin);
+                __a[1] = (nint)(&direction);
+                __a[2] = (nint)(&distance);
+                __a[3] = (nint)(&contactFilter);
+                __a[4] = (nint)results;
+                nint __r = _m10.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -493,10 +523,10 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&direction);
             __a[3] = (nint)(&distance);
             __a[4] = (nint)(&contactFilter);
-            nint __r = _m10.InvokeRaw(0, __a);
+            nint __r = _m12.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.RaycastHit2D*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RaycastArray_Internal(global::H3Game.UnityEngine.PhysicsScene2D physicsScene, global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, float distance, global::H3Game.UnityEngine.ContactFilter2D contactFilter, nint results)
+        public static int RaycastArray_Internal(global::H3Game.UnityEngine.PhysicsScene2D physicsScene, global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, float distance, global::H3Game.UnityEngine.ContactFilter2D contactFilter, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&physicsScene);
@@ -504,11 +534,11 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&direction);
             __a[3] = (nint)(&distance);
             __a[4] = (nint)(&contactFilter);
-            __a[5] = results;
-            nint __r = _m12.InvokeRaw(0, __a);
+            __a[5] = (nint)results;
+            nint __r = _m14.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int RaycastList_Internal(global::H3Game.UnityEngine.PhysicsScene2D physicsScene, global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, float distance, global::H3Game.UnityEngine.ContactFilter2D contactFilter, nint results)
+        public static int RaycastList_Internal(global::H3Game.UnityEngine.PhysicsScene2D physicsScene, global::H3Lib.Unity.Vector2 origin, global::H3Lib.Unity.Vector2 direction, float distance, global::H3Game.UnityEngine.ContactFilter2D contactFilter, global::H3Lib.GameList<global::H3Game.UnityEngine.RaycastHit2D>? results)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&physicsScene);
@@ -516,8 +546,8 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&direction);
             __a[3] = (nint)(&distance);
             __a[4] = (nint)(&contactFilter);
-            __a[5] = results;
-            nint __r = _m14.InvokeRaw(0, __a);
+            __a[5] = (nint)results;
+            nint __r = _m16.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.RaycastHit2D GetRayIntersection(global::H3Game.UnityEngine.Ray ray, float distance, int layerMask)
@@ -528,20 +558,20 @@ namespace H3Game.UnityEngine
                 __a[0] = (nint)(&ray);
                 __a[1] = (nint)(&distance);
                 __a[2] = (nint)(&layerMask);
-                nint __r = _m16.InvokeRaw((nint)__s, __a);
+                nint __r = _m18.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.RaycastHit2D*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public int GetRayIntersection(global::H3Game.UnityEngine.Ray ray, float distance, nint results, int layerMask)
+        public int GetRayIntersection(global::H3Game.UnityEngine.Ray ray, float distance, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results, int layerMask)
         {
             fixed (PhysicsScene2D* __s = &this)
             {
                 nint* __a = stackalloc nint[4];
                 __a[0] = (nint)(&ray);
                 __a[1] = (nint)(&distance);
-                __a[2] = results;
+                __a[2] = (nint)results;
                 __a[3] = (nint)(&layerMask);
-                nint __r = _m18.InvokeRaw((nint)__s, __a);
+                nint __r = _m20.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -553,10 +583,10 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&direction);
             __a[3] = (nint)(&distance);
             __a[4] = (nint)(&layerMask);
-            nint __r = _m20.InvokeRaw(0, __a);
+            nint __r = _m22.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.RaycastHit2D*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static int GetRayIntersectionArray_Internal(global::H3Game.UnityEngine.PhysicsScene2D physicsScene, global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float distance, int layerMask, nint results)
+        public static int GetRayIntersectionArray_Internal(global::H3Game.UnityEngine.PhysicsScene2D physicsScene, global::H3Lib.Unity.Vector3 origin, global::H3Lib.Unity.Vector3 direction, float distance, int layerMask, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&physicsScene);
@@ -564,8 +594,8 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&direction);
             __a[3] = (nint)(&distance);
             __a[4] = (nint)(&layerMask);
-            __a[5] = results;
-            nint __r = _m22.InvokeRaw(0, __a);
+            __a[5] = (nint)results;
+            nint __r = _m24.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static bool IsValid_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene2D physicsScene)
@@ -574,7 +604,7 @@ namespace H3Game.UnityEngine
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                nint __r = _m24.InvokeRaw(0, __a);
+                nint __r = _m26.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -593,7 +623,7 @@ namespace H3Game.UnityEngine
                 __a[3] = (nint)(&distance);
                 __a[4] = (nint)__p4;
                 __a[5] = (nint)__p5;
-                _m26.InvokeRaw(0, __a);
+                _m28.InvokeRaw(0, __a);
             }
         }
         public static int RaycastArray_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene2D physicsScene, ref global::H3Lib.Unity.Vector2 origin, ref global::H3Lib.Unity.Vector2 direction, float distance, ref global::H3Game.UnityEngine.ContactFilter2D contactFilter, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper results)
@@ -611,7 +641,7 @@ namespace H3Game.UnityEngine
                 __a[3] = (nint)(&distance);
                 __a[4] = (nint)__p4;
                 __a[5] = (nint)__p5;
-                nint __r = _m28.InvokeRaw(0, __a);
+                nint __r = _m30.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -630,7 +660,7 @@ namespace H3Game.UnityEngine
                 __a[3] = (nint)(&distance);
                 __a[4] = (nint)__p4;
                 __a[5] = (nint)__p5;
-                nint __r = _m30.InvokeRaw(0, __a);
+                nint __r = _m32.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -648,7 +678,7 @@ namespace H3Game.UnityEngine
                 __a[3] = (nint)(&distance);
                 __a[4] = (nint)(&layerMask);
                 __a[5] = (nint)__p5;
-                _m32.InvokeRaw(0, __a);
+                _m34.InvokeRaw(0, __a);
             }
         }
         public static int GetRayIntersectionArray_Internal_Injected(ref global::H3Game.UnityEngine.PhysicsScene2D physicsScene, ref global::H3Lib.Unity.Vector3 origin, ref global::H3Lib.Unity.Vector3 direction, float distance, int layerMask, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper results)
@@ -665,7 +695,7 @@ namespace H3Game.UnityEngine
                 __a[3] = (nint)(&distance);
                 __a[4] = (nint)(&layerMask);
                 __a[5] = (nint)__p5;
-                nint __r = _m34.InvokeRaw(0, __a);
+                nint __r = _m36.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -677,19 +707,20 @@ namespace H3Game.UnityEngine
             public static global::H3Lib.Il2CppMethod Raycast => _m4;
             public static global::H3Lib.Il2CppMethod Raycast_1 => _m6;
             public static global::H3Lib.Il2CppMethod Raycast_2 => _m8;
-            public static global::H3Lib.Il2CppMethod Raycast_Internal => _m10;
-            public static global::H3Lib.Il2CppMethod RaycastArray_Internal => _m12;
-            public static global::H3Lib.Il2CppMethod RaycastList_Internal => _m14;
-            public static global::H3Lib.Il2CppMethod GetRayIntersection => _m16;
-            public static global::H3Lib.Il2CppMethod GetRayIntersection_1 => _m18;
-            public static global::H3Lib.Il2CppMethod GetRayIntersection_Internal => _m20;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionArray_Internal => _m22;
-            public static global::H3Lib.Il2CppMethod IsValid_Internal_Injected => _m24;
-            public static global::H3Lib.Il2CppMethod Raycast_Internal_Injected => _m26;
-            public static global::H3Lib.Il2CppMethod RaycastArray_Internal_Injected => _m28;
-            public static global::H3Lib.Il2CppMethod RaycastList_Internal_Injected => _m30;
-            public static global::H3Lib.Il2CppMethod GetRayIntersection_Internal_Injected => _m32;
-            public static global::H3Lib.Il2CppMethod GetRayIntersectionArray_Internal_Injected => _m34;
+            public static global::H3Lib.Il2CppMethod Raycast_3 => _m10;
+            public static global::H3Lib.Il2CppMethod Raycast_Internal => _m12;
+            public static global::H3Lib.Il2CppMethod RaycastArray_Internal => _m14;
+            public static global::H3Lib.Il2CppMethod RaycastList_Internal => _m16;
+            public static global::H3Lib.Il2CppMethod GetRayIntersection => _m18;
+            public static global::H3Lib.Il2CppMethod GetRayIntersection_1 => _m20;
+            public static global::H3Lib.Il2CppMethod GetRayIntersection_Internal => _m22;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionArray_Internal => _m24;
+            public static global::H3Lib.Il2CppMethod IsValid_Internal_Injected => _m26;
+            public static global::H3Lib.Il2CppMethod Raycast_Internal_Injected => _m28;
+            public static global::H3Lib.Il2CppMethod RaycastArray_Internal_Injected => _m30;
+            public static global::H3Lib.Il2CppMethod RaycastList_Internal_Injected => _m32;
+            public static global::H3Lib.Il2CppMethod GetRayIntersection_Internal_Injected => _m34;
+            public static global::H3Lib.Il2CppMethod GetRayIntersectionArray_Internal_Injected => _m36;
         }
     }
 
@@ -2265,12 +2296,12 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_Names")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("m_NameMap")) : __f1;
-        public nint Names
+        public global::H3Lib.GameArray<string?>? Names
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
             }
         }
         public nint NameMap
@@ -2297,7 +2328,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
         {
             _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public nint m_Names { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<string?>? m_Names { get => global::H3Lib.GameArray<string?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f0.SetObject(Ptr, (nint)value); }
         public nint m_NameMap { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         /// <summary>The game methods of PhysicsLayers_LayerNames, for Hook.Install.</summary>
         public static class Methods
@@ -3773,7 +3804,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
             __a[5] = (nint)(&transformWriteTweensBuffer);
             _m8.InvokeRaw(0, __a);
         }
-        public static nint s_WorldTransformAccessArrays { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Jobs.TransformAccessArray>? s_WorldTransformAccessArrays { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Jobs.TransformAccessArray>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Jobs.TransformAccessArray>()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of PhysicsNativeMethods, for Hook.Install.</summary>
         public static class Methods
         {
@@ -4708,7 +4739,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
         public static bool s_IsInitialized { get => _f0.GetStatic<bool>(); set => _f0.SetStatic(value); }
         public static bool s_UsingBIRP { get => _f1.GetStatic<bool>(); set => _f1.SetStatic(value); }
         public static global::H3Game.UnityEngine.Rendering.CommandBuffer? s_RendererCommandBuffer { get => global::H3Game.UnityEngine.Rendering.CommandBuffer.From(_f2.GetStaticObject()); set => _f2.SetStaticObject((nint)value); }
-        public static nint s_DrawerGroups { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup>? s_DrawerGroups { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup>()); set => _f3.SetStaticObject((nint)value); }
         /// <summary>The game methods of PhysicsWorldRenderer, for Hook.Install.</summary>
         public static class Methods
         {
@@ -4728,7 +4759,8 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.LowLevelPhysics2D", "PhysicsWorldRenderer").Nested("DrawerGroup"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint m_Drawers;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __m_Drawers;
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer?>? m_Drawers { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer?>.From(__m_Drawers, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer.From)); set => __m_Drawers = (nint)value; }
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_IsValid")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -4829,7 +4861,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
         public bool m_Disposed { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Mesh? m_Mesh { get => global::H3Game.UnityEngine.Mesh.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GraphicsBuffer? m_GraphicsBuffer { get => global::H3Game.UnityEngine.GraphicsBuffer.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
-        public nint m_CommandData { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.GraphicsBuffer_IndirectDrawIndexedArgs>? m_CommandData { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.GraphicsBuffer_IndirectDrawIndexedArgs>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.GraphicsBuffer_IndirectDrawIndexedArgs>()); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.ComputeBuffer? m_ElementBuffer { get => global::H3Game.UnityEngine.ComputeBuffer.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Material? m_ShaderMaterial { get => global::H3Game.UnityEngine.Material.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.MaterialPropertyBlock? m_ShaderMaterialPropertyBlock { get => global::H3Game.UnityEngine.MaterialPropertyBlock.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }

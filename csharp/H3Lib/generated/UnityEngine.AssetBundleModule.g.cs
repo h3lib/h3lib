@@ -146,20 +146,20 @@ namespace H3Game.UnityEngine
             nint __r = _m16.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.Object.From(__r);
         }
-        public nint LoadAssetWithSubAssets(string name)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>? LoadAssetWithSubAssets(string name)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
             nint __r = _m18.InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Object.From));
         }
-        public nint LoadAssetWithSubAssets(string name, nint type)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>? LoadAssetWithSubAssets(string name, nint type)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
             __a[1] = type;
             nint __r = _m20.InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Object.From));
         }
         public global::H3Game.UnityEngine.AssetBundleRequest? LoadAssetWithSubAssetsAsync(string name)
         {
@@ -196,23 +196,23 @@ namespace H3Game.UnityEngine
             nint __r = _m30.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.AssetBundleUnloadOperation.From(__r);
         }
-        public nint GetAllAssetNames()
+        public global::H3Lib.GameArray<string?>? GetAllAssetNames()
         {
             nint __r = _m32.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
-        public nint GetAllScenePaths()
+        public global::H3Lib.GameArray<string?>? GetAllScenePaths()
         {
             nint __r = _m34.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
-        public nint LoadAssetWithSubAssets_Internal(string name, nint type)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>? LoadAssetWithSubAssets_Internal(string name, nint type)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
             __a[1] = type;
             nint __r = _m36.InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Object.From));
         }
         public global::H3Game.UnityEngine.AssetBundleRequest? LoadAssetWithSubAssetsAsync_Internal(string name, nint type)
         {
@@ -280,21 +280,21 @@ namespace H3Game.UnityEngine
             nint __r = _m50.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static nint GetAllAssetNames_Injected(nint _unity_self)
+        public static global::H3Lib.GameArray<string?>? GetAllAssetNames_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
             nint __r = _m52.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
-        public static nint GetAllScenePaths_Injected(nint _unity_self)
+        public static global::H3Lib.GameArray<string?>? GetAllScenePaths_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
             nint __r = _m54.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
-        public static nint LoadAssetWithSubAssets_Internal_Injected(nint _unity_self, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper name, nint type)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>? LoadAssetWithSubAssets_Internal_Injected(nint _unity_self, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper name, nint type)
         {
             fixed (global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper* __p1 = &name)
             {
@@ -303,7 +303,7 @@ namespace H3Game.UnityEngine
                 __a[1] = (nint)__p1;
                 __a[2] = type;
                 nint __r = _m56.InvokeRaw(0, __a);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Object.From));
             }
         }
         public static nint LoadAssetWithSubAssetsAsync_Internal_Injected(nint _unity_self, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper name, nint type)
@@ -439,20 +439,20 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_allAssets")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_allAssets_Injected", "System.IntPtr")) : __m2;
-        public nint allAssets
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>? allAssets
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Object.From));
             }
         }
-        public static nint get_allAssets_Injected(nint _unity_self)
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>? get_allAssets_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
             nint __r = _m2.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Object.From));
         }
         /// <summary>The game methods of AssetBundleRequest, for Hook.Install.</summary>
         public static new class Methods

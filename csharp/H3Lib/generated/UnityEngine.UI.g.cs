@@ -436,10 +436,10 @@ namespace H3Game.UnityEngine.EventSystems
         {
             _m16.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public static global::H3Game.UnityEngine.EventSystems.RaycastResult FindFirstRaycast(nint candidates)
+        public static global::H3Game.UnityEngine.EventSystems.RaycastResult FindFirstRaycast(global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>? candidates)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = candidates;
+            __a[0] = (nint)candidates;
             nint __r = _m18.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.EventSystems.RaycastResult*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -539,7 +539,7 @@ namespace H3Game.UnityEngine.EventSystems
             nint __r = _m48.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.EventSystems.NavigationDeviceType*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint m_RaycastResultCache { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>? m_RaycastResultCache { get => global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.EventSystems.RaycastResult>()); set => _f0.SetObject(Ptr, (nint)value); }
         public bool m_SendPointerHoverToParent { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public global::H3Game.UnityEngine.EventSystems.AxisEventData? m_AxisEventData { get => global::H3Game.UnityEngine.EventSystems.AxisEventData.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.EventSystems.EventSystem? m_EventSystem { get => global::H3Game.UnityEngine.EventSystems.EventSystem.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
@@ -642,11 +642,11 @@ namespace H3Game.UnityEngine.EventSystems
                 return global::H3Game.UnityEngine.EventSystems.BaseRaycaster.From(__r);
             }
         }
-        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, nint resultAppendList)
+        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>? resultAppendList)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)eventData;
-            __a[1] = resultAppendList;
+            __a[1] = (nint)resultAppendList;
             _m10.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public string ToString_()
@@ -929,11 +929,11 @@ namespace H3Game.UnityEngine.EventSystems
             nint __r = _m38.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public void RaycastAll(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, nint raycastResults)
+        public void RaycastAll(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>? raycastResults)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)eventData;
-            __a[1] = raycastResults;
+            __a[1] = (nint)raycastResults;
             _m40.InvokeRaw(Ptr, __a);
         }
         public bool IsPointerOverGameObject()
@@ -993,9 +993,9 @@ namespace H3Game.UnityEngine.EventSystems
             nint __r = _m62.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public nint m_SystemInputModules { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.BaseInputModule?>? m_SystemInputModules { get => global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.BaseInputModule?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.BaseInputModule.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.EventSystems.BaseInputModule? m_CurrentInputModule { get => global::H3Game.UnityEngine.EventSystems.BaseInputModule.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
-        public static nint m_EventSystems { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.EventSystem?>? m_EventSystems { get => global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.EventSystem?>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.EventSystem.From)); set => _f2.SetStaticObject((nint)value); }
         public global::H3Game.UnityEngine.GameObject? m_FirstSelected { get => global::H3Game.UnityEngine.GameObject.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public bool m_sendNavigationEvents { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         public int m_DragThreshold { get => _f5.Get<int>(Ptr); set => _f5.Set(Ptr, value); }
@@ -1092,31 +1092,31 @@ namespace H3Game.UnityEngine.EventSystems
         static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("OnCancel", "UnityEngine.EventSystems.BaseEventData")) : __m42;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_Delegates")) : __f0;
-        public nint delegates
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.EventTrigger_Entry?>? delegates
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.EventTrigger_Entry?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.EventTrigger_Entry.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint triggers
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.EventTrigger_Entry?>? triggers
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.EventTrigger_Entry?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.EventTrigger_Entry.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
@@ -1229,7 +1229,7 @@ namespace H3Game.UnityEngine.EventSystems
             __a[0] = (nint)eventData;
             _m42.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public nint m_Delegates { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.EventTrigger_Entry?>? m_Delegates { get => global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.EventTrigger_Entry?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.EventTrigger_Entry.From)); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of EventTrigger, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -1560,7 +1560,7 @@ namespace H3Game.UnityEngine.EventSystems
         public static nint s_MoveHandler { get => _f15.GetStaticObject(); set => _f15.SetStaticObject(value); }
         public static nint s_SubmitHandler { get => _f16.GetStaticObject(); set => _f16.SetStaticObject(value); }
         public static nint s_CancelHandler { get => _f17.GetStaticObject(); set => _f17.SetStaticObject(value); }
-        public static nint s_InternalTransformList { get => _f18.GetStaticObject(); set => _f18.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.Transform?>? s_InternalTransformList { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Transform?>.From(_f18.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Transform.From)); set => _f18.SetStaticObject((nint)value); }
         /// <summary>The game methods of ExecuteEvents, for Hook.Install.</summary>
         public static class Methods
         {
@@ -1596,14 +1596,14 @@ namespace H3Game.UnityEngine.EventSystems
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Raycast", "UnityEngine.EventSystems.PointerEventData", "System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>")) : __m0;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_Hits")) : __f0;
-        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, nint resultAppendList)
+        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>? resultAppendList)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)eventData;
-            __a[1] = resultAppendList;
+            __a[1] = (nint)resultAppendList;
             _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public nint m_Hits { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? m_Hits { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit2D>()); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of Physics2DRaycaster, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -1713,18 +1713,18 @@ namespace H3Game.UnityEngine.EventSystems
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, nint resultAppendList)
+        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>? resultAppendList)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)eventData;
-            __a[1] = resultAppendList;
+            __a[1] = (nint)resultAppendList;
             _m16.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.Camera? m_EventCamera { get => global::H3Game.UnityEngine.Camera.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.LayerMask m_EventMask { get => _f1.Get<global::H3Game.UnityEngine.LayerMask>(Ptr); set => _f1.Set(Ptr, value); }
         public int m_MaxRayIntersections { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
         public int m_LastMaxRayIntersections { get => _f3.Get<int>(Ptr); set => _f3.Set(Ptr, value); }
-        public nint m_Hits { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? m_Hits { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>()); set => _f4.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of PhysicsRaycaster, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -2407,7 +2407,7 @@ namespace H3Game.UnityEngine.EventSystems
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public global::H3Game.UnityEngine.GameObject? m_PointerPress { get => global::H3Game.UnityEngine.GameObject.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public nint hovered { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>? hovered { get => global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of PointerEventData, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -2732,7 +2732,7 @@ namespace H3Game.UnityEngine.EventSystems
             __a[2] = (nint)data;
             _m6.InvokeRaw(Ptr, __a);
         }
-        public nint m_TrackedButtons { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.PointerInputModule_ButtonState?>? m_TrackedButtons { get => global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.PointerInputModule_ButtonState?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.PointerInputModule_ButtonState.From)); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of PointerInputModule_MouseState, for Hook.Install.</summary>
         public static class Methods
         {
@@ -2843,10 +2843,10 @@ namespace H3Game.UnityEngine.EventSystems
             __a[0] = (nint)baseRaycaster;
             _m0.InvokeRaw(0, __a);
         }
-        public static nint GetRaycasters()
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.BaseRaycaster?>? GetRaycasters()
         {
             nint __r = _m2.InvokeRaw(0, null);
-            return __r;
+            return global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.BaseRaycaster?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.BaseRaycaster.From));
         }
         public static void RemoveRaycasters(global::H3Game.UnityEngine.EventSystems.BaseRaycaster? baseRaycaster)
         {
@@ -2854,7 +2854,7 @@ namespace H3Game.UnityEngine.EventSystems
             __a[0] = (nint)baseRaycaster;
             _m4.InvokeRaw(0, __a);
         }
-        public static nint s_Raycasters { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.BaseRaycaster?>? s_Raycasters { get => global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.BaseRaycaster?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.BaseRaycaster.From)); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of RaycasterManager, for Hook.Install.</summary>
         public static class Methods
         {
@@ -3868,10 +3868,10 @@ namespace H3Game.UnityEngine.UI
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("ModifyVertices", "System.Collections.Generic.List<UnityEngine.UIVertex>")) : __m0;
-        public void ModifyVertices(nint vertices)
+        public void ModifyVertices(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? vertices)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = vertices;
+            __a[0] = (nint)vertices;
             _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         /// <summary>The game methods of BaseVertexEffect, for Hook.Install.</summary>
@@ -4487,7 +4487,7 @@ namespace H3Game.UnityEngine.UI
         public static global::H3Game.UnityEngine.UI.CanvasUpdateRegistry? s_Instance { get => global::H3Game.UnityEngine.UI.CanvasUpdateRegistry.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         public bool m_PerformingLayoutUpdate { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public bool m_PerformingGraphicUpdate { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
-        public nint m_CanvasUpdateProfilerStrings { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<string?>? m_CanvasUpdateProfilerStrings { get => global::H3Lib.GameArray<string?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f3.SetObject(Ptr, (nint)value); }
         public nint m_LayoutRebuildQueue { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         public nint m_GraphicRebuildQueue { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
         public static nint s_SortLayoutFunction { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
@@ -4588,12 +4588,12 @@ namespace H3Game.UnityEngine.UI
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("FindCullAndClipWorldRect", "System.Collections.Generic.List<UnityEngine.UI.RectMask2D>", "System.Boolean&")) : __m0;
-        public static global::H3Lib.Unity.Rect FindCullAndClipWorldRect(nint rectMaskParents, ref bool validRect)
+        public static global::H3Lib.Unity.Rect FindCullAndClipWorldRect(global::H3Lib.GameList<global::H3Game.UnityEngine.UI.RectMask2D?>? rectMaskParents, ref bool validRect)
         {
             fixed (bool* __p1 = &validRect)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = rectMaskParents;
+                __a[0] = (nint)rectMaskParents;
                 __a[1] = (nint)__p1;
                 nint __r = _m0.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(global::H3Lib.Unity.Rect*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -5244,45 +5244,49 @@ namespace H3Game.UnityEngine.UI
         static global::H3Lib.Il2CppMethod __m48;
         static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("AddOptions", "System.Collections.Generic.List<UnityEngine.UI.Dropdown.OptionData>")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("ClearOptions")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("AddOptions", "System.Collections.Generic.List<System.String>")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("SetupTemplate", "UnityEngine.Canvas")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("AddOptions", "System.Collections.Generic.List<UnityEngine.Sprite>")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("OnPointerClick", "UnityEngine.EventSystems.PointerEventData")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("ClearOptions")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("OnSubmit", "UnityEngine.EventSystems.BaseEventData")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("SetupTemplate", "UnityEngine.Canvas")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("OnCancel", "UnityEngine.EventSystems.BaseEventData")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("OnPointerClick", "UnityEngine.EventSystems.PointerEventData")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("Show")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("OnSubmit", "UnityEngine.EventSystems.BaseEventData")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("CreateBlocker", "UnityEngine.Canvas")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("OnCancel", "UnityEngine.EventSystems.BaseEventData")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("DestroyBlocker", "UnityEngine.GameObject")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("Show")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("CreateDropdownList", "UnityEngine.GameObject")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("CreateBlocker", "UnityEngine.Canvas")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("DestroyDropdownList", "UnityEngine.GameObject")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("DestroyBlocker", "UnityEngine.GameObject")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("CreateItem", "UnityEngine.UI.Dropdown.DropdownItem")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("CreateDropdownList", "UnityEngine.GameObject")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("DestroyItem", "UnityEngine.UI.Dropdown.DropdownItem")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("DestroyDropdownList", "UnityEngine.GameObject")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("AddItem", "UnityEngine.UI.Dropdown.OptionData", "System.Boolean", "UnityEngine.UI.Dropdown.DropdownItem", "System.Collections.Generic.List<UnityEngine.UI.Dropdown.DropdownItem>")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("CreateItem", "UnityEngine.UI.Dropdown.DropdownItem")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("AlphaFadeList", "System.Single", "System.Single")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("DestroyItem", "UnityEngine.UI.Dropdown.DropdownItem")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("AlphaFadeList", "System.Single", "System.Single", "System.Single")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("AddItem", "UnityEngine.UI.Dropdown.OptionData", "System.Boolean", "UnityEngine.UI.Dropdown.DropdownItem", "System.Collections.Generic.List<UnityEngine.UI.Dropdown.DropdownItem>")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("SetAlpha", "System.Single")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("AlphaFadeList", "System.Single", "System.Single")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("Hide")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("AlphaFadeList", "System.Single", "System.Single", "System.Single")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("DelayedDestroyDropdownList", "System.Single")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("SetAlpha", "System.Single")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("ImmediateDestroyDropdownList")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("Hide")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("OnSelectItem", "UnityEngine.UI.Toggle")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("DelayedDestroyDropdownList", "System.Single")) : __m88;
+        static global::H3Lib.Il2CppMethod __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("ImmediateDestroyDropdownList")) : __m90;
+        static global::H3Lib.Il2CppMethod __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("OnSelectItem", "UnityEngine.UI.Toggle")) : __m92;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_Template")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -5383,17 +5387,17 @@ namespace H3Game.UnityEngine.UI
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
-        public nint options
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_OptionData?>? options
         {
             get
             {
                 nint __r = _m20.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_OptionData?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Dropdown_OptionData.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
@@ -5468,91 +5472,103 @@ namespace H3Game.UnityEngine.UI
         {
             _m46.InvokeRaw(Ptr, null);
         }
-        public void AddOptions(nint options)
+        public void AddOptions(global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_OptionData?>? options)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = options;
+            __a[0] = (nint)options;
             _m48.InvokeRaw(Ptr, __a);
+        }
+        public void AddOptions(global::H3Lib.GameList<string?>? options)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)options;
+            _m50.InvokeRaw(Ptr, __a);
+        }
+        public void AddOptions(global::H3Lib.GameList<global::H3Game.UnityEngine.Sprite?>? options)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)options;
+            _m52.InvokeRaw(Ptr, __a);
         }
         public void ClearOptions()
         {
-            _m50.InvokeRaw(Ptr, null);
+            _m54.InvokeRaw(Ptr, null);
         }
         public void SetupTemplate(global::H3Game.UnityEngine.Canvas? rootCanvas)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)rootCanvas;
-            _m52.InvokeRaw(Ptr, __a);
+            _m56.InvokeRaw(Ptr, __a);
         }
         public void OnPointerClick(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)eventData;
-            _m54.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m58.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void OnSubmit(global::H3Game.UnityEngine.EventSystems.BaseEventData? eventData)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)eventData;
-            _m56.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m60.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void OnCancel(global::H3Game.UnityEngine.EventSystems.BaseEventData? eventData)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)eventData;
-            _m58.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m62.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void Show()
         {
-            _m60.InvokeRaw(Ptr, null);
+            _m64.InvokeRaw(Ptr, null);
         }
         public global::H3Game.UnityEngine.GameObject? CreateBlocker(global::H3Game.UnityEngine.Canvas? rootCanvas)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)rootCanvas;
-            nint __r = _m62.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m66.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.GameObject.From(__r);
         }
         public void DestroyBlocker(global::H3Game.UnityEngine.GameObject? blocker)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)blocker;
-            _m64.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m68.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.GameObject? CreateDropdownList(global::H3Game.UnityEngine.GameObject? template)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)template;
-            nint __r = _m66.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m70.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.GameObject.From(__r);
         }
         public void DestroyDropdownList(global::H3Game.UnityEngine.GameObject? dropdownList)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)dropdownList;
-            _m68.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m72.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.UI.Dropdown_DropdownItem? CreateItem(global::H3Game.UnityEngine.UI.Dropdown_DropdownItem? itemTemplate)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)itemTemplate;
-            nint __r = _m70.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m74.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.UI.Dropdown_DropdownItem.From(__r);
         }
         public void DestroyItem(global::H3Game.UnityEngine.UI.Dropdown_DropdownItem? item)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)item;
-            _m72.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m76.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public global::H3Game.UnityEngine.UI.Dropdown_DropdownItem? AddItem(global::H3Game.UnityEngine.UI.Dropdown_OptionData? data, bool selected, global::H3Game.UnityEngine.UI.Dropdown_DropdownItem? itemTemplate, nint items)
+        public global::H3Game.UnityEngine.UI.Dropdown_DropdownItem? AddItem(global::H3Game.UnityEngine.UI.Dropdown_OptionData? data, bool selected, global::H3Game.UnityEngine.UI.Dropdown_DropdownItem? itemTemplate, global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_DropdownItem?>? items)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)data;
             __a[1] = (nint)(&selected);
             __a[2] = (nint)itemTemplate;
-            __a[3] = items;
-            nint __r = _m74.InvokeRaw(Ptr, __a);
+            __a[3] = (nint)items;
+            nint __r = _m78.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.UI.Dropdown_DropdownItem.From(__r);
         }
         public void AlphaFadeList(float duration, float alpha)
@@ -5560,7 +5576,7 @@ namespace H3Game.UnityEngine.UI
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&duration);
             __a[1] = (nint)(&alpha);
-            _m76.InvokeRaw(Ptr, __a);
+            _m80.InvokeRaw(Ptr, __a);
         }
         public void AlphaFadeList(float duration, float start, float end)
         {
@@ -5568,34 +5584,34 @@ namespace H3Game.UnityEngine.UI
             __a[0] = (nint)(&duration);
             __a[1] = (nint)(&start);
             __a[2] = (nint)(&end);
-            _m78.InvokeRaw(Ptr, __a);
+            _m82.InvokeRaw(Ptr, __a);
         }
         public void SetAlpha(float alpha)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&alpha);
-            _m80.InvokeRaw(Ptr, __a);
+            _m84.InvokeRaw(Ptr, __a);
         }
         public void Hide()
         {
-            _m82.InvokeRaw(Ptr, null);
+            _m86.InvokeRaw(Ptr, null);
         }
         public nint DelayedDestroyDropdownList(float delay)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&delay);
-            nint __r = _m84.InvokeRaw(Ptr, __a);
+            nint __r = _m88.InvokeRaw(Ptr, __a);
             return __r;
         }
         public void ImmediateDestroyDropdownList()
         {
-            _m86.InvokeRaw(Ptr, null);
+            _m90.InvokeRaw(Ptr, null);
         }
         public void OnSelectItem(global::H3Game.UnityEngine.UI.Toggle? toggle)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)toggle;
-            _m88.InvokeRaw(Ptr, __a);
+            _m92.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.RectTransform? m_Template { get => global::H3Game.UnityEngine.RectTransform.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.UI.Text? m_CaptionText { get => global::H3Game.UnityEngine.UI.Text.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
@@ -5608,7 +5624,7 @@ namespace H3Game.UnityEngine.UI
         public float m_AlphaFadeSpeed { get => _f8.Get<float>(Ptr); set => _f8.Set(Ptr, value); }
         public global::H3Game.UnityEngine.GameObject? m_Dropdown { get => global::H3Game.UnityEngine.GameObject.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GameObject? m_Blocker { get => global::H3Game.UnityEngine.GameObject.From(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, (nint)value); }
-        public nint m_Items { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_DropdownItem?>? m_Items { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_DropdownItem?>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Dropdown_DropdownItem.From)); set => _f11.SetObject(Ptr, (nint)value); }
         public nint m_AlphaTweenRunner { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
         public bool validTemplate { get => _f13.Get<bool>(Ptr); set => _f13.Set(Ptr, value); }
         public static global::H3Game.UnityEngine.UI.Dropdown_OptionData? s_NoOptionData { get => global::H3Game.UnityEngine.UI.Dropdown_OptionData.From(_f14.GetStaticObject()); set => _f14.SetStaticObject((nint)value); }
@@ -5622,26 +5638,28 @@ namespace H3Game.UnityEngine.UI
             public static global::H3Lib.Il2CppMethod OnDisable => _m44;
             public static global::H3Lib.Il2CppMethod RefreshShownValue => _m46;
             public static global::H3Lib.Il2CppMethod AddOptions => _m48;
-            public static global::H3Lib.Il2CppMethod ClearOptions => _m50;
-            public static global::H3Lib.Il2CppMethod SetupTemplate => _m52;
-            public static global::H3Lib.Il2CppMethod OnPointerClick => _m54;
-            public static global::H3Lib.Il2CppMethod OnSubmit => _m56;
-            public static global::H3Lib.Il2CppMethod OnCancel => _m58;
-            public static global::H3Lib.Il2CppMethod Show => _m60;
-            public static global::H3Lib.Il2CppMethod CreateBlocker => _m62;
-            public static global::H3Lib.Il2CppMethod DestroyBlocker => _m64;
-            public static global::H3Lib.Il2CppMethod CreateDropdownList => _m66;
-            public static global::H3Lib.Il2CppMethod DestroyDropdownList => _m68;
-            public static global::H3Lib.Il2CppMethod CreateItem => _m70;
-            public static global::H3Lib.Il2CppMethod DestroyItem => _m72;
-            public static global::H3Lib.Il2CppMethod AddItem => _m74;
-            public static global::H3Lib.Il2CppMethod AlphaFadeList => _m76;
-            public static global::H3Lib.Il2CppMethod AlphaFadeList_1 => _m78;
-            public static global::H3Lib.Il2CppMethod SetAlpha => _m80;
-            public static global::H3Lib.Il2CppMethod Hide => _m82;
-            public static global::H3Lib.Il2CppMethod DelayedDestroyDropdownList => _m84;
-            public static global::H3Lib.Il2CppMethod ImmediateDestroyDropdownList => _m86;
-            public static global::H3Lib.Il2CppMethod OnSelectItem => _m88;
+            public static global::H3Lib.Il2CppMethod AddOptions_1 => _m50;
+            public static global::H3Lib.Il2CppMethod AddOptions_2 => _m52;
+            public static global::H3Lib.Il2CppMethod ClearOptions => _m54;
+            public static global::H3Lib.Il2CppMethod SetupTemplate => _m56;
+            public static global::H3Lib.Il2CppMethod OnPointerClick => _m58;
+            public static global::H3Lib.Il2CppMethod OnSubmit => _m60;
+            public static global::H3Lib.Il2CppMethod OnCancel => _m62;
+            public static global::H3Lib.Il2CppMethod Show => _m64;
+            public static global::H3Lib.Il2CppMethod CreateBlocker => _m66;
+            public static global::H3Lib.Il2CppMethod DestroyBlocker => _m68;
+            public static global::H3Lib.Il2CppMethod CreateDropdownList => _m70;
+            public static global::H3Lib.Il2CppMethod DestroyDropdownList => _m72;
+            public static global::H3Lib.Il2CppMethod CreateItem => _m74;
+            public static global::H3Lib.Il2CppMethod DestroyItem => _m76;
+            public static global::H3Lib.Il2CppMethod AddItem => _m78;
+            public static global::H3Lib.Il2CppMethod AlphaFadeList => _m80;
+            public static global::H3Lib.Il2CppMethod AlphaFadeList_1 => _m82;
+            public static global::H3Lib.Il2CppMethod SetAlpha => _m84;
+            public static global::H3Lib.Il2CppMethod Hide => _m86;
+            public static global::H3Lib.Il2CppMethod DelayedDestroyDropdownList => _m88;
+            public static global::H3Lib.Il2CppMethod ImmediateDestroyDropdownList => _m90;
+            public static global::H3Lib.Il2CppMethod OnSelectItem => _m92;
         }
     }
 
@@ -5833,21 +5851,21 @@ namespace H3Game.UnityEngine.UI
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("set_options", "System.Collections.Generic.List<UnityEngine.UI.Dropdown.OptionData>")) : __m2;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_Options")) : __f0;
-        public nint options
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_OptionData?>? options
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_OptionData?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Dropdown_OptionData.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint m_Options { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_OptionData?>? m_Options { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Dropdown_OptionData?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Dropdown_OptionData.From)); set => _f0.SetObject(Ptr, (nint)value); }
     }
 
     // UnityEngine.UI.FontData (UnityEngine.UI.dll)
@@ -6561,10 +6579,10 @@ namespace H3Game.UnityEngine.UI
         {
             _m78.InvokeRaw(Ptr, null);
         }
-        public void OnFillVBO(nint vbo)
+        public void OnFillVBO(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? vbo)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = vbo;
+            __a[0] = (nint)vbo;
             _m80.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void OnPopulateMesh(global::H3Game.UnityEngine.Mesh? m)
@@ -6706,7 +6724,7 @@ namespace H3Game.UnityEngine.UI
         public static global::H3Game.UnityEngine.Mesh? s_Mesh { get => global::H3Game.UnityEngine.Mesh.From(_f17.GetStaticObject()); set => _f17.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.UI.VertexHelper? s_VertexHelper { get => global::H3Game.UnityEngine.UI.VertexHelper.From(_f18.GetStaticObject()); set => _f18.SetStaticObject((nint)value); }
         public global::H3Game.UnityEngine.Mesh? m_CachedMesh { get => global::H3Game.UnityEngine.Mesh.From(_f19.GetObject(Ptr)); set => _f19.SetObject(Ptr, (nint)value); }
-        public nint m_CachedUvs { get => _f20.GetObject(Ptr); set => _f20.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>? m_CachedUvs { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>.From(_f20.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector2>()); set => _f20.SetObject(Ptr, (nint)value); }
         public nint m_ColorTweenRunner { get => _f21.GetObject(Ptr); set => _f21.SetObject(Ptr, value); }
         /// <summary>The game methods of Graphic, for Hook.Install.</summary>
         public static new class Methods
@@ -6871,29 +6889,29 @@ namespace H3Game.UnityEngine.UI
                 return global::H3Game.UnityEngine.Camera.From(__r);
             }
         }
-        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, nint resultAppendList)
+        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>? resultAppendList)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)eventData;
-            __a[1] = resultAppendList;
+            __a[1] = (nint)resultAppendList;
             _m20.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public static void Raycast(global::H3Game.UnityEngine.Canvas? canvas, global::H3Game.UnityEngine.Camera? eventCamera, global::H3Lib.Unity.Vector2 pointerPosition, nint foundGraphics, nint results)
+        public static void Raycast(global::H3Game.UnityEngine.Canvas? canvas, global::H3Game.UnityEngine.Camera? eventCamera, global::H3Lib.Unity.Vector2 pointerPosition, nint foundGraphics, global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>? results)
         {
             nint* __a = stackalloc nint[5];
             __a[0] = (nint)canvas;
             __a[1] = (nint)eventCamera;
             __a[2] = (nint)(&pointerPosition);
             __a[3] = foundGraphics;
-            __a[4] = results;
+            __a[4] = (nint)results;
             _m22.InvokeRaw(0, __a);
         }
         public bool m_IgnoreReversedGraphics { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.UnityEngine.UI.GraphicRaycaster_BlockingObjects m_BlockingObjects { get => _f1.Get<global::H3Game.UnityEngine.UI.GraphicRaycaster_BlockingObjects>(Ptr); set => _f1.Set(Ptr, value); }
         public global::H3Game.UnityEngine.LayerMask m_BlockingMask { get => _f2.Get<global::H3Game.UnityEngine.LayerMask>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Canvas? m_Canvas { get => global::H3Game.UnityEngine.Canvas.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
-        public nint m_RaycastResults { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public static nint s_SortedGraphics { get => _f5.GetStaticObject(); set => _f5.SetStaticObject(value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>? m_RaycastResults { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Graphic.From)); set => _f4.SetObject(Ptr, (nint)value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>? s_SortedGraphics { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>.From(_f5.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Graphic.From)); set => _f5.SetStaticObject((nint)value); }
         /// <summary>The game methods of GraphicRaycaster, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -7010,7 +7028,7 @@ namespace H3Game.UnityEngine.UI
         public static global::H3Game.UnityEngine.UI.GraphicRegistry? s_Instance { get => global::H3Game.UnityEngine.UI.GraphicRegistry.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         public nint m_Graphics { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public nint m_RaycastableGraphics { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public static nint s_EmptyList { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>? s_EmptyList { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Graphic?>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Graphic.From)); set => _f3.SetStaticObject((nint)value); }
         /// <summary>The game methods of GraphicRegistry, for Hook.Install.</summary>
         public static class Methods
         {
@@ -7933,12 +7951,12 @@ namespace H3Game.UnityEngine.UI
                 _m66.ForObject(Ptr).InvokeRaw(Ptr, __a);
             }
         }
-        public nint secondaryTextures
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>? secondaryTextures
         {
             get
             {
                 nint __r = _m68.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SecondarySpriteTexture>());
             }
         }
         public float minWidth
@@ -8048,14 +8066,13 @@ namespace H3Game.UnityEngine.UI
         {
             _m102.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public static void ClearArray(ref nint array)
+        public static void ClearArray(ref global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>? array)
         {
-            fixed (nint* __p0 = &array)
-            {
-                nint* __a = stackalloc nint[1];
-                __a[0] = (nint)__p0;
-                _m104.InvokeRaw(0, __a);
-            }
+            nint* __a = stackalloc nint[1];
+            nint __v0 = (nint)array;
+            __a[0] = (nint)(&__v0);
+            _m104.InvokeRaw(0, __a);
+            array = global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>.From(__v0, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SecondarySpriteTexture>());
         }
         public bool CheckSecondaryTexturesChanged(global::H3Game.UnityEngine.Sprite? sprite)
         {
@@ -8064,16 +8081,15 @@ namespace H3Game.UnityEngine.UI
             nint __r = _m106.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool CheckSecondaryTexturesChanged(global::H3Game.UnityEngine.Sprite? sprite, ref nint newSecondaryTextures)
+        public bool CheckSecondaryTexturesChanged(global::H3Game.UnityEngine.Sprite? sprite, ref global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>? newSecondaryTextures)
         {
-            fixed (nint* __p1 = &newSecondaryTextures)
-            {
-                nint* __a = stackalloc nint[2];
-                __a[0] = (nint)sprite;
-                __a[1] = (nint)__p1;
-                nint __r = _m108.InvokeRaw(Ptr, __a);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)sprite;
+            nint __v1 = (nint)newSecondaryTextures;
+            __a[1] = (nint)(&__v1);
+            nint __r = _m108.InvokeRaw(Ptr, __a);
+            newSecondaryTextures = global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>.From(__v1, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SecondarySpriteTexture>());
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void SetSecondaryTextures(global::H3Game.UnityEngine.CanvasRenderer? renderer)
         {
@@ -8115,13 +8131,13 @@ namespace H3Game.UnityEngine.UI
             __a[0] = (nint)toFill;
             _m122.InvokeRaw(Ptr, __a);
         }
-        public static void AddQuad(global::H3Game.UnityEngine.UI.VertexHelper? vertexHelper, nint quadPositions, global::H3Lib.Unity.Color32 color, nint quadUVs)
+        public static void AddQuad(global::H3Game.UnityEngine.UI.VertexHelper? vertexHelper, global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? quadPositions, global::H3Lib.Unity.Color32 color, global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? quadUVs)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)vertexHelper;
-            __a[1] = quadPositions;
+            __a[1] = (nint)quadPositions;
             __a[2] = (nint)(&color);
-            __a[3] = quadUVs;
+            __a[3] = (nint)quadUVs;
             _m124.InvokeRaw(0, __a);
         }
         public static void AddQuad(global::H3Game.UnityEngine.UI.VertexHelper? vertexHelper, global::H3Lib.Unity.Vector2 posMin, global::H3Lib.Unity.Vector2 posMax, global::H3Lib.Unity.Color32 color, global::H3Lib.Unity.Vector2 uvMin, global::H3Lib.Unity.Vector2 uvMax)
@@ -8150,21 +8166,21 @@ namespace H3Game.UnityEngine.UI
             __a[1] = (nint)(&preserveAspect);
             _m130.InvokeRaw(Ptr, __a);
         }
-        public static bool RadialCut(nint xy, nint uv, float fill, bool invert, int corner)
+        public static bool RadialCut(global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? xy, global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? uv, float fill, bool invert, int corner)
         {
             nint* __a = stackalloc nint[5];
-            __a[0] = xy;
-            __a[1] = uv;
+            __a[0] = (nint)xy;
+            __a[1] = (nint)uv;
             __a[2] = (nint)(&fill);
             __a[3] = (nint)(&invert);
             __a[4] = (nint)(&corner);
             nint __r = _m132.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static void RadialCut(nint xy, float cos, float sin, bool invert, int corner)
+        public static void RadialCut(global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? xy, float cos, float sin, bool invert, int corner)
         {
             nint* __a = stackalloc nint[5];
-            __a[0] = xy;
+            __a[0] = (nint)xy;
             __a[1] = (nint)(&cos);
             __a[2] = (nint)(&sin);
             __a[3] = (nint)(&invert);
@@ -8232,13 +8248,13 @@ namespace H3Game.UnityEngine.UI
         public bool m_UseSpriteMesh { get => _f12.Get<bool>(Ptr); set => _f12.Set(Ptr, value); }
         public float m_PixelsPerUnitMultiplier { get => _f13.Get<float>(Ptr); set => _f13.Set(Ptr, value); }
         public float m_CachedReferencePixelsPerUnit { get => _f14.Get<float>(Ptr); set => _f14.Set(Ptr, value); }
-        public static nint s_TempNewSecondaryTextures { get => _f15.GetStaticObject(); set => _f15.SetStaticObject(value); }
-        public nint m_SecondaryTextures { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
-        public static nint s_VertScratch { get => _f17.GetStaticObject(); set => _f17.SetStaticObject(value); }
-        public static nint s_UVScratch { get => _f18.GetStaticObject(); set => _f18.SetStaticObject(value); }
-        public static nint s_Xy { get => _f19.GetStaticObject(); set => _f19.SetStaticObject(value); }
-        public static nint s_Uv { get => _f20.GetStaticObject(); set => _f20.SetStaticObject(value); }
-        public static nint m_TrackedTexturelessImages { get => _f21.GetStaticObject(); set => _f21.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>? s_TempNewSecondaryTextures { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>.From(_f15.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SecondarySpriteTexture>()); set => _f15.SetStaticObject((nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>? m_SecondaryTextures { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.SecondarySpriteTexture>.From(_f16.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SecondarySpriteTexture>()); set => _f16.SetObject(Ptr, (nint)value); }
+        public static global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>? s_VertScratch { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>.From(_f17.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector2>()); set => _f17.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>? s_UVScratch { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>.From(_f18.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector2>()); set => _f18.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? s_Xy { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f19.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f19.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? s_Uv { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f20.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f20.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Image?>? m_TrackedTexturelessImages { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Image?>.From(_f21.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Image.From)); set => _f21.SetStaticObject((nint)value); }
         public static bool s_Initialized { get => _f22.GetStatic<bool>(); set => _f22.SetStatic(value); }
         /// <summary>The game methods of Image, for Hook.Install.</summary>
         public static new class Methods
@@ -9762,10 +9778,10 @@ namespace H3Game.UnityEngine.UI
         {
             _m314.InvokeRaw(Ptr, null);
         }
-        public void SetToCustomIfContentTypeIsNot(nint allowedContentTypes)
+        public void SetToCustomIfContentTypeIsNot(global::H3Lib.GameArray<global::H3Game.UnityEngine.UI.InputField_ContentType>? allowedContentTypes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = allowedContentTypes;
+            __a[0] = (nint)allowedContentTypes;
             _m316.InvokeRaw(Ptr, __a);
         }
         public void SetToCustom()
@@ -9788,7 +9804,7 @@ namespace H3Game.UnityEngine.UI
             _m324.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public global::H3Game.UnityEngine.TouchScreenKeyboard? m_Keyboard { get => global::H3Game.UnityEngine.TouchScreenKeyboard.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public static nint kSeparators { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<char>? kSeparators { get => global::H3Lib.GameArray<char>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<char>()); set => _f1.SetStaticObject((nint)value); }
         public static bool s_IsQuestDeviceEvaluated { get => _f2.GetStatic<bool>(); set => _f2.SetStatic(value); }
         public static bool s_IsQuestDevice { get => _f3.GetStatic<bool>(); set => _f3.SetStatic(value); }
         public global::H3Game.UnityEngine.UI.Text? m_TextComponent { get => global::H3Game.UnityEngine.UI.Text.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
@@ -9816,7 +9832,7 @@ namespace H3Game.UnityEngine.UI
         public int m_CaretPosition { get => _f26.Get<int>(Ptr); set => _f26.Set(Ptr, value); }
         public int m_CaretSelectPosition { get => _f27.Get<int>(Ptr); set => _f27.Set(Ptr, value); }
         public global::H3Game.UnityEngine.RectTransform? caretRectTrans { get => global::H3Game.UnityEngine.RectTransform.From(_f28.GetObject(Ptr)); set => _f28.SetObject(Ptr, (nint)value); }
-        public nint m_CursorVerts { get => _f29.GetObject(Ptr); set => _f29.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.UIVertex>? m_CursorVerts { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.UIVertex>.From(_f29.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIVertex>()); set => _f29.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.TextGenerator? m_InputTextCache { get => global::H3Game.UnityEngine.TextGenerator.From(_f30.GetObject(Ptr)); set => _f30.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.CanvasRenderer? m_CachedInputRenderer { get => global::H3Game.UnityEngine.CanvasRenderer.From(_f31.GetObject(Ptr)); set => _f31.SetObject(Ptr, (nint)value); }
         public bool m_PreventFontCallback { get => _f32.Get<bool>(Ptr); set => _f32.Set(Ptr, value); }
@@ -10421,12 +10437,12 @@ namespace H3Game.UnityEngine.UI
                 return global::H3Game.UnityEngine.RectTransform.From(__r);
             }
         }
-        public nint rectChildren
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.RectTransform?>? rectChildren
         {
             get
             {
                 nint __r = _m10.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.RectTransform?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.RectTransform.From));
             }
         }
         public float minWidth
@@ -10632,7 +10648,7 @@ namespace H3Game.UnityEngine.UI
         public global::H3Lib.Unity.Vector2 m_TotalMinSize { get => _f4.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector2 m_TotalPreferredSize { get => _f5.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f5.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector2 m_TotalFlexibleSize { get => _f6.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f6.Set(Ptr, value); }
-        public nint m_RectChildren { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.RectTransform?>? m_RectChildren { get => global::H3Lib.GameList<global::H3Game.UnityEngine.RectTransform?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.RectTransform.From)); set => _f7.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of LayoutGroup, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -10739,10 +10755,10 @@ namespace H3Game.UnityEngine.UI
             nint __r = _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static void StripDisabledBehavioursFromList(nint components)
+        public static void StripDisabledBehavioursFromList(global::H3Lib.GameList<global::H3Game.UnityEngine.Component?>? components)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = components;
+            __a[0] = (nint)components;
             _m10.InvokeRaw(0, __a);
         }
         public static void ForceRebuildLayoutImmediate(global::H3Game.UnityEngine.RectTransform? layoutRoot)
@@ -10777,11 +10793,11 @@ namespace H3Game.UnityEngine.UI
             __a[0] = (nint)rect;
             _m20.InvokeRaw(0, __a);
         }
-        public static bool ValidController(global::H3Game.UnityEngine.RectTransform? layoutRoot, nint comps)
+        public static bool ValidController(global::H3Game.UnityEngine.RectTransform? layoutRoot, global::H3Lib.GameList<global::H3Game.UnityEngine.Component?>? comps)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)layoutRoot;
-            __a[1] = comps;
+            __a[1] = (nint)comps;
             nint __r = _m22.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -11155,11 +11171,11 @@ namespace H3Game.UnityEngine.UI
             nint __r = _m10.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.UI.RectMask2D.From(__r);
         }
-        public static void GetRectMasksForClip(global::H3Game.UnityEngine.UI.RectMask2D? clipper, nint masks)
+        public static void GetRectMasksForClip(global::H3Game.UnityEngine.UI.RectMask2D? clipper, global::H3Lib.GameList<global::H3Game.UnityEngine.UI.RectMask2D?>? masks)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)clipper;
-            __a[1] = masks;
+            __a[1] = (nint)masks;
             _m12.InvokeRaw(0, __a);
         }
         /// <summary>The game methods of MaskUtilities, for Hook.Install.</summary>
@@ -11376,7 +11392,7 @@ namespace H3Game.UnityEngine.UI
         public global::H3Game.UnityEngine.UI.MaskableGraphic_CullStateChangedEvent? m_OnCullStateChanged { get => global::H3Game.UnityEngine.UI.MaskableGraphic_CullStateChangedEvent.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public bool m_ShouldRecalculate { get => _f7.Get<bool>(Ptr); set => _f7.Set(Ptr, value); }
         public int m_StencilValue { get => _f8.Get<int>(Ptr); set => _f8.Set(Ptr, value); }
-        public nint m_Corners { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_Corners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f9.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f9.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of MaskableGraphic, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -11978,13 +11994,13 @@ namespace H3Game.UnityEngine.UI
         public nint m_MaskableTargets { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public nint m_ClipTargets { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         public bool m_ShouldRecalculateClipRects { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
-        public nint m_Clippers { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UI.RectMask2D?>? m_Clippers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.RectMask2D?>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.RectMask2D.From)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Lib.Unity.Rect m_LastClipRectCanvasSpace { get => _f6.Get<global::H3Lib.Unity.Rect>(Ptr); set => _f6.Set(Ptr, value); }
         public bool m_ForceClip { get => _f7.Get<bool>(Ptr); set => _f7.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Vector4 m_Padding { get => _f8.Get<global::H3Game.UnityEngine.Vector4>(Ptr); set => _f8.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Vector2Int m_Softness { get => _f9.Get<global::H3Game.UnityEngine.Vector2Int>(Ptr); set => _f9.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Canvas? m_Canvas { get => global::H3Game.UnityEngine.Canvas.From(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, (nint)value); }
-        public nint m_Corners { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_Corners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f11.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of RectMask2D, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -12022,8 +12038,8 @@ namespace H3Game.UnityEngine.UI
             nint __r = _m0.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Rect*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint m_WorldCorners { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint m_CanvasCorners { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_WorldCorners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_CanvasCorners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of RectangularVertexClipper, for Hook.Install.</summary>
         public static class Methods
         {
@@ -12084,14 +12100,14 @@ namespace H3Game.UnityEngine.UI
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("BeginInvoke", "UnityEngine.Ray", "System.Single", "System.Int32", "System.AsyncCallback", "System.Object")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m4;
-        public nint Invoke(global::H3Game.UnityEngine.Ray r, float f, int i)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? Invoke(global::H3Game.UnityEngine.Ray r, float f, int i)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&r);
             __a[1] = (nint)(&f);
             __a[2] = (nint)(&i);
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit2D>());
         }
         public nint BeginInvoke(global::H3Game.UnityEngine.Ray r, float f, int i, nint callback, nint @object)
         {
@@ -12104,12 +12120,12 @@ namespace H3Game.UnityEngine.UI
             nint __r = _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r;
         }
-        public nint EndInvoke(nint result)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? EndInvoke(nint result)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = result;
             nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit2D>());
         }
         /// <summary>The game methods of ReflectionMethodsCache_GetRayIntersectionAllCallback, for Hook.Install.</summary>
         public static class Methods
@@ -12133,21 +12149,21 @@ namespace H3Game.UnityEngine.UI
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("BeginInvoke", "UnityEngine.Ray", "UnityEngine.RaycastHit2D[]", "System.Single", "System.Int32", "System.AsyncCallback", "System.Object")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m4;
-        public int Invoke(global::H3Game.UnityEngine.Ray r, nint results, float f, int i)
+        public int Invoke(global::H3Game.UnityEngine.Ray r, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results, float f, int i)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&r);
-            __a[1] = results;
+            __a[1] = (nint)results;
             __a[2] = (nint)(&f);
             __a[3] = (nint)(&i);
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint BeginInvoke(global::H3Game.UnityEngine.Ray r, nint results, float f, int i, nint callback, nint @object)
+        public nint BeginInvoke(global::H3Game.UnityEngine.Ray r, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit2D>? results, float f, int i, nint callback, nint @object)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&r);
-            __a[1] = results;
+            __a[1] = (nint)results;
             __a[2] = (nint)(&f);
             __a[3] = (nint)(&i);
             __a[4] = callback;
@@ -12184,21 +12200,21 @@ namespace H3Game.UnityEngine.UI
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("BeginInvoke", "UnityEngine.Ray", "UnityEngine.RaycastHit[]", "System.Single", "System.Int32", "System.AsyncCallback", "System.Object")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m4;
-        public int Invoke(global::H3Game.UnityEngine.Ray r, nint results, float f, int i)
+        public int Invoke(global::H3Game.UnityEngine.Ray r, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float f, int i)
         {
             nint* __a = stackalloc nint[4];
             __a[0] = (nint)(&r);
-            __a[1] = results;
+            __a[1] = (nint)results;
             __a[2] = (nint)(&f);
             __a[3] = (nint)(&i);
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint BeginInvoke(global::H3Game.UnityEngine.Ray r, nint results, float f, int i, nint callback, nint @object)
+        public nint BeginInvoke(global::H3Game.UnityEngine.Ray r, global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? results, float f, int i, nint callback, nint @object)
         {
             nint* __a = stackalloc nint[6];
             __a[0] = (nint)(&r);
-            __a[1] = results;
+            __a[1] = (nint)results;
             __a[2] = (nint)(&f);
             __a[3] = (nint)(&i);
             __a[4] = callback;
@@ -12347,14 +12363,14 @@ namespace H3Game.UnityEngine.UI
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("BeginInvoke", "UnityEngine.Ray", "System.Single", "System.Int32", "System.AsyncCallback", "System.Object")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m4;
-        public nint Invoke(global::H3Game.UnityEngine.Ray r, float f, int i)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? Invoke(global::H3Game.UnityEngine.Ray r, float f, int i)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&r);
             __a[1] = (nint)(&f);
             __a[2] = (nint)(&i);
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
         public nint BeginInvoke(global::H3Game.UnityEngine.Ray r, float f, int i, nint callback, nint @object)
         {
@@ -12367,12 +12383,12 @@ namespace H3Game.UnityEngine.UI
             nint __r = _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r;
         }
-        public nint EndInvoke(nint result)
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? EndInvoke(nint result)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = result;
             nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>());
         }
         /// <summary>The game methods of ReflectionMethodsCache_RaycastAllCallback, for Hook.Install.</summary>
         public static class Methods
@@ -13187,12 +13203,12 @@ namespace H3Game.UnityEngine.UI
             nint __r = _m166.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.Bounds*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static global::H3Game.UnityEngine.Bounds InternalGetBounds(nint corners, ref global::H3Game.UnityEngine.Matrix4x4 viewWorldToLocalMatrix)
+        public static global::H3Game.UnityEngine.Bounds InternalGetBounds(global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? corners, ref global::H3Game.UnityEngine.Matrix4x4 viewWorldToLocalMatrix)
         {
             fixed (global::H3Game.UnityEngine.Matrix4x4* __p1 = &viewWorldToLocalMatrix)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = corners;
+                __a[0] = (nint)corners;
                 __a[1] = (nint)__p1;
                 nint __r = _m168.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.Bounds*)global::H3Lib.Il2Cpp.Unbox(__r);
@@ -13266,7 +13282,7 @@ namespace H3Game.UnityEngine.UI
         public global::H3Game.UnityEngine.RectTransform? m_HorizontalScrollbarRect { get => global::H3Game.UnityEngine.RectTransform.From(_f33.GetObject(Ptr)); set => _f33.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.RectTransform? m_VerticalScrollbarRect { get => global::H3Game.UnityEngine.RectTransform.From(_f34.GetObject(Ptr)); set => _f34.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.DrivenRectTransformTracker m_Tracker { get => _f35.Get<global::H3Game.UnityEngine.DrivenRectTransformTracker>(Ptr); set => _f35.Set(Ptr, value); }
-        public nint m_Corners { get => _f36.GetObject(Ptr); set => _f36.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? m_Corners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f36.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f36.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of ScrollRect, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -13940,12 +13956,12 @@ namespace H3Game.UnityEngine.UI
         static global::H3Lib.Il2CppField _f11 => __f11.IsNull ? (__f11 = M.Class.Field("m_CurrentIndex")) : __f11;
         static global::H3Lib.Il2CppField __f12;
         static global::H3Lib.Il2CppField _f12 => __f12.IsNull ? (__f12 = M.Class.Field("m_CanvasGroupCache")) : __f12;
-        public static nint allSelectablesArray
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.UI.Selectable?>? allSelectablesArray
         {
             get
             {
                 nint __r = _m0.InvokeRaw(0, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.UnityEngine.UI.Selectable?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Selectable.From));
             }
         }
         public static int allSelectableCount
@@ -13956,12 +13972,12 @@ namespace H3Game.UnityEngine.UI
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static nint allSelectables
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Selectable?>? allSelectables
         {
             get
             {
                 nint __r = _m4.InvokeRaw(0, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Selectable?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Selectable.From));
             }
         }
         public global::H3Game.UnityEngine.UI.Navigation navigation
@@ -14134,10 +14150,10 @@ namespace H3Game.UnityEngine.UI
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.UI.Selectable_SelectionState*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public static int AllSelectablesNoAlloc(nint selectables)
+        public static int AllSelectablesNoAlloc(global::H3Lib.GameArray<global::H3Game.UnityEngine.UI.Selectable?>? selectables)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = selectables;
+            __a[0] = (nint)selectables;
             nint __r = _m54.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -14317,7 +14333,7 @@ namespace H3Game.UnityEngine.UI
         {
             _m120.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public static nint s_Selectables { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.UI.Selectable?>? s_Selectables { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.UI.Selectable?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Selectable.From)); set => _f0.SetStaticObject((nint)value); }
         public static int s_SelectableCount { get => _f1.GetStatic<int>(); set => _f1.SetStatic(value); }
         public bool m_EnableCalled { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.UnityEngine.UI.Navigation m_Navigation { get => _f3.Get<global::H3Game.UnityEngine.UI.Navigation>(Ptr); set => _f3.Set(Ptr, value); }
@@ -14329,7 +14345,7 @@ namespace H3Game.UnityEngine.UI
         public global::H3Game.UnityEngine.UI.Graphic? m_TargetGraphic { get => global::H3Game.UnityEngine.UI.Graphic.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
         public bool m_GroupsAllowInteraction { get => _f10.Get<bool>(Ptr); set => _f10.Set(Ptr, value); }
         public int m_CurrentIndex { get => _f11.Get<int>(Ptr); set => _f11.Set(Ptr, value); }
-        public nint m_CanvasGroupCache { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.CanvasGroup?>? m_CanvasGroupCache { get => global::H3Lib.GameList<global::H3Game.UnityEngine.CanvasGroup?>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.CanvasGroup.From)); set => _f12.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of Selectable, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -14487,10 +14503,10 @@ namespace H3Game.UnityEngine.UI
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
-        public void ApplyShadowZeroAlloc(nint verts, global::H3Lib.Unity.Color32 color, int start, int end, float x, float y)
+        public void ApplyShadowZeroAlloc(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? verts, global::H3Lib.Unity.Color32 color, int start, int end, float x, float y)
         {
             nint* __a = stackalloc nint[6];
-            __a[0] = verts;
+            __a[0] = (nint)verts;
             __a[1] = (nint)(&color);
             __a[2] = (nint)(&start);
             __a[3] = (nint)(&end);
@@ -14498,10 +14514,10 @@ namespace H3Game.UnityEngine.UI
             __a[5] = (nint)(&y);
             _m12.InvokeRaw(Ptr, __a);
         }
-        public void ApplyShadow(nint verts, global::H3Lib.Unity.Color32 color, int start, int end, float x, float y)
+        public void ApplyShadow(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? verts, global::H3Lib.Unity.Color32 color, int start, int end, float x, float y)
         {
             nint* __a = stackalloc nint[6];
-            __a[0] = verts;
+            __a[0] = (nint)verts;
             __a[1] = (nint)(&color);
             __a[2] = (nint)(&start);
             __a[3] = (nint)(&end);
@@ -15184,7 +15200,7 @@ namespace H3Game.UnityEngine.UI
         {
             _m10.InvokeRaw(0, null);
         }
-        public static nint m_List { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.UnityEngine.UI.StencilMaterial_MatEntry?>? m_List { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.StencilMaterial_MatEntry?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.StencilMaterial_MatEntry.From)); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of StencilMaterial, for Hook.Install.</summary>
         public static class Methods
         {
@@ -15681,7 +15697,7 @@ namespace H3Game.UnityEngine.UI
         public global::H3Game.UnityEngine.TextGenerator? m_TextCacheForLayout { get => global::H3Game.UnityEngine.TextGenerator.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public static global::H3Game.UnityEngine.Material? s_DefaultText { get => global::H3Game.UnityEngine.Material.From(_f4.GetStaticObject()); set => _f4.SetStaticObject((nint)value); }
         public bool m_DisableFontTextureRebuiltCallback { get => _f5.Get<bool>(Ptr); set => _f5.Set(Ptr, value); }
-        public nint m_TempVerts { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.UnityEngine.UIVertex>? m_TempVerts { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.UIVertex>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIVertex>()); set => _f6.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of Text, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -16009,7 +16025,7 @@ namespace H3Game.UnityEngine.UI
             _m24.InvokeRaw(Ptr, __a);
         }
         public bool m_AllowSwitchOff { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
-        public nint m_Toggles { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Toggle?>? m_Toggles { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UI.Toggle?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UI.Toggle.From)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of ToggleGroup, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -16189,40 +16205,40 @@ namespace H3Game.UnityEngine.UI
             __a[2] = (nint)(&idx2);
             _m24.InvokeRaw(Ptr, __a);
         }
-        public void AddUIVertexQuad(nint verts)
+        public void AddUIVertexQuad(global::H3Lib.GameArray<global::H3Game.UnityEngine.UIVertex>? verts)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = verts;
+            __a[0] = (nint)verts;
             _m26.InvokeRaw(Ptr, __a);
         }
-        public void AddUIVertexStream(nint verts, nint indices)
+        public void AddUIVertexStream(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? verts, global::H3Lib.GameList<int>? indices)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = verts;
-            __a[1] = indices;
+            __a[0] = (nint)verts;
+            __a[1] = (nint)indices;
             _m28.InvokeRaw(Ptr, __a);
         }
-        public void AddUIVertexTriangleStream(nint verts)
+        public void AddUIVertexTriangleStream(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? verts)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = verts;
+            __a[0] = (nint)verts;
             _m30.InvokeRaw(Ptr, __a);
         }
-        public void GetUIVertexStream(nint stream)
+        public void GetUIVertexStream(global::H3Lib.GameList<global::H3Game.UnityEngine.UIVertex>? stream)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = stream;
+            __a[0] = (nint)stream;
             _m32.InvokeRaw(Ptr, __a);
         }
-        public nint m_Positions { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint m_Colors { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint m_Uv0S { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint m_Uv1S { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint m_Uv2S { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint m_Uv3S { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint m_Normals { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
-        public nint m_Tangents { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint m_Indices { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Lib.Unity.Vector3>? m_Positions { get => global::H3Lib.GameList<global::H3Lib.Unity.Vector3>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Lib.Unity.Color32>? m_Colors { get => global::H3Lib.GameList<global::H3Lib.Unity.Color32>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Color32>()); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? m_Uv0S { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Vector4>()); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? m_Uv1S { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Vector4>()); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? m_Uv2S { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Vector4>()); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? m_Uv3S { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Vector4>()); set => _f5.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Lib.Unity.Vector3>? m_Normals { get => global::H3Lib.GameList<global::H3Lib.Unity.Vector3>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f6.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>? m_Tangents { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Vector4>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Vector4>()); set => _f7.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<int>? m_Indices { get => global::H3Lib.GameList<int>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Value<int>()); set => _f8.SetObject(Ptr, (nint)value); }
         public static global::H3Game.UnityEngine.Vector4 s_DefaultTangent { get => _f9.GetStatic<global::H3Game.UnityEngine.Vector4>(); set => _f9.SetStatic(value); }
         public static global::H3Lib.Unity.Vector3 s_DefaultNormal { get => _f10.GetStatic<global::H3Lib.Unity.Vector3>(); set => _f10.SetStatic(value); }
         public bool m_ListsInitalized { get => _f11.Get<bool>(Ptr); set => _f11.Set(Ptr, value); }
@@ -16927,7 +16943,7 @@ namespace H3Game.UnityEngine.UIElements
         }
         public global::H3Game.UnityEngine.UIElements.BaseRuntimePanel? m_Panel { get => global::H3Game.UnityEngine.UIElements.BaseRuntimePanel.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.UIElements.PanelEventHandler_PointerEvent? m_PointerEvent { get => global::H3Game.UnityEngine.UIElements.PanelEventHandler_PointerEvent.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
-        public nint m_ContainedPointers { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.PointerEventData?>? m_ContainedPointers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.PointerEventData?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.EventSystems.PointerEventData.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public float m_LastClickTime { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
         public bool m_Selecting { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Event? m_Event { get => global::H3Game.UnityEngine.Event.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
@@ -17630,11 +17646,11 @@ namespace H3Game.UnityEngine.UIElements
         {
             _m16.InvokeRaw(Ptr, null);
         }
-        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, nint resultAppendList)
+        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>? resultAppendList)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)eventData;
-            __a[1] = resultAppendList;
+            __a[1] = (nint)resultAppendList;
             _m18.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.UIElements.BaseRuntimePanel? m_Panel { get => global::H3Game.UnityEngine.UIElements.BaseRuntimePanel.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -17948,7 +17964,7 @@ namespace H3Game.UnityEngine.UIElements
         public bool m_OldCreateDefaultPanelComponents { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
         public bool m_OldDefaultEventCameraIsMainCamera { get => _f16.Get<bool>(Ptr); set => _f16.Set(Ptr, value); }
         public long m_OldEventCamerasHash { get => _f17.Get<long>(Ptr); set => _f17.Set(Ptr, value); }
-        public nint m_PanelsToRemove { get => _f18.GetObject(Ptr); set => _f18.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.UIElements.BaseRuntimePanel?>? m_PanelsToRemove { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UIElements.BaseRuntimePanel?>.From(_f18.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseRuntimePanel.From)); set => _f18.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of UIToolkitInteroperabilityBridge, for Hook.Install.</summary>
         public static class Methods
         {
@@ -18022,11 +18038,11 @@ namespace H3Game.UnityEngine.UIElements
                 _m4.InvokeRaw(Ptr, __a);
             }
         }
-        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, nint resultAppendList)
+        public void Raycast(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, global::H3Lib.GameList<global::H3Game.UnityEngine.EventSystems.RaycastResult>? resultAppendList)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)eventData;
-            __a[1] = resultAppendList;
+            __a[1] = (nint)resultAppendList;
             _m6.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public bool GetWorldRay(global::H3Game.UnityEngine.EventSystems.PointerEventData? eventData, ref global::H3Game.UnityEngine.Ray worldRay, ref float maxDistance, ref int layerMask)

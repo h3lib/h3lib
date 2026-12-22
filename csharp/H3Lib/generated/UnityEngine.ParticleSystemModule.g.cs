@@ -195,42 +195,42 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)(&particle);
             _m22.InvokeRaw(Ptr, __a);
         }
-        public void SetParticles(nint particles, int size, int offset)
+        public void SetParticles(global::H3Lib.GameArray<global::H3Game.UnityEngine.ParticleSystem_Particle>? particles, int size, int offset)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = particles;
+            __a[0] = (nint)particles;
             __a[1] = (nint)(&size);
             __a[2] = (nint)(&offset);
             _m24.InvokeRaw(Ptr, __a);
         }
-        public void SetParticles(nint particles, int size)
+        public void SetParticles(global::H3Lib.GameArray<global::H3Game.UnityEngine.ParticleSystem_Particle>? particles, int size)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = particles;
+            __a[0] = (nint)particles;
             __a[1] = (nint)(&size);
             _m26.InvokeRaw(Ptr, __a);
         }
-        public int GetParticles(nint particles, int size, int offset)
+        public int GetParticles(global::H3Lib.GameArray<global::H3Game.UnityEngine.ParticleSystem_Particle>? particles, int size, int offset)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = particles;
+            __a[0] = (nint)particles;
             __a[1] = (nint)(&size);
             __a[2] = (nint)(&offset);
             nint __r = _m28.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public int GetParticles(nint particles, int size)
+        public int GetParticles(global::H3Lib.GameArray<global::H3Game.UnityEngine.ParticleSystem_Particle>? particles, int size)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = particles;
+            __a[0] = (nint)particles;
             __a[1] = (nint)(&size);
             nint __r = _m30.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public int GetParticles(nint particles)
+        public int GetParticles(global::H3Lib.GameArray<global::H3Game.UnityEngine.ParticleSystem_Particle>? particles)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = particles;
+            __a[0] = (nint)particles;
             nint __r = _m32.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -644,31 +644,31 @@ namespace H3Game.UnityEngine
                 }
             }
         }
-        public void SetBursts(nint bursts)
+        public void SetBursts(global::H3Lib.GameArray<global::H3Game.UnityEngine.ParticleSystem_Burst>? bursts)
         {
             fixed (ParticleSystem_EmissionModule* __s = &this)
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = bursts;
+                __a[0] = (nint)bursts;
                 _m12.InvokeRaw((nint)__s, __a);
             }
         }
-        public void SetBursts(nint bursts, int size)
+        public void SetBursts(global::H3Lib.GameArray<global::H3Game.UnityEngine.ParticleSystem_Burst>? bursts, int size)
         {
             fixed (ParticleSystem_EmissionModule* __s = &this)
             {
                 nint* __a = stackalloc nint[2];
-                __a[0] = bursts;
+                __a[0] = (nint)bursts;
                 __a[1] = (nint)(&size);
                 _m14.InvokeRaw((nint)__s, __a);
             }
         }
-        public int GetBursts(nint bursts)
+        public int GetBursts(global::H3Lib.GameArray<global::H3Game.UnityEngine.ParticleSystem_Burst>? bursts)
         {
             fixed (ParticleSystem_EmissionModule* __s = &this)
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = bursts;
+                __a[0] = (nint)bursts;
                 nint __r = _m16.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
@@ -2214,24 +2214,24 @@ namespace H3Game.UnityEngine
                 _m4.InvokeRaw(Ptr, __a);
             }
         }
-        public int GetMeshes(nint meshes)
+        public int GetMeshes(global::H3Lib.GameArray<global::H3Game.UnityEngine.Mesh?>? meshes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = meshes;
+            __a[0] = (nint)meshes;
             nint __r = _m6.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public void SetMeshes(nint meshes, int size)
+        public void SetMeshes(global::H3Lib.GameArray<global::H3Game.UnityEngine.Mesh?>? meshes, int size)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = meshes;
+            __a[0] = (nint)meshes;
             __a[1] = (nint)(&size);
             _m8.InvokeRaw(Ptr, __a);
         }
-        public void SetMeshes(nint meshes)
+        public void SetMeshes(global::H3Lib.GameArray<global::H3Game.UnityEngine.Mesh?>? meshes)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = meshes;
+            __a[0] = (nint)meshes;
             _m10.InvokeRaw(Ptr, __a);
         }
         public static global::H3Game.UnityEngine.ParticleSystemRenderSpace get_alignment_Injected(nint _unity_self)
@@ -2255,19 +2255,19 @@ namespace H3Game.UnityEngine
             __a[1] = (nint)(&value);
             _m16.InvokeRaw(0, __a);
         }
-        public static int GetMeshes_Injected(nint _unity_self, nint meshes)
+        public static int GetMeshes_Injected(nint _unity_self, global::H3Lib.GameArray<global::H3Game.UnityEngine.Mesh?>? meshes)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&_unity_self);
-            __a[1] = meshes;
+            __a[1] = (nint)meshes;
             nint __r = _m18.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public static void SetMeshes_Injected(nint _unity_self, nint meshes, int size)
+        public static void SetMeshes_Injected(nint _unity_self, global::H3Lib.GameArray<global::H3Game.UnityEngine.Mesh?>? meshes, int size)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = (nint)(&_unity_self);
-            __a[1] = meshes;
+            __a[1] = (nint)meshes;
             __a[2] = (nint)(&size);
             _m20.InvokeRaw(0, __a);
         }

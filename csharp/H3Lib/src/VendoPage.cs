@@ -426,7 +426,7 @@ public sealed class VendoChoice : VendoItem
         Options = options;
         _index = Math.Clamp(index, 0, options.Length - 1);
         Il2CppField getter = FixedVendOSSlider.GameClass.Field("_getValue"), changed = FixedVendOSSlider.GameClass.Field("OnChange");
-        slider.SetOptions(label, Il2Cpp.StringArray(options), GameDelegate.FloatFunc(getter.Class, slider, () => _index));
+        slider.SetOptions(label, GameArray.Strings(options), GameDelegate.FloatFunc(getter.Class, slider, () => _index));
         GameDelegate.Listen<int>(changed.GetObject(slider), slider, i =>
         {
             if (i == _index) return;

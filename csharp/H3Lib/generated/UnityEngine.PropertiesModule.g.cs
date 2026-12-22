@@ -440,7 +440,8 @@ namespace H3Game.Unity.Properties
         [global::System.Runtime.InteropServices.FieldOffset(32)] public global::H3Game.Unity.Properties.PropertyPathPart m_Part1;
         [global::System.Runtime.InteropServices.FieldOffset(64)] public global::H3Game.Unity.Properties.PropertyPathPart m_Part2;
         [global::System.Runtime.InteropServices.FieldOffset(96)] public global::H3Game.Unity.Properties.PropertyPathPart m_Part3;
-        [global::System.Runtime.InteropServices.FieldOffset(128)] public nint m_AdditionalParts;
+        [global::System.Runtime.InteropServices.FieldOffset(128)] public nint __m_AdditionalParts;
+        public global::H3Lib.GameArray<global::H3Game.Unity.Properties.PropertyPathPart>? m_AdditionalParts { get => global::H3Lib.GameArray<global::H3Game.Unity.Properties.PropertyPathPart>.From(__m_AdditionalParts, global::H3Lib.GameItem.Struct<global::H3Game.Unity.Properties.PropertyPathPart>()); set => __m_AdditionalParts = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(136)] public int Length_field;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Length")) : __m0;
@@ -585,13 +586,13 @@ namespace H3Game.Unity.Properties
                 _m20.InvokeRaw(0, __a);
             }
         }
-        public static void GetParts(ref global::H3Game.Unity.Properties.PropertyPath path, nint parts)
+        public static void GetParts(ref global::H3Game.Unity.Properties.PropertyPath path, global::H3Lib.GameList<global::H3Game.Unity.Properties.PropertyPathPart>? parts)
         {
             fixed (global::H3Game.Unity.Properties.PropertyPath* __p0 = &path)
             {
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)__p0;
-                __a[1] = parts;
+                __a[1] = (nint)parts;
                 _m22.InvokeRaw(0, __a);
             }
         }
@@ -750,7 +751,7 @@ namespace H3Game.Unity.Properties
             __a[0] = adapter;
             _m0.InvokeRaw(Ptr, __a);
         }
-        public nint m_Adapters { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<nint>? m_Adapters { get => global::H3Lib.GameList<nint>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Pointer); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of PropertyVisitor, for Hook.Install.</summary>
         public static class Methods
         {
@@ -1708,7 +1709,8 @@ namespace H3Game.Unity.Properties.Internal
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Unity.Properties.Internal", "ReadOnlyAdapterCollection"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint m_Adapters;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __m_Adapters;
+        public global::H3Lib.GameList<nint>? m_Adapters { get => global::H3Lib.GameList<nint>.From(__m_Adapters, global::H3Lib.GameItem.Pointer); set => __m_Adapters = (nint)value; }
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
         public global::H3Game.Unity.Properties.Internal.ReadOnlyAdapterCollection_Enumerator GetEnumerator()
@@ -1732,7 +1734,8 @@ namespace H3Game.Unity.Properties.Internal
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Unity.Properties.Internal", "ReadOnlyAdapterCollection").Nested("Enumerator"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint m_Adapters;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __m_Adapters;
+        public global::H3Lib.GameList<nint>? m_Adapters { get => global::H3Lib.GameList<nint>.From(__m_Adapters, global::H3Lib.GameItem.Pointer); set => __m_Adapters = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public int m_Index;
         [global::System.Runtime.InteropServices.FieldOffset(16)] public nint Current_field;
         static global::H3Lib.Il2CppMethod __m0;

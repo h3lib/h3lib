@@ -65,11 +65,10 @@ public static class VendoIcon
 
     static readonly Dictionary<string, UnityEngine.Sprite?> builtIn = new();
 
-    static unsafe UnityEngine.Sprite? FromBytes(byte[] file)
+    static UnityEngine.Sprite? FromBytes(byte[] file)
     {
-        nint data = Il2Cpp.Api.array_new(Il2CppClass.Find("System", "Byte").Ptr, (nuint)file.Length);
+        GameArray<byte> data = GameArray.Of<byte>(Il2CppClass.Find("System", "Byte"), file);
         using var keep = new GcHandle(data);
-        file.CopyTo(new Span<byte>(Il2Cpp.ArrayData<byte>(data), file.Length));
 
         UnityEngine.Texture2D tex = VendoApps.NewTexture(4, 4);   // LoadImage resizes it
         if (!UnityEngine.ImageConversion.LoadImage(tex, data)) throw new InvalidDataException("not a PNG or JPG");

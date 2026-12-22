@@ -116,7 +116,7 @@ namespace H3Game.UnityEditor.Analytics
         public string package_name { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public string error_message { get => global::H3Lib.Il2Cpp.ToManaged(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public int items_count { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
-        public nint asset_extensions { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<string?>? asset_extensions { get => global::H3Lib.GameArray<string?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f3.SetObject(Ptr, (nint)value); }
         public bool include_upm_dependencies { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         /// <summary>The game methods of AssetExportAnalytic, for Hook.Install.</summary>
         public static new class Methods
@@ -195,7 +195,7 @@ namespace H3Game.UnityEditor.Analytics
         public int selected_new_assets_count { get => _f6.Get<int>(Ptr); set => _f6.Set(Ptr, value); }
         public int selected_changed_assets_count { get => _f7.Get<int>(Ptr); set => _f7.Set(Ptr, value); }
         public int unchanged_assets_count { get => _f8.Get<int>(Ptr); set => _f8.Set(Ptr, value); }
-        public nint selected_asset_extensions { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<string?>? selected_asset_extensions { get => global::H3Lib.GameArray<string?>.From(_f9.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f9.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of AssetImportStatusAnalytic, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -566,14 +566,14 @@ namespace H3Game.UnityEditor.Analytics
             nint __r = _m0.InvokeRaw(0, null);
             return global::H3Game.UnityEditor.Analytics.PackageManagerResolvePackageAnalytic.From(__r);
         }
-        public nint packages { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint package_registries { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint package_signatures { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint package_sources { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint package_types { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint package_compliance_statuses { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint package_signature_errorCodes { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
-        public nint package_publishing_channels { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<string?>? packages { get => global::H3Lib.GameArray<string?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<string?>? package_registries { get => global::H3Lib.GameArray<string?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<string?>? package_signatures { get => global::H3Lib.GameArray<string?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<string?>? package_sources { get => global::H3Lib.GameArray<string?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<string?>? package_types { get => global::H3Lib.GameArray<string?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<string?>? package_compliance_statuses { get => global::H3Lib.GameArray<string?>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f5.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<string?>? package_signature_errorCodes { get => global::H3Lib.GameArray<string?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f6.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<string?>? package_publishing_channels { get => global::H3Lib.GameArray<string?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f7.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of PackageManagerResolvePackageAnalytic, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -904,7 +904,7 @@ namespace H3Game.UnityEngine.Analytics
             nint __r = _m0.InvokeRaw(0, null);
             return global::H3Game.UnityEngine.Analytics.VRDeviceActiveControllersAnalytic.From(__r);
         }
-        public nint vr_active_controllers { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<string?>? vr_active_controllers { get => global::H3Lib.GameArray<string?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of VRDeviceActiveControllersAnalytic, for Hook.Install.</summary>
         public static new class Methods
         {

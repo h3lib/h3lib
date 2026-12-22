@@ -238,11 +238,11 @@ namespace H3Game.Footlong.Content
             __a[0] = value;
             _m12.InvokeRaw(0, __a);
         }
-        public static global::H3Game.UnityEngine.Awaitable? Initialize(string contentPath, nint allowedModules)
+        public static global::H3Game.UnityEngine.Awaitable? Initialize(string contentPath, global::H3Lib.GameArray<string?>? allowedModules)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = contentPath == null ? 0 : global::H3Lib.Il2Cpp.String(contentPath);
-            __a[1] = allowedModules;
+            __a[1] = (nint)allowedModules;
             nint __r = _m14.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
@@ -251,18 +251,18 @@ namespace H3Game.Footlong.Content
             nint __r = _m16.InvokeRaw(0, null);
             return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
-        public static global::H3Game.UnityEngine.Awaitable? InitializeInternalAsync(string contentPath, nint allowedModules)
+        public static global::H3Game.UnityEngine.Awaitable? InitializeInternalAsync(string contentPath, global::H3Lib.GameArray<string?>? allowedModules)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = contentPath == null ? 0 : global::H3Lib.Il2Cpp.String(contentPath);
-            __a[1] = allowedModules;
+            __a[1] = (nint)allowedModules;
             nint __r = _m18.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
-        public static nint GetLoadedModules()
+        public static global::H3Lib.GameArray<string?>? GetLoadedModules()
         {
             nint __r = _m20.InvokeRaw(0, null);
-            return __r;
+            return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
         }
         public static void ReleaseInternalAsset(global::H3Game.Footlong.Content.InternalReference? reference)
         {
@@ -320,10 +320,10 @@ namespace H3Game.Footlong.Content
             nint __r = _m36.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
-        public static global::H3Game.UnityEngine.Object? FindTargetObject(nint allAssets, global::H3Game.Footlong.Content.InternalReference? reference)
+        public static global::H3Game.UnityEngine.Object? FindTargetObject(global::H3Lib.GameArray<global::H3Game.UnityEngine.Object?>? allAssets, global::H3Game.Footlong.Content.InternalReference? reference)
         {
             nint* __a = stackalloc nint[2];
-            __a[0] = allAssets;
+            __a[0] = (nint)allAssets;
             __a[1] = (nint)reference;
             nint __r = _m38.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.Object.From(__r);
@@ -466,7 +466,7 @@ namespace H3Game.Footlong.Content
             _m0.InvokeRaw(Ptr, null);
         }
         public global::H3Game.Footlong.Content.PackedFileEntry? File { get => global::H3Game.Footlong.Content.PackedFileEntry.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public nint Dependencies { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<string?>? Dependencies { get => global::H3Lib.GameList<string?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f1.SetObject(Ptr, (nint)value); }
         public int RefCount { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.UnityEngine.AssetBundle? LoadedBundle { get => global::H3Game.UnityEngine.AssetBundle.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.AssetBundleCreateRequest? AsyncOperation { get => global::H3Game.UnityEngine.AssetBundleCreateRequest.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
@@ -497,7 +497,7 @@ namespace H3Game.Footlong.Content
         public string Namespace { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.Footlong.Content.PackedFileManifest? Manifest { get => global::H3Game.Footlong.Content.PackedFileManifest.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.AssetBundle? PersistentBundle { get => global::H3Game.UnityEngine.AssetBundle.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
-        public nint Files { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.PackedFileEntry?>? Files { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.PackedFileEntry?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.PackedFileEntry.From)); set => _f3.SetObject(Ptr, (nint)value); }
     }
 
     public enum ContentLoadManager_SystemState : int
@@ -844,23 +844,22 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFileEntries", "System.String")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("TryGetFileEntries", "System.String", "Footlong.Content.PackedFileEntry[]&")) : __m2;
-        public static nint GetFileEntries(string archiveFile)
+        public static global::H3Lib.GameArray<global::H3Game.Footlong.Content.PackedFileEntry?>? GetFileEntries(string archiveFile)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = archiveFile == null ? 0 : global::H3Lib.Il2Cpp.String(archiveFile);
             nint __r = _m0.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.Footlong.Content.PackedFileEntry?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.PackedFileEntry.From));
         }
-        public static bool TryGetFileEntries(string archiveFile, ref nint entries)
+        public static bool TryGetFileEntries(string archiveFile, ref global::H3Lib.GameArray<global::H3Game.Footlong.Content.PackedFileEntry?>? entries)
         {
-            fixed (nint* __p1 = &entries)
-            {
-                nint* __a = stackalloc nint[2];
-                __a[0] = archiveFile == null ? 0 : global::H3Lib.Il2Cpp.String(archiveFile);
-                __a[1] = (nint)__p1;
-                nint __r = _m2.InvokeRaw(0, __a);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
+            nint* __a = stackalloc nint[2];
+            __a[0] = archiveFile == null ? 0 : global::H3Lib.Il2Cpp.String(archiveFile);
+            nint __v1 = (nint)entries;
+            __a[1] = (nint)(&__v1);
+            nint __r = _m2.InvokeRaw(0, __a);
+            entries = global::H3Lib.GameArray<global::H3Game.Footlong.Content.PackedFileEntry?>.From(__v1, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.PackedFileEntry.From));
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         /// <summary>The game methods of PackedFile, for Hook.Install.</summary>
         public static class Methods
@@ -1030,10 +1029,10 @@ namespace H3Game.Footlong.Content
                 _m10.ForObject(Ptr).InvokeRaw(Ptr, __a);
             }
         }
-        public int Read(nint buffer, int offset, int count)
+        public int Read(global::H3Lib.GameArray<byte>? buffer, int offset, int count)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = buffer;
+            __a[0] = (nint)buffer;
             __a[1] = (nint)(&offset);
             __a[2] = (nint)(&count);
             nint __r = _m12.ForObject(Ptr).InvokeRaw(Ptr, __a);
@@ -1055,10 +1054,10 @@ namespace H3Game.Footlong.Content
             __a[0] = (nint)(&value);
             _m18.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public void Write(nint buffer, int offset, int count)
+        public void Write(global::H3Lib.GameArray<byte>? buffer, int offset, int count)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = buffer;
+            __a[0] = (nint)buffer;
             __a[1] = (nint)(&offset);
             __a[2] = (nint)(&count);
             _m20.ForObject(Ptr).InvokeRaw(Ptr, __a);

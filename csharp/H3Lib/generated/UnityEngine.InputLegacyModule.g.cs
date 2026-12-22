@@ -512,10 +512,10 @@ namespace H3Game.UnityEngine
             _m6.InvokeRaw(0, __a);
         }
         public static bool s_MouseUsed { get => _f0.GetStatic<bool>(); set => _f0.SetStatic(value); }
-        public static nint m_LastHit { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
-        public static nint m_MouseDownHit { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
-        public static nint m_CurrentHit { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
-        public static nint m_Cameras { get => _f4.GetStaticObject(); set => _f4.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.SendMouseEvents_HitInfo>? m_LastHit { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.SendMouseEvents_HitInfo>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SendMouseEvents_HitInfo>()); set => _f1.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.SendMouseEvents_HitInfo>? m_MouseDownHit { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.SendMouseEvents_HitInfo>.From(_f2.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SendMouseEvents_HitInfo>()); set => _f2.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.SendMouseEvents_HitInfo>? m_CurrentHit { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.SendMouseEvents_HitInfo>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.SendMouseEvents_HitInfo>()); set => _f3.SetStaticObject((nint)value); }
+        public static global::H3Lib.GameArray<global::H3Game.UnityEngine.Camera?>? m_Cameras { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Camera?>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Camera.From)); set => _f4.SetStaticObject((nint)value); }
         public static nint s_GetMouseState { get => _f5.GetStaticObject(); set => _f5.SetStaticObject(value); }
         public static global::H3Lib.Unity.Vector2 s_MousePosition { get => _f6.GetStatic<global::H3Lib.Unity.Vector2>(); set => _f6.SetStatic(value); }
         public static bool s_MouseButtonPressedThisFrame { get => _f7.GetStatic<bool>(); set => _f7.SetStatic(value); }

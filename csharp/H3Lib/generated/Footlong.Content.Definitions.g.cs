@@ -492,7 +492,7 @@ namespace H3Game.Footlong.Ballistics.Content
         {
             _m14.InvokeRaw(Ptr, null);
         }
-        public nint Targets { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.UnityEngine.Collider?>? Targets { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Collider?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public bool _dynamic { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public global::H3Game.Unity.Entities.Entity _materialEntity { get => _f2.Get<global::H3Game.Unity.Entities.Entity>(Ptr); set => _f2.Set(Ptr, value); }
         /// <summary>The game methods of SetBallisticMaterial, for Hook.Install.</summary>
@@ -2948,12 +2948,12 @@ namespace H3Game.Footlong.Content
                 return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint ImpactEvents
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.AudioProfileObject_ImpactEvent?>? ImpactEvents
         {
             get
             {
                 nint __r = _m6.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameList<global::H3Game.Footlong.Content.AudioProfileObject_ImpactEvent?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.AudioProfileObject_ImpactEvent.From));
             }
         }
         public void LoadSampleData()
@@ -2967,7 +2967,7 @@ namespace H3Game.Footlong.Content
         public global::H3Game.FMODUnity.EventReference _insert { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.FMODUnity.EventReference _remove { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
         public global::H3Game.FMODUnity.EventReference _rattle { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
-        public nint _impactEvents { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.AudioProfileObject_ImpactEvent?>? _impactEvents { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.AudioProfileObject_ImpactEvent?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.AudioProfileObject_ImpactEvent.From)); set => _f3.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of AudioProfileObject, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -3926,8 +3926,8 @@ namespace H3Game.Footlong.Content
         }
         public bool _usesVOBank { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.FMODUnity.EventReference _voBank { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
-        public nint _voTokens { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint _sounds { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<string?>? _voTokens { get => global::H3Lib.GameArray<string?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>? _sounds { get => global::H3Lib.GameArray<global::H3Game.FMODUnity.EventReference>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.FMODUnity.EventReference>()); set => _f3.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of AudioProfileTippyToy, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4133,7 +4133,7 @@ namespace H3Game.Footlong.Content
         public global::H3Game.I2.Loc.LocalizedString _description { get => _f1.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f1.Set(Ptr, value); }
         public int _order { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
         public float _initialValue { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
-        public nint _levels { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.BaseUpgradeDef_Level?>? _levels { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.BaseUpgradeDef_Level?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.BaseUpgradeDef_Level.From)); set => _f4.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of BaseUpgradeDef, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4236,7 +4236,7 @@ namespace H3Game.Footlong.Content
         public global::H3Game.I2.Loc.LocalizedString _description { get => _f1.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f1.Set(Ptr, value); }
         public nint _icon { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public global::H3Game.Footlong.Content.Currencies _cost { get => _f3.Get<global::H3Game.Footlong.Content.Currencies>(Ptr); set => _f3.Set(Ptr, value); }
-        public nint _blockingFlags { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.BaseUpgradeDef_BlockingFlag?>? _blockingFlags { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.BaseUpgradeDef_BlockingFlag?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.BaseUpgradeDef_BlockingFlag.From)); set => _f4.SetObject(Ptr, (nint)value); }
         public float _value { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
     }
 
@@ -4247,7 +4247,8 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "BaseZeroData"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         [global::System.Runtime.InteropServices.FieldOffset(0)] public int DefaultIndex;
-        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Ranges;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __Ranges;
+        public global::H3Lib.GameArray<float>? Ranges { get => global::H3Lib.GameArray<float>.From(__Ranges, global::H3Lib.GameItem.Value<float>()); set => __Ranges = (nint)value; }
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Presets")) : __f0;
         public static nint Presets { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
@@ -4293,17 +4294,17 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_apps")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_items")) : __f1;
-        public nint Apps
+        public global::H3Lib.GameArray<string?>? Apps
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<string?>.From(__r, global::H3Lib.GameItem.String);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
@@ -4321,7 +4322,7 @@ namespace H3Game.Footlong.Content
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
-        public nint _apps { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<string?>? _apps { get => global::H3Lib.GameArray<string?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f0.SetObject(Ptr, (nint)value); }
         public nint _items { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
     }
 
@@ -4806,12 +4807,12 @@ namespace H3Game.Footlong.Content
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Entries
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.FacilityLootTableDef_LootTableEntry?>? Entries
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.FacilityLootTableDef_LootTableEntry?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.FacilityLootTableDef_LootTableEntry.From));
             }
         }
         public global::H3Game.Footlong.Content.FacilityLootTableDef_LootTableEntry? GetLootEntry(global::H3Game.Footlong.Content.LootClass @class, nint random)
@@ -4822,18 +4823,18 @@ namespace H3Game.Footlong.Content
             nint __r = _m14.InvokeRaw(Ptr, __a);
             return global::H3Game.Footlong.Content.FacilityLootTableDef_LootTableEntry.From(__r);
         }
-        public static global::H3Game.Footlong.Content.FacilityLootTableDef? Merge(global::H3Game.Footlong.Content.FacilityLootTableDef_BudgetMerge budgetMerge, nint defs)
+        public static global::H3Game.Footlong.Content.FacilityLootTableDef? Merge(global::H3Game.Footlong.Content.FacilityLootTableDef_BudgetMerge budgetMerge, global::H3Lib.GameArray<global::H3Game.Footlong.Content.FacilityLootTableDef?>? defs)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&budgetMerge);
-            __a[1] = defs;
+            __a[1] = (nint)defs;
             nint __r = _m16.InvokeRaw(0, __a);
             return global::H3Game.Footlong.Content.FacilityLootTableDef.From(__r);
         }
         public float _lootDensity { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
         public int _totalBudget { get => _f1.Get<int>(Ptr); set => _f1.Set(Ptr, value); }
         public int _baseBudgetValue { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
-        public nint _entries { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.FacilityLootTableDef_LootTableEntry?>? _entries { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.FacilityLootTableDef_LootTableEntry?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.FacilityLootTableDef_LootTableEntry.From)); set => _f3.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of FacilityLootTableDef, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -5125,22 +5126,22 @@ namespace H3Game.Footlong.Content
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Weathers
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.FacilityWeatherTableDef_WeatherChance?>? Weathers
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.FacilityWeatherTableDef_WeatherChance?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.FacilityWeatherTableDef_WeatherChance.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
         public float noWeatherWeight { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
-        public nint weathers { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.FacilityWeatherTableDef_WeatherChance?>? weathers { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.FacilityWeatherTableDef_WeatherChance?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.FacilityWeatherTableDef_WeatherChance.From)); set => _f1.SetObject(Ptr, (nint)value); }
     }
 
     // Footlong.Content.FacilityWeatherTableDef/WeatherChance (Footlong.Content.Definitions.dll)
@@ -5241,7 +5242,7 @@ namespace H3Game.Footlong.Content
         }
         public string _bankName { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public bool _loadAutomatically { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
-        public nint _localizationOverrides { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.FmodBankDef_BankLocalization?>? _localizationOverrides { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.FmodBankDef_BankLocalization?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.FmodBankDef_BankLocalization.From)); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of FmodBankDef, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -5728,31 +5729,31 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_mountTypes")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_features")) : __f1;
-        public nint MountTypes
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.MountTypeDef?>? MountTypes
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.MountTypeDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.MountTypeDef.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Features
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.AttachmentFeatureDef?>? Features
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.AttachmentFeatureDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.AttachmentFeatureDef.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
@@ -6119,7 +6120,7 @@ namespace H3Game.Footlong.Content
             nint __r = _m38.InvokeRaw(0, __a);
             return __r;
         }
-        public static nint AllItems { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        public static global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? AllItems { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(_f0.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f0.SetStaticObject((nint)value); }
         public static nint ItemsByPropertyType { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static nint RoundTypeData { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         public static nint RoundContainerTypeData { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
@@ -6172,7 +6173,7 @@ namespace H3Game.Footlong.Content
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("SpawnerFolders")) : __f0;
-        public nint SpawnerFolders { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemSpawnerFolder?>? SpawnerFolders { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemSpawnerFolder?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemSpawnerFolder.From)); set => _f0.SetObject(Ptr, (nint)value); }
     }
 
     // Footlong.Content.ItemDb/CachedItemSpawnerFolderData (Footlong.Content.Definitions.dll)
@@ -6186,8 +6187,8 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("ChildFolders")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("ChildItems")) : __f1;
-        public nint ChildFolders { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint ChildItems { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemSpawnerFolder?>? ChildFolders { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemSpawnerFolder?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemSpawnerFolder.From)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemSpawnerDef?>? ChildItems { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemSpawnerDef?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemSpawnerDef.From)); set => _f1.SetObject(Ptr, (nint)value); }
     }
 
     // Footlong.Content.ItemDb/CachedLootContainerTypeData (Footlong.Content.Definitions.dll)
@@ -6199,7 +6200,7 @@ namespace H3Game.Footlong.Content
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Containers")) : __f0;
-        public nint Containers { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemLootContainerDef?>? Containers { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemLootContainerDef?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemLootContainerDef.From)); set => _f0.SetObject(Ptr, (nint)value); }
     }
 
     // Footlong.Content.ItemDb/CachedMountTypeData (Footlong.Content.Definitions.dll)
@@ -6213,8 +6214,8 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Attachments")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("Mounts")) : __f1;
-        public nint Attachments { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint Mounts { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemAttachmentDef?>? Attachments { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemAttachmentDef?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemAttachmentDef.From)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemMountDef?>? Mounts { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemMountDef?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemMountDef.From)); set => _f1.SetObject(Ptr, (nint)value); }
     }
 
     // Footlong.Content.ItemDb/CachedRoundContainerTypeData (Footlong.Content.Definitions.dll)
@@ -6228,8 +6229,8 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Firearms")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("Containers")) : __f1;
-        public nint Firearms { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint Containers { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemFirearmDef?>? Firearms { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemFirearmDef?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemFirearmDef.From)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemRoundContainerDef?>? Containers { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemRoundContainerDef?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemRoundContainerDef.From)); set => _f1.SetObject(Ptr, (nint)value); }
     }
 
     // Footlong.Content.ItemDb/CachedRoundTypeData (Footlong.Content.Definitions.dll)
@@ -6253,13 +6254,13 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("LargestContainer")) : __f5;
         static global::H3Lib.Il2CppField __f6;
         static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("Firearms")) : __f6;
-        public nint Rounds { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemRoundDef?>? Rounds { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemRoundDef?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemRoundDef.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Content.ItemRoundDef? ShortestRound { get => global::H3Game.Footlong.Content.ItemRoundDef.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Content.ItemRoundDef? LongestRound { get => global::H3Game.Footlong.Content.ItemRoundDef.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
-        public nint Containers { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemRoundContainerDef?>? Containers { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemRoundContainerDef?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemRoundContainerDef.From)); set => _f3.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Content.ItemRoundContainerDef? SmallestContainer { get => global::H3Game.Footlong.Content.ItemRoundContainerDef.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Content.ItemRoundContainerDef? LargestContainer { get => global::H3Game.Footlong.Content.ItemRoundContainerDef.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
-        public nint Firearms { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemFirearmDef?>? Firearms { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemFirearmDef?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemFirearmDef.From)); set => _f6.SetObject(Ptr, (nint)value); }
     }
 
     // Footlong.Content.ItemDef (Footlong.Content.Definitions.dll)
@@ -6468,10 +6469,10 @@ namespace H3Game.Footlong.Content
             __a[0] = t;
             _m38.InvokeRaw(Ptr, __a);
         }
-        public nint GetAllProperties()
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemDefProperty?>? GetAllProperties()
         {
             nint __r = _m40.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemDefProperty?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDefProperty.From));
         }
         public void GenerateLoot(global::H3Game.Footlong.Content.LootGenerationContext? ctx)
         {
@@ -6485,7 +6486,7 @@ namespace H3Game.Footlong.Content
         public nint _icon { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         public global::H3Game.Footlong.Content.Axis _viewAxis { get => _f4.Get<global::H3Game.Footlong.Content.Axis>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.CardinalDirection _spawnUpAxis { get => _f5.Get<global::H3Game.Footlong.Content.CardinalDirection>(Ptr); set => _f5.Set(Ptr, value); }
-        public nint _propertiesList { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDefProperty?>? _propertiesList { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDefProperty?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDefProperty.From)); set => _f6.SetObject(Ptr, (nint)value); }
         public nint _propertiesByType { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
         /// <summary>The game methods of ItemDef, for Hook.Install.</summary>
         public static new class Methods
@@ -6727,10 +6728,10 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_filters")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_filteredItems")) : __f1;
-        public nint GetFilteredItems()
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? GetFilteredItems()
         {
             nint __r = _m0.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From));
         }
         public void DoFilter()
         {
@@ -6748,8 +6749,8 @@ namespace H3Game.Footlong.Content
             nint __r = _m6.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.Footlong.Content.ItemDef.From(__r);
         }
-        public nint _filters { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _filteredItems { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemFilter?>? _filters { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemFilter?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemFilter.From)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? _filteredItems { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of ItemFilterDef, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -6941,87 +6942,87 @@ namespace H3Game.Footlong.Content
                 _m26.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Type
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmType>? Type
         {
             get
             {
                 nint __r = _m28.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmType>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmType>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m30.InvokeRaw(Ptr, __a);
             }
         }
-        public nint FiringModes
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmFiringMode>? FiringModes
         {
             get
             {
                 nint __r = _m32.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmFiringMode>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFiringMode>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m34.InvokeRaw(Ptr, __a);
             }
         }
-        public nint FeedOptions
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmFeedOption>? FeedOptions
         {
             get
             {
                 nint __r = _m36.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmFeedOption>.From(__r, global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFeedOption>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m38.InvokeRaw(Ptr, __a);
             }
         }
-        public nint RoundTypes
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.RoundTypeDef?>? RoundTypes
         {
             get
             {
                 nint __r = _m40.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.RoundTypeDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.RoundTypeDef.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m42.InvokeRaw(Ptr, __a);
             }
         }
-        public nint CompatibleContainers
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.RoundContainerTypeDef?>? CompatibleContainers
         {
             get
             {
                 nint __r = _m44.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.RoundContainerTypeDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.RoundContainerTypeDef.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m46.InvokeRaw(Ptr, __a);
             }
         }
-        public nint DefaultRounds
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemDef?>? DefaultRounds
         {
             get
             {
                 nint __r = _m48.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m50.InvokeRaw(Ptr, __a);
             }
         }
@@ -7031,9 +7032,9 @@ namespace H3Game.Footlong.Content
         public float _capacity { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.TagFirearmAction _action { get => _f4.Get<global::H3Game.Footlong.Content.TagFirearmAction>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.TagFirearmSecurityType _security { get => _f5.Get<global::H3Game.Footlong.Content.TagFirearmSecurityType>(Ptr); set => _f5.Set(Ptr, value); }
-        public nint _type { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
-        public nint _firingModes { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint _feedOptions { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmType>? _type { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmType>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmType>()); set => _f6.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmFiringMode>? _firingModes { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmFiringMode>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFiringMode>()); set => _f7.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmFeedOption>? _feedOptions { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.TagFirearmFeedOption>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFeedOption>()); set => _f8.SetObject(Ptr, (nint)value); }
         public nint _roundTypes { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
         public nint _compatibleContainers { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
         public nint _defaultRounds { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
@@ -7330,17 +7331,17 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("set_MountsOnThis", "Footlong.Content.MountTypeDef[]")) : __m2;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_mountsOnThis")) : __f0;
-        public nint MountsOnThis
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.MountTypeDef?>? MountsOnThis
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.MountTypeDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.MountTypeDef.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
@@ -7602,17 +7603,17 @@ namespace H3Game.Footlong.Content
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint CompatibleRoundTypes
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.RoundTypeDef?>? CompatibleRoundTypes
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.RoundTypeDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.RoundTypeDef.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
@@ -8368,7 +8369,7 @@ namespace H3Game.Footlong.Content
             }
         }
         public global::H3Game.Footlong.Content.ItemSosigHoldableDef_Type type { get => _f0.Get<global::H3Game.Footlong.Content.ItemSosigHoldableDef_Type>(Ptr); set => _f0.Set(Ptr, value); }
-        public static nint TypePriorities { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<int>? TypePriorities { get => global::H3Lib.GameArray<int>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f1.SetStaticObject((nint)value); }
         public int holdPriorityFudge { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
         public bool visibleToAI { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector3 holdPositionOffset { get => _f4.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f4.Set(Ptr, value); }
@@ -8378,11 +8379,11 @@ namespace H3Game.Footlong.Content
         public float grenadeLauncherMinRange { get => _f8.Get<float>(Ptr); set => _f8.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.ItemSosigHoldableDef_FirearmRange optimalRange { get => _f9.Get<global::H3Game.Footlong.Content.ItemSosigHoldableDef_FirearmRange>(Ptr); set => _f9.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.ItemSosigHoldableDef_FirearmRange usableRange { get => _f10.Get<global::H3Game.Footlong.Content.ItemSosigHoldableDef_FirearmRange>(Ptr); set => _f10.Set(Ptr, value); }
-        public static nint FirearmRangeDistances { get => _f11.GetStaticObject(); set => _f11.SetStaticObject(value); }
+        public static global::H3Lib.GameArray<int>? FirearmRangeDistances { get => global::H3Lib.GameArray<int>.From(_f11.GetStaticObject(), global::H3Lib.GameItem.Value<int>()); set => _f11.SetStaticObject((nint)value); }
         public float meleeStandoffDist { get => _f12.Get<float>(Ptr); set => _f12.Set(Ptr, value); }
         public float meleeBluntDamageMultiplier { get => _f13.Get<float>(Ptr); set => _f13.Set(Ptr, value); }
         public float playerMeleeDamage { get => _f14.Get<float>(Ptr); set => _f14.Set(Ptr, value); }
-        public nint meleeAttacks { get => _f15.GetObject(Ptr); set => _f15.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemSosigHoldableDef_MeleeAttack?>? meleeAttacks { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemSosigHoldableDef_MeleeAttack?>.From(_f15.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemSosigHoldableDef_MeleeAttack.From)); set => _f15.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of ItemSosigHoldableDef, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -8615,12 +8616,12 @@ namespace H3Game.Footlong.Content
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Folders
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemSpawnerFolder?>? Folders
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemSpawnerFolder?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemSpawnerFolder.From));
             }
         }
         public global::H3Game.Footlong.Content.ItemSpawnerDef_ItemType Type
@@ -8651,17 +8652,17 @@ namespace H3Game.Footlong.Content
                 _m12.InvokeRaw(Ptr, __a);
             }
         }
-        public nint RelatedItems
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemDef?>? RelatedItems
         {
             get
             {
                 nint __r = _m14.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From));
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m16.InvokeRaw(Ptr, __a);
             }
         }
@@ -9115,17 +9116,17 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_playerArmorSlots")) : __f7;
         static global::H3Lib.Il2CppField __f8;
         static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("radiationProtection")) : __f8;
-        public nint PlayerArmorSlots
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemWearableDef_PlayerArmorSlot>? PlayerArmorSlots
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemWearableDef_PlayerArmorSlot>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ItemWearableDef_PlayerArmorSlot>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
@@ -9157,7 +9158,7 @@ namespace H3Game.Footlong.Content
         public nint gloveWornPrefab { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         public global::H3Game.Footlong.Content.CardinalDirection front { get => _f5.Get<global::H3Game.Footlong.Content.CardinalDirection>(Ptr); set => _f5.Set(Ptr, value); }
         public static nint SubHitboxNames { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
-        public nint _playerArmorSlots { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemWearableDef_PlayerArmorSlot>? _playerArmorSlots { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemWearableDef_PlayerArmorSlot>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.ItemWearableDef_PlayerArmorSlot>()); set => _f7.SetObject(Ptr, (nint)value); }
         public float radiationProtection { get => _f8.Get<float>(Ptr); set => _f8.Set(Ptr, value); }
         /// <summary>The game methods of ItemWearableDef, for Hook.Install.</summary>
         public static new class Methods
@@ -9371,7 +9372,7 @@ namespace H3Game.Footlong.Content
             nint __r = _m0.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint compressedPlayerState { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<byte>? compressedPlayerState { get => global::H3Lib.GameArray<byte>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<byte>()); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of KitDef, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -9530,7 +9531,7 @@ namespace H3Game.Footlong.Content
         {
             _m22.InvokeRaw(Ptr, null);
         }
-        public nint _generatedLoot { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.LootItem?>? _generatedLoot { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.LootItem?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.LootItem.From)); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of LootGenerationContext, for Hook.Install.</summary>
         public static class Methods
         {
@@ -9554,12 +9555,12 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("GetReferencedLootAssets")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("loot")) : __f0;
-        public nint GetLoot(int seed)
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? GetLoot(int seed)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&seed);
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From));
         }
         public void GenerateLoot(global::H3Game.Footlong.Content.LootGenerationContext? ctx)
         {
@@ -9567,12 +9568,12 @@ namespace H3Game.Footlong.Content
             __a[0] = (nint)ctx;
             _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public nint GetReferencedLootAssets()
+        public global::H3Lib.GameList<nint>? GetReferencedLootAssets()
         {
             nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameList<nint>.From(__r, global::H3Lib.GameItem.Pointer);
         }
-        public nint loot { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.LootGroup_LootGroupEntry?>? loot { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.LootGroup_LootGroupEntry?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.LootGroup_LootGroupEntry.From)); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of LootGroup, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -9648,12 +9649,12 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_countMin")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_countMax")) : __f1;
-        public nint GetLoot(int seed)
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? GetLoot(int seed)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&seed);
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From));
         }
         public void GenerateLoot(global::H3Game.Footlong.Content.LootGenerationContext? ctx)
         {
@@ -9661,10 +9662,10 @@ namespace H3Game.Footlong.Content
             __a[0] = (nint)ctx;
             _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public nint GetReferencedLootAssets()
+        public global::H3Lib.GameList<nint>? GetReferencedLootAssets()
         {
             nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameList<nint>.From(__r, global::H3Lib.GameItem.Pointer);
         }
         public int _countMin { get => _f0.Get<int>(Ptr); set => _f0.Set(Ptr, value); }
         public int _countMax { get => _f1.Get<int>(Ptr); set => _f1.Set(Ptr, value); }
@@ -9700,12 +9701,12 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("MaxSquoins")) : __f2;
         static global::H3Lib.Il2CppField __f3;
         static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("Squoins")) : __f3;
-        public nint GetLoot(int seed)
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? GetLoot(int seed)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&seed);
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From));
         }
         public void GenerateLoot(global::H3Game.Footlong.Content.LootGenerationContext? ctx)
         {
@@ -9724,10 +9725,10 @@ namespace H3Game.Footlong.Content
                 return global::H3Game.Footlong.Content.ItemDef.From(__r);
             }
         }
-        public nint GetReferencedLootAssets()
+        public global::H3Lib.GameList<nint>? GetReferencedLootAssets()
         {
             nint __r = _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameList<nint>.From(__r, global::H3Lib.GameItem.Pointer);
         }
         public float MaterialToMoneyConversionRate { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector2 MinMaxValueMultiplier { get => _f1.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f1.Set(Ptr, value); }
@@ -9786,12 +9787,12 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_magFillMax")) : __f5;
         static global::H3Lib.Il2CppField __f6;
         static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_numRounds")) : __f6;
-        public nint GetLoot(int seed)
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? GetLoot(int seed)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&seed);
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From));
         }
         public void GenerateLoot(global::H3Game.Footlong.Content.LootGenerationContext? ctx)
         {
@@ -9827,10 +9828,10 @@ namespace H3Game.Footlong.Content
             nint __r = _m10.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint GetReferencedLootAssets()
+        public global::H3Lib.GameList<nint>? GetReferencedLootAssets()
         {
             nint __r = _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameList<nint>.From(__r, global::H3Lib.GameItem.Pointer);
         }
         public global::H3Game.Footlong.Content.LootPattern _pattern { get => _f0.Get<global::H3Game.Footlong.Content.LootPattern>(Ptr); set => _f0.Set(Ptr, value); }
         public int _minItemLevel { get => _f1.Get<int>(Ptr); set => _f1.Set(Ptr, value); }
@@ -9873,12 +9874,12 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("loot")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("circularReference")) : __f1;
-        public nint GetLoot(int seed)
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? GetLoot(int seed)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&seed);
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            return global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From));
         }
         public void GenerateLoot(global::H3Game.Footlong.Content.LootGenerationContext? ctx)
         {
@@ -9886,10 +9887,10 @@ namespace H3Game.Footlong.Content
             __a[0] = (nint)ctx;
             _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
-        public nint GetReferencedLootAssets()
+        public global::H3Lib.GameList<nint>? GetReferencedLootAssets()
         {
             nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Lib.GameList<nint>.From(__r, global::H3Lib.GameItem.Pointer);
         }
         public void OnValidate()
         {
@@ -9903,7 +9904,7 @@ namespace H3Game.Footlong.Content
             nint __r = _m8.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.Footlong.Content.ItemDef.From(__r);
         }
-        public nint loot { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.LootTable_LootTableEntry?>? loot { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.LootTable_LootTableEntry?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.LootTable_LootTableEntry.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public bool circularReference { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of LootTable, for Hook.Install.</summary>
         public static new class Methods
@@ -10243,17 +10244,17 @@ namespace H3Game.Footlong.Content
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint SmokeVFX
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>? SmokeVFX
         {
             get
             {
                 nint __r = _m6.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m8.InvokeRaw(Ptr, __a);
             }
         }
@@ -10279,17 +10280,17 @@ namespace H3Game.Footlong.Content
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint FlashVFX
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>? FlashVFX
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Lib.GameArray<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>());
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
@@ -10349,9 +10350,9 @@ namespace H3Game.Footlong.Content
             _m36.InvokeRaw(Ptr, null);
         }
         public float _highestSmokeStrength { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
-        public nint _smokeVFX { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>? _smokeVFX { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>()); set => _f1.SetObject(Ptr, (nint)value); }
         public float _highestFlashStrength { get => _f2.Get<float>(Ptr); set => _f2.Set(Ptr, value); }
-        public nint _flashVFX { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>? _flashVFX { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>()); set => _f3.SetObject(Ptr, (nint)value); }
         public bool _useRandomLightColor { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Lib.Unity.Color _lightColor { get => _f5.Get<global::H3Lib.Unity.Color>(Ptr); set => _f5.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Gradient? _lightColorRandom { get => global::H3Game.UnityEngine.Gradient.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
@@ -12384,7 +12385,7 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("inventories")) : __f1;
         public global::H3Game.Footlong.Content.StoreDef_RestockWhen restockWhen { get => _f0.Get<global::H3Game.Footlong.Content.StoreDef_RestockWhen>(Ptr); set => _f0.Set(Ptr, value); }
-        public nint inventories { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Lib.GameArray<global::H3Game.Footlong.Content.StoreDef_Inventory?>? inventories { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.StoreDef_Inventory?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.StoreDef_Inventory.From)); set => _f1.SetObject(Ptr, (nint)value); }
     }
 
     // Footlong.Content.StoreDef/Inventory (Footlong.Content.Definitions.dll)
@@ -13266,11 +13267,11 @@ namespace H3Game.Footlong.Content.LootFilters
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _mountsAnyOf { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _mountsNoneOf { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _featuresAnyOf { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint _featuresAllOf { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint _featuresNoneOf { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>? _mountsAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.MountTypeDef.From)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>? _mountsNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.MountTypeDef.From)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.AttachmentFeatureDef?>? _featuresAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.AttachmentFeatureDef?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.AttachmentFeatureDef.From)); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.AttachmentFeatureDef?>? _featuresAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.AttachmentFeatureDef?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.AttachmentFeatureDef.From)); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.AttachmentFeatureDef?>? _featuresNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.AttachmentFeatureDef?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.AttachmentFeatureDef.From)); set => _f4.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of AttachmentFilter, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -13310,12 +13311,12 @@ namespace H3Game.Footlong.Content.LootFilters
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _setsAnyOf { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _setsNoneOf { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _erasAnyOf { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint _erasNoneOf { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint _countryAnyOf { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint _countryNoneOf { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemSet>? _setsAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemSet>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagItemSet>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemSet>? _setsNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemSet>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagItemSet>()); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemEra>? _erasAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemEra>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagItemEra>()); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemEra>? _erasNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemEra>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagItemEra>()); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemCountry>? _countryAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemCountry>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagItemCountry>()); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemCountry>? _countryNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagItemCountry>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagItemCountry>()); set => _f5.SetObject(Ptr, (nint)value); }
         public int _yearMin { get => _f6.Get<int>(Ptr); set => _f6.Set(Ptr, value); }
         public int _yearMax { get => _f7.Get<int>(Ptr); set => _f7.Set(Ptr, value); }
         /// <summary>The game methods of ClassificationFilter, for Hook.Install.</summary>
@@ -13353,12 +13354,12 @@ namespace H3Game.Footlong.Content.LootFilters
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _fuseTypeAnyOf { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _fuseTypeAllOf { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _fuseTypeNoneOf { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint _functionAnyOf { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint _functionAllOf { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint _functionNoneOf { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFuseType>? _fuseTypeAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFuseType>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagExplosiveFuseType>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFuseType>? _fuseTypeAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFuseType>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagExplosiveFuseType>()); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFuseType>? _fuseTypeNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFuseType>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagExplosiveFuseType>()); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFunction>? _functionAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFunction>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagExplosiveFunction>()); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFunction>? _functionAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFunction>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagExplosiveFunction>()); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFunction>? _functionNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagExplosiveFunction>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagExplosiveFunction>()); set => _f5.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of ExplosiveFilter, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -13430,25 +13431,25 @@ namespace H3Game.Footlong.Content.LootFilters
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _actionsAnyOf { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _actionsNoneOf { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _securitiesAnyOf { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint _securitiesNoneOf { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint _typesAnyOf { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint _typesAllOf { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint _typesNoneOf { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
-        public nint _firingModesAnyOf { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
-        public nint _firingModesAllOf { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
-        public nint _firingModesNoneOf { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
-        public nint _feedOptionsAnyOf { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
-        public nint _feedOptionsAllOf { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
-        public nint _feedOptionsNoneOf { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmAction>? _actionsAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmAction>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmAction>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmAction>? _actionsNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmAction>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmAction>()); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmSecurityType>? _securitiesAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmSecurityType>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmSecurityType>()); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmSecurityType>? _securitiesNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmSecurityType>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmSecurityType>()); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmType>? _typesAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmType>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmType>()); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmType>? _typesAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmType>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmType>()); set => _f5.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmType>? _typesNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmType>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmType>()); set => _f6.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFiringMode>? _firingModesAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFiringMode>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFiringMode>()); set => _f7.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFiringMode>? _firingModesAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFiringMode>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFiringMode>()); set => _f8.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFiringMode>? _firingModesNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFiringMode>.From(_f9.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFiringMode>()); set => _f9.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFeedOption>? _feedOptionsAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFeedOption>.From(_f10.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFeedOption>()); set => _f10.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFeedOption>? _feedOptionsAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFeedOption>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFeedOption>()); set => _f11.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFeedOption>? _feedOptionsNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagFirearmFeedOption>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagFirearmFeedOption>()); set => _f12.SetObject(Ptr, (nint)value); }
         public nint _roundTypesAnyOf { get => _f13.GetObject(Ptr); set => _f13.SetObject(Ptr, value); }
         public nint _roundTypesAllOf { get => _f14.GetObject(Ptr); set => _f14.SetObject(Ptr, value); }
         public nint _roundTypesNoneOf { get => _f15.GetObject(Ptr); set => _f15.SetObject(Ptr, value); }
-        public nint _roundClassesAnyOf { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
-        public nint _roundClassesAllOf { get => _f17.GetObject(Ptr); set => _f17.SetObject(Ptr, value); }
-        public nint _roundClassesNoneOf { get => _f18.GetObject(Ptr); set => _f18.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.RoundTypeDef_RoundPowerClass>? _roundClassesAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.RoundTypeDef_RoundPowerClass>.From(_f16.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.RoundTypeDef_RoundPowerClass>()); set => _f16.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.RoundTypeDef_RoundPowerClass>? _roundClassesAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.RoundTypeDef_RoundPowerClass>.From(_f17.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.RoundTypeDef_RoundPowerClass>()); set => _f17.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.RoundTypeDef_RoundPowerClass>? _roundClassesNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.RoundTypeDef_RoundPowerClass>.From(_f18.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.RoundTypeDef_RoundPowerClass>()); set => _f18.SetObject(Ptr, (nint)value); }
         public nint _roundContainerTypesAnyOf { get => _f19.GetObject(Ptr); set => _f19.SetObject(Ptr, value); }
         public nint _roundContainerTypesAllOf { get => _f20.GetObject(Ptr); set => _f20.SetObject(Ptr, value); }
         public nint _roundContainerTypesNoneOf { get => _f21.GetObject(Ptr); set => _f21.SetObject(Ptr, value); }
@@ -13520,12 +13521,12 @@ namespace H3Game.Footlong.Content.LootFilters
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _typesAnyOf { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _typesAllOf { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _typesNoneOf { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint _damageTypesAnyOf { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint _damageTypesAllOf { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint _damageTypesNoneOf { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponType>? _typesAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponType>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagMeleeWeaponType>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponType>? _typesAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponType>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagMeleeWeaponType>()); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponType>? _typesNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponType>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagMeleeWeaponType>()); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponDamageType>? _damageTypesAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponDamageType>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagMeleeWeaponDamageType>()); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponDamageType>? _damageTypesAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponDamageType>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagMeleeWeaponDamageType>()); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponDamageType>? _damageTypesNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.TagMeleeWeaponDamageType>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.TagMeleeWeaponDamageType>()); set => _f5.SetObject(Ptr, (nint)value); }
         public bool _specifyHandedness { get => _f6.Get<bool>(Ptr); set => _f6.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.TagMeleeWeaponHandedness _handedness { get => _f7.Get<global::H3Game.Footlong.Content.TagMeleeWeaponHandedness>(Ptr); set => _f7.Set(Ptr, value); }
         public bool _specifyIsThrown { get => _f8.Get<bool>(Ptr); set => _f8.Set(Ptr, value); }
@@ -13588,9 +13589,9 @@ namespace H3Game.Footlong.Content.LootFilters
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _mountsAnyOf { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _mountsAllOf { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _mountsNoneOf { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>? _mountsAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.MountTypeDef.From)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>? _mountsAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.MountTypeDef.From)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>? _mountsNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.MountTypeDef?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.MountTypeDef.From)); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of MountFilter, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -13620,9 +13621,9 @@ namespace H3Game.Footlong.Content.LootFilters
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _categoriesAnyOf { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _categoriesAllOf { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _categoriesNoneOf { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemPowerupDef_TagPowerupCategory>? _categoriesAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemPowerupDef_TagPowerupCategory>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.ItemPowerupDef_TagPowerupCategory>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemPowerupDef_TagPowerupCategory>? _categoriesAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemPowerupDef_TagPowerupCategory>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.ItemPowerupDef_TagPowerupCategory>()); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemPowerupDef_TagPowerupCategory>? _categoriesNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemPowerupDef_TagPowerupCategory>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.ItemPowerupDef_TagPowerupCategory>()); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of PowerupFilter, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -13749,8 +13750,8 @@ namespace H3Game.Footlong.Content.LootFilters
         public int _maxArea { get => _f1.Get<int>(Ptr); set => _f1.Set(Ptr, value); }
         public int _minDimension { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
         public int _maxDimension { get => _f3.Get<int>(Ptr); set => _f3.Set(Ptr, value); }
-        public nint _pocketSizeAnyOf { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint _pocketSizeNoneOf { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.PocketSize>? _pocketSizeAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.PocketSize>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.PocketSize>()); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.PocketSize>? _pocketSizeNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.PocketSize>.From(_f5.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.PocketSize>()); set => _f5.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of StorableFilter, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -13829,9 +13830,9 @@ namespace H3Game.Footlong.Content.LootFilters
             nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _slotsAnyOf { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _slotsAllOf { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _slotsNoneOf { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemWearableDef_Slot>? _slotsAnyOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemWearableDef_Slot>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.ItemWearableDef_Slot>()); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemWearableDef_Slot>? _slotsAllOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemWearableDef_Slot>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.ItemWearableDef_Slot>()); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemWearableDef_Slot>? _slotsNoneOf { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemWearableDef_Slot>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.ItemWearableDef_Slot>()); set => _f2.SetObject(Ptr, (nint)value); }
         public bool _isArmor { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>The game methods of WearableFilter, for Hook.Install.</summary>
         public static new class Methods

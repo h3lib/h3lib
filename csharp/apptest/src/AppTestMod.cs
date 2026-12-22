@@ -203,7 +203,7 @@ public sealed unsafe class AppTestMod : Mod
     static List<H3Game.TMPro.TMP_Text> Texts(UnityEngine.Transform app)
     {
         nint a = app.gameObject!.GetComponentsInternal(H3Game.TMPro.TMP_Text.GameClass.TypeObject, true, true, false, false, 0);
-        return Enumerable.Range(0, (int)Il2Cpp.ArrayLength(a)).Select(i => new H3Game.TMPro.TMP_Text(Il2Cpp.ArrayData<nint>(a)[i])).ToList();
+        return GameArray<H3Game.TMPro.TMP_Text?>.From(a, GameItem.Object(H3Game.TMPro.TMP_Text.From))!.Select(t => t!).ToList();
     }
 
     static int failed;
@@ -234,6 +234,7 @@ public sealed unsafe class AppTestMod : Mod
                 StartCamera(os);
                 StructHooks.Run(Check);
                 VirtualHooks.Run(os, d.App, Check);
+                Lists.Run(os, Check);
                 Check($"every frame: {frames} times, a failing one {failing}, one after it {framesAfter}", frames > 100 && failing == 1 && framesAfter == frames);
                 d.MainShown = 0;
                 break;

@@ -102,6 +102,23 @@ generates the exports (`obj\H3ModEntry.g.cs`) and compiles H3Lib's sources into 
 Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-vendo-cs)
 (Sandbox Vendo in C#).
 
+## Spawning items
+
+The game does it itself, on Unity's thread (a button of a vendo app, a hook, `GameLoop.EveryFrame`):
+
+```csharp
+using Footlong = H3Game.Footlong;
+using H3Game.Footlong.Content;
+
+// Every item (944 in game 20261210B), by name or by kind.
+ItemDef? ak = ItemDb.AllItems!.FirstOrDefault(i => i!.name == "AK74");
+var guns = ItemDb.AllItems!.Where(i => i!.HasProperty(ItemFirearmDef.GameClass.TypeObject));
+
+GameObject? made = Footlong.Items.SpawnItem(ak!, position, Quaternion.identity);
+```
+
+`Items.SpawnItem` waits until the item is loaded. Not tried in multiplayer: other players may not see it.
+
 ## Setup
 
 - .NET 10 SDK. `build-mod.ps1` expects `D:\dotnet\dotnet.exe`; pass `-Dotnet` otherwise.

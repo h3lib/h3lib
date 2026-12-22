@@ -2,72 +2,85 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Text.Json;
 using H3Lib;
 
 namespace ModrCs;
 
-// The page's text: every mod with a manifest in <ModData>/Mods, ON if one of its files is in
-// Modloader/early_mods or Modloader/mods, then loaded files that no manifest names.
-static class ModList
+// A mod with a manifest in <ModData>/Mods, or a loose .so that no manifest names (Id is then empty).
+public sealed record InstalledMod(string Id, string Name, string Version, string Author, IReadOnlyList<string> Files)
 {
+    public string Key => Id.Length > 0 ? Id : Name;
+    public bool On => Files.Any(ModFolder.IsLoaded);
+}
+
+// The mod folders. The loader starts every .so in Modloader/early_mods and Modloader/mods; a mod is
+// turned off by moving its files to Modloader/off/<same folder>, and back on by moving them back.
+static class ModFolder
+{
+    static readonly string[] LoadFolders = ["early_mods", "mods"];
     static readonly JsonDocumentOptions Lenient = new() { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip };
 
-    public static string Build(string modrVersion)
-    {
-        List<string> loaded =
-        [
-            .. Names(Directory.GetFiles, "Modloader/early_mods").Where(f => f.EndsWith(".so", StringComparison.Ordinal)),
-            .. Names(Directory.GetFiles, "Modloader/mods").Where(f => f.EndsWith(".so", StringComparison.Ordinal)),
-        ];
-        var described = new HashSet<string>();
-        var text = new StringBuilder("<size=140%><b>Installed mods</b></size>\n\n");
-        int count = 0;
+    static string Loaded(string folder, string file = "") => ModData.Combine($"Modloader/{folder}/{file}");
+    static string Off(string folder, string file = "") => ModData.Combine($"Modloader/off/{folder}/{file}");
 
-        foreach (string dir in Names(Directory.GetDirectories, "Mods"))
+    public static bool IsLoaded(string file) => LoadFolders.Any(f => File.Exists(Loaded(f, file)));
+
+    public static void Set(InstalledMod mod, bool on)
+    {
+        foreach (string folder in LoadFolders)
+            foreach (string file in mod.Files)
+            {
+                string from = on ? Off(folder, file) : Loaded(folder, file);
+                string to = on ? Loaded(folder, file) : Off(folder, file);
+                if (!File.Exists(from)) continue;
+                // Installed again while it was off: the installed file is the newer one.
+                if (on && File.Exists(to)) continue;
+                Directory.CreateDirectory(Path.GetDirectoryName(to)!);
+                File.Move(from, to, true);
+            }
+        if (mod.On != on) throw new IOException($"{mod.Key} is still {(mod.On ? "on" : "off")}: its files {string.Join(", ", mod.Files)} were not found");
+    }
+
+    public static List<InstalledMod> List()
+    {
+        var mods = new List<InstalledMod>();
+        foreach (string dir in Names(Directory.GetDirectories, ModData.Combine("Mods")))
         {
             string manifest = ModData.Combine($"Mods/{dir}/mod.json");
-            if (!File.Exists(manifest)) continue;
-            string name = "", version = "", author = "";
-            string[] files = [];
-            try
-            {
-                using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(manifest), Lenient);
-                JsonElement root = doc.RootElement;
-                name = Text(root, "name");
-                version = Text(root, "version");
-                author = Text(root, "author");
-                files = [.. Strings(root, "modFiles"), .. Strings(root, "lateModFiles")];
-            }
-            catch (Exception e) when (e is JsonException or IOException or InvalidOperationException)
-            {
-                Log.Error($"reading {manifest}", e);   // still listed, by its folder name
-            }
-            described.UnionWith(files);
-            text.Append(files.Any(loaded.Contains) ? "<color=#7CFC7C>ON </color> " : "<color=#888888>OFF</color> ");
-            text.Append($"<b>{Escape(name.Length == 0 ? dir : name)}</b>");
-            if (version.Length > 0) text.Append($"  v{Escape(version)}");
-            if (author.Length > 0) text.Append($"  <color=#AAAAAA>by {Escape(author)}</color>");
-            text.Append('\n');
-            count++;
+            if (File.Exists(manifest)) mods.Add(Read(dir, manifest));
         }
-
-        foreach (string file in loaded.Where(f => !described.Contains(f)))
-        {
-            text.Append($"<color=#7CFC7C>ON </color> {Escape(file)}  <color=#AAAAAA>(no mod.json)</color>\n");
-            count++;
-        }
-        if (count == 0) text.Append($"No mods found in {ModData.Path}\n");
-        return text.Append($"\n<color=#AAAAAA>MODR {modrVersion}</color>").ToString();
+        var described = mods.SelectMany(m => m.Files).ToHashSet();
+        IEnumerable<string> loose = LoadFolders
+            .SelectMany(f => Names(Directory.GetFiles, Loaded(f)).Concat(Names(Directory.GetFiles, Off(f))))
+            .Where(f => f.EndsWith(".so", StringComparison.Ordinal) && !described.Contains(f))
+            .Distinct();
+        mods.AddRange(loose.Select(f => new InstalledMod("", f, "", "", [f])));
+        return mods;
     }
 
-    // Names (not paths) in a folder under ModData; none if it isn't there.
-    static IEnumerable<string> Names(Func<string, string[]> list, string relative)
+    static InstalledMod Read(string dir, string manifest)
     {
-        string path = ModData.Combine(relative);
-        return Directory.Exists(path) ? list(path).Select(p => Path.GetFileName(p)) : [];
+        try
+        {
+            using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(manifest), Lenient);
+            JsonElement root = doc.RootElement;
+            string name = Text(root, "name"), id = Text(root, "id");
+            // File names only: a manifest must not be able to make us move files elsewhere.
+            string[] files = [.. Strings(root, "modFiles").Concat(Strings(root, "lateModFiles"))
+                .Where(f => f.Length > 0 && f is not "." and not ".." && Path.GetFileName(f) == f)];
+            return new InstalledMod(id.Length > 0 ? id : dir, name.Length > 0 ? name : dir, Text(root, "version"), Text(root, "author"), files);
+        }
+        catch (Exception e) when (e is JsonException or IOException or InvalidOperationException)
+        {
+            Log.Error($"reading {manifest}", e);
+            return new InstalledMod(dir, dir, "", "", []);   // still listed, but can't be switched
+        }
     }
+
+    // Names (not paths) in a folder, sorted; none if it isn't there.
+    static IEnumerable<string> Names(Func<string, string[]> list, string path) =>
+        Directory.Exists(path) ? list(path).Select(p => Path.GetFileName(p)).Order(StringComparer.OrdinalIgnoreCase) : [];
 
     static string Text(JsonElement root, string key) =>
         root.TryGetProperty(key, out JsonElement v) && v.ValueKind == JsonValueKind.String ? v.GetString()! : "";
@@ -76,7 +89,4 @@ static class ModList
         root.TryGetProperty(key, out JsonElement v) && v.ValueKind == JsonValueKind.Array
             ? v.EnumerateArray().Where(e => e.ValueKind == JsonValueKind.String).Select(e => e.GetString()!)
             : [];
-
-    // Keeps TextMeshPro from reading a mod's text as rich-text tags.
-    static string Escape(string s) => s.Replace("<", "<noparse><</noparse>");
 }

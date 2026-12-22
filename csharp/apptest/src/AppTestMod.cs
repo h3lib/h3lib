@@ -68,6 +68,7 @@ public sealed unsafe class AppTestMod : Mod
         // As if the player had changed one setting before.
         File.WriteAllText(ModData.Combine("testr.cfg"), "# keep me\ngravity = 0.5\n");
         VendoApp.Register<DemoApp>();
+        press = Config.Load(ModData.Combine("apptest.cfg")).Get("press");
         origUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(H3Game.Footlong.Player.Methods.Update, (delegate* unmanaged<nint, nint, void>)&UpdateHook);
         Log.Info("hooked");
     }
@@ -81,7 +82,8 @@ public sealed unsafe class AppTestMod : Mod
         if (demo == null) return;
         try
         {
-            Step(++frame);
+            if (press == "") Step(++frame);
+            else PressStep(++frame);
         }
         catch (Exception e)
         {
@@ -90,6 +92,50 @@ public sealed unsafe class AppTestMod : Mod
     }
 
     static DemoApp? demo;
+
+    // apptest.cfg "press=APP|text": instead of the usual test, opens that app (any mod's), presses the
+    // button in the same row as the text, and logs the app's texts before and after.
+    static string press = "";
+
+    static void PressStep(int n)
+    {
+        if (n % 40 != 0) return;
+        VendOS os = demo!.VendOS;
+        string[] what = press.Split('|');
+        UnityEngine.Transform? app = VendoApps.Find(os._appContainer!, what[0]);
+        if (app == null) throw new InvalidOperationException($"no app {what[0]}");
+        switch (n / 40)
+        {
+            case 2:
+                StartCamera(os);
+                os.NavigateAppState(new App(app.GetComponent(App.GameClass.TypeObject)!), 0);
+                break;
+            case 4:
+                LogTexts("before", app);
+                Shot("before");
+                UnityEngine.Transform row = Texts(app).First(t => t.text!.Contains(what[1])).transform!.parent!;
+                Click(os, row.GetChild(0)!);
+                break;
+            case 6:
+                LogTexts("after", app);
+                Shot("after");
+                Log.Info("app test done, pressed");
+                done = true;
+                break;
+        }
+    }
+
+    static List<H3Game.TMPro.TMP_Text> Texts(UnityEngine.Transform app)
+    {
+        nint a = app.gameObject!.GetComponentsInternal(H3Game.TMPro.TMP_Text.GameClass.TypeObject, true, true, true, false, 0);
+        return Enumerable.Range(0, (int)Il2Cpp.ArrayLength(a)).Select(i => new H3Game.TMPro.TMP_Text(Il2Cpp.ArrayData<nint>(a)[i])).ToList();
+    }
+
+    static void LogTexts(string when, UnityEngine.Transform app)
+    {
+        foreach (H3Game.TMPro.TMP_Text t in Texts(app)) Log.Info($"{when}: {t.text}");
+    }
+
     static int failed;
 
     static void Check(string what, bool ok)

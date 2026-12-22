@@ -10,5 +10,8 @@ raycaster, which this does not test.
 
 It also photographs the vendo with a second camera: `<ModData>/apptest-*.png`. Handy for looking at any vendo mod without a person in the headset.
 
+`<ModData>/apptest.cfg` with `press=APP|text` replaces the test: it opens that app (any mod's), presses the
+button in the same row as the text, and logs and photographs the app before and after.
+
 Pass: `app test done, 0 failed`, with one `in a game event: ... on purpose` error and no others. Look at
 the pictures too: the checks missed a wrong number and a misplaced slider handle in run 44.

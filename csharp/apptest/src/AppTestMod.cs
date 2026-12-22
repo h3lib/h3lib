@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -13,21 +15,42 @@ namespace AppTest;
 // The app under test.
 sealed class DemoApp : VendoApp
 {
-    public static DemoApp? First;
+    public static readonly List<DemoApp> All = new();
     public int Pressed;
-    public VendoButton? Press;
-    public VendoText? Status;
+    public VendoButton? Press, Throws, More;
+    public VendoText? Status, Hidden;
+    public VendoToggle? Switch;
+    public VendoSlider? Free;
+    public VendoChoice? Pick;
+    public VendoPage? Main, Second;
+    public readonly List<string> Heard = new();
 
-    public DemoApp() : base("TESTR", new Color(0.85f, 0.35f, 0.15f)) => First ??= this;
+    public DemoApp() : base("TESTR", new Color(0.85f, 0.35f, 0.15f)) => All.Add(this);
 
     protected override void Build(VendoPage page)
     {
-        AppTestMod.Canvases(VendOS, "before VendOS.Start");
+        Main = page;
         page.Title("Test app");
-        page.Text("Built from nothing with <b>H3Lib</b>.");
+        page.Text("Built from nothing with <b>H3Lib</b>. This line is long on purpose, to see whether text wraps at the edge of the page and whether what comes after it moves down to make room for it.");
+        Hidden = page.Text("Hidden text: this must not show.");
+        Hidden.Visible = false;
         Status = page.Text("Not pressed yet.");
-        Press = page.Button("Press me", () => Status!.Text = $"Pressed {++Pressed} times.");
-        page.Button("Throws", () => throw new InvalidOperationException("on purpose"));
+        VendoGroup row = page.Row();
+        Press = row.Button("Press me", () => Status!.Text = $"Pressed {++Pressed} times.");
+        Throws = row.Button("Throws", () => throw new InvalidOperationException("on purpose"), 80);
+        row.Button("Off", () => Heard.Add("disabled button"), 60).Enabled = false;
+
+        VendoGroup grid = page.Grid();
+        Switch = grid.Toggle("Infinite ammo", "infinite_ammo", false, on => Heard.Add($"switch {on}"));
+        Free = grid.Slider("Gravity", 0, 2, "gravity", 1, v => Heard.Add($"slider {v.ToString("F2", CultureInfo.InvariantCulture)}"));
+        Pick = grid.Choice("Speed", ["Slow", "Normal", "Fast"], "speed", "Normal", i => Heard.Add($"choice {i}"));
+        grid.Slider("Count", 0, 10, 4, _ => { }, whole: true);
+
+        page.Image(VendoIcon.FromText("PICTURE"), 256, 64);
+        Second = NewPage("Second page");
+        Second.Text("Its own page, with a Back button.");
+        More = page.Button("Second page", () => Show(Second));
+        page.Text("The end.");
     }
 }
 
@@ -42,6 +65,8 @@ public sealed unsafe class AppTestMod : Mod
 
     protected override void OnLoad()
     {
+        // As if the player had changed one setting before.
+        File.WriteAllText(ModData.Combine("testr.cfg"), "# keep me\ngravity = 0.5\n");
         VendoApp.Register<DemoApp>();
         origUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(H3Game.Footlong.Player.Methods.Update, (delegate* unmanaged<nint, nint, void>)&UpdateHook);
         Log.Info("hooked");
@@ -51,10 +76,12 @@ public sealed unsafe class AppTestMod : Mod
     static void UpdateHook(nint self, nint method)
     {
         origUpdate(self, method);
-        if (done || DemoApp.First?.App is null) return;
+        if (done) return;
+        demo ??= DemoApp.All.Find(a => a.Alive);
+        if (demo == null) return;
         try
         {
-            Step(DemoApp.First, ++frame);
+            Step(++frame);
         }
         catch (Exception e)
         {
@@ -62,47 +89,86 @@ public sealed unsafe class AppTestMod : Mod
         }
     }
 
-    static void Step(DemoApp demo, int n)
+    static DemoApp? demo;
+    static int failed;
+
+    static void Check(string what, bool ok)
     {
-        VendOS os = demo.VendOS;
-        UnityEngine.UI.Button Launcher() => new(Launchers(os).First(l => l._app == demo.App).GetComponent(UnityEngine.UI.Button.GameClass.TypeObject)!);
-        switch (n)
+        if (!ok) failed++;
+        Log.Info($"{(ok ? "ok" : "FAILED")}: {what}");
+    }
+
+    static string Heard()
+    {
+        string all = string.Join(", ", demo!.Heard);
+        demo.Heard.Clear();
+        return all;
+    }
+
+    // Something every 40 frames, so clicks and layout have settled by the next step.
+    static void Step(int n)
+    {
+        if (n % 40 != 0) return;
+        DemoApp d = demo!;
+        VendOS os = d.VendOS;
+        UnityEngine.UI.Button Launcher() => new(Launchers(os).First(l => l._app == d.App).GetComponent(UnityEngine.UI.Button.GameClass.TypeObject)!);
+        switch (n / 40)
         {
-            case 100:
-                Log.Info($"launchers: {string.Join(", ", Launchers(os).Select(l => l._app?._appName))}");
-                StartCamera(os);
-                break;
-            case 110: Shot("home"); Canvases(os, "settled"); break;
-            case 120: Click(os, Launcher().transform!); break;
-            case 180:
-                Log.Info($"after clicking the launcher: open {demo.App.IsCurrentApp}");
-                if (!demo.App.IsCurrentApp) Launcher().onClick!.Invoke();
-                break;
-            case 240:
-                Log.Info($"open {demo.App.IsCurrentApp}, active {demo.App.gameObject!.activeInHierarchy}");
+            case 2: StartCamera(os); break;
+            case 3: Shot("home"); Click(os, Launcher().transform!); break;
+            case 4:
+                Check("clicking the launcher opens the app", d.App.IsCurrentApp);
                 Shot("app");
-                Click(os, demo.Press!.Component.transform!);
+                Click(os, d.Press!.Component.transform!);
                 break;
-            case 300:
-                Log.Info($"after clicking the button: pressed {demo.Pressed}, '{demo.Status!.Text}'");
-                demo.Press!.Component.onClick!.Invoke();
-                Log.Info($"after onClick.Invoke: pressed {demo.Pressed}");
+            case 5:
+                Check($"clicking the button: '{d.Status!.Text}'", d.Pressed == 1);
+                Check("starts at the top", d.Main!.Scroll < 0.01f);
+                Check("hidden item", !d.Hidden!.Visible);
+                d.Throws!.Component.onClick!.Invoke();
+                Click(os, d.Switch!.Component._onButton!.transform!);
                 break;
-            case 310: Shot("pressed"); break;
-            case 320: new UnityEngine.UI.Button(demo.Press!.Component.transform!.parent!.GetChild(5)!.GetComponent(UnityEngine.UI.Button.GameClass.TypeObject)!).onClick!.Invoke(); break;
-            case 330: os.NavigateHome(); break;
-            case 390:
-                Log.Info($"home again: app open {demo.App.IsCurrentApp}, current {os.CurrentApp?.name}");
-                demo.Open();
+            case 6:
+                Check($"clicking On: value {d.Switch!.Value}, heard '{string.Join(", ", d.Heard)}'", d.Switch.Value && Heard() == "switch True");
+                d.Free!.Component.Slider!.value = 1.5f;
+                d.Pick!.Component.Slider!.value = 2;
                 break;
-            case 450:
-                Log.Info($"Open(): open {demo.App.IsCurrentApp}");
-                Click(os, demo.Press!.Component.transform!);
+            case 7:
+                Check($"sliders: {d.Free!.Value} {d.Pick!.Index}, heard '{string.Join(", ", d.Heard)}'",
+                    d.Free.Value == 1.5f && d.Pick.Index == 2 && Heard() == "slider 1.50, choice 2");
+                Shot("changed");
+                Check($"slider label '{d.Free.Component.Label!.text}'", d.Free.Component.Label.text == "Gravity: 1.5");
+                Vector3 handle = Center(d.Pick.Component.Slider!.handleRect!), name = Center(d.Pick.Component._optionsContainer!.GetChild(2)!);
+                Vector3 off = handle - name;
+                float along = MathF.Abs(off.x * os.transform!.right.x + off.y * os.transform.right.y + off.z * os.transform.right.z) / os.transform.lossyScale.x;
+                Check($"choice handle is {along:F1} units beside its name", along < 4);
+                foreach (DemoApp other in DemoApp.All.Where(a => a != d && a.Alive))
+                    Check($"the other vendo follows: {other.Switch!.Value} {other.Free!.Value} {other.Pick!.Index}, heard '{string.Join(", ", other.Heard)}'",
+                        other.Switch.Value && other.Free.Value == 1.5f && other.Pick.Index == 2 && other.Heard.Count == 0);
+                d.Main!.Scroll = 1;
                 break;
-            case 480:
-                Log.Info($"after clicking the button again: pressed {demo.Pressed}");
+            case 8:
+                Check($"scrolled to {d.Main!.Scroll}", d.Main.Scroll > 0.99f);
+                Shot("scrolled");
+                Click(os, d.More!.Component.transform!);
+                break;
+            case 9:
+                Check("second page", d.Page == d.Second && d.Second!.Visible && !d.Main!.Visible);
+                Shot("second");
+                d.Back();
+                break;
+            case 10:
+                Check("back", d.Page == d.Main && d.Main!.Visible && !d.Second!.Visible);
+                Config saved = Config.Load(ModData.Combine("testr.cfg"));
+                Check($"saved: {string.Join(" ", saved.Values)}", saved.GetBool("infinite_ammo", false) && saved.GetFloat("gravity", 0) == 1.5f && saved.Get("speed") == "Fast");
+                Check("comment kept", File.ReadAllText(ModData.Combine("testr.cfg")).StartsWith("# keep me"));
+                os.NavigateHome();
+                break;
+            case 11: d.Open(); break;
+            case 12:
+                Check("Open()", d.App.IsCurrentApp);
+                Log.Info($"app test done, {failed} failed");
                 done = true;
-                Log.Info("app test done");
                 break;
         }
     }
@@ -111,15 +177,6 @@ public sealed unsafe class AppTestMod : Mod
     {
         nint a = os._appContainer!.gameObject!.GetComponentsInternal(H3Game.Footlong.VendOS.Home.AppLauncher.GameClass.TypeObject, true, true, true, false, 0);
         return Enumerable.Range(0, (int)Il2Cpp.ArrayLength(a)).Select(i => new H3Game.Footlong.VendOS.Home.AppLauncher(Il2Cpp.ArrayData<nint>(a)[i])).ToArray();
-    }
-
-    public static void Canvases(VendOS os, string when)
-    {
-        var h = os._shootUIHandler!;
-        nint a = H3Game.Footlong.SharedUI.GetHitToUISpace.GameClass.Field("_canvases").GetObject(h);
-        nint d = H3Game.Footlong.SharedUI.GetHitToUISpace.GameClass.Field("_canvasesWithRaycasters").GetObject(h);
-        string names = a == 0 ? "null" : string.Join(", ", Enumerable.Range(0, (int)Il2Cpp.ArrayLength(a)).Select(i => UnityEngine.Canvas.From(Il2Cpp.ArrayData<nint>(a)[i])?.name ?? "null"));
-        Log.Info($"shoot handler {when}: on {h.name}, canvases [{names}], raycasters {(d == 0 ? "null" : Il2Cpp.ClassOf(d).Name + " count " + *(int*)(d + 24) + "/" + *(int*)(d + 32))}");
     }
 
     static void Click(VendOS os, UnityEngine.Transform t)

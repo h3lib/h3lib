@@ -13,6 +13,9 @@ public readonly unsafe struct Il2CppField(nint ptr)
     public nint Ptr { get; } = ptr;
     public bool IsNull => Ptr == 0;
 
+    // The class of what the field holds.
+    public Il2CppClass Class => new(Il2Cpp.Api.class_from_type(Il2Cpp.Api.field_get_type(Ptr)));
+
     public nint GetObject(nint obj)
     {
         nint v = 0;

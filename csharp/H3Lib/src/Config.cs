@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Threading;
 
 namespace H3Lib;
 
@@ -19,9 +20,19 @@ public static class ModData
 //
 //   var cfg = Config.Load(ModData.Combine("mymod.cfg"));
 //   int step = cfg.GetInt("step", 4);
+//
+// To change settings while playing, use Config.Shared: one Config per file for the whole mod, which
+// writes itself back shortly after a Set and keeps the file's comments.
+//
+//   var settings = Config.Shared(ModData.Combine("mymod.cfg"));
+//   settings.Set("step", 5);
+//
+// Use it from the game's main thread.
 public sealed class Config
 {
     readonly Dictionary<string, string> _values = new();
+    readonly List<string> _lines = new();   // the file as it was, for saving
+    string? _path;                          // only for Shared
 
     public IReadOnlyDictionary<string, string> Values => _values;
 
@@ -40,8 +51,9 @@ public sealed class Config
     public static Config Parse(string text)
     {
         var c = new Config();
-        foreach (string raw in text.Split('\n'))
+        foreach (string raw in text.TrimEnd().Split('\n'))
         {
+            c._lines.Add(raw.TrimEnd());
             string line = raw.Trim();
             if (line.Length == 0 || line[0] == '#' || line[0] == ';') continue;
             int eq = line.IndexOf('=');
@@ -80,5 +92,63 @@ public sealed class Config
             "0" or "false" or "no" or "off" => false,
             _ => def,
         };
+    }
+
+    // --- changing and saving -----------------------------------------------------------------------
+
+    static readonly Dictionary<string, Config> shared = new();
+    readonly List<(string Key, Func<bool> Changed)> _watchers = new();
+    Timer? _saver;
+
+    public static Config Shared(string path)
+    {
+        if (shared.TryGetValue(path, out Config? c)) return c;
+        c = Load(path);
+        c._path = path;
+        return shared[path] = c;
+    }
+
+    public void Set(string key, bool value) => Set(key, value ? "on" : "off");
+    public void Set(string key, int value) => Set(key, value.ToString(CultureInfo.InvariantCulture));
+    public void Set(string key, float value) => Set(key, value.ToString(CultureInfo.InvariantCulture));
+
+    public void Set(string key, string value)
+    {
+        if (key.Trim() != key || key.Length == 0 || key[0] is '#' or ';' || key.Contains('=') || (key + value).AsSpan().ContainsAny('\n', '\r'))
+            throw new ArgumentException($"can't be saved in a config file: '{key}' = '{value}'");
+        value = value.Trim();
+        if (_values.TryGetValue(key, out string? old) && old == value) return;
+        lock (_lines)
+        {
+            _values[key] = value;
+            // The last line wins when a key is there twice.
+            int at = _lines.FindLastIndex(l => l.TrimStart() is [not '#' and not ';', ..] t && t.IndexOf('=') is >= 0 and var eq && t[..eq].Trim() == key);
+            if (at >= 0) _lines[at] = $"{key}={value}";
+            else _lines.Add($"{key}={value}");
+        }
+        for (int i = _watchers.Count - 1; i >= 0; i--)
+            if (_watchers[i].Key == key && !_watchers[i].Changed()) _watchers.RemoveAt(i);
+        // Dragging a slider sets many values a second; write once it stops.
+        if (_path == null) return;
+        _saver ??= new Timer(_ => Save());
+        _saver.Change(500, Timeout.Infinite);
+    }
+
+    // Runs when the key's value changes, until it returns false.
+    internal void Watch(string key, Func<bool> changed) => _watchers.Add((key, changed));
+
+    void Save()
+    {
+        try
+        {
+            string text;
+            lock (_lines) text = string.Join('\n', _lines).TrimStart('\n') + "\n";
+            File.WriteAllText(_path + ".new", text);
+            File.Move(_path + ".new", _path!, true);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"saving {_path}", e);
+        }
     }
 }

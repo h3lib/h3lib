@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text;
 
 namespace H3Lib;
@@ -44,6 +45,8 @@ public static unsafe class Il2Cpp
         public static delegate* unmanaged<nint, nuint> field_get_offset;
         // Unity 6: a handle is a pointer (Il2CppGCHandle), not the 32-bit number older versions had.
         public static delegate* unmanaged<nint, bool, nint> gchandle_new;
+        public static delegate* unmanaged<nint, bool, nint> gchandle_new_weakref;
+        public static delegate* unmanaged<nint, nint*, nint, void> gc_wbarrier_set_field;
         public static delegate* unmanaged<nint, void> gchandle_free;
         public static delegate* unmanaged<nint, nint> gchandle_get_target;
         public static delegate* unmanaged<nint, nint, nint> object_get_virtual_method;
@@ -133,6 +136,8 @@ public static unsafe class Il2Cpp
         Api.field_set_value = (delegate* unmanaged<nint, nint, void*, void>)R("field_set_value");
         Api.field_get_offset = (delegate* unmanaged<nint, nuint>)R("field_get_offset");
         Api.gchandle_new = (delegate* unmanaged<nint, bool, nint>)R("gchandle_new");
+        Api.gchandle_new_weakref = (delegate* unmanaged<nint, bool, nint>)R("gchandle_new_weakref");
+        Api.gc_wbarrier_set_field = (delegate* unmanaged<nint, nint*, nint, void>)R("gc_wbarrier_set_field");
         Api.gchandle_free = (delegate* unmanaged<nint, void>)R("gchandle_free");
         Api.gchandle_get_target = (delegate* unmanaged<nint, nint>)R("gchandle_get_target");
         Api.object_get_virtual_method = (delegate* unmanaged<nint, nint, nint>)R("object_get_virtual_method");
@@ -196,6 +201,19 @@ public static unsafe class Il2Cpp
     public static T* ArrayData<T>(nint array) where T : unmanaged => (T*)(array + 32);
 
     public static long ArrayLength(nint array) => *(long*)(array + 24);
+
+    // Stores an object in a game array of objects. Don't write to ArrayData<nint> yourself: the game's
+    // garbage collector has to be told.
+    public static void SetArrayItem(nint array, int index, nint item) =>
+        Api.gc_wbarrier_set_field(array, ArrayData<nint>(array) + index, item);
+
+    // New game string[].
+    public static nint StringArray(IReadOnlyList<string> strings)
+    {
+        nint array = Api.array_new(Il2CppClass.Find("System", "String").Ptr, (nuint)strings.Count);
+        for (int i = 0; i < strings.Count; i++) SetArrayItem(array, i, String(strings[i]));
+        return array;
+    }
 
     internal static string? Str(byte* p) => Native.FromUtf8(p);
 

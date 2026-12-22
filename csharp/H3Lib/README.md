@@ -1,4 +1,4 @@
-# H3Lib (C#) 0.6
+# H3Lib (C#) 0.7
 
 Write H3VR2 mods in C#. H3Lib is the C# side of [h3lib](../../h3lib): the same il2cpp access,
 hooks, logging and config, plus typed wrappers for every class of the game's own code, generated
@@ -141,10 +141,37 @@ sealed class MyApp : VendoApp
 protected override void OnLoad() => VendoApp.Register<MyApp>();   // in the mod class
 ```
 
-Every vendo gets its own instance. Items stack from the top of a 512 x 230 page; there is no scrolling
-yet, and a page that is too full logs a warning. The launcher icon is the name in block letters unless
-you override `MakeIcon`. Exceptions in a button's action are logged. `Open()` shows the app.
-[apptest](../apptest) is a complete example. Unlike `VendoApps.Add`, nothing is copied from FivR.
+Every vendo gets its own instance. The launcher icon is the name in block letters unless you override
+`MakeIcon` (`VendoIcon.FromFile` loads a PNG). Exceptions in your code are logged. `Open()` shows the
+app. Unlike `VendoApps.Add`, nothing is copied from FivR.
+
+A page is 512 x 230 units, fills from the top down and scrolls when it is too full. On a page, row or grid:
+
+| Call | Gives |
+|---|---|
+| `Title(text)`, `Text(text, size)` | Rich text that wraps; change it later through `.Text` |
+| `Button(label, onClick)` | `.Label`, `.Enabled` |
+| `Toggle(label, value, onChange)` | An on/off switch |
+| `Slider(label, min, max, value, onChange, whole)` | A number, shown next to the label |
+| `Choice(label, options, index, onChange)` | One of a few names |
+| `Image(sprite, width, height)`, `Space(height)` | |
+| `Row()`, `Grid()` | Containers: side by side, or as many as fit per line |
+
+Everything has `.Visible`. Setting a control's value from code does not run its `onChange`.
+
+**Saved settings.** Give a control a key and a default instead of a value, and it loads and saves itself
+in `<ModData>/<app name>.cfg` and stays the same on every vendo. Read it anywhere with the app's `Settings`:
+
+```csharp
+page.Toggle("Infinite ammo", "infinite_ammo", false);
+...
+if (Config.Shared(ModData.Combine("myapp.cfg")).GetBool("infinite_ammo", false)) ...
+```
+
+**More pages.** `VendoPage more = NewPage("More");` in `Build` makes one with a heading and a Back
+button; `Show(more)` opens it.
+
+[apptest](../apptest) uses all of this.
 
 ### Wrappers
 

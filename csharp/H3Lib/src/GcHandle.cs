@@ -17,6 +17,11 @@ public sealed unsafe class GcHandle : IDisposable
         _handle = obj == 0 ? 0 : Il2Cpp.Api.gchandle_new(obj, pinned);
     }
 
+    GcHandle(nint handle, int _) => _handle = handle;
+
+    // Remembers the object without keeping it alive: Target becomes 0 once the game has collected it.
+    public static GcHandle Weak(nint obj) => new(obj == 0 ? 0 : Il2Cpp.Api.gchandle_new_weakref(obj, false), 0);
+
     // The object, or 0 once freed.
     public nint Target => _handle == 0 ? 0 : Il2Cpp.Api.gchandle_get_target(_handle);
 

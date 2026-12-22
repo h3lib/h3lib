@@ -185,22 +185,33 @@ public static unsafe class VendoApps
         if (width <= 0 || height <= 0 || pixels.Length != (long)width * height)
             throw new ArgumentException($"{pixels.Length} pixels for a {width}x{height} sprite");
 
-        Il2CppClass texClass = UnityEngine.Texture2D.GameClass;
-        var tex = new UnityEngine.Texture2D(GcHandle.KeepForever(texClass.New()));
-        int format = (int)UnityEngine.TextureFormat.RGBA32;
-        bool mipmaps = true;
-        texClass.Method(".ctor", "System.Int32", "System.Int32", "UnityEngine.TextureFormat", "System.Boolean")
-            .Invoke(tex, Arg.Of(&width), Arg.Of(&height), Arg.Of(&format), Arg.Of(&mipmaps));
-
+        UnityEngine.Texture2D tex = NewTexture(width, height);
         nint array = Il2Cpp.Api.array_new(Il2CppClass.Find("UnityEngine", "Color32").Ptr, (nuint)pixels.Length);
         using (new GcHandle(array))
         {
             pixels.CopyTo(new Span<Color32>(Il2Cpp.ArrayData<Color32>(array), pixels.Length));
             tex.SetPixels32(array);
         }
+        return SpriteOf(tex);
+    }
+
+    internal static UnityEngine.Texture2D NewTexture(int width, int height)
+    {
+        Il2CppClass texClass = UnityEngine.Texture2D.GameClass;
+        var tex = new UnityEngine.Texture2D(GcHandle.KeepForever(texClass.New()));
+        int format = (int)UnityEngine.TextureFormat.RGBA32;
+        bool mipmaps = true;
+        texClass.Method(".ctor", "System.Int32", "System.Int32", "UnityEngine.TextureFormat", "System.Boolean")
+            .Invoke(tex, Arg.Of(&width), Arg.Of(&height), Arg.Of(&format), Arg.Of(&mipmaps));
+        return tex;
+    }
+
+    // Uploads the texture and makes a sprite of all of it.
+    internal static UnityEngine.Sprite? SpriteOf(UnityEngine.Texture2D tex)
+    {
         tex.Apply(true, true);   // updateMipmaps, makeNoLongerReadable
 
-        UnityEngine.Sprite? sprite = UnityEngine.Sprite.Create(tex, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f));
+        UnityEngine.Sprite? sprite = UnityEngine.Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
         GcHandle.KeepForever(sprite);
         if (sprite == null || sprite.texture != tex)
         {

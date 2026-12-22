@@ -46,6 +46,8 @@ Then:
 - [Recipes](docs/guide/recipes.md): how to do common things, with code.
 - [The guide](docs/guide/README.md): a page with every class of the game's own code, what it is for, and what has been tested.
 
+Working on this with an AI agent? It should read [AGENTS.md](AGENTS.md) first.
+
 ## What is here
 
 | | |

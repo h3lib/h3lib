@@ -1,0 +1,1886 @@
+{
+ "WorkOrderManager": {
+  "area": "Work orders",
+  "summary": "The game's quests: which ones are open, running and done. All of it is in the save.",
+  "sure": "clear",
+  "use": "foreach (var w in WorkOrderManager.I!.runningWorkOrders!) Log.Info($\"{w!.workOrderName}: {w.description}\");",
+  "members": {
+   "runningWorkOrders": {
+    "note": "The ones the player is doing now.",
+    "sure": "clear"
+   },
+   "workOrderDefs": {
+    "note": "All fixed work orders.",
+    "sure": "clear"
+   },
+   "OnWorkOrdersChanged": {
+    "note": "Raised when one starts, moves on or ends.",
+    "sure": "clear"
+   },
+   "StartWorkOrder": {
+    "note": "CHANGES THE SAVE: starts one.",
+    "sure": "clear"
+   },
+   "StartTransientWorkOrder": {
+    "note": "CHANGES THE SAVE: starts one that isn't from the fixed list, such as a random one.",
+    "sure": "clear"
+   },
+   "CompleteWorkOrder": {
+    "note": "CHANGES THE SAVE: finishes one, with its rewards and what it unlocks. Can skip parts of the story.",
+    "sure": "clear"
+   },
+   "FailWorkOrder": {
+    "note": "CHANGES THE SAVE: fails one.",
+    "sure": "clear"
+   },
+   "Abandon": {
+    "note": "CHANGES THE SAVE: gives one up.",
+    "sure": "clear"
+   },
+   "UnlockWorkOrder": {
+    "note": "CHANGES THE SAVE: makes one available.",
+    "sure": "clear"
+   },
+   "IsCurrentlyRunning": {
+    "note": "Whether the one with this id runs now.",
+    "sure": "clear"
+   },
+   "SaveAllWorkorders": {
+    "note": "WRITES THE SAVE.",
+    "sure": "clear"
+   },
+   "UpdateWorkorderUI": {
+    "note": "Draws the lists again.",
+    "sure": "clear"
+   },
+   "OnEventTracked": {
+    "note": "Counts what the player does towards the objectives.",
+    "sure": "clear"
+   },
+   "DoLogging": {
+    "note": "Whether it writes to the log. Fixed to off when the game was built, so changing it does nothing.",
+    "sure": "clear"
+   }
+  }
+ },
+ "WorkOrderManager/WorkOrderSaveData": {
+  "area": "Work orders",
+  "summary": "All progress on work orders as it is saved, by id: seen, open, running, done, and the counts.",
+  "sure": "clear"
+ },
+ "WorkOrderManager/WorkOrderSaveData/TransientWorkOrderSaveData": {
+  "area": "Work orders",
+  "summary": "A random work order in the save: its template and who gave it.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrderDefinition": {
+  "area": "Work orders",
+  "summary": "One fixed work order. `GameContent.All<WorkOrderDefinition>()` lists them.",
+  "sure": "clear",
+  "members": {
+   "workOrderData": {
+    "note": "Everything about it.",
+    "sure": "clear"
+   },
+   "StartWorkOrder": {
+    "note": "CHANGES THE SAVE.",
+    "sure": "clear"
+   },
+   "FinishWorkOrder": {
+    "note": "CHANGES THE SAVE.",
+    "sure": "clear"
+   },
+   "ResetObjectives": {
+    "note": "CHANGES THE SAVE: sets its objectives back.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrderDefinition/WorkOrderData": {
+  "area": "Work orders",
+  "summary": "A work order's name, objectives, reward and state.",
+  "sure": "clear",
+  "members": {
+   "objectives": {
+    "note": "What must be done.",
+    "sure": "clear"
+   },
+   "reward": {
+    "note": "What it gives.",
+    "sure": "clear"
+   },
+   "isRunning": {
+    "note": "The player is doing it.",
+    "sure": "clear"
+   },
+   "isCompleted": {
+    "note": "It is done.",
+    "sure": "clear"
+   },
+   "isUnlocked": {
+    "note": "The player can take it.",
+    "sure": "clear"
+   },
+   "isSequential": {
+    "note": "The objectives go one after the other.",
+    "sure": "clear"
+   },
+   "allObjectivesInSameRun": {
+    "note": "All of it must be done in one run.",
+    "sure": "clear"
+   },
+   "assignedNPC": {
+    "note": "Who gives it.",
+    "sure": "clear"
+   },
+   "GetRewardString": {
+    "note": "The reward as text.",
+    "sure": "clear"
+   },
+   "isProcGen": {
+    "note": "It is a random one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrderDefinition/WorkOrderObjective": {
+  "area": "Work orders",
+  "summary": "One thing to do: which action, how often and under which conditions.",
+  "sure": "clear",
+  "members": {
+   "objectiveAction": {
+    "note": "What counts, such as a kill.",
+    "sure": "clear"
+   },
+   "constraints": {
+    "note": "The conditions; all must hold, presumably.",
+    "sure": "clear"
+   },
+   "progress": {
+    "note": "How often it was done. Setting it CHANGES THE SAVE sooner or later.",
+    "sure": "clear"
+   },
+   "completeProgress": {
+    "note": "How often it must be done.",
+    "sure": "clear"
+   },
+   "GetObjectiveName": {
+    "note": "Its text.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrderDefinition/WorkOrderReward": {
+  "area": "Work orders",
+  "summary": "What a work order gives: experience, money, materials, items and a flag.",
+  "sure": "clear",
+  "members": {
+   "GetLootItems": {
+    "note": "The items. With random loot, maybe others each time.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrderDefinition/WorkOrderReward/LootPatternPair": {
+  "area": "Work orders",
+  "summary": "Random reward items: how many of what, and out of which items.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrderDefinition/FlagReward": {
+  "area": "Work orders",
+  "summary": "A flag that gets a value as a reward.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrderScript": {
+  "area": "Work orders",
+  "summary": "The code of a quest that needs more than counting, such as the first ones in the hub. Each has its own class.",
+  "sure": "clear",
+  "members": {
+   "woScript": {
+    "note": "The quest itself, step by step. A coroutine, so an `nint` in H3Lib.",
+    "sure": "clear"
+   },
+   "FinishWorkOrder": {
+    "note": "CHANGES THE SAVE: ends it as done.",
+    "sure": "clear"
+   },
+   "FailWorkOrder": {
+    "note": "CHANGES THE SAVE: ends it as failed.",
+    "sure": "clear"
+   },
+   "PlayVO": {
+    "note": "Says a line, from someone's place.",
+    "sure": "clear"
+   },
+   "ShouldTakeItem": {
+    "note": "Whether the quest giver wants the item the player holds out.",
+    "sure": "clear"
+   },
+   "AddTakeBehavior": {
+    "note": "Makes a Sosig take items for the quest.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GenericWorkOrderScript": {
+  "area": "Work orders",
+  "summary": "The code for ordinary quests, which only counts what the player does.",
+  "sure": "clear",
+  "members": {
+   "IsObjectiveComplete": {
+    "note": "Whether an objective is done.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProcGenWorkOrderManager": {
+  "area": "Work orders",
+  "summary": "Makes random work orders for a character.",
+  "sure": "clear",
+  "members": {
+   "CreateRandomWorkOrderForNPC": {
+    "note": "Makes one that suits the level. With `autoStart` it CHANGES THE SAVE.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProcGenWorkOrderScript": {
+  "area": "Work orders",
+  "summary": "The code of a random work order: counts what the player does.",
+  "sure": "clear",
+  "members": {
+   "IncreaseProgress": {
+    "note": "CHANGES THE SAVE sooner or later: counts one.",
+    "sure": "clear"
+   },
+   "Debug_IncreaseProgress": {
+    "note": "The same as a developers' test.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrderProcTemplate": {
+  "area": "Work orders",
+  "summary": "A kind of random work order: its objectives, reward, levels and how often it comes.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrderProcObjective": {
+  "area": "Work orders",
+  "summary": "A random objective: the action, how often (from, to), and which conditions can be added.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrderProcEntry": {
+  "area": "Work orders",
+  "summary": "A template with its levels and how often it comes.",
+  "sure": "clear"
+ },
+ "Footlong.NPCProcWorkOrderAssignment": {
+  "area": "Work orders",
+  "summary": "Which character gives which random work orders.",
+  "sure": "clear"
+ },
+ "Footlong.NPCProcWorkOrderGroup": {
+  "area": "Work orders",
+  "summary": "A group of such templates.",
+  "sure": "clear"
+ },
+ "Footlong.ConstraintGroup": {
+  "area": "Work orders",
+  "summary": "Conditions a random objective can get, with how often and from which level.",
+  "sure": "clear"
+ },
+ "Footlong.ResetEventFilterGroup": {
+  "area": "Work orders",
+  "summary": "Things that can set a random objective back.",
+  "sure": "clear"
+ },
+ "Footlong.StoryWorkOrderManager": {
+  "area": "Work orders",
+  "summary": "Gives each character their story quests in order.",
+  "sure": "clear",
+  "members": {
+   "GetStoryWorkOrders": {
+    "note": "The story quests of a character.",
+    "sure": "clear"
+   },
+   "workOrderMatrix": {
+    "note": "The table of all of them.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrderMatrix": {
+  "area": "Work orders",
+  "summary": "A table of story quests: one column per character, by the look of it.",
+  "sure": "clear"
+ },
+ "Footlong.StoryWorkOrderMatrix": {
+  "area": "Work orders",
+  "summary": "An older version of that table.",
+  "sure": "guess"
+ },
+ "Footlong.WorkOrderCreator": {
+  "area": "Work orders",
+  "summary": "A developers' tool for making random work orders. The game itself probably uses `ProcGenWorkOrderManager`.",
+  "sure": "guess"
+ },
+ "Footlong.WorkOrderCreator/DynamicWorkOrderDef": {
+  "area": "Work orders",
+  "summary": "A work order made with that tool.",
+  "sure": "guess"
+ },
+ "Footlong.WorkOrderCreator/DynamicObjectiveDef": {
+  "area": "Work orders",
+  "summary": "An objective made with that tool.",
+  "sure": "guess"
+ },
+ "Footlong.WorkOrderLocalizer": {
+  "area": "Work orders",
+  "summary": "Writes an objective as a sentence for the player.",
+  "sure": "clear",
+  "use": "string text = WorkOrderLocalizer.HumanizeObjective(objective, false);",
+  "members": {
+   "HumanizeObjective": {
+    "note": "The sentence for an objective, conditions included.",
+    "sure": "clear"
+   },
+   "HumanizeAction": {
+    "note": "The word for an action.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IObjectiveHumanizer": {
+  "area": "Work orders",
+  "summary": "What a language needs to offer for such sentences.",
+  "sure": "clear"
+ },
+ "Footlong.EnglishObjectiveHumanizer": {
+  "area": "Work orders",
+  "summary": "Those sentences in English.",
+  "sure": "clear"
+ },
+ "Footlong.FacilityWorkOrder": {
+  "area": "Work orders",
+  "summary": "Ties a quest about machines to the facility.",
+  "sure": "guess"
+ },
+ "Footlong.FetchQuest": {
+  "area": "Work orders",
+  "summary": "A quest to bring someone items.",
+  "sure": "clear",
+  "members": {
+   "ReceivedItem": {
+    "note": "They took an item.",
+    "sure": "clear"
+   },
+   "objectives": {
+    "note": "What they want.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FetchQuest/FetchObjective": {
+  "area": "Work orders",
+  "summary": "One item, or kind of item, to bring, and how many.",
+  "sure": "clear",
+  "members": {
+   "IsObjectiveItem": {
+    "note": "Whether an item counts.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrderButton": {
+  "area": "Work orders",
+  "summary": "A work order in the older list.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrderDisplay": {
+  "area": "Work orders",
+  "summary": "The older panel with work orders, small and large.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrders.WristMenuWorkOrderPage": {
+  "area": "Work orders",
+  "summary": "The wrist menu's page of work orders.",
+  "sure": "clear",
+  "members": {
+   "ShowWorkOrder": {
+    "note": "Opens one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrders.WorkOrderModal": {
+  "area": "Work orders",
+  "summary": "The details of a work order on the wrist menu.",
+  "sure": "clear",
+  "members": {
+   "Abandon": {
+    "note": "CHANGES THE SAVE: the Abandon button.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrders.WorkOrderDataSource": {
+  "area": "Work orders",
+  "summary": "Feeds the list on the wrist menu.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrders.WorkOrderObjectiveListItem": {
+  "area": "Work orders",
+  "summary": "An objective in those details.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrders.WorkOrderStatusIcon": {
+  "area": "Work orders",
+  "summary": "The little picture for a work order's state.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrders.WorkOrderUIItem": {
+  "area": "Work orders",
+  "summary": "A work order in that list.",
+  "sure": "clear"
+ },
+ "Footlong.OnboardingQuest": {
+  "area": "Work orders",
+  "summary": "The very first quest: looking at your hands.",
+  "sure": "clear"
+ },
+ "Footlong.ConfirmHandMeatCoordinationQuest": {
+  "area": "Work orders",
+  "summary": "An early quest: press or break something with your hands, then get guns.",
+  "sure": "clear"
+ },
+ "Footlong.ConfirmLocomotionStyle": {
+  "area": "Work orders",
+  "summary": "An early quest: choose how to move.",
+  "sure": "clear",
+  "members": {
+   "SetTeleportation": {
+    "note": "CHANGES A SETTING: teleporting.",
+    "sure": "clear"
+   },
+   "SetSmoothLocomotion": {
+    "note": "CHANGES A SETTING: walking.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PasswordEntry": {
+  "area": "Work orders",
+  "summary": "An early quest: shoot the right numbers.",
+  "sure": "clear",
+  "members": {
+   "EnterNumber": {
+    "note": "Enters one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PasswordTarget": {
+  "area": "Work orders",
+  "summary": "A number to shoot in that quest.",
+  "sure": "clear"
+ },
+ "Footlong.ShootYourWayOut": {
+  "area": "Work orders",
+  "summary": "An early quest: shoot targets to get the doors open.",
+  "sure": "clear"
+ },
+ "Footlong.ShootYourWayOutV2": {
+  "area": "Work orders",
+  "summary": "The newer version of that quest.",
+  "sure": "clear"
+ },
+ "Footlong.TwoFactor": {
+  "area": "Work orders",
+  "summary": "An early quest at a hand scanner.",
+  "sure": "clear"
+ },
+ "Footlong.GetOutofHere": {
+  "area": "Work orders",
+  "summary": "An early quest: fix the relay box and leave.",
+  "sure": "clear"
+ },
+ "Footlong.fixcontrolbox": {
+  "area": "Work orders",
+  "summary": "A quest: fix the relay boxes.",
+  "sure": "clear"
+ },
+ "Footlong.ReportToForeMeat": {
+  "area": "Work orders",
+  "summary": "A quest: talk to the Foremeat.",
+  "sure": "clear"
+ },
+ "Footlong.ReportToYourSupervisor": {
+  "area": "Work orders",
+  "summary": "A quest: talk to your supervisor.",
+  "sure": "clear"
+ },
+ "Footlong.Sitrep": {
+  "area": "Work orders",
+  "summary": "A quest with the Foremeat.",
+  "sure": "clear"
+ },
+ "Footlong.FollowYourNewFriend": {
+  "area": "Work orders",
+  "summary": "A quest: follow the Foremeat.",
+  "sure": "clear"
+ },
+ "Footlong.HelpYourNewFriend": {
+  "area": "Work orders",
+  "summary": "A quest: help the Foremeat against two Sosigs.",
+  "sure": "clear"
+ },
+ "Footlong.Investigate": {
+  "area": "Work orders",
+  "summary": "A quest about a door.",
+  "sure": "clear"
+ },
+ "Footlong.CloseDoorsWhenPlayerEnters": {
+  "area": "Work orders",
+  "summary": "A trigger of the shooting quest.",
+  "sure": "clear"
+ },
+ "Footlong.NPCIdentity": {
+  "area": "Work orders",
+  "summary": "A character: name, picture, colour and voice.",
+  "sure": "clear"
+ },
+ "Footlong.NPCDialogBox": {
+  "area": "Work orders",
+  "summary": "The answers to choose from when talking to someone.",
+  "sure": "clear",
+  "members": {
+   "AddDialogButton": {
+    "note": "Adds an answer. It takes one of the game's delegates.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigNPCConversation": {
+  "area": "Work orders",
+  "summary": "A talk with a character: questions, answers and what follows, as linked steps.",
+  "sure": "clear",
+  "members": {
+   "prompts": {
+    "note": "What the player can say.",
+    "sure": "clear"
+   },
+   "nodes": {
+    "note": "The steps.",
+    "sure": "clear"
+   },
+   "SetFlag": {
+    "note": "Sets one of the talk's own flags. Not the ones of `FlagManager`.",
+    "sure": "clear"
+   },
+   "ShouldShowNotification": {
+    "note": "Whether they have something new to say.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigNPCConversation/Prompt": {
+  "area": "Work orders",
+  "summary": "Something the player can say, and when.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/Node": {
+  "area": "Work orders",
+  "summary": "The base of all steps of a talk.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/DialogNode": {
+  "area": "Work orders",
+  "summary": "A step: they say something.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/PlayerPromptNode": {
+  "area": "Work orders",
+  "summary": "A step: the player chooses.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/GiveItemNode": {
+  "area": "Work orders",
+  "summary": "A step: they give an item, or a choice of two.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/AssignWorkOrderNode": {
+  "area": "Work orders",
+  "summary": "A step: they give a work order. CHANGES THE SAVE.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/SetFlagNode": {
+  "area": "Work orders",
+  "summary": "A step: remembers something in the talk.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/FlagCheckNode": {
+  "area": "Work orders",
+  "summary": "A step: goes on by what the talk remembers.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/SetFacilityFlagNode": {
+  "area": "Work orders",
+  "summary": "A step: sets a game flag. CHANGES THE SAVE.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/FacilityFlagCheckNode": {
+  "area": "Work orders",
+  "summary": "A step: goes on by a game flag.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/WaitNode": {
+  "area": "Work orders",
+  "summary": "A step: waits.",
+  "sure": "clear"
+ },
+ "Footlong.SosigVoiceLine": {
+  "area": "Audio",
+  "summary": "A line someone can say, with several recordings to pick from.",
+  "sure": "clear",
+  "members": {
+   "GetRandom": {
+    "note": "Picks one; not the same twice until all were used, by the look of it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.NPCChatVoice": {
+  "area": "Audio",
+  "summary": "Which lines a character has for greeting, thanking, selling and so on.",
+  "sure": "clear"
+ },
+ "Footlong.Store": {
+  "area": "Stores",
+  "summary": "A shop with boxes on shelves and a merchant. What is on the shelves is in the save.",
+  "sure": "clear",
+  "members": {
+   "boxesForSale": {
+    "note": "The boxes that are for sale now.",
+    "sure": "clear"
+   },
+   "RestockStore": {
+    "note": "CHANGES THE SAVE: fills the shelves again, probably by the store's seed.",
+    "sure": "guess"
+   },
+   "TrySpawnItem": {
+    "note": "Puts a box with an item on a shelf that has room. A way to sell your own choice; not tested. It may be saved with the stock.",
+    "sure": "clear"
+   },
+   "TrySpawnItemFixedPrice": {
+    "note": "The same with a price you set.",
+    "sure": "clear"
+   },
+   "GetDiscountMultiplier": {
+    "note": "What prices are multiplied by; below 1 with the discount upgrade.",
+    "sure": "clear"
+   },
+   "Purchased": {
+    "note": "A box was bought.",
+    "sure": "clear"
+   },
+   "ShopliftAttempted": {
+    "note": "Someone carried a box out without paying.",
+    "sure": "clear"
+   },
+   "FailedPurchase": {
+    "note": "There wasn't enough money.",
+    "sure": "clear"
+   },
+   "MerchantDied": {
+    "note": "The merchant was killed.",
+    "sure": "clear"
+   },
+   "DisallowCheckout": {
+    "note": "Whether nothing can be bought now.",
+    "sure": "clear"
+   },
+   "merchant": {
+    "note": "Where the merchant stands.",
+    "sure": "clear"
+   },
+   "storeDef": {
+    "note": "What the shop sells.",
+    "sure": "clear"
+   },
+   "SaveCurrentStock": {
+    "note": "WRITES THE SAVE.",
+    "sure": "clear"
+   },
+   "ClearInventory": {
+    "note": "CHANGES THE SAVE: takes everything off the shelves.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Store/Section": {
+  "area": "Stores",
+  "summary": "A part of the shop: shelves with a name.",
+  "sure": "clear"
+ },
+ "Footlong.Store/SavedState": {
+  "area": "Stores",
+  "summary": "The stock as it is saved.",
+  "sure": "clear"
+ },
+ "Footlong.StoreManager": {
+  "area": "Stores",
+  "summary": "Keeps each shop's stock between visits. In the save.",
+  "sure": "clear",
+  "members": {
+   "SaveStore": {
+    "note": "WRITES THE SAVE: the stock of a shop.",
+    "sure": "clear"
+   },
+   "ClearSavedStore": {
+    "note": "CHANGES THE SAVE: forgets it, so the shop is filled again the next time.",
+    "sure": "clear"
+   },
+   "CompletedFacilityLevel": {
+    "note": "CHANGES THE SAVE: clears the shops that refill after a facility level.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.StoreManager/StoreSaveData": {
+  "area": "Stores",
+  "summary": "The stock of all shops as it is saved.",
+  "sure": "clear"
+ },
+ "Footlong.StoreBox": {
+  "area": "Stores",
+  "summary": "A box with an item in it, on a shop's shelf or bought. Pull the strip to open it.",
+  "sure": "clear",
+  "members": {
+   "SetContents": {
+    "note": "Puts an item in, and how many.",
+    "sure": "clear"
+   },
+   "Contents": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "Price": {
+    "note": "The price without discount.",
+    "sure": "clear"
+   },
+   "PriceWithDiscount": {
+    "note": "What the player pays.",
+    "sure": "clear"
+   },
+   "customPrice": {
+    "note": "A price that replaces the item's own. Not in H3Lib, which has no `Nullable`.",
+    "sure": "clear"
+   },
+   "Purchase": {
+    "note": "Marks it as bought. Whether it takes the money isn't known.",
+    "sure": "guess"
+   },
+   "Purchased": {
+    "note": "It is paid for.",
+    "sure": "clear"
+   },
+   "Open": {
+    "note": "Opens it, so the item comes out.",
+    "sure": "clear"
+   },
+   "BoxSize": {
+    "note": "How big it is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StoreBox/BoxShape": {
+  "area": "Stores",
+  "summary": "One of the shapes a box can have, with its picture and price tag.",
+  "sure": "clear"
+ },
+ "Footlong.StoreBox/SavedStoreBoxState": {
+  "area": "Stores",
+  "summary": "A box as it is saved.",
+  "sure": "clear"
+ },
+ "Footlong.StoreCheckOut": {
+  "area": "Stores",
+  "summary": "The scanner that takes the money, fixed or in the hand.",
+  "sure": "clear",
+  "members": {
+   "PurchaseAllowed": {
+    "note": "Whether it sells now.",
+    "sure": "clear"
+   },
+   "InfiniteMoneyTest": {
+    "note": "A developers' switch for free shopping. Fixed to off when the game was built, so changing it does nothing.",
+    "sure": "clear"
+   },
+   "Scan": {
+    "note": "Scans a box and takes the money. A coroutine.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StoreShelf": {
+  "area": "Stores",
+  "summary": "A shelf that finds room for boxes.",
+  "sure": "clear",
+  "members": {
+   "TryPlaceBox": {
+    "note": "Puts a box where there is room.",
+    "sure": "clear"
+   },
+   "ShuffleBoxes": {
+    "note": "Mixes them up.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StoreShelf/BoxPlacement": {
+  "area": "Stores",
+  "summary": "A box's place on a shelf.",
+  "sure": "clear"
+ },
+ "Footlong.Content.StoreDef": {
+  "area": "Stores",
+  "summary": "What a shop sells and when it is filled again. `GameContent.All<StoreDef>()` lists them. Changing it in memory lasts until the game closes.",
+  "sure": "clear",
+  "members": {
+   "inventories": {
+    "note": "The kinds of goods.",
+    "sure": "clear"
+   },
+   "restockWhen": {
+    "note": "When it is filled again: always, after a facility level, when sold out, or never.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.StoreDef/Inventory": {
+  "area": "Stores",
+  "summary": "One kind of goods: where they come from, how many, how likely, and what the price is multiplied by.",
+  "sure": "clear",
+  "members": {
+   "priceMultiplier": {
+    "note": "Below 1 makes them cheaper.",
+    "sure": "clear"
+   },
+   "probability": {
+    "note": "How likely they are there, 0 to 1.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.StoreDef/RestockWhen": {
+  "area": "Stores",
+  "summary": "When a shop is filled again.",
+  "sure": "clear"
+ },
+ "Footlong.ATM": {
+  "area": "Stores",
+  "summary": "The machine that turns coins into money in your account and back.",
+  "sure": "clear",
+  "members": {
+   "Withdraw": {
+    "note": "CHANGES THE SAVE: takes money off the account and gives coins.",
+    "sure": "clear"
+   },
+   "Deposit": {
+    "note": "CHANGES THE SAVE: puts a coin's worth on the account.",
+    "sure": "clear"
+   },
+   "DebugGiveMoney": {
+    "note": "CHANGES THE SAVE: a developers' button for free money.",
+    "sure": "clear"
+   },
+   "denominations": {
+    "note": "The coins it can give.",
+    "sure": "clear"
+   },
+   "naniteLeakBreakChance": {
+    "note": "How likely it is to be broken.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ATM/Denomination": {
+  "area": "Stores",
+  "summary": "A coin it can give and what it is worth.",
+  "sure": "clear"
+ },
+ "Footlong.CoinSlot": {
+  "area": "Stores",
+  "summary": "A slot that takes coins.",
+  "sure": "clear",
+  "members": {
+   "onDeposit": {
+    "note": "Raised with the coin that went in.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Challenge_Manager": {
+  "area": "Challenges",
+  "summary": "Runs the shooting range's challenges: chooses, starts, scores and saves them.",
+  "sure": "clear",
+  "members": {
+   "CurrentChallengeDefinition": {
+    "note": "The chosen challenge.",
+    "sure": "clear"
+   },
+   "SelectChallenge": {
+    "note": "Chooses one by its id.",
+    "sure": "clear"
+   },
+   "StartChallenge": {
+    "note": "Starts it.",
+    "sure": "clear"
+   },
+   "CompleteChallenge": {
+    "note": "CHANGES THE SAVE, and may SEND THE SCORE to the online leaderboard. Don't call it.",
+    "sure": "clear"
+   },
+   "FailChallenge": {
+    "note": "Ends it as failed.",
+    "sure": "clear"
+   },
+   "AbandonChallenge": {
+    "note": "Stops it.",
+    "sure": "clear"
+   },
+   "RestartCurrentChallenge": {
+    "note": "Starts it again.",
+    "sure": "clear"
+   },
+   "GetChallengeScore": {
+    "note": "The player's best score.",
+    "sure": "clear"
+   },
+   "ClearProgress": {
+    "note": "CHANGES THE SAVE: forgets all scores and medals.",
+    "sure": "clear"
+   },
+   "IsChallengeComplete": {
+    "note": "Whether it was done.",
+    "sure": "clear"
+   },
+   "XPPerMedalRank": {
+    "note": "The experience a medal gives.",
+    "sure": "clear"
+   },
+   "challengeDefinition": {
+    "note": "All challenges.",
+    "sure": "clear"
+   },
+   "bays": {
+    "note": "The places on the range.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Challenge": {
+  "area": "Challenges",
+  "summary": "A challenge with targets that runs: groups of targets one after another, with time and score.",
+  "sure": "clear",
+  "members": {
+   "score": {
+    "note": "The points so far. A changed score can end up on the leaderboard; leave it alone.",
+    "sure": "clear"
+   },
+   "totalTime": {
+    "note": "The time so far.",
+    "sure": "clear"
+   },
+   "StartGroup": {
+    "note": "Shows a group of targets.",
+    "sure": "clear"
+   },
+   "OnBullseyeHit": {
+    "note": "A target was hit.",
+    "sure": "clear"
+   },
+   "IsRunning": {
+    "note": "It runs now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ChallengeScene": {
+  "area": "Challenges",
+  "summary": "A challenge in a scene of its own.",
+  "sure": "clear",
+  "members": {
+   "AddScore": {
+    "note": "Adds points.",
+    "sure": "clear"
+   },
+   "CompleteChallenge": {
+    "note": "CHANGES THE SAVE, and may send the score.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PracticalShootingChallenge": {
+  "area": "Challenges",
+  "summary": "An IPSC style stage: zones A, C and D on paper targets, steel, penalties, and points per second (hit factor).",
+  "sure": "clear",
+  "members": {
+   "hitFactor": {
+    "note": "Points divided by seconds.",
+    "sure": "clear"
+   },
+   "pointsA": {
+    "note": "What a hit in the A zone is worth.",
+    "sure": "clear"
+   },
+   "ScoreEval": {
+    "note": "Adds it all up.",
+    "sure": "clear"
+   },
+   "GiveKit": {
+    "note": "Gives the player the gear of the stage.",
+    "sure": "clear"
+   },
+   "shotsFired": {
+    "note": "Shots so far.",
+    "sure": "clear"
+   },
+   "playerOOB": {
+    "note": "The player is outside the marked area.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PracticalShootingChallenge/PointSummary": {
+  "area": "Challenges",
+  "summary": "The result on one target.",
+  "sure": "clear"
+ },
+ "Footlong.PracticalShootingChallenge/ChallengeItem": {
+  "area": "Challenges",
+  "summary": "An item to put out, and where.",
+  "sure": "clear"
+ },
+ "Footlong.PracticalChallengeHandPanel": {
+  "area": "Challenges",
+  "summary": "The panel with two hands that starts a stage once you hold your hands on it.",
+  "sure": "clear",
+  "members": {
+   "OnSuccessfulHold": {
+    "note": "Called when the hands were there long enough.",
+    "sure": "clear"
+   },
+   "timeToHold": {
+    "note": "How long that is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ChallengeDefinition": {
+  "area": "Challenges",
+  "summary": "One challenge: its targets, medals, time and gear.",
+  "sure": "clear",
+  "members": {
+   "bronzeScore": {
+    "note": "Points for bronze; silver and gold have one too.",
+    "sure": "clear"
+   },
+   "targetTime": {
+    "note": "The time it should take.",
+    "sure": "clear"
+   },
+   "kitDef": {
+    "note": "The gear, maybe one per difficulty.",
+    "sure": "clear"
+   },
+   "targetGroups": {
+    "note": "The groups of targets, one after another.",
+    "sure": "clear"
+   },
+   "isIpsec": {
+    "note": "It is an IPSC style stage. (The spelling is the game's.)",
+    "sure": "clear"
+   },
+   "sceneDef": {
+    "note": "The scene it is in.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ChallengeSO": {
+  "area": "Challenges",
+  "summary": "The list of all challenges.",
+  "sure": "clear"
+ },
+ "Footlong.ChallengeSO/TargetGroup": {
+  "area": "Challenges",
+  "summary": "Targets, Sosigs and items that appear together.",
+  "sure": "clear"
+ },
+ "Footlong.ChallengeSO/BullseyeDefinition": {
+  "area": "Challenges",
+  "summary": "One target: where, how big, how it scores and moves.",
+  "sure": "clear"
+ },
+ "Footlong.ChallengeSO/BullseyeSets": {
+  "area": "Challenges",
+  "summary": "Several targets with the same settings.",
+  "sure": "clear"
+ },
+ "Footlong.ChallengeSO/ChallengeItemSpawnDefinition": {
+  "area": "Challenges",
+  "summary": "An item to put out, where and how many.",
+  "sure": "clear"
+ },
+ "Footlong.ChallengeSO/ChallengeType": {
+  "area": "Challenges",
+  "summary": "What a challenge is about.",
+  "sure": "clear"
+ },
+ "Footlong.ChallengeSO/Bays": {
+  "area": "Challenges",
+  "summary": "The places on the range.",
+  "sure": "clear"
+ },
+ "Footlong.ChallengesHelper": {
+  "area": "Challenges",
+  "summary": "Carries the chosen challenge and the player's own gear over to the challenge's scene and back.",
+  "sure": "clear",
+  "members": {
+   "savedPlayerState": {
+    "note": "The player's gear, to give back afterwards. If your mod loads another scene in between, it could be lost.",
+    "sure": "clear"
+   },
+   "challengeToRun": {
+    "note": "The challenge to start there.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Challenge.ChallengesSaveData": {
+  "area": "Challenges",
+  "summary": "Scores and medals as they are saved, by id.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengePackSO": {
+  "area": "Challenges",
+  "summary": "The challenges in packs.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengePackSO/ChallengePack": {
+  "area": "Challenges",
+  "summary": "One pack: name, picture and challenges.",
+  "sure": "clear"
+ },
+ "ChallengeBay": {
+  "area": "Challenges",
+  "summary": "A place on the range, with the spots for guns, targets and the player.",
+  "sure": "clear",
+  "members": {
+   "GetSpawnPoint": {
+    "note": "One of those spots.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ChallengeBounds": {
+  "area": "Challenges",
+  "summary": "The area the player must stay in.",
+  "sure": "clear",
+  "members": {
+   "IsInside": {
+    "note": "Whether a point is in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "ChallengeScoreCard": {
+  "area": "Challenges",
+  "summary": "The card with the result at the end.",
+  "sure": "clear"
+ },
+ "ChallengeButton": {
+  "area": "Challenges",
+  "summary": "A challenge in the older list.",
+  "sure": "clear"
+ },
+ "ScoreEntry": {
+  "area": "Challenges",
+  "summary": "A line of the older leaderboard.",
+  "sure": "clear"
+ },
+ "Footlong.ChallengeLoadout": {
+  "area": "Challenges",
+  "summary": "A set of starting gear with a name.",
+  "sure": "clear"
+ },
+ "Footlong.ChallengeLoadoutCollectionSO": {
+  "area": "Challenges",
+  "summary": "A list of such sets.",
+  "sure": "clear"
+ },
+ "Footlong.FloorArrow": {
+  "area": "Challenges",
+  "summary": "An arrow on the floor.",
+  "sure": "clear"
+ },
+ "Footlong.IPSCScoreDebug": {
+  "area": "Challenges",
+  "summary": "Shows points in the world for testing.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengeSelection.ChallengeHoloPanel": {
+  "area": "Challenges",
+  "summary": "The hologram panel for choosing a challenge.",
+  "sure": "clear",
+  "members": {
+   "SelectPack": {
+    "note": "Opens a pack.",
+    "sure": "clear"
+   },
+   "GoHome": {
+    "note": "Back to the packs.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Challenge.ChallengeSelection.ChallengePackSelectionPanel": {
+  "area": "Challenges",
+  "summary": "Its page of packs.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengeSelection.ChallengeSelectionPanel": {
+  "area": "Challenges",
+  "summary": "Its page of challenges.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengeSelection.ChallengePanel": {
+  "area": "Challenges",
+  "summary": "Its details of a challenge.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengeSelection.ChallengeScorePanel": {
+  "area": "Challenges",
+  "summary": "Its leaderboards.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengeSelection.ChallengeLeaderboardEntry": {
+  "area": "Challenges",
+  "summary": "A line of those leaderboards.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengeSelection.ChallengePackButton": {
+  "area": "Challenges",
+  "summary": "A pack's button.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengeSelection.ChallengeSelectionButton": {
+  "area": "Challenges",
+  "summary": "A challenge's button, with medals.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengeSelection.HoloPanel": {
+  "area": "Challenges",
+  "summary": "The base of those pages.",
+  "sure": "clear"
+ },
+ "Footlong.Challenge.ChallengeSelection.HoloScrollButton": {
+  "area": "Challenges",
+  "summary": "The base of those buttons.",
+  "sure": "clear"
+ },
+ "SL_Manager": {
+  "area": "Lessons",
+  "summary": "Runs the certifications: the lessons that teach guns and moving.",
+  "sure": "clear",
+  "members": {
+   "currentLesson": {
+    "note": "The lesson that runs.",
+    "sure": "clear"
+   },
+   "StartLesson": {
+    "note": "Starts one, by id or number.",
+    "sure": "clear"
+   },
+   "FinishLesson": {
+    "note": "CHANGES THE SAVE: counts it as done.",
+    "sure": "clear"
+   },
+   "IsLessonComplete": {
+    "note": "Whether it was done.",
+    "sure": "clear"
+   },
+   "ClearProgress": {
+    "note": "CHANGES THE SAVE: forgets all lessons.",
+    "sure": "clear"
+   },
+   "SpawnTarget": {
+    "note": "Puts up a target. Works where there is an `SL_Manager`, so on the range.",
+    "sure": "clear"
+   },
+   "SpawnTargetInfinite": {
+    "note": "A target that keeps coming back.",
+    "sure": "clear"
+   },
+   "lessons": {
+    "note": "All lessons.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SL_Manager/LessonSaveData": {
+  "area": "Lessons",
+  "summary": "The lessons that are done, as they are saved.",
+  "sure": "clear"
+ },
+ "SL_Lesson": {
+  "area": "Lessons",
+  "summary": "One lesson: its steps and what it has put out.",
+  "sure": "clear",
+  "members": {
+   "steps": {
+    "note": "The steps.",
+    "sure": "clear"
+   },
+   "currentStepIndex": {
+    "note": "Which one is on.",
+    "sure": "clear"
+   },
+   "fallbackAmmo": {
+    "note": "The ammo it gives when the player runs out.",
+    "sure": "clear"
+   },
+   "RestartCurrentStep": {
+    "note": "Does the step again.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SL_LessonStep": {
+  "area": "Lessons",
+  "summary": "One step: what is said, what appears and what to wait for.",
+  "sure": "clear",
+  "members": {
+   "waitAction": {
+    "note": "What the player must do.",
+    "sure": "clear"
+   },
+   "startActions": {
+    "note": "What happens at the start.",
+    "sure": "clear"
+   },
+   "spawnAmmoIfPlayerRunsOut": {
+    "note": "Gives more ammo when it is gone.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SL_LessonStep/StartEndActions": {
+  "area": "Lessons",
+  "summary": "Everything a step can do or wait for.",
+  "sure": "clear"
+ },
+ "SL_LessonStep/StepAction": {
+  "area": "Lessons",
+  "summary": "One such action with its item, object or place.",
+  "sure": "clear"
+ },
+ "SL_Lesson_BreakAction": {
+  "area": "Lessons",
+  "summary": "The lesson about guns that fold open.",
+  "sure": "clear"
+ },
+ "Footlong.Sl_Lesson_ControllersHands": {
+  "area": "Lessons",
+  "summary": "The lesson about controllers and hands.",
+  "sure": "clear"
+ },
+ "Footlong.SL_Lesson_Grenades": {
+  "area": "Lessons",
+  "summary": "The lesson about grenades.",
+  "sure": "clear"
+ },
+ "Footlong.SL_Lesson_Smooth": {
+  "area": "Lessons",
+  "summary": "The lesson about walking.",
+  "sure": "clear"
+ },
+ "Footlong.SL_Lesson_Teleport": {
+  "area": "Lessons",
+  "summary": "The lesson about teleporting.",
+  "sure": "clear"
+ },
+ "SL_Category": {
+  "area": "Lessons",
+  "summary": "A group of lessons in the older list.",
+  "sure": "clear"
+ },
+ "SL_LessonButton": {
+  "area": "Lessons",
+  "summary": "A lesson in the older list.",
+  "sure": "clear"
+ },
+ "SL_StepButton": {
+  "area": "Lessons",
+  "summary": "A step in the older list.",
+  "sure": "clear"
+ },
+ "Footlong.LessonSO": {
+  "area": "Lessons",
+  "summary": "The list of all lessons.",
+  "sure": "clear"
+ },
+ "Footlong.LessonSO/LessonDefinition": {
+  "area": "Lessons",
+  "summary": "A lesson's id, group, picture and which ones come before it.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanel": {
+  "area": "Lessons",
+  "summary": "The panel for choosing a lesson.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.CategoryPanel.CertificationStatusIcon": {
+  "area": "Lessons",
+  "summary": "The picture for a lesson's state.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.CategoryPanel.InfoPanel": {
+  "area": "Lessons",
+  "summary": "The text about the chosen lesson.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.LessonSteps.LessonStepsPanel": {
+  "area": "Lessons",
+  "summary": "The list of steps while a lesson runs.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.LessonSteps.LessonStepButton": {
+  "area": "Lessons",
+  "summary": "A step in that list.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.LessonSteps.LessonInfoStep": {
+  "area": "Lessons",
+  "summary": "A line of explanation in that list.",
+  "sure": "clear"
+ },
+ "Footlong.Certifications_HorseshoePitPole": {
+  "area": "Lessons",
+  "summary": "The pole for throwing horseshoes at.",
+  "sure": "clear"
+ },
+ "Footlong.ComplexTarget": {
+  "area": "Range targets",
+  "summary": "A target with A, C and D zones, for IPSC style stages.",
+  "sure": "clear",
+  "use": "target.ListenOnHitAction((score, at) => Log.Info($\"{score} points\"));",
+  "members": {
+   "OnHitAction": {
+    "note": "Raised on a hit, with the points and the place. Listening is tested, on an object of our own.",
+    "sure": "clear"
+   },
+   "isNoShoot": {
+    "note": "One you must not hit.",
+    "sure": "clear"
+   },
+   "GetScore": {
+    "note": "Its points and penalties.",
+    "sure": "clear"
+   },
+   "FakeHit": {
+    "note": "A test hit.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PaperTarget": {
+  "area": "Range targets",
+  "summary": "A paper target that keeps its holes and scores them by a picture.",
+  "sure": "clear",
+  "members": {
+   "OnHit": {
+    "note": "Raised on each hit.",
+    "sure": "clear"
+   },
+   "ClearHits": {
+    "note": "Takes the holes away.",
+    "sure": "clear"
+   },
+   "GetHit": {
+    "note": "One hit by number.",
+    "sure": "clear"
+   },
+   "HitCount": {
+    "note": "How many holes there are.",
+    "sure": "clear"
+   },
+   "SetMaxHitCount": {
+    "note": "How many holes it keeps.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PaperTargetDisplay": {
+  "area": "Range targets",
+  "summary": "The screen of a paper target: hits, points, accuracy and distance.",
+  "sure": "clear",
+  "members": {
+   "IncrementTargetPosition": {
+    "note": "Moves the target further away.",
+    "sure": "clear"
+   },
+   "DecrementTargetPosition": {
+    "note": "Brings it closer.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PopTarget": {
+  "area": "Range targets",
+  "summary": "A steel target that falls over.",
+  "sure": "clear",
+  "members": {
+   "ResetTarget": {
+    "note": "Stands it up again.",
+    "sure": "clear"
+   },
+   "OnScoredAction": {
+    "note": "Raised when it falls.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleRespawningBullseye": {
+  "area": "Range targets",
+  "summary": "A round target that goes away when hit and comes back.",
+  "sure": "clear",
+  "members": {
+   "OnHitAction": {
+    "note": "Raised on a hit, with the points and the place.",
+    "sure": "clear"
+   },
+   "DoNotRespawn": {
+    "note": "It stays away.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ConfigurableRespawningBullseye": {
+  "area": "Range targets",
+  "summary": "The round target of challenges and lessons, with rings, movement and rules.",
+  "sure": "clear",
+  "members": {
+   "SetupCircles": {
+    "note": "How many rings it has.",
+    "sure": "clear"
+   },
+   "scoreTarget": {
+    "note": "The points it takes to finish it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "TargetMovement": {
+  "area": "Range targets",
+  "summary": "Moves a target in patterns: back and forth, in circles, at random.",
+  "sure": "clear",
+  "members": {
+   "MoveBehaviors": {
+    "note": "How it moves; several add up.",
+    "sure": "clear"
+   }
+  }
+ },
+ "TargetMovement/MoveBehavior": {
+  "area": "Range targets",
+  "summary": "One movement: pattern, speed and size.",
+  "sure": "clear"
+ },
+ "TargetMovement/MovePattern": {
+  "area": "Range targets",
+  "summary": "The patterns there are.",
+  "sure": "clear"
+ },
+ "Footlong.ScoreFeedback": {
+  "area": "Range targets",
+  "summary": "The number that floats up after a hit.",
+  "sure": "clear",
+  "members": {
+   "ShowScore": {
+    "note": "Shows one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BallisticsTestTarget": {
+  "area": "Range targets",
+  "summary": "A developers' plate that shows the energy and depth of hits.",
+  "sure": "clear"
+ },
+ "Footlong.ResettableTransform": {
+  "area": "Range targets",
+  "summary": "Something a stage can put back in its place.",
+  "sure": "clear",
+  "members": {
+   "ResetTransform": {
+    "note": "Puts it back.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.OnlineServices": {
+  "area": "Online",
+  "summary": "The connection to the game's online service (brainCloud) for leaderboards and daily runs. Mods should stay away from it: a score made with a mod on is unfair to the others.",
+  "sure": "clear",
+  "members": {
+   "IsLoggedIn": {
+    "note": "Whether it is connected.",
+    "sure": "clear"
+   },
+   "State": {
+    "note": "How far the login is.",
+    "sure": "clear"
+   },
+   "OnLoggedIn": {
+    "note": "Raised once it is connected.",
+    "sure": "clear"
+   },
+   "UserDisplayName": {
+    "note": "The player's name. Private: don't log it or send it on.",
+    "sure": "clear"
+   },
+   "UserId": {
+    "note": "The player's id. Private, as above.",
+    "sure": "clear"
+   },
+   "GetLeaderboardScores": {
+    "note": "Reads a leaderboard. An `nint` in H3Lib.",
+    "sure": "clear"
+   },
+   "SendLeaderboardScore": {
+    "note": "SENDS A SCORE under the player's name. Never call it. If your mod makes scoring easier, blocking this would be fair to others, but the game calls it directly, so a `Hook` doesn't catch it.",
+    "sure": "clear"
+   },
+   "SendDynamicLeaderboardScore": {
+    "note": "SENDS A SCORE to a leaderboard such as a daily one. Never call it.",
+    "sure": "clear"
+   },
+   "RunCloudScript": {
+    "note": "Runs something on the service. Never call it.",
+    "sure": "clear"
+   },
+   "AppSecretKey": {
+    "note": "The game's own access to its service. Leave it alone and don't log it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.OnlineServices/AuthState": {
+  "area": "Online",
+  "summary": "How far the login is.",
+  "sure": "clear"
+ },
+ "Footlong.OnlineServices/CloudScriptResult": {
+  "area": "Online",
+  "summary": "What the service answered.",
+  "sure": "clear"
+ },
+ "Footlong.UserProfileData": {
+  "area": "Online",
+  "summary": "Which platform another player is on.",
+  "sure": "clear"
+ },
+ "Footlong.OnlinePlatform": {
+  "area": "Online",
+  "summary": "The platforms: Meta, Steam, or the developers' editor.",
+  "sure": "clear"
+ },
+ "Footlong.LeaderboardEntry": {
+  "area": "Online",
+  "summary": "A line of a leaderboard: name, score and rank.",
+  "sure": "clear"
+ },
+ "Footlong.LeaderboardEntry`1": {
+  "area": "Online",
+  "summary": "The same with more data.",
+  "sure": "clear"
+ },
+ "Footlong.LeaderboardScores": {
+  "area": "Online",
+  "summary": "The best scores, the ones around the player's and those of friends.",
+  "sure": "clear"
+ },
+ "Footlong.BraincloudLeaderboardConfig": {
+  "area": "Online",
+  "summary": "How a leaderboard works: what counts, and when it starts again.",
+  "sure": "clear"
+ },
+ "Footlong.BraincloudLeaderboardType": {
+  "area": "Online",
+  "summary": "What counts: highest, lowest, sum or last.",
+  "sure": "clear"
+ },
+ "Footlong.BraincloudLeaderboardRotationType": {
+  "area": "Online",
+  "summary": "How often it starts again.",
+  "sure": "clear"
+ },
+ "Footlong.DailyRun": {
+  "area": "Online",
+  "summary": "The facility run of the day, the same for everyone.",
+  "sure": "clear",
+  "members": {
+   "GetDailyRunInfo": {
+    "note": "Today's number, seed and whether it was played. An `nint` in H3Lib.",
+    "sure": "clear"
+   },
+   "DateTimeToDayIndex": {
+    "note": "The number of a day.",
+    "sure": "clear"
+   },
+   "GetLeaderboardName": {
+    "note": "The leaderboard of a day.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DailyRun/DailyRunInfo": {
+  "area": "Online",
+  "summary": "Today's run: day number, seed, when the next one starts.",
+  "sure": "clear"
+ },
+ "Footlong.DailyRun/Results": {
+  "area": "Online",
+  "summary": "The scores of a day.",
+  "sure": "clear"
+ },
+ "Footlong.DailyRun/DailyRunExtension": {
+  "area": "Online",
+  "summary": "What makes a run the daily one: fixed difficulty, and the score is sent at the end. Check for it before your mod changes a run.",
+  "sure": "clear",
+  "members": {
+   "CurrentDailyRunDayIndex": {
+    "note": "The day being played.",
+    "sure": "clear"
+   },
+   "OnRunFinished": {
+    "note": "The end of the run; sends the score, by the look of it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HubMenu.FacilityDailySeeds": {
+  "area": "Online",
+  "summary": "A seed and loadout for each day of the week. Maybe an older kind of daily run.",
+  "sure": "clear"
+ },
+ "Footlong.Platform": {
+  "area": "Platform",
+  "summary": "Picks the code for the headset the game runs on.",
+  "sure": "clear",
+  "members": {
+   "Current": {
+    "note": "That code. An interface, so an `nint` in H3Lib.",
+    "sure": "clear"
+   },
+   "IsInitialized": {
+    "note": "It is ready.",
+    "sure": "clear"
+   },
+   "IsDevice": {
+    "note": "The game runs on a real headset, or thinks so.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Platforms.IPlatform": {
+  "area": "Platform",
+  "summary": "What the game needs from a headset: hands, controllers, overlays and where the content is.",
+  "sure": "clear",
+  "members": {
+   "GetControllerTracking": {
+    "note": "Where a controller is.",
+    "sure": "clear"
+   },
+   "GetHandTracking": {
+    "note": "The pose of a tracked hand.",
+    "sure": "clear"
+   },
+   "ContentLoadPath": {
+    "note": "The folder of the game's content.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Platforms.PlatformBase": {
+  "area": "Platform",
+  "summary": "The base of the headsets' code.",
+  "sure": "clear"
+ },
+ "Footlong.Platforms.IPlatformOnlineServicesProvider": {
+  "area": "Platform",
+  "summary": "What the game needs from a store: login, name and DLC. Leave it alone.",
+  "sure": "clear"
+ },
+ "Footlong.Platforms.AndroidXRPlatform": {
+  "area": "Platform",
+  "summary": "The code for Android XR headsets.",
+  "sure": "clear"
+ },
+ "Footlong.Platforms.DeckardPlatform": {
+  "area": "Platform",
+  "summary": "The code for Valve's headset (Deckard was its working name).",
+  "sure": "guess"
+ },
+ "Footlong.Platforms.DesktopPlatform": {
+  "area": "Platform",
+  "summary": "The code for a PC.",
+  "sure": "clear"
+ },
+ "Footlong.Platforms.EditorOnlineServicesProvider": {
+  "area": "Platform",
+  "summary": "Stands in for a store in the developers' editor.",
+  "sure": "clear"
+ },
+ "Footlong.Platforms.Meta.MetaPlatform": {
+  "area": "Platform",
+  "summary": "The code for Quest headsets, which is what this version runs on: hands, performance levels and Meta's store.",
+  "sure": "clear",
+  "members": {
+   "ApplyPerformanceLevels": {
+    "note": "Tells the headset how hard to work.",
+    "sure": "guess"
+   },
+   "GetControllerTracking": {
+    "note": "Where a controller is.",
+    "sure": "clear"
+   },
+   "GetOwnedDlc": {
+    "note": "Which DLC the player owns. Leave it alone.",
+    "sure": "clear"
+   },
+   "PromptPurchaseDlc": {
+    "note": "Opens the store. Never call it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "ScoreSync": {
+  "area": "Platform",
+  "summary": "Despite the name, probably part of the game's check with Meta's store. Not for mods; leave it alone.",
+  "sure": "guess"
+ },
+ "SyncState": {
+  "area": "Platform",
+  "summary": "Goes with `ScoreSync`. Leave it alone.",
+  "sure": "guess"
+ },
+ "SyncTier": {
+  "area": "Platform",
+  "summary": "Goes with `ScoreSync`. Leave it alone.",
+  "sure": "guess"
+ }
+}

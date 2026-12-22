@@ -1,0 +1,1998 @@
+{
+ "Footlong.Singleton`1": {
+  "area": "Managers",
+  "summary": "The base of the game's managers: one object of each, which the whole game shares. H3Lib gives you that object as `I` on the manager's own class, such as `Items.I` or `Settings.I`. It is null while there is none, so check it.",
+  "sure": "tested",
+  "use": "if (Settings.I is { } settings) Log.Info(settings.name!);",
+  "members": {
+   "I": {
+    "note": "The one object. Use it on Unity's thread only.",
+    "sure": "tested"
+   },
+   "dontDestroyOnLoad": {
+    "note": "Whether the manager stays when another scene loads. If it is off, the next scene has a new object and what you listened to is gone.",
+    "sure": "clear"
+   },
+   "OnAwake": {
+    "note": "What each manager does when it is created. Not a Unity message; `Awake` is, and calls this.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Singleton": {
+  "area": "Managers",
+  "summary": "An empty class above `Singleton<T>`. H3Lib's wrappers of all managers derive from it. Nothing to use here.",
+  "sure": "clear"
+ },
+ "Footlong.SingletonWithSaveData`2": {
+  "area": "Managers",
+  "summary": "A manager that also has a part in the save file: money, experience, flags, scans, stats, activities, stores, cheats. What such a manager holds ends up in the player's save.",
+  "sure": "clear",
+  "members": {
+   "SaveDataLocation": {
+    "note": "The names (namespace and name) of its part of the save.",
+    "sure": "clear"
+   },
+   "SaveData": {
+    "note": "Its save data. H3Lib's wrappers leave it out because its type is generic; use the manager's own properties, such as `EconomyManager.CurrentMoney`.",
+    "sure": "clear"
+   },
+   "CacheSaveDataComponent": {
+    "note": "Fetches the save data of the current profile again. Probably runs when the save slot changes.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.SaveManager": {
+  "area": "Saving",
+  "summary": "Keeps the save slots (profiles) and the data shared by all of them, and writes them to files. For a mod's own settings use H3Lib's `Config` instead: it never touches the player's save.",
+  "sure": "clear",
+  "use": "Log.Info($\"slot {SaveManager.CurrentProfileIndex}, files in {SaveManager.GetProfileFolder(SaveManager.CurrentProfileIndex)}\");",
+  "members": {
+   "CurrentProfileIndex": {
+    "note": "Which slot is being played.",
+    "sure": "clear"
+   },
+   "CurrentProfile": {
+    "note": "The current slot's data. An interface, so H3Lib gives an `nint`; make a `Footlong.Save.SaveDataScope` of it.",
+    "sure": "clear"
+   },
+   "Profiles": {
+    "note": "All slots. An `nint` in H3Lib; `_profileScopes` is the same as a list you can go through.",
+    "sure": "clear"
+   },
+   "_profileScopes": {
+    "note": "The save slots as a list of `SaveDataScope`.",
+    "sure": "clear"
+   },
+   "GlobalData": {
+    "note": "Data that isn't part of a slot. The settings are probably here.",
+    "sure": "clear"
+   },
+   "_globalScope": {
+    "note": "The same as `GlobalData`, as a `SaveDataScope`.",
+    "sure": "clear"
+   },
+   "MaxProfiles": {
+    "note": "How many slots there are: 3 in game 20261210B, fixed when the game was built.",
+    "sure": "clear"
+   },
+   "ActiveProfileChanged": {
+    "note": "Raised when another slot becomes the current one. Forget anything you remembered about the old slot.",
+    "sure": "clear"
+   },
+   "SaveAll": {
+    "note": "WRITES THE SAVE. Saves everything that changed; `immediate` probably means now instead of at the end of the frame.",
+    "sure": "guess"
+   },
+   "SetActiveProfile": {
+    "note": "Switches the slot. Meant for the start screen; in the middle of a game the managers may still hold the old slot's data.",
+    "sure": "guess"
+   },
+   "DeleteProfile": {
+    "note": "DELETES A SAVE SLOT. Never call it from a mod.",
+    "sure": "clear"
+   },
+   "DeleteEverything": {
+    "note": "DELETES ALL SAVES. Never call it from a mod.",
+    "sure": "clear"
+   },
+   "GetProfileFolder": {
+    "note": "The folder of a slot's files. Good for making a backup before you try something.",
+    "sure": "clear"
+   },
+   "GetGlobalDataFolder": {
+    "note": "The folder of the shared files.",
+    "sure": "clear"
+   },
+   "LateUpdate": {
+    "note": "Unity message. Probably where changed data is written, at the end of a frame.",
+    "sure": "guess"
+   },
+   "OnApplicationFocus": {
+    "note": "Unity message. Probably saves when the headset is taken off or the menu is opened.",
+    "sure": "guess"
+   },
+   "OnApplicationQuit": {
+    "note": "Unity message. Probably saves one last time.",
+    "sure": "guess"
+   },
+   "AddDebugCaptureData": {
+    "note": "Adds the save to a bug report for the developers.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Save.SaveDataScope": {
+  "area": "Saving",
+  "summary": "One save slot, or the shared data: a folder with one file per component, such as money or play stats. You rarely need it; the managers are easier.",
+  "sure": "clear",
+  "members": {
+   "WantsToSave": {
+    "note": "Something changed and will be written soon.",
+    "sure": "guess"
+   },
+   "_loadedSaveComponents": {
+    "note": "The parts that are loaded, by name.",
+    "sure": "clear"
+   },
+   "_rootFolder": {
+    "note": "The folder on disk.",
+    "sure": "clear"
+   },
+   "GetComponent": {
+    "note": "Finds a part of the save. Generic, so H3Lib doesn't have it.",
+    "sure": "clear"
+   },
+   "GetOrCreateComponent": {
+    "note": "The same, making an empty one if there is none. Generic, so H3Lib doesn't have it.",
+    "sure": "clear"
+   },
+   "TryGetComponent": {
+    "note": "The same, saying whether it was there. Generic, so H3Lib doesn't have it.",
+    "sure": "clear"
+   },
+   "GetFilePath": {
+    "note": "The file of one part.",
+    "sure": "clear"
+   },
+   "Save": {
+    "note": "WRITES THE SAVE: every changed part of this slot.",
+    "sure": "clear"
+   },
+   "CheckFileName": {
+    "note": "Whether a name can be used as a file name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Save.ISaveDataScope": {
+  "area": "Saving",
+  "summary": "What `SaveDataScope` offers to the rest of the game. H3Lib gives interfaces as an `nint`: `new SaveDataScope(SaveManager.CurrentProfile)`.",
+  "sure": "clear"
+ },
+ "Footlong.Save.ISaveComponent": {
+  "area": "Saving",
+  "summary": "One file of the save: it knows its path and whether it has changed.",
+  "sure": "clear",
+  "members": {
+   "IsDirty": {
+    "note": "It has changes that aren't on disk yet.",
+    "sure": "clear"
+   },
+   "LoadFromFile": {
+    "note": "Reads it from disk again.",
+    "sure": "clear"
+   },
+   "SaveToFile": {
+    "note": "WRITES THE SAVE.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Save.VersionedJsonSaveComponent": {
+  "area": "Saving",
+  "summary": "The base of every part of the save: JSON text with a version number, so an update of the game can read old saves. All the classes called ...SaveData derive from it.",
+  "sure": "clear",
+  "members": {
+   "SetDirty": {
+    "note": "Says that it changed, so it is saved later. After writing a field directly, the change is only saved if this runs.",
+    "sure": "clear"
+   },
+   "SetDirtyAndSave": {
+    "note": "WRITES THE SAVE soon.",
+    "sure": "clear"
+   },
+   "SaveImmediate": {
+    "note": "WRITES THE SAVE now.",
+    "sure": "clear"
+   },
+   "IsDirty": {
+    "note": "It has changes that aren't on disk yet.",
+    "sure": "clear"
+   },
+   "Version": {
+    "note": "The version of this file's layout.",
+    "sure": "clear"
+   },
+   "Migrations": {
+    "note": "The steps that turn an old save into the current layout.",
+    "sure": "clear"
+   },
+   "MigrateForward": {
+    "note": "Runs those steps.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Save.VersionedJsonSaveComponent/Migration": {
+  "area": "Saving",
+  "summary": "One step that changes an old save file into the next version.",
+  "sure": "clear"
+ },
+ "Footlong.Save.VersionedJsonSaveComponent/VersionedData": {
+  "area": "Saving",
+  "summary": "What is in a save file: the version and the data.",
+  "sure": "clear"
+ },
+ "Footlong.Save.NamespacedName": {
+  "area": "Saving",
+  "summary": "Two names that say which part of the save is meant, such as the game's namespace and \"Economy\".",
+  "sure": "clear"
+ },
+ "Footlong.Save.CompressionUtils": {
+  "area": "Saving",
+  "summary": "Reads and writes compressed text files. Useful to look at a save file, if it is one of the compressed ones.",
+  "sure": "clear",
+  "members": {
+   "ReadCompressedFile": {
+    "note": "The text in a compressed file.",
+    "sure": "clear"
+   },
+   "WriteCompressedFile": {
+    "note": "Writes text to a compressed file. Don't aim it at a save.",
+    "sure": "clear"
+   },
+   "ReadCompressedBytes": {
+    "note": "The same from bytes in memory.",
+    "sure": "clear"
+   },
+   "WriteCompressedBytes": {
+    "note": "The same to bytes in memory.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Save.SaveComponentNotFoundException": {
+  "area": "Saving",
+  "summary": "The error for asking for a part of the save that isn't there.",
+  "sure": "clear"
+ },
+ "Footlong.EconomyManager": {
+  "area": "Economy",
+  "summary": "The player's money and the three materials: meat, metal and mustard. Everything here is in the save of the current slot.",
+  "sure": "clear",
+  "use": "EconomyManager.AddCurrency(new Currencies { Money = 100 });   // writes the player's save\nLog.Info($\"money: {EconomyManager.CurrentMoney}\");",
+  "members": {
+   "CurrentMoney": {
+    "note": "How much money the player has. Reading is harmless.",
+    "sure": "clear"
+   },
+   "CurrentMeat": {
+    "note": "How much meat (material) the player has.",
+    "sure": "clear"
+   },
+   "CurrentMetal": {
+    "note": "How much metal the player has.",
+    "sure": "clear"
+   },
+   "CurrentMustard": {
+    "note": "How much mustard (material) the player has. Not the player's stamina: that is `Player.CurrentMustard`.",
+    "sure": "clear"
+   },
+   "AddCurrency": {
+    "note": "CHANGES THE SAVE. Gives money and materials; probably no more than the caps allow.",
+    "sure": "clear"
+   },
+   "SubtractCurrency": {
+    "note": "CHANGES THE SAVE. Takes them away. Check that there is enough first; whether it stops at zero isn't known.",
+    "sure": "clear"
+   },
+   "GetCurrencies": {
+    "note": "All four amounts together.",
+    "sure": "clear"
+   },
+   "GetCurrencyCaps": {
+    "note": "The most the player can hold of each. Rises with the base upgrades.",
+    "sure": "clear"
+   },
+   "_meatCapacityUpgrade": {
+    "note": "The base upgrade that sets how much meat fits. Metal and mustard have one too.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.EconomyManager/EconomySaveData": {
+  "area": "Economy",
+  "summary": "The amounts as they are saved. Change them through `EconomyManager`.",
+  "sure": "clear"
+ },
+ "Footlong.Content.Currencies": {
+  "area": "Economy",
+  "summary": "A price or an amount: money, meat, metal and mustard in one. You can add, subtract and compare them.",
+  "sure": "clear",
+  "use": "var price = new Currencies { Money = 50, Metal = 2 };",
+  "members": {
+   "Empty": {
+    "note": "Nothing of anything.",
+    "sure": "clear"
+   },
+   "Money": {
+    "note": "Money, called squoins on the coins.",
+    "sure": "clear"
+   },
+   "Meat": {
+    "note": "Meat, the material.",
+    "sure": "clear"
+   },
+   "Metal": {
+    "note": "Metal, the material.",
+    "sure": "clear"
+   },
+   "Mustard": {
+    "note": "Mustard, the material.",
+    "sure": "clear"
+   },
+   "op_GreaterThanOrEqual": {
+    "note": "Probably true only when all four are enough, which is what \"can the player pay this\" needs.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.ExperienceManager": {
+  "area": "Economy",
+  "summary": "The player's experience points and level. In the save of the current slot.",
+  "sure": "clear",
+  "use": "Log.Info($\"level {ExperienceManager.GetCurrentLevel()}, {ExperienceManager.CurrentExperience} XP\");",
+  "members": {
+   "CurrentExperience": {
+    "note": "All experience so far.",
+    "sure": "clear"
+   },
+   "AwardExperience": {
+    "note": "CHANGES THE SAVE, and can't be undone with the game's own functions. A new level may also give its reward items and pop-up.",
+    "sure": "clear"
+   },
+   "GetCurrentLevel": {
+    "note": "The player's level.",
+    "sure": "clear"
+   },
+   "GetLevelAndRemainder": {
+    "note": "Which level an amount of experience is, and what is left towards the next one.",
+    "sure": "clear"
+   },
+   "GetTotalExperienceForLevel": {
+    "note": "How much experience a level takes in all.",
+    "sure": "clear"
+   },
+   "levelUpRewards": {
+    "note": "What each level gives.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ExperienceManager/ExperienceSaveData": {
+  "area": "Economy",
+  "summary": "The experience as it is saved.",
+  "sure": "clear"
+ },
+ "Footlong.LevelUpRewardsSO": {
+  "area": "Economy",
+  "summary": "The list of what each level gives.",
+  "sure": "clear",
+  "members": {
+   "GetLevelUpReward": {
+    "note": "The reward of one level.",
+    "sure": "clear"
+   },
+   "GetTotalItemsForLevel": {
+    "note": "All items given up to that level, or for it; the name isn't clear.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.LevelUpRewardsSO/LevelUpReward": {
+  "area": "Economy",
+  "summary": "The reward of one level: items (`lootGroup`) and money (`credReward`, probably).",
+  "sure": "clear"
+ },
+ "Footlong.FlagManager": {
+  "area": "Progress",
+  "summary": "The game's memory of what the player has unlocked or done, as numbers with a name (`FacilityFlagDef`): base upgrades, opened doors, story steps. In the save.",
+  "sure": "clear",
+  "use": "FlagManager.ListenFlagUpdated(e => Log.Info($\"{e!.Flag?.name}: {e.OldValue} -> {e.NewValue}\"));",
+  "members": {
+   "HasFlag": {
+    "note": "Probably: the value is above zero.",
+    "sure": "guess"
+   },
+   "GetFlagValue": {
+    "note": "The number behind a flag. For a base upgrade that is its level, by the look of `BaseUpgradeDef.GetValue(level)`.",
+    "sure": "clear"
+   },
+   "SetFlagValue": {
+    "note": "CHANGES THE SAVE. Unlocks things, or breaks the story if set carelessly. With `allowDecrement` off it probably only goes up.",
+    "sure": "clear"
+   },
+   "FlagUpdated": {
+    "note": "Raised when a flag changes, with the old and new value.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FlagManager/FlagUpdatedEventArgs": {
+  "area": "Progress",
+  "summary": "Which flag changed, from what, to what.",
+  "sure": "clear"
+ },
+ "Footlong.FlagManager/FlagsSaveData": {
+  "area": "Progress",
+  "summary": "All flags as they are saved, by content id.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FacilityFlagDef": {
+  "area": "Progress",
+  "summary": "Describes one flag: where it starts and how far it goes. List them with `GameContent.All<FacilityFlagDef>()`. The value itself is in `FlagManager`.",
+  "sure": "clear",
+  "members": {
+   "InitialValue": {
+    "note": "The value in a new game.",
+    "sure": "clear"
+   },
+   "MinValue": {
+    "note": "The lowest value.",
+    "sure": "clear"
+   },
+   "MaxValue": {
+    "note": "The highest value; for an upgrade, its last level.",
+    "sure": "clear"
+   },
+   "UseDefaultValueOutsideCampaign": {
+    "note": "In free play and such the game uses a fixed value instead of the player's own.",
+    "sure": "guess"
+   },
+   "DefaultValueOutsideCampaign": {
+    "note": "That fixed value.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.BaseUpgradeDef": {
+  "area": "Progress",
+  "summary": "An upgrade the player can buy for the base (in the vendo's UPGRADR app): its levels, prices and values. List them with `GameContent.All<BaseUpgradeDef>()`.",
+  "sure": "clear",
+  "members": {
+   "Flag": {
+    "note": "The flag that holds the level the player has.",
+    "sure": "clear"
+   },
+   "Levels": {
+    "note": "The levels with price, icon and value. A read-only list, so an `nint` in H3Lib; `_levels` can be gone through.",
+    "sure": "clear"
+   },
+   "_levels": {
+    "note": "The levels as a list.",
+    "sure": "clear"
+   },
+   "GetValue": {
+    "note": "What the upgrade is worth at a level, such as a capacity.",
+    "sure": "clear"
+   },
+   "InitialValue": {
+    "note": "The value before the first level is bought.",
+    "sure": "clear"
+   },
+   "Category": {
+    "note": "The group it is shown in.",
+    "sure": "clear"
+   },
+   "Order": {
+    "note": "Its place in that group.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.BaseUpgradeDef/Level": {
+  "area": "Progress",
+  "summary": "One level of an upgrade: name, icon, price (`Cost`), value, and which flags it needs first.",
+  "sure": "clear"
+ },
+ "Footlong.Content.BaseUpgradeDef/BlockingFlag": {
+  "area": "Progress",
+  "summary": "A flag that must have at least a certain value before the level can be bought.",
+  "sure": "clear"
+ },
+ "Footlong.Content.BaseUpgradeCategoryDef": {
+  "area": "Progress",
+  "summary": "A group of base upgrades: title, icon, colour and order.",
+  "sure": "clear"
+ },
+ "Footlong.CheatManager": {
+  "area": "Cheats and debug",
+  "summary": "Remembers whether the player has cheated in this save. That is all; it doesn't have the cheats.",
+  "sure": "clear",
+  "members": {
+   "IsAFilthyCheater": {
+    "note": "READING is harmless; SETTING IT CHANGES THE SAVE and probably marks the slot for good. What it changes in the game isn't known: maybe leaderboards.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CheatManager/CheatSaveData": {
+  "area": "Cheats and debug",
+  "summary": "The mark as it is saved.",
+  "sure": "clear"
+ },
+ "Footlong.DebugSettings": {
+  "area": "Cheats and debug",
+  "summary": "The developers' on-screen debug text and their \"send a bug report\" function.",
+  "sure": "clear",
+  "members": {
+   "AddDebugLine": {
+    "note": "Adds a line to the debug text. Only visible where a scene has `debugTextUI`; use `Log.Info` or `GameMessage.Show` in a mod.",
+    "sure": "clear"
+   },
+   "SendDebugReport": {
+    "note": "Sends a screenshot, logs and probably the save to the developers. Don't call it from a mod: it gives them reports about a game that isn't theirs.",
+    "sure": "guess"
+   },
+   "DebugReportCaptureData": {
+    "note": "Raised when a report is made, for each part of the game to add its data.",
+    "sure": "clear"
+   },
+   "CaptureScreenshot": {
+    "note": "Takes a picture and gives it as bytes. An `Awaitable` with a result, so an `nint` in H3Lib.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.DebugSettings/OrderedMessage": {
+  "area": "Cheats and debug",
+  "summary": "One message of a bug report and its place in the order.",
+  "sure": "clear"
+ },
+ "DebugSO": {
+  "area": "Cheats and debug",
+  "summary": "An asset with one odd switch. Nothing for modders.",
+  "sure": "guess"
+ },
+ "Footlong.BuildDebugOverrides": {
+  "area": "Cheats and debug",
+  "summary": "Lets the developers start a build in another scene than the start screen.",
+  "sure": "guess",
+  "members": {
+   "InitialSceneRef": {
+    "note": "The id of that scene.",
+    "sure": "guess"
+   }
+  }
+ },
+ "DebugMenu": {
+  "area": "Cheats and debug",
+  "summary": "A panel with pages of debug buttons that the developers fill in the editor. It may not be in any scene of the released game.",
+  "sure": "guess",
+  "members": {
+   "SetRenderDebugMode": {
+    "note": "Switches on views that show rendering costs.",
+    "sure": "guess"
+   }
+  }
+ },
+ "DebugMenu/KeypadPage": {
+  "area": "Cheats and debug",
+  "summary": "A page of the debug panel.",
+  "sure": "clear"
+ },
+ "DebugMenu/ButtonData": {
+  "area": "Cheats and debug",
+  "summary": "A button of the debug panel and what it calls.",
+  "sure": "clear"
+ },
+ "DebugVersionInfo": {
+  "area": "Cheats and debug",
+  "summary": "Shows the game's version as text in the world.",
+  "sure": "clear"
+ },
+ "Footlong.FeaturetteCheatMenu": {
+  "area": "Cheats and debug",
+  "summary": "A panel of buttons to give materials and unlock everything, probably made for recording a video. Its methods show which flags and items matter. Most of them CHANGE THE SAVE.",
+  "sure": "guess",
+  "members": {
+   "UnlockAllUpgrades": {
+    "note": "CHANGES THE SAVE: probably sets all upgrade flags to their highest value.",
+    "sure": "clear"
+   },
+   "MaxOutResources": {
+    "note": "CHANGES THE SAVE: fills money and materials.",
+    "sure": "clear"
+   },
+   "upgrades": {
+    "note": "The flags of the upgrades.",
+    "sure": "clear"
+   },
+   "ReloadScene": {
+    "note": "Loads the hub again.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.FDebug": {
+  "area": "Cheats and debug",
+  "summary": "The game's own logging, and lines and axes drawn in the world for looking at a problem.",
+  "sure": "clear",
+  "use": "FDebug.DrawLine(from, to, 0.01f, new Color(1, 0, 0));   // every frame that you want to see it",
+  "members": {
+   "Log": {
+    "note": "Writes to the game's log. In a mod use H3Lib's `Log`: it has your mod's name in front.",
+    "sure": "clear"
+   },
+   "DrawLine": {
+    "note": "Draws a line for one frame, by the look of it, so call it in `GameLoop.EveryFrame`. Handy for showing where a ray goes.",
+    "sure": "guess"
+   },
+   "DrawAxis": {
+    "note": "Draws three coloured arrows that show how something is turned, for one frame.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.LogWatcher": {
+  "area": "Cheats and debug",
+  "summary": "Copies Unity's log to files that the game keeps for bug reports.",
+  "sure": "clear",
+  "members": {
+   "LogFileDir": {
+    "note": "The folder of those files.",
+    "sure": "clear"
+   },
+   "LogFilesToKeep": {
+    "note": "How many old ones are kept: 3.",
+    "sure": "clear"
+   },
+   "OnLogMessageReceived": {
+    "note": "Gets every line of Unity's log.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FootlongDebug.DiscordWebhook": {
+  "area": "Cheats and debug",
+  "summary": "Posts bug reports to the developers' own Discord. Don't use it.",
+  "sure": "clear"
+ },
+ "FootlongDebug.DiscordWebhookMessageContent": {
+  "area": "Cheats and debug",
+  "summary": "The text and files of such a post.",
+  "sure": "clear"
+ },
+ "FootlongDebug.DiscordWebhookUrl": {
+  "area": "Cheats and debug",
+  "summary": "The address of such a post. The one inside belongs to the developers.",
+  "sure": "clear"
+ },
+ "FootlongDebug.DiscordWebhookIdentity": {
+  "area": "Cheats and debug",
+  "summary": "The name and picture such a post has.",
+  "sure": "clear"
+ },
+ "Footlong.TimeManager": {
+  "area": "Time",
+  "summary": "Slow motion. The game keeps separate speeds for the world, the player's hands and walking, so slow motion doesn't make you slow too.",
+  "sure": "clear",
+  "use": "TimeManager.I?.StartSlowdown(0.3f, 3, 0.2f, 0.5f, false, \"mymod\");   // 3 seconds at 30%",
+  "members": {
+   "StartSlowdown": {
+    "note": "Slow motion for a while: speed (0.3 is 30%), length, fade in, fade out, whether the player's walking slows too, and a name. Probably slowdowns with the same name are averaged instead of multiplied. Whether `duration` is in real seconds isn't tested.",
+    "sure": "clear"
+   },
+   "StopAllSlowdowns": {
+    "note": "Ends all slow motion, the game's own too.",
+    "sure": "clear"
+   },
+   "GameTimeScale": {
+    "note": "How fast the world runs now; 1 is normal. Change it with `StartSlowdown`; the manager probably sets it again every frame.",
+    "sure": "clear"
+   },
+   "InteractionTimeScale": {
+    "note": "How fast the player's hands run.",
+    "sure": "clear"
+   },
+   "LocomotionTimeScale": {
+    "note": "How fast walking runs.",
+    "sure": "clear"
+   },
+   "UnscaledDeltaTimeWithPausing": {
+    "note": "Real seconds since the last frame, but none while the game is paused. For timers that must ignore slow motion.",
+    "sure": "clear"
+   },
+   "UnscaledTimeWithPausing": {
+    "note": "The same as a clock.",
+    "sure": "clear"
+   },
+   "InteractionDeltaTime": {
+    "note": "Seconds since the last frame, as the hands see it.",
+    "sure": "clear"
+   },
+   "Paused": {
+    "note": "The game is paused. Read it; pause with `Footlong.Pause`.",
+    "sure": "clear"
+   },
+   "Pause": {
+    "note": "Stops time. Called by `Footlong.Pause`, which also tells everyone else, so use that.",
+    "sure": "guess"
+   },
+   "slowdowns": {
+    "note": "The slowdowns that run now.",
+    "sure": "clear"
+   },
+   "MinGameTimeScale": {
+    "note": "The slowest the world can go.",
+    "sure": "clear"
+   },
+   "AudioSlowdownAmount": {
+    "note": "How much of the slowdown the sounds follow.",
+    "sure": "guess"
+   },
+   "Update": {
+    "note": "Unity message: works out the speeds each frame.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TimeManager/Slowdown": {
+  "area": "Time",
+  "summary": "One slowdown: how slow, from when, how long, with fades.",
+  "sure": "clear",
+  "members": {
+   "Evaluate": {
+    "note": "Its speed at this moment.",
+    "sure": "clear"
+   },
+   "IsFinished": {
+    "note": "Whether it is over.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TimeManager/MergedSlowdown": {
+  "area": "Time",
+  "summary": "The average of the slowdowns with the same name.",
+  "sure": "guess"
+ },
+ "Footlong.Pause": {
+  "area": "Time",
+  "summary": "Pausing the game, as the pause menu does.",
+  "sure": "clear",
+  "use": "H3Game.Footlong.Pause.ListenGamePaused(() => Log.Info(\"paused\"));",
+  "members": {
+   "IsPaused": {
+    "note": "The game is paused.",
+    "sure": "clear"
+   },
+   "GamePaused": {
+    "note": "Raised when the game pauses. Listening and stopping works; that the game raises it wasn't seen yet.",
+    "sure": "clear"
+   },
+   "GameUnpaused": {
+    "note": "Raised when it goes on.",
+    "sure": "clear"
+   },
+   "PauseGame": {
+    "note": "Pauses. The game counts pauses, so each one needs its own `UnpauseGame`. H3Lib's `GameLoop` timers stand still meanwhile.",
+    "sure": "clear"
+   },
+   "UnpauseGame": {
+    "note": "Takes back one pause.",
+    "sure": "clear"
+   },
+   "ForceUnpauseGame": {
+    "note": "Goes on however often it was paused. Can surprise the pause menu.",
+    "sure": "guess"
+   },
+   "BlockPauseUnpause": {
+    "note": "While it is on, pausing does nothing. The game uses it while a scene loads.",
+    "sure": "guess"
+   },
+   "OnApplicationFocus": {
+    "note": "Unity message: probably pauses when the headset's own menu is open.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.UpdateManager": {
+  "area": "Managers",
+  "summary": "Calls many small objects each frame from one place, which is faster than a Unity `Update` on each. In a mod use `GameLoop.EveryFrame`.",
+  "sure": "clear",
+  "members": {
+   "Register": {
+    "note": "Adds an object. It must be one of the game's `IOnUpdate` objects, so not yours.",
+    "sure": "clear"
+   },
+   "Unregister": {
+    "note": "Takes it out.",
+    "sure": "clear"
+   },
+   "RunUpdates": {
+    "note": "Calls them all.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.UpdateType": {
+  "area": "Managers",
+  "summary": "Whether an object wants to be called each frame, each physics step, or both.",
+  "sure": "clear"
+ },
+ "Footlong.IOnUpdate": {
+  "area": "Managers",
+  "summary": "What an object needs for `UpdateManager`. Its `OnUpdate` is an interface call, not a Unity message, so whether a `Hook` sees it isn't tested.",
+  "sure": "clear"
+ },
+ "Footlong.Settings": {
+  "area": "Settings",
+  "summary": "All choices of the game's settings menu, each found by a key. Saved for the player. For your mod's own settings use a vendo page with keys, or `Config`.",
+  "sure": "clear",
+  "use": "foreach (var (k, s) in Settings.I!.settings!) Log.Info($\"{k}: {s!.name} ({s.settingType})\");\nSettings.I.ListenOnSettingsChanged(() => Log.Info(\"a setting changed\"));",
+  "members": {
+   "settings": {
+    "note": "All settings by key. List them once to find the key you need; the keys aren't in the type dump.",
+    "sure": "clear"
+   },
+   "GetSetting": {
+    "note": "One setting by its key. What it does for a key that doesn't exist isn't known, so take keys from `settings`.",
+    "sure": "clear"
+   },
+   "OnSettingsChanged": {
+    "note": "Raised when settings change. It doesn't say which.",
+    "sure": "clear"
+   },
+   "SaveSettings": {
+    "note": "WRITES the player's settings to disk, and probably tells the game to use them.",
+    "sure": "clear"
+   },
+   "LoadSettings": {
+    "note": "Reads them from disk again.",
+    "sure": "clear"
+   },
+   "ResetSettings": {
+    "note": "Puts ALL settings back to the defaults. Don't surprise the player with it.",
+    "sure": "clear"
+   },
+   "settingsCatogories": {
+    "note": "The settings by tab of the menu. (The spelling is the game's.)",
+    "sure": "clear"
+   },
+   "TestChange": {
+    "note": "A developers' test.",
+    "sure": "guess"
+   },
+   "GenerateSettingsDictionary": {
+    "note": "Fills `settings` from the categories.",
+    "sure": "clear"
+   },
+   "GetIntValue": {
+    "note": "Reads a number from the saved data. Not in H3Lib, which has no `Nullable`.",
+    "sure": "clear"
+   },
+   "SettingLocale": {
+    "note": "Applies the language.",
+    "sure": "guess"
+   },
+   "ExitRequested": {
+    "note": "Quits the game, or prepares for it. Not tried.",
+    "sure": "guess"
+   },
+   "GetAndroidPackageName": {
+    "note": "The game's package name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Settings/SettingsSaveData": {
+  "area": "Settings",
+  "summary": "The settings as they are saved.",
+  "sure": "clear"
+ },
+ "SettingsSO": {
+  "area": "Settings",
+  "summary": "The asset with every setting, its default and its text. `Settings.I.settingsSO`.",
+  "sure": "clear"
+ },
+ "SettingsSO/Setting": {
+  "area": "Settings",
+  "summary": "One setting. `settingType` says which of the many value fields counts: `boolValue`, `floatValue`, `intValue`, or one made for a purpose, such as `goreModeValue`.",
+  "sure": "clear",
+  "use": "var s = Settings.I!.GetSetting(key)!;\nif (s.settingType == SettingsSO_Setting_SettingType.Bool) Log.Info($\"{s.name}: {s.boolValue}\");",
+  "members": {
+   "key": {
+    "note": "What the code finds it by.",
+    "sure": "clear"
+   },
+   "name": {
+    "note": "What the player sees.",
+    "sure": "clear"
+   },
+   "settingType": {
+    "note": "What kind of value it has, and so which field to read.",
+    "sure": "clear"
+   },
+   "boolValue": {
+    "note": "For an on/off setting. Changing it here changes the setting at once in memory; parts of the game that remember it only notice after `OnSettingsChanged`.",
+    "sure": "clear"
+   },
+   "floatValue": {
+    "note": "For a number with decimals, such as a volume.",
+    "sure": "clear"
+   },
+   "intValue": {
+    "note": "For a whole number.",
+    "sure": "clear"
+   },
+   "isHidden": {
+    "note": "Not shown in the menu. Worth looking at: may be a setting the developers switched off.",
+    "sure": "clear"
+   },
+   "isDeveloperOnly": {
+    "note": "Meant for the developers.",
+    "sure": "clear"
+   },
+   "intOptions": {
+    "note": "The numbers to choose from.",
+    "sure": "clear"
+   },
+   "enumIndices": {
+    "note": "The names to choose from.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SettingsSO/SettingsCategory": {
+  "area": "Settings",
+  "summary": "One tab of the settings menu.",
+  "sure": "clear"
+ },
+ "SettingsSO/Setting/SettingType": {
+  "area": "Settings",
+  "summary": "The kinds of settings there are.",
+  "sure": "clear"
+ },
+ "SettingsSO/Setting/ResolutionMode": {
+  "area": "Settings",
+  "summary": "How sharp the picture is: 1.0, 1.2 or 1.4 times, or changing up to 1.6 by how busy the game is.",
+  "sure": "clear"
+ },
+ "SettingsSO/Setting/Language": {
+  "area": "Settings",
+  "summary": "The languages. Only English in this version.",
+  "sure": "clear"
+ },
+ "SettingsMenuController": {
+  "area": "Settings",
+  "summary": "Builds the settings menu from `Settings`: tabs, switches and lists.",
+  "sure": "clear",
+  "members": {
+   "SwitchToTab": {
+    "note": "Shows a tab, by its category's key.",
+    "sure": "clear"
+   },
+   "showHidden": {
+    "note": "Whether the hidden settings are shown too. Untested, but an easy thing to try.",
+    "sure": "guess"
+   }
+  }
+ },
+ "SettingsMenuItem": {
+  "area": "Settings",
+  "summary": "One line of the settings menu.",
+  "sure": "clear"
+ },
+ "SettingsMenu": {
+  "area": "Settings",
+  "summary": "An empty older settings menu.",
+  "sure": "guess"
+ },
+ "AudioSettingSlider": {
+  "area": "Settings",
+  "summary": "A volume slider in the menu.",
+  "sure": "clear"
+ },
+ "LanguageSelectorButton": {
+  "area": "Settings",
+  "summary": "A button that picks a language.",
+  "sure": "clear"
+ },
+ "Footlong.DifficultyManager": {
+  "area": "Settings",
+  "summary": "How hard the game is: damage to the player, damage to Sosigs, how long power-ups last. Set in the settings and when starting a save.",
+  "sure": "clear",
+  "members": {
+   "GetCurrentDifficulty": {
+    "note": "The difficulty now. A daily run can use its own instead.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DifficultyManager/Difficulty": {
+  "area": "Settings",
+  "summary": "The three choices together, with ready-made easy, normal and hard.",
+  "sure": "clear"
+ },
+ "Footlong.DifficultyManager/Damage": {
+  "area": "Settings",
+  "summary": "How much damage counts: reduced, normal or full.",
+  "sure": "clear"
+ },
+ "Footlong.DifficultyManager/PowerupDuration": {
+  "area": "Settings",
+  "summary": "How long power-ups last.",
+  "sure": "clear"
+ },
+ "Footlong.FLSceneManager": {
+  "area": "Scenes",
+  "summary": "Loads the game's scenes, with the fade, the loading screen and what the player carries. To hear about a new scene, use `GameLoop.WhenSceneChanges`.",
+  "sure": "clear",
+  "use": "FLSceneManager.SceneTransitionAsync(CommonSceneDefs.Hub, true, true);   // to the hub, keeping your things",
+  "members": {
+   "SceneTransitionAsync": {
+    "note": "Goes to a scene, with the loading screen. `keepPlayerState`: what the player wears and holds comes along. `keepPlayerHealth`: the health too. The start screen's Continue button reaches the hub this way or a similar one; a call from a mod isn't tested. In a facility run the run is probably lost.",
+    "sure": "clear"
+   },
+   "_currentScene": {
+    "note": "The scene the player is in. H3Lib's `WhenSceneChanges` reads it. It can be set a little later than Unity's own scene.",
+    "sure": "tested"
+   },
+   "_loadingScene": {
+    "note": "The scene that is being loaded.",
+    "sure": "clear"
+   },
+   "IsLoadingNewScene": {
+    "note": "A scene is loading. Don't spawn things then.",
+    "sure": "clear"
+   },
+   "BeforeSceneExit": {
+    "note": "Raised just before the scene is left. The last moment to clean up.",
+    "sure": "clear"
+   },
+   "FreezePlayer": {
+    "note": "Holds the player still for a number of seconds.",
+    "sure": "guess"
+   },
+   "SavePlayerState": {
+    "note": "Notes what the player carries, for the next scene. Not the save file, by the look of it.",
+    "sure": "guess"
+   },
+   "PlayerStateBetweenScenes": {
+    "note": "What the player carries, while a scene loads.",
+    "sure": "clear"
+   },
+   "CancelFadeIn": {
+    "note": "Stops the picture coming back.",
+    "sure": "guess"
+   },
+   "loadingScreenPrefab": {
+    "note": "The loading screen.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SceneTransitionPlayerState": {
+  "area": "Scenes",
+  "summary": "What happens to the things the player carries: lose them, keep them, or keep what they had the last time (`KeepLast`, a guess).",
+  "sure": "clear"
+ },
+ "Footlong.Content.SceneDef": {
+  "area": "Scenes",
+  "summary": "A scene of the game: its name, picture and game mode. `GameContent.All<SceneDef>()` lists them; `WhenSceneChanges` gives you the current one.",
+  "sure": "tested",
+  "use": "GameLoop.WhenSceneChanges(scene => Log.Info($\"now in {scene.Name}, mode {scene.GameMode?.name}\"));",
+  "members": {
+   "Name": {
+    "note": "\"Hub\", \"Start Screen\" and so on. Compare with this.",
+    "sure": "tested"
+   },
+   "Guid": {
+    "note": "Unity's own name for the scene, only a code.",
+    "sure": "tested"
+   },
+   "GameMode": {
+    "note": "The rules of the scene: hub, sandbox or facility.",
+    "sure": "tested"
+   },
+   "ShowInMainMenu": {
+    "note": "Whether the player can pick it from a menu. Scenes without it may be unfinished.",
+    "sure": "clear"
+   },
+   "Description": {
+    "note": "The text shown to the player.",
+    "sure": "clear"
+   },
+   "Icon": {
+    "note": "The picture shown to the player.",
+    "sure": "clear"
+   },
+   "LoadSceneBundleAsync": {
+    "note": "Loads the scene's file. `SceneTransitionAsync` does it for you.",
+    "sure": "clear"
+   },
+   "ReleaseSceneBundle": {
+    "note": "Lets go of it again.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.GameModeDef": {
+  "area": "Scenes",
+  "summary": "The rules of a kind of scene. `CommonGameModes` has the three known ones.",
+  "sure": "clear",
+  "members": {
+   "DisplayName": {
+    "note": "Its name for players.",
+    "sure": "clear"
+   },
+   "AllowSpawnLocking": {
+    "note": "Whether pocketed items can be spawn-locked, so that taking one out gives a copy. Setting it on for another mode is a tempting mod; not tested.",
+    "sure": "clear"
+   },
+   "PlayerSpawnWithBasicEquipment": {
+    "note": "Whether the player starts with the basic clothes and kit.",
+    "sure": "clear"
+   },
+   "KeepPlayerStateFromHub": {
+    "note": "Whether the player's things come along from the hub.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.CommonGameModes": {
+  "area": "Scenes",
+  "summary": "Quick ways to the three game modes.",
+  "sure": "clear",
+  "use": "bool sandbox = SceneSettings.Current?.GameModeDef == CommonGameModes.Sandbox;",
+  "members": {
+   "Sandbox": {
+    "note": "Free play with everything.",
+    "sure": "clear"
+   },
+   "Facility": {
+    "note": "The facility runs.",
+    "sure": "clear"
+   },
+   "Hub": {
+    "note": "The base.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.CommonSceneDefs": {
+  "area": "Scenes",
+  "summary": "A quick way to the hub's scene.",
+  "sure": "clear",
+  "members": {
+   "Hub": {
+    "note": "The hub. The same as `GameContent.Find<SceneDef>(\"extref://footlong.base/SceneDef_Hub\")`, which is tested.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SceneSettings": {
+  "area": "Scenes",
+  "summary": "An object in each scene that says which scene and game mode it is.",
+  "sure": "clear",
+  "use": "string? mode = SceneSettings.Current?.GameModeDef?.name;",
+  "members": {
+   "Current": {
+    "note": "The one of the current scene; null where there is none. H3Lib uses it when `FLSceneManager` doesn't know the scene yet.",
+    "sure": "tested"
+   },
+   "SceneDef": {
+    "note": "Which scene this is.",
+    "sure": "tested"
+   },
+   "GameModeDef": {
+    "note": "Which game mode is on. Can be set; the scene has mostly started by then, so that may do little.",
+    "sure": "clear"
+   },
+   "_loadScenarioOnStart": {
+    "note": "Whether the scene puts out a saved set of objects when it starts.",
+    "sure": "guess"
+   },
+   "_defaultScenario": {
+    "note": "That set, as a text file.",
+    "sure": "guess"
+   },
+   "LoadDefaultScenario": {
+    "note": "Puts it out.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.LoadingScreen": {
+  "area": "Scenes",
+  "summary": "The picture with a progress bar while a scene loads.",
+  "sure": "clear",
+  "members": {
+   "SetProgressBarFill": {
+    "note": "How full the bar is, 0 to 1.",
+    "sure": "clear"
+   },
+   "SetProgressBarActive": {
+    "note": "Shows or hides the bar.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StartupLoadingScreen": {
+  "area": "Scenes",
+  "summary": "The screens shown while the game starts.",
+  "sure": "clear",
+  "members": {
+   "LoadingSequence": {
+    "note": "Goes through them.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.MainMenuController": {
+  "area": "Scenes",
+  "summary": "The start screen: save slots, delete and quit. It exists only there.",
+  "sure": "tested",
+  "members": {
+   "Update": {
+    "note": "Unity message; hooking it works. A good place for work in the start screen. It stops once a slot is chosen, as the menu is hidden then.",
+    "sure": "tested"
+   },
+   "LoadSlot": {
+    "note": "Chooses a slot.",
+    "sure": "clear"
+   },
+   "DeleteSlot": {
+    "note": "DELETES A SAVE SLOT.",
+    "sure": "clear"
+   },
+   "ConfirmDeleteEverything": {
+    "note": "DELETES ALL SAVES.",
+    "sure": "clear"
+   },
+   "_buttons": {
+    "note": "The slot buttons.",
+    "sure": "tested"
+   },
+   "_versionLabel": {
+    "note": "The text with the game's version. A nice place to add your mod's name.",
+    "sure": "clear"
+   },
+   "ConfirmQuit": {
+    "note": "Quits the game.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SaveSlotButtonNew": {
+  "area": "Scenes",
+  "summary": "The button of one save slot.",
+  "sure": "tested",
+  "members": {
+   "LoadSlot": {
+    "note": "Presses it: shows the start options after a short animation. It doesn't load the hub yet.",
+    "sure": "tested"
+   },
+   "_isNewGame": {
+    "note": "The slot is empty.",
+    "sure": "tested"
+   },
+   "_slot": {
+    "note": "The slot's number.",
+    "sure": "clear"
+   },
+   "ConfirmDelete": {
+    "note": "DELETES A SAVE SLOT.",
+    "sure": "clear"
+   },
+   "_statsLabel": {
+    "note": "The text about that save.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StartupOptions": {
+  "area": "Scenes",
+  "summary": "The panel after choosing a slot: seated or standing, how to move, how hard.",
+  "sure": "tested",
+  "members": {
+   "Continue": {
+    "note": "Presses Continue, which loads the hub. Works from about 3 seconds after the panel appears.",
+    "sure": "tested"
+   },
+   "Update": {
+    "note": "Unity message; hooking it works.",
+    "sure": "tested"
+   },
+   "isNewGame": {
+    "note": "Whether this starts a new game.",
+    "sure": "clear"
+   },
+   "hubScene": {
+    "note": "Where a normal save goes.",
+    "sure": "clear"
+   },
+   "facilityScene": {
+    "note": "Where a new game may start.",
+    "sure": "guess"
+   }
+  }
+ },
+ "SaveSlotSelector": {
+  "area": "Scenes",
+  "summary": "An older slot chooser for the developers.",
+  "sure": "guess"
+ },
+ "Footlong.TempScripts.MainMenuSceneSelect": {
+  "area": "Scenes",
+  "summary": "A developers' button that loads a scene by name.",
+  "sure": "guess"
+ },
+ "Footlong.WarningScreenEnabler": {
+  "area": "Scenes",
+  "summary": "Shows a warning on a vendo's screen while something holds.",
+  "sure": "guess"
+ },
+ "Footlong.HubMenu.SandboxMenuPage": {
+  "area": "Scenes",
+  "summary": "The hub's menu page for choosing a sandbox scene.",
+  "sure": "guess"
+ },
+ "Footlong.HubMenu.SandboxSceneTile": {
+  "area": "Scenes",
+  "summary": "One scene on that page.",
+  "sure": "clear"
+ },
+ "Footlong.HubManager": {
+  "area": "Scenes",
+  "summary": "Sets up the hub by how far the story is: which doors are open and where Sosigs come out.",
+  "sure": "clear",
+  "members": {
+   "workOrdersToCheckForCompletion": {
+    "note": "The story steps it looks at.",
+    "sure": "guess"
+   },
+   "cannedMeatFlag": {
+    "note": "The flag for the canned meat unlock.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HubPlayerStateSaver": {
+  "area": "Saving",
+  "summary": "Saves what the player wears and holds in the hub, and gives it back the next time. If your mod puts items on the player in the hub, they get saved.",
+  "sure": "clear",
+  "members": {
+   "SaveHubPlayerState": {
+    "note": "WRITES THE SAVE: what the player has on now.",
+    "sure": "clear"
+   },
+   "ClearHubPlayerState": {
+    "note": "CHANGES THE SAVE: forgets it, so the player's things are gone next time.",
+    "sure": "clear"
+   },
+   "RestoreHubPlayerState": {
+    "note": "Puts the saved things on the player.",
+    "sure": "clear"
+   },
+   "BeforeSceneExit": {
+    "note": "Saves when the hub is left.",
+    "sure": "guess"
+   },
+   "OnApplicationPause": {
+    "note": "Unity message: saves when the headset is taken off.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.HubPlayerStateSaver/SavedPlayerHubState": {
+  "area": "Saving",
+  "summary": "That state in the save.",
+  "sure": "clear"
+ },
+ "Footlong.AutoStoreLooseItems": {
+  "area": "Saving",
+  "summary": "Puts things left lying around in the hub into storage, and saves them in between. So anything your mod spawns in the hub can end up in the player's storage. Add `DoNotAutoStore` to things that shouldn't.",
+  "sure": "clear",
+  "members": {
+   "Autosave": {
+    "note": "WRITES THE SAVE: the loose items as they are now.",
+    "sure": "clear"
+   },
+   "ClearAutosave": {
+    "note": "CHANGES THE SAVE: empties that list. Probably runs once the items are put away, so an empty list may be normal.",
+    "sure": "clear"
+   },
+   "RestoreAutosave": {
+    "note": "Brings back the items of the last autosave, after a crash or a sudden exit.",
+    "sure": "guess"
+   },
+   "StoreLooseItems": {
+    "note": "Puts them into storage.",
+    "sure": "clear"
+   },
+   "OnApplicationPause": {
+    "note": "Unity message: autosaves when the headset is taken off.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.DoNotAutoStore": {
+  "area": "Saving",
+  "summary": "A mark on an object: don't put it into the hub's storage. Useful on everything a mod spawns in the hub.",
+  "sure": "clear",
+  "use": "DoNotAutoStore.AddTo(GameItems.SpawnInFront(item)!);",
+  "members": {
+   "AddTo": {
+    "note": "Marks an object. Not tested yet.",
+    "sure": "clear"
+   },
+   "DeleteOnGrab": {
+    "note": "The mark goes away when the player takes the object.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.VaultSystem": {
+  "area": "Saving",
+  "summary": "Saves things by name in files: single objects (a gun with everything on it), outfits and whole scenes. The vendo's vault uses it.",
+  "sure": "clear",
+  "use": "foreach (string? name in VaultSystem.GetSavedObjects()!) Log.Info(name!);",
+  "members": {
+   "GetSavedObjects": {
+    "note": "The names of the saved objects.",
+    "sure": "clear"
+   },
+   "GetSavedLoadouts": {
+    "note": "The names of the saved outfits.",
+    "sure": "clear"
+   },
+   "GetSavedScenes": {
+    "note": "The names of the saved scenes.",
+    "sure": "clear"
+   },
+   "GetSavedObject": {
+    "note": "Reads one; spawn it with `ObjectSerialization.RestoreObjects`.",
+    "sure": "clear"
+   },
+   "SaveObject": {
+    "note": "WRITES A FILE of the player's, and probably over one with the same name. Put your mod's name in front.",
+    "sure": "clear"
+   },
+   "SaveScene": {
+    "note": "WRITES A FILE, as above.",
+    "sure": "clear"
+   },
+   "SaveLoadout": {
+    "note": "WRITES A FILE, as above.",
+    "sure": "clear"
+   },
+   "DeleteSavedObject": {
+    "note": "DELETES one of the player's files. There are two more, for outfits and scenes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Serialization.ObjectSerialization": {
+  "area": "Saving",
+  "summary": "Turns objects into data and back: a gun with its magazine, rounds and attachments. Good for copying or moving things without touching the save.",
+  "sure": "clear",
+  "use": "var state = ObjectSerialization.SaveObjectState(gun.gameObject, false);\nObjectSerialization.RestoreObjects(state, position, Quaternion.identity);   // a copy",
+  "members": {
+   "SaveObjectState": {
+    "note": "Reads an object and, unless `rootOnly`, all that is attached to it. Doesn't write a file.",
+    "sure": "clear"
+   },
+   "SaveObjectStates": {
+    "note": "The same for several objects.",
+    "sure": "clear"
+   },
+   "SaveSceneState": {
+    "note": "The same for everything loose in the scene.",
+    "sure": "clear"
+   },
+   "RestoreObjects": {
+    "note": "Makes the objects again at a place. A way to copy a gun; not tested.",
+    "sure": "clear"
+   },
+   "RestoreObjectsAsync": {
+    "note": "The same without a hitch. An `nint` in H3Lib.",
+    "sure": "clear"
+   },
+   "RestoreScene": {
+    "note": "Puts out a saved scene. Whether it clears the scene first isn't known.",
+    "sure": "clear"
+   },
+   "IsSerializing": {
+    "note": "It is busy reading objects.",
+    "sure": "clear"
+   },
+   "IsDeserializing": {
+    "note": "It is busy making objects. Events of new guns and magazines come during it, so you can ignore them.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Serialization.SerializableObjectRoot": {
+  "area": "Saving",
+  "summary": "On every item in the world: says which item it is and what of it gets saved. `GameItems.Of(thing)` reads it for you.",
+  "sure": "tested",
+  "members": {
+   "_itemDef": {
+    "note": "Which item this is. A gun's own `_itemDef` is empty; this one isn't.",
+    "sure": "tested"
+   },
+   "InstanceSeed": {
+    "note": "A number that makes this one different from others of its kind, such as its pattern or wear.",
+    "sure": "guess"
+   },
+   "Components": {
+    "note": "The parts of it that are saved.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Serialization.SerializableObjectRoot/ObjectEntry": {
+  "area": "Saving",
+  "summary": "One saved part, with the name it has in the file.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.CompoundObjectState": {
+  "area": "Saving",
+  "summary": "One or more objects that belong together, as data: a gun with a scope is two.",
+  "sure": "clear",
+  "members": {
+   "Objects": {
+    "note": "The objects.",
+    "sure": "clear"
+   },
+   "Affixments": {
+    "note": "What is fixed to what.",
+    "sure": "clear"
+   },
+   "GridSize": {
+    "note": "The room it takes in storage.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Serialization.CompoundObjectState/ObjectState": {
+  "area": "Saving",
+  "summary": "One object as data: which item, where, and the state of its parts.",
+  "sure": "clear",
+  "members": {
+   "ItemDef": {
+    "note": "Which item, as an id.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Serialization.CompoundObjectState/ComponentState": {
+  "area": "Saving",
+  "summary": "The state of one part, such as the rounds in a magazine.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.CompoundObjectState/SavedTransform": {
+  "area": "Saving",
+  "summary": "A place and a direction.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.CompoundObjectState/SavedAffixment": {
+  "area": "Saving",
+  "summary": "Which objects are fixed together.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.ISavableState": {
+  "area": "Saving",
+  "summary": "What a part of an object needs so that it can be saved.",
+  "sure": "clear",
+  "members": {
+   "SaveState": {
+    "note": "Gives its state as data.",
+    "sure": "clear"
+   },
+   "RestoreState": {
+    "note": "Takes it back.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Serialization.SaveStateContext": {
+  "area": "Saving",
+  "summary": "Finds objects by number while saving or loading, so that parts can point at each other.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.SavedStateBase": {
+  "area": "Saving",
+  "summary": "The base of all saved states of parts.",
+  "sure": "clear",
+  "members": {
+   "Migrate": {
+    "note": "Changes the state of an older game version.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Serialization.SavedSceneState": {
+  "area": "Saving",
+  "summary": "A whole scene as data: which scene and the objects in it.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.SavedPlayerState": {
+  "area": "Saving",
+  "summary": "The player as data: health, clothes, pockets, both hands and status effects.",
+  "sure": "clear",
+  "members": {
+   "GetEquippedItems": {
+    "note": "Goes through all items in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Serialization.SavedPlayerState/SavedHoldingInHand": {
+  "area": "Saving",
+  "summary": "What a hand holds and where it holds it.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.SavedPlayerState/SavedWearableSlot": {
+  "area": "Saving",
+  "summary": "What the player wears in one place.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.SavedPlayerState/SavedPocketState": {
+  "area": "Saving",
+  "summary": "What is in one pocket.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.AddDefaultConverters": {
+  "area": "Saving",
+  "summary": "Teaches the JSON library the game's own types at the start. Plumbing, like the ...Converter classes next to it.",
+  "sure": "clear"
+ },
+ "Footlong.Content.KitDef": {
+  "area": "Saving",
+  "summary": "A ready-made set of clothes and gear, stored as a compressed player state. Challenges use it.",
+  "sure": "clear"
+ },
+ "Footlong.EventTracker": {
+  "area": "Progress",
+  "summary": "Hears about nearly everything the player does: kills, shots, grabs, jumps, reloads. Work orders, lessons and the play stats count with it. The best single place to follow the player, but H3Lib can't listen to its Unity event directly yet.",
+  "sure": "clear",
+  "members": {
+   "Track": {
+    "note": "The game reports something here. The game calls it directly, so a `Hook` on it most likely sees nothing. Calling it yourself COUNTS for work orders and stats, which are saved.",
+    "sure": "clear"
+   },
+   "OnEventTracked": {
+    "note": "The Unity event behind it, with the kind, the object and more data. Its wrapper has no way to add a listener yet; hook `PlayStatsManager.OnEventTracked` instead (see the recipes).",
+    "sure": "clear"
+   },
+   "IsEventValid": {
+    "note": "Whether something that happened fits a work order's conditions.",
+    "sure": "clear"
+   },
+   "globalFilters": {
+    "note": "Conditions that hold for everything.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.EventTracker/EventType": {
+  "area": "Progress",
+  "summary": "Everything the game can report. Good to know what can be counted: some 50 player actions, money changes, and a Sosig joining the fight.",
+  "sure": "clear",
+  "members": {
+   "Kill": {
+    "note": "A Sosig was killed, by the player presumably.",
+    "sure": "clear"
+   },
+   "Shoot": {
+    "note": "A shot. The play stats count it.",
+    "sure": "clear"
+   },
+   "TakeDamage": {
+    "note": "The player was hurt.",
+    "sure": "clear"
+   },
+   "FacilityPlayerExtracted": {
+    "note": "The player got out of a facility.",
+    "sure": "clear"
+   },
+   "CurrencyAdded": {
+    "note": "Money or materials came in.",
+    "sure": "clear"
+   },
+   "SosigEnterCombat": {
+    "note": "A Sosig noticed something to fight.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.EventTracker/ParameterEvent": {
+  "area": "Progress",
+  "summary": "The type of `OnEventTracked`.",
+  "sure": "clear"
+ },
+ "Footlong.EventFilter": {
+  "area": "Progress",
+  "summary": "One condition of a work order: with this gun, in that area, further than so many metres, while crouched.",
+  "sure": "clear",
+  "members": {
+   "preposition": {
+    "note": "How it is compared: with, without, in, more than and so on.",
+    "sure": "clear"
+   },
+   "objectType": {
+    "note": "What it is about, and so which of the other fields count.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.EventFilter/ObjectType": {
+  "area": "Progress",
+  "summary": "What a condition can be about.",
+  "sure": "clear"
+ },
+ "Footlong.EventFilter/Preposition": {
+  "area": "Progress",
+  "summary": "How a condition is compared.",
+  "sure": "clear"
+ },
+ "Footlong.EventFilter/MovementType": {
+  "area": "Progress",
+  "summary": "What the player can be doing in a condition.",
+  "sure": "clear"
+ },
+ "Footlong.ResetEventFilter": {
+  "area": "Progress",
+  "summary": "Something that puts an objective's count back to zero, or fails the work order.",
+  "sure": "clear"
+ },
+ "Footlong.PlayStatsManager": {
+  "area": "Progress",
+  "summary": "Counts the player's statistics for the save: shots, kills, deaths, play time, runs. Reading them is harmless.",
+  "sure": "clear",
+  "use": "PlayStatsSaveData? stats = PlayStatsManager.I?.Stats;\nif (stats != null) Log.Info($\"{stats.ShotsFired} shots, {stats.Deaths} deaths\");",
+  "members": {
+   "Stats": {
+    "note": "The numbers.",
+    "sure": "clear"
+   },
+   "OnEventTracked": {
+    "note": "Gets everything the player does. The game calls it through a Unity event, so a hook installed in `OnLoad` should see it; not tested.",
+    "sure": "clear"
+   },
+   "_gameMode": {
+    "note": "The game mode that is counted for now.",
+    "sure": "clear"
+   },
+   "DoLogging": {
+    "note": "Whether it writes to the log. Fixed to off when the game was built, so changing it does nothing.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PlayStatsSaveData": {
+  "area": "Progress",
+  "summary": "The statistics. Setting one CHANGES THE SAVE.",
+  "sure": "clear",
+  "members": {
+   "PlaytimeSeconds": {
+    "note": "Seconds played in all.",
+    "sure": "clear"
+   },
+   "Kills": {
+    "note": "Kills, by content id; of the Sosig's profile, presumably.",
+    "sure": "clear"
+   },
+   "ShotsFired": {
+    "note": "Shots fired in all.",
+    "sure": "clear"
+   },
+   "Deaths": {
+    "note": "How often the player died.",
+    "sure": "clear"
+   },
+   "DamageTaken": {
+    "note": "All damage taken.",
+    "sure": "clear"
+   },
+   "TotalCurrencyCollected": {
+    "note": "All money and materials ever collected.",
+    "sure": "clear"
+   },
+   "GameModes": {
+    "note": "Play time by game mode.",
+    "sure": "clear"
+   },
+   "FacilityCampaignStats": {
+    "note": "The runs of the campaign.",
+    "sure": "clear"
+   },
+   "FacilityFreePlayStats": {
+    "note": "The runs of free play.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PlayStatsGameMode": {
+  "area": "Progress",
+  "summary": "Play time in one game mode.",
+  "sure": "clear"
+ },
+ "Footlong.PlayStatsFacility": {
+  "area": "Progress",
+  "summary": "Counts of facility runs: started, got out, died, what was brought home.",
+  "sure": "clear",
+  "members": {
+   "ItemsExtractedValue": {
+    "note": "What all things brought home were worth.",
+    "sure": "clear"
+   },
+   "Levels": {
+    "note": "The same by level.",
+    "sure": "clear"
+   },
+   "Biomes": {
+    "note": "Visits by kind of area.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PlayStatsFacilityLevel": {
+  "area": "Progress",
+  "summary": "Counts for one facility level.",
+  "sure": "clear",
+  "members": {
+   "StealthExtractCount": {
+    "note": "Times the player got out without setting off the alarm.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.PlayStatsFacilityBiome": {
+  "area": "Progress",
+  "summary": "Visits to one kind of area.",
+  "sure": "clear"
+ },
+ "ActivityTracker": {
+  "area": "Activities",
+  "summary": "The list of news for the player (unlocks, work orders, medals) and the pop-ups that show them. `GameMessage.Show` is the easy way to show your own.",
+  "sure": "tested",
+  "members": {
+   "ShowToast": {
+    "note": "Shows a pop-up. It needs an activity to mark as seen; `GameMessage.Show` makes a blank one.",
+    "sure": "tested"
+   },
+   "AddActivity": {
+    "note": "WRITES THE SAVE: puts it in the player's list for good. Use `GameMessage.Show`.",
+    "sure": "clear"
+   },
+   "AddTemporaryActivity": {
+    "note": "Probably shows it in the list without saving it.",
+    "sure": "guess"
+   },
+   "ShowWorkOrderReward": {
+    "note": "Shows the reward pop-up with experience, money and items. Whether it also gives them isn't known, so be careful.",
+    "sure": "clear"
+   },
+   "ShowLevelReward": {
+    "note": "The same for a new level.",
+    "sure": "clear"
+   },
+   "ShowingAny": {
+    "note": "A pop-up is open now.",
+    "sure": "clear"
+   },
+   "suppressPopups": {
+    "note": "A timer that holds pop-ups back while it runs.",
+    "sure": "guess"
+   },
+   "OnActivitiesChanged": {
+    "note": "Raised when the list changes.",
+    "sure": "clear"
+   },
+   "Activities": {
+    "note": "The list. An `nint` in H3Lib.",
+    "sure": "clear"
+   },
+   "SetActivitySeen": {
+    "note": "CHANGES THE SAVE: marks one as seen.",
+    "sure": "clear"
+   }
+  }
+ },
+ "ActivityTracker/Reward": {
+  "area": "Activities",
+  "summary": "A reward that waits to be shown.",
+  "sure": "clear"
+ },
+ "ActivityTracker/ToastValue": {
+  "area": "Activities",
+  "summary": "A pop-up that waits to be shown.",
+  "sure": "clear"
+ },
+ "ActivityTracker/SavedActivityLocalization": {
+  "area": "Activities",
+  "summary": "The title and text for one kind of activity.",
+  "sure": "clear"
+ },
+ "ActivityTracker/ActivitySaveData": {
+  "area": "Activities",
+  "summary": "The list as it is saved.",
+  "sure": "clear"
+ },
+ "Footlong.SavedActivity": {
+  "area": "Activities",
+  "summary": "One piece of news: title, text, kind, and whether the player has seen it.",
+  "sure": "clear",
+  "members": {
+   "Type": {
+    "note": "What kind it is.",
+    "sure": "clear"
+   },
+   "OnDismissed": {
+    "note": "Called when the player closes it.",
+    "sure": "clear"
+   },
+   "Payload": {
+    "note": "More data, by name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SavedActivityType": {
+  "area": "Activities",
+  "summary": "The kinds of news there are.",
+  "sure": "clear"
+ },
+ "Toast": {
+  "area": "Activities",
+  "summary": "The pop-up near the player. H3Lib's `GameMessage` uses it.",
+  "sure": "tested",
+  "members": {
+   "ShowToast": {
+    "note": "Fills it in and shows it. Go through `GameMessage.Show`, which waits for its turn.",
+    "sure": "clear"
+   },
+   "DismissToast": {
+    "note": "Closes it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RewardPopup": {
+  "area": "Activities",
+  "summary": "The pop-up with a reward and a grid with the items in it.",
+  "sure": "clear",
+  "members": {
+   "autoHideTime": {
+    "note": "Seconds until it closes by itself.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Notification": {
+  "area": "Activities",
+  "summary": "One line in the list of news.",
+  "sure": "clear"
+ },
+ "ActivityMenu": {
+  "area": "Activities",
+  "summary": "The list of news on a menu.",
+  "sure": "clear"
+ }
+}

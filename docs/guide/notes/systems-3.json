@@ -1,0 +1,2125 @@
+{
+ "Footlong.Content.ContentLoadManager": {
+  "area": "Content",
+  "summary": "Loads everything the game defines (items, Sosigs, scenes) and finds it by id. In a mod use `GameContent.All<T>()` and `GameContent.Find<T>(id)`, which read its list.",
+  "sure": "tested",
+  "use": "foreach (var d in GameContent.All<StatusEffectDef>()) Log.Info($\"{d.RefId.RefId} = {d.DisplayName}\");",
+  "members": {
+   "ReferencableAssetsByExtRef": {
+    "note": "Every piece of content by its id. `GameContent` reads this.",
+    "sure": "tested"
+   },
+   "ReferencableAssetsByType": {
+    "note": "The same by kind. The key is a .NET type, so `GameContent.All<T>()` is easier.",
+    "sure": "clear"
+   },
+   "IsInitialized": {
+    "note": "The content is loaded. Before that everything is empty.",
+    "sure": "clear"
+   },
+   "InitializationComplete": {
+    "note": "Raised once it is loaded.",
+    "sure": "clear"
+   },
+   "Initialize": {
+    "note": "Loads all modules in a folder; `allowedModules` limits which. The game does this once. Whether it would load a mod's own module isn't known.",
+    "sure": "guess"
+   },
+   "GetLoadedModules": {
+    "note": "The names of the loaded content modules. \"footlong.base\" is the game's own.",
+    "sure": "clear"
+   },
+   "ModulesByName": {
+    "note": "Those modules with their files.",
+    "sure": "clear"
+   },
+   "GetInternalAsset": {
+    "note": "Loads a model, picture or sound that content points at. Generic, so H3Lib doesn't have it; let the game load things, such as by spawning the item.",
+    "sure": "clear"
+   },
+   "GetAssetsOfType": {
+    "note": "All content of a kind. Generic, so H3Lib doesn't have it; use `GameContent.All<T>()`.",
+    "sure": "clear"
+   },
+   "DereferenceExternalAsset": {
+    "note": "Content by id. Generic; use `GameContent.Find<T>(id)`.",
+    "sure": "clear"
+   },
+   "ExtRefRemaps": {
+    "note": "Old ids and what they are called now, so old saves still work.",
+    "sure": "guess"
+   },
+   "LoadSceneBundleAsync": {
+    "note": "Loads a scene's file.",
+    "sure": "clear"
+   },
+   "ReleaseInternalAsset": {
+    "note": "Says that a loaded thing isn't needed any more. The game counts; one too many can make things vanish.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ContentLoadManager/ModuleData": {
+  "area": "Content",
+  "summary": "A content module: its name, files and what is in them.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ContentLoadManager/BundleLoadData": {
+  "area": "Content",
+  "summary": "One asset bundle and how many things use it.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ContentLoadManager/AssetLoadData": {
+  "area": "Content",
+  "summary": "One loadable thing, such as a model, and how many use it.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ContentLoadManager/SystemState": {
+  "area": "Content",
+  "summary": "How far loading is.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ReferencableAsset": {
+  "area": "Content",
+  "summary": "The base of everything the game defines with an id: `ItemDef`, `SceneDef`, `SosigProfile`, ... Fields you change stay changed until the game closes, for everyone who uses that thing.",
+  "sure": "tested",
+  "members": {
+   "RefId": {
+    "note": "Its id, such as extref://footlong.base/SceneDef_Hub. The id stays the same between game starts, so use it in your settings.",
+    "sure": "tested"
+   }
+  }
+ },
+ "Footlong.Content.ExternalReference": {
+  "area": "Content",
+  "summary": "How the game points at content without loading it: an id. H3Lib shows the kind with a type as `GameRef<T>`.",
+  "sure": "tested",
+  "use": "ItemDef? chip = GameRef<ItemDef>.To(\"extref://footlong.base/Module_CHIP\").Asset;",
+  "members": {
+   "RefId": {
+    "note": "The id.",
+    "sure": "tested"
+   },
+   "GetAsset": {
+    "note": "What it points at.",
+    "sure": "tested"
+   },
+   "Create": {
+    "note": "Makes one from an id. `GameRef<T>.To(id)` does it for you.",
+    "sure": "tested"
+   },
+   "IsEmpty": {
+    "note": "It points at nothing.",
+    "sure": "tested"
+   },
+   "TryGetAsset": {
+    "note": "The same as `GetAsset`, saying whether it was found.",
+    "sure": "clear"
+   },
+   "ModuleName": {
+    "note": "The part of the id before the last slash, such as footlong.base.",
+    "sure": "clear"
+   },
+   "ObjectPath": {
+    "note": "The part after it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ReferenceUtils": {
+  "area": "Content",
+  "summary": "Takes ids apart.",
+  "sure": "clear",
+  "members": {
+   "TryParseRef": {
+    "note": "The module and name in an id.",
+    "sure": "clear"
+   },
+   "UriScheme": {
+    "note": "The start of an id, extref presumably.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.InternalReference": {
+  "area": "Content",
+  "summary": "Points at a model, picture or sound inside the game's files, by a code.",
+  "sure": "clear",
+  "members": {
+   "GetHandle": {
+    "note": "Loads it and gives something that keeps it loaded. An `nint` in H3Lib.",
+    "sure": "clear"
+   },
+   "GetHandleAsync": {
+    "note": "The same without a hitch.",
+    "sure": "clear"
+   },
+   "AssetGuid": {
+    "note": "The code.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.IObjectHandle": {
+  "area": "Content",
+  "summary": "Keeps a loaded thing loaded until it is let go.",
+  "sure": "clear",
+  "members": {
+   "Release": {
+    "note": "Lets go of it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ObjectHandle`1": {
+  "area": "Content",
+  "summary": "The same with the thing itself in `Object`. If nobody keeps the handle, the thing can be unloaded, so a model or picture you took from one may vanish.",
+  "sure": "clear",
+  "members": {
+   "Object": {
+    "note": "The loaded thing.",
+    "sure": "clear"
+   },
+   "Release": {
+    "note": "Lets go of it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.IContentLoadRequest": {
+  "area": "Content",
+  "summary": "Something that is being loaded.",
+  "sure": "clear",
+  "members": {
+   "Completed": {
+    "note": "It is ready.",
+    "sure": "clear"
+   },
+   "WaitForCompletionSynchronously": {
+    "note": "Waits for it; the game stands still meanwhile.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.IContentLoadRequest`1": {
+  "area": "Content",
+  "summary": "The same with the result.",
+  "sure": "clear"
+ },
+ "Footlong.Content.PackedFile": {
+  "area": "Content",
+  "summary": "Reads the game's packed content files.",
+  "sure": "clear",
+  "members": {
+   "GetFileEntries": {
+    "note": "What is in one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.PackedFileEntry": {
+  "area": "Content",
+  "summary": "One file in a packed file: name, kind, place and size.",
+  "sure": "clear",
+  "members": {
+   "GetStream": {
+    "note": "Reads it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.PackedFileManifest": {
+  "area": "Content",
+  "summary": "What a content module holds and which bundle each thing is in.",
+  "sure": "clear"
+ },
+ "Footlong.Content.SerializableType`1": {
+  "area": "Content",
+  "summary": "A kind of class chosen in the editor, such as which status effect a capsule gives.",
+  "sure": "clear"
+ },
+ "Footlong.Content.Utils": {
+  "area": "Content",
+  "summary": "Turns lists of ids into lists of things and back.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AsyncExtensions": {
+  "area": "Content",
+  "summary": "Waiting for something that loads.",
+  "sure": "clear"
+ },
+ "Footlong.SpawnedFromReference": {
+  "area": "Content",
+  "summary": "On a spawned object: keeps its files loaded while it exists. Don't take it off, and don't destroy it before the object.",
+  "sure": "clear",
+  "members": {
+   "TransferOwnership": {
+    "note": "Lets another object keep the files.",
+    "sure": "clear"
+   },
+   "Handle": {
+    "note": "What it keeps loaded.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemDb": {
+  "area": "Content",
+  "summary": "All items of the game and which belong together: rounds of a calibre, magazines for a gun, attachments for a rail.",
+  "sure": "tested",
+  "use": "var guns = GameItems.With<ItemFirearmDef>();",
+  "members": {
+   "AllItems": {
+    "note": "Every item, 944 in game 20261210B. `GameItems.All` is the same without empty places.",
+    "sure": "tested"
+   },
+   "GetRoundTypeRounds": {
+    "note": "All rounds of a calibre. A read-only collection, so an `nint` in H3Lib; `RoundTypeData` can be used instead.",
+    "sure": "clear"
+   },
+   "GetContainerTypeFirearms": {
+    "note": "All guns that take a kind of magazine.",
+    "sure": "clear"
+   },
+   "GetRoundContainerTypeContainers": {
+    "note": "All magazines of a kind, so the ones that fit a gun.",
+    "sure": "clear"
+   },
+   "GetMountTypeAttachments": {
+    "note": "All attachments for a kind of mount.",
+    "sure": "clear"
+   },
+   "RoundTypeData": {
+    "note": "For each calibre its rounds, magazines and guns.",
+    "sure": "clear"
+   },
+   "RoundContainerTypeData": {
+    "note": "For each kind of magazine its magazines and guns.",
+    "sure": "clear"
+   },
+   "MountTypeData": {
+    "note": "For each kind of mount what fits.",
+    "sure": "clear"
+   },
+   "ItemData": {
+    "note": "More about each item.",
+    "sure": "clear"
+   },
+   "GetItemSpawnerFolderChildItems": {
+    "note": "What is in a folder of the item spawner.",
+    "sure": "clear"
+   },
+   "RegenerateDb": {
+    "note": "Goes through all items again. Might be needed after adding one; not tried.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.ItemDb/CachedRoundTypeData": {
+  "area": "Content",
+  "summary": "What belongs to a calibre.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemDb/CachedRoundContainerTypeData": {
+  "area": "Content",
+  "summary": "What belongs to a kind of magazine.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemDb/CachedMountTypeData": {
+  "area": "Content",
+  "summary": "What belongs to a kind of mount.",
+  "sure": "clear"
+ },
+ "Footlong.RoundModelCache": {
+  "area": "Content",
+  "summary": "Keeps the models of rounds, so that magazines can show them cheaply.",
+  "sure": "clear",
+  "members": {
+   "ReleaseAllCached": {
+    "note": "Forgets them; happens when a scene loads.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ItemConfigSpawner": {
+  "area": "Content",
+  "summary": "Spawns a gun that is ready: with magazine, rounds in it and one in the chamber.",
+  "sure": "clear",
+  "use": "var made = ItemConfigSpawner.Spawn(config, position, Quaternion.identity);   // config from an ItemConfigDef",
+  "members": {
+   "Spawn": {
+    "note": "Spawns such a set at a place. The easiest way to a loaded gun by the look of it; not tested.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemConfig": {
+  "area": "Content",
+  "summary": "Which gun, which magazine, which rounds, and safety, hammer and fire mode.",
+  "sure": "clear",
+  "members": {
+   "item": {
+    "note": "The gun.",
+    "sure": "clear"
+   },
+   "loadedMagItem": {
+    "note": "The magazine in it.",
+    "sure": "clear"
+   },
+   "loadedMagRoundItem": {
+    "note": "The rounds in that magazine.",
+    "sure": "clear"
+   },
+   "chamberRoundItem": {
+    "note": "The round in the chamber.",
+    "sure": "clear"
+   },
+   "firingMode": {
+    "note": "The fire mode it starts in.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemConfigDef": {
+  "area": "Content",
+  "summary": "Such a set with an id. `GameContent.All<ItemConfigDef>()` lists the game's own.",
+  "sure": "clear",
+  "members": {
+   "Item": {
+    "note": "The set.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Items": {
+  "area": "Content",
+  "summary": "Spawns items and clears them away. `GameItems.Spawn` and `SpawnInFront` are the easy way.",
+  "sure": "tested",
+  "members": {
+   "SpawnItem": {
+    "note": "Spawns an item at a place.",
+    "sure": "tested"
+   },
+   "SpawnItemAsync": {
+    "note": "The same without the hitch the first time. An `nint` in H3Lib.",
+    "sure": "clear"
+   },
+   "_spawnedObjects": {
+    "note": "Everything that was spawned and is still there.",
+    "sure": "clear"
+   },
+   "ClearUnequippedItems": {
+    "note": "Removes all items the player doesn't carry. In the hub that may include things the player wanted to keep.",
+    "sure": "clear"
+   },
+   "ClearUnequippedEmptyRoundContainers": {
+    "note": "Removes empty magazines on the ground. Good against clutter.",
+    "sure": "clear"
+   },
+   "ClearUnequippedRoundContainers": {
+    "note": "Removes all magazines the player doesn't carry.",
+    "sure": "clear"
+   },
+   "ClearUnequippedWeaponry": {
+    "note": "Removes all weapons the player doesn't carry.",
+    "sure": "clear"
+   },
+   "DespawnAllItems": {
+    "note": "Removes all items, maybe also what the player carries. In the hub that could end up in the save.",
+    "sure": "guess"
+   },
+   "ClearItemsFiltered": {
+    "note": "Removes the ones a function picks. It takes one of the game's delegates.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SpawnedItem": {
+  "area": "Content",
+  "summary": "A spawned object and which item it is.",
+  "sure": "clear"
+ },
+ "Footlong.SimpleItemSpawner": {
+  "area": "Content",
+  "summary": "A place that puts out an item, and a new one when it is taken away.",
+  "sure": "clear",
+  "members": {
+   "item": {
+    "note": "Which item. Changing it changes what comes next.",
+    "sure": "clear"
+   },
+   "respawn": {
+    "note": "Whether a new one comes.",
+    "sure": "clear"
+   },
+   "SpawnItem": {
+    "note": "Puts one out now.",
+    "sure": "clear"
+   },
+   "maxSpawns": {
+    "note": "How many at most.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SpawnObjectOnStart": {
+  "area": "Content",
+  "summary": "Puts out one item when the scene starts.",
+  "sure": "clear"
+ },
+ "Footlong.GiveDefaultCosmetics": {
+  "area": "Content",
+  "summary": "Gives a new player their first clothes, once.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootTable": {
+  "area": "Loot",
+  "summary": "A list of loot to pick one from, by weight.",
+  "sure": "clear",
+  "use": "var items = table.GetLoot(1234);   // what that number gives; nothing is spawned",
+  "members": {
+   "GetLoot": {
+    "note": "Rolls it with a number and gives the items, without spawning them. The same number gives the same loot.",
+    "sure": "clear"
+   },
+   "loot": {
+    "note": "What can come out, with weights.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootGroup": {
+  "area": "Loot",
+  "summary": "A list of loot where each entry has its own chance and count.",
+  "sure": "clear",
+  "members": {
+   "GetLoot": {
+    "note": "Rolls it with a number.",
+    "sure": "clear"
+   },
+   "loot": {
+    "note": "The entries.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootPatternDef": {
+  "area": "Loot",
+  "summary": "A set that belongs together, such as a gun with magazines and rounds.",
+  "sure": "clear",
+  "members": {
+   "GetLoot": {
+    "note": "Rolls it with a number.",
+    "sure": "clear"
+   },
+   "_numMags": {
+    "note": "How many magazines come with it.",
+    "sure": "clear"
+   },
+   "_minItemLevel": {
+    "note": "The lowest item level.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootItemFilter": {
+  "area": "Loot",
+  "summary": "Loot out of all items that pass a filter.",
+  "sure": "clear",
+  "members": {
+   "GetLoot": {
+    "note": "Rolls it with a number.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootMoney": {
+  "area": "Loot",
+  "summary": "Coins as loot, up to an amount.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootItem": {
+  "area": "Loot",
+  "summary": "One rolled item, and the rounds to fill it with.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootGenerationContext": {
+  "area": "Loot",
+  "summary": "What is known while loot is rolled: the random numbers, the budget and what came out so far.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootUtils": {
+  "area": "Loot",
+  "summary": "Picks from lists by weight.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootContainerTypeDef": {
+  "area": "Loot",
+  "summary": "A kind of loot container.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FacilityLootTableDef": {
+  "area": "Loot",
+  "summary": "What lies around in a facility and how much. Change it before the level is made.",
+  "sure": "clear",
+  "members": {
+   "LootDensity": {
+    "note": "How much there is.",
+    "sure": "clear"
+   },
+   "TotalBudget": {
+    "note": "What all of it may be worth.",
+    "sure": "clear"
+   },
+   "Entries": {
+    "note": "The kinds of loot.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProcGen.LootBudget": {
+  "area": "Loot",
+  "summary": "How much loot value is still to be placed.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemFilterDef": {
+  "area": "Loot",
+  "summary": "A saved search over all items.",
+  "sure": "clear",
+  "members": {
+   "GetFilteredItems": {
+    "note": "The items it finds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemFilter": {
+  "area": "Loot",
+  "summary": "One condition of such a search. The ...Filter classes next to it are for guns, melee weapons, clothes and so on.",
+  "sure": "clear",
+  "members": {
+   "Filter": {
+    "note": "Whether an item passes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemFamilyTypeDef": {
+  "area": "Content",
+  "summary": "A family of items, such as all kinds of one gun.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemSpawnerDef": {
+  "area": "Content",
+  "summary": "How an item appears in the item spawner: name, picture, folder. An item without it isn't in the spawner.",
+  "sure": "tested",
+  "members": {
+   "ItemName": {
+    "note": "The name for players. `GameItems.NameOf(item)` reads it.",
+    "sure": "tested"
+   },
+   "IsHidden": {
+    "note": "It is left out of the spawner. A place to look for unfinished items.",
+    "sure": "clear"
+   },
+   "Description": {
+    "note": "The text for players.",
+    "sure": "clear"
+   },
+   "Type": {
+    "note": "What kind of item it is.",
+    "sure": "clear"
+   },
+   "RelatedItems": {
+    "note": "Items shown with it, such as its magazines.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemSpawnerFolder": {
+  "area": "Content",
+  "summary": "A folder of the item spawner.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemMoneyDef": {
+  "area": "Economy",
+  "summary": "Makes an item money. `Denomination` is what it is worth.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemSellableDef": {
+  "area": "Economy",
+  "summary": "What an item costs in a shop.",
+  "sure": "clear",
+  "members": {
+   "Price": {
+    "note": "The price. Changing it changes every such item until the game closes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemVendableDef": {
+  "area": "Economy",
+  "summary": "The materials an item is worth when you make or recycle it at a vendo.",
+  "sure": "clear",
+  "members": {
+   "Currencies": {
+    "note": "All of them together.",
+    "sure": "clear"
+   },
+   "Meat": {
+    "note": "How much meat.",
+    "sure": "clear"
+   },
+   "Metal": {
+    "note": "How much metal.",
+    "sure": "clear"
+   },
+   "Mustard": {
+    "note": "How much mustard.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemWorkOrderMetadataDef": {
+  "area": "Work orders",
+  "summary": "What an item counts as in work orders.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemPowerupDef": {
+  "area": "Content",
+  "summary": "Makes an item a power-up, with its group.",
+  "sure": "clear"
+ },
+ "Footlong.Content.StatusEffectDef": {
+  "area": "Content",
+  "summary": "A status effect, such as healing or slow motion: its name and picture. What it does is in a class such as `SlowmoStatusEffect`. `CommonStatusEffects` has the well-known ones.",
+  "sure": "clear",
+  "members": {
+   "DisplayName": {
+    "note": "Its name.",
+    "sure": "clear"
+   },
+   "IsNegative": {
+    "note": "It is a bad one.",
+    "sure": "clear"
+   },
+   "UsesUnscaledTime": {
+    "note": "It runs in real time, also in slow motion.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.CommonStatusEffects": {
+  "area": "Content",
+  "summary": "Quick ways to the well-known status effects. How to give one to the player is in the recipes.",
+  "sure": "clear",
+  "members": {
+   "InfiniteAmmo": {
+    "note": "Guns don't run out.",
+    "sure": "clear"
+   },
+   "Slowmo": {
+    "note": "Slow motion.",
+    "sure": "clear"
+   },
+   "Ghost": {
+    "note": "Sosigs don't notice you, by the name.",
+    "sure": "clear"
+   },
+   "QuadDamage": {
+    "note": "Four times the damage.",
+    "sure": "clear"
+   },
+   "DamageResistance": {
+    "note": "Less damage.",
+    "sure": "clear"
+   },
+   "Healing": {
+    "note": "Health comes back.",
+    "sure": "clear"
+   },
+   "LowGravity": {
+    "note": "Low gravity.",
+    "sure": "clear"
+   },
+   "MuscleMeat": {
+    "note": "Strength.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.CommonDamageSources": {
+  "area": "Content",
+  "summary": "Quick ways to two kinds of damage: bleeding and unknown.",
+  "sure": "clear"
+ },
+ "Footlong.Content.DamageSourceDef": {
+  "area": "Content",
+  "summary": "Where damage comes from.",
+  "sure": "clear"
+ },
+ "Footlong.Content.PlayerArmorDef": {
+  "area": "Content",
+  "summary": "How well armour protects: what it stops, and what is left once it is pierced.",
+  "sure": "clear",
+  "members": {
+   "DamagePenetrationThreshold": {
+    "note": "Damage below it is stopped.",
+    "sure": "clear"
+   },
+   "MinimumDamagePassthrough": {
+    "note": "What always gets through.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SurfaceMaterialDef": {
+  "area": "Content",
+  "summary": "What a surface is made of: how it sounds, how hard it is for bullets, whether it can be cut.",
+  "sure": "clear",
+  "members": {
+   "BallisticMaterial": {
+    "note": "How it stops bullets.",
+    "sure": "clear"
+   },
+   "Cuttable": {
+    "note": "Blades go through.",
+    "sure": "clear"
+   },
+   "Ferromagnetism": {
+    "note": "How well it sticks to magnets.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.HeldObjectMassDef": {
+  "area": "Content",
+  "summary": "How heavy something feels in the hand.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AreaDef": {
+  "area": "Content",
+  "summary": "A named place, for work orders.",
+  "sure": "clear",
+  "members": {
+   "IsOrIsChildOf": {
+    "note": "Whether it is that area or inside it.",
+    "sure": "clear"
+   },
+   "DisplayName": {
+    "note": "Its name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.MapIconDef": {
+  "area": "Content",
+  "summary": "A picture on the map.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FogDef": {
+  "area": "Content",
+  "summary": "Colour and thickness of fog. `FogVolume` uses it.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AmbientParticlesDef": {
+  "area": "Content",
+  "summary": "Dust or snow in the air.",
+  "sure": "clear"
+ },
+ "Footlong.Content.VisualEffectDef": {
+  "area": "Content",
+  "summary": "An effect with an id, such as a flash. `GameContent.All<VisualEffectDef>()` lists them.",
+  "sure": "clear",
+  "use": "effect.BeginLoadingPrefab();\neffect.Instantiate(position, Quaternion.identity);   // once it has loaded",
+  "members": {
+   "Instantiate": {
+    "note": "Shows the effect at a place. It probably must be loaded first.",
+    "sure": "clear"
+   },
+   "BeginLoadingPrefab": {
+    "note": "Loads it. Counted, so each needs its `ReleasePrefab`.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ProjectileImpactEffectDef": {
+  "area": "Content",
+  "summary": "What a bullet hit looks like on a material, in six sizes, straight and grazing.",
+  "sure": "clear"
+ },
+ "Footlong.Content.MuzzleVFXProfile": {
+  "area": "Content",
+  "summary": "What a muzzle flash looks like: flash, smoke and light.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FacilityWeatherDef": {
+  "area": "Content",
+  "summary": "A kind of weather in a facility and its score bonus.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FacilityWeatherTableDef": {
+  "area": "Content",
+  "summary": "How likely each weather is.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ChipPattern": {
+  "area": "Content",
+  "summary": "Which chips make which vendo apps.",
+  "sure": "clear"
+ },
+ "Footlong.Content.SecLockDef": {
+  "area": "Content",
+  "summary": "A lock and which card opens it.",
+  "sure": "clear"
+ },
+ "Footlong.Content.SecID": {
+  "area": "Content",
+  "summary": "The level or special name of a card or lock.",
+  "sure": "clear",
+  "members": {
+   "CanUnlock": {
+    "note": "Whether this card opens that lock.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ScopeReticle": {
+  "area": "Content",
+  "summary": "A scope's crosshair.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ReflexSightReticle": {
+  "area": "Content",
+  "summary": "A red dot sight's dot.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FlagtachmentFlag": {
+  "area": "Content",
+  "summary": "A flag to put on a gun.",
+  "sure": "clear"
+ },
+ "Footlong.Content.SosigHandAnim": {
+  "area": "Content",
+  "summary": "How a Sosig swings, thrusts and so on.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ShaderPrewarmDef": {
+  "area": "Content",
+  "summary": "Shaders to prepare at the start, so the game doesn't stutter later.",
+  "sure": "clear"
+ },
+ "Footlong.Content.IntMinMax": {
+  "area": "Content",
+  "summary": "Two whole numbers, from and to.",
+  "sure": "clear"
+ },
+ "Footlong.ScanManager": {
+  "area": "Scanning",
+  "summary": "What the player has scanned for the WIENRPEDIA. In the save.",
+  "sure": "clear",
+  "use": "ScanManager.I!.ListenOnNewScanned(thing => GameMessage.Show(\"Scanned\", thing!.DisplayName));",
+  "members": {
+   "HasBeenScanned": {
+    "note": "Whether something was scanned.",
+    "sure": "clear"
+   },
+   "Scanned": {
+    "note": "CHANGES THE SAVE: counts it as scanned.",
+    "sure": "clear"
+   },
+   "ClearAllScanned": {
+    "note": "CHANGES THE SAVE: forgets everything.",
+    "sure": "clear"
+   },
+   "onNewScanned": {
+    "note": "Raised when something is scanned for the first time.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ScanManager/ScanSaveData": {
+  "area": "Scanning",
+  "summary": "What was scanned, as it is saved.",
+  "sure": "clear"
+ },
+ "Footlong.WikiManager": {
+  "area": "Scanning",
+  "summary": "Opens the pages of the WIENRPEDIA when their things are scanned.",
+  "sure": "clear",
+  "members": {
+   "onUnlockedPage": {
+    "note": "Raised when a page opens.",
+    "sure": "clear"
+   },
+   "onFullyScannedPage": {
+    "note": "Raised when a page is complete.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ScannableExtensions": {
+  "area": "Scanning",
+  "summary": "How much of something was scanned.",
+  "sure": "clear",
+  "members": {
+   "GetScanProgress": {
+    "note": "How many of how many.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ScannableDef": {
+  "area": "Scanning",
+  "summary": "Something that can be scanned.",
+  "sure": "clear",
+  "members": {
+   "ScanDuration": {
+    "note": "Seconds it takes.",
+    "sure": "clear"
+   },
+   "DisplayName": {
+    "note": "Its name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ScannableSetDef": {
+  "area": "Scanning",
+  "summary": "Several of them together.",
+  "sure": "clear"
+ },
+ "Audio": {
+  "area": "Audio",
+  "summary": "Plays the game's own sounds through FMOD, muffled by walls and following the player's volume settings. For your own sound files use H3Lib's `GameSound`.",
+  "sure": "clear",
+  "use": "Audio.I!.PlaySound(boxes[0].tearSound, position);   // any EventReference the game has",
+  "members": {
+   "PlaySound": {
+    "note": "Plays a sound at a place or on an object. The sound is an `EventReference`; take one from a field of the game's, such as `Toast.winSFX`. Gives the playing sound as an `nint`.",
+    "sure": "clear"
+   },
+   "PauseAllSounds": {
+    "note": "Stops all sound for now.",
+    "sure": "clear"
+   },
+   "ResumeAllSounds": {
+    "note": "Goes on.",
+    "sure": "clear"
+   },
+   "GetOcclusionFromPlayer": {
+    "note": "How much walls muffle a sound from there.",
+    "sure": "clear"
+   },
+   "LoadBank": {
+    "note": "Loads one of the game's sound packs.",
+    "sure": "clear"
+   },
+   "_vcaMusic": {
+    "note": "The volume of the music. There is one for speech and one for effects too.",
+    "sure": "clear"
+   },
+   "_busMaster": {
+    "note": "The volume of everything.",
+    "sure": "clear"
+   },
+   "ApplyAudioSettings": {
+    "note": "Sets the volumes from the settings.",
+    "sure": "clear"
+   },
+   "ActiveEventCount": {
+    "note": "How many sounds play now.",
+    "sure": "clear"
+   },
+   "_soundsLookup": {
+    "note": "The sounds that play now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Audio/PlayingSound": {
+  "area": "Audio",
+  "summary": "A sound that plays. Make one of what `PlaySound` gives: `Audio_PlayingSound.From(ptr)`.",
+  "sure": "clear",
+  "members": {
+   "Stop": {
+    "note": "Stops it.",
+    "sure": "clear"
+   },
+   "SetPaused": {
+    "note": "Holds it.",
+    "sure": "clear"
+   },
+   "SetParameterByName": {
+    "note": "Changes it in a way its maker planned, such as an intensity.",
+    "sure": "clear"
+   },
+   "GetDuration": {
+    "note": "How long it is.",
+    "sure": "clear"
+   },
+   "Stopped": {
+    "note": "Raised when it ends.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Audio/LoadedBankData": {
+  "area": "Audio",
+  "summary": "A loaded sound pack.",
+  "sure": "clear"
+ },
+ "Audio/OcclusionCurves": {
+  "area": "Audio",
+  "summary": "How much walls muffle at which distance.",
+  "sure": "clear"
+ },
+ "IPlayingSound": {
+  "area": "Audio",
+  "summary": "What a playing sound offers.",
+  "sure": "clear"
+ },
+ "SoundState": {
+  "area": "Audio",
+  "summary": "Waiting, playing, held or done.",
+  "sure": "clear"
+ },
+ "AudioOcclusionGroup": {
+  "area": "Audio",
+  "summary": "How strongly walls muffle a sound.",
+  "sure": "clear"
+ },
+ "Footlong.SoundParams": {
+  "area": "Audio",
+  "summary": "How to play a sound: where, on what, with which delay.",
+  "sure": "clear",
+  "members": {
+   "SkipDistanceDelay": {
+    "note": "Heard at once. Without it, far sounds come later, as in reality.",
+    "sure": "clear"
+   },
+   "ContinuePlayingWhilePaused": {
+    "note": "Goes on while the game is paused.",
+    "sure": "clear"
+   },
+   "NoReverb": {
+    "note": "Without echo.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SoundParamsGunshot": {
+  "area": "Audio",
+  "summary": "The same for shots.",
+  "sure": "clear"
+ },
+ "Footlong.SoundParamsObjectImpact": {
+  "area": "Audio",
+  "summary": "The same for things that fall or bump.",
+  "sure": "clear"
+ },
+ "Footlong.SoundParamsProjectileImpact": {
+  "area": "Audio",
+  "summary": "The same for bullet hits.",
+  "sure": "clear"
+ },
+ "Footlong.SoundPlayer": {
+  "area": "Audio",
+  "summary": "Plays one sound from an object.",
+  "sure": "clear",
+  "members": {
+   "Play": {
+    "note": "Plays it.",
+    "sure": "clear"
+   },
+   "Stop": {
+    "note": "Stops it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SoundZone": {
+  "area": "Audio",
+  "summary": "A part of the scene with its own echo and background sound.",
+  "sure": "clear",
+  "members": {
+   "ReverbClass": {
+    "note": "The echo.",
+    "sure": "clear"
+   },
+   "AmbianceClass": {
+    "note": "The background sound.",
+    "sure": "clear"
+   },
+   "TailClass": {
+    "note": "How shots ring out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SoundZoneController": {
+  "area": "Audio",
+  "summary": "Knows which sound zone each place is in.",
+  "sure": "clear",
+  "members": {
+   "TryGetSoundZone": {
+    "note": "The zone of a place.",
+    "sure": "clear"
+   },
+   "GetTailClass": {
+    "note": "How shots ring out there; also a way to ask \"indoors or outdoors\".",
+    "sure": "clear"
+   },
+   "CurrentPlayerSoundZone": {
+    "note": "The player's zone.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AudioTailClass": {
+  "area": "Audio",
+  "summary": "How shots ring out: rooms of several sizes, warehouse, outside.",
+  "sure": "clear"
+ },
+ "Footlong.AudioReverbClass": {
+  "area": "Audio",
+  "summary": "Kinds of echo.",
+  "sure": "clear"
+ },
+ "Footlong.AudioAmbianceClass": {
+  "area": "Audio",
+  "summary": "Kinds of background sound.",
+  "sure": "clear"
+ },
+ "Footlong.MusicController": {
+  "area": "Audio",
+  "summary": "Plays music that gets stronger with the action.",
+  "sure": "clear",
+  "members": {
+   "SetMusic": {
+    "note": "Another piece of the game's music.",
+    "sure": "clear"
+   },
+   "AddEnvelope": {
+    "note": "Makes it stronger for a while.",
+    "sure": "clear"
+   },
+   "Play": {
+    "note": "Starts it.",
+    "sure": "clear"
+   },
+   "SetGlobalSustainIntensity": {
+    "note": "How strong it stays.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MusicController/Envelope": {
+  "area": "Audio",
+  "summary": "One such rise and fall.",
+  "sure": "clear"
+ },
+ "Footlong.MusicIntensityController": {
+  "area": "Audio",
+  "summary": "Nearly the same as `MusicController`; one of them is probably older.",
+  "sure": "guess"
+ },
+ "Footlong.HubMusicController": {
+  "area": "Audio",
+  "summary": "The hub's music.",
+  "sure": "clear"
+ },
+ "Footlong.ObjectImpacts": {
+  "area": "Audio",
+  "summary": "Plays the sounds of things that bump, once per bump.",
+  "sure": "clear",
+  "members": {
+   "IgnoreImpactsFromCollider": {
+    "note": "No bump sounds from something for a number of seconds. Useful when you place objects.",
+    "sure": "clear"
+   },
+   "QueueObjectImpactSound": {
+    "note": "Asks for a bump sound.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleObjectImpactController": {
+  "area": "Audio",
+  "summary": "On an object: plays a sound when it bumps, and lets Sosigs hear it.",
+  "sure": "clear",
+  "members": {
+   "ObjectImpacted": {
+    "note": "Raised on a bump, with how hard.",
+    "sure": "clear"
+   },
+   "OnCollisionEnter": {
+    "note": "Unity message: something touched it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IAudioImpactController": {
+  "area": "Audio",
+  "summary": "What such an object offers.",
+  "sure": "clear"
+ },
+ "Footlong.ObjectImpactEventArgs": {
+  "area": "Audio",
+  "summary": "A bump: what, where and how hard.",
+  "sure": "clear"
+ },
+ "Footlong.FMODCallbackHandler": {
+  "area": "Audio",
+  "summary": "Sets FMOD up at the start.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FmodBankDef": {
+  "area": "Audio",
+  "summary": "One of the game's sound packs.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AudioProfile": {
+  "area": "Audio",
+  "summary": "The base of the sound sets. There is a class for each kind of part (AudioProfileGunShot, AudioProfileMagazine, ...), with a sound for each thing it does.",
+  "sure": "clear",
+  "members": {
+   "LoadSampleData": {
+    "note": "Loads the sounds beforehand.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.AudioProfileGunShot": {
+  "area": "Audio",
+  "summary": "A gun's shot, with and without suppressor. A way to give a gun another one's sound: exchange the profile. Not tested.",
+  "sure": "clear",
+  "members": {
+   "Shots": {
+    "note": "The shot.",
+    "sure": "clear"
+   },
+   "ShotsSuppressed": {
+    "note": "The shot with a suppressor.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.AudioProfileObject": {
+  "area": "Audio",
+  "summary": "The sounds of an object when it bumps, rattles or is put away.",
+  "sure": "clear",
+  "members": {
+   "ImpactEvents": {
+    "note": "Which sound at which speed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.AudioProfileObject/ImpactEvent": {
+  "area": "Audio",
+  "summary": "One bump sound and when it plays.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AudioProfileMagazine": {
+  "area": "Audio",
+  "summary": "A magazine's sounds.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AudioProfileGunReceiver": {
+  "area": "Audio",
+  "summary": "Sounds of a gun's receiver.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AudioProfileGunTrigger": {
+  "area": "Audio",
+  "summary": "Sounds of a trigger.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AudioProfileGunHammer": {
+  "area": "Audio",
+  "summary": "Sounds of a hammer.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AudioProfileGunSelector": {
+  "area": "Audio",
+  "summary": "Sounds of the switch for the fire mode.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AudioProfileHandGrenade": {
+  "area": "Audio",
+  "summary": "A grenade's sounds.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AudioProfileMeleeBlade": {
+  "area": "Audio",
+  "summary": "A blade's sounds.",
+  "sure": "clear"
+ },
+ "Footlong.Content.PerceivableSoundProfile": {
+  "area": "Audio",
+  "summary": "How far Sosigs hear something.",
+  "sure": "clear",
+  "members": {
+   "GetVolume": {
+    "note": "How loud it is for them at a speed.",
+    "sure": "clear"
+   },
+   "MaxDistance": {
+    "note": "How far it reaches at most.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.AudioStrength": {
+  "area": "Audio",
+  "summary": "How hard a bump is.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AudioSurfaceType": {
+  "area": "Audio",
+  "summary": "What a surface sounds like.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FmodBankLanguage": {
+  "area": "Audio",
+  "summary": "The languages of the voices. Only English in this version.",
+  "sure": "clear"
+ },
+ "FMODUnity.RuntimeManager": {
+  "area": "Audio",
+  "summary": "FMOD's own manager in Unity. H3Lib's `GameSound` gets the sound engine here.",
+  "sure": "tested",
+  "members": {
+   "CoreSystem": {
+    "note": "The sound engine, for sounds that aren't FMOD events.",
+    "sure": "tested"
+   },
+   "StudioSystem": {
+    "note": "The part that plays events.",
+    "sure": "clear"
+   },
+   "PathToEventReference": {
+    "note": "A sound by its path, such as event:/... Works only if the game ships its list of paths. An easy test for a mod that wants the game's sounds.",
+    "sure": "clear"
+   },
+   "PlayOneShot": {
+    "note": "Plays a sound at a place. `Audio.PlaySound` also muffles it by walls.",
+    "sure": "clear"
+   },
+   "CreateInstance": {
+    "note": "A sound you control yourself.",
+    "sure": "clear"
+   },
+   "GetVCA": {
+    "note": "One of the volume groups, by path.",
+    "sure": "clear"
+   },
+   "MuteAllEvents": {
+    "note": "Mutes all events, or not.",
+    "sure": "clear"
+   },
+   "PauseAllEvents": {
+    "note": "Holds all events, or not.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FMODUnity.EventReference": {
+  "area": "Audio",
+  "summary": "Names one of the game's sounds, by a code. Many of the game's objects have fields of this kind; those are the sounds you can use.",
+  "sure": "clear",
+  "members": {
+   "IsNull": {
+    "note": "No sound is set.",
+    "sure": "clear"
+   },
+   "Guid": {
+    "note": "The code.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FMODUnity.StudioEventEmitter": {
+  "area": "Audio",
+  "summary": "Plays a sound from an object in the scene.",
+  "sure": "clear",
+  "members": {
+   "Play": {
+    "note": "Plays it.",
+    "sure": "clear"
+   },
+   "Stop": {
+    "note": "Stops it.",
+    "sure": "clear"
+   },
+   "SetParameter": {
+    "note": "Changes it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FMODUnity.RuntimeUtils": {
+  "area": "Audio",
+  "summary": "Turns Unity's places into FMOD's.",
+  "sure": "clear",
+  "members": {
+   "To3DAttributes": {
+    "note": "A place for a sound.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FMOD.Studio.EventInstance": {
+  "area": "Audio",
+  "summary": "A sound that plays. Every method gives FMOD's result; OK means it worked.",
+  "sure": "clear",
+  "members": {
+   "start": {
+    "note": "Starts it.",
+    "sure": "clear"
+   },
+   "stop": {
+    "note": "Stops it, at once or fading out.",
+    "sure": "clear"
+   },
+   "release": {
+    "note": "Lets go of it once it is done. Forgetting it uses up memory.",
+    "sure": "clear"
+   },
+   "setVolume": {
+    "note": "How loud, 0 to 1.",
+    "sure": "clear"
+   },
+   "setPitch": {
+    "note": "How high and fast; 1 is normal.",
+    "sure": "clear"
+   },
+   "set3DAttributes": {
+    "note": "Where it is.",
+    "sure": "clear"
+   },
+   "setParameterByName": {
+    "note": "Changes it in a way its maker planned.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FMOD.Studio.EventDescription": {
+  "area": "Audio",
+  "summary": "A sound as it is in the pack: length, parameters, whether it repeats.",
+  "sure": "clear",
+  "members": {
+   "getPath": {
+    "note": "Its path, if the game ships the list of paths.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FMOD.Studio.VCA": {
+  "area": "Audio",
+  "summary": "A volume group, such as the music.",
+  "sure": "clear",
+  "members": {
+   "setVolume": {
+    "note": "How loud, 0 to 1. The settings set it again when they change.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FMOD.Studio.Bus": {
+  "area": "Audio",
+  "summary": "A group of sounds.",
+  "sure": "clear",
+  "members": {
+   "setMute": {
+    "note": "Mutes them.",
+    "sure": "clear"
+   },
+   "stopAllEvents": {
+    "note": "Stops them.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Haptic": {
+  "area": "Haptics",
+  "summary": "Makes the controllers vibrate. `Controls.Buzz` is the easy way.",
+  "sure": "clear",
+  "members": {
+   "PlayHaptic": {
+    "note": "Vibrates: by strength and seconds, or a recorded pattern. H3Lib uses the first; not felt on real controllers yet.",
+    "sure": "clear"
+   },
+   "StopHaptics": {
+    "note": "Stops it.",
+    "sure": "clear"
+   },
+   "supported": {
+    "note": "Whether the controllers can do it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "HapticsClipsSO": {
+  "area": "Haptics",
+  "summary": "The recorded patterns.",
+  "sure": "clear"
+ },
+ "Footlong.FootlongHapticClip": {
+  "area": "Haptics",
+  "summary": "One recorded pattern.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfile": {
+  "area": "Haptics",
+  "summary": "The base of the vibration sets; there is one for each kind of part, as with sounds.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileGunShot": {
+  "area": "Haptics",
+  "summary": "How a shot feels, with and without suppressor.",
+  "sure": "clear"
+ },
+ "Perf": {
+  "area": "Performance",
+  "summary": "Notes frames per second for a test.",
+  "sure": "guess",
+  "members": {
+   "SetCurrentEvent": {
+    "note": "What is being tested now.",
+    "sure": "guess"
+   }
+  }
+ },
+ "PerfMonitor": {
+  "area": "Performance",
+  "summary": "Shows frames per second, and a warning when they are low.",
+  "sure": "clear",
+  "members": {
+   "currentFPS": {
+    "note": "Frames per second.",
+    "sure": "clear"
+   },
+   "alwaysShowFPS": {
+    "note": "Shows them always. Try it with `GameObjects.All<PerfMonitor>(true)`; it may not be in every scene.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TempScripts.FmodUsagePanel": {
+  "area": "Performance",
+  "summary": "Shows how busy the sound engine is.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.RenderDebugToggler": {
+  "area": "Performance",
+  "summary": "Switches views that show rendering costs with a button.",
+  "sure": "guess"
+ },
+ "Footlong.BoolTimer": {
+  "area": "Helpers",
+  "summary": "Something that is true for a number of seconds. Many cooldowns in the game are one. It is a struct: change a copy and put it back.",
+  "sure": "clear",
+  "use": "var t = vendo.soundCooldown; t.Set(2); vendo.soundCooldown = t;   // on for 2 seconds",
+  "members": {
+   "Set": {
+    "note": "On for a number of seconds.",
+    "sure": "clear"
+   },
+   "Value": {
+    "note": "Whether it is on.",
+    "sure": "clear"
+   },
+   "Reset": {
+    "note": "Off now.",
+    "sure": "clear"
+   },
+   "resetTime": {
+    "note": "When it goes off. Reading and writing it works.",
+    "sure": "tested"
+   },
+   "unscaledtime": {
+    "note": "Counts real seconds, also in slow motion.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Math": {
+  "area": "Helpers",
+  "summary": "Calculations: smooth following, points on lines, and arcs for throwing.",
+  "sure": "clear",
+  "members": {
+   "Damp": {
+    "note": "Moves a value smoothly towards another, the same at any frame rate.",
+    "sure": "clear"
+   },
+   "ProjectPointOnLineSegment": {
+    "note": "The nearest point on a line.",
+    "sure": "clear"
+   },
+   "ClosestDistanceBetweenSegments": {
+    "note": "How far two lines are apart.",
+    "sure": "clear"
+   },
+   "GetTrajectoryWithSpeed": {
+    "note": "The speed and direction to throw something so it lands there.",
+    "sure": "clear"
+   },
+   "GetTrajectoryWithHeight": {
+    "note": "The same with how high it should go.",
+    "sure": "clear"
+   },
+   "GetTrajectoryWithAngle": {
+    "note": "The same with an angle.",
+    "sure": "clear"
+   },
+   "SafeSqrt": {
+    "note": "A square root that takes negative numbers as 0, presumably.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.UnitConversion": {
+  "area": "Helpers",
+  "summary": "Numbers to change between metres, feet, grams, grains, joules and so on.",
+  "sure": "clear"
+ },
+ "Footlong.UnitConversion/UnitSystem": {
+  "area": "Helpers",
+  "summary": "Metric or imperial, as the player chose.",
+  "sure": "clear"
+ },
+ "Footlong.DeterministicRandom": {
+  "area": "Helpers",
+  "summary": "Random numbers that are the same each time for the same seed. Levels and loot use it.",
+  "sure": "clear",
+  "members": {
+   "SetSeed": {
+    "note": "Starts again with a number.",
+    "sure": "clear"
+   },
+   "Range": {
+    "note": "A number from, to.",
+    "sure": "clear"
+   },
+   "NonDeterministic": {
+    "note": "One with a random seed.",
+    "sure": "clear"
+   },
+   "Value": {
+    "note": "A number from 0 to 1.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GaussianRandom": {
+  "area": "Helpers",
+  "summary": "Random numbers that are mostly near the middle, such as bullet spread.",
+  "sure": "clear"
+ },
+ "Footlong.RandomPickerWithoutRepetition`1": {
+  "area": "Helpers",
+  "summary": "Picks from a list at random without repeating until all were used.",
+  "sure": "clear"
+ },
+ "WeightedRandomSelector`1": {
+  "area": "Helpers",
+  "summary": "Picks from a list by weight.",
+  "sure": "clear"
+ },
+ "Footlong.ListExtensions": {
+  "area": "Helpers",
+  "summary": "Mixes up a list.",
+  "sure": "clear"
+ },
+ "Footlong.StringExtension": {
+  "area": "Helpers",
+  "summary": "Short names for translated texts, and an object's path.",
+  "sure": "clear",
+  "members": {
+   "T": {
+    "note": "A text in the player's language, by its key.",
+    "sure": "clear"
+   },
+   "Title": {
+    "note": "A title by its key.",
+    "sure": "clear"
+   },
+   "Desc": {
+    "note": "A description by its key.",
+    "sure": "clear"
+   },
+   "CurrentLanguage": {
+    "note": "The language.",
+    "sure": "clear"
+   },
+   "GetPath": {
+    "note": "Where an object is in the scene, as names with slashes. Very handy for logging what you found.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StringExtensions": {
+  "area": "Helpers",
+  "summary": "A number made from a text, the same each time.",
+  "sure": "clear"
+ },
+ "Footlong.PersistentCoroutineRunner": {
+  "area": "Helpers",
+  "summary": "Runs a coroutine that goes on when the scene changes. In a mod use `GameLoop.After` and `Every`.",
+  "sure": "clear"
+ },
+ "Footlong.Volume": {
+  "area": "Helpers",
+  "summary": "A box, ball, capsule or cylinder in the scene, or several together. For \"is this inside that\".",
+  "sure": "clear",
+  "members": {
+   "ContainsPoint": {
+    "note": "Whether a place is inside.",
+    "sure": "clear"
+   },
+   "GetRandomPoint": {
+    "note": "A random place inside.",
+    "sure": "clear"
+   },
+   "ClosestPoint": {
+    "note": "The nearest place inside.",
+    "sure": "clear"
+   },
+   "DistanceToPoint": {
+    "note": "How far away a place is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Volume/Shape": {
+  "area": "Helpers",
+  "summary": "The shapes there are.",
+  "sure": "clear"
+ },
+ "Footlong.LocalPoint": {
+  "area": "Helpers",
+  "summary": "A place on an object, such as where a magazine goes.",
+  "sure": "clear",
+  "members": {
+   "WorldPosition": {
+    "note": "Where that is in the scene.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CollisionEventRelay": {
+  "area": "Helpers",
+  "summary": "Tells others about an object's collisions and triggers. Useful because a mod can't make Unity components of its own.",
+  "sure": "clear",
+  "members": {
+   "GetOrAdd": {
+    "note": "Puts one on an object.",
+    "sure": "clear"
+   },
+   "triggerEnter": {
+    "note": "A Unity event: something went into it. There are more for leaving and for bumps.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.EventOnPlayerEnter": {
+  "area": "Helpers",
+  "summary": "A trigger that calls something when the player walks in.",
+  "sure": "clear",
+  "members": {
+   "OnTriggerEnter": {
+    "note": "Unity message; a hook sees it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CallEventWhenHit": {
+  "area": "Helpers",
+  "summary": "Calls something when a bullet hits the object.",
+  "sure": "clear",
+  "members": {
+   "OnHitEvent": {
+    "note": "A Unity event without arguments, so you can listen with `GameDelegate.UnityAction`.",
+    "sure": "clear"
+   },
+   "InvokeOnHit": {
+    "note": "Acts as if it was hit.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MessageOnHit": {
+  "area": "Helpers",
+  "summary": "The same with the details of the hit.",
+  "sure": "clear"
+ },
+ "Footlong.AnimEventMapper": {
+  "area": "Helpers",
+  "summary": "Calls something at a moment of an animation.",
+  "sure": "clear"
+ },
+ "Footlong.VelocityEstimator": {
+  "area": "Helpers",
+  "summary": "Works out how fast an object that is moved by hand goes. Unity doesn't know the speed of such objects.",
+  "sure": "clear",
+  "members": {
+   "GetVelocityEstimate": {
+    "note": "Its speed and direction.",
+    "sure": "clear"
+   },
+   "GetAngularVelocityEstimate": {
+    "note": "How it turns.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GestureRecognition": {
+  "area": "Helpers",
+  "summary": "Recognises waving and whether something points at something.",
+  "sure": "clear",
+  "members": {
+   "Facing": {
+    "note": "Whether a direction points at a place.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GestureRecognition/Wave": {
+  "area": "Helpers",
+  "summary": "Whether a hand waves. Feed it the hand's place each frame.",
+  "sure": "clear",
+  "members": {
+   "Waving": {
+    "note": "It waves.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GestureRecognition/WaveEitherHand": {
+  "area": "Helpers",
+  "summary": "The same for both hands. Characters use it to see that you wave at them.",
+  "sure": "clear",
+  "members": {
+   "WavingAt": {
+    "note": "Whether the player waves at a place.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SpringDamp": {
+  "area": "Helpers",
+  "summary": "A number that swings to its place like a spring. There are ones for two and three numbers.",
+  "sure": "clear",
+  "members": {
+   "Update": {
+    "note": "Call each frame with where it should go.",
+    "sure": "clear"
+   },
+   "Bump": {
+    "note": "Gives it a push.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SpringDamp2": {
+  "area": "Helpers",
+  "summary": "The same for two numbers.",
+  "sure": "clear"
+ },
+ "Footlong.SpringDamp3": {
+  "area": "Helpers",
+  "summary": "The same for places.",
+  "sure": "clear"
+ },
+ "Footlong.VerletIntegrator": {
+  "area": "Helpers",
+  "summary": "Simple physics for one number. There are ones for two and three.",
+  "sure": "clear"
+ },
+ "Footlong.VerletIntegrator2": {
+  "area": "Helpers",
+  "summary": "The same for two numbers.",
+  "sure": "clear"
+ },
+ "Footlong.VerletIntegrator3": {
+  "area": "Helpers",
+  "summary": "The same for places.",
+  "sure": "clear"
+ },
+ "Footlong.PhysicsUtility": {
+  "area": "Helpers",
+  "summary": "Works out how heavy something is to turn and where its middle is.",
+  "sure": "clear"
+ },
+ "Footlong.BoundsUtility": {
+  "area": "Helpers",
+  "summary": "Turns a box with an object.",
+  "sure": "clear"
+ },
+ "Footlong.CompoundBodyUtility": {
+  "area": "Helpers",
+  "summary": "Finds all objects that are fixed together.",
+  "sure": "clear",
+  "members": {
+   "IsPlayerWearingOrHoldingObject": {
+    "note": "Whether the player has it on or in hand, also as part of something else. Useful before you remove things.",
+    "sure": "clear"
+   },
+   "GetConnectedBodies": {
+    "note": "All objects that hang together with some.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DamageSourceUtility": {
+  "area": "Helpers",
+  "summary": "The name of a weapon for a text such as \"killed by\".",
+  "sure": "clear",
+  "members": {
+   "GetWeaponName": {
+    "note": "That name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProxyRendererCreator": {
+  "area": "Helpers",
+  "summary": "Makes a copy of an object that only shows, without physics or code. For previews and ghosts.",
+  "sure": "clear",
+  "use": "GameObject? ghost = ProxyRendererCreator.Create(gun.gameObject, null, false, false);",
+  "members": {
+   "Create": {
+    "note": "Makes one, with another material if you like. Not tested.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HideInProxyRenderer": {
+  "area": "Helpers",
+  "summary": "A mark: leave this part out of such copies.",
+  "sure": "clear"
+ },
+ "Footlong.RenderUtils": {
+  "area": "Helpers",
+  "summary": "A small rendering question.",
+  "sure": "clear"
+ },
+ "Footlong.AxisUtils": {
+  "area": "Helpers",
+  "summary": "Turns \"X\", \"Y\" or \"Z\" into a direction.",
+  "sure": "clear"
+ },
+ "Footlong.Utilities.PoseUtility": {
+  "area": "Helpers",
+  "summary": "Moves an object as another one moved.",
+  "sure": "clear"
+ },
+ "Footlong.DestroyAfter": {
+  "area": "Helpers",
+  "summary": "Removes its object after a number of seconds. `Timer` is how long. With `AddComponent` an easy way to clean up what you spawn.",
+  "sure": "clear",
+  "use": "thing.AddComponent<DestroyAfter>().Timer = 10;",
+  "members": {
+   "Timer": {
+    "note": "Seconds left.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SceneField": {
+  "area": "Helpers",
+  "summary": "A scene chosen in the editor.",
+  "sure": "clear"
+ },
+ "InterfaceReference`1": {
+  "area": "Helpers",
+  "summary": "Lets the editor point at something by what it can do.",
+  "sure": "clear"
+ },
+ "MeshCombiner": {
+  "area": "Helpers",
+  "summary": "Makes one mesh out of several, which draws faster.",
+  "sure": "clear"
+ },
+ "MeshCutter": {
+  "area": "Helpers",
+  "summary": "Cuts a box-shaped hole in a mesh.",
+  "sure": "clear"
+ },
+ "TranslatedText": {
+  "area": "Helpers",
+  "summary": "A text on a panel in the player's language.",
+  "sure": "clear",
+  "members": {
+   "UpdateText": {
+    "note": "Writes it again.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SharedUI.LocalizedTitle": {
+  "area": "Helpers",
+  "summary": "A title in the player's language.",
+  "sure": "clear"
+ },
+ "Rotate": {
+  "area": "Helpers",
+  "summary": "Turns its object all the time.",
+  "sure": "clear",
+  "members": {
+   "speed": {
+    "note": "How fast.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.UIVolume": {
+  "area": "Helpers",
+  "summary": "Shows a panel only while the player is near.",
+  "sure": "clear",
+  "members": {
+   "canvasActive": {
+    "note": "Whether it shows.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LedSign": {
+  "area": "Helpers",
+  "summary": "A sign with running text in the scene. You can write on it.",
+  "sure": "clear",
+  "use": "foreach (LedSign sign in GameObjects.All<LedSign>()) sign.Text = \"HELLO\";",
+  "members": {
+   "Text": {
+    "note": "What it says. Setting it should show at once; not tested.",
+    "sure": "clear"
+   },
+   "LocalizedText": {
+    "note": "What it says, by a translation key.",
+    "sure": "clear"
+   },
+   "scrollSpeed": {
+    "note": "How fast it runs.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RotaryNumberDisplay": {
+  "area": "Helpers",
+  "summary": "A counter with turning digits.",
+  "sure": "clear",
+  "members": {
+   "SetValue": {
+    "note": "The number to show.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.UnitySerializedDictionary`2": {
+  "area": "Helpers",
+  "summary": "A dictionary that Unity can keep in an asset.",
+  "sure": "clear"
+ }
+}

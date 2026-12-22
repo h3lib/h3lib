@@ -1,0 +1,475 @@
+# Recipes: how do I...
+
+Short pieces of code for H3Lib mods. Unless it says otherwise, a recipe goes into your mod's `OnLoad`:
+
+```csharp
+public sealed class MyMod : Mod
+{
+    protected override void OnLoad()
+    {
+        // the recipe
+    }
+}
+```
+
+These lines at the top of the file are enough for all of them:
+
+```csharp usings
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using H3Game;
+using H3Game.Footlong;
+using H3Game.Footlong.Content;
+using H3Game.Footlong.Serialization;
+using H3Game.UnityEngine;
+using H3Lib;
+using H3Lib.Unity;
+using Object = H3Game.UnityEngine.Object;
+```
+
+**Tested** means that the calls in it were seen working in the game, in our own test mod or mods. That was with a
+simulated headset, not with real hands. **Untested** means that it compiles and that the game has these functions, but
+nobody has run it yet: try it before you build on it.
+
+Three things to know first:
+
+- `OnLoad` runs before the game has started. Do things later: when a button is pressed, when the player appears, or
+  every few seconds. The game's own functions work only on Unity's thread; everything in `GameLoop`, `Controls` and the
+  `Listen...` functions runs there.
+- There is no player while a scene loads, so `Player.I` can be null. The same goes for `Items.I` and the other managers.
+- The game saves by itself. Money, experience, flags and what lies in the hub end up in the player's save. Recipes that
+  touch it say so. Try things in the sandbox first, and [make a backup](#make-a-backup-of-the-save).
+
+## Items and guns
+
+### Spawn a gun in front of the player
+
+**Tested.** The name can be the game's own or the one players see.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () =>
+{
+    if (GameItems.Find("AK74") is { } gun) GameItems.SpawnInFront(gun);
+});
+```
+
+### List all guns
+
+**Tested.** `ItemFirearmDef` is what makes an item a gun. Other kinds work the same way.
+
+```csharp
+GameLoop.WhenPlayerAppears(_ =>
+{
+    foreach (ItemDef gun in GameItems.With<ItemFirearmDef>())
+        Log.Info($"{gun.name} = {GameItems.NameOf(gun)}");
+});
+```
+
+### See what the player holds
+
+**Tested.**
+
+```csharp
+GameLoop.Every(1, () =>
+{
+    ItemDef? held = GameItems.Held(ControllerHand.Right);
+    Log.Info(held == null ? "nothing" : GameItems.NameOf(held));
+});
+```
+
+### Do something when the player picks something up
+
+**Tested**, with a grab done by code. The player is a new object in each scene, so listen again each time.
+
+```csharp
+GameLoop.WhenPlayerAppears(player =>
+{
+    player.RightInteractionHand?.ListenOnGrabbed((hand, thing, source) =>
+    {
+        if (thing?.gameObject is { } o && GameItems.Of(o) is { } item)
+            Log.Info($"took {GameItems.NameOf(item)}");
+    });
+});
+```
+
+`ListenOnDropped` is the same for letting go.
+
+### Copy what the player holds
+
+**Untested.** This reads the object with everything on it, such as its magazine and rounds, and makes it again. It
+doesn't touch the save, but in the hub the copy may be put into the storage.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>
+{
+    if (Player.I?.RightInteractionHand?.HoldingInteractable?.gameObject is not { } held) return;
+    CompoundObjectState? state = ObjectSerialization.SaveObjectState(held, false);
+    Vector3 at = held.transform!.position;
+    at.y += 0.3f;
+    ObjectSerialization.RestoreObjects(state, at, Quaternion.identity);
+});
+```
+
+### Clear up empty magazines
+
+**Untested.** What the player carries stays, by the name of the function.
+
+```csharp
+GameLoop.Every(60, () =>
+{
+    if (Items.I != null) Items.ClearUnequippedEmptyRoundContainers();
+});
+```
+
+## The player
+
+### Know when the player is hurt or dies
+
+**Tested** for being hurt, with an event raised by code and no real damage. Dying is **untested**.
+
+```csharp
+GameLoop.WhenPlayerAppears(player =>
+{
+    player.ListenOnTakeDamage(damage => Log.Info($"hurt for {damage.amount}"));
+    player.ListenOnDie(_ => Log.Info("dead"));
+});
+```
+
+### Heal the player slowly
+
+**Untested.**
+
+```csharp
+GameLoop.Every(1, () =>
+{
+    if (Player.I is { } player && player.CurrentHealth > 0 && player.CurrentHealth < player.MaxHealth)
+        player.Heal(player.MaxHealth * 0.02f);
+});
+```
+
+### Give the player low gravity
+
+**Tested**, except for the change of scene. The function is asked each time, so it can look at a setting. If you listened
+twice to the same object, gravity would be halved twice, so this stops the old one first.
+
+```csharp
+GameListener? gravity = null;
+GameLoop.WhenPlayerAppears(_ =>
+{
+    gravity?.Stop();
+    gravity = Gravity.I?.ListenModifyPlayerGravity(g => g.Value *= 0.5f);
+});
+```
+
+`ListenModifyPhysicsGravity` is for things, and `ListenModifyAllGravity` for both, by the names.
+
+### Give the player a power-up
+
+**Untested.** A power-up has two parts: what it is called, and the class that does it. The last number is how strong it
+is; what counts as normal isn't known, so look at one of the game's (`PowerupCapsule`).
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () =>
+    Player.I?._statusEffectCollection?.AddEffect(
+        CommonStatusEffects.LowGravity, LowGravityStatusEffect.GameClass.TypeObject, 20, 1));
+```
+
+### Use slow motion
+
+**Untested.** The numbers: 30% speed, 4 seconds, fade in, fade out, not for the player's walking, and a name of yours.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Right, ControllerButton.Primary, () =>
+    TimeManager.I?.StartSlowdown(0.3f, 4, 0.2f, 0.5f, false, "mymod"));
+```
+
+### Fade the view to black and back
+
+**Untested.** That a colour with alpha 0 is "no fade" is a guess. Keep the second part, or the player stays blind.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Right, ControllerButton.Secondary, () =>
+{
+    ViewFade.FadeToColor(new Color(0, 0, 0, 1), 0.5f, true);
+    GameLoop.After(1, () => ViewFade.FadeToColor(new Color(0, 0, 0, 0), 0.5f, true));
+});
+```
+
+## Buttons, messages and sounds
+
+### React to a button, and vibrate
+
+**Tested** with simulated controllers. Nobody has felt the vibration yet.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () =>
+{
+    Controls.Buzz(ControllerHand.Left, 0.5f, 0.1f);
+    Log.Info("pressed");
+});
+```
+
+### Show the player a message
+
+**Tested.** Messages wait for each other.
+
+```csharp
+GameLoop.WhenPlayerAppears(_ => GameMessage.Show("My mod", "It is <b>on</b>."));
+```
+
+### Play my own sound
+
+**Tested** that it plays without errors; nobody has listened to it. The file has to be on the headset; this one is made by the mod.
+
+```csharp
+string file = ModData.Combine("Mods/mymod/beep.wav");
+GameSound? beep = null;
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>
+{
+    if (beep == null)
+    {
+        System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file)!);
+        GameSound.WriteTone(file, 1000, 0.2f);
+        beep = GameSound.Load(file);
+    }
+    beep.Play(0.5f);
+});
+```
+
+### Make an app on the vendo, with a setting that is kept
+
+**Tested.** A control with a key (here `speed`) saves itself in your mod's settings file, not in the player's save.
+
+```csharp file
+public sealed class SpeedApp : VendoApp
+{
+    public SpeedApp() : base("SPEEDR", new Color(0.2f, 0.6f, 0.3f)) { }
+
+    protected override void Build(VendoPage page)
+    {
+        page.Title("Sosig speed");
+        page.Slider("Times", 0.5f, 3, "speed", 1);
+        page.Button("Hello", () => Log.Info($"speed is {Settings.GetFloat("speed", 1)}"));
+    }
+}
+```
+
+and in `OnLoad`:
+
+```csharp
+VendoApp.Register<SpeedApp>();
+```
+
+## Sosigs
+
+### Spawn a Sosig
+
+**Tested.** This one is on the player's side. For an enemy take another `AIManager_Team`.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () =>
+{
+    if (Player.I?.Head is not { } head || GameSosigs.Profiles.FirstOrDefault() is not { } profile) return;
+    Vector3 at = Player.I.transform!.position;
+    at.x += head.forward.x * 2;
+    at.z += head.forward.z * 2;
+    GameSosigs.Spawn(profile, at, AIManager_Team.Friendly, loot: false);
+});
+```
+
+`GameSosigs.Find("name")` gives a certain kind.
+
+### Make all Sosigs faster
+
+**Tested**: the game's own function for the speed gives the changed number. Nobody has watched them run yet. It should count for all of
+them, also those that come later.
+
+```csharp
+GameLoop.Run(() => Sosig.ListenModifySpeedGlobal(speed => speed.Value *= 1.5f));   // Run: once the game has started
+```
+
+### Count dead Sosigs
+
+**Tested**, with a Sosig killed by code. It counts every death, also those the player had nothing to do with.
+
+```csharp
+int dead = 0;
+GameSosigs.WhenDies(sosig => Log.Info($"{++dead} dead, the last was {sosig.profile?.DisplayName}"));
+```
+
+## Scenes and time
+
+### Do something every few seconds, once, or each frame
+
+**Tested.** The timers stand still while the game is paused. An error in one is logged and doesn't stop the others.
+
+```csharp
+GameTimer clock = GameLoop.Every(5, () => Log.Info("five more seconds"));
+GameLoop.After(60, () => clock.Stop());
+GameLoop.EveryFrame(() => { /* keep this short: it runs 72 times a second or more */ });
+```
+
+### Do something only in the hub, or only in the sandbox
+
+**Tested**, except for the comparison with `CommonGameModes`.
+
+```csharp
+GameLoop.WhenSceneChanges(scene =>
+{
+    if (scene.Name == "Hub") Log.Info("home");
+    if (scene.GameMode == CommonGameModes.Sandbox) Log.Info("free play");
+});
+```
+
+### Know when the game is paused
+
+**Untested**: listening works, but nobody has paused the game with it yet.
+
+```csharp
+GameLoop.Run(() =>
+{
+    H3Game.Footlong.Pause.ListenGamePaused(() => Log.Info("paused"));
+    H3Game.Footlong.Pause.ListenGameUnpaused(() => Log.Info("goes on"));
+});
+```
+
+### Go to another scene
+
+**Untested.** The two switches keep what the player carries, and the health. Leaving a facility like this probably
+loses the run. This changes what the game saves about the player, so try it from the sandbox.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>
+{
+    if (!FLSceneManager.IsLoadingNewScene) FLSceneManager.SceneTransitionAsync(CommonSceneDefs.Hub, true, true);
+});
+```
+
+## Progress and settings
+
+### Read the player's money, level and statistics
+
+**Untested.** Reading changes nothing.
+
+```csharp
+GameLoop.WhenPlayerAppears(_ =>
+{
+    if (EconomyManager.I == null || ExperienceManager.I == null) return;
+    Log.Info($"money {EconomyManager.CurrentMoney}, level {ExperienceManager.GetCurrentLevel()}");
+    if (PlayStatsManager.I?.Stats is { } stats) Log.Info($"{stats.ShotsFired} shots, {stats.Deaths} deaths");
+});
+```
+
+### Give the player money
+
+**Untested. This changes the player's save.** Do it only when the player asks for it, and never in `OnLoad` or a timer.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Right, ControllerButton.Secondary, () =>
+{
+    if (EconomyManager.I != null) EconomyManager.AddCurrency(new Currencies { Money = 100 });
+});
+```
+
+### Read one of the game's settings
+
+**Untested.** List them once to find the key you need, then use `GetSetting(key)`. `settingType` says which value counts.
+
+```csharp
+GameLoop.WhenPlayerAppears(_ =>
+{
+    if (Settings.I?.settings is not { } all) return;
+    foreach (var (key, setting) in all)
+        if (setting != null) Log.Info($"{key}: {setting.name}, {setting.settingType}, {setting.boolValue}, {setting.floatValue}");
+});
+```
+
+### Follow everything the player does
+
+**Untested.** The game reports kills, shots, grabs, jumps and about 50 more things to `PlayStatsManager`. This looks at each one
+and passes it on. Whether the hook is in time to catch them is the open question. The method goes into your mod's class,
+which needs the word `unsafe`.
+
+```csharp members
+static unsafe delegate* unmanaged<nint, EventTracker_EventType, nint, nint, nint, void> _tracked;
+
+[UnmanagedCallersOnly]
+static unsafe void Tracked(nint self, EventTracker_EventType what, nint thing, nint more, nint method)
+{
+    try { if (what == EventTracker_EventType.Kill) Log.Info("a kill"); }
+    catch (Exception e) { Log.Error(e.ToString()); }
+    _tracked(self, what, thing, more, method);
+}
+```
+
+and in `OnLoad`:
+
+```csharp
+unsafe
+{
+    Hook.Install(PlayStatsManager.Methods.OnEventTracked,
+        (delegate* unmanaged<nint, EventTracker_EventType, nint, nint, nint, void>)&Tracked,
+        o => _tracked = (delegate* unmanaged<nint, EventTracker_EventType, nint, nint, nint, void>)o);
+}
+```
+
+A hook sees what Unity or a virtual call starts, such as `Update`. It doesn't see most calls from one of the game's
+functions to another. `FirearmBase.Fire` is one of those.
+
+### Make a backup of the save
+
+**Untested.** Copies the files of the current slot next to your mod's data, once per game start.
+
+```csharp
+bool done = false;
+GameLoop.WhenPlayerAppears(_ =>
+{
+    if (done || SaveManager.CurrentProfileIndex < 0) return;
+    done = true;
+    string? from = SaveManager.GetProfileFolder(SaveManager.CurrentProfileIndex);
+    if (from == null || !System.IO.Directory.Exists(from)) return;
+    string to = ModData.Combine($"Mods/mymod/backup/{DateTime.Now:yyyyMMdd-HHmmss}");
+    System.IO.Directory.CreateDirectory(to);
+    foreach (string file in System.IO.Directory.GetFiles(from))
+        System.IO.File.Copy(file, System.IO.Path.Combine(to, System.IO.Path.GetFileName(file)));
+    Log.Info($"save copied to {to}");
+});
+```
+
+## Fun
+
+### Shoot confetti
+
+**Untested.** Both are timers of the game: guns shoot confetti and Sosigs burst into it until they run out.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () =>
+{
+    if (MuzzleFlashManager.I is { } muzzle)
+    {
+        BoolTimer t = muzzle.muzzleConfetti;
+        t.Set(60);
+        muzzle.muzzleConfetti = t;
+    }
+    if (GoreManager.I is { } gore)
+    {
+        BoolTimer t = gore.enableConfettiGore;
+        t.Set(60);
+        gore.enableConfettiGore = t;
+    }
+});
+```
+
+### Light up a place for a moment
+
+**Untested.** The numbers are brightness, reach in metres and seconds.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>
+{
+    if (Player.I?.Head is { } head)
+        MuzzleFlashManager.I?.CreateLightFlash(head.position, new Color(1, 0.8f, 0.4f), 5, 6, 0.3f);
+});
+```

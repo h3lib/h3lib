@@ -1,0 +1,870 @@
+{
+ "ViewFade": {
+  "area": "Visuals",
+  "summary": "Fades the player's whole view to a colour, as when a scene changes.",
+  "sure": "clear",
+  "use": "ViewFade.FadeToColor(new Color(0, 0, 0, 1), 0.5f, true);     // to black\nViewFade.FadeToColor(new Color(0, 0, 0, 0), 0.5f, true);     // and back",
+  "members": {
+   "FadeToColor": {
+    "note": "Fades to a colour in some seconds; `realtime` also in slow motion or pause. That alpha 0 brings the view back is a guess. Always fade back, or the player sees nothing.",
+    "sure": "guess"
+   },
+   "currentColor": {
+    "note": "The colour now. Look at it in the hub to learn what \"no fade\" is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VfxManager": {
+  "area": "Visuals",
+  "summary": "Shows bullet hits, and uses the effects again instead of making new ones.",
+  "sure": "clear",
+  "members": {
+   "SpawnProjectileImpactEffect": {
+    "note": "Shows one. The game calls it directly, so a hook won't see most of them.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MuzzleFlashManager": {
+  "area": "Visuals",
+  "summary": "Shows muzzle flashes and short flashes of light.",
+  "sure": "clear",
+  "use": "MuzzleFlashManager.I?.CreateLightFlash(position, new Color(1, 0.8f, 0.4f), 5, 4, 0.1f);",
+  "members": {
+   "CreateLightFlash": {
+    "note": "A short light anywhere: colour, brightness, reach and seconds. The numbers for a good one aren't tested.",
+    "sure": "clear"
+   },
+   "CreateMuzzleFlash": {
+    "note": "A muzzle flash at an object.",
+    "sure": "clear"
+   },
+   "muzzleConfetti": {
+    "note": "While this timer runs, guns shoot confetti. Set it for a party mode; not tested.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MuzzleFlashManager/LightFlash": {
+  "area": "Visuals",
+  "summary": "One such light.",
+  "sure": "clear"
+ },
+ "Footlong.MuzzleFlashSimpleProfile": {
+  "area": "Visuals",
+  "summary": "A simple muzzle flash, with a confetti version.",
+  "sure": "clear"
+ },
+ "Footlong.MuzzleFlashRenderer": {
+  "area": "Visuals",
+  "summary": "Draws a flash as a short film.",
+  "sure": "clear"
+ },
+ "Footlong.MuzzleVFXEffect": {
+  "area": "Visuals",
+  "summary": "A flash that runs.",
+  "sure": "clear"
+ },
+ "Footlong.MuzzleSmokeController": {
+  "area": "Visuals",
+  "summary": "Smoke from the barrel.",
+  "sure": "clear"
+ },
+ "Footlong.GoreManager": {
+  "area": "Visuals",
+  "summary": "How much gore Sosigs show, from the settings, and the confetti instead of it.",
+  "sure": "clear",
+  "use": "var g = GoreManager.I!; var t = g.enableConfettiGore; t.Set(60); g.enableConfettiGore = t;   // a minute of confetti",
+  "members": {
+   "goreMode": {
+    "note": "Off, low or on. Setting it here lasts until the settings change; it isn't saved.",
+    "sure": "clear"
+   },
+   "enableConfettiGore": {
+    "note": "While this timer runs, Sosigs burst into confetti. Not tested.",
+    "sure": "clear"
+   },
+   "UpdateSettings": {
+    "note": "Reads the setting again.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GoreManager/GoreMode": {
+  "area": "Visuals",
+  "summary": "Off, low or on.",
+  "sure": "clear"
+ },
+ "Footlong.LightFlashTrigger": {
+  "area": "Visuals",
+  "summary": "A flash of light from an object.",
+  "sure": "clear",
+  "members": {
+   "Flash": {
+    "note": "Shows it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FogManager": {
+  "area": "Visuals",
+  "summary": "Works out the fog where the player is.",
+  "sure": "clear",
+  "members": {
+   "GetFogAtPosition": {
+    "note": "The fog at a place.",
+    "sure": "clear"
+   },
+   "GetMaxVisibility": {
+    "note": "How far one can see there. The game may use it for Sosigs too.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FogVolume": {
+  "area": "Visuals",
+  "summary": "An area with fog.",
+  "sure": "clear",
+  "members": {
+   "customDensity": {
+    "note": "How thick, when `source` is Custom.",
+    "sure": "clear"
+   },
+   "customColor": {
+    "note": "Its colour, when `source` is Custom.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FogManager/FogState": {
+  "area": "Visuals",
+  "summary": "Colour and thickness of fog.",
+  "sure": "clear"
+ },
+ "Footlong.AmbientParticleManager": {
+  "area": "Visuals",
+  "summary": "Dust, snow and the like around the player.",
+  "sure": "clear"
+ },
+ "Footlong.AmbientParticleVolume": {
+  "area": "Visuals",
+  "summary": "An area with such particles.",
+  "sure": "clear",
+  "members": {
+   "Density": {
+    "note": "How many.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FakeSky": {
+  "area": "Visuals",
+  "summary": "A sky picture that ripples when you shoot it.",
+  "sure": "clear"
+ },
+ "Footlong.HitRippleQuad": {
+  "area": "Visuals",
+  "summary": "A surface that ripples when you shoot it.",
+  "sure": "clear"
+ },
+ "Footlong.OverlayRenderer": {
+  "area": "Visuals",
+  "summary": "A picture in front of the player that stays sharp, drawn by the headset itself. The loading screen is one.",
+  "sure": "clear",
+  "members": {
+   "Show": {
+    "note": "Shows it.",
+    "sure": "clear"
+   },
+   "Hide": {
+    "note": "Hides it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProjectileImpactEffect": {
+  "area": "Visuals",
+  "summary": "A bullet hit that is being shown.",
+  "sure": "clear"
+ },
+ "Footlong.ImpactController": {
+  "area": "Visuals",
+  "summary": "A bullet hit on a material. The classes after it are for concrete and sparks.",
+  "sure": "clear"
+ },
+ "ImpactControllerConcrete": {
+  "area": "Visuals",
+  "summary": "A bullet hit on concrete.",
+  "sure": "clear"
+ },
+ "Footlong.ImpactControllerSparks": {
+  "area": "Visuals",
+  "summary": "A bullet hit with sparks.",
+  "sure": "clear"
+ },
+ "Footlong.ImpactSparksController": {
+  "area": "Visuals",
+  "summary": "Another one with sparks.",
+  "sure": "clear"
+ },
+ "Footlong.ImpactSize": {
+  "area": "Visuals",
+  "summary": "How big a hit looks, by its energy in joules, presumably.",
+  "sure": "clear"
+ },
+ "Footlong.GrenadeVFXController": {
+  "area": "Visuals",
+  "summary": "A grenade's effect. There is a class for each kind of grenade.",
+  "sure": "clear",
+  "members": {
+   "PlayVFX": {
+    "note": "Shows it, at a place if you like. Only the look, no damage.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HoverVFXController": {
+  "area": "Visuals",
+  "summary": "The effect of something that floats.",
+  "sure": "clear"
+ },
+ "Footlong.GlitchyMapDisplay": {
+  "area": "Visuals",
+  "summary": "A hologram map that flickers from one to the next.",
+  "sure": "clear",
+  "members": {
+   "Transition": {
+    "note": "Goes to another map.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LEDSpriteDisplay": {
+  "area": "Visuals",
+  "summary": "Shows a picture on an LED sign.",
+  "sure": "clear"
+ },
+ "Footlong.ParticlesFlyToHands": {
+  "area": "Visuals",
+  "summary": "Particles that fly into the player's hands, as with power-ups.",
+  "sure": "clear"
+ },
+ "Footlong.ParticlesInPlayspaceSpace": {
+  "area": "Visuals",
+  "summary": "Particles that move along with the player.",
+  "sure": "clear"
+ },
+ "Footlong.ParticlesOnGrid": {
+  "area": "Visuals",
+  "summary": "Particles in a pattern of squares.",
+  "sure": "clear"
+ },
+ "Footlong.ParticleSystemLOD": {
+  "area": "Visuals",
+  "summary": "Simpler particles when far away.",
+  "sure": "clear"
+ },
+ "PermanentParticle": {
+  "area": "Visuals",
+  "summary": "A particle that never goes away.",
+  "sure": "clear"
+ },
+ "GlowBillboard": {
+  "area": "Visuals",
+  "summary": "The glow around a lamp.",
+  "sure": "clear",
+  "members": {
+   "brightness": {
+    "note": "How bright.",
+    "sure": "clear"
+   },
+   "color": {
+    "note": "Its colour.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LightMesh": {
+  "area": "Visuals",
+  "summary": "A lamp's shining surface.",
+  "sure": "clear"
+ },
+ "Footlong.TextureScroll": {
+  "area": "Visuals",
+  "summary": "Moves a picture over a surface.",
+  "sure": "clear"
+ },
+ "Footlong.BoxGridRenderer": {
+  "area": "Visuals",
+  "summary": "Draws many boxes in rows, such as shelves.",
+  "sure": "clear"
+ },
+ "Footlong.FrostedGlassRenderer": {
+  "area": "Visuals",
+  "summary": "Milky glass that shows light from the right side.",
+  "sure": "clear"
+ },
+ "Footlong.LightAnchorSideSwitcher": {
+  "area": "Visuals",
+  "summary": "Lights an object by the side you look from.",
+  "sure": "clear"
+ },
+ "Footlong.GoopJiggle": {
+  "area": "Visuals",
+  "summary": "Makes something wobble when it moves or is squeezed.",
+  "sure": "clear"
+ },
+ "Footlong.InstanceRandomSeed": {
+  "area": "Visuals",
+  "summary": "Makes copies of an object look a little different.",
+  "sure": "clear"
+ },
+ "Footlong.PosterRandomizer": {
+  "area": "Visuals",
+  "summary": "Puts a random poster on a wall.",
+  "sure": "clear",
+  "members": {
+   "Randomize": {
+    "note": "Another one.",
+    "sure": "clear"
+   },
+   "posterMats": {
+    "note": "The posters to pick from.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleSignSpinner": {
+  "area": "Visuals",
+  "summary": "A sign that turns.",
+  "sure": "clear"
+ },
+ "Footlong.CanvasFlickerInChaffWeather": {
+  "area": "Visuals",
+  "summary": "Makes screens flicker in chaff weather.",
+  "sure": "clear"
+ },
+ "Footlong.MaterialSwapWhenBaking": {
+  "area": "Visuals",
+  "summary": "For the developers: other materials while light is worked out.",
+  "sure": "clear"
+ },
+ "Footlong.InteriorCubemapBaker": {
+  "area": "Visuals",
+  "summary": "For the developers: makes reflections.",
+  "sure": "clear"
+ },
+ "Footlong.ReflectionProbeLookup": {
+  "area": "Visuals",
+  "summary": "Finds the reflections for a place.",
+  "sure": "clear"
+ },
+ "SpecularProbeLight": {
+  "area": "Visuals",
+  "summary": "A lamp that shows in reflections.",
+  "sure": "clear"
+ },
+ "SpecularProbeRenderer": {
+  "area": "Visuals",
+  "summary": "Draws lamps into reflections.",
+  "sure": "clear"
+ },
+ "Reflector.ReflectorProbe": {
+  "area": "Visuals",
+  "summary": "Makes reflections while the game runs. From a Unity package.",
+  "sure": "clear"
+ },
+ "Reflector.HideLightInReflections": {
+  "area": "Visuals",
+  "summary": "Leaves a lamp out of reflections.",
+  "sure": "clear"
+ },
+ "Marblesuit.SimpleBlobShadow": {
+  "area": "Visuals",
+  "summary": "A round shadow under something, cheap to draw.",
+  "sure": "clear",
+  "members": {
+   "EnableShadow": {
+    "note": "Shows it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SHTools.SHUtility": {
+  "area": "Visuals",
+  "summary": "Maths for light from all sides.",
+  "sure": "clear"
+ },
+ "TunnelingVignette": {
+  "area": "Visuals",
+  "summary": "Darkens the edges while you move, against motion sickness. The player chose it in the settings, so leave it.",
+  "sure": "clear"
+ },
+ "Footlong.PROcclusion.PROcclusion": {
+  "area": "Visuals",
+  "summary": "The game's way of not drawing rooms you can't see. If something you made disappears when you turn or walk, this is likely why.",
+  "sure": "clear",
+  "members": {
+   "Exists": {
+    "note": "Whether this scene uses it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PROcclusion.PROcclusionWorld": {
+  "area": "Visuals",
+  "summary": "Works out each frame which rooms are seen.",
+  "sure": "clear"
+ },
+ "Footlong.PROcclusion.PROcclusionRoom": {
+  "area": "Visuals",
+  "summary": "A room for it.",
+  "sure": "clear",
+  "members": {
+   "visible": {
+    "note": "Whether it is drawn now.",
+    "sure": "clear"
+   },
+   "IsPointInRoom": {
+    "note": "Whether a place is in it.",
+    "sure": "clear"
+   },
+   "rooms": {
+    "note": "All rooms of the scene.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PROcclusion.PROcclusionPortal": {
+  "area": "Visuals",
+  "summary": "An opening between two rooms.",
+  "sure": "clear",
+  "members": {
+   "closed": {
+    "note": "A shut door: the other room isn't drawn.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PROcclusion.PROccludable": {
+  "area": "Visuals",
+  "summary": "Something that is only drawn when its room is seen.",
+  "sure": "clear",
+  "members": {
+   "AddRenderers": {
+    "note": "Adds an object's looks to it. Use it when you fix your own model to a game object.",
+    "sure": "clear"
+   },
+   "OnVisibilityChanged": {
+    "note": "Raised when it comes into view or goes.",
+    "sure": "clear"
+   },
+   "RecentlyVisible": {
+    "note": "It was seen just now.",
+    "sure": "clear"
+   },
+   "disableAutoUpdates": {
+    "note": "Leaves it alone.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.PROcclusion.PROccludableReflectionProbe": {
+  "area": "Visuals",
+  "summary": "The same for reflections.",
+  "sure": "clear"
+ },
+ "Footlong.PROcclusion.PROcclusionCamera": {
+  "area": "Visuals",
+  "summary": "The camera it looks from.",
+  "sure": "clear"
+ },
+ "Footlong.EditorScreenshotTool": {
+  "area": "Tools",
+  "summary": "A camera to hold for the developers' screenshots.",
+  "sure": "clear"
+ },
+ "Footlong.EditorScreenshotViewfinder": {
+  "area": "Tools",
+  "summary": "Its viewfinder.",
+  "sure": "clear"
+ },
+ "IconMaker": {
+  "area": "Tools",
+  "summary": "Makes the pictures of all items, for the developers.",
+  "sure": "clear",
+  "members": {
+   "MakeIcon": {
+    "note": "Makes one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PhotoStudioPresetSO": {
+  "area": "Tools",
+  "summary": "Camera settings for that.",
+  "sure": "clear"
+ },
+ "Footlong.ResourcePooper": {
+  "area": "Economy",
+  "summary": "Puts money's worth of materials on a vendo's table as items.",
+  "sure": "clear",
+  "members": {
+   "IsPooping": {
+    "note": "It is busy.",
+    "sure": "clear"
+   },
+   "PoopResources": {
+    "note": "Starts. It probably takes the materials off the account, so it CHANGES THE SAVE. H3Lib doesn't have it, because of its `Nullable`.",
+    "sure": "clear"
+   },
+   "_timePerPoop": {
+    "note": "Seconds per item.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ResourceTypeConfig": {
+  "area": "Economy",
+  "summary": "Which items stand for one material.",
+  "sure": "clear"
+ },
+ "Footlong.SimpleGunSpawner_Hub": {
+  "area": "World",
+  "summary": "Puts out guns in the hub's first rooms.",
+  "sure": "clear"
+ },
+ "Footlong.ResetGunWhenNotHeld": {
+  "area": "World",
+  "summary": "Brings a gun back to its place when you let go.",
+  "sure": "clear"
+ },
+ "Footlong.MeatmasTree": {
+  "area": "World",
+  "summary": "A Christmas tree you can hang ornaments on. What hangs on it is saved.",
+  "sure": "clear",
+  "members": {
+   "AttachOrnament": {
+    "note": "Hangs one on it. CHANGES THE SAVE sooner or later.",
+    "sure": "clear"
+   },
+   "SaveState": {
+    "note": "WRITES THE SAVE.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MeatmasTreeOrnament": {
+  "area": "World",
+  "summary": "An ornament for it.",
+  "sure": "clear"
+ },
+ "Footlong.NaniteCube": {
+  "area": "World",
+  "summary": "A cube that bursts when hit hard.",
+  "sure": "clear",
+  "members": {
+   "Shatter": {
+    "note": "Bursts it.",
+    "sure": "clear"
+   },
+   "onPop": {
+    "note": "A Unity event: it burst.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ForemeatController": {
+  "area": "World",
+  "summary": "Where the Foremeat stands in the hub.",
+  "sure": "clear"
+ },
+ "Footlong.TitleCard": {
+  "area": "World",
+  "summary": "The name of the level when you arrive.",
+  "sure": "clear"
+ },
+ "Footlong.KnockOutBar": {
+  "area": "World",
+  "summary": "A bar you can break out with hits.",
+  "sure": "clear",
+  "members": {
+   "TakeDamage": {
+    "note": "Hurts it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleDestructible": {
+  "area": "World",
+  "summary": "Something that breaks into pieces.",
+  "sure": "clear",
+  "members": {
+   "Destruct": {
+    "note": "Breaks it.",
+    "sure": "clear"
+   },
+   "health": {
+    "note": "What it can take.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HorseshoePost": {
+  "area": "World",
+  "summary": "A post for horseshoes.",
+  "sure": "clear"
+ },
+ "DetachablePlug": {
+  "area": "World",
+  "summary": "A plug on a cable.",
+  "sure": "clear"
+ },
+ "DetachablePlugSocket": {
+  "area": "World",
+  "summary": "A socket for it.",
+  "sure": "clear",
+  "members": {
+   "OnPluggedIn": {
+    "note": "A Unity event: something was plugged in.",
+    "sure": "clear"
+   },
+   "IsReady": {
+    "note": "The right plug is in.",
+    "sure": "clear"
+   }
+  }
+ },
+ "PhysicsInteractionObject": {
+  "area": "World",
+  "summary": "A wheel, lever or slider you turn by hand.",
+  "sure": "clear",
+  "members": {
+   "progress": {
+    "note": "How far it is, 0 to 1 presumably.",
+    "sure": "clear"
+   }
+  }
+ },
+ "GridShifterGraph": {
+  "area": "World",
+  "summary": "A gear stick: it moves only along set lines.",
+  "sure": "clear"
+ },
+ "DoorControl": {
+  "area": "World",
+  "summary": "Opens a door.",
+  "sure": "clear",
+  "members": {
+   "OpenDoor": {
+    "note": "Opens it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Dampener": {
+  "area": "World",
+  "summary": "Slows down how fast something turns.",
+  "sure": "clear"
+ },
+ "Footlong.MovingPlatform": {
+  "area": "World",
+  "summary": "A floor that moves; whether you may teleport onto it.",
+  "sure": "clear"
+ },
+ "Footlong.ModuleList": {
+  "area": "Tools",
+  "summary": "A developers' list of content modules to load. It shows that the game can have more than one module.",
+  "sure": "guess",
+  "members": {
+   "ReloadModules": {
+    "note": "Loads the chosen ones.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.ModuleListItem": {
+  "area": "Tools",
+  "summary": "One of them.",
+  "sure": "guess"
+ },
+ "InputTester": {
+  "area": "Tests",
+  "summary": "A developers' test of buttons.",
+  "sure": "clear"
+ },
+ "InteractionTester": {
+  "area": "Tests",
+  "summary": "A developers' test of doors.",
+  "sure": "clear"
+ },
+ "GoreClickDemo": {
+  "area": "Tests",
+  "summary": "A developers' test: click to shoot.",
+  "sure": "clear"
+ },
+ "SosigDamageDebug": {
+  "area": "Tests",
+  "summary": "Shows the damage picture of a Sosig.",
+  "sure": "clear"
+ },
+ "Footlong.ForceSlowmo": {
+  "area": "Tests",
+  "summary": "Slow motion as soon as it is switched on. An example of how the game calls `StartSlowdown`.",
+  "sure": "clear"
+ },
+ "Footlong.ViewFadeTest": {
+  "area": "Tests",
+  "summary": "A test of `ViewFade`.",
+  "sure": "clear"
+ },
+ "Footlong.TeleportPlayerTest": {
+  "area": "Tests",
+  "summary": "Brings the player to its place.",
+  "sure": "clear",
+  "members": {
+   "TeleportToMe": {
+    "note": "Does it. Shows that the game can move the player from code.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AutoFire": {
+  "area": "Tests",
+  "summary": "Fires a gun by itself.",
+  "sure": "clear"
+ },
+ "Footlong.ThrowablePhysAdjust": {
+  "area": "Tests",
+  "summary": "Sliders for how held things follow the hand.",
+  "sure": "clear"
+ },
+ "Footlong.DoorRandomizer": {
+  "area": "Tests",
+  "summary": "Opens and closes a door at random.",
+  "sure": "clear"
+ },
+ "Footlong.PneumaticStationTest": {
+  "area": "Tests",
+  "summary": "A test of the pneumatic tubes.",
+  "sure": "clear"
+ },
+ "Footlong.MPOCTargetSequence": {
+  "area": "Tests",
+  "summary": "An early shooting course with a clock.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.MPOCLeaderboard": {
+  "area": "Tests",
+  "summary": "Its best times.",
+  "sure": "clear"
+ },
+ "Footlong.TempDebugDisplayFCG": {
+  "area": "Tests",
+  "summary": "Shows what a gun's trigger parts are doing.",
+  "sure": "clear"
+ },
+ "Footlong.DefaultHandPoseSaver": {
+  "area": "Tests",
+  "summary": "Writes down a pose of the hand.",
+  "sure": "clear"
+ },
+ "Footlong.JimsGarbageData": {
+  "area": "Tests",
+  "summary": "A developer's leftovers.",
+  "sure": "guess"
+ },
+ "Footlong.AIAwarenessVerticalSlice": {
+  "area": "Tests",
+  "summary": "From an early demo (\"vertical slice\"). The Sosigs of today are `Footlong.Sosig`; the other ...VerticalSlice classes are leftovers too.",
+  "sure": "guess"
+ },
+ "Footlong.TempScripts.Duplicator": {
+  "area": "Tests",
+  "summary": "Puts out many boxes, for a speed test.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.ReflectionProbeTest": {
+  "area": "Tests",
+  "summary": "A speed test of reflections.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.ScopeDisabler": {
+  "area": "Tests",
+  "summary": "Switches a scope off while nobody holds it.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.ScopeSceneManager": {
+  "area": "Tests",
+  "summary": "A test scene for scopes.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.SoundTester": {
+  "area": "Tests",
+  "summary": "A panel to try the game's sounds.",
+  "sure": "clear",
+  "members": {
+   "_soundEvents": {
+    "note": "The sounds it has.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TempScripts.SoundTestSceneController": {
+  "area": "Tests",
+  "summary": "A panel to try echoes and backgrounds.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.SoundZoneTester": {
+  "area": "Tests",
+  "summary": "A speed test of sound zones.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.FmodEventEmitterLooper": {
+  "area": "Tests",
+  "summary": "Plays a sound again and again.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.StatusEffectGiver": {
+  "area": "Tests",
+  "summary": "Gives the player a status effect. An example for doing it yourself.",
+  "sure": "clear",
+  "members": {
+   "Apply": {
+    "note": "Gives it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TempScripts.TempDisposalBin": {
+  "area": "Tests",
+  "summary": "A bin that removes what falls in.",
+  "sure": "guess"
+ },
+ "Footlong.TempScripts.TempPokeButton": {
+  "area": "Tests",
+  "summary": "A simple button to poke.",
+  "sure": "clear"
+ },
+ "Footlong.TempScripts.TempExtRef": {
+  "area": "Tests",
+  "summary": "A test of content ids.",
+  "sure": "clear"
+ },
+ "KinematicCharacterController.KinematicCharacterMotor": {
+  "area": "Libraries",
+  "summary": "A bought Unity package that moves a body through the world with steps and slopes. In the player's area this is `RaycastCharacterController`; what this one moves isn't known.",
+  "sure": "clear"
+ },
+ "KinematicCharacterController.KinematicCharacterSystem": {
+  "area": "Libraries",
+  "summary": "Runs those bodies.",
+  "sure": "clear"
+ },
+ "Habrador_Computational_Geometry._Delaunay": {
+  "area": "Libraries",
+  "summary": "Part of an open-source geometry library: makes triangles from points. The rest of this namespace is the same library. Not for modding.",
+  "sure": "clear"
+ }
+}

@@ -69,6 +69,7 @@ public sealed unsafe class AppTestMod : Mod
         File.WriteAllText(ModData.Combine("testr.cfg"), "# keep me\ngravity = 0.5\n");
         VendoApp.Register<DemoApp>();
         press = Config.Load(ModData.Combine("apptest.cfg")).Get("press");
+        vendo2 = Config.Load(ModData.Combine("apptest.cfg")).GetInt("vendo", 1) == 2;
         origUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(H3Game.Footlong.Player.Methods.Update, (delegate* unmanaged<nint, nint, void>)&UpdateHook);
         Log.Info("hooked");
     }
@@ -78,7 +79,7 @@ public sealed unsafe class AppTestMod : Mod
     {
         origUpdate(self, method);
         if (done) return;
-        demo ??= DemoApp.All.Find(a => a.Alive);
+        demo ??= vendo2 ? DemoApp.All.Where(a => a.Alive).Skip(1).LastOrDefault() : DemoApp.All.Find(a => a.Alive);
         if (demo == null) return;
         try
         {
@@ -93,47 +94,69 @@ public sealed unsafe class AppTestMod : Mod
 
     static DemoApp? demo;
 
-    // apptest.cfg "press=APP|text": instead of the usual test, opens that app (any mod's), presses the
-    // button in the same row as the text, and logs the app's texts before and after.
+    // apptest.cfg "press=APP|step|step...": instead of the usual test, opens that app (any mod's) and does
+    // the steps, logging and photographing the app after each. A step is a text, to press the button in
+    // the same row, or text>number, to move the slider with that label.
+    // vendo=2 does it on the second vendo (Sandbox Vendo's copy) instead of the first.
     static string press = "";
+    static bool vendo2;
 
     static void PressStep(int n)
     {
-        if (n % 40 != 0) return;
         VendOS os = demo!.VendOS;
-        string[] what = press.Split('|');
-        UnityEngine.Transform? app = VendoApps.Find(os._appContainer!, what[0]);
-        if (app == null) throw new InvalidOperationException($"no app {what[0]}");
-        switch (n / 40)
+        // The game switches a vendo's screen off while the player isn't near it.
+        if (!os.gameObject!.activeSelf)
         {
-            case 2:
+            Log.Info("the screen was off; switching it on");
+            os.gameObject.SetActive(true);
+        }
+        if (n % 40 != 0) return;
+        string[] steps = press.Split('|');
+        UnityEngine.Transform? app = VendoApps.Find(os._appContainer!, steps[0]);
+        if (app == null) throw new InvalidOperationException($"no app {steps[0]}");
+        int step = n / 80 - 1;   // -1 camera, 0 open, then the steps
+        if (n % 80 == 0)
+        {
+            if (step == 0)
+            {
                 StartCamera(os);
                 os.NavigateAppState(new App(app.GetComponent(App.GameClass.TypeObject)!), 0);
-                break;
-            case 4:
-                LogTexts("before", app);
-                Shot("before");
-                UnityEngine.Transform row = Texts(app).First(t => t.text!.Contains(what[1])).transform!.parent!;
-                Click(os, row.GetChild(0)!);
-                break;
-            case 6:
-                LogTexts("after", app);
-                Shot("after");
-                Log.Info("app test done, pressed");
-                done = true;
-                break;
+                Check($"{steps[0]} appears once among the launchers", Launchers(os).Count(l => l._app?._appName == steps[0]) == 1);
+            }
+            else if (step > 0) DoStep(os, app, steps[step]);
+        }
+        else if (step >= 0)
+        {
+            Log.Info($"step {step}{(step > 0 ? " " + steps[step] : "")}:");
+            foreach (H3Game.TMPro.TMP_Text t in Texts(app)) Log.Info($"  | {t.text}");
+            Shot($"step{step}");
+            if (step < steps.Length - 1) return;
+            Log.Info("app test done, pressed");
+            done = true;
         }
     }
 
-    static List<H3Game.TMPro.TMP_Text> Texts(UnityEngine.Transform app)
+    static void DoStep(VendOS os, UnityEngine.Transform app, string step)
     {
-        nint a = app.gameObject!.GetComponentsInternal(H3Game.TMPro.TMP_Text.GameClass.TypeObject, true, true, true, false, 0);
-        return Enumerable.Range(0, (int)Il2Cpp.ArrayLength(a)).Select(i => new H3Game.TMPro.TMP_Text(Il2Cpp.ArrayData<nint>(a)[i])).ToList();
+        string[] slide = step.Split('>');
+        UnityEngine.Transform at = Texts(app).First(t => t.text!.Contains(slide[0])).transform!;
+        if (slide.Length == 1)
+        {
+            UnityEngine.Transform button = at.parent!.GetChild(0)!;
+            Vector3 c = os.transform!.InverseTransformPoint(Center(button));
+            Log.Info($"clicking '{button.name}' at {F(c.x)}, {F(c.y)} on '{os.transform.parent?.name}/{os.name}', handler {os._shootUIHandler!.name} enabled {os._shootUIHandler.isActiveAndEnabled}");
+            Click(os, button);
+            return;
+        }
+        nint slider = at.parent!.gameObject!.GetComponentInChildren(UnityEngine.UI.Slider.GameClass.TypeObject, true);
+        new UnityEngine.UI.Slider(slider).value = float.Parse(slide[1], CultureInfo.InvariantCulture);
     }
 
-    static void LogTexts(string when, UnityEngine.Transform app)
+    // What is on show.
+    static List<H3Game.TMPro.TMP_Text> Texts(UnityEngine.Transform app)
     {
-        foreach (H3Game.TMPro.TMP_Text t in Texts(app)) Log.Info($"{when}: {t.text}");
+        nint a = app.gameObject!.GetComponentsInternal(H3Game.TMPro.TMP_Text.GameClass.TypeObject, true, true, false, false, 0);
+        return Enumerable.Range(0, (int)Il2Cpp.ArrayLength(a)).Select(i => new H3Game.TMPro.TMP_Text(Il2Cpp.ArrayData<nint>(a)[i])).ToList();
     }
 
     static int failed;

@@ -74,7 +74,7 @@ public class VendoGroup : VendoItem
 
     // An on/off switch, like ConfiguR's. onChange runs when the player changes it.
     public VendoToggle Toggle(string label, bool value, Action<bool> onChange) =>
-        new(new VendOSToggle(Copy(Templates._vendOSToggle!, "Toggle " + label)), label, value, onChange);
+        new(new VendOSToggle(CopyCell(Templates._vendOSToggle!, "Toggle " + label)), label, value, onChange);
 
     // One that keeps its value in the app's Settings under key. def is used until there is one.
     public VendoToggle Toggle(string label, string key, bool def, Action<bool>? onChange = null)
@@ -87,7 +87,7 @@ public class VendoGroup : VendoItem
 
     // A slider from min to max; whole: only whole numbers.
     public VendoSlider Slider(string label, float min, float max, float value, Action<float> onChange, bool whole = false) =>
-        new(new FreeVendOSSlider(Copy(Templates._freeVendOSSlider!, "Slider " + label)), label, min, max, value, onChange, whole);
+        new(new FreeVendOSSlider(CopyCell(Templates._freeVendOSSlider!, "Slider " + label)), label, min, max, value, onChange, whole);
 
     public VendoSlider Slider(string label, float min, float max, string key, float def, Action<float>? onChange = null, bool whole = false)
     {
@@ -99,7 +99,7 @@ public class VendoGroup : VendoItem
 
     // One of a few options, by index: a slider that stops at each. Keep the names short.
     public VendoChoice Choice(string label, string[] options, int index, Action<int> onChange) =>
-        new(new FixedVendOSSlider(Copy(Templates._fixedVendOSSlider!, "Choice " + label)), label, options, index, onChange);
+        new(new FixedVendOSSlider(CopyCell(Templates._fixedVendOSSlider!, "Choice " + label)), label, options, index, onChange);
 
     // Settings keep the option's name, so options can be added and moved later.
     public VendoChoice Choice(string label, string[] options, string key, string def, Action<int>? onChange = null)
@@ -155,6 +155,14 @@ public class VendoGroup : VendoItem
     UnityEngine.Transform Parent => Alive
         ? new UnityEngine.Component(Ptr).transform!
         : throw new InvalidOperationException("adding to a page whose vendo is gone");
+
+    // ConfiguR's controls are made for the cells of a grid; on a page or row they need a size.
+    nint CopyCell(UnityEngine.Component template, string name)
+    {
+        nint copy = Copy(template, name);
+        Ui.SetSize(new UnityEngine.Component(copy).gameObject!, 120, 40);
+        return copy;
+    }
 
     nint Copy(UnityEngine.Component template, string name)
     {

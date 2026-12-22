@@ -27,6 +27,9 @@ public static class ModData
 //   var settings = Config.Shared(ModData.Combine("mymod.cfg"));
 //   settings.Set("step", 5);
 //
+// Shared also notices when the file is changed by something else (checked once a second at most), so
+// call it each time instead of keeping what it returns.
+//
 // Use it from the game's main thread.
 public sealed class Config
 {
@@ -99,12 +102,22 @@ public sealed class Config
     static readonly Dictionary<string, Config> shared = new();
     readonly List<(string Key, Func<bool> Changed)> _watchers = new();
     Timer? _saver;
+    bool _unsaved;
+    DateTime _written;   // the file's time when we last read or wrote it
+    long _checked;
 
     public static Config Shared(string path)
     {
-        if (shared.TryGetValue(path, out Config? c)) return c;
+        if (shared.TryGetValue(path, out Config? c))
+        {
+            if (Environment.TickCount64 - c._checked >= 1000) c.Reload();
+            return c;
+        }
+        DateTime written = File.GetLastWriteTimeUtc(path);
         c = Load(path);
         c._path = path;
+        c._written = written;
+        c._checked = Environment.TickCount64;
         return shared[path] = c;
     }
 
@@ -117,6 +130,7 @@ public sealed class Config
         if (key.Trim() != key || key.Length == 0 || key[0] is '#' or ';' || key.Contains('=') || (key + value).AsSpan().ContainsAny('\n', '\r'))
             throw new ArgumentException($"can't be saved in a config file: '{key}' = '{value}'");
         value = value.Trim();
+        if (_path != null) Reload();   // don't write old values over someone else's
         if (_values.TryGetValue(key, out string? old) && old == value) return;
         lock (_lines)
         {
@@ -125,9 +139,9 @@ public sealed class Config
             int at = _lines.FindLastIndex(l => l.TrimStart() is [not '#' and not ';', ..] t && t.IndexOf('=') is >= 0 and var eq && t[..eq].Trim() == key);
             if (at >= 0) _lines[at] = $"{key}={value}";
             else _lines.Add($"{key}={value}");
+            _unsaved = _path != null;
         }
-        for (int i = _watchers.Count - 1; i >= 0; i--)
-            if (_watchers[i].Key == key && !_watchers[i].Changed()) _watchers.RemoveAt(i);
+        Tell(key);
         // Dragging a slider sets many values a second; write once it stops.
         if (_path == null) return;
         _saver ??= new Timer(_ => Save());
@@ -137,14 +151,44 @@ public sealed class Config
     // Runs when the key's value changes, until it returns false.
     internal void Watch(string key, Func<bool> changed) => _watchers.Add((key, changed));
 
+    void Tell(string key)
+    {
+        for (int i = _watchers.Count - 1; i >= 0; i--)
+            if (_watchers[i].Key == key && !_watchers[i].Changed()) _watchers.RemoveAt(i);
+    }
+
+    // Reads the file again if something else has written it.
+    void Reload()
+    {
+        _checked = Environment.TickCount64;
+        var changed = new List<string>();
+        lock (_lines)
+        {
+            DateTime written = File.GetLastWriteTimeUtc(_path!);
+            if (_unsaved || written == _written) return;
+            _written = written;
+            Config now = Load(_path!);
+            foreach (string key in new HashSet<string>([.. _values.Keys, .. now._values.Keys]))
+                if (_values.GetValueOrDefault(key) != now._values.GetValueOrDefault(key)) changed.Add(key);
+            _values.Clear();
+            foreach ((string key, string value) in now._values) _values[key] = value;
+            _lines.Clear();
+            _lines.AddRange(now._lines);
+        }
+        foreach (string key in changed) Tell(key);
+    }
+
     void Save()
     {
         try
         {
-            string text;
-            lock (_lines) text = string.Join('\n', _lines).TrimStart('\n') + "\n";
-            File.WriteAllText(_path + ".new", text);
-            File.Move(_path + ".new", _path!, true);
+            lock (_lines)
+            {
+                File.WriteAllText(_path + ".new", string.Join('\n', _lines).TrimStart('\n') + "\n");
+                File.Move(_path + ".new", _path!, true);
+                _written = File.GetLastWriteTimeUtc(_path!);
+                _unsaved = false;
+            }
         }
         catch (Exception e)
         {

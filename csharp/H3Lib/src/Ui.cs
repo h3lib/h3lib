@@ -45,6 +45,7 @@ static class Ui
         var size = new GameUI.LayoutElement(go.AddComponent(GameUI.LayoutElement.GameClass.TypeObject)!);
         size.minWidth = size.preferredWidth = width;
         size.minHeight = size.preferredHeight = height;
+        size.flexibleWidth = size.flexibleHeight = 0;   // or the control's own layout asks for the whole page
     }
 
     // Items get the size they ask for, no more.

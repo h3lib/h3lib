@@ -140,7 +140,17 @@ public abstract unsafe class VendoApp(string name, Color color)
     void AddTo(VendOS vendos)
     {
         UnityEngine.Transform? container = VendoApps.Container(vendos);
-        if (container == null || VendoApps.Find(container, Name) != null) return;
+        if (container == null) return;
+        // The mark tells our own app from another mod's with the same name, which we leave alone.
+        string mark = "Background " + GetType().FullName;
+        if (VendoApps.Find(container, Name) is { } there)
+        {
+            if (VendoApps.Find(there, mark) == null) return;
+            // Someone (Sandbox Vendo) copied a vendo that already had our app. The game copies what it
+            // looks like, but not what its buttons do.
+            Log.Info($"replacing the copied {Name} app");
+            UnityEngine.Object.DestroyImmediate(there.gameObject);
+        }
         FivR model = FivR.From(container.GetComponentInChildren(FivR.GameClass.TypeObject, true))
             ?? throw new InvalidOperationException("no FivR app to take the canvas settings from");
         _vendos = GcHandle.Weak(vendos);
@@ -160,7 +170,7 @@ public abstract unsafe class VendoApp(string name, Color color)
             app._unlockedSceneDefinitions = model._unlockedSceneDefinitions;
             app._appIcon = MakeIcon();
 
-            UnityEngine.UI.Image background = Ui.NewImage("Background", go.transform!, new Color(0.09f, 0.10f, 0.12f));
+            UnityEngine.UI.Image background = Ui.NewImage(mark, go.transform!, new Color(0.09f, 0.10f, 0.12f));
             Ui.Fill(background.transform!);
             _pageRoot = background;
             _templates = Templates(container);
@@ -191,10 +201,16 @@ public abstract unsafe class VendoApp(string name, Color color)
         H3Game.Footlong.SharedUI.GetHitToUISpace? handler = vendos._shootUIHandler;
         nint old = handler == null ? 0 : handler._canvases;
         if (handler == null || old == 0) return;
-        int n = (int)Il2Cpp.ArrayLength(old);
-        nint grown = Il2Cpp.Api.array_new(UnityEngine.Canvas.GameClass.Ptr, (nuint)n + 1);
-        for (int i = 0; i < n; i++) Il2Cpp.SetArrayItem(grown, i, Il2Cpp.ArrayData<nint>(old)[i]);
-        Il2Cpp.SetArrayItem(grown, n, go.GetComponent(UnityEngine.Canvas.GameClass.TypeObject));
+        // Without destroyed ones, such as a copied app we replaced.
+        var canvases = new List<nint>();
+        for (int i = 0; i < Il2Cpp.ArrayLength(old); i++)
+        {
+            nint canvas = Il2Cpp.ArrayData<nint>(old)[i];
+            if (canvas != 0 && UnityEngine.Object.IsNativeObjectAlive(new UnityEngine.Object(canvas))) canvases.Add(canvas);
+        }
+        nint grown = Il2Cpp.Api.array_new(UnityEngine.Canvas.GameClass.Ptr, (nuint)canvases.Count + 1);
+        for (int i = 0; i < canvases.Count; i++) Il2Cpp.SetArrayItem(grown, i, canvases[i]);
+        Il2Cpp.SetArrayItem(grown, canvases.Count, go.GetComponent(UnityEngine.Canvas.GameClass.TypeObject));
         handler._canvases = grown;
     }
 

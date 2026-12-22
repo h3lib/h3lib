@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- TWEAKR, the mod settings app. Id and version are in mod.json; build with build.ps1. -->
+  <PropertyGroup>
+    <RootNamespace>Tweakr</RootNamespace>
+    <H3ModClass>Tweakr.TweakrMod</H3ModClass>
+    <H3ModTag>TWEAKR</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

@@ -168,6 +168,9 @@ page.Toggle("Infinite ammo", "infinite_ammo", false);
 if (Config.Shared(ModData.Combine("myapp.cfg")).GetBool("infinite_ammo", false)) ...
 ```
 
+`Config.Shared` notices within a second when something else, such as [TWEAKR](../tweakr), changes the file,
+as long as you call it each time instead of keeping what it returns.
+
 **More pages.** `VendoPage more = NewPage("More");` in `Build` makes one with a heading and a Back
 button; `Show(more)` opens it.
 

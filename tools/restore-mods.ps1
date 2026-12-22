@@ -4,7 +4,7 @@
 # Usage: .\restore-mods.ps1 [-Remove <mod id> ...]   (default removes every test mod id below)
 
 param(
-    [string[]]$Remove = @('hellocs', 'sandboxvendocs', 'modrcs', 'apptest', 'h3dump', 'testautohub')
+    [string[]]$Remove = @('hellocs', 'sandboxvendocs', 'modrcs', 'apptest', 'tweakr', 'h3dump', 'testautohub')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,7 +18,7 @@ if (-not (Test-Path $bk)) { throw "no backup at $bk" }
 foreach ($id in $Remove) {
     Remove-Item -Recurse -Force "$md\Mods\$id", "$md\Modloader\early_mods\lib$id.so", "$sl2\early_mods\lib$id.so" -ErrorAction SilentlyContinue
 }
-Remove-Item "$md\apptest.cfg", "$md\testr.cfg" -ErrorAction SilentlyContinue
+Remove-Item "$md\apptest.cfg", "$md\testr.cfg", "$md\tweakr.cfg" -ErrorAction SilentlyContinue
 Copy-Item "$bk\Modloader\*" "$md\Modloader" -Recurse -Force
 Copy-Item "$bk\Mods\*" "$md\Mods" -Recurse -Force
 Copy-Item "$bk\modr.cfg" "$md\modr.cfg" -Force

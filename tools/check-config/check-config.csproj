@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Runs the settings-file code (H3Lib's Config, TWEAKR's CfgFile) on the PC. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\csharp\H3Lib\src\Config.cs" />
+    <Compile Include="..\..\csharp\tweakr\src\CfgFile.cs" />
+  </ItemGroup>
+
+</Project>

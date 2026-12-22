@@ -21,5 +21,5 @@ Limits: MODR doesn't know which mods need each other, and the list is read when 
 
 Status: **0.4.0**, 2026-12-22, XR simulator: Sandbox Vendo switched off (run 47), not loaded after a
 restart and switched on again (run 48), by simulated clicks. Not tried by hand in the hub, or on a Quest.
-**0.4.1** also works on a vendo that was copied with MODR already on it (H3Lib 0.7.1); built, not run.
+**0.4.1** also works on a vendo that was copied with MODR already on it (H3Lib 0.7.1; run 55, with TWEAKR).
 0.3.x was a copy of the C++ mod's list.

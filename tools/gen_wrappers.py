@@ -58,6 +58,11 @@ STRUCTS = {
 }
 # Generic types that are structs; the dump leaves out the .NET base library, so name them here.
 # Structs with the same fields as the plain ExternalReference: H3Lib.GameRef<T>, or the plain one if T has no wrapper.
+NULLABLE = "System.Nullable<"
+UNITY_EVENT = "UnityEngine.Events.UnityEvent"
+# Classes made from a UnityEvent with parameters: the dump doesn't say which. Checked in the game when used.
+UNITY_EVENTS = {"Footlong.EventTracker/ParameterEvent": "<Footlong.EventTracker.EventType,System.Object,System.Object[]>"}
+AUTO = re.compile(r"^<(\w+)>k__BackingField$")   # the field behind "public Action X { get; set; }"
 REFERENCE = "Footlong.Content.ExternalReference<"
 COLLECTIONS = {"System.Collections.Generic.List<": "GameList", "System.Collections.Generic.HashSet<": "GameSet",
                "System.Collections.Generic.Dictionary<": "GameDictionary"}
@@ -332,7 +337,23 @@ class Gen:
         wrapper = self.wrap.get(self.by_dotted.get(name[len(REFERENCE):-1]))
         return f"global::H3Lib.GameRef<{wrapper}>" if wrapper else plain
 
+    def nullable(self, name):
+        """The C# type of a value that may be missing, such as int?, or None."""
+        found = self.item(name[len(NULLABLE):-1]) if name.endswith(">") else None
+        return found[0] + "?" if found and found[1].startswith(("Value<", "Struct<")) else None
+
     # --- events --------------------------------------------------------------------------------
+
+    def unity_event(self, t):
+        """The parameters of a UnityEvent as "<A,B>", "" without any, or None if it isn't one."""
+        if t["name"].startswith(UNITY_EVENT + "<"):
+            return t["name"][len(UNITY_EVENT):]
+        k = t.get("class")
+        while k:
+            if k in UNITY_EVENTS or k == UNITY_EVENT:
+                return UNITY_EVENTS.get(k, "")
+            k = self.classes[k].get("parent") if k in self.classes else None
+        return None
 
     def event_values(self, name):
         """[(C# type, C# reading it from EventValues v)] for a delegate type that returns nothing, or None."""
@@ -449,6 +470,9 @@ class Gen:
         if k == 29 or (k == 21 and t["name"].startswith(tuple(COLLECTIONS))):
             tt = self.collection(t["name"])
             return (tt, "wrap") if tt else ("nint", "ptr")
+        if k == 21 and t["name"].startswith(NULLABLE):
+            tt = self.nullable(t["name"])
+            return (tt, "nullable") if tt else None
         if k == 21 and t["name"].startswith(REFERENCE):
             tt = self.reference(t["name"])
             return (tt, "struct") if tt else None
@@ -569,7 +593,7 @@ class Gen:
                         lines.append(f"nint __v{i} = {pn} == null ? 0 : global::H3Lib.Il2Cpp.String({pn}), __o{i} = __v{i};")
                         lines.append(f"__a[{i}] = (nint)(&__v{i});")
                         post.append(f"if (__v{i} != __o{i}) {pn} = global::H3Lib.Il2Cpp.ToManaged(__v{i})!;")
-                elif how in ("prim", "enum", "struct"):
+                elif how in ("prim", "enum", "struct", "nullable"):
                     lines.append(f"__a[{i}] = (nint)(&{pn});")
                 elif how == "string":
                     lines.append(f"__a[{i}] = {pn} == null ? 0 : global::H3Lib.Il2Cpp.String({pn});")
@@ -593,6 +617,8 @@ class Gen:
             lines += post
             if how in ("prim", "enum", "struct"):
                 lines.append(f"return __r == 0 ? default : *({rt}*)global::H3Lib.Il2Cpp.Unbox(__r);")
+            elif how == "nullable":   # the game gives the value alone, or nothing
+                lines.append(f"return __r == 0 ? null : *({rt[:-1]}*)global::H3Lib.Il2Cpp.Unbox(__r);")
             elif how == "string":
                 lines.append("return global::H3Lib.Il2Cpp.ToManaged(__r);")
             elif how == "wrap":
@@ -757,7 +783,7 @@ class Gen:
             if f.get("literal") or "<" in f["name"] or (is_struct and not f.get("static")):
                 continue
             t = self.map_type(f["type"])
-            if t is None:
+            if t is None or t[1] == "nullable":
                 self.skipped["field"] += 1
                 continue
             name = ident(f["name"])
@@ -796,13 +822,24 @@ class Gen:
         # events, and fields with a delegate that the game uses like one
         events = {m["name"][4:]: (m["params"][0]["type"], m.get("static")) for m in methods
                   if m["name"].startswith("add_") and len(m["params"]) == 1}
+        fields = {}
         for f in c["fields"]:
-            if "<" not in f["name"] and not f.get("literal"):
-                events.setdefault(f["name"], (f["type"], f.get("static")))
+            auto = AUTO.match(f["name"])
+            if ("<" not in f["name"] or auto) and not f.get("literal"):
+                shown = auto.group(1) if auto else f["name"]
+                if shown not in events:
+                    events[shown] = (f["type"], f.get("static"))
+                    fields[shown] = f["name"]
         for event, (t, is_static) in sorted(events.items()):
             if is_struct or t["kind"] not in (18, 21):
                 continue
-            values = self.event_values(t["name"])
+            passed = self.unity_event(t)
+            if passed is None:
+                values, signature = self.event_values(t["name"]), self.event_signature(t["name"])
+            else:
+                values = self.event_values("System.Action" + passed)
+                signature = "UnityEngine.Events.UnityAction" + (passed or "()")
+            event_name = fields.get(event, event)
             name = "Listen" + ident(event).lstrip("@")[:1].upper() + ident(event).lstrip("@")[1:]
             if values is None or name in used:
                 continue
@@ -811,8 +848,8 @@ class Gen:
             action = "global::System.Action" + (f"<{', '.join(tt for tt, _ in values)}>" if values else "")
             members.append(f"    /// <summary>Calls your function when {event} is raised.</summary>")
             members.append(f"    public {'static ' if is_static else ''}global::H3Lib.GameListener {name}({action} action) =>")
-            members.append(f"        global::H3Lib.GameEvent.Listen(M.Class, {'0' if is_static else 'Ptr'}, {cs_string(event)}, "
-                           f"(ref global::H3Lib.EventValues v) => action({', '.join(read for _, read in values)}), {cs_string(self.event_signature(t['name']))});")
+            members.append(f"        global::H3Lib.GameEvent.Listen(M.Class, {'0' if is_static else 'Ptr'}, {cs_string(event_name)}, "
+                           f"(ref global::H3Lib.EventValues v) => action({', '.join(read for _, read in values)}), {cs_string(signature)});")
 
         out += lookups
         out += members

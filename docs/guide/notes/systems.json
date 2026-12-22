@@ -845,8 +845,8 @@
   "use": "foreach (var (k, s) in Settings.I!.settings!) Log.Info($\"{k}: {s!.name} ({s.settingType})\");\nSettings.I.ListenOnSettingsChanged(() => Log.Info(\"a setting changed\"));",
   "members": {
    "settings": {
-    "note": "All settings by key. List them once to find the key you need; the keys aren't in the type dump.",
-    "sure": "clear"
+    "note": "All 46, by key: smoothLocomotion, turnMode, gore, playerDamage, gravity...",
+    "sure": "tested"
    },
    "GetSetting": {
     "note": "One setting by its key. What it does for a key that doesn't exist isn't known, so take keys from `settings`.",
@@ -881,8 +881,8 @@
     "sure": "clear"
    },
    "GetIntValue": {
-    "note": "Reads a number from the saved data. Not in H3Lib, which has no `Nullable`.",
-    "sure": "clear"
+    "note": "Turns a saved value into a number, or null.",
+    "sure": "tested"
    },
    "SettingLocale": {
     "note": "Applies the language.",
@@ -895,6 +895,10 @@
    "GetAndroidPackageName": {
     "note": "The game's package name.",
     "sure": "clear"
+   },
+   "GetFloatValue": {
+    "note": "Turns a saved value into a number, or null.",
+    "sure": "tested"
    }
   }
  },
@@ -1409,8 +1413,8 @@
   "sure": "clear",
   "members": {
    "Autosave": {
-    "note": "WRITES THE SAVE: the loose items as they are now.",
-    "sure": "clear"
+    "note": "Writes the loose things of the hub to HubItemsAutosave in the player's save.",
+    "sure": "tested"
    },
    "ClearAutosave": {
     "note": "CHANGES THE SAVE: empties that list. Probably runs once the items are put away, so an empty list may be normal.",
@@ -1421,24 +1425,28 @@
     "sure": "guess"
    },
    "StoreLooseItems": {
-    "note": "Puts them into storage.",
-    "sure": "clear"
+    "note": "Sets hasStored and empties HubItemsAutosave in the save, so an empty file is normal. It should put the things into the player's storage; they stay in the scene.",
+    "sure": "tested"
    },
    "OnApplicationPause": {
     "note": "Unity message: autosaves when the headset is taken off.",
     "sure": "guess"
+   },
+   "SerializeLooseItems": {
+    "note": "Gives the loose things as data, without saving anything.",
+    "sure": "tested"
    }
   }
  },
  "Footlong.DoNotAutoStore": {
   "area": "Saving",
   "summary": "A mark on an object: don't put it into the hub's storage. Useful on everything a mod spawns in the hub.",
-  "sure": "clear",
-  "use": "DoNotAutoStore.AddTo(GameItems.SpawnInFront(item)!);",
+  "sure": "tested",
+  "use": "GameItems.KeepOutOfStorage(GameItems.SpawnInFront(item)!);",
   "members": {
    "AddTo": {
-    "note": "Marks an object. Not tested yet.",
-    "sure": "clear"
+    "note": "Marks an object. The game then leaves it out when it saves the loose things of the hub.",
+    "sure": "tested"
    },
    "DeleteOnGrab": {
     "note": "The mark goes away when the player takes the object.",
@@ -1489,12 +1497,12 @@
  "Footlong.Serialization.ObjectSerialization": {
   "area": "Saving",
   "summary": "Turns objects into data and back: a gun with its magazine, rounds and attachments. Good for copying or moving things without touching the save.",
-  "sure": "clear",
+  "sure": "tested",
   "use": "var state = ObjectSerialization.SaveObjectState(gun.gameObject, false);\nObjectSerialization.RestoreObjects(state, position, Quaternion.identity);   // a copy",
   "members": {
    "SaveObjectState": {
-    "note": "Reads an object and, unless `rootOnly`, all that is attached to it. Doesn't write a file.",
-    "sure": "clear"
+    "note": "The object and what is attached to it, as data. A loaded AK came back with its magazine and all 11 rounds.",
+    "sure": "tested"
    },
    "SaveObjectStates": {
     "note": "The same for several objects.",
@@ -1505,8 +1513,8 @@
     "sure": "clear"
    },
    "RestoreObjects": {
-    "note": "Makes the objects again at a place. A way to copy a gun; not tested.",
-    "sure": "clear"
+    "note": "Makes the objects again. A gun and its magazine come back as two objects, connected.",
+    "sure": "tested"
    },
    "RestoreObjectsAsync": {
     "note": "The same without a hitch. An `nint` in H3Lib.",
@@ -1669,16 +1677,16 @@
  },
  "Footlong.EventTracker": {
   "area": "Progress",
-  "summary": "Hears about nearly everything the player does: kills, shots, grabs, jumps, reloads. Work orders, lessons and the play stats count with it. The best single place to follow the player, but H3Lib can't listen to its Unity event directly yet.",
-  "sure": "clear",
+  "summary": "Hears about nearly everything the player does: kills, shots, grabs, throws, crouching, reloads. Work orders, lessons and the play stats count with it. The best single place to follow the player.",
+  "sure": "tested",
   "members": {
    "Track": {
     "note": "The game reports something here. The game calls it directly, so a `Hook` on it most likely sees nothing. Calling it yourself COUNTS for work orders and stats, which are saved.",
     "sure": "clear"
    },
    "OnEventTracked": {
-    "note": "The Unity event behind it, with the kind, the object and more data. Its wrapper has no way to add a listener yet; hook `PlayStatsManager.OnEventTracked` instead (see the recipes).",
-    "sure": "clear"
+    "note": "Every action, with the object it came from. H3Lib: `ListenOnEventTracked`. Some, such as UnCrouch, can come every frame.",
+    "sure": "tested"
    },
    "IsEventValid": {
     "note": "Whether something that happened fits a work order's conditions.",
@@ -1688,7 +1696,8 @@
     "note": "Conditions that hold for everything.",
     "sure": "guess"
    }
-  }
+  },
+  "use": "EventTracker.I!.ListenOnEventTracked((what, source, more) => Log.Info($\"{what}\"));"
  },
  "Footlong.EventTracker/EventType": {
   "area": "Progress",
@@ -1772,8 +1781,8 @@
     "sure": "clear"
    },
    "OnEventTracked": {
-    "note": "Gets everything the player does. The game calls it through a Unity event, so a hook installed in `OnLoad` should see it; not tested.",
-    "sure": "clear"
+    "note": "Gets every event of EventTracker. A hook installed in OnLoad hears them.",
+    "sure": "tested"
    },
    "_gameMode": {
     "note": "The game mode that is counted for now.",

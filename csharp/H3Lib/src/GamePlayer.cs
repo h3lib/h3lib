@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using H3Game.Footlong;
 using H3Game.Footlong.Content;
@@ -263,4 +264,30 @@ public static unsafe class GamePlayer
         ArgumentOutOfRangeException.ThrowIfNegative(amount);
         if (ExperienceManager.I != null) ExperienceManager.AwardExperience(amount);
     }
+
+    // --- effects -------------------------------------------------------------------------------------
+
+    // Gives the player a power-up's effect for some seconds, false if there is no player. strength is the game's
+    // "magnitude": what it means differs per effect. For LowGravity it is how much of the gravity goes away.
+    public static bool AddEffect(PlayerEffect effect, float seconds, float strength = 1)
+    {
+        if (Player.I?._statusEffectCollection is not { } effects) return false;
+        Il2CppClass works = effect switch
+        {
+            PlayerEffect.Healing => HealingStatusEffect.GameClass,
+            PlayerEffect.LowGravity => LowGravityStatusEffect.GameClass,
+            _ => StatusEffect.GameClass,   // the rest of the game only asks whether it is there
+        };
+        effects.AddEffect(DefOf(effect), works.TypeObject, seconds, strength);
+        return true;
+    }
+
+    public static bool HasEffect(PlayerEffect effect) => Player.I?._statusEffectCollection?.HasEffect(DefOf(effect)) == true;
+
+    static StatusEffectDef DefOf(PlayerEffect effect) =>
+        GameContent.All<StatusEffectDef>().FirstOrDefault(d => d.name == effect.ToString()) ?? throw new MissingMemberException($"the game has no effect {effect}");
 }
+
+// The effects of the game's power-ups. The one for slow motion doesn't slow anything by itself:
+// GameWorld.SlowMotion does.
+public enum PlayerEffect { DamageResist, Ghost, Healing, InfiniteAmmo, LowGravity, MuscleMeat, QuadDamage }

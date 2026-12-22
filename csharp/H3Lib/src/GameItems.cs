@@ -59,6 +59,10 @@ public static class GameItems
         return Spawn(item, head.position + ahead * distance - Vector3.up * 0.3f);
     }
 
+    // The game puts what lies around in the hub into the player's storage, so what a mod spawns there can end up in
+    // the save. This keeps a thing out of it.
+    public static void KeepOutOfStorage(GameObject thing) => DoNotAutoStore.AddTo(thing);
+
     // Which item an object in the world is, or is a part of. Null for scenery.
     public static ItemDef? Of(GameObject thing) =>
         ItemDef.From(thing.GetComponentInParent<SerializableObjectRoot>(true)?._itemDef.Asset);

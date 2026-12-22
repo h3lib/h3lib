@@ -711,7 +711,7 @@
  },
  "Footlong.Content.CommonStatusEffects": {
   "area": "Content",
-  "summary": "Quick ways to the well-known status effects. How to give one to the player is in the recipes.",
+  "summary": "The well-known effects by name. In the hub, Slowmo threw \"unset or invalid reference\"; `GamePlayer.AddEffect` finds them another way.",
   "sure": "clear",
   "members": {
    "InfiniteAmmo": {
@@ -2089,12 +2089,12 @@
  "Footlong.LedSign": {
   "area": "Helpers",
   "summary": "A sign with running text in the scene. You can write on it.",
-  "sure": "clear",
+  "sure": "tested",
   "use": "foreach (LedSign sign in GameObjects.All<LedSign>()) sign.Text = \"HELLO\";",
   "members": {
    "Text": {
-    "note": "What it says. Setting it should show at once; not tested.",
-    "sure": "clear"
+    "note": "What the sign says. The hub has four, such as Challenges and Sandboxes.",
+    "sure": "tested"
    },
    "LocalizedText": {
     "note": "What it says, by a translation key.",

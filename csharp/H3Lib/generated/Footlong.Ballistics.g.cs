@@ -4194,6 +4194,7 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileMaterialStack"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.UnityEngine.EntityId ColliderID;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public global::H3Game.Unity.Mathematics.float4x4? TransformState;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Collider")) : __m0;
         public global::H3Game.UnityEngine.Collider? Collider

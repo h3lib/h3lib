@@ -88,35 +88,37 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod __m40;
         static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("HandleKeyEvent", "UnityEngine.KeyCode", "UnityEngine.EventModifiers")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("PerformOperation", "UnityEngine.TextEditOp")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("TextEditOpFromEnum", "UnityEngine.KeyCode", "UnityEngine.EventModifiers", "System.Boolean")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("DeleteLineBack")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("PerformOperation", "UnityEngine.TextEditOp")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("DeleteWordBack")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("DeleteLineBack")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("DeleteWordForward")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("DeleteWordBack")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("Delete")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("DeleteWordForward")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("Backspace")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("Delete")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("DeleteSelection")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("Backspace")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("ReplaceSelection", "System.String")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("DeleteSelection")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("Insert", "System.Char")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("ReplaceSelection", "System.String")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("CanPaste")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("Insert", "System.Char")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("Cut")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("CanPaste")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("Paste")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("Cut")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("ReplaceNewlinesWithSpaces", "System.String")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("Paste")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("OnBlur")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("ReplaceNewlinesWithSpaces", "System.String")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("TouchScreenKeyboardShouldBeUsed")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("OnBlur")) : __m70;
+        static global::H3Lib.Il2CppMethod __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("TouchScreenKeyboardShouldBeUsed")) : __m72;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_TextSelectingUtility")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -284,84 +286,93 @@ namespace H3Game.UnityEngine
             nint __r = _m40.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
+        public static global::H3Game.UnityEngine.TextEditOp? TextEditOpFromEnum(global::H3Game.UnityEngine.KeyCode key, global::H3Game.UnityEngine.EventModifiers modifiers, bool IsMacOsFamily)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)(&key);
+            __a[1] = (nint)(&modifiers);
+            __a[2] = (nint)(&IsMacOsFamily);
+            nint __r = _m42.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.TextEditOp*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public void PerformOperation(global::H3Game.UnityEngine.TextEditOp operation)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&operation);
-            _m42.InvokeRaw(Ptr, __a);
+            _m44.InvokeRaw(Ptr, __a);
         }
         public bool DeleteLineBack()
-        {
-            nint __r = _m44.InvokeRaw(Ptr, null);
-            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
-        }
-        public bool DeleteWordBack()
         {
             nint __r = _m46.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool DeleteWordForward()
+        public bool DeleteWordBack()
         {
             nint __r = _m48.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool Delete()
+        public bool DeleteWordForward()
         {
             nint __r = _m50.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool Backspace()
+        public bool Delete()
         {
             nint __r = _m52.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public bool DeleteSelection()
+        public bool Backspace()
         {
             nint __r = _m54.InvokeRaw(Ptr, null);
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public bool DeleteSelection()
+        {
+            nint __r = _m56.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void ReplaceSelection(string replace)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = replace == null ? 0 : global::H3Lib.Il2Cpp.String(replace);
-            _m56.InvokeRaw(Ptr, __a);
+            _m58.InvokeRaw(Ptr, __a);
         }
         public bool Insert(char c)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&c);
-            nint __r = _m58.InvokeRaw(Ptr, __a);
+            nint __r = _m60.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool CanPaste()
         {
-            nint __r = _m60.InvokeRaw(Ptr, null);
+            nint __r = _m62.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool Cut()
         {
-            nint __r = _m62.InvokeRaw(Ptr, null);
+            nint __r = _m64.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool Paste()
         {
-            nint __r = _m64.InvokeRaw(Ptr, null);
+            nint __r = _m66.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static string ReplaceNewlinesWithSpaces(string value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value == null ? 0 : global::H3Lib.Il2Cpp.String(value);
-            nint __r = _m66.InvokeRaw(0, __a);
+            nint __r = _m68.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public void OnBlur()
         {
-            _m68.InvokeRaw(Ptr, null);
+            _m70.InvokeRaw(Ptr, null);
         }
         public bool TouchScreenKeyboardShouldBeUsed()
         {
-            nint __r = _m70.InvokeRaw(Ptr, null);
+            nint __r = _m72.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.TextSelectingUtilities? m_TextSelectingUtility { get => global::H3Game.UnityEngine.TextSelectingUtilities.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -390,21 +401,22 @@ namespace H3Game.UnityEngine
             public static global::H3Lib.Il2CppMethod EnableCursorPreviewState => _m36;
             public static global::H3Lib.Il2CppMethod RestoreCursorState => _m38;
             public static global::H3Lib.Il2CppMethod HandleKeyEvent => _m40;
-            public static global::H3Lib.Il2CppMethod PerformOperation => _m42;
-            public static global::H3Lib.Il2CppMethod DeleteLineBack => _m44;
-            public static global::H3Lib.Il2CppMethod DeleteWordBack => _m46;
-            public static global::H3Lib.Il2CppMethod DeleteWordForward => _m48;
-            public static global::H3Lib.Il2CppMethod Delete => _m50;
-            public static global::H3Lib.Il2CppMethod Backspace => _m52;
-            public static global::H3Lib.Il2CppMethod DeleteSelection => _m54;
-            public static global::H3Lib.Il2CppMethod ReplaceSelection => _m56;
-            public static global::H3Lib.Il2CppMethod Insert => _m58;
-            public static global::H3Lib.Il2CppMethod CanPaste => _m60;
-            public static global::H3Lib.Il2CppMethod Cut => _m62;
-            public static global::H3Lib.Il2CppMethod Paste => _m64;
-            public static global::H3Lib.Il2CppMethod ReplaceNewlinesWithSpaces => _m66;
-            public static global::H3Lib.Il2CppMethod OnBlur => _m68;
-            public static global::H3Lib.Il2CppMethod TouchScreenKeyboardShouldBeUsed => _m70;
+            public static global::H3Lib.Il2CppMethod TextEditOpFromEnum => _m42;
+            public static global::H3Lib.Il2CppMethod PerformOperation => _m44;
+            public static global::H3Lib.Il2CppMethod DeleteLineBack => _m46;
+            public static global::H3Lib.Il2CppMethod DeleteWordBack => _m48;
+            public static global::H3Lib.Il2CppMethod DeleteWordForward => _m50;
+            public static global::H3Lib.Il2CppMethod Delete => _m52;
+            public static global::H3Lib.Il2CppMethod Backspace => _m54;
+            public static global::H3Lib.Il2CppMethod DeleteSelection => _m56;
+            public static global::H3Lib.Il2CppMethod ReplaceSelection => _m58;
+            public static global::H3Lib.Il2CppMethod Insert => _m60;
+            public static global::H3Lib.Il2CppMethod CanPaste => _m62;
+            public static global::H3Lib.Il2CppMethod Cut => _m64;
+            public static global::H3Lib.Il2CppMethod Paste => _m66;
+            public static global::H3Lib.Il2CppMethod ReplaceNewlinesWithSpaces => _m68;
+            public static global::H3Lib.Il2CppMethod OnBlur => _m70;
+            public static global::H3Lib.Il2CppMethod TouchScreenKeyboardShouldBeUsed => _m72;
         }
     }
 
@@ -530,115 +542,117 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod __m34;
         static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("PerformOperation", "UnityEngine.TextSelectOp")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ClearCursorPos")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("TextSelectOpFromEnum", "UnityEngine.KeyCode", "UnityEngine.EventModifiers", "System.Boolean")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("OnFocus", "System.Boolean")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ClearCursorPos")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("SelectAll")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("OnFocus", "System.Boolean")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("SelectNone")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("SelectAll")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("SelectLeft")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("SelectNone")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("SelectRight")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("SelectLeft")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("SelectUp")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("SelectRight")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("SelectDown")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("SelectUp")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("SelectTextEnd")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("SelectDown")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("SelectTextStart")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("SelectTextEnd")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("SelectToStartOfNextWord")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("SelectTextStart")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("SelectToEndOfPreviousWord")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("SelectToStartOfNextWord")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("SelectWordRight")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("SelectToEndOfPreviousWord")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("SelectWordLeft")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("SelectWordRight")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("SelectGraphicalLineStart")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("SelectWordLeft")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("SelectGraphicalLineEnd")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("SelectGraphicalLineStart")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("SelectParagraphForward")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("SelectGraphicalLineEnd")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("SelectParagraphBackward")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("SelectParagraphForward")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("SelectCurrentWord")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("SelectParagraphBackward")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("SelectCurrentParagraph")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("SelectCurrentWord")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("MoveRight")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("SelectCurrentParagraph")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("MoveLeft")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("MoveRight")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("MoveUp")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("MoveLeft")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("MoveDown")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("MoveUp")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("MoveLineStart")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("MoveDown")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("MoveLineEnd")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("MoveLineStart")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("MoveGraphicalLineStart")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("MoveLineEnd")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("MoveGraphicalLineEnd")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("MoveGraphicalLineStart")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("MoveTextStart")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("MoveGraphicalLineEnd")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("MoveTextEnd")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("MoveTextStart")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("MoveParagraphForward")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("MoveTextEnd")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("MoveParagraphBackward")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("MoveParagraphForward")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("MoveWordRight")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("MoveParagraphBackward")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("MoveToStartOfNextWord")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("MoveWordRight")) : __m102;
         static global::H3Lib.Il2CppMethod __m104;
-        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("MoveToEndOfPreviousWord")) : __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("MoveToStartOfNextWord")) : __m104;
         static global::H3Lib.Il2CppMethod __m106;
-        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("MoveWordLeft")) : __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("MoveToEndOfPreviousWord")) : __m106;
         static global::H3Lib.Il2CppMethod __m108;
-        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("MouseDragSelectsWholeWords", "System.Boolean")) : __m108;
+        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("MoveWordLeft")) : __m108;
         static global::H3Lib.Il2CppMethod __m110;
-        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("ExpandSelectGraphicalLineStart")) : __m110;
+        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("MouseDragSelectsWholeWords", "System.Boolean")) : __m110;
         static global::H3Lib.Il2CppMethod __m112;
-        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("ExpandSelectGraphicalLineEnd")) : __m112;
+        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("ExpandSelectGraphicalLineStart")) : __m112;
         static global::H3Lib.Il2CppMethod __m114;
-        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("DblClickSnap", "UnityEngine.TextSelectingUtilities.DblClickSnapping")) : __m114;
+        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("ExpandSelectGraphicalLineEnd")) : __m114;
         static global::H3Lib.Il2CppMethod __m116;
-        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("MoveCursorToPosition_Internal", "UnityEngine.Vector2", "System.Boolean")) : __m116;
+        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("DblClickSnap", "UnityEngine.TextSelectingUtilities.DblClickSnapping")) : __m116;
         static global::H3Lib.Il2CppMethod __m118;
-        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("SelectToPosition", "UnityEngine.Vector2")) : __m118;
+        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("MoveCursorToPosition_Internal", "UnityEngine.Vector2", "System.Boolean")) : __m118;
         static global::H3Lib.Il2CppMethod __m120;
-        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("FindNextSeperator", "System.Int32")) : __m120;
+        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("SelectToPosition", "UnityEngine.Vector2")) : __m120;
         static global::H3Lib.Il2CppMethod __m122;
-        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("FindPrevSeperator", "System.Int32")) : __m122;
+        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("FindNextSeperator", "System.Int32")) : __m122;
         static global::H3Lib.Il2CppMethod __m124;
-        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("FindStartOfNextWord", "System.Int32")) : __m124;
+        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("FindPrevSeperator", "System.Int32")) : __m124;
         static global::H3Lib.Il2CppMethod __m126;
-        static global::H3Lib.Il2CppMethod _m126 => __m126.IsNull ? (__m126 = M.Class.Method("FindEndOfPreviousWord", "System.Int32")) : __m126;
+        static global::H3Lib.Il2CppMethod _m126 => __m126.IsNull ? (__m126 = M.Class.Method("FindStartOfNextWord", "System.Int32")) : __m126;
         static global::H3Lib.Il2CppMethod __m128;
-        static global::H3Lib.Il2CppMethod _m128 => __m128.IsNull ? (__m128 = M.Class.Method("FindEndOfClassification", "System.Int32", "UnityEngine.TextSelectingUtilities.Direction")) : __m128;
+        static global::H3Lib.Il2CppMethod _m128 => __m128.IsNull ? (__m128 = M.Class.Method("FindEndOfPreviousWord", "System.Int32")) : __m128;
         static global::H3Lib.Il2CppMethod __m130;
-        static global::H3Lib.Il2CppMethod _m130 => __m130.IsNull ? (__m130 = M.Class.Method("ClampTextIndex", "System.Int32")) : __m130;
+        static global::H3Lib.Il2CppMethod _m130 => __m130.IsNull ? (__m130 = M.Class.Method("FindEndOfClassification", "System.Int32", "UnityEngine.TextSelectingUtilities.Direction")) : __m130;
         static global::H3Lib.Il2CppMethod __m132;
-        static global::H3Lib.Il2CppMethod _m132 => __m132.IsNull ? (__m132 = M.Class.Method("IndexOfEndOfLine", "System.Int32")) : __m132;
+        static global::H3Lib.Il2CppMethod _m132 => __m132.IsNull ? (__m132 = M.Class.Method("ClampTextIndex", "System.Int32")) : __m132;
         static global::H3Lib.Il2CppMethod __m134;
-        static global::H3Lib.Il2CppMethod _m134 => __m134.IsNull ? (__m134 = M.Class.Method("PreviousCodePointIndex", "System.Int32")) : __m134;
+        static global::H3Lib.Il2CppMethod _m134 => __m134.IsNull ? (__m134 = M.Class.Method("IndexOfEndOfLine", "System.Int32")) : __m134;
         static global::H3Lib.Il2CppMethod __m136;
-        static global::H3Lib.Il2CppMethod _m136 => __m136.IsNull ? (__m136 = M.Class.Method("NextCodePointIndex", "System.Int32")) : __m136;
+        static global::H3Lib.Il2CppMethod _m136 => __m136.IsNull ? (__m136 = M.Class.Method("PreviousCodePointIndex", "System.Int32")) : __m136;
         static global::H3Lib.Il2CppMethod __m138;
-        static global::H3Lib.Il2CppMethod _m138 => __m138.IsNull ? (__m138 = M.Class.Method("GetGraphicalLineStart", "System.Int32")) : __m138;
+        static global::H3Lib.Il2CppMethod _m138 => __m138.IsNull ? (__m138 = M.Class.Method("NextCodePointIndex", "System.Int32")) : __m138;
         static global::H3Lib.Il2CppMethod __m140;
-        static global::H3Lib.Il2CppMethod _m140 => __m140.IsNull ? (__m140 = M.Class.Method("GetGraphicalLineEnd", "System.Int32")) : __m140;
+        static global::H3Lib.Il2CppMethod _m140 => __m140.IsNull ? (__m140 = M.Class.Method("GetGraphicalLineStart", "System.Int32")) : __m140;
         static global::H3Lib.Il2CppMethod __m142;
-        static global::H3Lib.Il2CppMethod _m142 => __m142.IsNull ? (__m142 = M.Class.Method("Copy")) : __m142;
+        static global::H3Lib.Il2CppMethod _m142 => __m142.IsNull ? (__m142 = M.Class.Method("GetGraphicalLineEnd", "System.Int32")) : __m142;
         static global::H3Lib.Il2CppMethod __m144;
-        static global::H3Lib.Il2CppMethod _m144 => __m144.IsNull ? (__m144 = M.Class.Method("ClassifyChar", "System.Int32")) : __m144;
+        static global::H3Lib.Il2CppMethod _m144 => __m144.IsNull ? (__m144 = M.Class.Method("Copy")) : __m144;
+        static global::H3Lib.Il2CppMethod __m146;
+        static global::H3Lib.Il2CppMethod _m146 => __m146.IsNull ? (__m146 = M.Class.Method("ClassifyChar", "System.Int32")) : __m146;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("dblClickSnap")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -805,211 +819,220 @@ namespace H3Game.UnityEngine
             nint __r = _m34.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
+        public static global::H3Game.UnityEngine.TextSelectOp? TextSelectOpFromEnum(global::H3Game.UnityEngine.KeyCode key, global::H3Game.UnityEngine.EventModifiers modifiers, bool IsMacOsFamily)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)(&key);
+            __a[1] = (nint)(&modifiers);
+            __a[2] = (nint)(&IsMacOsFamily);
+            nint __r = _m36.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.TextSelectOp*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public void ClearCursorPos()
         {
-            _m36.InvokeRaw(Ptr, null);
+            _m38.InvokeRaw(Ptr, null);
         }
         public void OnFocus(bool selectAll)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&selectAll);
-            _m38.InvokeRaw(Ptr, __a);
+            _m40.InvokeRaw(Ptr, __a);
         }
         public void SelectAll()
         {
-            _m40.InvokeRaw(Ptr, null);
+            _m42.InvokeRaw(Ptr, null);
         }
         public void SelectNone()
         {
-            _m42.InvokeRaw(Ptr, null);
+            _m44.InvokeRaw(Ptr, null);
         }
         public void SelectLeft()
         {
-            _m44.InvokeRaw(Ptr, null);
+            _m46.InvokeRaw(Ptr, null);
         }
         public void SelectRight()
         {
-            _m46.InvokeRaw(Ptr, null);
+            _m48.InvokeRaw(Ptr, null);
         }
         public void SelectUp()
         {
-            _m48.InvokeRaw(Ptr, null);
+            _m50.InvokeRaw(Ptr, null);
         }
         public void SelectDown()
         {
-            _m50.InvokeRaw(Ptr, null);
+            _m52.InvokeRaw(Ptr, null);
         }
         public void SelectTextEnd()
         {
-            _m52.InvokeRaw(Ptr, null);
+            _m54.InvokeRaw(Ptr, null);
         }
         public void SelectTextStart()
         {
-            _m54.InvokeRaw(Ptr, null);
+            _m56.InvokeRaw(Ptr, null);
         }
         public void SelectToStartOfNextWord()
         {
-            _m56.InvokeRaw(Ptr, null);
+            _m58.InvokeRaw(Ptr, null);
         }
         public void SelectToEndOfPreviousWord()
         {
-            _m58.InvokeRaw(Ptr, null);
+            _m60.InvokeRaw(Ptr, null);
         }
         public void SelectWordRight()
         {
-            _m60.InvokeRaw(Ptr, null);
+            _m62.InvokeRaw(Ptr, null);
         }
         public void SelectWordLeft()
         {
-            _m62.InvokeRaw(Ptr, null);
+            _m64.InvokeRaw(Ptr, null);
         }
         public void SelectGraphicalLineStart()
         {
-            _m64.InvokeRaw(Ptr, null);
+            _m66.InvokeRaw(Ptr, null);
         }
         public void SelectGraphicalLineEnd()
         {
-            _m66.InvokeRaw(Ptr, null);
+            _m68.InvokeRaw(Ptr, null);
         }
         public void SelectParagraphForward()
         {
-            _m68.InvokeRaw(Ptr, null);
+            _m70.InvokeRaw(Ptr, null);
         }
         public void SelectParagraphBackward()
         {
-            _m70.InvokeRaw(Ptr, null);
+            _m72.InvokeRaw(Ptr, null);
         }
         public void SelectCurrentWord()
         {
-            _m72.InvokeRaw(Ptr, null);
+            _m74.InvokeRaw(Ptr, null);
         }
         public void SelectCurrentParagraph()
         {
-            _m74.InvokeRaw(Ptr, null);
+            _m76.InvokeRaw(Ptr, null);
         }
         public void MoveRight()
         {
-            _m76.InvokeRaw(Ptr, null);
+            _m78.InvokeRaw(Ptr, null);
         }
         public void MoveLeft()
         {
-            _m78.InvokeRaw(Ptr, null);
+            _m80.InvokeRaw(Ptr, null);
         }
         public void MoveUp()
         {
-            _m80.InvokeRaw(Ptr, null);
+            _m82.InvokeRaw(Ptr, null);
         }
         public void MoveDown()
         {
-            _m82.InvokeRaw(Ptr, null);
+            _m84.InvokeRaw(Ptr, null);
         }
         public void MoveLineStart()
         {
-            _m84.InvokeRaw(Ptr, null);
+            _m86.InvokeRaw(Ptr, null);
         }
         public void MoveLineEnd()
         {
-            _m86.InvokeRaw(Ptr, null);
+            _m88.InvokeRaw(Ptr, null);
         }
         public void MoveGraphicalLineStart()
         {
-            _m88.InvokeRaw(Ptr, null);
+            _m90.InvokeRaw(Ptr, null);
         }
         public void MoveGraphicalLineEnd()
         {
-            _m90.InvokeRaw(Ptr, null);
+            _m92.InvokeRaw(Ptr, null);
         }
         public void MoveTextStart()
         {
-            _m92.InvokeRaw(Ptr, null);
+            _m94.InvokeRaw(Ptr, null);
         }
         public void MoveTextEnd()
         {
-            _m94.InvokeRaw(Ptr, null);
+            _m96.InvokeRaw(Ptr, null);
         }
         public void MoveParagraphForward()
         {
-            _m96.InvokeRaw(Ptr, null);
+            _m98.InvokeRaw(Ptr, null);
         }
         public void MoveParagraphBackward()
         {
-            _m98.InvokeRaw(Ptr, null);
+            _m100.InvokeRaw(Ptr, null);
         }
         public void MoveWordRight()
         {
-            _m100.InvokeRaw(Ptr, null);
+            _m102.InvokeRaw(Ptr, null);
         }
         public void MoveToStartOfNextWord()
         {
-            _m102.InvokeRaw(Ptr, null);
+            _m104.InvokeRaw(Ptr, null);
         }
         public void MoveToEndOfPreviousWord()
         {
-            _m104.InvokeRaw(Ptr, null);
+            _m106.InvokeRaw(Ptr, null);
         }
         public void MoveWordLeft()
         {
-            _m106.InvokeRaw(Ptr, null);
+            _m108.InvokeRaw(Ptr, null);
         }
         public void MouseDragSelectsWholeWords(bool on)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&on);
-            _m108.InvokeRaw(Ptr, __a);
+            _m110.InvokeRaw(Ptr, __a);
         }
         public void ExpandSelectGraphicalLineStart()
         {
-            _m110.InvokeRaw(Ptr, null);
+            _m112.InvokeRaw(Ptr, null);
         }
         public void ExpandSelectGraphicalLineEnd()
         {
-            _m112.InvokeRaw(Ptr, null);
+            _m114.InvokeRaw(Ptr, null);
         }
         public void DblClickSnap(global::H3Game.UnityEngine.TextSelectingUtilities_DblClickSnapping snapping)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&snapping);
-            _m114.InvokeRaw(Ptr, __a);
+            _m116.InvokeRaw(Ptr, __a);
         }
         public void MoveCursorToPosition_Internal(global::H3Lib.Unity.Vector2 cursorPosition, bool shift)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&cursorPosition);
             __a[1] = (nint)(&shift);
-            _m116.InvokeRaw(Ptr, __a);
+            _m118.InvokeRaw(Ptr, __a);
         }
         public void SelectToPosition(global::H3Lib.Unity.Vector2 cursorPosition)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&cursorPosition);
-            _m118.InvokeRaw(Ptr, __a);
+            _m120.InvokeRaw(Ptr, __a);
         }
         public int FindNextSeperator(int startPos)
-        {
-            nint* __a = stackalloc nint[1];
-            __a[0] = (nint)(&startPos);
-            nint __r = _m120.InvokeRaw(Ptr, __a);
-            return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
-        }
-        public int FindPrevSeperator(int startPos)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&startPos);
             nint __r = _m122.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
+        public int FindPrevSeperator(int startPos)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&startPos);
+            nint __r = _m124.InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public int FindStartOfNextWord(int p)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&p);
-            nint __r = _m124.InvokeRaw(Ptr, __a);
+            nint __r = _m126.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int FindEndOfPreviousWord(int p)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&p);
-            nint __r = _m126.InvokeRaw(Ptr, __a);
+            nint __r = _m128.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int FindEndOfClassification(int p, global::H3Game.UnityEngine.TextSelectingUtilities_Direction dir)
@@ -1017,60 +1040,60 @@ namespace H3Game.UnityEngine
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&p);
             __a[1] = (nint)(&dir);
-            nint __r = _m128.InvokeRaw(Ptr, __a);
+            nint __r = _m130.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int ClampTextIndex(int index)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&index);
-            nint __r = _m130.InvokeRaw(Ptr, __a);
+            nint __r = _m132.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int IndexOfEndOfLine(int startIndex)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&startIndex);
-            nint __r = _m132.InvokeRaw(Ptr, __a);
+            nint __r = _m134.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int PreviousCodePointIndex(int index)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&index);
-            nint __r = _m134.InvokeRaw(Ptr, __a);
+            nint __r = _m136.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int NextCodePointIndex(int index)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&index);
-            nint __r = _m136.InvokeRaw(Ptr, __a);
+            nint __r = _m138.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int GetGraphicalLineStart(int p)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&p);
-            nint __r = _m138.InvokeRaw(Ptr, __a);
+            nint __r = _m140.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int GetGraphicalLineEnd(int p)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&p);
-            nint __r = _m140.InvokeRaw(Ptr, __a);
+            nint __r = _m142.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void Copy()
         {
-            _m142.InvokeRaw(Ptr, null);
+            _m144.InvokeRaw(Ptr, null);
         }
         public global::H3Game.UnityEngine.TextSelectingUtilities_CharacterType ClassifyChar(int index)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&index);
-            nint __r = _m144.InvokeRaw(Ptr, __a);
+            nint __r = _m146.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.TextSelectingUtilities_CharacterType*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.TextSelectingUtilities_DblClickSnapping dblClickSnap { get => _f0.Get<global::H3Game.UnityEngine.TextSelectingUtilities_DblClickSnapping>(Ptr); set => _f0.Set(Ptr, value); }
@@ -1106,61 +1129,62 @@ namespace H3Game.UnityEngine
             public static global::H3Lib.Il2CppMethod SetSelectIndexWithoutNotify => _m30;
             public static global::H3Lib.Il2CppMethod HandleKeyEvent => _m32;
             public static global::H3Lib.Il2CppMethod PerformOperation => _m34;
-            public static global::H3Lib.Il2CppMethod ClearCursorPos => _m36;
-            public static global::H3Lib.Il2CppMethod OnFocus => _m38;
-            public static global::H3Lib.Il2CppMethod SelectAll => _m40;
-            public static global::H3Lib.Il2CppMethod SelectNone => _m42;
-            public static global::H3Lib.Il2CppMethod SelectLeft => _m44;
-            public static global::H3Lib.Il2CppMethod SelectRight => _m46;
-            public static global::H3Lib.Il2CppMethod SelectUp => _m48;
-            public static global::H3Lib.Il2CppMethod SelectDown => _m50;
-            public static global::H3Lib.Il2CppMethod SelectTextEnd => _m52;
-            public static global::H3Lib.Il2CppMethod SelectTextStart => _m54;
-            public static global::H3Lib.Il2CppMethod SelectToStartOfNextWord => _m56;
-            public static global::H3Lib.Il2CppMethod SelectToEndOfPreviousWord => _m58;
-            public static global::H3Lib.Il2CppMethod SelectWordRight => _m60;
-            public static global::H3Lib.Il2CppMethod SelectWordLeft => _m62;
-            public static global::H3Lib.Il2CppMethod SelectGraphicalLineStart => _m64;
-            public static global::H3Lib.Il2CppMethod SelectGraphicalLineEnd => _m66;
-            public static global::H3Lib.Il2CppMethod SelectParagraphForward => _m68;
-            public static global::H3Lib.Il2CppMethod SelectParagraphBackward => _m70;
-            public static global::H3Lib.Il2CppMethod SelectCurrentWord => _m72;
-            public static global::H3Lib.Il2CppMethod SelectCurrentParagraph => _m74;
-            public static global::H3Lib.Il2CppMethod MoveRight => _m76;
-            public static global::H3Lib.Il2CppMethod MoveLeft => _m78;
-            public static global::H3Lib.Il2CppMethod MoveUp => _m80;
-            public static global::H3Lib.Il2CppMethod MoveDown => _m82;
-            public static global::H3Lib.Il2CppMethod MoveLineStart => _m84;
-            public static global::H3Lib.Il2CppMethod MoveLineEnd => _m86;
-            public static global::H3Lib.Il2CppMethod MoveGraphicalLineStart => _m88;
-            public static global::H3Lib.Il2CppMethod MoveGraphicalLineEnd => _m90;
-            public static global::H3Lib.Il2CppMethod MoveTextStart => _m92;
-            public static global::H3Lib.Il2CppMethod MoveTextEnd => _m94;
-            public static global::H3Lib.Il2CppMethod MoveParagraphForward => _m96;
-            public static global::H3Lib.Il2CppMethod MoveParagraphBackward => _m98;
-            public static global::H3Lib.Il2CppMethod MoveWordRight => _m100;
-            public static global::H3Lib.Il2CppMethod MoveToStartOfNextWord => _m102;
-            public static global::H3Lib.Il2CppMethod MoveToEndOfPreviousWord => _m104;
-            public static global::H3Lib.Il2CppMethod MoveWordLeft => _m106;
-            public static global::H3Lib.Il2CppMethod MouseDragSelectsWholeWords => _m108;
-            public static global::H3Lib.Il2CppMethod ExpandSelectGraphicalLineStart => _m110;
-            public static global::H3Lib.Il2CppMethod ExpandSelectGraphicalLineEnd => _m112;
-            public static global::H3Lib.Il2CppMethod DblClickSnap => _m114;
-            public static global::H3Lib.Il2CppMethod MoveCursorToPosition_Internal => _m116;
-            public static global::H3Lib.Il2CppMethod SelectToPosition => _m118;
-            public static global::H3Lib.Il2CppMethod FindNextSeperator => _m120;
-            public static global::H3Lib.Il2CppMethod FindPrevSeperator => _m122;
-            public static global::H3Lib.Il2CppMethod FindStartOfNextWord => _m124;
-            public static global::H3Lib.Il2CppMethod FindEndOfPreviousWord => _m126;
-            public static global::H3Lib.Il2CppMethod FindEndOfClassification => _m128;
-            public static global::H3Lib.Il2CppMethod ClampTextIndex => _m130;
-            public static global::H3Lib.Il2CppMethod IndexOfEndOfLine => _m132;
-            public static global::H3Lib.Il2CppMethod PreviousCodePointIndex => _m134;
-            public static global::H3Lib.Il2CppMethod NextCodePointIndex => _m136;
-            public static global::H3Lib.Il2CppMethod GetGraphicalLineStart => _m138;
-            public static global::H3Lib.Il2CppMethod GetGraphicalLineEnd => _m140;
-            public static global::H3Lib.Il2CppMethod Copy => _m142;
-            public static global::H3Lib.Il2CppMethod ClassifyChar => _m144;
+            public static global::H3Lib.Il2CppMethod TextSelectOpFromEnum => _m36;
+            public static global::H3Lib.Il2CppMethod ClearCursorPos => _m38;
+            public static global::H3Lib.Il2CppMethod OnFocus => _m40;
+            public static global::H3Lib.Il2CppMethod SelectAll => _m42;
+            public static global::H3Lib.Il2CppMethod SelectNone => _m44;
+            public static global::H3Lib.Il2CppMethod SelectLeft => _m46;
+            public static global::H3Lib.Il2CppMethod SelectRight => _m48;
+            public static global::H3Lib.Il2CppMethod SelectUp => _m50;
+            public static global::H3Lib.Il2CppMethod SelectDown => _m52;
+            public static global::H3Lib.Il2CppMethod SelectTextEnd => _m54;
+            public static global::H3Lib.Il2CppMethod SelectTextStart => _m56;
+            public static global::H3Lib.Il2CppMethod SelectToStartOfNextWord => _m58;
+            public static global::H3Lib.Il2CppMethod SelectToEndOfPreviousWord => _m60;
+            public static global::H3Lib.Il2CppMethod SelectWordRight => _m62;
+            public static global::H3Lib.Il2CppMethod SelectWordLeft => _m64;
+            public static global::H3Lib.Il2CppMethod SelectGraphicalLineStart => _m66;
+            public static global::H3Lib.Il2CppMethod SelectGraphicalLineEnd => _m68;
+            public static global::H3Lib.Il2CppMethod SelectParagraphForward => _m70;
+            public static global::H3Lib.Il2CppMethod SelectParagraphBackward => _m72;
+            public static global::H3Lib.Il2CppMethod SelectCurrentWord => _m74;
+            public static global::H3Lib.Il2CppMethod SelectCurrentParagraph => _m76;
+            public static global::H3Lib.Il2CppMethod MoveRight => _m78;
+            public static global::H3Lib.Il2CppMethod MoveLeft => _m80;
+            public static global::H3Lib.Il2CppMethod MoveUp => _m82;
+            public static global::H3Lib.Il2CppMethod MoveDown => _m84;
+            public static global::H3Lib.Il2CppMethod MoveLineStart => _m86;
+            public static global::H3Lib.Il2CppMethod MoveLineEnd => _m88;
+            public static global::H3Lib.Il2CppMethod MoveGraphicalLineStart => _m90;
+            public static global::H3Lib.Il2CppMethod MoveGraphicalLineEnd => _m92;
+            public static global::H3Lib.Il2CppMethod MoveTextStart => _m94;
+            public static global::H3Lib.Il2CppMethod MoveTextEnd => _m96;
+            public static global::H3Lib.Il2CppMethod MoveParagraphForward => _m98;
+            public static global::H3Lib.Il2CppMethod MoveParagraphBackward => _m100;
+            public static global::H3Lib.Il2CppMethod MoveWordRight => _m102;
+            public static global::H3Lib.Il2CppMethod MoveToStartOfNextWord => _m104;
+            public static global::H3Lib.Il2CppMethod MoveToEndOfPreviousWord => _m106;
+            public static global::H3Lib.Il2CppMethod MoveWordLeft => _m108;
+            public static global::H3Lib.Il2CppMethod MouseDragSelectsWholeWords => _m110;
+            public static global::H3Lib.Il2CppMethod ExpandSelectGraphicalLineStart => _m112;
+            public static global::H3Lib.Il2CppMethod ExpandSelectGraphicalLineEnd => _m114;
+            public static global::H3Lib.Il2CppMethod DblClickSnap => _m116;
+            public static global::H3Lib.Il2CppMethod MoveCursorToPosition_Internal => _m118;
+            public static global::H3Lib.Il2CppMethod SelectToPosition => _m120;
+            public static global::H3Lib.Il2CppMethod FindNextSeperator => _m122;
+            public static global::H3Lib.Il2CppMethod FindPrevSeperator => _m124;
+            public static global::H3Lib.Il2CppMethod FindStartOfNextWord => _m126;
+            public static global::H3Lib.Il2CppMethod FindEndOfPreviousWord => _m128;
+            public static global::H3Lib.Il2CppMethod FindEndOfClassification => _m130;
+            public static global::H3Lib.Il2CppMethod ClampTextIndex => _m132;
+            public static global::H3Lib.Il2CppMethod IndexOfEndOfLine => _m134;
+            public static global::H3Lib.Il2CppMethod PreviousCodePointIndex => _m136;
+            public static global::H3Lib.Il2CppMethod NextCodePointIndex => _m138;
+            public static global::H3Lib.Il2CppMethod GetGraphicalLineStart => _m140;
+            public static global::H3Lib.Il2CppMethod GetGraphicalLineEnd => _m142;
+            public static global::H3Lib.Il2CppMethod Copy => _m144;
+            public static global::H3Lib.Il2CppMethod ClassifyChar => _m146;
         }
     }
 
@@ -1748,15 +1772,17 @@ namespace H3Game.UnityEngine.TextCore
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_BoolValue")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ToString")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_ID")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("PrintMembers", "System.Text.StringBuilder")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("ToString")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("GetHashCode")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("PrintMembers", "System.Text.StringBuilder")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Equals", "System.Object")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetHashCode")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("Equals", "UnityEngine.TextCore.RichTextTagParser.TagValue")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("Equals", "System.Object")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Equals", "UnityEngine.TextCore.RichTextTagParser.TagValue")) : __m24;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("type")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -1829,35 +1855,43 @@ namespace H3Game.UnityEngine.TextCore
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
+        public global::H3Game.UnityEngine.TextCore.RichTextTagParser_ValueID? ID
+        {
+            get
+            {
+                nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(global::H3Game.UnityEngine.TextCore.RichTextTagParser_ValueID*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public string ToString_()
         {
-            nint __r = _m14.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m16.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public bool PrintMembers(nint builder)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = builder;
-            nint __r = _m16.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m18.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int GetHashCode_()
         {
-            nint __r = _m18.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m20.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool Equals_(nint obj)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = obj;
-            nint __r = _m20.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m22.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool Equals_(global::H3Game.UnityEngine.TextCore.RichTextTagParser_TagValue? other)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)other;
-            nint __r = _m22.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m24.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.TextCore.RichTextTagParser_TagValueType type { get => _f0.Get<global::H3Game.UnityEngine.TextCore.RichTextTagParser_TagValueType>(Ptr); set => _f0.Set(Ptr, value); }
@@ -1871,11 +1905,11 @@ namespace H3Game.UnityEngine.TextCore
         /// <summary>The game methods of RichTextTagParser_TagValue, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod ToString_ => _m14;
-            public static global::H3Lib.Il2CppMethod PrintMembers => _m16;
-            public static global::H3Lib.Il2CppMethod GetHashCode_ => _m18;
-            public static global::H3Lib.Il2CppMethod Equals_ => _m20;
-            public static global::H3Lib.Il2CppMethod Equals__1 => _m22;
+            public static global::H3Lib.Il2CppMethod ToString_ => _m16;
+            public static global::H3Lib.Il2CppMethod PrintMembers => _m18;
+            public static global::H3Lib.Il2CppMethod GetHashCode_ => _m20;
+            public static global::H3Lib.Il2CppMethod Equals_ => _m22;
+            public static global::H3Lib.Il2CppMethod Equals__1 => _m24;
         }
     }
 

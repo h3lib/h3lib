@@ -954,6 +954,12 @@ namespace H3Game
         public global::H3Game.FLButton? _foveationUpButton { get => global::H3Game.FLButton.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? _foveationDownEvent { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? _foveationUpEvent { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when _foveationDownEvent is raised.</summary>
+        public global::H3Lib.GameListener Listen_foveationDownEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "_foveationDownEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when _foveationUpEvent is raised.</summary>
+        public global::H3Lib.GameListener Listen_foveationUpEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "_foveationUpEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>Calls your function when conditionalButtonAction is raised.</summary>
         public global::H3Lib.GameListener ListenConditionalButtonAction(global::System.Action action) =>
             global::H3Lib.GameEvent.Listen(M.Class, Ptr, "conditionalButtonAction", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
@@ -2421,6 +2427,9 @@ namespace H3Game
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("eventToCall")) : __f1;
         public string label { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.UnityEngine.Events.UnityEvent? eventToCall { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when eventToCall is raised.</summary>
+        public global::H3Lib.GameListener ListenEventToCall(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "eventToCall", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
     }
 
     // DebugMenu/KeypadPage (Footlong.dll)
@@ -2864,6 +2873,18 @@ namespace H3Game
         public global::H3Game.UnityEngine.Rigidbody? rb { get => global::H3Game.UnityEngine.Rigidbody.From(_f15.GetObject(Ptr)); set => _f15.SetObject(Ptr, (nint)value); }
         public bool cooldown { get => _f16.Get<bool>(Ptr); set => _f16.Set(Ptr, value); }
         public bool wasReadyLastFrame { get => _f17.Get<bool>(Ptr); set => _f17.Set(Ptr, value); }
+        /// <summary>Calls your function when OnPlugBroken is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPlugBroken(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPlugBroken", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnPluggedIn is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPluggedIn(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPluggedIn", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnReady is raised.</summary>
+        public global::H3Lib.GameListener ListenOnReady(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnReady", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnUnplugged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnUnplugged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnUnplugged", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of DetachablePlugSocket, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -3022,6 +3043,9 @@ namespace H3Game
         public global::H3Game.UnityEngine.UI.Image? image { get => global::H3Game.UnityEngine.UI.Image.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.TMPro.TextMeshProUGUI? label { get => global::H3Game.TMPro.TextMeshProUGUI.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? eventToCall { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when eventToCall is raised.</summary>
+        public global::H3Lib.GameListener ListenEventToCall(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "eventToCall", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of FLButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -3057,6 +3081,9 @@ namespace H3Game
         }
         public global::H3Game.UnityEngine.UI.Text? label { get => global::H3Game.UnityEngine.UI.Text.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? eventToCall { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when eventToCall is raised.</summary>
+        public global::H3Lib.GameListener ListenEventToCall(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "eventToCall", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of FLDebugButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -3666,6 +3693,9 @@ namespace H3Game
         public global::H3Lib.Unity.Vector3 lastPosition { get => _f25.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f25.Set(Ptr, value); }
         public float previousNodeDistance { get => _f26.Get<float>(Ptr); set => _f26.Set(Ptr, value); }
         public float constrainMulitplier { get => _f27.Get<float>(Ptr); set => _f27.Set(Ptr, value); }
+        /// <summary>Calls your function when nodeReached is raised.</summary>
+        public global::H3Lib.GameListener ListenNodeReached(global::System.Action<global::H3Lib.Unity.Vector2> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "nodeReached", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector2>())), "UnityEngine.Events.UnityAction<UnityEngine.Vector2>");
         /// <summary>The game methods of GridShifterGraph, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4304,6 +4334,12 @@ namespace H3Game
         public global::H3Lib.Unity.Color defaultColor { get => _f6.Get<global::H3Lib.Unity.Color>(Ptr); set => _f6.Set(Ptr, value); }
         public global::H3Lib.Unity.Color correctColor { get => _f7.Get<global::H3Lib.Unity.Color>(Ptr); set => _f7.Set(Ptr, value); }
         public global::H3Lib.Unity.Color incorrectColor { get => _f8.Get<global::H3Lib.Unity.Color>(Ptr); set => _f8.Set(Ptr, value); }
+        /// <summary>Calls your function when onCorrectCodeEntered is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCorrectCodeEntered(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onCorrectCodeEntered", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when onIncorrectCodeEntered is raised.</summary>
+        public global::H3Lib.GameListener ListenOnIncorrectCodeEntered(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onIncorrectCodeEntered", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of KeyPad, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4527,6 +4563,12 @@ namespace H3Game
         public global::H3Game.UnityEngine.Events.UnityEvent? negativeAction { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f14.GetObject(Ptr)); set => _f14.SetObject(Ptr, (nint)value); }
         public string negativeActionButtonLabel { get => global::H3Lib.Il2Cpp.ToManaged(_f15.GetObject(Ptr)); set => _f15.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.UnityEngine.Sprite? negativeSprite { get => global::H3Game.UnityEngine.Sprite.From(_f16.GetObject(Ptr)); set => _f16.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when negativeAction is raised.</summary>
+        public global::H3Lib.GameListener ListenNegativeAction(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "negativeAction", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when positiveAction is raised.</summary>
+        public global::H3Lib.GameListener ListenPositiveAction(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "positiveAction", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of MenuBlade, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -5604,6 +5646,21 @@ namespace H3Game
         public int progressDir { get => _f32.Get<int>(Ptr); set => _f32.Set(Ptr, value); }
         public int progressDirLastFrame { get => _f33.Get<int>(Ptr); set => _f33.Set(Ptr, value); }
         public bool restrictForwardMovement { get => _f34.Get<bool>(Ptr); set => _f34.Set(Ptr, value); }
+        /// <summary>Calls your function when On10PercentReached is raised.</summary>
+        public global::H3Lib.GameListener ListenOn10PercentReached(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "On10PercentReached", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnEndReached is raised.</summary>
+        public global::H3Lib.GameListener ListenOnEndReached(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnEndReached", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnNotchReached is raised.</summary>
+        public global::H3Lib.GameListener ListenOnNotchReached(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnNotchReached", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())), "UnityEngine.Events.UnityAction<System.Int32>");
+        /// <summary>Calls your function when OnProgressChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnProgressChange(global::System.Action<float> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnProgressChange", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>())), "UnityEngine.Events.UnityAction<System.Single>");
+        /// <summary>Calls your function when OnStartReached is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStartReached(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnStartReached", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of PhysicsInteractionObject, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -6237,6 +6294,15 @@ namespace H3Game
         public bool completed { get => _f24.Get<bool>(Ptr); set => _f24.Set(Ptr, value); }
         public bool inProgress { get => _f25.Get<bool>(Ptr); set => _f25.Set(Ptr, value); }
         public bool spawnAmmoIfPlayerRunsOut { get => _f26.Get<bool>(Ptr); set => _f26.Set(Ptr, value); }
+        /// <summary>Calls your function when OnStepEnd is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStepEnd(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnStepEnd", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnStepStart is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStepStart(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnStepStart", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnStepUpdate is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStepUpdate(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnStepUpdate", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of SL_LessonStep, for Hook.Install.</summary>
         public static class Methods
         {
@@ -11357,6 +11423,9 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("outEvent")) : __f1;
         public string id { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.UnityEngine.Events.UnityEvent? outEvent { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when outEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOutEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "outEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
     }
 
     // Footlong.AphysicalButton (Footlong.dll)
@@ -11396,6 +11465,9 @@ namespace H3Game.Footlong
         public bool isPressed { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public bool wasPressedLastFrame { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public float radius { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
+        /// <summary>Calls your function when OnPressed is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPressed(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPressed", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of AphysicalButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -16073,7 +16145,11 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m6;
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("set_RotationType", "Footlong.BraincloudLeaderboardRotationType")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ToString")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_ExpireInMins")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_ExpireInMins", "System.Nullable<System.Int32>")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ToString")) : __m12;
         public global::H3Game.Footlong.BraincloudLeaderboardType Type
         {
             get
@@ -16102,15 +16178,29 @@ namespace H3Game.Footlong
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
+        public int? ExpireInMins
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m10.InvokeRaw(Ptr, __a);
+            }
+        }
         public string ToString_()
         {
-            nint __r = _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         /// <summary>The game methods of BraincloudLeaderboardConfig, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod ToString_ => _m8;
+            public static global::H3Lib.Il2CppMethod ToString_ => _m12;
         }
     }
 
@@ -17086,7 +17176,9 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m22;
         static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("OnTriggerExit", "UnityEngine.Collider")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("RemoveChip")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("InsertChip", "Footlong.CHIP", "System.Nullable<System.Single>")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("RemoveChip")) : __m26;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_insertedChipTransform")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -17217,9 +17309,17 @@ namespace H3Game.Footlong
             __a[0] = (nint)other;
             _m22.InvokeRaw(Ptr, __a);
         }
+        public bool InsertChip(global::H3Game.Footlong.CHIP? chip, float? forcePos)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)chip;
+            __a[1] = (nint)(&forcePos);
+            nint __r = _m24.InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public global::H3Game.Footlong.CHIP? RemoveChip()
         {
-            nint __r = _m24.InvokeRaw(Ptr, null);
+            nint __r = _m26.InvokeRaw(Ptr, null);
             return global::H3Game.Footlong.CHIP.From(__r);
         }
         public global::H3Game.Footlong.LocalPoint? _insertedChipTransform { get => global::H3Game.Footlong.LocalPoint.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -17271,7 +17371,8 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod UpdateTransform => _m18;
             public static global::H3Lib.Il2CppMethod OnTriggerEnter => _m20;
             public static global::H3Lib.Il2CppMethod OnTriggerExit => _m22;
-            public static global::H3Lib.Il2CppMethod RemoveChip => _m24;
+            public static global::H3Lib.Il2CppMethod InsertChip => _m24;
+            public static global::H3Lib.Il2CppMethod RemoveChip => _m26;
         }
     }
 
@@ -17345,6 +17446,9 @@ namespace H3Game.Footlong
         public global::H3Game.FMODUnity.EventReference OnHitSound { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
         public float cooldownTime { get => _f2.Get<float>(Ptr); set => _f2.Set(Ptr, value); }
         public float _lastHitTime { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
+        /// <summary>Calls your function when OnHitEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHitEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of CallEventWhenHit, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -19047,6 +19151,9 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.Events.UnityEvent? onUnlock { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, (nint)value); }
         public bool unlocked { get => _f11.Get<bool>(Ptr); set => _f11.Set(Ptr, value); }
         public int balance { get => _f12.Get<int>(Ptr); set => _f12.Set(Ptr, value); }
+        /// <summary>Calls your function when onUnlock is raised.</summary>
+        public global::H3Lib.GameListener ListenOnUnlock(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onUnlock", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of CoinLock, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -19352,6 +19459,21 @@ namespace H3Game.Footlong
         public nint triggerEnter { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public nint triggerExit { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         public nint triggerStay { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        /// <summary>Calls your function when collisionEnter is raised.</summary>
+        public global::H3Lib.GameListener ListenCollisionEnter(global::System.Action<global::H3Game.UnityEngine.Collision?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "collisionEnter", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collision.From))), "UnityEngine.Events.UnityAction<UnityEngine.Collision>");
+        /// <summary>Calls your function when collisionExit is raised.</summary>
+        public global::H3Lib.GameListener ListenCollisionExit(global::System.Action<global::H3Game.UnityEngine.Collision?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "collisionExit", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collision.From))), "UnityEngine.Events.UnityAction<UnityEngine.Collision>");
+        /// <summary>Calls your function when triggerEnter is raised.</summary>
+        public global::H3Lib.GameListener ListenTriggerEnter(global::System.Action<global::H3Game.UnityEngine.Collider?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "triggerEnter", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From))), "UnityEngine.Events.UnityAction<UnityEngine.Collider>");
+        /// <summary>Calls your function when triggerExit is raised.</summary>
+        public global::H3Lib.GameListener ListenTriggerExit(global::System.Action<global::H3Game.UnityEngine.Collider?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "triggerExit", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From))), "UnityEngine.Events.UnityAction<UnityEngine.Collider>");
+        /// <summary>Calls your function when triggerStay is raised.</summary>
+        public global::H3Lib.GameListener ListenTriggerStay(global::System.Action<global::H3Game.UnityEngine.Collider?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "triggerStay", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From))), "UnityEngine.Events.UnityAction<UnityEngine.Collider>");
         /// <summary>The game methods of CollisionEventRelay, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -21116,6 +21238,12 @@ namespace H3Game.Footlong
         public global::H3Game.FMODUnity.EventReference unlatchSound { get => _f14.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f14.Set(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.Footlong.ContainerHingedLid_Latch?>? latches { get => global::H3Lib.GameArray<global::H3Game.Footlong.ContainerHingedLid_Latch?>.From(_f15.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.ContainerHingedLid_Latch.From)); set => _f15.SetObject(Ptr, (nint)value); }
         public float oldOpenProgress { get => _f16.Get<float>(Ptr); set => _f16.Set(Ptr, value); }
+        /// <summary>Calls your function when onOpen is raised.</summary>
+        public global::H3Lib.GameListener ListenOnOpen(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onOpen", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when onShut is raised.</summary>
+        public global::H3Lib.GameListener ListenOnShut(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onShut", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of ContainerHingedLid, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -21888,6 +22016,9 @@ namespace H3Game.Footlong
         public global::H3Lib.GameRef<global::H3Game.Footlong.Content.DamageSourceDef> damageSource { get => _f1.Get<global::H3Lib.GameRef<global::H3Game.Footlong.Content.DamageSourceDef>>(Ptr); set => _f1.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? onPass { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.BoolTimer cooldown { get => _f3.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f3.Set(Ptr, value); }
+        /// <summary>Calls your function when onPass is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPass(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPass", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of DeathPlane, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -22612,21 +22743,25 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m48;
         static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("Unlock")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("SetLaserGridEmitterActive", "System.Boolean")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("SetSecLockDef", "System.Nullable<Footlong.Content.ExternalReference<Footlong.Content.SecLockDef>>")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("SetLaserGridEmitterLaserType", "Footlong.LaserGrid.Type")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("SetCoinLockCost", "System.Nullable<System.Int32>")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("UpdateNavElements", "System.Boolean")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("SetLaserGridEmitterActive", "System.Boolean")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("Awake")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("SetLaserGridEmitterLaserType", "Footlong.LaserGrid.Type")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("Start")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("UpdateNavElements", "System.Boolean")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("OnDestroy")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("Awake")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("OnUpdate")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("Start")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("AgentOpen")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("OnDestroy")) : __m64;
+        static global::H3Lib.Il2CppMethod __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("OnUpdate")) : __m66;
+        static global::H3Lib.Il2CppMethod __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("AgentOpen")) : __m68;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("startOpen")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -22823,43 +22958,55 @@ namespace H3Game.Footlong
         {
             _m48.InvokeRaw(Ptr, null);
         }
+        public void SetSecLockDef(global::H3Lib.GameRef<global::H3Game.Footlong.Content.SecLockDef>? def)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&def);
+            _m50.InvokeRaw(Ptr, __a);
+        }
+        public void SetCoinLockCost(int? cost)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&cost);
+            _m52.InvokeRaw(Ptr, __a);
+        }
         public void SetLaserGridEmitterActive(bool active)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&active);
-            _m50.InvokeRaw(Ptr, __a);
+            _m54.InvokeRaw(Ptr, __a);
         }
         public void SetLaserGridEmitterLaserType(global::H3Game.Footlong.LaserGrid_Type type)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&type);
-            _m52.InvokeRaw(Ptr, __a);
+            _m56.InvokeRaw(Ptr, __a);
         }
         public void UpdateNavElements(bool open)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&open);
-            _m54.InvokeRaw(Ptr, __a);
+            _m58.InvokeRaw(Ptr, __a);
         }
         public void Awake()
         {
-            _m56.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m60.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void Start()
         {
-            _m58.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m62.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void OnDestroy()
         {
-            _m60.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m64.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void OnUpdate()
         {
-            _m62.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m66.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void AgentOpen()
         {
-            _m64.InvokeRaw(Ptr, null);
+            _m68.InvokeRaw(Ptr, null);
         }
         public bool startOpen { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
         public bool startLocked { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
@@ -22877,6 +23024,12 @@ namespace H3Game.Footlong
         public bool blocksVisibility { get => _f13.Get<bool>(Ptr); set => _f13.Set(Ptr, value); }
         public global::H3Game.Footlong.DoorFrameLaserGridEmitter? laserGridEmitter { get => global::H3Game.Footlong.DoorFrameLaserGridEmitter.From(_f14.GetObject(Ptr)); set => _f14.SetObject(Ptr, (nint)value); }
         public bool shouldOpen { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
+        /// <summary>Calls your function when OnDesiredStateChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDesiredStateChanged(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "<OnDesiredStateChanged>k__BackingField", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "System.Action<System.Boolean>");
+        /// <summary>Calls your function when OnStateChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStateChanged(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "<OnStateChanged>k__BackingField", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "System.Action<System.Boolean>");
         /// <summary>The game methods of Door, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -22888,14 +23041,16 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod SetLocked => _m44;
             public static global::H3Lib.Il2CppMethod Lock => _m46;
             public static global::H3Lib.Il2CppMethod Unlock => _m48;
-            public static global::H3Lib.Il2CppMethod SetLaserGridEmitterActive => _m50;
-            public static global::H3Lib.Il2CppMethod SetLaserGridEmitterLaserType => _m52;
-            public static global::H3Lib.Il2CppMethod UpdateNavElements => _m54;
-            public static global::H3Lib.Il2CppMethod Awake => _m56;
-            public static global::H3Lib.Il2CppMethod Start => _m58;
-            public static global::H3Lib.Il2CppMethod OnDestroy => _m60;
-            public static global::H3Lib.Il2CppMethod OnUpdate => _m62;
-            public static global::H3Lib.Il2CppMethod AgentOpen => _m64;
+            public static global::H3Lib.Il2CppMethod SetSecLockDef => _m50;
+            public static global::H3Lib.Il2CppMethod SetCoinLockCost => _m52;
+            public static global::H3Lib.Il2CppMethod SetLaserGridEmitterActive => _m54;
+            public static global::H3Lib.Il2CppMethod SetLaserGridEmitterLaserType => _m56;
+            public static global::H3Lib.Il2CppMethod UpdateNavElements => _m58;
+            public static global::H3Lib.Il2CppMethod Awake => _m60;
+            public static global::H3Lib.Il2CppMethod Start => _m62;
+            public static global::H3Lib.Il2CppMethod OnDestroy => _m64;
+            public static global::H3Lib.Il2CppMethod OnUpdate => _m66;
+            public static global::H3Lib.Il2CppMethod AgentOpen => _m68;
         }
     }
 
@@ -23105,6 +23260,9 @@ namespace H3Game.Footlong
         /// <summary>Calls your function when onLockStateChanged is raised.</summary>
         public global::H3Lib.GameListener ListenOnLockStateChanged(global::System.Action action) =>
             global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onLockStateChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
+        /// <summary>Calls your function when onPress is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPress(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPress", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of DoorControlButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -25101,6 +25259,9 @@ namespace H3Game.Footlong
             _m0.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.Events.UnityEvent? onPlayerEnter { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when onPlayerEnter is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPlayerEnter(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPlayerEnter", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of EventOnPlayerEnter, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -25216,6 +25377,9 @@ namespace H3Game.Footlong
         public global::H3Lib.GameList<global::H3Game.Footlong.EventFilter?>? globalFilters { get => global::H3Lib.GameList<global::H3Game.Footlong.EventFilter?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.EventFilter.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.EventTracker_ParameterEvent? OnEventTracked { get => global::H3Game.Footlong.EventTracker_ParameterEvent.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public nint uniqueEventComponents { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnEventTracked is raised.</summary>
+        public global::H3Lib.GameListener ListenOnEventTracked(global::System.Action<global::H3Game.Footlong.EventTracker_EventType, nint, global::H3Lib.GameArray<nint>?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnEventTracked", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.EventTracker_EventType>()), v.Whole(global::H3Lib.GameItem.Pointer), v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<nint>.From(__p, global::H3Lib.GameItem.Pointer)))), "UnityEngine.Events.UnityAction<Footlong.EventTracker.EventType,System.Object,System.Object[]>");
         /// <summary>The game methods of EventTracker, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -27790,6 +27954,8 @@ namespace H3Game.Footlong
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Awake")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("SetStatus", "Footlong.FacilityDailyRunStatus.StatStatus", "System.Nullable<System.Int32>")) : __m2;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_screen")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -27830,6 +27996,13 @@ namespace H3Game.Footlong
         {
             _m0.InvokeRaw(Ptr, null);
         }
+        public void SetStatus(global::H3Game.Footlong.FacilityDailyRunStatus_StatStatus statStatus, int? score)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&statStatus);
+            __a[1] = (nint)(&score);
+            _m2.InvokeRaw(Ptr, __a);
+        }
         public global::H3Game.Footlong.FacilityDailyRunScreen? _screen { get => global::H3Game.Footlong.FacilityDailyRunScreen.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.GameObject? _runPlayed { get => global::H3Game.UnityEngine.GameObject.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.I2.Loc.LocalizedString _runPlayedString { get => _f2.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f2.Set(Ptr, value); }
@@ -27852,6 +28025,7 @@ namespace H3Game.Footlong
         public static new class Methods
         {
             public static global::H3Lib.Il2CppMethod Awake => _m0;
+            public static global::H3Lib.Il2CppMethod SetStatus => _m2;
         }
     }
 
@@ -28356,13 +28530,17 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m10;
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("SetPreviewImage", "UnityEngine.Sprite")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Start")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("SetLock", "System.Nullable<Footlong.Content.ExternalReference<Footlong.Content.SecLockDef>>")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("PlayerEntered")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("SetCoinLock", "System.Nullable<System.Int32>")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("OnDestroy")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Start")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("LockItemDestroyerGate")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("PlayerEntered")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("OnDestroy")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("LockItemDestroyerGate")) : __m22;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("destination")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -28422,21 +28600,33 @@ namespace H3Game.Footlong
             __a[0] = (nint)sprite;
             _m10.InvokeRaw(Ptr, __a);
         }
+        public void SetLock(global::H3Lib.GameRef<global::H3Game.Footlong.Content.SecLockDef>? lockDef)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&lockDef);
+            _m12.InvokeRaw(Ptr, __a);
+        }
+        public void SetCoinLock(int? cost)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&cost);
+            _m14.InvokeRaw(Ptr, __a);
+        }
         public void Start()
-        {
-            _m12.InvokeRaw(Ptr, null);
-        }
-        public void PlayerEntered()
-        {
-            _m14.InvokeRaw(Ptr, null);
-        }
-        public void OnDestroy()
         {
             _m16.InvokeRaw(Ptr, null);
         }
-        public void LockItemDestroyerGate()
+        public void PlayerEntered()
         {
             _m18.InvokeRaw(Ptr, null);
+        }
+        public void OnDestroy()
+        {
+            _m20.InvokeRaw(Ptr, null);
+        }
+        public void LockItemDestroyerGate()
+        {
+            _m22.InvokeRaw(Ptr, null);
         }
         public global::H3Game.Footlong.FacilityLevelExit_Destination destination { get => _f0.Get<global::H3Game.Footlong.FacilityLevelExit_Destination>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.Footlong.FacilityRun_Level? otherLevel { get => global::H3Game.Footlong.FacilityRun_Level.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
@@ -28460,10 +28650,12 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod GetLevelSignString => _m6;
             public static global::H3Lib.Il2CppMethod SetSignText => _m8;
             public static global::H3Lib.Il2CppMethod SetPreviewImage => _m10;
-            public static global::H3Lib.Il2CppMethod Start => _m12;
-            public static global::H3Lib.Il2CppMethod PlayerEntered => _m14;
-            public static global::H3Lib.Il2CppMethod OnDestroy => _m16;
-            public static global::H3Lib.Il2CppMethod LockItemDestroyerGate => _m18;
+            public static global::H3Lib.Il2CppMethod SetLock => _m12;
+            public static global::H3Lib.Il2CppMethod SetCoinLock => _m14;
+            public static global::H3Lib.Il2CppMethod Start => _m16;
+            public static global::H3Lib.Il2CppMethod PlayerEntered => _m18;
+            public static global::H3Lib.Il2CppMethod OnDestroy => _m20;
+            public static global::H3Lib.Il2CppMethod LockItemDestroyerGate => _m22;
         }
     }
 
@@ -40816,6 +41008,9 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.Events.UnityEvent? eventToCall { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
         public bool unlocked { get => _f9.Get<bool>(Ptr); set => _f9.Set(Ptr, value); }
         public float grabtimer { get => _f10.Get<float>(Ptr); set => _f10.Set(Ptr, value); }
+        /// <summary>Calls your function when eventToCall is raised.</summary>
+        public global::H3Lib.GameListener ListenEventToCall(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "eventToCall", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of HandPanel, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -48306,11 +48501,13 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ApplyRaycastResult", "System.Boolean", "UnityEngine.RaycastHit")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("IsPlayerCollider", "UnityEngine.Collider", "Footlong.Player&")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("HitPlayer", "Footlong.Player", "System.Nullable<UnityEngine.RaycastHit>")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Raycast", "UnityEngine.RaycastHit&")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("IsPlayerCollider", "UnityEngine.Collider", "Footlong.Player&")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("PlayerTeleported", "UnityEngine.Vector3", "UnityEngine.Vector3")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("Raycast", "UnityEngine.RaycastHit&")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("PlayerTeleported", "UnityEngine.Vector3", "UnityEngine.Vector3")) : __m20;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("layerMask")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -48380,13 +48577,20 @@ namespace H3Game.Footlong
             __a[1] = (nint)(&hit);
             _m12.InvokeRaw(Ptr, __a);
         }
+        public void HitPlayer(global::H3Game.Footlong.Player? player, global::H3Game.UnityEngine.RaycastHit? hit)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)player;
+            __a[1] = (nint)(&hit);
+            _m14.InvokeRaw(Ptr, __a);
+        }
         public static bool IsPlayerCollider(global::H3Game.UnityEngine.Collider? col, ref global::H3Game.Footlong.Player? player)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)col;
             nint __v1 = (nint)player;
             __a[1] = (nint)(&__v1);
-            nint __r = _m14.InvokeRaw(0, __a);
+            nint __r = _m16.InvokeRaw(0, __a);
             player = global::H3Game.Footlong.Player.From(__v1);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -48396,7 +48600,7 @@ namespace H3Game.Footlong
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                nint __r = _m16.InvokeRaw(Ptr, __a);
+                nint __r = _m18.InvokeRaw(Ptr, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -48405,7 +48609,7 @@ namespace H3Game.Footlong
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&startPos);
             __a[1] = (nint)(&endPos);
-            _m18.InvokeRaw(Ptr, __a);
+            _m20.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.LayerMask layerMask { get => _f0.Get<global::H3Game.UnityEngine.LayerMask>(Ptr); set => _f0.Set(Ptr, value); }
         public float maxDist { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
@@ -48435,9 +48639,10 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod UpdateLaser => _m8;
             public static global::H3Lib.Il2CppMethod CreateRaycastCommand => _m10;
             public static global::H3Lib.Il2CppMethod ApplyRaycastResult => _m12;
-            public static global::H3Lib.Il2CppMethod IsPlayerCollider => _m14;
-            public static global::H3Lib.Il2CppMethod Raycast => _m16;
-            public static global::H3Lib.Il2CppMethod PlayerTeleported => _m18;
+            public static global::H3Lib.Il2CppMethod HitPlayer => _m14;
+            public static global::H3Lib.Il2CppMethod IsPlayerCollider => _m16;
+            public static global::H3Lib.Il2CppMethod Raycast => _m18;
+            public static global::H3Lib.Il2CppMethod PlayerTeleported => _m20;
         }
     }
 
@@ -49055,9 +49260,22 @@ namespace H3Game.Footlong
         public static new LaserGridStandalone? From(nint p) => p == 0 ? null : new LaserGridStandalone(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "LaserGridStandalone"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("SetSecLockDef", "System.Nullable<Footlong.Content.ExternalReference<Footlong.Content.SecLockDef>>")) : __m0;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("secLocks")) : __f0;
+        public void SetSecLockDef(global::H3Lib.GameRef<global::H3Game.Footlong.Content.SecLockDef>? def)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&def);
+            _m0.InvokeRaw(Ptr, __a);
+        }
         public global::H3Game.Footlong.SecLockGroup? secLocks { get => global::H3Game.Footlong.SecLockGroup.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        /// <summary>The game methods of LaserGridStandalone, for Hook.Install.</summary>
+        public static new class Methods
+        {
+            public static global::H3Lib.Il2CppMethod SetSecLockDef => _m0;
+        }
     }
 
     // Footlong.LaserRaycasts (Footlong.dll)
@@ -51956,6 +52174,9 @@ namespace H3Game.Footlong
         public float startMass { get => _f10.Get<float>(Ptr); set => _f10.Set(Ptr, value); }
         public float startDamp { get => _f11.Get<float>(Ptr); set => _f11.Set(Ptr, value); }
         public global::H3Game.Footlong.LeverAphysical_MoveState moveState { get => _f12.Get<global::H3Game.Footlong.LeverAphysical_MoveState>(Ptr); set => _f12.Set(Ptr, value); }
+        /// <summary>Calls your function when OnPull is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPull(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPull", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of LeverAphysical, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -55060,6 +55281,9 @@ namespace H3Game.Footlong
         public global::H3Game.FMODUnity.EventReference sound { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
         public float progress { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
         public bool activated { get => _f6.Get<bool>(Ptr); set => _f6.Set(Ptr, value); }
+        /// <summary>Calls your function when onLongPress is raised.</summary>
+        public global::H3Lib.GameListener ListenOnLongPress(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onLongPress", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of LongPressButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -63734,6 +63958,9 @@ namespace H3Game.Footlong
             }
         }
         public nint onHit { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onHit is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHit(global::System.Action<global::H3Game.Footlong.Ballistics.HitSummary> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onHit", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Ballistics.HitSummary>())), "UnityEngine.Events.UnityAction<Footlong.Ballistics.HitSummary>");
         /// <summary>The game methods of MessageOnHit, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -66037,6 +66264,9 @@ namespace H3Game.Footlong
         public global::H3Game.FMODUnity.EventReference _pop { get => _f12.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f12.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? onPop { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
         public float integrityDamage { get => _f14.Get<float>(Ptr); set => _f14.Set(Ptr, value); }
+        /// <summary>Calls your function when onPop is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPop(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPop", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of NaniteCube, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -67939,6 +68169,9 @@ namespace H3Game.Footlong
         public float SpawnLerp { get => _f9.Get<float>(Ptr); set => _f9.Set(Ptr, value); }
         public float SpawnSpeed { get => _f10.Get<float>(Ptr); set => _f10.Set(Ptr, value); }
         public float DespawnSpeed { get => _f11.Get<float>(Ptr); set => _f11.Set(Ptr, value); }
+        /// <summary>Calls your function when OnHitEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHitEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of PasswordTarget, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -68423,6 +68656,9 @@ namespace H3Game.Footlong
         public bool useSecondaryButton { get => _f9.Get<bool>(Ptr); set => _f9.Set(Ptr, value); }
         public string secondaryButtonText { get => global::H3Lib.Il2Cpp.ToManaged(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.UnityEngine.Events.UnityEvent? eventToCall { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when eventToCall is raised.</summary>
+        public global::H3Lib.GameListener ListenEventToCall(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "eventToCall", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of PauseMenuSceneOptions, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -68666,6 +68902,12 @@ namespace H3Game.Footlong
         public bool culled { get => _f10.Get<bool>(Ptr); set => _f10.Set(Ptr, value); }
         public bool pressed { get => _f11.Get<bool>(Ptr); set => _f11.Set(Ptr, value); }
         public bool oldPressed { get => _f12.Get<bool>(Ptr); set => _f12.Set(Ptr, value); }
+        /// <summary>Calls your function when OnPress is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPress(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPress", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnRelease is raised.</summary>
+        public global::H3Lib.GameListener ListenOnRelease(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnRelease", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of PhysicsButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -71145,11 +71387,13 @@ namespace H3Game.Footlong
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Player").Nested("WearableSlots"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("AllSlots")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetSlot", "Footlong.Content.ItemWearableDef.Slot", "System.Nullable<Footlong.Input.XRHand>")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CosmeticSlots")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("AllSlots")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("NonCosmeticSlots")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("CosmeticSlots")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("NonCosmeticSlots")) : __m6;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("head")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -71168,19 +71412,27 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("gloveRight")) : __f7;
         static global::H3Lib.Il2CppField __f8;
         static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("outfit")) : __f8;
-        public nint AllSlots()
+        public global::H3Game.Footlong.WearableSlot? GetSlot(global::H3Game.Footlong.Content.ItemWearableDef_Slot slot, global::H3Game.Footlong.Input_XRHand? gloveHand)
         {
-            nint __r = _m0.InvokeRaw(Ptr, null);
-            return __r;
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&slot);
+            __a[1] = (nint)(&gloveHand);
+            nint __r = _m0.InvokeRaw(Ptr, __a);
+            return global::H3Game.Footlong.WearableSlot.From(__r);
         }
-        public nint CosmeticSlots()
+        public nint AllSlots()
         {
             nint __r = _m2.InvokeRaw(Ptr, null);
             return __r;
         }
-        public nint NonCosmeticSlots()
+        public nint CosmeticSlots()
         {
             nint __r = _m4.InvokeRaw(Ptr, null);
+            return __r;
+        }
+        public nint NonCosmeticSlots()
+        {
+            nint __r = _m6.InvokeRaw(Ptr, null);
             return __r;
         }
         public global::H3Game.Footlong.WearableSlot? head { get => global::H3Game.Footlong.WearableSlot.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -71195,9 +71447,10 @@ namespace H3Game.Footlong
         /// <summary>The game methods of Player_WearableSlots, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod AllSlots => _m0;
-            public static global::H3Lib.Il2CppMethod CosmeticSlots => _m2;
-            public static global::H3Lib.Il2CppMethod NonCosmeticSlots => _m4;
+            public static global::H3Lib.Il2CppMethod GetSlot => _m0;
+            public static global::H3Lib.Il2CppMethod AllSlots => _m2;
+            public static global::H3Lib.Il2CppMethod CosmeticSlots => _m4;
+            public static global::H3Lib.Il2CppMethod NonCosmeticSlots => _m6;
         }
     }
 
@@ -73437,6 +73690,9 @@ namespace H3Game.Footlong
         /// <summary>Calls your function when OnScoredAction is raised.</summary>
         public global::H3Lib.GameListener ListenOnScoredAction(global::System.Action action) =>
             global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnScoredAction", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
+        /// <summary>Calls your function when OnScoredEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnScoredEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnScoredEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of PopTarget, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -73783,6 +74039,12 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.Events.UnityEvent? OnSuccessfulHold { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f14.GetObject(Ptr)); set => _f14.SetObject(Ptr, (nint)value); }
         public bool successfulHoldTriggered { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
         public float grabtimer { get => _f16.Get<float>(Ptr); set => _f16.Set(Ptr, value); }
+        /// <summary>Calls your function when OnSuccessfulDrop is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSuccessfulDrop(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSuccessfulDrop", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnSuccessfulHold is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSuccessfulHold(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSuccessfulHold", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of PracticalChallengeHandPanel, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -74999,6 +75261,9 @@ namespace H3Game.Footlong
             }
         }
         public global::H3Game.UnityEngine.Events.UnityEvent? OnHitEvent { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnHitEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHitEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of PulseMineWeakPoint, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -77615,6 +77880,12 @@ namespace H3Game.Footlong
         public global::H3Game.PhysicsInteractionObject? doorInteractionObject { get => global::H3Game.PhysicsInteractionObject.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public int RelaysOnStart { get => _f8.Get<int>(Ptr); set => _f8.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.ItemDef? relayItemDef { get => global::H3Game.Footlong.Content.ItemDef.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnNotReady is raised.</summary>
+        public global::H3Lib.GameListener ListenOnNotReady(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnNotReady", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnReady is raised.</summary>
+        public global::H3Lib.GameListener ListenOnReady(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnReady", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of RelayBox, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -77857,19 +78128,23 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m18;
         static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("ResetGrid")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("TestPooping")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("PoopResources", "System.Nullable<Footlong.Content.Currencies>")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("TryPoopModule", "Footlong.Content.ItemDef")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("TestPooping")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("TryAdvanceCursorForItem", "UnityEngine.Vector3")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("DoPooping", "System.Nullable<Footlong.Content.Currencies>")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("ComputeItemLocalPose", "Footlong.Content.ItemDef")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("TryPoopModule", "Footlong.Content.ItemDef")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("RotateBoundsSize", "UnityEngine.Vector3", "UnityEngine.Quaternion")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("TryAdvanceCursorForItem", "UnityEngine.Vector3")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("OnDestroy")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ComputeItemLocalPose", "Footlong.Content.ItemDef")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ClearResolvedDefs", "Footlong.ResourceTypeConfig&")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("RotateBoundsSize", "UnityEngine.Vector3", "UnityEngine.Quaternion")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("OnDestroy")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ClearResolvedDefs", "Footlong.ResourceTypeConfig&")) : __m36;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_timePerPoop")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -77978,30 +78253,44 @@ namespace H3Game.Footlong
         {
             _m18.InvokeRaw(Ptr, null);
         }
+        public global::H3Game.UnityEngine.Awaitable? PoopResources(global::H3Game.Footlong.Content.Currencies? targetCurrencies)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&targetCurrencies);
+            nint __r = _m20.InvokeRaw(Ptr, __a);
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
+        }
         public global::H3Game.UnityEngine.Awaitable? TestPooping()
         {
-            nint __r = _m20.InvokeRaw(Ptr, null);
+            nint __r = _m22.InvokeRaw(Ptr, null);
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
+        }
+        public global::H3Game.UnityEngine.Awaitable? DoPooping(global::H3Game.Footlong.Content.Currencies? limitCurrencies)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&limitCurrencies);
+            nint __r = _m24.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
         public nint TryPoopModule(global::H3Game.Footlong.Content.ItemDef? item)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)item;
-            nint __r = _m22.InvokeRaw(Ptr, __a);
+            nint __r = _m26.InvokeRaw(Ptr, __a);
             return __r;
         }
         public bool TryAdvanceCursorForItem(global::H3Lib.Unity.Vector3 rotatedSize)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&rotatedSize);
-            nint __r = _m24.InvokeRaw(Ptr, __a);
+            nint __r = _m28.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.UnityEngine.Pose ComputeItemLocalPose(global::H3Game.Footlong.Content.ItemDef? item)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)item;
-            nint __r = _m26.InvokeRaw(0, __a);
+            nint __r = _m30.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.Pose*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Lib.Unity.Vector3 RotateBoundsSize(global::H3Lib.Unity.Vector3 size, global::H3Lib.Unity.Quaternion rotation)
@@ -78009,12 +78298,12 @@ namespace H3Game.Footlong
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&size);
             __a[1] = (nint)(&rotation);
-            nint __r = _m28.InvokeRaw(0, __a);
+            nint __r = _m32.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Vector3*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void OnDestroy()
         {
-            _m30.InvokeRaw(Ptr, null);
+            _m34.InvokeRaw(Ptr, null);
         }
         public static void ClearResolvedDefs(ref global::H3Game.Footlong.ResourceTypeConfig config)
         {
@@ -78022,7 +78311,7 @@ namespace H3Game.Footlong
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                _m32.InvokeRaw(0, __a);
+                _m36.InvokeRaw(0, __a);
             }
         }
         public float _timePerPoop { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
@@ -78050,6 +78339,9 @@ namespace H3Game.Footlong
         public bool _tableFull { get => _f22.Get<bool>(Ptr); set => _f22.Set(Ptr, value); }
         public bool _gridNeedsReset { get => _f23.Get<bool>(Ptr); set => _f23.Set(Ptr, value); }
         public bool _hasPlacedAnyItemInLayer { get => _f24.Get<bool>(Ptr); set => _f24.Set(Ptr, value); }
+        /// <summary>Calls your function when OnCannotPoop is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCannotPoop(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "<OnCannotPoop>k__BackingField", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of ResourcePooper, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -78059,13 +78351,15 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod InitializeConfig => _m14;
             public static global::H3Lib.Il2CppMethod GetTableBoundsInPooperSpace => _m16;
             public static global::H3Lib.Il2CppMethod ResetGrid => _m18;
-            public static global::H3Lib.Il2CppMethod TestPooping => _m20;
-            public static global::H3Lib.Il2CppMethod TryPoopModule => _m22;
-            public static global::H3Lib.Il2CppMethod TryAdvanceCursorForItem => _m24;
-            public static global::H3Lib.Il2CppMethod ComputeItemLocalPose => _m26;
-            public static global::H3Lib.Il2CppMethod RotateBoundsSize => _m28;
-            public static global::H3Lib.Il2CppMethod OnDestroy => _m30;
-            public static global::H3Lib.Il2CppMethod ClearResolvedDefs => _m32;
+            public static global::H3Lib.Il2CppMethod PoopResources => _m20;
+            public static global::H3Lib.Il2CppMethod TestPooping => _m22;
+            public static global::H3Lib.Il2CppMethod DoPooping => _m24;
+            public static global::H3Lib.Il2CppMethod TryPoopModule => _m26;
+            public static global::H3Lib.Il2CppMethod TryAdvanceCursorForItem => _m28;
+            public static global::H3Lib.Il2CppMethod ComputeItemLocalPose => _m30;
+            public static global::H3Lib.Il2CppMethod RotateBoundsSize => _m32;
+            public static global::H3Lib.Il2CppMethod OnDestroy => _m34;
+            public static global::H3Lib.Il2CppMethod ClearResolvedDefs => _m36;
         }
     }
 
@@ -85524,7 +85818,9 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m24;
         static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("CanUnlockWith", "Footlong.SecCard")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("OnDestroy")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("SetSecLockDef", "System.Nullable<Footlong.Content.ExternalReference<Footlong.Content.SecLockDef>>")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("OnDestroy")) : __m28;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("secLockDef")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -85647,9 +85943,15 @@ namespace H3Game.Footlong
             nint __r = _m24.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
+        public void SetSecLockDef(global::H3Lib.GameRef<global::H3Game.Footlong.Content.SecLockDef>? def)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&def);
+            _m26.InvokeRaw(Ptr, __a);
+        }
         public void OnDestroy()
         {
-            _m26.InvokeRaw(Ptr, null);
+            _m28.InvokeRaw(Ptr, null);
         }
         public global::H3Lib.GameRef<global::H3Game.Footlong.Content.SecLockDef> secLockDef { get => _f0.Get<global::H3Lib.GameRef<global::H3Game.Footlong.Content.SecLockDef>>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.SecLockDef? secLockAsset { get => global::H3Game.Footlong.Content.SecLockDef.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
@@ -85678,6 +85980,9 @@ namespace H3Game.Footlong
         public bool accepted { get => _f24.Get<bool>(Ptr); set => _f24.Set(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer removeCooldown { get => _f25.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f25.Set(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer rejectCooldown { get => _f26.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f26.Set(Ptr, value); }
+        /// <summary>Calls your function when onAcceptCard is raised.</summary>
+        public global::H3Lib.GameListener ListenOnAcceptCard(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onAcceptCard", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of SecCardSlot, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -85693,7 +85998,8 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod RejectCoroutine => _m20;
             public static global::H3Lib.Il2CppMethod PlayResultSound => _m22;
             public static global::H3Lib.Il2CppMethod CanUnlockWith => _m24;
-            public static global::H3Lib.Il2CppMethod OnDestroy => _m26;
+            public static global::H3Lib.Il2CppMethod SetSecLockDef => _m26;
+            public static global::H3Lib.Il2CppMethod OnDestroy => _m28;
         }
     }
 
@@ -85709,7 +86015,9 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Start")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("WasUnlocked")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("SetSecLockDef", "System.Nullable<Footlong.Content.ExternalReference<Footlong.Content.SecLockDef>>")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("WasUnlocked")) : __m6;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("locks")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -85730,19 +86038,29 @@ namespace H3Game.Footlong
         {
             _m2.InvokeRaw(Ptr, null);
         }
+        public void SetSecLockDef(global::H3Lib.GameRef<global::H3Game.Footlong.Content.SecLockDef>? def)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&def);
+            _m4.InvokeRaw(Ptr, __a);
+        }
         public void WasUnlocked()
         {
-            _m4.InvokeRaw(Ptr, null);
+            _m6.InvokeRaw(Ptr, null);
         }
         public global::H3Lib.GameArray<global::H3Game.Footlong.SecCardSlot?>? locks { get => global::H3Lib.GameArray<global::H3Game.Footlong.SecCardSlot?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.SecCardSlot.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameRef<global::H3Game.Footlong.Content.SecLockDef> secLockDef { get => _f1.Get<global::H3Lib.GameRef<global::H3Game.Footlong.Content.SecLockDef>>(Ptr); set => _f1.Set(Ptr, value); }
         public bool hasSetLockDef { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? onUnlock { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when onUnlock is raised.</summary>
+        public global::H3Lib.GameListener ListenOnUnlock(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onUnlock", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of SecLockGroup, for Hook.Install.</summary>
         public static new class Methods
         {
             public static global::H3Lib.Il2CppMethod Start => _m2;
-            public static global::H3Lib.Il2CppMethod WasUnlocked => _m4;
+            public static global::H3Lib.Il2CppMethod SetSecLockDef => _m4;
+            public static global::H3Lib.Il2CppMethod WasUnlocked => _m6;
         }
     }
 
@@ -86235,7 +86553,9 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m8;
         static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("GrabbingFuseCoroutine", "Footlong.InteractionHand", "Footlong.Interactable")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateEmission")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("RemoveFuse", "Footlong.InteractionHand", "System.Nullable<Footlong.Ballistics.HitSummary>", "Footlong.Interactable")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateEmission")) : __m12;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("fuseItem")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -86286,9 +86606,17 @@ namespace H3Game.Footlong
             nint __r = _m8.InvokeRaw(Ptr, __a);
             return __r;
         }
+        public void RemoveFuse(global::H3Game.Footlong.InteractionHand? hand, global::H3Game.Footlong.Ballistics.HitSummary? hit, global::H3Game.Footlong.Interactable? fuseInteractable)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)hand;
+            __a[1] = (nint)(&hit);
+            __a[2] = (nint)fuseInteractable;
+            _m10.InvokeRaw(Ptr, __a);
+        }
         public void UpdateEmission()
         {
-            _m10.InvokeRaw(Ptr, null);
+            _m12.InvokeRaw(Ptr, null);
         }
         public global::H3Lib.GameRef<global::H3Game.Footlong.Content.ItemDef> fuseItem { get => _f0.Get<global::H3Lib.GameRef<global::H3Game.Footlong.Content.ItemDef>>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.Footlong.LocalPoint? fusePoint { get => global::H3Game.Footlong.LocalPoint.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
@@ -86309,7 +86637,8 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod CreateFuse => _m4;
             public static global::H3Lib.Il2CppMethod GrabbedFuse => _m6;
             public static global::H3Lib.Il2CppMethod GrabbingFuseCoroutine => _m8;
-            public static global::H3Lib.Il2CppMethod UpdateEmission => _m10;
+            public static global::H3Lib.Il2CppMethod RemoveFuse => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateEmission => _m12;
         }
     }
 
@@ -86339,9 +86668,11 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m16;
         static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("StateChanged")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("RegisterParent", "Footlong.SecurityNodeBase")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("TriggerAlert", "System.Nullable<UnityEngine.Vector3>")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("UnregisterParent", "Footlong.SecurityNodeBase")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("RegisterParent", "Footlong.SecurityNodeBase")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("UnregisterParent", "Footlong.SecurityNodeBase")) : __m22;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("parent")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -86404,17 +86735,23 @@ namespace H3Game.Footlong
         {
             _m16.InvokeRaw(Ptr, null);
         }
+        public void TriggerAlert(global::H3Lib.Unity.Vector3? position)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&position);
+            _m18.InvokeRaw(Ptr, __a);
+        }
         public void RegisterParent(global::H3Game.Footlong.SecurityNodeBase? parent)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)parent;
-            _m18.InvokeRaw(Ptr, __a);
+            _m20.InvokeRaw(Ptr, __a);
         }
         public void UnregisterParent(global::H3Game.Footlong.SecurityNodeBase? parent)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)parent;
-            _m20.InvokeRaw(Ptr, __a);
+            _m22.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.Footlong.SecurityNodeBase? parent { get => global::H3Game.Footlong.SecurityNodeBase.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public bool localPowered { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
@@ -86428,8 +86765,9 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod Awake => _m12;
             public static global::H3Lib.Il2CppMethod OnDestroy => _m14;
             public static global::H3Lib.Il2CppMethod StateChanged => _m16;
-            public static global::H3Lib.Il2CppMethod RegisterParent => _m18;
-            public static global::H3Lib.Il2CppMethod UnregisterParent => _m20;
+            public static global::H3Lib.Il2CppMethod TriggerAlert => _m18;
+            public static global::H3Lib.Il2CppMethod RegisterParent => _m20;
+            public static global::H3Lib.Il2CppMethod UnregisterParent => _m22;
         }
     }
 
@@ -86673,17 +87011,19 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("set_AlertCount", "System.Int32")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("CancelAlert")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("Alert", "System.Nullable<UnityEngine.Vector3>")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Update")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("CancelAlert")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("SpawnAlertSosigs")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("Update")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("UpdateRespondingSosigs")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("SpawnAlertSosigs")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("DispatchSosig", "Footlong.SecuritySystem.RespondingSosig")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("UpdateRespondingSosigs")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("RecallSosigs")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("DispatchSosig", "Footlong.SecuritySystem.RespondingSosig")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("RecallSosigs")) : __m26;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("OnAlertChange")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -86782,31 +87122,37 @@ namespace H3Game.Footlong
                 _m12.InvokeRaw(Ptr, __a);
             }
         }
-        public void CancelAlert()
+        public void Alert(global::H3Lib.Unity.Vector3? position)
         {
-            _m14.InvokeRaw(Ptr, null);
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&position);
+            _m14.InvokeRaw(Ptr, __a);
         }
-        public void Update()
+        public void CancelAlert()
         {
             _m16.InvokeRaw(Ptr, null);
         }
-        public void SpawnAlertSosigs()
+        public void Update()
         {
             _m18.InvokeRaw(Ptr, null);
         }
-        public void UpdateRespondingSosigs()
+        public void SpawnAlertSosigs()
         {
             _m20.InvokeRaw(Ptr, null);
+        }
+        public void UpdateRespondingSosigs()
+        {
+            _m22.InvokeRaw(Ptr, null);
         }
         public void DispatchSosig(global::H3Game.Footlong.SecuritySystem_RespondingSosig? responder)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)responder;
-            _m22.InvokeRaw(Ptr, __a);
+            _m24.InvokeRaw(Ptr, __a);
         }
         public void RecallSosigs()
         {
-            _m24.InvokeRaw(Ptr, null);
+            _m26.InvokeRaw(Ptr, null);
         }
         public static nint OnAlertChange { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         public float alertDuration { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
@@ -86837,12 +87183,13 @@ namespace H3Game.Footlong
         /// <summary>The game methods of SecuritySystem, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod CancelAlert => _m14;
-            public static global::H3Lib.Il2CppMethod Update => _m16;
-            public static global::H3Lib.Il2CppMethod SpawnAlertSosigs => _m18;
-            public static global::H3Lib.Il2CppMethod UpdateRespondingSosigs => _m20;
-            public static global::H3Lib.Il2CppMethod DispatchSosig => _m22;
-            public static global::H3Lib.Il2CppMethod RecallSosigs => _m24;
+            public static global::H3Lib.Il2CppMethod Alert => _m14;
+            public static global::H3Lib.Il2CppMethod CancelAlert => _m16;
+            public static global::H3Lib.Il2CppMethod Update => _m18;
+            public static global::H3Lib.Il2CppMethod SpawnAlertSosigs => _m20;
+            public static global::H3Lib.Il2CppMethod UpdateRespondingSosigs => _m22;
+            public static global::H3Lib.Il2CppMethod DispatchSosig => _m24;
+            public static global::H3Lib.Il2CppMethod RecallSosigs => _m26;
         }
     }
 
@@ -87443,13 +87790,17 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m18;
         static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("LoadSettings")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("ResetSettings")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetIntValue", "System.Object")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("WriteBackToSO")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("GetFloatValue", "System.Object")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("GenerateSettingsDictionary")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("ResetSettings")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("GetSetting", "System.String")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("WriteBackToSO")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GenerateSettingsDictionary")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("GetSetting", "System.String")) : __m30;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("settingsSO")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -87506,23 +87857,37 @@ namespace H3Game.Footlong
         {
             _m18.InvokeRaw(Ptr, null);
         }
+        public int? GetIntValue(nint savedValue)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = savedValue;
+            nint __r = _m20.InvokeRaw(Ptr, __a);
+            return __r == 0 ? null : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public float? GetFloatValue(nint savedValue)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = savedValue;
+            nint __r = _m22.InvokeRaw(Ptr, __a);
+            return __r == 0 ? null : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public void ResetSettings()
         {
-            _m20.InvokeRaw(Ptr, null);
+            _m24.InvokeRaw(Ptr, null);
         }
         public void WriteBackToSO()
         {
-            _m22.InvokeRaw(Ptr, null);
+            _m26.InvokeRaw(Ptr, null);
         }
         public void GenerateSettingsDictionary()
         {
-            _m24.InvokeRaw(Ptr, null);
+            _m28.InvokeRaw(Ptr, null);
         }
         public global::H3Game.SettingsSO_Setting? GetSetting(string key)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = key == null ? 0 : global::H3Lib.Il2Cpp.String(key);
-            nint __r = _m26.InvokeRaw(Ptr, __a);
+            nint __r = _m30.InvokeRaw(Ptr, __a);
             return global::H3Game.SettingsSO_Setting.From(__r);
         }
         public global::H3Game.SettingsSO? settingsSO { get => global::H3Game.SettingsSO.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -87548,10 +87913,12 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod TestChange => _m14;
             public static global::H3Lib.Il2CppMethod SaveSettings => _m16;
             public static global::H3Lib.Il2CppMethod LoadSettings => _m18;
-            public static global::H3Lib.Il2CppMethod ResetSettings => _m20;
-            public static global::H3Lib.Il2CppMethod WriteBackToSO => _m22;
-            public static global::H3Lib.Il2CppMethod GenerateSettingsDictionary => _m24;
-            public static global::H3Lib.Il2CppMethod GetSetting => _m26;
+            public static global::H3Lib.Il2CppMethod GetIntValue => _m20;
+            public static global::H3Lib.Il2CppMethod GetFloatValue => _m22;
+            public static global::H3Lib.Il2CppMethod ResetSettings => _m24;
+            public static global::H3Lib.Il2CppMethod WriteBackToSO => _m26;
+            public static global::H3Lib.Il2CppMethod GenerateSettingsDictionary => _m28;
+            public static global::H3Lib.Il2CppMethod GetSetting => _m30;
         }
     }
 
@@ -88550,6 +88917,9 @@ namespace H3Game.Footlong
         /// <summary>Calls your function when OnHitAction is raised.</summary>
         public global::H3Lib.GameListener ListenOnHitAction(global::System.Action<float, global::H3Lib.Unity.Vector3> action) =>
             global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitAction", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>()), v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>())), "System.Action<System.Single,UnityEngine.Vector3>");
+        /// <summary>Calls your function when OnHitEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHitEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of SimpleRespawningBullseye, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -91009,6 +91379,7 @@ namespace H3Game.Footlong
         [global::System.Runtime.InteropServices.FieldOffset(12)] public bool noLoot;
         [global::System.Runtime.InteropServices.FieldOffset(16)] public nint __postProcess;
         public global::H3Game.Footlong.SosigExtruder_PostProcessSosig? postProcess { get => global::H3Game.Footlong.SosigExtruder_PostProcessSosig.From(__postProcess); set => __postProcess = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public int? seed;
         [global::System.Runtime.InteropServices.FieldOffset(32)] public global::H3Game.Footlong.AIManager_SosigPreload preload;
         [global::System.Runtime.InteropServices.FieldOffset(40)] public int queuedFrame;
     }
@@ -91246,6 +91617,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.SosigGrinder_SosigGrindState sosigState { get => _f24.Get<global::H3Game.Footlong.SosigGrinder_SosigGrindState>(Ptr); set => _f24.Set(Ptr, value); }
         public nint playingGrindSound { get => _f25.GetObject(Ptr); set => _f25.SetObject(Ptr, value); }
         public global::H3Game.Footlong.SosigGrinder_PlayerGrindState playerState { get => _f26.Get<global::H3Game.Footlong.SosigGrinder_PlayerGrindState>(Ptr); set => _f26.Set(Ptr, value); }
+        /// <summary>Calls your function when onFinishGrindingPlayer is raised.</summary>
+        public global::H3Lib.GameListener ListenOnFinishGrindingPlayer(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onFinishGrindingPlayer", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of SosigGrinder, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -93217,39 +93591,41 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m18;
         static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("UpdateMesh")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Shudder", "System.Single")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Damage", "System.Single", "System.Single", "System.Nullable<Footlong.Ballistics.HitSummary>")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("NeckBreak")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("Shudder", "System.Single")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Hobble")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("NeckBreak")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("BreakBack")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("Hobble")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("KillSosig")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("BreakBack")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("SetBodyState", "Footlong.SosigLinkManagerVerticalSlice.EBodyState")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("KillSosig")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("SetBodyPose", "Footlong.SosigLinkManagerVerticalSlice.EBodyPose")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("SetBodyState", "Footlong.SosigLinkManagerVerticalSlice.EBodyState")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("BodyUpdate")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("SetBodyPose", "Footlong.SosigLinkManagerVerticalSlice.EBodyPose")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("GetVelocityForBobTick")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("BodyUpdate")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("AttemptToRecoverFromBallistic")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("GetVelocityForBobTick")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ExplodeLink", "Footlong.SosigLinkVerticalSlice")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("AttemptToRecoverFromBallistic")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("UpdateJoints", "System.Single")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ExplodeLink", "Footlong.SosigLinkVerticalSlice")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("LoosenJoints")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("UpdateJoints", "System.Single")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("BreakJointLimit", "System.Int32")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("LoosenJoints")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("TightenJoints")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("BreakJointLimit", "System.Int32")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("SosigPhys")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("TightenJoints")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("DespawnCoroutine")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("SosigPhys")) : __m52;
+        static global::H3Lib.Il2CppMethod __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("DespawnCoroutine")) : __m54;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("sosig")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -93378,86 +93754,94 @@ namespace H3Game.Footlong
         {
             _m18.InvokeRaw(Ptr, null);
         }
+        public void Damage(float damage, float poiseDamage, global::H3Game.Footlong.Ballistics.HitSummary? hitSummary)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)(&damage);
+            __a[1] = (nint)(&poiseDamage);
+            __a[2] = (nint)(&hitSummary);
+            _m20.InvokeRaw(Ptr, __a);
+        }
         public void Shudder(float amount)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&amount);
-            _m20.InvokeRaw(Ptr, __a);
+            _m22.InvokeRaw(Ptr, __a);
         }
         public void NeckBreak()
         {
-            _m22.InvokeRaw(Ptr, null);
+            _m24.InvokeRaw(Ptr, null);
         }
         public void Hobble()
         {
-            _m24.InvokeRaw(Ptr, null);
+            _m26.InvokeRaw(Ptr, null);
         }
         public void BreakBack()
         {
-            _m26.InvokeRaw(Ptr, null);
+            _m28.InvokeRaw(Ptr, null);
         }
         public void KillSosig()
         {
-            _m28.InvokeRaw(Ptr, null);
+            _m30.InvokeRaw(Ptr, null);
         }
         public void SetBodyState(global::H3Game.Footlong.SosigLinkManagerVerticalSlice_EBodyState s)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&s);
-            _m30.InvokeRaw(Ptr, __a);
+            _m32.InvokeRaw(Ptr, __a);
         }
         public void SetBodyPose(global::H3Game.Footlong.SosigLinkManagerVerticalSlice_EBodyPose p)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&p);
-            _m32.InvokeRaw(Ptr, __a);
+            _m34.InvokeRaw(Ptr, __a);
         }
         public void BodyUpdate()
         {
-            _m34.InvokeRaw(Ptr, null);
+            _m36.InvokeRaw(Ptr, null);
         }
         public float GetVelocityForBobTick()
         {
-            nint __r = _m36.InvokeRaw(Ptr, null);
+            nint __r = _m38.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void AttemptToRecoverFromBallistic()
         {
-            _m38.InvokeRaw(Ptr, null);
+            _m40.InvokeRaw(Ptr, null);
         }
         public void ExplodeLink(global::H3Game.Footlong.SosigLinkVerticalSlice? link)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)link;
-            _m40.InvokeRaw(Ptr, __a);
+            _m42.InvokeRaw(Ptr, __a);
         }
         public void UpdateJoints(float l)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&l);
-            _m42.InvokeRaw(Ptr, __a);
+            _m44.InvokeRaw(Ptr, __a);
         }
         public void LoosenJoints()
         {
-            _m44.InvokeRaw(Ptr, null);
+            _m46.InvokeRaw(Ptr, null);
         }
         public void BreakJointLimit(int i)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&i);
-            _m46.InvokeRaw(Ptr, __a);
+            _m48.InvokeRaw(Ptr, __a);
         }
         public void TightenJoints()
         {
-            _m48.InvokeRaw(Ptr, null);
+            _m50.InvokeRaw(Ptr, null);
         }
         public void SosigPhys()
         {
-            _m50.InvokeRaw(Ptr, null);
+            _m52.InvokeRaw(Ptr, null);
         }
         public nint DespawnCoroutine()
         {
-            nint __r = _m52.InvokeRaw(Ptr, null);
+            nint __r = _m54.InvokeRaw(Ptr, null);
             return __r;
         }
         public global::H3Game.Footlong.SosigVerticalSlice? sosig { get => global::H3Game.Footlong.SosigVerticalSlice.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -93517,23 +93901,24 @@ namespace H3Game.Footlong
             public static global::H3Lib.Il2CppMethod Update => _m14;
             public static global::H3Lib.Il2CppMethod FixedUpdate => _m16;
             public static global::H3Lib.Il2CppMethod UpdateMesh => _m18;
-            public static global::H3Lib.Il2CppMethod Shudder => _m20;
-            public static global::H3Lib.Il2CppMethod NeckBreak => _m22;
-            public static global::H3Lib.Il2CppMethod Hobble => _m24;
-            public static global::H3Lib.Il2CppMethod BreakBack => _m26;
-            public static global::H3Lib.Il2CppMethod KillSosig => _m28;
-            public static global::H3Lib.Il2CppMethod SetBodyState => _m30;
-            public static global::H3Lib.Il2CppMethod SetBodyPose => _m32;
-            public static global::H3Lib.Il2CppMethod BodyUpdate => _m34;
-            public static global::H3Lib.Il2CppMethod GetVelocityForBobTick => _m36;
-            public static global::H3Lib.Il2CppMethod AttemptToRecoverFromBallistic => _m38;
-            public static global::H3Lib.Il2CppMethod ExplodeLink => _m40;
-            public static global::H3Lib.Il2CppMethod UpdateJoints => _m42;
-            public static global::H3Lib.Il2CppMethod LoosenJoints => _m44;
-            public static global::H3Lib.Il2CppMethod BreakJointLimit => _m46;
-            public static global::H3Lib.Il2CppMethod TightenJoints => _m48;
-            public static global::H3Lib.Il2CppMethod SosigPhys => _m50;
-            public static global::H3Lib.Il2CppMethod DespawnCoroutine => _m52;
+            public static global::H3Lib.Il2CppMethod Damage => _m20;
+            public static global::H3Lib.Il2CppMethod Shudder => _m22;
+            public static global::H3Lib.Il2CppMethod NeckBreak => _m24;
+            public static global::H3Lib.Il2CppMethod Hobble => _m26;
+            public static global::H3Lib.Il2CppMethod BreakBack => _m28;
+            public static global::H3Lib.Il2CppMethod KillSosig => _m30;
+            public static global::H3Lib.Il2CppMethod SetBodyState => _m32;
+            public static global::H3Lib.Il2CppMethod SetBodyPose => _m34;
+            public static global::H3Lib.Il2CppMethod BodyUpdate => _m36;
+            public static global::H3Lib.Il2CppMethod GetVelocityForBobTick => _m38;
+            public static global::H3Lib.Il2CppMethod AttemptToRecoverFromBallistic => _m40;
+            public static global::H3Lib.Il2CppMethod ExplodeLink => _m42;
+            public static global::H3Lib.Il2CppMethod UpdateJoints => _m44;
+            public static global::H3Lib.Il2CppMethod LoosenJoints => _m46;
+            public static global::H3Lib.Il2CppMethod BreakJointLimit => _m48;
+            public static global::H3Lib.Il2CppMethod TightenJoints => _m50;
+            public static global::H3Lib.Il2CppMethod SosigPhys => _m52;
+            public static global::H3Lib.Il2CppMethod DespawnCoroutine => _m54;
         }
     }
 
@@ -96259,15 +96644,17 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Start")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("Die")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("TookDamage", "System.Single", "System.Nullable<Footlong.Ballistics.HitSummary>")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Update")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Die")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("IsAimingAtSelf", "UnityEngine.Vector3", "UnityEngine.Vector3")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("Update")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("UpdateMovement")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("IsAimingAtSelf", "UnityEngine.Vector3", "UnityEngine.Vector3")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("MoveTo", "UnityEngine.Vector3")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("UpdateMovement")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("MoveTo", "UnityEngine.Vector3")) : __m24;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("linkManager")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -96406,31 +96793,38 @@ namespace H3Game.Footlong
         {
             _m12.InvokeRaw(Ptr, null);
         }
+        public void TookDamage(float damage, global::H3Game.Footlong.Ballistics.HitSummary? hitSummary)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&damage);
+            __a[1] = (nint)(&hitSummary);
+            _m14.InvokeRaw(Ptr, __a);
+        }
         public void Die()
         {
-            _m14.InvokeRaw(Ptr, null);
+            _m16.InvokeRaw(Ptr, null);
         }
         public void Update()
         {
-            _m16.InvokeRaw(Ptr, null);
+            _m18.InvokeRaw(Ptr, null);
         }
         public bool IsAimingAtSelf(global::H3Lib.Unity.Vector3 aimPos, global::H3Lib.Unity.Vector3 aimDir)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&aimPos);
             __a[1] = (nint)(&aimDir);
-            nint __r = _m18.InvokeRaw(Ptr, __a);
+            nint __r = _m20.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void UpdateMovement()
         {
-            _m20.InvokeRaw(Ptr, null);
+            _m22.InvokeRaw(Ptr, null);
         }
         public void MoveTo(global::H3Lib.Unity.Vector3 newDestination)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&newDestination);
-            _m22.InvokeRaw(Ptr, __a);
+            _m24.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.Footlong.SosigLinkManagerVerticalSlice? linkManager { get => global::H3Game.Footlong.SosigLinkManagerVerticalSlice.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.SosigVerticalSlice_Behaviour behaviour { get => _f1.Get<global::H3Game.Footlong.SosigVerticalSlice_Behaviour>(Ptr); set => _f1.Set(Ptr, value); }
@@ -96479,11 +96873,12 @@ namespace H3Game.Footlong
         public static new class Methods
         {
             public static global::H3Lib.Il2CppMethod Start => _m12;
-            public static global::H3Lib.Il2CppMethod Die => _m14;
-            public static global::H3Lib.Il2CppMethod Update => _m16;
-            public static global::H3Lib.Il2CppMethod IsAimingAtSelf => _m18;
-            public static global::H3Lib.Il2CppMethod UpdateMovement => _m20;
-            public static global::H3Lib.Il2CppMethod MoveTo => _m22;
+            public static global::H3Lib.Il2CppMethod TookDamage => _m14;
+            public static global::H3Lib.Il2CppMethod Die => _m16;
+            public static global::H3Lib.Il2CppMethod Update => _m18;
+            public static global::H3Lib.Il2CppMethod IsAimingAtSelf => _m20;
+            public static global::H3Lib.Il2CppMethod UpdateMovement => _m22;
+            public static global::H3Lib.Il2CppMethod MoveTo => _m24;
         }
     }
 
@@ -102990,6 +103385,12 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Interactable? interactable { get => global::H3Game.Footlong.Interactable.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? beforeTeleportHome { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? afterTeleportHome { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when afterTeleportHome is raised.</summary>
+        public global::H3Lib.GameListener ListenAfterTeleportHome(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "afterTeleportHome", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when beforeTeleportHome is raised.</summary>
+        public global::H3Lib.GameListener ListenBeforeTeleportHome(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "beforeTeleportHome", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of TeleportHomeIfLeaveVolume, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -105866,6 +106267,12 @@ namespace H3Game.Footlong
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.GameObject?>? _additionalCheckObjects { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.GameObject?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? _onOn { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? _onOff { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when _onOff is raised.</summary>
+        public global::H3Lib.GameListener Listen_onOff(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "_onOff", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when _onOn is raised.</summary>
+        public global::H3Lib.GameListener Listen_onOn(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "_onOn", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of ToggleField, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -110030,6 +110437,9 @@ namespace H3Game.Footlong
         public bool canClickWithGripButton { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public nint OnClick { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer fakeHovering { get => _f3.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f3.Set(Ptr, value); }
+        /// <summary>Calls your function when OnClick is raised.</summary>
+        public global::H3Lib.GameListener ListenOnClick(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnClick", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))), "UnityEngine.Events.UnityAction<Footlong.InteractionHand>");
         /// <summary>The game methods of VolumetricUIElement, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -114180,6 +114590,9 @@ namespace H3Game.Footlong
         public int procGenID { get => _f6.Get<int>(Ptr); set => _f6.Set(Ptr, value); }
         public global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData? workOrderData { get => global::H3Game.Footlong.WorkOrderDefinition_WorkOrderData.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.GestureRecognition_WaveEitherHand? waveDetector { get => global::H3Game.Footlong.GestureRecognition_WaveEitherHand.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when eventToCallWhenQuestCompleted is raised.</summary>
+        public global::H3Lib.GameListener ListenEventToCallWhenQuestCompleted(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "eventToCallWhenQuestCompleted", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of WorkOrderScript, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -115947,6 +116360,9 @@ namespace H3Game.Footlong.AI
         public float m_LadderHeight { get => _f11.Get<float>(Ptr); set => _f11.Set(Ptr, value); }
         public float teleportChargeUpDuration { get => _f12.Get<float>(Ptr); set => _f12.Set(Ptr, value); }
         public global::H3Game.Footlong.Door? door { get => global::H3Game.Footlong.Door.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when onStartTraverse is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStartTraverse(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStartTraverse", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of NavMeshLinkExtension, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -116445,6 +116861,8 @@ namespace H3Game.Footlong.AI
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Update", "Footlong.AI.SosigBehavior.CombatContext", "System.Single")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
         static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("FindBestWeapon", "Footlong.AI.SosigBehavior.CombatContext")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("WeaponPriority", "Footlong.SosigHoldable", "System.Nullable<Footlong.AI.SosigBehavior.CombatContext>")) : __m10;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("gunsOnly")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -116485,6 +116903,14 @@ namespace H3Game.Footlong.AI
             nint __r = _m8.InvokeRaw(Ptr, __a);
             return global::H3Game.Footlong.SosigHoldable.From(__r);
         }
+        public float WeaponPriority(global::H3Game.Footlong.SosigHoldable? weapon, global::H3Game.Footlong.AI.SosigBehavior_CombatContext? context)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)weapon;
+            __a[1] = (nint)(&context);
+            nint __r = _m10.InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public bool gunsOnly { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
         public float mainWeaponCheckTime { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of SosigBehavior_WeaponChooser, for Hook.Install.</summary>
@@ -116492,6 +116918,7 @@ namespace H3Game.Footlong.AI
         {
             public static global::H3Lib.Il2CppMethod Update => _m6;
             public static global::H3Lib.Il2CppMethod FindBestWeapon => _m8;
+            public static global::H3Lib.Il2CppMethod WeaponPriority => _m10;
         }
     }
 
@@ -118266,83 +118693,89 @@ namespace H3Game.Footlong.AI
         static global::H3Lib.Il2CppMethod __m46;
         static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("SetMustard", "System.Single")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("HealMustard", "System.Single")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("DepleteMustard", "System.Single", "System.Nullable<Footlong.Damage.DamageSummary>")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("HealBleeding", "System.Single")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("HealMustard", "System.Single")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("HealIntegrity", "System.Single")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("HealBleeding", "System.Single")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("AddBleeding", "System.Single", "UnityEngine.Vector3", "UnityEngine.Vector3", "UnityEngine.Transform")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("HealIntegrity", "System.Single")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("GoBallistic", "System.Single")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("PainShudder", "System.Single", "System.Nullable<System.Int32>")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("RecoverFromBallistic")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("AddBleeding", "System.Single", "System.Nullable<Footlong.Damage.DamageSummary>")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("NeckBreak")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("AddBleeding", "System.Single", "UnityEngine.Vector3", "UnityEngine.Vector3", "UnityEngine.Transform")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("Hobble")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("GoBallistic", "System.Single")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("BreakBack")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("RecoverFromBallistic")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("Concuss", "System.Single")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("NeckBreak")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("Die", "Footlong.Damage.DamageSummary")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("Hobble")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("SetBodyState", "Footlong.AI.SosigBody.EBodyState")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("BreakBack")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("Revive")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("Concuss", "System.Single")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("SetBodyPose", "Footlong.AI.SosigBody.EBodyPose")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("Die", "Footlong.Damage.DamageSummary")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("TickFootsteps")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("SetBodyState", "Footlong.AI.SosigBody.EBodyState")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("BodyUpdate")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("Revive")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("LinkGrabbed", "Footlong.InteractionHand")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("SetBodyPose", "Footlong.AI.SosigBody.EBodyPose")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("GetVelocityForBobTick")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("TickFootsteps")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("AttemptToRecoverFromBallistic")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("BodyUpdate")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("ExplodeLink", "Footlong.AI.SosigLink", "Footlong.Damage.DamageSummary")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("LinkGrabbed", "Footlong.InteractionHand")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("UnExplodeLink", "Footlong.AI.SosigLink", "System.Boolean")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("GetVelocityForBobTick")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("SeverLink", "Footlong.AI.SosigLink", "Footlong.Damage.DamageSummary")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("AttemptToRecoverFromBallistic")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("UnSeverLink", "Footlong.AI.SosigLink")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("ExplodeLink", "Footlong.AI.SosigLink", "Footlong.Damage.DamageSummary")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("UpdateJoints", "System.Single")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("UnExplodeLink", "Footlong.AI.SosigLink", "System.Boolean")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("LoosenJoints")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("SeverLink", "Footlong.AI.SosigLink", "Footlong.Damage.DamageSummary")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("TightenJoints")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("UnSeverLink", "Footlong.AI.SosigLink")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("WeakenStandForce", "System.Single", "System.Single")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("UpdateJoints", "System.Single")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("BodyPhysics")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("LoosenJoints")) : __m102;
         static global::H3Lib.Il2CppMethod __m104;
-        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("DespawnCoroutine")) : __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("TightenJoints")) : __m104;
         static global::H3Lib.Il2CppMethod __m106;
-        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("Teleport", "UnityEngine.Vector3", "UnityEngine.Vector3")) : __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("WeakenStandForce", "System.Single", "System.Single")) : __m106;
         static global::H3Lib.Il2CppMethod __m108;
-        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("AreLinksConnected", "System.Int32", "System.Int32")) : __m108;
+        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("BodyPhysics")) : __m108;
         static global::H3Lib.Il2CppMethod __m110;
-        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("CanWear", "Footlong.SosigWearable")) : __m110;
+        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("DespawnCoroutine")) : __m110;
         static global::H3Lib.Il2CppMethod __m112;
-        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("WearWearable", "Footlong.SosigWearable")) : __m112;
+        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("Teleport", "UnityEngine.Vector3", "UnityEngine.Vector3")) : __m112;
         static global::H3Lib.Il2CppMethod __m114;
-        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("RemoveWearable", "Footlong.SosigWearable")) : __m114;
+        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("AreLinksConnected", "System.Int32", "System.Int32")) : __m114;
         static global::H3Lib.Il2CppMethod __m116;
-        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("DropWearablesOnDeathCoroutine")) : __m116;
+        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("CanWear", "Footlong.SosigWearable")) : __m116;
         static global::H3Lib.Il2CppMethod __m118;
-        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("RemoveLinkClothingCoroutine", "Footlong.AI.SosigLink")) : __m118;
+        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("WearWearable", "Footlong.SosigWearable")) : __m118;
         static global::H3Lib.Il2CppMethod __m120;
-        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("GetAllStored")) : __m120;
+        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("RemoveWearable", "Footlong.SosigWearable")) : __m120;
         static global::H3Lib.Il2CppMethod __m122;
-        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("GetAllStorages")) : __m122;
+        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("DropWearablesOnDeathCoroutine")) : __m122;
         static global::H3Lib.Il2CppMethod __m124;
-        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("TryStoreInInventory", "Footlong.Storable", "System.Boolean")) : __m124;
+        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("RemoveLinkClothingCoroutine", "Footlong.AI.SosigLink")) : __m124;
+        static global::H3Lib.Il2CppMethod __m126;
+        static global::H3Lib.Il2CppMethod _m126 => __m126.IsNull ? (__m126 = M.Class.Method("GetAllStored")) : __m126;
+        static global::H3Lib.Il2CppMethod __m128;
+        static global::H3Lib.Il2CppMethod _m128 => __m128.IsNull ? (__m128 = M.Class.Method("GetAllStorages")) : __m128;
+        static global::H3Lib.Il2CppMethod __m130;
+        static global::H3Lib.Il2CppMethod _m130 => __m130.IsNull ? (__m130 = M.Class.Method("TryStoreInInventory", "Footlong.Storable", "System.Boolean")) : __m130;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_bleedingMarker")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -118722,23 +119155,44 @@ namespace H3Game.Footlong.AI
             __a[0] = (nint)(&amount);
             _m46.InvokeRaw(Ptr, __a);
         }
-        public void HealMustard(float amount)
+        public void DepleteMustard(float amount, global::H3Game.Footlong.Damage.DamageSummary? damage)
         {
-            nint* __a = stackalloc nint[1];
+            nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&amount);
+            __a[1] = (nint)(&damage);
             _m48.InvokeRaw(Ptr, __a);
         }
-        public void HealBleeding(float amount)
+        public void HealMustard(float amount)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&amount);
             _m50.InvokeRaw(Ptr, __a);
         }
-        public void HealIntegrity(float amount)
+        public void HealBleeding(float amount)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&amount);
             _m52.InvokeRaw(Ptr, __a);
+        }
+        public void HealIntegrity(float amount)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&amount);
+            _m54.InvokeRaw(Ptr, __a);
+        }
+        public void PainShudder(float amount, int? sourceLink)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&amount);
+            __a[1] = (nint)(&sourceLink);
+            _m56.InvokeRaw(Ptr, __a);
+        }
+        public void AddBleeding(float amount, global::H3Game.Footlong.Damage.DamageSummary? damage)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&amount);
+            __a[1] = (nint)(&damage);
+            _m58.InvokeRaw(Ptr, __a);
         }
         public void AddBleeding(float amount, global::H3Lib.Unity.Vector3 position, global::H3Lib.Unity.Vector3 normal, global::H3Game.UnityEngine.Transform? transform)
         {
@@ -118747,137 +119201,137 @@ namespace H3Game.Footlong.AI
             __a[1] = (nint)(&position);
             __a[2] = (nint)(&normal);
             __a[3] = (nint)transform;
-            _m54.InvokeRaw(Ptr, __a);
+            _m60.InvokeRaw(Ptr, __a);
         }
         public void GoBallistic(float duration)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&duration);
-            _m56.InvokeRaw(Ptr, __a);
+            _m62.InvokeRaw(Ptr, __a);
         }
         public void RecoverFromBallistic()
         {
-            _m58.InvokeRaw(Ptr, null);
+            _m64.InvokeRaw(Ptr, null);
         }
         public void NeckBreak()
         {
-            _m60.InvokeRaw(Ptr, null);
+            _m66.InvokeRaw(Ptr, null);
         }
         public void Hobble()
         {
-            _m62.InvokeRaw(Ptr, null);
+            _m68.InvokeRaw(Ptr, null);
         }
         public void BreakBack()
         {
-            _m64.InvokeRaw(Ptr, null);
+            _m70.InvokeRaw(Ptr, null);
         }
         public void Concuss(float time)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&time);
-            _m66.InvokeRaw(Ptr, __a);
+            _m72.InvokeRaw(Ptr, __a);
         }
         public void Die(global::H3Game.Footlong.Damage.DamageSummary lastHit)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&lastHit);
-            _m68.InvokeRaw(Ptr, __a);
+            _m74.InvokeRaw(Ptr, __a);
         }
         public void SetBodyState(global::H3Game.Footlong.AI.SosigBody_EBodyState s)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&s);
-            _m70.InvokeRaw(Ptr, __a);
+            _m76.InvokeRaw(Ptr, __a);
         }
         public void Revive()
         {
-            _m72.InvokeRaw(Ptr, null);
+            _m78.InvokeRaw(Ptr, null);
         }
         public void SetBodyPose(global::H3Game.Footlong.AI.SosigBody_EBodyPose p)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&p);
-            _m74.InvokeRaw(Ptr, __a);
+            _m80.InvokeRaw(Ptr, __a);
         }
         public float TickFootsteps()
         {
-            nint __r = _m76.InvokeRaw(Ptr, null);
+            nint __r = _m82.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void BodyUpdate()
         {
-            _m78.InvokeRaw(Ptr, null);
+            _m84.InvokeRaw(Ptr, null);
         }
         public void LinkGrabbed(global::H3Game.Footlong.InteractionHand? hand)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)hand;
-            _m80.InvokeRaw(Ptr, __a);
+            _m86.InvokeRaw(Ptr, __a);
         }
         public float GetVelocityForBobTick()
         {
-            nint __r = _m82.InvokeRaw(Ptr, null);
+            nint __r = _m88.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void AttemptToRecoverFromBallistic()
         {
-            _m84.InvokeRaw(Ptr, null);
+            _m90.InvokeRaw(Ptr, null);
         }
         public void ExplodeLink(global::H3Game.Footlong.AI.SosigLink? link, global::H3Game.Footlong.Damage.DamageSummary damage)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)link;
             __a[1] = (nint)(&damage);
-            _m86.InvokeRaw(Ptr, __a);
+            _m92.InvokeRaw(Ptr, __a);
         }
         public void UnExplodeLink(global::H3Game.Footlong.AI.SosigLink? link, bool reattach)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)link;
             __a[1] = (nint)(&reattach);
-            _m88.InvokeRaw(Ptr, __a);
+            _m94.InvokeRaw(Ptr, __a);
         }
         public void SeverLink(global::H3Game.Footlong.AI.SosigLink? link, global::H3Game.Footlong.Damage.DamageSummary damage)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)link;
             __a[1] = (nint)(&damage);
-            _m90.InvokeRaw(Ptr, __a);
+            _m96.InvokeRaw(Ptr, __a);
         }
         public void UnSeverLink(global::H3Game.Footlong.AI.SosigLink? link)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)link;
-            _m92.InvokeRaw(Ptr, __a);
+            _m98.InvokeRaw(Ptr, __a);
         }
         public void UpdateJoints(float strengthLerp)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&strengthLerp);
-            _m94.InvokeRaw(Ptr, __a);
+            _m100.InvokeRaw(Ptr, __a);
         }
         public void LoosenJoints()
         {
-            _m96.InvokeRaw(Ptr, null);
+            _m102.InvokeRaw(Ptr, null);
         }
         public void TightenJoints()
         {
-            _m98.InvokeRaw(Ptr, null);
+            _m104.InvokeRaw(Ptr, null);
         }
         public void WeakenStandForce(float stremgth, float recoveryTime)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&stremgth);
             __a[1] = (nint)(&recoveryTime);
-            _m100.InvokeRaw(Ptr, __a);
+            _m106.InvokeRaw(Ptr, __a);
         }
         public void BodyPhysics()
         {
-            _m102.InvokeRaw(Ptr, null);
+            _m108.InvokeRaw(Ptr, null);
         }
         public nint DespawnCoroutine()
         {
-            nint __r = _m104.InvokeRaw(Ptr, null);
+            nint __r = _m110.InvokeRaw(Ptr, null);
             return __r;
         }
         public void Teleport(global::H3Lib.Unity.Vector3 from, global::H3Lib.Unity.Vector3 to)
@@ -118885,55 +119339,55 @@ namespace H3Game.Footlong.AI
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&from);
             __a[1] = (nint)(&to);
-            _m106.InvokeRaw(Ptr, __a);
+            _m112.InvokeRaw(Ptr, __a);
         }
         public bool AreLinksConnected(int a, int b)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&a);
             __a[1] = (nint)(&b);
-            nint __r = _m108.InvokeRaw(Ptr, __a);
+            nint __r = _m114.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool CanWear(global::H3Game.Footlong.SosigWearable? wearable)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)wearable;
-            nint __r = _m110.InvokeRaw(Ptr, __a);
+            nint __r = _m116.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void WearWearable(global::H3Game.Footlong.SosigWearable? wearable)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)wearable;
-            _m112.InvokeRaw(Ptr, __a);
+            _m118.InvokeRaw(Ptr, __a);
         }
         public void RemoveWearable(global::H3Game.Footlong.SosigWearable? wearable)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)wearable;
-            _m114.InvokeRaw(Ptr, __a);
+            _m120.InvokeRaw(Ptr, __a);
         }
         public nint DropWearablesOnDeathCoroutine()
         {
-            nint __r = _m116.InvokeRaw(Ptr, null);
+            nint __r = _m122.InvokeRaw(Ptr, null);
             return __r;
         }
         public nint RemoveLinkClothingCoroutine(global::H3Game.Footlong.AI.SosigLink? link)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)link;
-            nint __r = _m118.InvokeRaw(Ptr, __a);
+            nint __r = _m124.InvokeRaw(Ptr, __a);
             return __r;
         }
         public nint GetAllStored()
         {
-            nint __r = _m120.InvokeRaw(Ptr, null);
+            nint __r = _m126.InvokeRaw(Ptr, null);
             return __r;
         }
         public nint GetAllStorages()
         {
-            nint __r = _m122.InvokeRaw(Ptr, null);
+            nint __r = _m128.InvokeRaw(Ptr, null);
             return __r;
         }
         public bool TryStoreInInventory(global::H3Game.Footlong.Storable? storable, bool easeIn)
@@ -118941,7 +119395,7 @@ namespace H3Game.Footlong.AI
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)storable;
             __a[1] = (nint)(&easeIn);
-            nint __r = _m124.InvokeRaw(Ptr, __a);
+            nint __r = _m130.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.Unity.Profiling.ProfilerMarker _bleedingMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
@@ -119082,45 +119536,48 @@ namespace H3Game.Footlong.AI
             public static global::H3Lib.Il2CppMethod Stabbed => _m42;
             public static global::H3Lib.Il2CppMethod Sliced => _m44;
             public static global::H3Lib.Il2CppMethod SetMustard => _m46;
-            public static global::H3Lib.Il2CppMethod HealMustard => _m48;
-            public static global::H3Lib.Il2CppMethod HealBleeding => _m50;
-            public static global::H3Lib.Il2CppMethod HealIntegrity => _m52;
-            public static global::H3Lib.Il2CppMethod AddBleeding => _m54;
-            public static global::H3Lib.Il2CppMethod GoBallistic => _m56;
-            public static global::H3Lib.Il2CppMethod RecoverFromBallistic => _m58;
-            public static global::H3Lib.Il2CppMethod NeckBreak => _m60;
-            public static global::H3Lib.Il2CppMethod Hobble => _m62;
-            public static global::H3Lib.Il2CppMethod BreakBack => _m64;
-            public static global::H3Lib.Il2CppMethod Concuss => _m66;
-            public static global::H3Lib.Il2CppMethod Die => _m68;
-            public static global::H3Lib.Il2CppMethod SetBodyState => _m70;
-            public static global::H3Lib.Il2CppMethod Revive => _m72;
-            public static global::H3Lib.Il2CppMethod SetBodyPose => _m74;
-            public static global::H3Lib.Il2CppMethod TickFootsteps => _m76;
-            public static global::H3Lib.Il2CppMethod BodyUpdate => _m78;
-            public static global::H3Lib.Il2CppMethod LinkGrabbed => _m80;
-            public static global::H3Lib.Il2CppMethod GetVelocityForBobTick => _m82;
-            public static global::H3Lib.Il2CppMethod AttemptToRecoverFromBallistic => _m84;
-            public static global::H3Lib.Il2CppMethod ExplodeLink => _m86;
-            public static global::H3Lib.Il2CppMethod UnExplodeLink => _m88;
-            public static global::H3Lib.Il2CppMethod SeverLink => _m90;
-            public static global::H3Lib.Il2CppMethod UnSeverLink => _m92;
-            public static global::H3Lib.Il2CppMethod UpdateJoints => _m94;
-            public static global::H3Lib.Il2CppMethod LoosenJoints => _m96;
-            public static global::H3Lib.Il2CppMethod TightenJoints => _m98;
-            public static global::H3Lib.Il2CppMethod WeakenStandForce => _m100;
-            public static global::H3Lib.Il2CppMethod BodyPhysics => _m102;
-            public static global::H3Lib.Il2CppMethod DespawnCoroutine => _m104;
-            public static global::H3Lib.Il2CppMethod Teleport => _m106;
-            public static global::H3Lib.Il2CppMethod AreLinksConnected => _m108;
-            public static global::H3Lib.Il2CppMethod CanWear => _m110;
-            public static global::H3Lib.Il2CppMethod WearWearable => _m112;
-            public static global::H3Lib.Il2CppMethod RemoveWearable => _m114;
-            public static global::H3Lib.Il2CppMethod DropWearablesOnDeathCoroutine => _m116;
-            public static global::H3Lib.Il2CppMethod RemoveLinkClothingCoroutine => _m118;
-            public static global::H3Lib.Il2CppMethod GetAllStored => _m120;
-            public static global::H3Lib.Il2CppMethod GetAllStorages => _m122;
-            public static global::H3Lib.Il2CppMethod TryStoreInInventory => _m124;
+            public static global::H3Lib.Il2CppMethod DepleteMustard => _m48;
+            public static global::H3Lib.Il2CppMethod HealMustard => _m50;
+            public static global::H3Lib.Il2CppMethod HealBleeding => _m52;
+            public static global::H3Lib.Il2CppMethod HealIntegrity => _m54;
+            public static global::H3Lib.Il2CppMethod PainShudder => _m56;
+            public static global::H3Lib.Il2CppMethod AddBleeding => _m58;
+            public static global::H3Lib.Il2CppMethod AddBleeding_1 => _m60;
+            public static global::H3Lib.Il2CppMethod GoBallistic => _m62;
+            public static global::H3Lib.Il2CppMethod RecoverFromBallistic => _m64;
+            public static global::H3Lib.Il2CppMethod NeckBreak => _m66;
+            public static global::H3Lib.Il2CppMethod Hobble => _m68;
+            public static global::H3Lib.Il2CppMethod BreakBack => _m70;
+            public static global::H3Lib.Il2CppMethod Concuss => _m72;
+            public static global::H3Lib.Il2CppMethod Die => _m74;
+            public static global::H3Lib.Il2CppMethod SetBodyState => _m76;
+            public static global::H3Lib.Il2CppMethod Revive => _m78;
+            public static global::H3Lib.Il2CppMethod SetBodyPose => _m80;
+            public static global::H3Lib.Il2CppMethod TickFootsteps => _m82;
+            public static global::H3Lib.Il2CppMethod BodyUpdate => _m84;
+            public static global::H3Lib.Il2CppMethod LinkGrabbed => _m86;
+            public static global::H3Lib.Il2CppMethod GetVelocityForBobTick => _m88;
+            public static global::H3Lib.Il2CppMethod AttemptToRecoverFromBallistic => _m90;
+            public static global::H3Lib.Il2CppMethod ExplodeLink => _m92;
+            public static global::H3Lib.Il2CppMethod UnExplodeLink => _m94;
+            public static global::H3Lib.Il2CppMethod SeverLink => _m96;
+            public static global::H3Lib.Il2CppMethod UnSeverLink => _m98;
+            public static global::H3Lib.Il2CppMethod UpdateJoints => _m100;
+            public static global::H3Lib.Il2CppMethod LoosenJoints => _m102;
+            public static global::H3Lib.Il2CppMethod TightenJoints => _m104;
+            public static global::H3Lib.Il2CppMethod WeakenStandForce => _m106;
+            public static global::H3Lib.Il2CppMethod BodyPhysics => _m108;
+            public static global::H3Lib.Il2CppMethod DespawnCoroutine => _m110;
+            public static global::H3Lib.Il2CppMethod Teleport => _m112;
+            public static global::H3Lib.Il2CppMethod AreLinksConnected => _m114;
+            public static global::H3Lib.Il2CppMethod CanWear => _m116;
+            public static global::H3Lib.Il2CppMethod WearWearable => _m118;
+            public static global::H3Lib.Il2CppMethod RemoveWearable => _m120;
+            public static global::H3Lib.Il2CppMethod DropWearablesOnDeathCoroutine => _m122;
+            public static global::H3Lib.Il2CppMethod RemoveLinkClothingCoroutine => _m124;
+            public static global::H3Lib.Il2CppMethod GetAllStored => _m126;
+            public static global::H3Lib.Il2CppMethod GetAllStorages => _m128;
+            public static global::H3Lib.Il2CppMethod TryStoreInInventory => _m130;
         }
     }
 
@@ -143249,6 +143706,8 @@ namespace H3Game.Footlong.ProcGen
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("GetClosestExtruder", "UnityEngine.Vector3")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("GrindAndReplace")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("Override", "Footlong.Content.SosigProfile", "System.Nullable<System.Boolean>", "System.Nullable<Footlong.AIManager.Team>", "System.Nullable<System.Boolean>")) : __m14;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("profile")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -143308,6 +143767,15 @@ namespace H3Game.Footlong.ProcGen
             nint __r = _m12.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
+        public void Override(global::H3Game.Footlong.Content.SosigProfile? profile, bool? neutralSecurity, global::H3Game.Footlong.AIManager_Team? team, bool? noLoot)
+        {
+            nint* __a = stackalloc nint[4];
+            __a[0] = (nint)profile;
+            __a[1] = (nint)(&neutralSecurity);
+            __a[2] = (nint)(&team);
+            __a[3] = (nint)(&noLoot);
+            _m14.InvokeRaw(Ptr, __a);
+        }
         public global::H3Game.Footlong.Content.SosigProfile? profile { get => global::H3Game.Footlong.Content.SosigProfile.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.ProcGen.FacilitySosig_Mode mode { get => _f1.Get<global::H3Game.Footlong.ProcGen.FacilitySosig_Mode>(Ptr); set => _f1.Set(Ptr, value); }
         public global::H3Game.Footlong.SosigSpawner? spawner { get => global::H3Game.Footlong.SosigSpawner.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
@@ -143323,6 +143791,7 @@ namespace H3Game.Footlong.ProcGen
             public static global::H3Lib.Il2CppMethod ReExtrude => _m8;
             public static global::H3Lib.Il2CppMethod GetClosestExtruder => _m10;
             public static global::H3Lib.Il2CppMethod GrindAndReplace => _m12;
+            public static global::H3Lib.Il2CppMethod Override => _m14;
         }
     }
 
@@ -144794,6 +145263,15 @@ namespace H3Game.Footlong.SharedUI
         public global::H3Lib.GameSet<int>? _currentPointers { get => global::H3Lib.GameSet<int>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Value<int>()); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.RectTransform? _rectTransform { get => global::H3Game.UnityEngine.RectTransform.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Lib.Unity.Vector3 _lastPos { get => _f9.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f9.Set(Ptr, value); }
+        /// <summary>Calls your function when OnClick is raised.</summary>
+        public global::H3Lib.GameListener ListenOnClick(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnClick", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnExit is raised.</summary>
+        public global::H3Lib.GameListener ListenOnExit(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnExit", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnHover is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHover(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHover", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of ReactiveButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -144907,6 +145385,15 @@ namespace H3Game.Footlong.SharedUI
         public global::H3Game.UnityEngine.Events.UnityEvent? OnClick { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameSet<int>? _currentPointers { get => global::H3Lib.GameSet<int>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Value<int>()); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.RectTransform? _rectTransform { get => global::H3Game.UnityEngine.RectTransform.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnClick is raised.</summary>
+        public global::H3Lib.GameListener ListenOnClick(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnClick", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnExit is raised.</summary>
+        public global::H3Lib.GameListener ListenOnExit(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnExit", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnHover is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHover(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHover", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of ReactivePseudoButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -145073,6 +145560,12 @@ namespace H3Game.Footlong.SharedUI
         public float _sqrAlwaysOnExitDistance { get => _f14.Get<float>(Ptr); set => _f14.Set(Ptr, value); }
         public bool _isAlwaysOnValid { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Coroutine? _proximityRoutine { get => global::H3Game.UnityEngine.Coroutine.From(_f16.GetObject(Ptr)); set => _f16.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when _onEnterEvent is raised.</summary>
+        public global::H3Lib.GameListener Listen_onEnterEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "_onEnterEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when _onExitEvent is raised.</summary>
+        public global::H3Lib.GameListener Listen_onExitEvent(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "_onExitEvent", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of UIProximitySensor, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -145261,6 +145754,9 @@ namespace H3Game.Footlong.StructuredLearning.CategoryPanel
         /// <summary>Calls your function when OnLessonChanged is raised.</summary>
         public global::H3Lib.GameListener ListenOnLessonChanged(global::System.Action<global::H3Game.Footlong.LessonSO_LessonDefinition?> action) =>
             global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnLessonChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.LessonSO_LessonDefinition.From))), "System.Action<Footlong.LessonSO.LessonDefinition>");
+        /// <summary>Calls your function when OnRefresh is raised.</summary>
+        public global::H3Lib.GameListener ListenOnRefresh(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "<OnRefresh>k__BackingField", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of CertificationCategoryPanel, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -147005,6 +147501,9 @@ namespace H3Game.Footlong.TempScripts
         }
         public global::H3Game.UnityEngine.Events.UnityEvent? _event { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Transform? _pushingHand { get => global::H3Game.UnityEngine.Transform.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when _event is raised.</summary>
+        public global::H3Lib.GameListener Listen_event(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "_event", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of TempPokeButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -152615,7 +153114,9 @@ namespace H3Game.Footlong.VendOS.RecyclR
         static global::H3Lib.Il2CppMethod __m10;
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("PoopMustard")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("PoopEverything")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("DoPoop", "System.Nullable<Footlong.Content.Currencies>")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("PoopEverything")) : __m14;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_vendOS")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -152666,9 +153167,15 @@ namespace H3Game.Footlong.VendOS.RecyclR
         {
             _m10.InvokeRaw(Ptr, null);
         }
+        public void DoPoop(global::H3Game.Footlong.Content.Currencies? amount)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&amount);
+            _m12.InvokeRaw(Ptr, __a);
+        }
         public void PoopEverything()
         {
-            _m12.InvokeRaw(Ptr, null);
+            _m14.InvokeRaw(Ptr, null);
         }
         public global::H3Game.Footlong.VendOS.VendOS? _vendOS { get => global::H3Game.Footlong.VendOS.VendOS.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.UI.Slider? _amountSlider { get => global::H3Game.UnityEngine.UI.Slider.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
@@ -152690,7 +153197,8 @@ namespace H3Game.Footlong.VendOS.RecyclR
             public static global::H3Lib.Il2CppMethod PoopMeat => _m6;
             public static global::H3Lib.Il2CppMethod PoopMetal => _m8;
             public static global::H3Lib.Il2CppMethod PoopMustard => _m10;
-            public static global::H3Lib.Il2CppMethod PoopEverything => _m12;
+            public static global::H3Lib.Il2CppMethod DoPoop => _m12;
+            public static global::H3Lib.Il2CppMethod PoopEverything => _m14;
         }
     }
 
@@ -152765,6 +153273,9 @@ namespace H3Game.Footlong.VendOS.UI
         public nint _getValue { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public nint OnChange { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         public global::H3Game.UnityEngine.RectTransform? _handleSlideArea { get => global::H3Game.UnityEngine.RectTransform.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnChange(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())), "UnityEngine.Events.UnityAction<System.Int32>");
         /// <summary>The game methods of FixedVendOSSlider, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -152816,6 +153327,9 @@ namespace H3Game.Footlong.VendOS.UI
         public nint _getValue { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public bool RoundToInt { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public nint OnChange { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnChange(global::System.Action<float> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnChange", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>())), "UnityEngine.Events.UnityAction<System.Single>");
         /// <summary>The game methods of FreeVendOSSlider, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -152936,6 +153450,12 @@ namespace H3Game.Footlong.VendOS.UI
         public global::H3Game.UnityEngine.Events.UnityEvent? OnExit { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.RectTransform? _rectTransform { get => global::H3Game.UnityEngine.RectTransform.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.BoolTimer suppressSounds { get => _f8.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f8.Set(Ptr, value); }
+        /// <summary>Calls your function when OnExit is raised.</summary>
+        public global::H3Lib.GameListener ListenOnExit(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnExit", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
+        /// <summary>Calls your function when OnHover is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHover(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHover", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of VendOSSlider, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -153032,6 +153552,9 @@ namespace H3Game.Footlong.VendOS.UI
         public nint _getValue { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
         public nint OnChange { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
         public bool _isOn { get => _f9.Get<bool>(Ptr); set => _f9.Set(Ptr, value); }
+        /// <summary>Calls your function when OnChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnChange(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "UnityEngine.Events.UnityAction<System.Boolean>");
         /// <summary>The game methods of VendOSToggle, for Hook.Install.</summary>
         public static new class Methods
         {

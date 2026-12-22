@@ -3938,6 +3938,9 @@ namespace H3Game.UnityEngine.UI
             return __r;
         }
         public global::H3Game.UnityEngine.UI.Button_ButtonClickedEvent? m_OnClick { get => global::H3Game.UnityEngine.UI.Button_ButtonClickedEvent.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when m_OnClick is raised.</summary>
+        public global::H3Lib.GameListener ListenM_OnClick(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnClick", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Events.UnityAction()");
         /// <summary>The game methods of Button, for Hook.Install.</summary>
         public static new class Methods
         {

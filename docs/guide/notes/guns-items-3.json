@@ -1951,8 +1951,8 @@
   "sure": "clear",
   "members": {
    "Autosave": {
-    "note": "Writes the loose items to the save now.",
-    "sure": "clear"
+    "note": "Writes the loose things of the hub to HubItemsAutosave in the player's save.",
+    "sure": "tested"
    },
    "ClearAutosave": {
     "note": "Removes them from the save.",
@@ -1963,24 +1963,28 @@
     "sure": "clear"
    },
    "StoreLooseItems": {
-    "note": "Puts loose items in the inventory, probably when you leave the hub. Changes the save.",
-    "sure": "guess"
+    "note": "Sets hasStored and empties HubItemsAutosave in the save, so an empty file is normal. It should put the things into the player's storage; they stay in the scene.",
+    "sure": "tested"
    },
    "AppFocusChanged": {
     "note": "Runs when the headset comes off or goes on. Probably autosaves then.",
     "sure": "guess"
+   },
+   "SerializeLooseItems": {
+    "note": "Gives the loose things as data, without saving anything.",
+    "sure": "tested"
    }
   }
  },
  "Footlong.DoNotAutoStore": {
   "area": "Storage",
   "summary": "Keeps a thing out of the hub's autosave until somebody grabs it. Use it for what your mod spawns in the hub.",
-  "sure": "clear",
-  "use": "GameObject made = GameItems.SpawnInFront(item)!;\nDoNotAutoStore.AddTo(made);   // not tested",
+  "sure": "tested",
+  "use": "GameItems.KeepOutOfStorage(GameItems.SpawnInFront(item)!);",
   "members": {
    "AddTo": {
-    "note": "Puts it on an object.",
-    "sure": "clear"
+    "note": "Marks an object. The game then leaves it out when it saves the loose things of the hub.",
+    "sure": "tested"
    },
    "DeleteOnGrab": {
     "note": "By default grabbing the thing removes this component, and from then on it can be saved. This bool seems to choose that.",

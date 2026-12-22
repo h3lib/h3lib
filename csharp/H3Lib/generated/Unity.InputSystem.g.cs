@@ -2501,35 +2501,39 @@ namespace H3Game.UnityEngine.InputSystem
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_asset")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_bindings")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_bindingMask")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Player")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("set_bindingMask", "System.Nullable<UnityEngine.InputSystem.InputBinding>")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_UI")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_bindings")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_KeyboardMouseScheme")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Player")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_GamepadScheme")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_UI")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_TouchScheme")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_KeyboardMouseScheme")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_JoystickScheme")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_GamepadScheme")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_XRScheme")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_TouchScheme")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("Dispose")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_JoystickScheme")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Contains", "UnityEngine.InputSystem.InputAction")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_XRScheme")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("GetEnumerator")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("Dispose")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Enable")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Contains", "UnityEngine.InputSystem.InputAction")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("Disable")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("GetEnumerator")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("FindAction", "System.String", "System.Boolean")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("Enable")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("FindBinding", "UnityEngine.InputSystem.InputBinding", "UnityEngine.InputSystem.InputAction&")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("Disable")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("FindAction", "System.String", "System.Boolean")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("FindBinding", "UnityEngine.InputSystem.InputBinding", "UnityEngine.InputSystem.InputAction&")) : __m34;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_Player")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -2582,11 +2586,25 @@ namespace H3Game.UnityEngine.InputSystem
                 return global::H3Game.UnityEngine.InputSystem.InputActionAsset.From(__r);
             }
         }
-        public nint bindings
+        public global::H3Game.UnityEngine.InputSystem.InputBinding? bindingMask
         {
             get
             {
                 nint __r = _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputBinding*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            }
+        }
+        public nint bindings
+        {
+            get
+            {
+                nint __r = _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
                 return __r;
             }
         }
@@ -2594,7 +2612,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m4.InvokeRaw(Ptr, null);
+                nint __r = _m8.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.DefaultInputActions_PlayerActions*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -2602,7 +2620,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m6.InvokeRaw(Ptr, null);
+                nint __r = _m10.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.DefaultInputActions_UIActions*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -2610,7 +2628,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m8.InvokeRaw(Ptr, null);
+                nint __r = _m12.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.InputControlScheme*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -2618,7 +2636,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m10.InvokeRaw(Ptr, null);
+                nint __r = _m14.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.InputControlScheme*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -2626,7 +2644,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m12.InvokeRaw(Ptr, null);
+                nint __r = _m16.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.InputControlScheme*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -2634,7 +2652,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m14.InvokeRaw(Ptr, null);
+                nint __r = _m18.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.InputControlScheme*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -2642,40 +2660,40 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m16.InvokeRaw(Ptr, null);
+                nint __r = _m20.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.InputControlScheme*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
         public void Dispose()
         {
-            _m18.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m22.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public bool Contains(global::H3Game.UnityEngine.InputSystem.InputAction? action)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)action;
-            nint __r = _m20.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m24.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public nint GetEnumerator()
         {
-            nint __r = _m22.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m26.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r;
         }
         public void Enable()
         {
-            _m24.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m28.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void Disable()
         {
-            _m26.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m30.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public global::H3Game.UnityEngine.InputSystem.InputAction? FindAction(string actionNameOrId, bool throwIfNotFound)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = actionNameOrId == null ? 0 : global::H3Lib.Il2Cpp.String(actionNameOrId);
             __a[1] = (nint)(&throwIfNotFound);
-            nint __r = _m28.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m32.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputAction.From(__r);
         }
         public int FindBinding(global::H3Game.UnityEngine.InputSystem.InputBinding bindingMask, ref global::H3Game.UnityEngine.InputSystem.InputAction? action)
@@ -2684,7 +2702,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)(&bindingMask);
             nint __v1 = (nint)action;
             __a[1] = (nint)(&__v1);
-            nint __r = _m30.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m34.ForObject(Ptr).InvokeRaw(Ptr, __a);
             action = global::H3Game.UnityEngine.InputSystem.InputAction.From(__v1);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -2713,13 +2731,13 @@ namespace H3Game.UnityEngine.InputSystem
         /// <summary>The game methods of DefaultInputActions, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod Dispose => _m18;
-            public static global::H3Lib.Il2CppMethod Contains => _m20;
-            public static global::H3Lib.Il2CppMethod GetEnumerator => _m22;
-            public static global::H3Lib.Il2CppMethod Enable => _m24;
-            public static global::H3Lib.Il2CppMethod Disable => _m26;
-            public static global::H3Lib.Il2CppMethod FindAction => _m28;
-            public static global::H3Lib.Il2CppMethod FindBinding => _m30;
+            public static global::H3Lib.Il2CppMethod Dispose => _m22;
+            public static global::H3Lib.Il2CppMethod Contains => _m24;
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m26;
+            public static global::H3Lib.Il2CppMethod Enable => _m28;
+            public static global::H3Lib.Il2CppMethod Disable => _m30;
+            public static global::H3Lib.Il2CppMethod FindAction => _m32;
+            public static global::H3Lib.Il2CppMethod FindBinding => _m34;
         }
     }
 
@@ -9035,93 +9053,99 @@ namespace H3Game.UnityEngine.InputSystem
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_actionMap")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_phase")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_bindingMask")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_inProgress")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("set_bindingMask", "System.Nullable<UnityEngine.InputSystem.InputBinding>")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_enabled")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_phase")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_triggered")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_inProgress")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("get_activeControl")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("get_enabled")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_activeValueType")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_triggered")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("get_wantsInitialStateCheck")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("get_activeControl")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("set_wantsInitialStateCheck", "System.Boolean")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("get_activeValueType")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("get_isSingletonAction")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("get_wantsInitialStateCheck")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("get_currentState")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("set_wantsInitialStateCheck", "System.Boolean")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("add_started", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("get_isSingletonAction")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("remove_started", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("get_currentState")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("add_canceled", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("add_started", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("remove_canceled", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("remove_started", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("add_performed", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("add_canceled", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("remove_performed", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("remove_canceled", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("Dispose")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("add_performed", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("ToString")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("remove_performed", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("Enable")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("Dispose")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("Disable")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("ToString")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("Clone")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("Enable")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("ReadValueAsObject")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("Disable")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("GetControlMagnitude")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("Clone")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("Reset")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("ReadValueAsObject")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("IsPressed")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("GetControlMagnitude")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("IsInProgress")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("Reset")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("ExpectedFrame")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("IsPressed")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("WasPressedThisFrame")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("IsInProgress")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("WasPressedThisDynamicUpdate")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("ExpectedFrame")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("WasReleasedThisFrame")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("WasPressedThisFrame")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("WasReleasedThisDynamicUpdate")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("WasPressedThisDynamicUpdate")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("WasPerformedThisFrame")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("WasReleasedThisFrame")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("WasPerformedThisDynamicUpdate")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("WasReleasedThisDynamicUpdate")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("WasCompletedThisFrame")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("WasPerformedThisFrame")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("WasCompletedThisDynamicUpdate")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("WasPerformedThisDynamicUpdate")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("GetTimeoutCompletionPercentage")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("WasCompletedThisFrame")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("MakeSureIdIsInPlace")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("WasCompletedThisDynamicUpdate")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("GenerateId")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("GetTimeoutCompletionPercentage")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("GetOrCreateActionMap")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("MakeSureIdIsInPlace")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("CreateInternalActionMapForSingletonAction")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("GenerateId")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("RequestInitialStateCheckOnEnabledAction")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("GetOrCreateActionMap")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("ActiveControlIsValid", "UnityEngine.InputSystem.InputControl")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("CreateInternalActionMapForSingletonAction")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("BindingIndexOnActionToBindingIndexOnMap", "System.Int32")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("RequestInitialStateCheckOnEnabledAction")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("BindingIndexOnMapToBindingIndexOnAction", "System.Int32")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("ActiveControlIsValid", "UnityEngine.InputSystem.InputControl")) : __m100;
+        static global::H3Lib.Il2CppMethod __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("FindEffectiveBindingMask")) : __m102;
+        static global::H3Lib.Il2CppMethod __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("BindingIndexOnActionToBindingIndexOnMap", "System.Int32")) : __m104;
+        static global::H3Lib.Il2CppMethod __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("BindingIndexOnMapToBindingIndexOnAction", "System.Int32")) : __m106;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("k_InputActionEnableProfilerMarker")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -9208,11 +9232,25 @@ namespace H3Game.UnityEngine.InputSystem
                 return global::H3Game.UnityEngine.InputSystem.InputActionMap.From(__r);
             }
         }
-        public global::H3Game.UnityEngine.InputSystem.InputActionPhase phase
+        public global::H3Game.UnityEngine.InputSystem.InputBinding? bindingMask
         {
             get
             {
                 nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputBinding*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m16.InvokeRaw(Ptr, __a);
+            }
+        }
+        public global::H3Game.UnityEngine.InputSystem.InputActionPhase phase
+        {
+            get
+            {
+                nint __r = _m18.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.InputActionPhase*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -9220,7 +9258,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m16.InvokeRaw(Ptr, null);
+                nint __r = _m20.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -9228,7 +9266,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m18.InvokeRaw(Ptr, null);
+                nint __r = _m22.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -9236,7 +9274,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m20.InvokeRaw(Ptr, null);
+                nint __r = _m24.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -9244,7 +9282,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m22.InvokeRaw(Ptr, null);
+                nint __r = _m26.InvokeRaw(Ptr, null);
                 return global::H3Game.UnityEngine.InputSystem.InputControl.From(__r);
             }
         }
@@ -9252,7 +9290,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m24.InvokeRaw(Ptr, null);
+                nint __r = _m28.InvokeRaw(Ptr, null);
                 return __r;
             }
         }
@@ -9260,21 +9298,21 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m26.InvokeRaw(Ptr, null);
+                nint __r = _m30.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m28.InvokeRaw(Ptr, __a);
+                _m32.InvokeRaw(Ptr, __a);
             }
         }
         public bool isSingletonAction
         {
             get
             {
-                nint __r = _m30.InvokeRaw(Ptr, null);
+                nint __r = _m34.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -9282,7 +9320,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m32.InvokeRaw(Ptr, null);
+                nint __r = _m36.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.InputActionState_TriggerState*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -9290,175 +9328,180 @@ namespace H3Game.UnityEngine.InputSystem
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m34.InvokeRaw(Ptr, __a);
+            _m38.InvokeRaw(Ptr, __a);
         }
         public void remove_started(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m36.InvokeRaw(Ptr, __a);
+            _m40.InvokeRaw(Ptr, __a);
         }
         public void add_canceled(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m38.InvokeRaw(Ptr, __a);
+            _m42.InvokeRaw(Ptr, __a);
         }
         public void remove_canceled(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m40.InvokeRaw(Ptr, __a);
+            _m44.InvokeRaw(Ptr, __a);
         }
         public void add_performed(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m42.InvokeRaw(Ptr, __a);
+            _m46.InvokeRaw(Ptr, __a);
         }
         public void remove_performed(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m44.InvokeRaw(Ptr, __a);
+            _m48.InvokeRaw(Ptr, __a);
         }
         public void Dispose()
         {
-            _m46.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m50.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public string ToString_()
         {
-            nint __r = _m48.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m52.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public void Enable()
         {
-            _m50.InvokeRaw(Ptr, null);
+            _m54.InvokeRaw(Ptr, null);
         }
         public void Disable()
         {
-            _m52.InvokeRaw(Ptr, null);
+            _m56.InvokeRaw(Ptr, null);
         }
         public global::H3Game.UnityEngine.InputSystem.InputAction? Clone()
         {
-            nint __r = _m54.InvokeRaw(Ptr, null);
+            nint __r = _m58.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.InputSystem.InputAction.From(__r);
         }
         public nint ReadValueAsObject()
         {
-            nint __r = _m56.InvokeRaw(Ptr, null);
+            nint __r = _m60.InvokeRaw(Ptr, null);
             return __r;
         }
         public float GetControlMagnitude()
         {
-            nint __r = _m58.InvokeRaw(Ptr, null);
+            nint __r = _m62.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void Reset()
         {
-            _m60.InvokeRaw(Ptr, null);
+            _m64.InvokeRaw(Ptr, null);
         }
         public bool IsPressed()
         {
-            nint __r = _m62.InvokeRaw(Ptr, null);
+            nint __r = _m66.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool IsInProgress()
         {
-            nint __r = _m64.InvokeRaw(Ptr, null);
+            nint __r = _m68.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int ExpectedFrame()
         {
-            nint __r = _m66.InvokeRaw(Ptr, null);
+            nint __r = _m70.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool WasPressedThisFrame()
         {
-            nint __r = _m68.InvokeRaw(Ptr, null);
+            nint __r = _m72.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool WasPressedThisDynamicUpdate()
         {
-            nint __r = _m70.InvokeRaw(Ptr, null);
+            nint __r = _m74.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool WasReleasedThisFrame()
         {
-            nint __r = _m72.InvokeRaw(Ptr, null);
+            nint __r = _m76.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool WasReleasedThisDynamicUpdate()
         {
-            nint __r = _m74.InvokeRaw(Ptr, null);
+            nint __r = _m78.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool WasPerformedThisFrame()
         {
-            nint __r = _m76.InvokeRaw(Ptr, null);
+            nint __r = _m80.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool WasPerformedThisDynamicUpdate()
         {
-            nint __r = _m78.InvokeRaw(Ptr, null);
+            nint __r = _m82.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool WasCompletedThisFrame()
         {
-            nint __r = _m80.InvokeRaw(Ptr, null);
+            nint __r = _m84.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool WasCompletedThisDynamicUpdate()
         {
-            nint __r = _m82.InvokeRaw(Ptr, null);
+            nint __r = _m86.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public float GetTimeoutCompletionPercentage()
         {
-            nint __r = _m84.InvokeRaw(Ptr, null);
+            nint __r = _m88.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public string MakeSureIdIsInPlace()
         {
-            nint __r = _m86.InvokeRaw(Ptr, null);
+            nint __r = _m90.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public void GenerateId()
         {
-            _m88.InvokeRaw(Ptr, null);
+            _m92.InvokeRaw(Ptr, null);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionMap? GetOrCreateActionMap()
         {
-            nint __r = _m90.InvokeRaw(Ptr, null);
+            nint __r = _m94.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.InputSystem.InputActionMap.From(__r);
         }
         public void CreateInternalActionMapForSingletonAction()
         {
-            _m92.InvokeRaw(Ptr, null);
+            _m96.InvokeRaw(Ptr, null);
         }
         public void RequestInitialStateCheckOnEnabledAction()
         {
-            _m94.InvokeRaw(Ptr, null);
+            _m98.InvokeRaw(Ptr, null);
         }
         public bool ActiveControlIsValid(global::H3Game.UnityEngine.InputSystem.InputControl? control)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)control;
-            nint __r = _m96.InvokeRaw(Ptr, __a);
+            nint __r = _m100.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public global::H3Game.UnityEngine.InputSystem.InputBinding? FindEffectiveBindingMask()
+        {
+            nint __r = _m102.InvokeRaw(Ptr, null);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputBinding*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int BindingIndexOnActionToBindingIndexOnMap(int indexOfBindingOnAction)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&indexOfBindingOnAction);
-            nint __r = _m98.InvokeRaw(Ptr, __a);
+            nint __r = _m104.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public int BindingIndexOnMapToBindingIndexOnAction(int indexOfBindingOnMap)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&indexOfBindingOnMap);
-            nint __r = _m100.InvokeRaw(Ptr, __a);
+            nint __r = _m106.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_InputActionEnableProfilerMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
@@ -9489,40 +9532,41 @@ namespace H3Game.UnityEngine.InputSystem
         /// <summary>The game methods of InputAction, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod add_started => _m34;
-            public static global::H3Lib.Il2CppMethod remove_started => _m36;
-            public static global::H3Lib.Il2CppMethod add_canceled => _m38;
-            public static global::H3Lib.Il2CppMethod remove_canceled => _m40;
-            public static global::H3Lib.Il2CppMethod add_performed => _m42;
-            public static global::H3Lib.Il2CppMethod remove_performed => _m44;
-            public static global::H3Lib.Il2CppMethod Dispose => _m46;
-            public static global::H3Lib.Il2CppMethod ToString_ => _m48;
-            public static global::H3Lib.Il2CppMethod Enable => _m50;
-            public static global::H3Lib.Il2CppMethod Disable => _m52;
-            public static global::H3Lib.Il2CppMethod Clone => _m54;
-            public static global::H3Lib.Il2CppMethod ReadValueAsObject => _m56;
-            public static global::H3Lib.Il2CppMethod GetControlMagnitude => _m58;
-            public static global::H3Lib.Il2CppMethod Reset => _m60;
-            public static global::H3Lib.Il2CppMethod IsPressed => _m62;
-            public static global::H3Lib.Il2CppMethod IsInProgress => _m64;
-            public static global::H3Lib.Il2CppMethod ExpectedFrame => _m66;
-            public static global::H3Lib.Il2CppMethod WasPressedThisFrame => _m68;
-            public static global::H3Lib.Il2CppMethod WasPressedThisDynamicUpdate => _m70;
-            public static global::H3Lib.Il2CppMethod WasReleasedThisFrame => _m72;
-            public static global::H3Lib.Il2CppMethod WasReleasedThisDynamicUpdate => _m74;
-            public static global::H3Lib.Il2CppMethod WasPerformedThisFrame => _m76;
-            public static global::H3Lib.Il2CppMethod WasPerformedThisDynamicUpdate => _m78;
-            public static global::H3Lib.Il2CppMethod WasCompletedThisFrame => _m80;
-            public static global::H3Lib.Il2CppMethod WasCompletedThisDynamicUpdate => _m82;
-            public static global::H3Lib.Il2CppMethod GetTimeoutCompletionPercentage => _m84;
-            public static global::H3Lib.Il2CppMethod MakeSureIdIsInPlace => _m86;
-            public static global::H3Lib.Il2CppMethod GenerateId => _m88;
-            public static global::H3Lib.Il2CppMethod GetOrCreateActionMap => _m90;
-            public static global::H3Lib.Il2CppMethod CreateInternalActionMapForSingletonAction => _m92;
-            public static global::H3Lib.Il2CppMethod RequestInitialStateCheckOnEnabledAction => _m94;
-            public static global::H3Lib.Il2CppMethod ActiveControlIsValid => _m96;
-            public static global::H3Lib.Il2CppMethod BindingIndexOnActionToBindingIndexOnMap => _m98;
-            public static global::H3Lib.Il2CppMethod BindingIndexOnMapToBindingIndexOnAction => _m100;
+            public static global::H3Lib.Il2CppMethod add_started => _m38;
+            public static global::H3Lib.Il2CppMethod remove_started => _m40;
+            public static global::H3Lib.Il2CppMethod add_canceled => _m42;
+            public static global::H3Lib.Il2CppMethod remove_canceled => _m44;
+            public static global::H3Lib.Il2CppMethod add_performed => _m46;
+            public static global::H3Lib.Il2CppMethod remove_performed => _m48;
+            public static global::H3Lib.Il2CppMethod Dispose => _m50;
+            public static global::H3Lib.Il2CppMethod ToString_ => _m52;
+            public static global::H3Lib.Il2CppMethod Enable => _m54;
+            public static global::H3Lib.Il2CppMethod Disable => _m56;
+            public static global::H3Lib.Il2CppMethod Clone => _m58;
+            public static global::H3Lib.Il2CppMethod ReadValueAsObject => _m60;
+            public static global::H3Lib.Il2CppMethod GetControlMagnitude => _m62;
+            public static global::H3Lib.Il2CppMethod Reset => _m64;
+            public static global::H3Lib.Il2CppMethod IsPressed => _m66;
+            public static global::H3Lib.Il2CppMethod IsInProgress => _m68;
+            public static global::H3Lib.Il2CppMethod ExpectedFrame => _m70;
+            public static global::H3Lib.Il2CppMethod WasPressedThisFrame => _m72;
+            public static global::H3Lib.Il2CppMethod WasPressedThisDynamicUpdate => _m74;
+            public static global::H3Lib.Il2CppMethod WasReleasedThisFrame => _m76;
+            public static global::H3Lib.Il2CppMethod WasReleasedThisDynamicUpdate => _m78;
+            public static global::H3Lib.Il2CppMethod WasPerformedThisFrame => _m80;
+            public static global::H3Lib.Il2CppMethod WasPerformedThisDynamicUpdate => _m82;
+            public static global::H3Lib.Il2CppMethod WasCompletedThisFrame => _m84;
+            public static global::H3Lib.Il2CppMethod WasCompletedThisDynamicUpdate => _m86;
+            public static global::H3Lib.Il2CppMethod GetTimeoutCompletionPercentage => _m88;
+            public static global::H3Lib.Il2CppMethod MakeSureIdIsInPlace => _m90;
+            public static global::H3Lib.Il2CppMethod GenerateId => _m92;
+            public static global::H3Lib.Il2CppMethod GetOrCreateActionMap => _m94;
+            public static global::H3Lib.Il2CppMethod CreateInternalActionMapForSingletonAction => _m96;
+            public static global::H3Lib.Il2CppMethod RequestInitialStateCheckOnEnabledAction => _m98;
+            public static global::H3Lib.Il2CppMethod ActiveControlIsValid => _m100;
+            public static global::H3Lib.Il2CppMethod FindEffectiveBindingMask => _m102;
+            public static global::H3Lib.Il2CppMethod BindingIndexOnActionToBindingIndexOnMap => _m104;
+            public static global::H3Lib.Il2CppMethod BindingIndexOnMapToBindingIndexOnAction => _m106;
         }
     }
 
@@ -9788,47 +9832,53 @@ namespace H3Game.UnityEngine.InputSystem
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_bindings")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Item", "System.String")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_bindingMask")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ToJson")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("set_bindingMask", "System.Nullable<UnityEngine.InputSystem.InputBinding>")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("LoadFromJson", "System.String")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Item", "System.String")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("FromJson", "System.String")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("ToJson")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("FindAction", "System.String", "System.Boolean")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("LoadFromJson", "System.String")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("FindBinding", "UnityEngine.InputSystem.InputBinding", "UnityEngine.InputSystem.InputAction&")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("FromJson", "System.String")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("FindActionMap", "System.String", "System.Boolean")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("FindAction", "System.String", "System.Boolean")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("FindControlSchemeIndex", "System.String")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("FindBinding", "UnityEngine.InputSystem.InputBinding", "UnityEngine.InputSystem.InputAction&")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("IsUsableWithDevice", "UnityEngine.InputSystem.InputDevice")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("FindActionMap", "System.String", "System.Boolean")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("Enable")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("FindControlSchemeIndex", "System.String")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Disable")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("FindControlScheme", "System.String")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("Contains", "UnityEngine.InputSystem.InputAction")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("IsUsableWithDevice", "UnityEngine.InputSystem.InputDevice")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GetEnumerator")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("Enable")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("MarkAsDirty")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("Disable")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("IsEmpty")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("Contains", "UnityEngine.InputSystem.InputAction")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("OnWantToChangeSetup")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetEnumerator")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("OnSetupChanged")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("MarkAsDirty")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ReResolveIfNecessary", "System.Boolean")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("IsEmpty")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ResolveBindingsIfNecessary")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("OnWantToChangeSetup")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("OnDestroy")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("OnSetupChanged")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("MigrateJson", "UnityEngine.InputSystem.InputActionAsset.ReadFileJson&")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("ReResolveIfNecessary", "System.Boolean")) : __m44;
+        static global::H3Lib.Il2CppMethod __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("ResolveBindingsIfNecessary")) : __m46;
+        static global::H3Lib.Il2CppMethod __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("OnDestroy")) : __m48;
+        static global::H3Lib.Il2CppMethod __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("MigrateJson", "UnityEngine.InputSystem.InputActionAsset.ReadFileJson&")) : __m50;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_ActionMaps")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -9859,29 +9909,43 @@ namespace H3Game.UnityEngine.InputSystem
                 return __r;
             }
         }
+        public global::H3Game.UnityEngine.InputSystem.InputBinding? bindingMask
+        {
+            get
+            {
+                nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputBinding*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m6.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            }
+        }
         public global::H3Game.UnityEngine.InputSystem.InputAction? get_Item(string actionNameOrId)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = actionNameOrId == null ? 0 : global::H3Lib.Il2Cpp.String(actionNameOrId);
-            nint __r = _m4.InvokeRaw(Ptr, __a);
+            nint __r = _m8.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputAction.From(__r);
         }
         public string ToJson()
         {
-            nint __r = _m6.InvokeRaw(Ptr, null);
+            nint __r = _m10.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public void LoadFromJson(string json)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = json == null ? 0 : global::H3Lib.Il2Cpp.String(json);
-            _m8.InvokeRaw(Ptr, __a);
+            _m12.InvokeRaw(Ptr, __a);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputActionAsset? FromJson(string json)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = json == null ? 0 : global::H3Lib.Il2Cpp.String(json);
-            nint __r = _m10.InvokeRaw(0, __a);
+            nint __r = _m14.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionAsset.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputAction? FindAction(string actionNameOrId, bool throwIfNotFound)
@@ -9889,7 +9953,7 @@ namespace H3Game.UnityEngine.InputSystem
             nint* __a = stackalloc nint[2];
             __a[0] = actionNameOrId == null ? 0 : global::H3Lib.Il2Cpp.String(actionNameOrId);
             __a[1] = (nint)(&throwIfNotFound);
-            nint __r = _m12.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m16.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputAction.From(__r);
         }
         public int FindBinding(global::H3Game.UnityEngine.InputSystem.InputBinding mask, ref global::H3Game.UnityEngine.InputSystem.InputAction? action)
@@ -9898,7 +9962,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)(&mask);
             nint __v1 = (nint)action;
             __a[1] = (nint)(&__v1);
-            nint __r = _m14.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m18.ForObject(Ptr).InvokeRaw(Ptr, __a);
             action = global::H3Game.UnityEngine.InputSystem.InputAction.From(__v1);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -9907,73 +9971,80 @@ namespace H3Game.UnityEngine.InputSystem
             nint* __a = stackalloc nint[2];
             __a[0] = nameOrId == null ? 0 : global::H3Lib.Il2Cpp.String(nameOrId);
             __a[1] = (nint)(&throwIfNotFound);
-            nint __r = _m16.InvokeRaw(Ptr, __a);
+            nint __r = _m20.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionMap.From(__r);
         }
         public int FindControlSchemeIndex(string name)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            nint __r = _m18.InvokeRaw(Ptr, __a);
+            nint __r = _m22.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public global::H3Game.UnityEngine.InputSystem.InputControlScheme? FindControlScheme(string name)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
+            nint __r = _m24.InvokeRaw(Ptr, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputControlScheme*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool IsUsableWithDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            nint __r = _m20.InvokeRaw(Ptr, __a);
+            nint __r = _m26.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void Enable()
         {
-            _m22.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m28.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void Disable()
         {
-            _m24.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m30.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public bool Contains(global::H3Game.UnityEngine.InputSystem.InputAction? action)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)action;
-            nint __r = _m26.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m32.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public nint GetEnumerator()
         {
-            nint __r = _m28.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m34.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r;
         }
         public void MarkAsDirty()
         {
-            _m30.InvokeRaw(Ptr, null);
+            _m36.InvokeRaw(Ptr, null);
         }
         public bool IsEmpty()
         {
-            nint __r = _m32.InvokeRaw(Ptr, null);
+            nint __r = _m38.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void OnWantToChangeSetup()
         {
-            _m34.InvokeRaw(Ptr, null);
+            _m40.InvokeRaw(Ptr, null);
         }
         public void OnSetupChanged()
         {
-            _m36.InvokeRaw(Ptr, null);
+            _m42.InvokeRaw(Ptr, null);
         }
         public void ReResolveIfNecessary(bool fullResolve)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&fullResolve);
-            _m38.InvokeRaw(Ptr, __a);
+            _m44.InvokeRaw(Ptr, __a);
         }
         public void ResolveBindingsIfNecessary()
         {
-            _m40.InvokeRaw(Ptr, null);
+            _m46.InvokeRaw(Ptr, null);
         }
         public void OnDestroy()
         {
-            _m42.InvokeRaw(Ptr, null);
+            _m48.InvokeRaw(Ptr, null);
         }
         public void MigrateJson(ref global::H3Game.UnityEngine.InputSystem.InputActionAsset_ReadFileJson parsedJson)
         {
@@ -9981,7 +10052,7 @@ namespace H3Game.UnityEngine.InputSystem
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                _m44.InvokeRaw(Ptr, __a);
+                _m50.InvokeRaw(Ptr, __a);
             }
         }
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputActionMap?>? m_ActionMaps { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputActionMap?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionMap.From)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -9994,27 +10065,28 @@ namespace H3Game.UnityEngine.InputSystem
         /// <summary>The game methods of InputActionAsset, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod get_Item => _m4;
-            public static global::H3Lib.Il2CppMethod ToJson => _m6;
-            public static global::H3Lib.Il2CppMethod LoadFromJson => _m8;
-            public static global::H3Lib.Il2CppMethod FromJson => _m10;
-            public static global::H3Lib.Il2CppMethod FindAction => _m12;
-            public static global::H3Lib.Il2CppMethod FindBinding => _m14;
-            public static global::H3Lib.Il2CppMethod FindActionMap => _m16;
-            public static global::H3Lib.Il2CppMethod FindControlSchemeIndex => _m18;
-            public static global::H3Lib.Il2CppMethod IsUsableWithDevice => _m20;
-            public static global::H3Lib.Il2CppMethod Enable => _m22;
-            public static global::H3Lib.Il2CppMethod Disable => _m24;
-            public static global::H3Lib.Il2CppMethod Contains => _m26;
-            public static global::H3Lib.Il2CppMethod GetEnumerator => _m28;
-            public static global::H3Lib.Il2CppMethod MarkAsDirty => _m30;
-            public static global::H3Lib.Il2CppMethod IsEmpty => _m32;
-            public static global::H3Lib.Il2CppMethod OnWantToChangeSetup => _m34;
-            public static global::H3Lib.Il2CppMethod OnSetupChanged => _m36;
-            public static global::H3Lib.Il2CppMethod ReResolveIfNecessary => _m38;
-            public static global::H3Lib.Il2CppMethod ResolveBindingsIfNecessary => _m40;
-            public static global::H3Lib.Il2CppMethod OnDestroy => _m42;
-            public static global::H3Lib.Il2CppMethod MigrateJson => _m44;
+            public static global::H3Lib.Il2CppMethod get_Item => _m8;
+            public static global::H3Lib.Il2CppMethod ToJson => _m10;
+            public static global::H3Lib.Il2CppMethod LoadFromJson => _m12;
+            public static global::H3Lib.Il2CppMethod FromJson => _m14;
+            public static global::H3Lib.Il2CppMethod FindAction => _m16;
+            public static global::H3Lib.Il2CppMethod FindBinding => _m18;
+            public static global::H3Lib.Il2CppMethod FindActionMap => _m20;
+            public static global::H3Lib.Il2CppMethod FindControlSchemeIndex => _m22;
+            public static global::H3Lib.Il2CppMethod FindControlScheme => _m24;
+            public static global::H3Lib.Il2CppMethod IsUsableWithDevice => _m26;
+            public static global::H3Lib.Il2CppMethod Enable => _m28;
+            public static global::H3Lib.Il2CppMethod Disable => _m30;
+            public static global::H3Lib.Il2CppMethod Contains => _m32;
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m34;
+            public static global::H3Lib.Il2CppMethod MarkAsDirty => _m36;
+            public static global::H3Lib.Il2CppMethod IsEmpty => _m38;
+            public static global::H3Lib.Il2CppMethod OnWantToChangeSetup => _m40;
+            public static global::H3Lib.Il2CppMethod OnSetupChanged => _m42;
+            public static global::H3Lib.Il2CppMethod ReResolveIfNecessary => _m44;
+            public static global::H3Lib.Il2CppMethod ResolveBindingsIfNecessary => _m46;
+            public static global::H3Lib.Il2CppMethod OnDestroy => _m48;
+            public static global::H3Lib.Il2CppMethod MigrateJson => _m50;
         }
     }
 
@@ -10114,83 +10186,87 @@ namespace H3Game.UnityEngine.InputSystem
         static global::H3Lib.Il2CppMethod __m6;
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("UnityEngine.InputSystem.IInputActionCollection2.get_bindings")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_needToResolveBindings")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_bindingMask")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_needToResolveBindings", "System.Boolean")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_bindingMask", "System.Nullable<UnityEngine.InputSystem.InputBinding>")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_bindingResolutionNeedsFullReResolve")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_needToResolveBindings")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_bindingResolutionNeedsFullReResolve", "System.Boolean")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_needToResolveBindings", "System.Boolean")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_controlsForEachActionInitialized")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_bindingResolutionNeedsFullReResolve")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_controlsForEachActionInitialized", "System.Boolean")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_bindingResolutionNeedsFullReResolve", "System.Boolean")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_bindingsForEachActionInitialized")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_controlsForEachActionInitialized")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_bindingsForEachActionInitialized", "System.Boolean")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_controlsForEachActionInitialized", "System.Boolean")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_Item", "System.String")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_bindingsForEachActionInitialized")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("add_actionTriggered", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("set_bindingsForEachActionInitialized", "System.Boolean")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("remove_actionTriggered", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("get_Item", "System.String")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("Dispose")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("add_actionTriggered", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("FindActionIndex", "System.String")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("remove_actionTriggered", "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("SetUpActionLookupTable")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("Dispose")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ClearActionLookupTable")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("FindActionIndex", "System.String")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("FindAction", "System.String", "System.Boolean")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("SetUpActionLookupTable")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("IsUsableWithDevice", "UnityEngine.InputSystem.InputDevice")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ClearActionLookupTable")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("Enable")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("FindAction", "System.String", "System.Boolean")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("Disable")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("IsUsableWithDevice", "UnityEngine.InputSystem.InputDevice")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("Clone")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("Enable")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("Contains", "UnityEngine.InputSystem.InputAction")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("Disable")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("ToString")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("Clone")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("GetEnumerator")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("Contains", "UnityEngine.InputSystem.InputAction")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("SetUpPerActionControlAndBindingArrays")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("ToString")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("OnWantToChangeSetup")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("GetEnumerator")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("OnSetupChanged")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("SetUpPerActionControlAndBindingArrays")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("OnBindingModified")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("OnWantToChangeSetup")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("ClearCachedActionData", "System.Boolean")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("OnSetupChanged")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("GenerateId")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("OnBindingModified")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("LazyResolveBindings", "System.Boolean")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("ClearCachedActionData", "System.Boolean")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("ResolveBindingsIfNecessary")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("GenerateId")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("ResolveBindings")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("LazyResolveBindings", "System.Boolean")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("FindBinding", "UnityEngine.InputSystem.InputBinding", "UnityEngine.InputSystem.InputAction&")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("ResolveBindingsIfNecessary")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("FindBindingRelativeToMap", "UnityEngine.InputSystem.InputBinding")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("ResolveBindings")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("FromJson", "System.String")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("FindBinding", "UnityEngine.InputSystem.InputBinding", "UnityEngine.InputSystem.InputAction&")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("ToJson", "System.Collections.Generic.IEnumerable<UnityEngine.InputSystem.InputActionMap>")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("FindBindingRelativeToMap", "UnityEngine.InputSystem.InputBinding")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("ToJson")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("FromJson", "System.String")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("OnBeforeSerialize")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("ToJson", "System.Collections.Generic.IEnumerable<UnityEngine.InputSystem.InputActionMap>")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("OnAfterDeserialize")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("ToJson")) : __m84;
+        static global::H3Lib.Il2CppMethod __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("OnBeforeSerialize")) : __m86;
+        static global::H3Lib.Il2CppMethod __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("OnAfterDeserialize")) : __m88;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("k_ResolveBindingsProfilerMarker")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -10261,21 +10337,21 @@ namespace H3Game.UnityEngine.InputSystem
                 return __r;
             }
         }
-        public bool needToResolveBindings
+        public global::H3Game.UnityEngine.InputSystem.InputBinding? bindingMask
         {
             get
             {
-                nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                nint __r = _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputBinding*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m10.InvokeRaw(Ptr, __a);
+                _m10.ForObject(Ptr).InvokeRaw(Ptr, __a);
             }
         }
-        public bool bindingResolutionNeedsFullReResolve
+        public bool needToResolveBindings
         {
             get
             {
@@ -10289,7 +10365,7 @@ namespace H3Game.UnityEngine.InputSystem
                 _m14.InvokeRaw(Ptr, __a);
             }
         }
-        public bool controlsForEachActionInitialized
+        public bool bindingResolutionNeedsFullReResolve
         {
             get
             {
@@ -10303,7 +10379,7 @@ namespace H3Game.UnityEngine.InputSystem
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
-        public bool bindingsForEachActionInitialized
+        public bool controlsForEachActionInitialized
         {
             get
             {
@@ -10317,130 +10393,144 @@ namespace H3Game.UnityEngine.InputSystem
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
+        public bool bindingsForEachActionInitialized
+        {
+            get
+            {
+                nint __r = _m24.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m26.InvokeRaw(Ptr, __a);
+            }
+        }
         public global::H3Game.UnityEngine.InputSystem.InputAction? get_Item(string actionNameOrId)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = actionNameOrId == null ? 0 : global::H3Lib.Il2Cpp.String(actionNameOrId);
-            nint __r = _m24.InvokeRaw(Ptr, __a);
+            nint __r = _m28.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputAction.From(__r);
         }
         public void add_actionTriggered(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m26.InvokeRaw(Ptr, __a);
+            _m30.InvokeRaw(Ptr, __a);
         }
         public void remove_actionTriggered(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m28.InvokeRaw(Ptr, __a);
+            _m32.InvokeRaw(Ptr, __a);
         }
         public void Dispose()
         {
-            _m30.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m34.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public int FindActionIndex(string nameOrId)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = nameOrId == null ? 0 : global::H3Lib.Il2Cpp.String(nameOrId);
-            nint __r = _m32.InvokeRaw(Ptr, __a);
+            nint __r = _m36.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void SetUpActionLookupTable()
         {
-            _m34.InvokeRaw(Ptr, null);
+            _m38.InvokeRaw(Ptr, null);
         }
         public void ClearActionLookupTable()
         {
-            _m36.InvokeRaw(Ptr, null);
+            _m40.InvokeRaw(Ptr, null);
         }
         public global::H3Game.UnityEngine.InputSystem.InputAction? FindAction(string actionNameOrId, bool throwIfNotFound)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = actionNameOrId == null ? 0 : global::H3Lib.Il2Cpp.String(actionNameOrId);
             __a[1] = (nint)(&throwIfNotFound);
-            nint __r = _m38.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m42.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputAction.From(__r);
         }
         public bool IsUsableWithDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            nint __r = _m40.InvokeRaw(Ptr, __a);
+            nint __r = _m44.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void Enable()
         {
-            _m42.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m46.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void Disable()
         {
-            _m44.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m48.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionMap? Clone()
         {
-            nint __r = _m46.InvokeRaw(Ptr, null);
+            nint __r = _m50.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.InputSystem.InputActionMap.From(__r);
         }
         public bool Contains(global::H3Game.UnityEngine.InputSystem.InputAction? action)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)action;
-            nint __r = _m48.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m52.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public string ToString_()
         {
-            nint __r = _m50.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m54.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public nint GetEnumerator()
         {
-            nint __r = _m52.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m56.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r;
         }
         public void SetUpPerActionControlAndBindingArrays()
         {
-            _m54.InvokeRaw(Ptr, null);
+            _m58.InvokeRaw(Ptr, null);
         }
         public void OnWantToChangeSetup()
         {
-            _m56.InvokeRaw(Ptr, null);
+            _m60.InvokeRaw(Ptr, null);
         }
         public void OnSetupChanged()
         {
-            _m58.InvokeRaw(Ptr, null);
+            _m62.InvokeRaw(Ptr, null);
         }
         public void OnBindingModified()
         {
-            _m60.InvokeRaw(Ptr, null);
+            _m64.InvokeRaw(Ptr, null);
         }
         public void ClearCachedActionData(bool onlyControls)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&onlyControls);
-            _m62.InvokeRaw(Ptr, __a);
+            _m66.InvokeRaw(Ptr, __a);
         }
         public void GenerateId()
         {
-            _m64.InvokeRaw(Ptr, null);
+            _m68.InvokeRaw(Ptr, null);
         }
         public bool LazyResolveBindings(bool fullResolve)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&fullResolve);
-            nint __r = _m66.InvokeRaw(Ptr, __a);
+            nint __r = _m70.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool ResolveBindingsIfNecessary()
         {
-            nint __r = _m68.InvokeRaw(Ptr, null);
+            nint __r = _m72.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void ResolveBindings()
         {
-            _m70.InvokeRaw(Ptr, null);
+            _m74.InvokeRaw(Ptr, null);
         }
         public int FindBinding(global::H3Game.UnityEngine.InputSystem.InputBinding mask, ref global::H3Game.UnityEngine.InputSystem.InputAction? action)
         {
@@ -10448,7 +10538,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)(&mask);
             nint __v1 = (nint)action;
             __a[1] = (nint)(&__v1);
-            nint __r = _m72.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m76.ForObject(Ptr).InvokeRaw(Ptr, __a);
             action = global::H3Game.UnityEngine.InputSystem.InputAction.From(__v1);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
@@ -10456,35 +10546,35 @@ namespace H3Game.UnityEngine.InputSystem
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&mask);
-            nint __r = _m74.InvokeRaw(Ptr, __a);
+            nint __r = _m78.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputActionMap?>? FromJson(string json)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = json == null ? 0 : global::H3Lib.Il2Cpp.String(json);
-            nint __r = _m76.InvokeRaw(0, __a);
+            nint __r = _m80.InvokeRaw(0, __a);
             return global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputActionMap?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionMap.From));
         }
         public static string ToJson(nint maps)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = maps;
-            nint __r = _m78.InvokeRaw(0, __a);
+            nint __r = _m82.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public string ToJson()
         {
-            nint __r = _m80.InvokeRaw(Ptr, null);
+            nint __r = _m84.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public void OnBeforeSerialize()
         {
-            _m82.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m86.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void OnAfterDeserialize()
         {
-            _m84.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m88.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_ResolveBindingsProfilerMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
         public string m_Name { get => global::H3Lib.Il2Cpp.ToManaged(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
@@ -10511,37 +10601,37 @@ namespace H3Game.UnityEngine.InputSystem
         /// <summary>The game methods of InputActionMap, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod get_Item => _m24;
-            public static global::H3Lib.Il2CppMethod add_actionTriggered => _m26;
-            public static global::H3Lib.Il2CppMethod remove_actionTriggered => _m28;
-            public static global::H3Lib.Il2CppMethod Dispose => _m30;
-            public static global::H3Lib.Il2CppMethod FindActionIndex => _m32;
-            public static global::H3Lib.Il2CppMethod SetUpActionLookupTable => _m34;
-            public static global::H3Lib.Il2CppMethod ClearActionLookupTable => _m36;
-            public static global::H3Lib.Il2CppMethod FindAction => _m38;
-            public static global::H3Lib.Il2CppMethod IsUsableWithDevice => _m40;
-            public static global::H3Lib.Il2CppMethod Enable => _m42;
-            public static global::H3Lib.Il2CppMethod Disable => _m44;
-            public static global::H3Lib.Il2CppMethod Clone => _m46;
-            public static global::H3Lib.Il2CppMethod Contains => _m48;
-            public static global::H3Lib.Il2CppMethod ToString_ => _m50;
-            public static global::H3Lib.Il2CppMethod GetEnumerator => _m52;
-            public static global::H3Lib.Il2CppMethod SetUpPerActionControlAndBindingArrays => _m54;
-            public static global::H3Lib.Il2CppMethod OnWantToChangeSetup => _m56;
-            public static global::H3Lib.Il2CppMethod OnSetupChanged => _m58;
-            public static global::H3Lib.Il2CppMethod OnBindingModified => _m60;
-            public static global::H3Lib.Il2CppMethod ClearCachedActionData => _m62;
-            public static global::H3Lib.Il2CppMethod GenerateId => _m64;
-            public static global::H3Lib.Il2CppMethod LazyResolveBindings => _m66;
-            public static global::H3Lib.Il2CppMethod ResolveBindingsIfNecessary => _m68;
-            public static global::H3Lib.Il2CppMethod ResolveBindings => _m70;
-            public static global::H3Lib.Il2CppMethod FindBinding => _m72;
-            public static global::H3Lib.Il2CppMethod FindBindingRelativeToMap => _m74;
-            public static global::H3Lib.Il2CppMethod FromJson => _m76;
-            public static global::H3Lib.Il2CppMethod ToJson => _m78;
-            public static global::H3Lib.Il2CppMethod ToJson_1 => _m80;
-            public static global::H3Lib.Il2CppMethod OnBeforeSerialize => _m82;
-            public static global::H3Lib.Il2CppMethod OnAfterDeserialize => _m84;
+            public static global::H3Lib.Il2CppMethod get_Item => _m28;
+            public static global::H3Lib.Il2CppMethod add_actionTriggered => _m30;
+            public static global::H3Lib.Il2CppMethod remove_actionTriggered => _m32;
+            public static global::H3Lib.Il2CppMethod Dispose => _m34;
+            public static global::H3Lib.Il2CppMethod FindActionIndex => _m36;
+            public static global::H3Lib.Il2CppMethod SetUpActionLookupTable => _m38;
+            public static global::H3Lib.Il2CppMethod ClearActionLookupTable => _m40;
+            public static global::H3Lib.Il2CppMethod FindAction => _m42;
+            public static global::H3Lib.Il2CppMethod IsUsableWithDevice => _m44;
+            public static global::H3Lib.Il2CppMethod Enable => _m46;
+            public static global::H3Lib.Il2CppMethod Disable => _m48;
+            public static global::H3Lib.Il2CppMethod Clone => _m50;
+            public static global::H3Lib.Il2CppMethod Contains => _m52;
+            public static global::H3Lib.Il2CppMethod ToString_ => _m54;
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m56;
+            public static global::H3Lib.Il2CppMethod SetUpPerActionControlAndBindingArrays => _m58;
+            public static global::H3Lib.Il2CppMethod OnWantToChangeSetup => _m60;
+            public static global::H3Lib.Il2CppMethod OnSetupChanged => _m62;
+            public static global::H3Lib.Il2CppMethod OnBindingModified => _m64;
+            public static global::H3Lib.Il2CppMethod ClearCachedActionData => _m66;
+            public static global::H3Lib.Il2CppMethod GenerateId => _m68;
+            public static global::H3Lib.Il2CppMethod LazyResolveBindings => _m70;
+            public static global::H3Lib.Il2CppMethod ResolveBindingsIfNecessary => _m72;
+            public static global::H3Lib.Il2CppMethod ResolveBindings => _m74;
+            public static global::H3Lib.Il2CppMethod FindBinding => _m76;
+            public static global::H3Lib.Il2CppMethod FindBindingRelativeToMap => _m78;
+            public static global::H3Lib.Il2CppMethod FromJson => _m80;
+            public static global::H3Lib.Il2CppMethod ToJson => _m82;
+            public static global::H3Lib.Il2CppMethod ToJson_1 => _m84;
+            public static global::H3Lib.Il2CppMethod OnBeforeSerialize => _m86;
+            public static global::H3Lib.Il2CppMethod OnAfterDeserialize => _m88;
         }
     }
 
@@ -10977,79 +11067,113 @@ namespace H3Game.UnityEngine.InputSystem
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.InputSystem", "InputActionRebindingExtensions"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputActionMap", "System.String", "UnityEngine.InputSystem.Utilities.PrimitiveValue", "UnityEngine.InputSystem.InputBinding")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetParameterValue", "UnityEngine.InputSystem.InputAction", "System.String", "UnityEngine.InputSystem.InputBinding")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputActionAsset", "System.String", "UnityEngine.InputSystem.Utilities.PrimitiveValue", "UnityEngine.InputSystem.InputBinding")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetParameterValue", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputActionRebindingExtensions.ParameterOverride")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputAction", "System.String", "UnityEngine.InputSystem.Utilities.PrimitiveValue", "UnityEngine.InputSystem.InputBinding")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("GetParameterValue", "UnityEngine.InputSystem.InputAction", "System.String", "System.Int32")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputAction", "System.String", "UnityEngine.InputSystem.Utilities.PrimitiveValue", "System.Int32")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputActionMap", "System.String", "UnityEngine.InputSystem.Utilities.PrimitiveValue", "UnityEngine.InputSystem.InputBinding")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputActionState", "System.Int32", "UnityEngine.InputSystem.InputActionRebindingExtensions.ParameterOverride[]&", "System.Int32&", "UnityEngine.InputSystem.InputActionRebindingExtensions.ParameterOverride")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputActionAsset", "System.String", "UnityEngine.InputSystem.Utilities.PrimitiveValue", "UnityEngine.InputSystem.InputBinding")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("GetBindingIndex", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputAction", "System.String", "UnityEngine.InputSystem.Utilities.PrimitiveValue", "UnityEngine.InputSystem.InputBinding")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("GetBindingIndex", "UnityEngine.InputSystem.InputActionMap", "UnityEngine.InputSystem.InputBinding")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputAction", "System.String", "UnityEngine.InputSystem.Utilities.PrimitiveValue", "System.Int32")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("GetBindingIndex", "UnityEngine.InputSystem.InputAction", "System.String", "System.String")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ApplyParameterOverride", "UnityEngine.InputSystem.InputActionState", "System.Int32", "UnityEngine.InputSystem.InputActionRebindingExtensions.ParameterOverride[]&", "System.Int32&", "UnityEngine.InputSystem.InputActionRebindingExtensions.ParameterOverride")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("GetBindingIndexForControl", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputControl")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("GetBindingIndex", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("GetBindingDisplayString", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding.DisplayStringOptions", "System.String")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("GetBindingIndex", "UnityEngine.InputSystem.InputActionMap", "UnityEngine.InputSystem.InputBinding")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetBindingDisplayString", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding", "UnityEngine.InputSystem.InputBinding.DisplayStringOptions")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetBindingIndex", "UnityEngine.InputSystem.InputAction", "System.String", "System.String")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("GetBindingDisplayString", "UnityEngine.InputSystem.InputAction", "System.Int32", "UnityEngine.InputSystem.InputBinding.DisplayStringOptions")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("GetBindingForControl", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputControl")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("GetBindingDisplayString", "UnityEngine.InputSystem.InputAction", "System.Int32", "System.String&", "System.String&", "UnityEngine.InputSystem.InputBinding.DisplayStringOptions")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("GetBindingIndexForControl", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputControl")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputAction", "System.String", "System.String", "System.String")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("GetBindingDisplayString", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding.DisplayStringOptions", "System.String")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GetBindingDisplayString", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding", "UnityEngine.InputSystem.InputBinding.DisplayStringOptions")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputAction", "System.Int32", "UnityEngine.InputSystem.InputBinding")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("GetBindingDisplayString", "UnityEngine.InputSystem.InputAction", "System.Int32", "UnityEngine.InputSystem.InputBinding.DisplayStringOptions")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputAction", "System.Int32", "System.String")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("GetBindingDisplayString", "UnityEngine.InputSystem.InputAction", "System.Int32", "System.String&", "System.String&", "UnityEngine.InputSystem.InputBinding.DisplayStringOptions")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputActionMap", "UnityEngine.InputSystem.InputBinding")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputAction", "System.String", "System.String", "System.String")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputActionMap", "System.Int32", "UnityEngine.InputSystem.InputBinding")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("RemoveBindingOverride", "UnityEngine.InputSystem.InputAction", "System.Int32")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputAction", "System.Int32", "UnityEngine.InputSystem.InputBinding")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("RemoveBindingOverride", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputAction", "System.Int32", "System.String")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("RemoveBindingOverride", "UnityEngine.InputSystem.InputActionMap", "UnityEngine.InputSystem.InputBinding")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputActionMap", "UnityEngine.InputSystem.InputBinding")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("RemoveAllBindingOverrides", "UnityEngine.InputSystem.IInputActionCollection2")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("ApplyBindingOverride", "UnityEngine.InputSystem.InputActionMap", "System.Int32", "UnityEngine.InputSystem.InputBinding")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("RemoveAllBindingOverrides", "UnityEngine.InputSystem.InputAction")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("RemoveBindingOverride", "UnityEngine.InputSystem.InputAction", "System.Int32")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("ApplyBindingOverrides", "UnityEngine.InputSystem.InputActionMap", "System.Collections.Generic.IEnumerable<UnityEngine.InputSystem.InputBinding>")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("RemoveBindingOverride", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputBinding")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("RemoveBindingOverrides", "UnityEngine.InputSystem.InputActionMap", "System.Collections.Generic.IEnumerable<UnityEngine.InputSystem.InputBinding>")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("RemoveBindingOverride", "UnityEngine.InputSystem.InputActionMap", "UnityEngine.InputSystem.InputBinding")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("ApplyBindingOverridesOnMatchingControls", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputControl")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("RemoveAllBindingOverrides", "UnityEngine.InputSystem.IInputActionCollection2")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("ApplyBindingOverridesOnMatchingControls", "UnityEngine.InputSystem.InputActionMap", "UnityEngine.InputSystem.InputControl")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("RemoveAllBindingOverrides", "UnityEngine.InputSystem.InputAction")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("SaveBindingOverridesAsJson", "UnityEngine.InputSystem.IInputActionCollection2")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("ApplyBindingOverrides", "UnityEngine.InputSystem.InputActionMap", "System.Collections.Generic.IEnumerable<UnityEngine.InputSystem.InputBinding>")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("SaveBindingOverridesAsJson", "UnityEngine.InputSystem.InputAction")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("RemoveBindingOverrides", "UnityEngine.InputSystem.InputActionMap", "System.Collections.Generic.IEnumerable<UnityEngine.InputSystem.InputBinding>")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("AddBindingOverrideJsonTo", "UnityEngine.InputSystem.IInputActionCollection2", "UnityEngine.InputSystem.InputBinding", "System.Collections.Generic.List<UnityEngine.InputSystem.InputActionMap.BindingOverrideJson>", "UnityEngine.InputSystem.InputAction")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("ApplyBindingOverridesOnMatchingControls", "UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputControl")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("LoadBindingOverridesFromJson", "UnityEngine.InputSystem.IInputActionCollection2", "System.String", "System.Boolean")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("ApplyBindingOverridesOnMatchingControls", "UnityEngine.InputSystem.InputActionMap", "UnityEngine.InputSystem.InputControl")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("LoadBindingOverridesFromJson", "UnityEngine.InputSystem.InputAction", "System.String", "System.Boolean")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("SaveBindingOverridesAsJson", "UnityEngine.InputSystem.IInputActionCollection2")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("LoadBindingOverridesFromJsonInternal", "UnityEngine.InputSystem.IInputActionCollection2", "System.String")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("SaveBindingOverridesAsJson", "UnityEngine.InputSystem.InputAction")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("PerformInteractiveRebinding", "UnityEngine.InputSystem.InputAction", "System.Int32")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("AddBindingOverrideJsonTo", "UnityEngine.InputSystem.IInputActionCollection2", "UnityEngine.InputSystem.InputBinding", "System.Collections.Generic.List<UnityEngine.InputSystem.InputActionMap.BindingOverrideJson>", "UnityEngine.InputSystem.InputAction")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("DeferBindingResolution")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("LoadBindingOverridesFromJson", "UnityEngine.InputSystem.IInputActionCollection2", "System.String", "System.Boolean")) : __m70;
+        static global::H3Lib.Il2CppMethod __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("LoadBindingOverridesFromJson", "UnityEngine.InputSystem.InputAction", "System.String", "System.Boolean")) : __m72;
+        static global::H3Lib.Il2CppMethod __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("LoadBindingOverridesFromJsonInternal", "UnityEngine.InputSystem.IInputActionCollection2", "System.String")) : __m74;
+        static global::H3Lib.Il2CppMethod __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("PerformInteractiveRebinding", "UnityEngine.InputSystem.InputAction", "System.Int32")) : __m76;
+        static global::H3Lib.Il2CppMethod __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("DeferBindingResolution")) : __m78;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("s_DeferBindingResolutionWrapper")) : __f0;
+        public static global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue? GetParameterValue(global::H3Game.UnityEngine.InputSystem.InputAction? action, string name, global::H3Game.UnityEngine.InputSystem.InputBinding bindingMask)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)action;
+            __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
+            __a[2] = (nint)(&bindingMask);
+            nint __r = _m0.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue? GetParameterValue(global::H3Game.UnityEngine.InputSystem.InputAction? action, global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride parameterOverride)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)action;
+            __a[1] = (nint)(&parameterOverride);
+            nint __r = _m2.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue? GetParameterValue(global::H3Game.UnityEngine.InputSystem.InputAction? action, string name, int bindingIndex)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)action;
+            __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
+            __a[2] = (nint)(&bindingIndex);
+            nint __r = _m4.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public static void ApplyParameterOverride(global::H3Game.UnityEngine.InputSystem.InputActionMap? actionMap, string name, global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue value, global::H3Game.UnityEngine.InputSystem.InputBinding bindingMask)
         {
             nint* __a = stackalloc nint[4];
@@ -11057,7 +11181,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
             __a[2] = (nint)(&value);
             __a[3] = (nint)(&bindingMask);
-            _m0.InvokeRaw(0, __a);
+            _m6.InvokeRaw(0, __a);
         }
         public static void ApplyParameterOverride(global::H3Game.UnityEngine.InputSystem.InputActionAsset? asset, string name, global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue value, global::H3Game.UnityEngine.InputSystem.InputBinding bindingMask)
         {
@@ -11066,7 +11190,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
             __a[2] = (nint)(&value);
             __a[3] = (nint)(&bindingMask);
-            _m2.InvokeRaw(0, __a);
+            _m8.InvokeRaw(0, __a);
         }
         public static void ApplyParameterOverride(global::H3Game.UnityEngine.InputSystem.InputAction? action, string name, global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue value, global::H3Game.UnityEngine.InputSystem.InputBinding bindingMask)
         {
@@ -11075,7 +11199,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
             __a[2] = (nint)(&value);
             __a[3] = (nint)(&bindingMask);
-            _m4.InvokeRaw(0, __a);
+            _m10.InvokeRaw(0, __a);
         }
         public static void ApplyParameterOverride(global::H3Game.UnityEngine.InputSystem.InputAction? action, string name, global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue value, int bindingIndex)
         {
@@ -11084,7 +11208,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
             __a[2] = (nint)(&value);
             __a[3] = (nint)(&bindingIndex);
-            _m6.InvokeRaw(0, __a);
+            _m12.InvokeRaw(0, __a);
         }
         public static void ApplyParameterOverride(global::H3Game.UnityEngine.InputSystem.InputActionState? state, int mapIndex, ref global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride>? parameterOverrides, ref int parameterOverridesCount, global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride parameterOverride)
         {
@@ -11097,7 +11221,7 @@ namespace H3Game.UnityEngine.InputSystem
                 __a[2] = (nint)(&__v2);
                 __a[3] = (nint)__p3;
                 __a[4] = (nint)(&parameterOverride);
-                _m8.InvokeRaw(0, __a);
+                _m14.InvokeRaw(0, __a);
                 parameterOverrides = global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride>.From(__v2, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride>());
             }
         }
@@ -11106,7 +11230,7 @@ namespace H3Game.UnityEngine.InputSystem
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)action;
             __a[1] = (nint)(&bindingMask);
-            nint __r = _m10.InvokeRaw(0, __a);
+            nint __r = _m16.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int GetBindingIndex(global::H3Game.UnityEngine.InputSystem.InputActionMap? actionMap, global::H3Game.UnityEngine.InputSystem.InputBinding bindingMask)
@@ -11114,7 +11238,7 @@ namespace H3Game.UnityEngine.InputSystem
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)actionMap;
             __a[1] = (nint)(&bindingMask);
-            nint __r = _m12.InvokeRaw(0, __a);
+            nint __r = _m18.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int GetBindingIndex(global::H3Game.UnityEngine.InputSystem.InputAction? action, string group, string path)
@@ -11123,15 +11247,23 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)action;
             __a[1] = group == null ? 0 : global::H3Lib.Il2Cpp.String(group);
             __a[2] = path == null ? 0 : global::H3Lib.Il2Cpp.String(path);
-            nint __r = _m14.InvokeRaw(0, __a);
+            nint __r = _m20.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.UnityEngine.InputSystem.InputBinding? GetBindingForControl(global::H3Game.UnityEngine.InputSystem.InputAction? action, global::H3Game.UnityEngine.InputSystem.InputControl? control)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)action;
+            __a[1] = (nint)control;
+            nint __r = _m22.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputBinding*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int GetBindingIndexForControl(global::H3Game.UnityEngine.InputSystem.InputAction? action, global::H3Game.UnityEngine.InputSystem.InputControl? control)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)action;
             __a[1] = (nint)control;
-            nint __r = _m16.InvokeRaw(0, __a);
+            nint __r = _m24.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static string GetBindingDisplayString(global::H3Game.UnityEngine.InputSystem.InputAction? action, global::H3Game.UnityEngine.InputSystem.InputBinding_DisplayStringOptions options, string group)
@@ -11140,7 +11272,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)action;
             __a[1] = (nint)(&options);
             __a[2] = group == null ? 0 : global::H3Lib.Il2Cpp.String(group);
-            nint __r = _m18.InvokeRaw(0, __a);
+            nint __r = _m26.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public static string GetBindingDisplayString(global::H3Game.UnityEngine.InputSystem.InputAction? action, global::H3Game.UnityEngine.InputSystem.InputBinding bindingMask, global::H3Game.UnityEngine.InputSystem.InputBinding_DisplayStringOptions options)
@@ -11149,7 +11281,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)action;
             __a[1] = (nint)(&bindingMask);
             __a[2] = (nint)(&options);
-            nint __r = _m20.InvokeRaw(0, __a);
+            nint __r = _m28.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public static string GetBindingDisplayString(global::H3Game.UnityEngine.InputSystem.InputAction? action, int bindingIndex, global::H3Game.UnityEngine.InputSystem.InputBinding_DisplayStringOptions options)
@@ -11158,7 +11290,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)action;
             __a[1] = (nint)(&bindingIndex);
             __a[2] = (nint)(&options);
-            nint __r = _m22.InvokeRaw(0, __a);
+            nint __r = _m30.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public static string GetBindingDisplayString(global::H3Game.UnityEngine.InputSystem.InputAction? action, int bindingIndex, ref string deviceLayoutName, ref string controlPath, global::H3Game.UnityEngine.InputSystem.InputBinding_DisplayStringOptions options)
@@ -11171,7 +11303,7 @@ namespace H3Game.UnityEngine.InputSystem
             nint __v3 = controlPath == null ? 0 : global::H3Lib.Il2Cpp.String(controlPath), __o3 = __v3;
             __a[3] = (nint)(&__v3);
             __a[4] = (nint)(&options);
-            nint __r = _m24.InvokeRaw(0, __a);
+            nint __r = _m32.InvokeRaw(0, __a);
             if (__v2 != __o2) deviceLayoutName = global::H3Lib.Il2Cpp.ToManaged(__v2)!;
             if (__v3 != __o3) controlPath = global::H3Lib.Il2Cpp.ToManaged(__v3)!;
             return global::H3Lib.Il2Cpp.ToManaged(__r);
@@ -11183,14 +11315,14 @@ namespace H3Game.UnityEngine.InputSystem
             __a[1] = newPath == null ? 0 : global::H3Lib.Il2Cpp.String(newPath);
             __a[2] = group == null ? 0 : global::H3Lib.Il2Cpp.String(group);
             __a[3] = path == null ? 0 : global::H3Lib.Il2Cpp.String(path);
-            _m26.InvokeRaw(0, __a);
+            _m34.InvokeRaw(0, __a);
         }
         public static void ApplyBindingOverride(global::H3Game.UnityEngine.InputSystem.InputAction? action, global::H3Game.UnityEngine.InputSystem.InputBinding bindingOverride)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)action;
             __a[1] = (nint)(&bindingOverride);
-            _m28.InvokeRaw(0, __a);
+            _m36.InvokeRaw(0, __a);
         }
         public static void ApplyBindingOverride(global::H3Game.UnityEngine.InputSystem.InputAction? action, int bindingIndex, global::H3Game.UnityEngine.InputSystem.InputBinding bindingOverride)
         {
@@ -11198,7 +11330,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)action;
             __a[1] = (nint)(&bindingIndex);
             __a[2] = (nint)(&bindingOverride);
-            _m30.InvokeRaw(0, __a);
+            _m38.InvokeRaw(0, __a);
         }
         public static void ApplyBindingOverride(global::H3Game.UnityEngine.InputSystem.InputAction? action, int bindingIndex, string path)
         {
@@ -11206,14 +11338,14 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)action;
             __a[1] = (nint)(&bindingIndex);
             __a[2] = path == null ? 0 : global::H3Lib.Il2Cpp.String(path);
-            _m32.InvokeRaw(0, __a);
+            _m40.InvokeRaw(0, __a);
         }
         public static int ApplyBindingOverride(global::H3Game.UnityEngine.InputSystem.InputActionMap? actionMap, global::H3Game.UnityEngine.InputSystem.InputBinding bindingOverride)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)actionMap;
             __a[1] = (nint)(&bindingOverride);
-            nint __r = _m34.InvokeRaw(0, __a);
+            nint __r = _m42.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void ApplyBindingOverride(global::H3Game.UnityEngine.InputSystem.InputActionMap? actionMap, int bindingIndex, global::H3Game.UnityEngine.InputSystem.InputBinding bindingOverride)
@@ -11222,61 +11354,61 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)actionMap;
             __a[1] = (nint)(&bindingIndex);
             __a[2] = (nint)(&bindingOverride);
-            _m36.InvokeRaw(0, __a);
+            _m44.InvokeRaw(0, __a);
         }
         public static void RemoveBindingOverride(global::H3Game.UnityEngine.InputSystem.InputAction? action, int bindingIndex)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)action;
             __a[1] = (nint)(&bindingIndex);
-            _m38.InvokeRaw(0, __a);
+            _m46.InvokeRaw(0, __a);
         }
         public static void RemoveBindingOverride(global::H3Game.UnityEngine.InputSystem.InputAction? action, global::H3Game.UnityEngine.InputSystem.InputBinding bindingMask)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)action;
             __a[1] = (nint)(&bindingMask);
-            _m40.InvokeRaw(0, __a);
+            _m48.InvokeRaw(0, __a);
         }
         public static void RemoveBindingOverride(global::H3Game.UnityEngine.InputSystem.InputActionMap? actionMap, global::H3Game.UnityEngine.InputSystem.InputBinding bindingMask)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)actionMap;
             __a[1] = (nint)(&bindingMask);
-            _m42.InvokeRaw(0, __a);
+            _m50.InvokeRaw(0, __a);
         }
         public static void RemoveAllBindingOverrides(nint actions)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = actions;
-            _m44.InvokeRaw(0, __a);
+            _m52.InvokeRaw(0, __a);
         }
         public static void RemoveAllBindingOverrides(global::H3Game.UnityEngine.InputSystem.InputAction? action)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)action;
-            _m46.InvokeRaw(0, __a);
+            _m54.InvokeRaw(0, __a);
         }
         public static void ApplyBindingOverrides(global::H3Game.UnityEngine.InputSystem.InputActionMap? actionMap, nint overrides)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)actionMap;
             __a[1] = overrides;
-            _m48.InvokeRaw(0, __a);
+            _m56.InvokeRaw(0, __a);
         }
         public static void RemoveBindingOverrides(global::H3Game.UnityEngine.InputSystem.InputActionMap? actionMap, nint overrides)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)actionMap;
             __a[1] = overrides;
-            _m50.InvokeRaw(0, __a);
+            _m58.InvokeRaw(0, __a);
         }
         public static int ApplyBindingOverridesOnMatchingControls(global::H3Game.UnityEngine.InputSystem.InputAction? action, global::H3Game.UnityEngine.InputSystem.InputControl? control)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)action;
             __a[1] = (nint)control;
-            nint __r = _m52.InvokeRaw(0, __a);
+            nint __r = _m60.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int ApplyBindingOverridesOnMatchingControls(global::H3Game.UnityEngine.InputSystem.InputActionMap? actionMap, global::H3Game.UnityEngine.InputSystem.InputControl? control)
@@ -11284,21 +11416,21 @@ namespace H3Game.UnityEngine.InputSystem
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)actionMap;
             __a[1] = (nint)control;
-            nint __r = _m54.InvokeRaw(0, __a);
+            nint __r = _m62.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static string SaveBindingOverridesAsJson(nint actions)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = actions;
-            nint __r = _m56.InvokeRaw(0, __a);
+            nint __r = _m64.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public static string SaveBindingOverridesAsJson(global::H3Game.UnityEngine.InputSystem.InputAction? action)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)action;
-            nint __r = _m58.InvokeRaw(0, __a);
+            nint __r = _m66.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public static void AddBindingOverrideJsonTo(nint actions, global::H3Game.UnityEngine.InputSystem.InputBinding binding, global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.InputActionMap_BindingOverrideJson>? list, global::H3Game.UnityEngine.InputSystem.InputAction? action)
@@ -11308,7 +11440,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[1] = (nint)(&binding);
             __a[2] = (nint)list;
             __a[3] = (nint)action;
-            _m60.InvokeRaw(0, __a);
+            _m68.InvokeRaw(0, __a);
         }
         public static void LoadBindingOverridesFromJson(nint actions, string json, bool removeExisting)
         {
@@ -11316,7 +11448,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = actions;
             __a[1] = json == null ? 0 : global::H3Lib.Il2Cpp.String(json);
             __a[2] = (nint)(&removeExisting);
-            _m62.InvokeRaw(0, __a);
+            _m70.InvokeRaw(0, __a);
         }
         public static void LoadBindingOverridesFromJson(global::H3Game.UnityEngine.InputSystem.InputAction? action, string json, bool removeExisting)
         {
@@ -11324,68 +11456,72 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)action;
             __a[1] = json == null ? 0 : global::H3Lib.Il2Cpp.String(json);
             __a[2] = (nint)(&removeExisting);
-            _m64.InvokeRaw(0, __a);
+            _m72.InvokeRaw(0, __a);
         }
         public static void LoadBindingOverridesFromJsonInternal(nint actions, string json)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = actions;
             __a[1] = json == null ? 0 : global::H3Lib.Il2Cpp.String(json);
-            _m66.InvokeRaw(0, __a);
+            _m74.InvokeRaw(0, __a);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? PerformInteractiveRebinding(global::H3Game.UnityEngine.InputSystem.InputAction? action, int bindingIndex)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)action;
             __a[1] = (nint)(&bindingIndex);
-            nint __r = _m68.InvokeRaw(0, __a);
+            nint __r = _m76.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_DeferBindingResolutionWrapper? DeferBindingResolution()
         {
-            nint __r = _m70.InvokeRaw(0, null);
+            nint __r = _m78.InvokeRaw(0, null);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_DeferBindingResolutionWrapper.From(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_DeferBindingResolutionWrapper? s_DeferBindingResolutionWrapper { get => global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_DeferBindingResolutionWrapper.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of InputActionRebindingExtensions, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod ApplyParameterOverride => _m0;
-            public static global::H3Lib.Il2CppMethod ApplyParameterOverride_1 => _m2;
-            public static global::H3Lib.Il2CppMethod ApplyParameterOverride_2 => _m4;
-            public static global::H3Lib.Il2CppMethod ApplyParameterOverride_3 => _m6;
-            public static global::H3Lib.Il2CppMethod ApplyParameterOverride_4 => _m8;
-            public static global::H3Lib.Il2CppMethod GetBindingIndex => _m10;
-            public static global::H3Lib.Il2CppMethod GetBindingIndex_1 => _m12;
-            public static global::H3Lib.Il2CppMethod GetBindingIndex_2 => _m14;
-            public static global::H3Lib.Il2CppMethod GetBindingIndexForControl => _m16;
-            public static global::H3Lib.Il2CppMethod GetBindingDisplayString => _m18;
-            public static global::H3Lib.Il2CppMethod GetBindingDisplayString_1 => _m20;
-            public static global::H3Lib.Il2CppMethod GetBindingDisplayString_2 => _m22;
-            public static global::H3Lib.Il2CppMethod GetBindingDisplayString_3 => _m24;
-            public static global::H3Lib.Il2CppMethod ApplyBindingOverride => _m26;
-            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_1 => _m28;
-            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_2 => _m30;
-            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_3 => _m32;
-            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_4 => _m34;
-            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_5 => _m36;
-            public static global::H3Lib.Il2CppMethod RemoveBindingOverride => _m38;
-            public static global::H3Lib.Il2CppMethod RemoveBindingOverride_1 => _m40;
-            public static global::H3Lib.Il2CppMethod RemoveBindingOverride_2 => _m42;
-            public static global::H3Lib.Il2CppMethod RemoveAllBindingOverrides => _m44;
-            public static global::H3Lib.Il2CppMethod RemoveAllBindingOverrides_1 => _m46;
-            public static global::H3Lib.Il2CppMethod ApplyBindingOverrides => _m48;
-            public static global::H3Lib.Il2CppMethod RemoveBindingOverrides => _m50;
-            public static global::H3Lib.Il2CppMethod ApplyBindingOverridesOnMatchingControls => _m52;
-            public static global::H3Lib.Il2CppMethod ApplyBindingOverridesOnMatchingControls_1 => _m54;
-            public static global::H3Lib.Il2CppMethod SaveBindingOverridesAsJson => _m56;
-            public static global::H3Lib.Il2CppMethod SaveBindingOverridesAsJson_1 => _m58;
-            public static global::H3Lib.Il2CppMethod AddBindingOverrideJsonTo => _m60;
-            public static global::H3Lib.Il2CppMethod LoadBindingOverridesFromJson => _m62;
-            public static global::H3Lib.Il2CppMethod LoadBindingOverridesFromJson_1 => _m64;
-            public static global::H3Lib.Il2CppMethod LoadBindingOverridesFromJsonInternal => _m66;
-            public static global::H3Lib.Il2CppMethod PerformInteractiveRebinding => _m68;
-            public static global::H3Lib.Il2CppMethod DeferBindingResolution => _m70;
+            public static global::H3Lib.Il2CppMethod GetParameterValue => _m0;
+            public static global::H3Lib.Il2CppMethod GetParameterValue_1 => _m2;
+            public static global::H3Lib.Il2CppMethod GetParameterValue_2 => _m4;
+            public static global::H3Lib.Il2CppMethod ApplyParameterOverride => _m6;
+            public static global::H3Lib.Il2CppMethod ApplyParameterOverride_1 => _m8;
+            public static global::H3Lib.Il2CppMethod ApplyParameterOverride_2 => _m10;
+            public static global::H3Lib.Il2CppMethod ApplyParameterOverride_3 => _m12;
+            public static global::H3Lib.Il2CppMethod ApplyParameterOverride_4 => _m14;
+            public static global::H3Lib.Il2CppMethod GetBindingIndex => _m16;
+            public static global::H3Lib.Il2CppMethod GetBindingIndex_1 => _m18;
+            public static global::H3Lib.Il2CppMethod GetBindingIndex_2 => _m20;
+            public static global::H3Lib.Il2CppMethod GetBindingForControl => _m22;
+            public static global::H3Lib.Il2CppMethod GetBindingIndexForControl => _m24;
+            public static global::H3Lib.Il2CppMethod GetBindingDisplayString => _m26;
+            public static global::H3Lib.Il2CppMethod GetBindingDisplayString_1 => _m28;
+            public static global::H3Lib.Il2CppMethod GetBindingDisplayString_2 => _m30;
+            public static global::H3Lib.Il2CppMethod GetBindingDisplayString_3 => _m32;
+            public static global::H3Lib.Il2CppMethod ApplyBindingOverride => _m34;
+            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_1 => _m36;
+            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_2 => _m38;
+            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_3 => _m40;
+            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_4 => _m42;
+            public static global::H3Lib.Il2CppMethod ApplyBindingOverride_5 => _m44;
+            public static global::H3Lib.Il2CppMethod RemoveBindingOverride => _m46;
+            public static global::H3Lib.Il2CppMethod RemoveBindingOverride_1 => _m48;
+            public static global::H3Lib.Il2CppMethod RemoveBindingOverride_2 => _m50;
+            public static global::H3Lib.Il2CppMethod RemoveAllBindingOverrides => _m52;
+            public static global::H3Lib.Il2CppMethod RemoveAllBindingOverrides_1 => _m54;
+            public static global::H3Lib.Il2CppMethod ApplyBindingOverrides => _m56;
+            public static global::H3Lib.Il2CppMethod RemoveBindingOverrides => _m58;
+            public static global::H3Lib.Il2CppMethod ApplyBindingOverridesOnMatchingControls => _m60;
+            public static global::H3Lib.Il2CppMethod ApplyBindingOverridesOnMatchingControls_1 => _m62;
+            public static global::H3Lib.Il2CppMethod SaveBindingOverridesAsJson => _m64;
+            public static global::H3Lib.Il2CppMethod SaveBindingOverridesAsJson_1 => _m66;
+            public static global::H3Lib.Il2CppMethod AddBindingOverrideJsonTo => _m68;
+            public static global::H3Lib.Il2CppMethod LoadBindingOverridesFromJson => _m70;
+            public static global::H3Lib.Il2CppMethod LoadBindingOverridesFromJson_1 => _m72;
+            public static global::H3Lib.Il2CppMethod LoadBindingOverridesFromJsonInternal => _m74;
+            public static global::H3Lib.Il2CppMethod PerformInteractiveRebinding => _m76;
+            public static global::H3Lib.Il2CppMethod DeferBindingResolution => _m78;
         }
     }
 
@@ -11545,6 +11681,12 @@ namespace H3Game.UnityEngine.InputSystem
         [global::System.Runtime.InteropServices.FieldOffset(104)] public global::H3Game.UnityEngine.InputSystem.Utilities.PrimitiveValue value;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_objectType")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Find", "UnityEngine.InputSystem.InputActionMap", "UnityEngine.InputSystem.InputBinding&", "System.String", "System.String")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Find", "UnityEngine.InputSystem.InputActionRebindingExtensions.ParameterOverride[]", "System.Int32", "UnityEngine.InputSystem.InputBinding&", "System.String", "System.String")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("PickMoreSpecificOne", "System.Nullable<UnityEngine.InputSystem.InputActionRebindingExtensions.ParameterOverride>", "System.Nullable<UnityEngine.InputSystem.InputActionRebindingExtensions.ParameterOverride>")) : __m6;
         public nint objectType
         {
             get
@@ -11555,6 +11697,48 @@ namespace H3Game.UnityEngine.InputSystem
                     return __r;
                 }
             }
+        }
+        public static global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride? Find(global::H3Game.UnityEngine.InputSystem.InputActionMap? actionMap, ref global::H3Game.UnityEngine.InputSystem.InputBinding binding, string parameterName, string objectRegistrationName)
+        {
+            fixed (global::H3Game.UnityEngine.InputSystem.InputBinding* __p1 = &binding)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)actionMap;
+                __a[1] = (nint)__p1;
+                __a[2] = parameterName == null ? 0 : global::H3Lib.Il2Cpp.String(parameterName);
+                __a[3] = objectRegistrationName == null ? 0 : global::H3Lib.Il2Cpp.String(objectRegistrationName);
+                nint __r = _m2.InvokeRaw(0, __a);
+                return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride? Find(global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride>? overrides, int overrideCount, ref global::H3Game.UnityEngine.InputSystem.InputBinding binding, string parameterName, string objectRegistrationName)
+        {
+            fixed (global::H3Game.UnityEngine.InputSystem.InputBinding* __p2 = &binding)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)overrides;
+                __a[1] = (nint)(&overrideCount);
+                __a[2] = (nint)__p2;
+                __a[3] = parameterName == null ? 0 : global::H3Lib.Il2Cpp.String(parameterName);
+                __a[4] = objectRegistrationName == null ? 0 : global::H3Lib.Il2Cpp.String(objectRegistrationName);
+                nint __r = _m4.InvokeRaw(0, __a);
+                return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride? PickMoreSpecificOne(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride? first, global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride? second)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&first);
+            __a[1] = (nint)(&second);
+            nint __r = _m6.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_ParameterOverride*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        /// <summary>The game methods of InputActionRebindingExtensions_ParameterOverride, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Find => _m2;
+            public static global::H3Lib.Il2CppMethod Find_1 => _m4;
+            public static global::H3Lib.Il2CppMethod PickMoreSpecificOne => _m6;
         }
     }
 
@@ -11568,107 +11752,111 @@ namespace H3Game.UnityEngine.InputSystem
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_action")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_selectedControl")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_bindingMask")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_started")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_selectedControl")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_completed")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_started")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_canceled")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_completed")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_startTime")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_canceled")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_timeout")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_startTime")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_expectedControlType")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_timeout")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("WithAction", "UnityEngine.InputSystem.InputAction")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_expectedControlType")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("WithMatchingEventsBeingSuppressed", "System.Boolean")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("WithAction", "UnityEngine.InputSystem.InputAction")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("WithCancelingThrough", "System.String")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("WithMatchingEventsBeingSuppressed", "System.Boolean")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("WithCancelingThrough", "UnityEngine.InputSystem.InputControl")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("WithCancelingThrough", "System.String")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("WithExpectedControlType", "System.String")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("WithCancelingThrough", "UnityEngine.InputSystem.InputControl")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("WithExpectedControlType", "System.Type")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("WithExpectedControlType", "System.String")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("WithTargetBinding", "System.Int32")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("WithExpectedControlType", "System.Type")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("WithBindingGroup", "System.String")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("WithTargetBinding", "System.Int32")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("WithoutGeneralizingPathOfSelectedControl")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("WithBindingMask", "System.Nullable<UnityEngine.InputSystem.InputBinding>")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("WithRebindAddingNewBinding", "System.String")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("WithBindingGroup", "System.String")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("WithMagnitudeHavingToBeGreaterThan", "System.Single")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("WithoutGeneralizingPathOfSelectedControl")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("WithoutIgnoringNoisyControls")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("WithRebindAddingNewBinding", "System.String")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("WithControlsHavingToMatchPath", "System.String")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("WithMagnitudeHavingToBeGreaterThan", "System.Single")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("WithControlsExcluding", "System.String")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("WithoutIgnoringNoisyControls")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("WithTimeout", "System.Single")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("WithControlsHavingToMatchPath", "System.String")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("OnComplete", "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation>")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("WithControlsExcluding", "System.String")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("OnCancel", "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation>")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("WithTimeout", "System.Single")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("OnPotentialMatch", "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation>")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("OnComplete", "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation>")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("OnGeneratePath", "System.Func<UnityEngine.InputSystem.InputControl,System.String>")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("OnCancel", "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation>")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("OnComputeScore", "System.Func<UnityEngine.InputSystem.InputControl,UnityEngine.InputSystem.LowLevel.InputEventPtr,System.Single>")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("OnPotentialMatch", "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation>")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("OnApplyBinding", "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation,System.String>")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("OnGeneratePath", "System.Func<UnityEngine.InputSystem.InputControl,System.String>")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("OnMatchWaitForAnother", "System.Single")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("OnComputeScore", "System.Func<UnityEngine.InputSystem.InputControl,UnityEngine.InputSystem.LowLevel.InputEventPtr,System.Single>")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("WithActionEventNotificationsBeingSuppressed", "System.Boolean")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("OnApplyBinding", "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation,System.String>")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("Start")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("OnMatchWaitForAnother", "System.Single")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("Cancel")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("WithActionEventNotificationsBeingSuppressed", "System.Boolean")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("Complete")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("Start")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("AddCandidate", "UnityEngine.InputSystem.InputControl", "System.Single", "System.Single")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("Cancel")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("RemoveCandidate", "UnityEngine.InputSystem.InputControl")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("Complete")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("Dispose")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("AddCandidate", "UnityEngine.InputSystem.InputControl", "System.Single", "System.Single")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("Finalize")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("RemoveCandidate", "UnityEngine.InputSystem.InputControl")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("Reset")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("Dispose")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("HookOnEvent")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("Finalize")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("UnhookOnEvent")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("Reset")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("OnEvent", "UnityEngine.InputSystem.LowLevel.InputEventPtr", "UnityEngine.InputSystem.InputDevice")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("HookOnEvent")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("SortCandidatesByScore")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("UnhookOnEvent")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("HavePathMatch", "UnityEngine.InputSystem.InputControl", "System.String[]", "System.Int32")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("OnEvent", "UnityEngine.InputSystem.LowLevel.InputEventPtr", "UnityEngine.InputSystem.InputDevice")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("HookOnAfterUpdate")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("SortCandidatesByScore")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("UnhookOnAfterUpdate")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("HavePathMatch", "UnityEngine.InputSystem.InputControl", "System.String[]", "System.Int32")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("OnAfterUpdate")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("HookOnAfterUpdate")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("OnComplete")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("UnhookOnAfterUpdate")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("OnCancel")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("OnAfterUpdate")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("ResetAfterMatchCompleted")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("OnComplete")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("ThrowIfRebindInProgress")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("OnCancel")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("GeneratePathForControl", "UnityEngine.InputSystem.InputControl")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("ResetAfterMatchCompleted")) : __m102;
+        static global::H3Lib.Il2CppMethod __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("ThrowIfRebindInProgress")) : __m104;
+        static global::H3Lib.Il2CppMethod __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("GeneratePathForControl", "UnityEngine.InputSystem.InputControl")) : __m106;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_ActionToRebind")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -11739,11 +11927,19 @@ namespace H3Game.UnityEngine.InputSystem
                 return global::H3Game.UnityEngine.InputSystem.InputAction.From(__r);
             }
         }
-        public global::H3Game.UnityEngine.InputSystem.InputControl? selectedControl
+        public global::H3Game.UnityEngine.InputSystem.InputBinding? bindingMask
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputBinding*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.UnityEngine.InputSystem.InputControl? selectedControl
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
                 return global::H3Game.UnityEngine.InputSystem.InputControl.From(__r);
             }
         }
@@ -11751,7 +11947,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m4.InvokeRaw(Ptr, null);
+                nint __r = _m6.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -11759,7 +11955,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m6.InvokeRaw(Ptr, null);
+                nint __r = _m8.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -11767,7 +11963,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m8.InvokeRaw(Ptr, null);
+                nint __r = _m10.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -11775,7 +11971,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m10.InvokeRaw(Ptr, null);
+                nint __r = _m12.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(double*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -11783,7 +11979,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m12.InvokeRaw(Ptr, null);
+                nint __r = _m14.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -11791,7 +11987,7 @@ namespace H3Game.UnityEngine.InputSystem
         {
             get
             {
-                nint __r = _m14.InvokeRaw(Ptr, null);
+                nint __r = _m16.InvokeRaw(Ptr, null);
                 return global::H3Lib.Il2Cpp.ToManaged(__r);
             }
         }
@@ -11799,171 +11995,178 @@ namespace H3Game.UnityEngine.InputSystem
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)action;
-            nint __r = _m16.InvokeRaw(Ptr, __a);
+            nint __r = _m18.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithMatchingEventsBeingSuppressed(bool value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m18.InvokeRaw(Ptr, __a);
+            nint __r = _m20.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithCancelingThrough(string binding)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = binding == null ? 0 : global::H3Lib.Il2Cpp.String(binding);
-            nint __r = _m20.InvokeRaw(Ptr, __a);
+            nint __r = _m22.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithCancelingThrough(global::H3Game.UnityEngine.InputSystem.InputControl? control)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)control;
-            nint __r = _m22.InvokeRaw(Ptr, __a);
+            nint __r = _m24.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithExpectedControlType(string layoutName)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = layoutName == null ? 0 : global::H3Lib.Il2Cpp.String(layoutName);
-            nint __r = _m24.InvokeRaw(Ptr, __a);
+            nint __r = _m26.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithExpectedControlType(nint type)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = type;
-            nint __r = _m26.InvokeRaw(Ptr, __a);
+            nint __r = _m28.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithTargetBinding(int bindingIndex)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&bindingIndex);
-            nint __r = _m28.InvokeRaw(Ptr, __a);
+            nint __r = _m30.InvokeRaw(Ptr, __a);
+            return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
+        }
+        public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithBindingMask(global::H3Game.UnityEngine.InputSystem.InputBinding? bindingMask)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&bindingMask);
+            nint __r = _m32.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithBindingGroup(string group)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = group == null ? 0 : global::H3Lib.Il2Cpp.String(group);
-            nint __r = _m30.InvokeRaw(Ptr, __a);
+            nint __r = _m34.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithoutGeneralizingPathOfSelectedControl()
         {
-            nint __r = _m32.InvokeRaw(Ptr, null);
+            nint __r = _m36.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithRebindAddingNewBinding(string group)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = group == null ? 0 : global::H3Lib.Il2Cpp.String(group);
-            nint __r = _m34.InvokeRaw(Ptr, __a);
+            nint __r = _m38.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithMagnitudeHavingToBeGreaterThan(float magnitude)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&magnitude);
-            nint __r = _m36.InvokeRaw(Ptr, __a);
+            nint __r = _m40.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithoutIgnoringNoisyControls()
         {
-            nint __r = _m38.InvokeRaw(Ptr, null);
+            nint __r = _m42.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithControlsHavingToMatchPath(string path)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = path == null ? 0 : global::H3Lib.Il2Cpp.String(path);
-            nint __r = _m40.InvokeRaw(Ptr, __a);
+            nint __r = _m44.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithControlsExcluding(string path)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = path == null ? 0 : global::H3Lib.Il2Cpp.String(path);
-            nint __r = _m42.InvokeRaw(Ptr, __a);
+            nint __r = _m46.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithTimeout(float timeInSeconds)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&timeInSeconds);
-            nint __r = _m44.InvokeRaw(Ptr, __a);
+            nint __r = _m48.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? OnComplete(nint callback)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = callback;
-            nint __r = _m46.InvokeRaw(Ptr, __a);
+            nint __r = _m50.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? OnCancel(nint callback)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = callback;
-            nint __r = _m48.InvokeRaw(Ptr, __a);
+            nint __r = _m52.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? OnPotentialMatch(nint callback)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = callback;
-            nint __r = _m50.InvokeRaw(Ptr, __a);
+            nint __r = _m54.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? OnGeneratePath(nint callback)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = callback;
-            nint __r = _m52.InvokeRaw(Ptr, __a);
+            nint __r = _m56.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? OnComputeScore(nint callback)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = callback;
-            nint __r = _m54.InvokeRaw(Ptr, __a);
+            nint __r = _m58.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? OnApplyBinding(nint callback)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = callback;
-            nint __r = _m56.InvokeRaw(Ptr, __a);
+            nint __r = _m60.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? OnMatchWaitForAnother(float seconds)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&seconds);
-            nint __r = _m58.InvokeRaw(Ptr, __a);
+            nint __r = _m62.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? WithActionEventNotificationsBeingSuppressed(bool value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&value);
-            nint __r = _m60.InvokeRaw(Ptr, __a);
+            nint __r = _m64.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? Start()
         {
-            nint __r = _m62.InvokeRaw(Ptr, null);
+            nint __r = _m66.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public void Cancel()
         {
-            _m64.InvokeRaw(Ptr, null);
+            _m68.InvokeRaw(Ptr, null);
         }
         public void Complete()
         {
-            _m66.InvokeRaw(Ptr, null);
+            _m70.InvokeRaw(Ptr, null);
         }
         public void AddCandidate(global::H3Game.UnityEngine.InputSystem.InputControl? control, float score, float magnitude)
         {
@@ -11971,45 +12174,45 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)control;
             __a[1] = (nint)(&score);
             __a[2] = (nint)(&magnitude);
-            _m68.InvokeRaw(Ptr, __a);
+            _m72.InvokeRaw(Ptr, __a);
         }
         public void RemoveCandidate(global::H3Game.UnityEngine.InputSystem.InputControl? control)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)control;
-            _m70.InvokeRaw(Ptr, __a);
+            _m74.InvokeRaw(Ptr, __a);
         }
         public void Dispose()
         {
-            _m72.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m76.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void Finalize_()
         {
-            _m74.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m78.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation? Reset()
         {
-            nint __r = _m76.InvokeRaw(Ptr, null);
+            nint __r = _m80.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From(__r);
         }
         public void HookOnEvent()
         {
-            _m78.InvokeRaw(Ptr, null);
+            _m82.InvokeRaw(Ptr, null);
         }
         public void UnhookOnEvent()
         {
-            _m80.InvokeRaw(Ptr, null);
+            _m84.InvokeRaw(Ptr, null);
         }
         public void OnEvent(global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr eventPtr, global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&eventPtr);
             __a[1] = (nint)device;
-            _m82.InvokeRaw(Ptr, __a);
+            _m86.InvokeRaw(Ptr, __a);
         }
         public void SortCandidatesByScore()
         {
-            _m84.InvokeRaw(Ptr, null);
+            _m88.InvokeRaw(Ptr, null);
         }
         public static bool HavePathMatch(global::H3Game.UnityEngine.InputSystem.InputControl? control, global::H3Lib.GameArray<string?>? paths, int pathCount)
         {
@@ -12017,42 +12220,42 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)control;
             __a[1] = (nint)paths;
             __a[2] = (nint)(&pathCount);
-            nint __r = _m86.InvokeRaw(0, __a);
+            nint __r = _m90.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void HookOnAfterUpdate()
         {
-            _m88.InvokeRaw(Ptr, null);
+            _m92.InvokeRaw(Ptr, null);
         }
         public void UnhookOnAfterUpdate()
         {
-            _m90.InvokeRaw(Ptr, null);
+            _m94.InvokeRaw(Ptr, null);
         }
         public void OnAfterUpdate()
         {
-            _m92.InvokeRaw(Ptr, null);
+            _m96.InvokeRaw(Ptr, null);
         }
         public void OnComplete()
         {
-            _m94.InvokeRaw(Ptr, null);
+            _m98.InvokeRaw(Ptr, null);
         }
         public void OnCancel()
         {
-            _m96.InvokeRaw(Ptr, null);
+            _m100.InvokeRaw(Ptr, null);
         }
         public void ResetAfterMatchCompleted()
         {
-            _m98.InvokeRaw(Ptr, null);
+            _m102.InvokeRaw(Ptr, null);
         }
         public void ThrowIfRebindInProgress()
         {
-            _m100.InvokeRaw(Ptr, null);
+            _m104.InvokeRaw(Ptr, null);
         }
         public string GeneratePathForControl(global::H3Game.UnityEngine.InputSystem.InputControl? control)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)control;
-            nint __r = _m102.InvokeRaw(Ptr, __a);
+            nint __r = _m106.InvokeRaw(Ptr, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputAction? m_ActionToRebind { get => global::H3Game.UnityEngine.InputSystem.InputAction.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -12107,50 +12310,51 @@ namespace H3Game.UnityEngine.InputSystem
         /// <summary>The game methods of InputActionRebindingExtensions_RebindingOperation, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod WithAction => _m16;
-            public static global::H3Lib.Il2CppMethod WithMatchingEventsBeingSuppressed => _m18;
-            public static global::H3Lib.Il2CppMethod WithCancelingThrough => _m20;
-            public static global::H3Lib.Il2CppMethod WithCancelingThrough_1 => _m22;
-            public static global::H3Lib.Il2CppMethod WithExpectedControlType => _m24;
-            public static global::H3Lib.Il2CppMethod WithExpectedControlType_1 => _m26;
-            public static global::H3Lib.Il2CppMethod WithTargetBinding => _m28;
-            public static global::H3Lib.Il2CppMethod WithBindingGroup => _m30;
-            public static global::H3Lib.Il2CppMethod WithoutGeneralizingPathOfSelectedControl => _m32;
-            public static global::H3Lib.Il2CppMethod WithRebindAddingNewBinding => _m34;
-            public static global::H3Lib.Il2CppMethod WithMagnitudeHavingToBeGreaterThan => _m36;
-            public static global::H3Lib.Il2CppMethod WithoutIgnoringNoisyControls => _m38;
-            public static global::H3Lib.Il2CppMethod WithControlsHavingToMatchPath => _m40;
-            public static global::H3Lib.Il2CppMethod WithControlsExcluding => _m42;
-            public static global::H3Lib.Il2CppMethod WithTimeout => _m44;
-            public static global::H3Lib.Il2CppMethod OnComplete => _m46;
-            public static global::H3Lib.Il2CppMethod OnCancel => _m48;
-            public static global::H3Lib.Il2CppMethod OnPotentialMatch => _m50;
-            public static global::H3Lib.Il2CppMethod OnGeneratePath => _m52;
-            public static global::H3Lib.Il2CppMethod OnComputeScore => _m54;
-            public static global::H3Lib.Il2CppMethod OnApplyBinding => _m56;
-            public static global::H3Lib.Il2CppMethod OnMatchWaitForAnother => _m58;
-            public static global::H3Lib.Il2CppMethod WithActionEventNotificationsBeingSuppressed => _m60;
-            public static global::H3Lib.Il2CppMethod Start => _m62;
-            public static global::H3Lib.Il2CppMethod Cancel => _m64;
-            public static global::H3Lib.Il2CppMethod Complete => _m66;
-            public static global::H3Lib.Il2CppMethod AddCandidate => _m68;
-            public static global::H3Lib.Il2CppMethod RemoveCandidate => _m70;
-            public static global::H3Lib.Il2CppMethod Dispose => _m72;
-            public static global::H3Lib.Il2CppMethod Finalize_ => _m74;
-            public static global::H3Lib.Il2CppMethod Reset => _m76;
-            public static global::H3Lib.Il2CppMethod HookOnEvent => _m78;
-            public static global::H3Lib.Il2CppMethod UnhookOnEvent => _m80;
-            public static global::H3Lib.Il2CppMethod OnEvent => _m82;
-            public static global::H3Lib.Il2CppMethod SortCandidatesByScore => _m84;
-            public static global::H3Lib.Il2CppMethod HavePathMatch => _m86;
-            public static global::H3Lib.Il2CppMethod HookOnAfterUpdate => _m88;
-            public static global::H3Lib.Il2CppMethod UnhookOnAfterUpdate => _m90;
-            public static global::H3Lib.Il2CppMethod OnAfterUpdate => _m92;
-            public static global::H3Lib.Il2CppMethod OnComplete_1 => _m94;
-            public static global::H3Lib.Il2CppMethod OnCancel_1 => _m96;
-            public static global::H3Lib.Il2CppMethod ResetAfterMatchCompleted => _m98;
-            public static global::H3Lib.Il2CppMethod ThrowIfRebindInProgress => _m100;
-            public static global::H3Lib.Il2CppMethod GeneratePathForControl => _m102;
+            public static global::H3Lib.Il2CppMethod WithAction => _m18;
+            public static global::H3Lib.Il2CppMethod WithMatchingEventsBeingSuppressed => _m20;
+            public static global::H3Lib.Il2CppMethod WithCancelingThrough => _m22;
+            public static global::H3Lib.Il2CppMethod WithCancelingThrough_1 => _m24;
+            public static global::H3Lib.Il2CppMethod WithExpectedControlType => _m26;
+            public static global::H3Lib.Il2CppMethod WithExpectedControlType_1 => _m28;
+            public static global::H3Lib.Il2CppMethod WithTargetBinding => _m30;
+            public static global::H3Lib.Il2CppMethod WithBindingMask => _m32;
+            public static global::H3Lib.Il2CppMethod WithBindingGroup => _m34;
+            public static global::H3Lib.Il2CppMethod WithoutGeneralizingPathOfSelectedControl => _m36;
+            public static global::H3Lib.Il2CppMethod WithRebindAddingNewBinding => _m38;
+            public static global::H3Lib.Il2CppMethod WithMagnitudeHavingToBeGreaterThan => _m40;
+            public static global::H3Lib.Il2CppMethod WithoutIgnoringNoisyControls => _m42;
+            public static global::H3Lib.Il2CppMethod WithControlsHavingToMatchPath => _m44;
+            public static global::H3Lib.Il2CppMethod WithControlsExcluding => _m46;
+            public static global::H3Lib.Il2CppMethod WithTimeout => _m48;
+            public static global::H3Lib.Il2CppMethod OnComplete => _m50;
+            public static global::H3Lib.Il2CppMethod OnCancel => _m52;
+            public static global::H3Lib.Il2CppMethod OnPotentialMatch => _m54;
+            public static global::H3Lib.Il2CppMethod OnGeneratePath => _m56;
+            public static global::H3Lib.Il2CppMethod OnComputeScore => _m58;
+            public static global::H3Lib.Il2CppMethod OnApplyBinding => _m60;
+            public static global::H3Lib.Il2CppMethod OnMatchWaitForAnother => _m62;
+            public static global::H3Lib.Il2CppMethod WithActionEventNotificationsBeingSuppressed => _m64;
+            public static global::H3Lib.Il2CppMethod Start => _m66;
+            public static global::H3Lib.Il2CppMethod Cancel => _m68;
+            public static global::H3Lib.Il2CppMethod Complete => _m70;
+            public static global::H3Lib.Il2CppMethod AddCandidate => _m72;
+            public static global::H3Lib.Il2CppMethod RemoveCandidate => _m74;
+            public static global::H3Lib.Il2CppMethod Dispose => _m76;
+            public static global::H3Lib.Il2CppMethod Finalize_ => _m78;
+            public static global::H3Lib.Il2CppMethod Reset => _m80;
+            public static global::H3Lib.Il2CppMethod HookOnEvent => _m82;
+            public static global::H3Lib.Il2CppMethod UnhookOnEvent => _m84;
+            public static global::H3Lib.Il2CppMethod OnEvent => _m86;
+            public static global::H3Lib.Il2CppMethod SortCandidatesByScore => _m88;
+            public static global::H3Lib.Il2CppMethod HavePathMatch => _m90;
+            public static global::H3Lib.Il2CppMethod HookOnAfterUpdate => _m92;
+            public static global::H3Lib.Il2CppMethod UnhookOnAfterUpdate => _m94;
+            public static global::H3Lib.Il2CppMethod OnAfterUpdate => _m96;
+            public static global::H3Lib.Il2CppMethod OnComplete_1 => _m98;
+            public static global::H3Lib.Il2CppMethod OnCancel_1 => _m100;
+            public static global::H3Lib.Il2CppMethod ResetAfterMatchCompleted => _m102;
+            public static global::H3Lib.Il2CppMethod ThrowIfRebindInProgress => _m104;
+            public static global::H3Lib.Il2CppMethod GeneratePathForControl => _m106;
         }
     }
 
@@ -16386,6 +16590,7 @@ namespace H3Game.UnityEngine.InputSystem
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputProcessor?>? processors { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputProcessor?>.From(__processors, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputProcessor.From)); set => __processors = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(176)] public nint __composites;
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputBindingComposite?>? composites { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputBindingComposite?>.From(__composites, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputBindingComposite.From)); set => __composites = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(184)] public global::H3Game.UnityEngine.InputSystem.InputBinding? bindingMask;
         [global::System.Runtime.InteropServices.FieldOffset(280)] public bool m_IsControlOnlyResolve;
         [global::System.Runtime.InteropServices.FieldOffset(288)] public nint __m_Parameters;
         public global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Utilities.NameAndParameters>? m_Parameters { get => global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Utilities.NameAndParameters>.From(__m_Parameters, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.Utilities.NameAndParameters>()); set => __m_Parameters = (nint)value; }
@@ -19962,117 +20167,119 @@ namespace H3Game.UnityEngine.InputSystem
         static global::H3Lib.Il2CppMethod __m156;
         static global::H3Lib.Il2CppMethod _m156 => __m156.IsNull ? (__m156 = M.Class.Method("FlushDisconnectedDevices")) : __m156;
         static global::H3Lib.Il2CppMethod __m158;
-        static global::H3Lib.Il2CppMethod _m158 => __m158.IsNull ? (__m158 = M.Class.Method("TryGetDevice", "System.String")) : __m158;
+        static global::H3Lib.Il2CppMethod _m158 => __m158.IsNull ? (__m158 = M.Class.Method("ResetDevice", "UnityEngine.InputSystem.InputDevice", "System.Boolean", "System.Nullable<System.Boolean>")) : __m158;
         static global::H3Lib.Il2CppMethod __m160;
-        static global::H3Lib.Il2CppMethod _m160 => __m160.IsNull ? (__m160 = M.Class.Method("GetDevice", "System.String")) : __m160;
+        static global::H3Lib.Il2CppMethod _m160 => __m160.IsNull ? (__m160 = M.Class.Method("TryGetDevice", "System.String")) : __m160;
         static global::H3Lib.Il2CppMethod __m162;
-        static global::H3Lib.Il2CppMethod _m162 => __m162.IsNull ? (__m162 = M.Class.Method("TryGetDevice", "System.Type")) : __m162;
+        static global::H3Lib.Il2CppMethod _m162 => __m162.IsNull ? (__m162 = M.Class.Method("GetDevice", "System.String")) : __m162;
         static global::H3Lib.Il2CppMethod __m164;
-        static global::H3Lib.Il2CppMethod _m164 => __m164.IsNull ? (__m164 = M.Class.Method("TryGetDeviceById", "System.Int32")) : __m164;
+        static global::H3Lib.Il2CppMethod _m164 => __m164.IsNull ? (__m164 = M.Class.Method("TryGetDevice", "System.Type")) : __m164;
         static global::H3Lib.Il2CppMethod __m166;
-        static global::H3Lib.Il2CppMethod _m166 => __m166.IsNull ? (__m166 = M.Class.Method("GetUnsupportedDevices", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputDeviceDescription>")) : __m166;
+        static global::H3Lib.Il2CppMethod _m166 => __m166.IsNull ? (__m166 = M.Class.Method("TryGetDeviceById", "System.Int32")) : __m166;
         static global::H3Lib.Il2CppMethod __m168;
-        static global::H3Lib.Il2CppMethod _m168 => __m168.IsNull ? (__m168 = M.Class.Method("EnableOrDisableDevice", "UnityEngine.InputSystem.InputDevice", "System.Boolean", "UnityEngine.InputSystem.InputManager.DeviceDisableScope")) : __m168;
+        static global::H3Lib.Il2CppMethod _m168 => __m168.IsNull ? (__m168 = M.Class.Method("GetUnsupportedDevices", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputDeviceDescription>")) : __m168;
         static global::H3Lib.Il2CppMethod __m170;
-        static global::H3Lib.Il2CppMethod _m170 => __m170.IsNull ? (__m170 = M.Class.Method("QueueEvent", "UnityEngine.InputSystem.LowLevel.InputEventPtr")) : __m170;
+        static global::H3Lib.Il2CppMethod _m170 => __m170.IsNull ? (__m170 = M.Class.Method("EnableOrDisableDevice", "UnityEngine.InputSystem.InputDevice", "System.Boolean", "UnityEngine.InputSystem.InputManager.DeviceDisableScope")) : __m170;
         static global::H3Lib.Il2CppMethod __m172;
-        static global::H3Lib.Il2CppMethod _m172 => __m172.IsNull ? (__m172 = M.Class.Method("Update")) : __m172;
+        static global::H3Lib.Il2CppMethod _m172 => __m172.IsNull ? (__m172 = M.Class.Method("QueueEvent", "UnityEngine.InputSystem.LowLevel.InputEventPtr")) : __m172;
         static global::H3Lib.Il2CppMethod __m174;
-        static global::H3Lib.Il2CppMethod _m174 => __m174.IsNull ? (__m174 = M.Class.Method("Update", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m174;
+        static global::H3Lib.Il2CppMethod _m174 => __m174.IsNull ? (__m174 = M.Class.Method("Update")) : __m174;
         static global::H3Lib.Il2CppMethod __m176;
-        static global::H3Lib.Il2CppMethod _m176 => __m176.IsNull ? (__m176 = M.Class.Method("Initialize", "UnityEngine.InputSystem.LowLevel.IInputRuntime", "UnityEngine.InputSystem.InputSettings")) : __m176;
+        static global::H3Lib.Il2CppMethod _m176 => __m176.IsNull ? (__m176 = M.Class.Method("Update", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m176;
         static global::H3Lib.Il2CppMethod __m178;
-        static global::H3Lib.Il2CppMethod _m178 => __m178.IsNull ? (__m178 = M.Class.Method("Destroy")) : __m178;
+        static global::H3Lib.Il2CppMethod _m178 => __m178.IsNull ? (__m178 = M.Class.Method("Initialize", "UnityEngine.InputSystem.LowLevel.IInputRuntime", "UnityEngine.InputSystem.InputSettings")) : __m178;
         static global::H3Lib.Il2CppMethod __m180;
-        static global::H3Lib.Il2CppMethod _m180 => __m180.IsNull ? (__m180 = M.Class.Method("InitializeActions")) : __m180;
+        static global::H3Lib.Il2CppMethod _m180 => __m180.IsNull ? (__m180 = M.Class.Method("Destroy")) : __m180;
         static global::H3Lib.Il2CppMethod __m182;
-        static global::H3Lib.Il2CppMethod _m182 => __m182.IsNull ? (__m182 = M.Class.Method("InitializeData")) : __m182;
+        static global::H3Lib.Il2CppMethod _m182 => __m182.IsNull ? (__m182 = M.Class.Method("InitializeActions")) : __m182;
         static global::H3Lib.Il2CppMethod __m184;
-        static global::H3Lib.Il2CppMethod _m184 => __m184.IsNull ? (__m184 = M.Class.Method("RegisterCustomTypes", "System.Type[]")) : __m184;
+        static global::H3Lib.Il2CppMethod _m184 => __m184.IsNull ? (__m184 = M.Class.Method("InitializeData")) : __m184;
         static global::H3Lib.Il2CppMethod __m186;
-        static global::H3Lib.Il2CppMethod _m186 => __m186.IsNull ? (__m186 = M.Class.Method("RegisterCustomTypes")) : __m186;
+        static global::H3Lib.Il2CppMethod _m186 => __m186.IsNull ? (__m186 = M.Class.Method("RegisterCustomTypes", "System.Type[]")) : __m186;
         static global::H3Lib.Il2CppMethod __m188;
-        static global::H3Lib.Il2CppMethod _m188 => __m188.IsNull ? (__m188 = M.Class.Method("InstallRuntime", "UnityEngine.InputSystem.LowLevel.IInputRuntime")) : __m188;
+        static global::H3Lib.Il2CppMethod _m188 => __m188.IsNull ? (__m188 = M.Class.Method("RegisterCustomTypes")) : __m188;
         static global::H3Lib.Il2CppMethod __m190;
-        static global::H3Lib.Il2CppMethod _m190 => __m190.IsNull ? (__m190 = M.Class.Method("InstallGlobals")) : __m190;
+        static global::H3Lib.Il2CppMethod _m190 => __m190.IsNull ? (__m190 = M.Class.Method("InstallRuntime", "UnityEngine.InputSystem.LowLevel.IInputRuntime")) : __m190;
         static global::H3Lib.Il2CppMethod __m192;
-        static global::H3Lib.Il2CppMethod _m192 => __m192.IsNull ? (__m192 = M.Class.Method("UninstallGlobals")) : __m192;
+        static global::H3Lib.Il2CppMethod _m192 => __m192.IsNull ? (__m192 = M.Class.Method("InstallGlobals")) : __m192;
         static global::H3Lib.Il2CppMethod __m194;
-        static global::H3Lib.Il2CppMethod _m194 => __m194.IsNull ? (__m194 = M.Class.Method("MakeDeviceNameUnique", "UnityEngine.InputSystem.InputDevice")) : __m194;
+        static global::H3Lib.Il2CppMethod _m194 => __m194.IsNull ? (__m194 = M.Class.Method("UninstallGlobals")) : __m194;
         static global::H3Lib.Il2CppMethod __m196;
-        static global::H3Lib.Il2CppMethod _m196 => __m196.IsNull ? (__m196 = M.Class.Method("ResetControlPathsRecursive", "UnityEngine.InputSystem.InputControl")) : __m196;
+        static global::H3Lib.Il2CppMethod _m196 => __m196.IsNull ? (__m196 = M.Class.Method("MakeDeviceNameUnique", "UnityEngine.InputSystem.InputDevice")) : __m196;
         static global::H3Lib.Il2CppMethod __m198;
-        static global::H3Lib.Il2CppMethod _m198 => __m198.IsNull ? (__m198 = M.Class.Method("AssignUniqueDeviceId", "UnityEngine.InputSystem.InputDevice")) : __m198;
+        static global::H3Lib.Il2CppMethod _m198 => __m198.IsNull ? (__m198 = M.Class.Method("ResetControlPathsRecursive", "UnityEngine.InputSystem.InputControl")) : __m198;
         static global::H3Lib.Il2CppMethod __m200;
-        static global::H3Lib.Il2CppMethod _m200 => __m200.IsNull ? (__m200 = M.Class.Method("ReallocateStateBuffers")) : __m200;
+        static global::H3Lib.Il2CppMethod _m200 => __m200.IsNull ? (__m200 = M.Class.Method("AssignUniqueDeviceId", "UnityEngine.InputSystem.InputDevice")) : __m200;
         static global::H3Lib.Il2CppMethod __m202;
-        static global::H3Lib.Il2CppMethod _m202 => __m202.IsNull ? (__m202 = M.Class.Method("InitializeDefaultState", "UnityEngine.InputSystem.InputDevice")) : __m202;
+        static global::H3Lib.Il2CppMethod _m202 => __m202.IsNull ? (__m202 = M.Class.Method("ReallocateStateBuffers")) : __m202;
         static global::H3Lib.Il2CppMethod __m204;
-        static global::H3Lib.Il2CppMethod _m204 => __m204.IsNull ? (__m204 = M.Class.Method("InitializeDeviceState", "UnityEngine.InputSystem.InputDevice")) : __m204;
+        static global::H3Lib.Il2CppMethod _m204 => __m204.IsNull ? (__m204 = M.Class.Method("InitializeDefaultState", "UnityEngine.InputSystem.InputDevice")) : __m204;
         static global::H3Lib.Il2CppMethod __m206;
-        static global::H3Lib.Il2CppMethod _m206 => __m206.IsNull ? (__m206 = M.Class.Method("OnNativeDeviceDiscovered", "System.Int32", "System.String")) : __m206;
+        static global::H3Lib.Il2CppMethod _m206 => __m206.IsNull ? (__m206 = M.Class.Method("InitializeDeviceState", "UnityEngine.InputSystem.InputDevice")) : __m206;
         static global::H3Lib.Il2CppMethod __m208;
-        static global::H3Lib.Il2CppMethod _m208 => __m208.IsNull ? (__m208 = M.Class.Method("MakeEscapedJsonString", "System.String")) : __m208;
+        static global::H3Lib.Il2CppMethod _m208 => __m208.IsNull ? (__m208 = M.Class.Method("OnNativeDeviceDiscovered", "System.Int32", "System.String")) : __m208;
         static global::H3Lib.Il2CppMethod __m210;
-        static global::H3Lib.Il2CppMethod _m210 => __m210.IsNull ? (__m210 = M.Class.Method("TryMatchDisconnectedDevice", "System.String")) : __m210;
+        static global::H3Lib.Il2CppMethod _m210 => __m210.IsNull ? (__m210 = M.Class.Method("MakeEscapedJsonString", "System.String")) : __m210;
         static global::H3Lib.Il2CppMethod __m212;
-        static global::H3Lib.Il2CppMethod _m212 => __m212.IsNull ? (__m212 = M.Class.Method("InstallBeforeUpdateHookIfNecessary")) : __m212;
+        static global::H3Lib.Il2CppMethod _m212 => __m212.IsNull ? (__m212 = M.Class.Method("TryMatchDisconnectedDevice", "System.String")) : __m212;
         static global::H3Lib.Il2CppMethod __m214;
-        static global::H3Lib.Il2CppMethod _m214 => __m214.IsNull ? (__m214 = M.Class.Method("RestoreDevicesAfterDomainReloadIfNecessary")) : __m214;
+        static global::H3Lib.Il2CppMethod _m214 => __m214.IsNull ? (__m214 = M.Class.Method("InstallBeforeUpdateHookIfNecessary")) : __m214;
         static global::H3Lib.Il2CppMethod __m216;
-        static global::H3Lib.Il2CppMethod _m216 => __m216.IsNull ? (__m216 = M.Class.Method("WarnAboutDevicesFailingToRecreateAfterDomainReload")) : __m216;
+        static global::H3Lib.Il2CppMethod _m216 => __m216.IsNull ? (__m216 = M.Class.Method("RestoreDevicesAfterDomainReloadIfNecessary")) : __m216;
         static global::H3Lib.Il2CppMethod __m218;
-        static global::H3Lib.Il2CppMethod _m218 => __m218.IsNull ? (__m218 = M.Class.Method("OnBeforeUpdate", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m218;
+        static global::H3Lib.Il2CppMethod _m218 => __m218.IsNull ? (__m218 = M.Class.Method("WarnAboutDevicesFailingToRecreateAfterDomainReload")) : __m218;
         static global::H3Lib.Il2CppMethod __m220;
-        static global::H3Lib.Il2CppMethod _m220 => __m220.IsNull ? (__m220 = M.Class.Method("ApplySettings")) : __m220;
+        static global::H3Lib.Il2CppMethod _m220 => __m220.IsNull ? (__m220 = M.Class.Method("OnBeforeUpdate", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m220;
         static global::H3Lib.Il2CppMethod __m222;
-        static global::H3Lib.Il2CppMethod _m222 => __m222.IsNull ? (__m222 = M.Class.Method("ApplyActions")) : __m222;
+        static global::H3Lib.Il2CppMethod _m222 => __m222.IsNull ? (__m222 = M.Class.Method("ApplySettings")) : __m222;
         static global::H3Lib.Il2CppMethod __m224;
-        static global::H3Lib.Il2CppMethod _m224 => __m224.IsNull ? (__m224 = M.Class.Method("AddAvailableDevicesThatAreNowRecognized")) : __m224;
+        static global::H3Lib.Il2CppMethod _m224 => __m224.IsNull ? (__m224 = M.Class.Method("ApplyActions")) : __m224;
         static global::H3Lib.Il2CppMethod __m226;
-        static global::H3Lib.Il2CppMethod _m226 => __m226.IsNull ? (__m226 = M.Class.Method("ShouldRunDeviceInBackground", "UnityEngine.InputSystem.InputDevice")) : __m226;
+        static global::H3Lib.Il2CppMethod _m226 => __m226.IsNull ? (__m226 = M.Class.Method("AddAvailableDevicesThatAreNowRecognized")) : __m226;
         static global::H3Lib.Il2CppMethod __m228;
-        static global::H3Lib.Il2CppMethod _m228 => __m228.IsNull ? (__m228 = M.Class.Method("OnFocusChanged", "System.Boolean")) : __m228;
+        static global::H3Lib.Il2CppMethod _m228 => __m228.IsNull ? (__m228 = M.Class.Method("ShouldRunDeviceInBackground", "UnityEngine.InputSystem.InputDevice")) : __m228;
         static global::H3Lib.Il2CppMethod __m230;
-        static global::H3Lib.Il2CppMethod _m230 => __m230.IsNull ? (__m230 = M.Class.Method("ShouldRunUpdate", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m230;
+        static global::H3Lib.Il2CppMethod _m230 => __m230.IsNull ? (__m230 = M.Class.Method("OnFocusChanged", "System.Boolean")) : __m230;
         static global::H3Lib.Il2CppMethod __m232;
-        static global::H3Lib.Il2CppMethod _m232 => __m232.IsNull ? (__m232 = M.Class.Method("OnUpdate", "UnityEngine.InputSystem.LowLevel.InputUpdateType", "UnityEngine.InputSystem.LowLevel.InputEventBuffer&")) : __m232;
+        static global::H3Lib.Il2CppMethod _m232 => __m232.IsNull ? (__m232 = M.Class.Method("ShouldRunUpdate", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m232;
         static global::H3Lib.Il2CppMethod __m234;
-        static global::H3Lib.Il2CppMethod _m234 => __m234.IsNull ? (__m234 = M.Class.Method("ShouldFlushEventBuffer")) : __m234;
+        static global::H3Lib.Il2CppMethod _m234 => __m234.IsNull ? (__m234 = M.Class.Method("OnUpdate", "UnityEngine.InputSystem.LowLevel.InputUpdateType", "UnityEngine.InputSystem.LowLevel.InputEventBuffer&")) : __m234;
         static global::H3Lib.Il2CppMethod __m236;
-        static global::H3Lib.Il2CppMethod _m236 => __m236.IsNull ? (__m236 = M.Class.Method("ShouldExitEarlyFromEventProcessing", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m236;
+        static global::H3Lib.Il2CppMethod _m236 => __m236.IsNull ? (__m236 = M.Class.Method("ShouldFlushEventBuffer")) : __m236;
         static global::H3Lib.Il2CppMethod __m238;
-        static global::H3Lib.Il2CppMethod _m238 => __m238.IsNull ? (__m238 = M.Class.Method("AreMaximumEventBytesPerUpdateExceeded", "System.UInt32")) : __m238;
+        static global::H3Lib.Il2CppMethod _m238 => __m238.IsNull ? (__m238 = M.Class.Method("ShouldExitEarlyFromEventProcessing", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m238;
         static global::H3Lib.Il2CppMethod __m240;
-        static global::H3Lib.Il2CppMethod _m240 => __m240.IsNull ? (__m240 = M.Class.Method("MakeStringWithEventsProcessedByDevice")) : __m240;
+        static global::H3Lib.Il2CppMethod _m240 => __m240.IsNull ? (__m240 = M.Class.Method("AreMaximumEventBytesPerUpdateExceeded", "System.UInt32")) : __m240;
         static global::H3Lib.Il2CppMethod __m242;
-        static global::H3Lib.Il2CppMethod _m242 => __m242.IsNull ? (__m242 = M.Class.Method("ResetCurrentProcessedEventBytesForDevices")) : __m242;
+        static global::H3Lib.Il2CppMethod _m242 => __m242.IsNull ? (__m242 = M.Class.Method("MakeStringWithEventsProcessedByDevice")) : __m242;
         static global::H3Lib.Il2CppMethod __m244;
-        static global::H3Lib.Il2CppMethod _m244 => __m244.IsNull ? (__m244 = M.Class.Method("CheckAllDevicesOptimizedControlsHaveValidState")) : __m244;
+        static global::H3Lib.Il2CppMethod _m244 => __m244.IsNull ? (__m244 = M.Class.Method("ResetCurrentProcessedEventBytesForDevices")) : __m244;
         static global::H3Lib.Il2CppMethod __m246;
-        static global::H3Lib.Il2CppMethod _m246 => __m246.IsNull ? (__m246 = M.Class.Method("InvokeAfterUpdateCallback", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m246;
+        static global::H3Lib.Il2CppMethod _m246 => __m246.IsNull ? (__m246 = M.Class.Method("CheckAllDevicesOptimizedControlsHaveValidState")) : __m246;
         static global::H3Lib.Il2CppMethod __m248;
-        static global::H3Lib.Il2CppMethod _m248 => __m248.IsNull ? (__m248 = M.Class.Method("DontMakeCurrentlyUpdatingDeviceCurrent")) : __m248;
+        static global::H3Lib.Il2CppMethod _m248 => __m248.IsNull ? (__m248 = M.Class.Method("InvokeAfterUpdateCallback", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m248;
         static global::H3Lib.Il2CppMethod __m250;
-        static global::H3Lib.Il2CppMethod _m250 => __m250.IsNull ? (__m250 = M.Class.Method("FlipBuffersForDeviceIfNecessary", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m250;
+        static global::H3Lib.Il2CppMethod _m250 => __m250.IsNull ? (__m250 = M.Class.Method("DontMakeCurrentlyUpdatingDeviceCurrent")) : __m250;
         static global::H3Lib.Il2CppMethod __m252;
-        static global::H3Lib.Il2CppMethod _m252 => __m252.IsNull ? (__m252 = M.Class.Method("AddStateChangeMonitor", "UnityEngine.InputSystem.InputControl", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor", "System.Int64", "System.UInt32")) : __m252;
+        static global::H3Lib.Il2CppMethod _m252 => __m252.IsNull ? (__m252 = M.Class.Method("FlipBuffersForDeviceIfNecessary", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m252;
         static global::H3Lib.Il2CppMethod __m254;
-        static global::H3Lib.Il2CppMethod _m254 => __m254.IsNull ? (__m254 = M.Class.Method("RemoveStateChangeMonitors", "UnityEngine.InputSystem.InputDevice")) : __m254;
+        static global::H3Lib.Il2CppMethod _m254 => __m254.IsNull ? (__m254 = M.Class.Method("AddStateChangeMonitor", "UnityEngine.InputSystem.InputControl", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor", "System.Int64", "System.UInt32")) : __m254;
         static global::H3Lib.Il2CppMethod __m256;
-        static global::H3Lib.Il2CppMethod _m256 => __m256.IsNull ? (__m256 = M.Class.Method("RemoveStateChangeMonitor", "UnityEngine.InputSystem.InputControl", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor", "System.Int64")) : __m256;
+        static global::H3Lib.Il2CppMethod _m256 => __m256.IsNull ? (__m256 = M.Class.Method("RemoveStateChangeMonitors", "UnityEngine.InputSystem.InputDevice")) : __m256;
         static global::H3Lib.Il2CppMethod __m258;
-        static global::H3Lib.Il2CppMethod _m258 => __m258.IsNull ? (__m258 = M.Class.Method("AddStateChangeMonitorTimeout", "UnityEngine.InputSystem.InputControl", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor", "System.Double", "System.Int64", "System.Int32")) : __m258;
+        static global::H3Lib.Il2CppMethod _m258 => __m258.IsNull ? (__m258 = M.Class.Method("RemoveStateChangeMonitor", "UnityEngine.InputSystem.InputControl", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor", "System.Int64")) : __m258;
         static global::H3Lib.Il2CppMethod __m260;
-        static global::H3Lib.Il2CppMethod _m260 => __m260.IsNull ? (__m260 = M.Class.Method("RemoveStateChangeMonitorTimeout", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor", "System.Int64", "System.Int32")) : __m260;
+        static global::H3Lib.Il2CppMethod _m260 => __m260.IsNull ? (__m260 = M.Class.Method("AddStateChangeMonitorTimeout", "UnityEngine.InputSystem.InputControl", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor", "System.Double", "System.Int64", "System.Int32")) : __m260;
         static global::H3Lib.Il2CppMethod __m262;
-        static global::H3Lib.Il2CppMethod _m262 => __m262.IsNull ? (__m262 = M.Class.Method("SortStateChangeMonitorsIfNecessary", "System.Int32")) : __m262;
+        static global::H3Lib.Il2CppMethod _m262 => __m262.IsNull ? (__m262 = M.Class.Method("RemoveStateChangeMonitorTimeout", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor", "System.Int64", "System.Int32")) : __m262;
         static global::H3Lib.Il2CppMethod __m264;
-        static global::H3Lib.Il2CppMethod _m264 => __m264.IsNull ? (__m264 = M.Class.Method("SignalStateChangeMonitor", "UnityEngine.InputSystem.InputControl", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor")) : __m264;
+        static global::H3Lib.Il2CppMethod _m264 => __m264.IsNull ? (__m264 = M.Class.Method("SortStateChangeMonitorsIfNecessary", "System.Int32")) : __m264;
         static global::H3Lib.Il2CppMethod __m266;
-        static global::H3Lib.Il2CppMethod _m266 => __m266.IsNull ? (__m266 = M.Class.Method("FireStateChangeNotifications")) : __m266;
+        static global::H3Lib.Il2CppMethod _m266 => __m266.IsNull ? (__m266 = M.Class.Method("SignalStateChangeMonitor", "UnityEngine.InputSystem.InputControl", "UnityEngine.InputSystem.LowLevel.IInputStateChangeMonitor")) : __m266;
         static global::H3Lib.Il2CppMethod __m268;
-        static global::H3Lib.Il2CppMethod _m268 => __m268.IsNull ? (__m268 = M.Class.Method("ProcessStateChangeMonitorTimeouts")) : __m268;
+        static global::H3Lib.Il2CppMethod _m268 => __m268.IsNull ? (__m268 = M.Class.Method("FireStateChangeNotifications")) : __m268;
+        static global::H3Lib.Il2CppMethod __m270;
+        static global::H3Lib.Il2CppMethod _m270 => __m270.IsNull ? (__m270 = M.Class.Method("ProcessStateChangeMonitorTimeouts")) : __m270;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("k_InputUpdateProfilerMarker")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -20728,39 +20935,47 @@ namespace H3Game.UnityEngine.InputSystem
         {
             _m156.InvokeRaw(Ptr, null);
         }
-        public global::H3Game.UnityEngine.InputSystem.InputDevice? TryGetDevice(string nameOrLayout)
+        public void ResetDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device, bool alsoResetDontResetControls, bool? issueResetCommand)
         {
-            nint* __a = stackalloc nint[1];
-            __a[0] = nameOrLayout == null ? 0 : global::H3Lib.Il2Cpp.String(nameOrLayout);
-            nint __r = _m158.InvokeRaw(Ptr, __a);
-            return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)device;
+            __a[1] = (nint)(&alsoResetDontResetControls);
+            __a[2] = (nint)(&issueResetCommand);
+            _m158.InvokeRaw(Ptr, __a);
         }
-        public global::H3Game.UnityEngine.InputSystem.InputDevice? GetDevice(string nameOrLayout)
+        public global::H3Game.UnityEngine.InputSystem.InputDevice? TryGetDevice(string nameOrLayout)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = nameOrLayout == null ? 0 : global::H3Lib.Il2Cpp.String(nameOrLayout);
             nint __r = _m160.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
         }
+        public global::H3Game.UnityEngine.InputSystem.InputDevice? GetDevice(string nameOrLayout)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = nameOrLayout == null ? 0 : global::H3Lib.Il2Cpp.String(nameOrLayout);
+            nint __r = _m162.InvokeRaw(Ptr, __a);
+            return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
+        }
         public global::H3Game.UnityEngine.InputSystem.InputDevice? TryGetDevice(nint layoutType)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = layoutType;
-            nint __r = _m162.InvokeRaw(Ptr, __a);
+            nint __r = _m164.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputDevice? TryGetDeviceById(int id)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&id);
-            nint __r = _m164.InvokeRaw(Ptr, __a);
+            nint __r = _m166.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
         }
         public int GetUnsupportedDevices(global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceDescription>? descriptions)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)descriptions;
-            nint __r = _m166.InvokeRaw(Ptr, __a);
+            nint __r = _m168.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void EnableOrDisableDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device, bool enable, global::H3Game.UnityEngine.InputSystem.InputManager_DeviceDisableScope scope)
@@ -20769,171 +20984,171 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)device;
             __a[1] = (nint)(&enable);
             __a[2] = (nint)(&scope);
-            _m168.InvokeRaw(Ptr, __a);
+            _m170.InvokeRaw(Ptr, __a);
         }
         public void QueueEvent(global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr ptr)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&ptr);
-            _m170.InvokeRaw(Ptr, __a);
+            _m172.InvokeRaw(Ptr, __a);
         }
         public void Update()
         {
-            _m172.InvokeRaw(Ptr, null);
+            _m174.InvokeRaw(Ptr, null);
         }
         public void Update(global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType updateType)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&updateType);
-            _m174.InvokeRaw(Ptr, __a);
+            _m176.InvokeRaw(Ptr, __a);
         }
         public void Initialize(nint runtime, global::H3Game.UnityEngine.InputSystem.InputSettings? settings)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = runtime;
             __a[1] = (nint)settings;
-            _m176.InvokeRaw(Ptr, __a);
+            _m178.InvokeRaw(Ptr, __a);
         }
         public void Destroy()
         {
-            _m178.InvokeRaw(Ptr, null);
+            _m180.InvokeRaw(Ptr, null);
         }
         public void InitializeActions()
         {
-            _m180.InvokeRaw(Ptr, null);
+            _m182.InvokeRaw(Ptr, null);
         }
         public void InitializeData()
         {
-            _m182.InvokeRaw(Ptr, null);
+            _m184.InvokeRaw(Ptr, null);
         }
         public static void RegisterCustomTypes(nint types)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = types;
-            _m184.InvokeRaw(0, __a);
+            _m186.InvokeRaw(0, __a);
         }
         public bool RegisterCustomTypes()
         {
-            nint __r = _m186.InvokeRaw(Ptr, null);
+            nint __r = _m188.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void InstallRuntime(nint runtime)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = runtime;
-            _m188.InvokeRaw(Ptr, __a);
+            _m190.InvokeRaw(Ptr, __a);
         }
         public void InstallGlobals()
         {
-            _m190.InvokeRaw(Ptr, null);
+            _m192.InvokeRaw(Ptr, null);
         }
         public void UninstallGlobals()
         {
-            _m192.InvokeRaw(Ptr, null);
+            _m194.InvokeRaw(Ptr, null);
         }
         public void MakeDeviceNameUnique(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            _m194.InvokeRaw(Ptr, __a);
+            _m196.InvokeRaw(Ptr, __a);
         }
         public static void ResetControlPathsRecursive(global::H3Game.UnityEngine.InputSystem.InputControl? control)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)control;
-            _m196.InvokeRaw(0, __a);
+            _m198.InvokeRaw(0, __a);
         }
         public void AssignUniqueDeviceId(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            _m198.InvokeRaw(Ptr, __a);
+            _m200.InvokeRaw(Ptr, __a);
         }
         public void ReallocateStateBuffers()
         {
-            _m200.InvokeRaw(Ptr, null);
+            _m202.InvokeRaw(Ptr, null);
         }
         public void InitializeDefaultState(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            _m202.InvokeRaw(Ptr, __a);
+            _m204.InvokeRaw(Ptr, __a);
         }
         public void InitializeDeviceState(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            _m204.InvokeRaw(Ptr, __a);
+            _m206.InvokeRaw(Ptr, __a);
         }
         public void OnNativeDeviceDiscovered(int deviceId, string deviceDescriptor)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&deviceId);
             __a[1] = deviceDescriptor == null ? 0 : global::H3Lib.Il2Cpp.String(deviceDescriptor);
-            _m206.InvokeRaw(Ptr, __a);
+            _m208.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.UnityEngine.InputSystem.Utilities.JsonParser_JsonString MakeEscapedJsonString(string theString)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = theString == null ? 0 : global::H3Lib.Il2Cpp.String(theString);
-            nint __r = _m208.InvokeRaw(Ptr, __a);
+            nint __r = _m210.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.Utilities.JsonParser_JsonString*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.InputDevice? TryMatchDisconnectedDevice(string deviceDescriptor)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = deviceDescriptor == null ? 0 : global::H3Lib.Il2Cpp.String(deviceDescriptor);
-            nint __r = _m210.InvokeRaw(Ptr, __a);
+            nint __r = _m212.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
         }
         public void InstallBeforeUpdateHookIfNecessary()
         {
-            _m212.InvokeRaw(Ptr, null);
+            _m214.InvokeRaw(Ptr, null);
         }
         public void RestoreDevicesAfterDomainReloadIfNecessary()
         {
-            _m214.InvokeRaw(Ptr, null);
+            _m216.InvokeRaw(Ptr, null);
         }
         public void WarnAboutDevicesFailingToRecreateAfterDomainReload()
         {
-            _m216.InvokeRaw(Ptr, null);
+            _m218.InvokeRaw(Ptr, null);
         }
         public void OnBeforeUpdate(global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType updateType)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&updateType);
-            _m218.InvokeRaw(Ptr, __a);
+            _m220.InvokeRaw(Ptr, __a);
         }
         public void ApplySettings()
         {
-            _m220.InvokeRaw(Ptr, null);
+            _m222.InvokeRaw(Ptr, null);
         }
         public void ApplyActions()
         {
-            _m222.InvokeRaw(Ptr, null);
+            _m224.InvokeRaw(Ptr, null);
         }
         public void AddAvailableDevicesThatAreNowRecognized()
         {
-            _m224.InvokeRaw(Ptr, null);
+            _m226.InvokeRaw(Ptr, null);
         }
         public bool ShouldRunDeviceInBackground(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            nint __r = _m226.InvokeRaw(Ptr, __a);
+            nint __r = _m228.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void OnFocusChanged(bool focus)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&focus);
-            _m228.InvokeRaw(Ptr, __a);
+            _m230.InvokeRaw(Ptr, __a);
         }
         public bool ShouldRunUpdate(global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType updateType)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&updateType);
-            nint __r = _m230.InvokeRaw(Ptr, __a);
+            nint __r = _m232.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void OnUpdate(global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType updateType, ref global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventBuffer eventBuffer)
@@ -20943,57 +21158,57 @@ namespace H3Game.UnityEngine.InputSystem
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&updateType);
                 __a[1] = (nint)__p1;
-                _m232.InvokeRaw(Ptr, __a);
+                _m234.InvokeRaw(Ptr, __a);
             }
         }
         public bool ShouldFlushEventBuffer()
         {
-            nint __r = _m234.InvokeRaw(Ptr, null);
+            nint __r = _m236.InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool ShouldExitEarlyFromEventProcessing(global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType updateType)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&updateType);
-            nint __r = _m236.InvokeRaw(Ptr, __a);
+            nint __r = _m238.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool AreMaximumEventBytesPerUpdateExceeded(uint totalEventBytesProcessed)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&totalEventBytesProcessed);
-            nint __r = _m238.InvokeRaw(Ptr, __a);
+            nint __r = _m240.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public string MakeStringWithEventsProcessedByDevice()
         {
-            nint __r = _m240.InvokeRaw(Ptr, null);
+            nint __r = _m242.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public void ResetCurrentProcessedEventBytesForDevices()
         {
-            _m242.InvokeRaw(Ptr, null);
+            _m244.InvokeRaw(Ptr, null);
         }
         public void CheckAllDevicesOptimizedControlsHaveValidState()
         {
-            _m244.InvokeRaw(Ptr, null);
+            _m246.InvokeRaw(Ptr, null);
         }
         public void InvokeAfterUpdateCallback(global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType updateType)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&updateType);
-            _m246.InvokeRaw(Ptr, __a);
+            _m248.InvokeRaw(Ptr, __a);
         }
         public void DontMakeCurrentlyUpdatingDeviceCurrent()
         {
-            _m248.InvokeRaw(Ptr, null);
+            _m250.InvokeRaw(Ptr, null);
         }
         public bool FlipBuffersForDeviceIfNecessary(global::H3Game.UnityEngine.InputSystem.InputDevice? device, global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType updateType)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = (nint)(&updateType);
-            nint __r = _m250.InvokeRaw(Ptr, __a);
+            nint __r = _m252.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public void AddStateChangeMonitor(global::H3Game.UnityEngine.InputSystem.InputControl? control, nint monitor, long monitorIndex, uint groupIndex)
@@ -21003,13 +21218,13 @@ namespace H3Game.UnityEngine.InputSystem
             __a[1] = monitor;
             __a[2] = (nint)(&monitorIndex);
             __a[3] = (nint)(&groupIndex);
-            _m252.InvokeRaw(Ptr, __a);
+            _m254.InvokeRaw(Ptr, __a);
         }
         public void RemoveStateChangeMonitors(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            _m254.InvokeRaw(Ptr, __a);
+            _m256.InvokeRaw(Ptr, __a);
         }
         public void RemoveStateChangeMonitor(global::H3Game.UnityEngine.InputSystem.InputControl? control, nint monitor, long monitorIndex)
         {
@@ -21017,7 +21232,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)control;
             __a[1] = monitor;
             __a[2] = (nint)(&monitorIndex);
-            _m256.InvokeRaw(Ptr, __a);
+            _m258.InvokeRaw(Ptr, __a);
         }
         public void AddStateChangeMonitorTimeout(global::H3Game.UnityEngine.InputSystem.InputControl? control, nint monitor, double time, long monitorIndex, int timerIndex)
         {
@@ -21027,7 +21242,7 @@ namespace H3Game.UnityEngine.InputSystem
             __a[2] = (nint)(&time);
             __a[3] = (nint)(&monitorIndex);
             __a[4] = (nint)(&timerIndex);
-            _m258.InvokeRaw(Ptr, __a);
+            _m260.InvokeRaw(Ptr, __a);
         }
         public void RemoveStateChangeMonitorTimeout(nint monitor, long monitorIndex, int timerIndex)
         {
@@ -21035,28 +21250,28 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = monitor;
             __a[1] = (nint)(&monitorIndex);
             __a[2] = (nint)(&timerIndex);
-            _m260.InvokeRaw(Ptr, __a);
+            _m262.InvokeRaw(Ptr, __a);
         }
         public void SortStateChangeMonitorsIfNecessary(int deviceIndex)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&deviceIndex);
-            _m262.InvokeRaw(Ptr, __a);
+            _m264.InvokeRaw(Ptr, __a);
         }
         public void SignalStateChangeMonitor(global::H3Game.UnityEngine.InputSystem.InputControl? control, nint monitor)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)control;
             __a[1] = monitor;
-            _m264.InvokeRaw(Ptr, __a);
+            _m266.InvokeRaw(Ptr, __a);
         }
         public void FireStateChangeNotifications()
         {
-            _m266.InvokeRaw(Ptr, null);
+            _m268.InvokeRaw(Ptr, null);
         }
         public void ProcessStateChangeMonitorTimeouts()
         {
-            _m268.InvokeRaw(Ptr, null);
+            _m270.InvokeRaw(Ptr, null);
         }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_InputUpdateProfilerMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_InputTryFindMatchingControllerMarker { get => _f1.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f1.SetStatic(value); }
@@ -21185,62 +21400,63 @@ namespace H3Game.UnityEngine.InputSystem
             public static global::H3Lib.Il2CppMethod AddDevice_6 => _m152;
             public static global::H3Lib.Il2CppMethod RemoveDevice => _m154;
             public static global::H3Lib.Il2CppMethod FlushDisconnectedDevices => _m156;
-            public static global::H3Lib.Il2CppMethod TryGetDevice => _m158;
-            public static global::H3Lib.Il2CppMethod GetDevice => _m160;
-            public static global::H3Lib.Il2CppMethod TryGetDevice_1 => _m162;
-            public static global::H3Lib.Il2CppMethod TryGetDeviceById => _m164;
-            public static global::H3Lib.Il2CppMethod GetUnsupportedDevices => _m166;
-            public static global::H3Lib.Il2CppMethod EnableOrDisableDevice => _m168;
-            public static global::H3Lib.Il2CppMethod QueueEvent => _m170;
-            public static global::H3Lib.Il2CppMethod Update => _m172;
-            public static global::H3Lib.Il2CppMethod Update_1 => _m174;
-            public static global::H3Lib.Il2CppMethod Initialize => _m176;
-            public static global::H3Lib.Il2CppMethod Destroy => _m178;
-            public static global::H3Lib.Il2CppMethod InitializeActions => _m180;
-            public static global::H3Lib.Il2CppMethod InitializeData => _m182;
-            public static global::H3Lib.Il2CppMethod RegisterCustomTypes => _m184;
-            public static global::H3Lib.Il2CppMethod RegisterCustomTypes_1 => _m186;
-            public static global::H3Lib.Il2CppMethod InstallRuntime => _m188;
-            public static global::H3Lib.Il2CppMethod InstallGlobals => _m190;
-            public static global::H3Lib.Il2CppMethod UninstallGlobals => _m192;
-            public static global::H3Lib.Il2CppMethod MakeDeviceNameUnique => _m194;
-            public static global::H3Lib.Il2CppMethod ResetControlPathsRecursive => _m196;
-            public static global::H3Lib.Il2CppMethod AssignUniqueDeviceId => _m198;
-            public static global::H3Lib.Il2CppMethod ReallocateStateBuffers => _m200;
-            public static global::H3Lib.Il2CppMethod InitializeDefaultState => _m202;
-            public static global::H3Lib.Il2CppMethod InitializeDeviceState => _m204;
-            public static global::H3Lib.Il2CppMethod OnNativeDeviceDiscovered => _m206;
-            public static global::H3Lib.Il2CppMethod MakeEscapedJsonString => _m208;
-            public static global::H3Lib.Il2CppMethod TryMatchDisconnectedDevice => _m210;
-            public static global::H3Lib.Il2CppMethod InstallBeforeUpdateHookIfNecessary => _m212;
-            public static global::H3Lib.Il2CppMethod RestoreDevicesAfterDomainReloadIfNecessary => _m214;
-            public static global::H3Lib.Il2CppMethod WarnAboutDevicesFailingToRecreateAfterDomainReload => _m216;
-            public static global::H3Lib.Il2CppMethod OnBeforeUpdate => _m218;
-            public static global::H3Lib.Il2CppMethod ApplySettings => _m220;
-            public static global::H3Lib.Il2CppMethod ApplyActions => _m222;
-            public static global::H3Lib.Il2CppMethod AddAvailableDevicesThatAreNowRecognized => _m224;
-            public static global::H3Lib.Il2CppMethod ShouldRunDeviceInBackground => _m226;
-            public static global::H3Lib.Il2CppMethod OnFocusChanged => _m228;
-            public static global::H3Lib.Il2CppMethod ShouldRunUpdate => _m230;
-            public static global::H3Lib.Il2CppMethod OnUpdate => _m232;
-            public static global::H3Lib.Il2CppMethod ShouldFlushEventBuffer => _m234;
-            public static global::H3Lib.Il2CppMethod ShouldExitEarlyFromEventProcessing => _m236;
-            public static global::H3Lib.Il2CppMethod AreMaximumEventBytesPerUpdateExceeded => _m238;
-            public static global::H3Lib.Il2CppMethod MakeStringWithEventsProcessedByDevice => _m240;
-            public static global::H3Lib.Il2CppMethod ResetCurrentProcessedEventBytesForDevices => _m242;
-            public static global::H3Lib.Il2CppMethod CheckAllDevicesOptimizedControlsHaveValidState => _m244;
-            public static global::H3Lib.Il2CppMethod InvokeAfterUpdateCallback => _m246;
-            public static global::H3Lib.Il2CppMethod DontMakeCurrentlyUpdatingDeviceCurrent => _m248;
-            public static global::H3Lib.Il2CppMethod FlipBuffersForDeviceIfNecessary => _m250;
-            public static global::H3Lib.Il2CppMethod AddStateChangeMonitor => _m252;
-            public static global::H3Lib.Il2CppMethod RemoveStateChangeMonitors => _m254;
-            public static global::H3Lib.Il2CppMethod RemoveStateChangeMonitor => _m256;
-            public static global::H3Lib.Il2CppMethod AddStateChangeMonitorTimeout => _m258;
-            public static global::H3Lib.Il2CppMethod RemoveStateChangeMonitorTimeout => _m260;
-            public static global::H3Lib.Il2CppMethod SortStateChangeMonitorsIfNecessary => _m262;
-            public static global::H3Lib.Il2CppMethod SignalStateChangeMonitor => _m264;
-            public static global::H3Lib.Il2CppMethod FireStateChangeNotifications => _m266;
-            public static global::H3Lib.Il2CppMethod ProcessStateChangeMonitorTimeouts => _m268;
+            public static global::H3Lib.Il2CppMethod ResetDevice => _m158;
+            public static global::H3Lib.Il2CppMethod TryGetDevice => _m160;
+            public static global::H3Lib.Il2CppMethod GetDevice => _m162;
+            public static global::H3Lib.Il2CppMethod TryGetDevice_1 => _m164;
+            public static global::H3Lib.Il2CppMethod TryGetDeviceById => _m166;
+            public static global::H3Lib.Il2CppMethod GetUnsupportedDevices => _m168;
+            public static global::H3Lib.Il2CppMethod EnableOrDisableDevice => _m170;
+            public static global::H3Lib.Il2CppMethod QueueEvent => _m172;
+            public static global::H3Lib.Il2CppMethod Update => _m174;
+            public static global::H3Lib.Il2CppMethod Update_1 => _m176;
+            public static global::H3Lib.Il2CppMethod Initialize => _m178;
+            public static global::H3Lib.Il2CppMethod Destroy => _m180;
+            public static global::H3Lib.Il2CppMethod InitializeActions => _m182;
+            public static global::H3Lib.Il2CppMethod InitializeData => _m184;
+            public static global::H3Lib.Il2CppMethod RegisterCustomTypes => _m186;
+            public static global::H3Lib.Il2CppMethod RegisterCustomTypes_1 => _m188;
+            public static global::H3Lib.Il2CppMethod InstallRuntime => _m190;
+            public static global::H3Lib.Il2CppMethod InstallGlobals => _m192;
+            public static global::H3Lib.Il2CppMethod UninstallGlobals => _m194;
+            public static global::H3Lib.Il2CppMethod MakeDeviceNameUnique => _m196;
+            public static global::H3Lib.Il2CppMethod ResetControlPathsRecursive => _m198;
+            public static global::H3Lib.Il2CppMethod AssignUniqueDeviceId => _m200;
+            public static global::H3Lib.Il2CppMethod ReallocateStateBuffers => _m202;
+            public static global::H3Lib.Il2CppMethod InitializeDefaultState => _m204;
+            public static global::H3Lib.Il2CppMethod InitializeDeviceState => _m206;
+            public static global::H3Lib.Il2CppMethod OnNativeDeviceDiscovered => _m208;
+            public static global::H3Lib.Il2CppMethod MakeEscapedJsonString => _m210;
+            public static global::H3Lib.Il2CppMethod TryMatchDisconnectedDevice => _m212;
+            public static global::H3Lib.Il2CppMethod InstallBeforeUpdateHookIfNecessary => _m214;
+            public static global::H3Lib.Il2CppMethod RestoreDevicesAfterDomainReloadIfNecessary => _m216;
+            public static global::H3Lib.Il2CppMethod WarnAboutDevicesFailingToRecreateAfterDomainReload => _m218;
+            public static global::H3Lib.Il2CppMethod OnBeforeUpdate => _m220;
+            public static global::H3Lib.Il2CppMethod ApplySettings => _m222;
+            public static global::H3Lib.Il2CppMethod ApplyActions => _m224;
+            public static global::H3Lib.Il2CppMethod AddAvailableDevicesThatAreNowRecognized => _m226;
+            public static global::H3Lib.Il2CppMethod ShouldRunDeviceInBackground => _m228;
+            public static global::H3Lib.Il2CppMethod OnFocusChanged => _m230;
+            public static global::H3Lib.Il2CppMethod ShouldRunUpdate => _m232;
+            public static global::H3Lib.Il2CppMethod OnUpdate => _m234;
+            public static global::H3Lib.Il2CppMethod ShouldFlushEventBuffer => _m236;
+            public static global::H3Lib.Il2CppMethod ShouldExitEarlyFromEventProcessing => _m238;
+            public static global::H3Lib.Il2CppMethod AreMaximumEventBytesPerUpdateExceeded => _m240;
+            public static global::H3Lib.Il2CppMethod MakeStringWithEventsProcessedByDevice => _m242;
+            public static global::H3Lib.Il2CppMethod ResetCurrentProcessedEventBytesForDevices => _m244;
+            public static global::H3Lib.Il2CppMethod CheckAllDevicesOptimizedControlsHaveValidState => _m246;
+            public static global::H3Lib.Il2CppMethod InvokeAfterUpdateCallback => _m248;
+            public static global::H3Lib.Il2CppMethod DontMakeCurrentlyUpdatingDeviceCurrent => _m250;
+            public static global::H3Lib.Il2CppMethod FlipBuffersForDeviceIfNecessary => _m252;
+            public static global::H3Lib.Il2CppMethod AddStateChangeMonitor => _m254;
+            public static global::H3Lib.Il2CppMethod RemoveStateChangeMonitors => _m256;
+            public static global::H3Lib.Il2CppMethod RemoveStateChangeMonitor => _m258;
+            public static global::H3Lib.Il2CppMethod AddStateChangeMonitorTimeout => _m260;
+            public static global::H3Lib.Il2CppMethod RemoveStateChangeMonitorTimeout => _m262;
+            public static global::H3Lib.Il2CppMethod SortStateChangeMonitorsIfNecessary => _m264;
+            public static global::H3Lib.Il2CppMethod SignalStateChangeMonitor => _m266;
+            public static global::H3Lib.Il2CppMethod FireStateChangeNotifications => _m268;
+            public static global::H3Lib.Il2CppMethod ProcessStateChangeMonitorTimeouts => _m270;
         }
     }
 
@@ -21874,18 +22090,29 @@ namespace H3Game.UnityEngine.InputSystem
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.InputSystem", "InputRemoting").Nested("NewLayoutMsg"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Process", "UnityEngine.InputSystem.InputRemoting", "UnityEngine.InputSystem.InputRemoting.Message")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Create", "UnityEngine.InputSystem.InputRemoting", "System.String")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Process", "UnityEngine.InputSystem.InputRemoting", "UnityEngine.InputSystem.InputRemoting.Message")) : __m2;
+        public static global::H3Game.UnityEngine.InputSystem.InputRemoting_Message? Create(global::H3Game.UnityEngine.InputSystem.InputRemoting? sender, string layoutName)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)sender;
+            __a[1] = layoutName == null ? 0 : global::H3Lib.Il2Cpp.String(layoutName);
+            nint __r = _m0.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputRemoting_Message*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public static void Process(global::H3Game.UnityEngine.InputSystem.InputRemoting? receiver, global::H3Game.UnityEngine.InputSystem.InputRemoting_Message msg)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)receiver;
             __a[1] = (nint)(&msg);
-            _m0.InvokeRaw(0, __a);
+            _m2.InvokeRaw(0, __a);
         }
         /// <summary>The game methods of InputRemoting_NewLayoutMsg, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod Process => _m0;
+            public static global::H3Lib.Il2CppMethod Create => _m0;
+            public static global::H3Lib.Il2CppMethod Process => _m2;
         }
     }
 
@@ -22604,151 +22831,157 @@ namespace H3Game.UnityEngine.InputSystem
         static global::H3Lib.Il2CppMethod __m34;
         static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("remove_onLayoutChange", "System.Action<System.String,UnityEngine.InputSystem.InputControlLayoutChange>")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("RegisterLayoutOverride", "System.String", "System.String")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("RegisterLayout", "System.Type", "System.String", "System.Nullable<UnityEngine.InputSystem.Layouts.InputDeviceMatcher>")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("RegisterLayoutMatcher", "System.String", "UnityEngine.InputSystem.Layouts.InputDeviceMatcher")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("RegisterLayout", "System.String", "System.String", "System.Nullable<UnityEngine.InputSystem.Layouts.InputDeviceMatcher>")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("RemoveLayout", "System.String")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("RegisterLayoutOverride", "System.String", "System.String")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("TryFindMatchingLayout", "UnityEngine.InputSystem.Layouts.InputDeviceDescription")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("RegisterLayoutMatcher", "System.String", "UnityEngine.InputSystem.Layouts.InputDeviceMatcher")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("ListLayouts")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("RegisterLayoutBuilder", "System.Func<UnityEngine.InputSystem.Layouts.InputControlLayout>", "System.String", "System.String", "System.Nullable<UnityEngine.InputSystem.Layouts.InputDeviceMatcher>")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("ListLayoutsBasedOn", "System.String")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("RemoveLayout", "System.String")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("LoadLayout", "System.String")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("TryFindMatchingLayout", "UnityEngine.InputSystem.Layouts.InputDeviceDescription")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("GetNameOfBaseLayout", "System.String")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("ListLayouts")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("IsFirstLayoutBasedOnSecond", "System.String", "System.String")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("ListLayoutsBasedOn", "System.String")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("RegisterProcessor", "System.Type", "System.String")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("LoadLayout", "System.String")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("TryGetProcessor", "System.String")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("GetNameOfBaseLayout", "System.String")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("ListProcessors")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("IsFirstLayoutBasedOnSecond", "System.String", "System.String")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("add_onDeviceChange", "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.InputDeviceChange>")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("RegisterProcessor", "System.Type", "System.String")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("remove_onDeviceChange", "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.InputDeviceChange>")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("TryGetProcessor", "System.String")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("add_onDeviceCommand", "UnityEngine.InputSystem.LowLevel.InputDeviceCommandDelegate")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("ListProcessors")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("remove_onDeviceCommand", "UnityEngine.InputSystem.LowLevel.InputDeviceCommandDelegate")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("add_onDeviceChange", "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.InputDeviceChange>")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("add_onFindLayoutForDevice", "UnityEngine.InputSystem.Layouts.InputDeviceFindControlLayoutDelegate")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("remove_onDeviceChange", "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.InputDeviceChange>")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("remove_onFindLayoutForDevice", "UnityEngine.InputSystem.Layouts.InputDeviceFindControlLayoutDelegate")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("add_onDeviceCommand", "UnityEngine.InputSystem.LowLevel.InputDeviceCommandDelegate")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("AddDevice", "System.String", "System.String", "System.String")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("remove_onDeviceCommand", "UnityEngine.InputSystem.LowLevel.InputDeviceCommandDelegate")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("AddDevice", "UnityEngine.InputSystem.Layouts.InputDeviceDescription")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("add_onFindLayoutForDevice", "UnityEngine.InputSystem.Layouts.InputDeviceFindControlLayoutDelegate")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("AddDevice", "UnityEngine.InputSystem.InputDevice")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("remove_onFindLayoutForDevice", "UnityEngine.InputSystem.Layouts.InputDeviceFindControlLayoutDelegate")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("RemoveDevice", "UnityEngine.InputSystem.InputDevice")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("AddDevice", "System.String", "System.String", "System.String")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("FlushDisconnectedDevices")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("AddDevice", "UnityEngine.InputSystem.Layouts.InputDeviceDescription")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("GetDevice", "System.String")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("AddDevice", "UnityEngine.InputSystem.InputDevice")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("GetDevice", "System.Type")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("RemoveDevice", "UnityEngine.InputSystem.InputDevice")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("GetDeviceById", "System.Int32")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("FlushDisconnectedDevices")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("GetUnsupportedDevices")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("GetDevice", "System.String")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("GetUnsupportedDevices", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputDeviceDescription>")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("GetDevice", "System.Type")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("EnableDevice", "UnityEngine.InputSystem.InputDevice")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("GetDeviceById", "System.Int32")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("DisableDevice", "UnityEngine.InputSystem.InputDevice", "System.Boolean")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("GetUnsupportedDevices")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("TrySyncDevice", "UnityEngine.InputSystem.InputDevice")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("GetUnsupportedDevices", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputDeviceDescription>")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("ResetDevice", "UnityEngine.InputSystem.InputDevice", "System.Boolean")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("EnableDevice", "UnityEngine.InputSystem.InputDevice")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("TryResetDevice", "UnityEngine.InputSystem.InputDevice")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("DisableDevice", "UnityEngine.InputSystem.InputDevice", "System.Boolean")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("PauseHaptics")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("TrySyncDevice", "UnityEngine.InputSystem.InputDevice")) : __m102;
         static global::H3Lib.Il2CppMethod __m104;
-        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("ResumeHaptics")) : __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("ResetDevice", "UnityEngine.InputSystem.InputDevice", "System.Boolean")) : __m104;
         static global::H3Lib.Il2CppMethod __m106;
-        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("ResetHaptics")) : __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("TryResetDevice", "UnityEngine.InputSystem.InputDevice")) : __m106;
         static global::H3Lib.Il2CppMethod __m108;
-        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("SetDeviceUsage", "UnityEngine.InputSystem.InputDevice", "System.String")) : __m108;
+        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("PauseHaptics")) : __m108;
         static global::H3Lib.Il2CppMethod __m110;
-        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("SetDeviceUsage", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Utilities.InternedString")) : __m110;
+        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("ResumeHaptics")) : __m110;
         static global::H3Lib.Il2CppMethod __m112;
-        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("AddDeviceUsage", "UnityEngine.InputSystem.InputDevice", "System.String")) : __m112;
+        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("ResetHaptics")) : __m112;
         static global::H3Lib.Il2CppMethod __m114;
-        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("AddDeviceUsage", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Utilities.InternedString")) : __m114;
+        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("SetDeviceUsage", "UnityEngine.InputSystem.InputDevice", "System.String")) : __m114;
         static global::H3Lib.Il2CppMethod __m116;
-        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("RemoveDeviceUsage", "UnityEngine.InputSystem.InputDevice", "System.String")) : __m116;
+        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("SetDeviceUsage", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Utilities.InternedString")) : __m116;
         static global::H3Lib.Il2CppMethod __m118;
-        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("RemoveDeviceUsage", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Utilities.InternedString")) : __m118;
+        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("AddDeviceUsage", "UnityEngine.InputSystem.InputDevice", "System.String")) : __m118;
         static global::H3Lib.Il2CppMethod __m120;
-        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("FindControl", "System.String")) : __m120;
+        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("AddDeviceUsage", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Utilities.InternedString")) : __m120;
         static global::H3Lib.Il2CppMethod __m122;
-        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("QueueEvent", "UnityEngine.InputSystem.LowLevel.InputEventPtr")) : __m122;
+        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("RemoveDeviceUsage", "UnityEngine.InputSystem.InputDevice", "System.String")) : __m122;
         static global::H3Lib.Il2CppMethod __m124;
-        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("QueueConfigChangeEvent", "UnityEngine.InputSystem.InputDevice", "System.Double")) : __m124;
+        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("RemoveDeviceUsage", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Utilities.InternedString")) : __m124;
         static global::H3Lib.Il2CppMethod __m126;
-        static global::H3Lib.Il2CppMethod _m126 => __m126.IsNull ? (__m126 = M.Class.Method("QueueTextEvent", "UnityEngine.InputSystem.InputDevice", "System.Char", "System.Double")) : __m126;
+        static global::H3Lib.Il2CppMethod _m126 => __m126.IsNull ? (__m126 = M.Class.Method("FindControl", "System.String")) : __m126;
         static global::H3Lib.Il2CppMethod __m128;
-        static global::H3Lib.Il2CppMethod _m128 => __m128.IsNull ? (__m128 = M.Class.Method("Update")) : __m128;
+        static global::H3Lib.Il2CppMethod _m128 => __m128.IsNull ? (__m128 = M.Class.Method("QueueEvent", "UnityEngine.InputSystem.LowLevel.InputEventPtr")) : __m128;
         static global::H3Lib.Il2CppMethod __m130;
-        static global::H3Lib.Il2CppMethod _m130 => __m130.IsNull ? (__m130 = M.Class.Method("Update", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m130;
+        static global::H3Lib.Il2CppMethod _m130 => __m130.IsNull ? (__m130 = M.Class.Method("QueueConfigChangeEvent", "UnityEngine.InputSystem.InputDevice", "System.Double")) : __m130;
         static global::H3Lib.Il2CppMethod __m132;
-        static global::H3Lib.Il2CppMethod _m132 => __m132.IsNull ? (__m132 = M.Class.Method("add_onBeforeUpdate", "System.Action")) : __m132;
+        static global::H3Lib.Il2CppMethod _m132 => __m132.IsNull ? (__m132 = M.Class.Method("QueueTextEvent", "UnityEngine.InputSystem.InputDevice", "System.Char", "System.Double")) : __m132;
         static global::H3Lib.Il2CppMethod __m134;
-        static global::H3Lib.Il2CppMethod _m134 => __m134.IsNull ? (__m134 = M.Class.Method("remove_onBeforeUpdate", "System.Action")) : __m134;
+        static global::H3Lib.Il2CppMethod _m134 => __m134.IsNull ? (__m134 = M.Class.Method("Update")) : __m134;
         static global::H3Lib.Il2CppMethod __m136;
-        static global::H3Lib.Il2CppMethod _m136 => __m136.IsNull ? (__m136 = M.Class.Method("add_onAfterUpdate", "System.Action")) : __m136;
+        static global::H3Lib.Il2CppMethod _m136 => __m136.IsNull ? (__m136 = M.Class.Method("Update", "UnityEngine.InputSystem.LowLevel.InputUpdateType")) : __m136;
         static global::H3Lib.Il2CppMethod __m138;
-        static global::H3Lib.Il2CppMethod _m138 => __m138.IsNull ? (__m138 = M.Class.Method("remove_onAfterUpdate", "System.Action")) : __m138;
+        static global::H3Lib.Il2CppMethod _m138 => __m138.IsNull ? (__m138 = M.Class.Method("add_onBeforeUpdate", "System.Action")) : __m138;
         static global::H3Lib.Il2CppMethod __m140;
-        static global::H3Lib.Il2CppMethod _m140 => __m140.IsNull ? (__m140 = M.Class.Method("add_onSettingsChange", "System.Action")) : __m140;
+        static global::H3Lib.Il2CppMethod _m140 => __m140.IsNull ? (__m140 = M.Class.Method("remove_onBeforeUpdate", "System.Action")) : __m140;
         static global::H3Lib.Il2CppMethod __m142;
-        static global::H3Lib.Il2CppMethod _m142 => __m142.IsNull ? (__m142 = M.Class.Method("remove_onSettingsChange", "System.Action")) : __m142;
+        static global::H3Lib.Il2CppMethod _m142 => __m142.IsNull ? (__m142 = M.Class.Method("add_onAfterUpdate", "System.Action")) : __m142;
         static global::H3Lib.Il2CppMethod __m144;
-        static global::H3Lib.Il2CppMethod _m144 => __m144.IsNull ? (__m144 = M.Class.Method("EnableActions")) : __m144;
+        static global::H3Lib.Il2CppMethod _m144 => __m144.IsNull ? (__m144 = M.Class.Method("remove_onAfterUpdate", "System.Action")) : __m144;
         static global::H3Lib.Il2CppMethod __m146;
-        static global::H3Lib.Il2CppMethod _m146 => __m146.IsNull ? (__m146 = M.Class.Method("DisableActions", "System.Boolean")) : __m146;
+        static global::H3Lib.Il2CppMethod _m146 => __m146.IsNull ? (__m146 = M.Class.Method("add_onSettingsChange", "System.Action")) : __m146;
         static global::H3Lib.Il2CppMethod __m148;
-        static global::H3Lib.Il2CppMethod _m148 => __m148.IsNull ? (__m148 = M.Class.Method("add_onActionsChange", "System.Action")) : __m148;
+        static global::H3Lib.Il2CppMethod _m148 => __m148.IsNull ? (__m148 = M.Class.Method("remove_onSettingsChange", "System.Action")) : __m148;
         static global::H3Lib.Il2CppMethod __m150;
-        static global::H3Lib.Il2CppMethod _m150 => __m150.IsNull ? (__m150 = M.Class.Method("remove_onActionsChange", "System.Action")) : __m150;
+        static global::H3Lib.Il2CppMethod _m150 => __m150.IsNull ? (__m150 = M.Class.Method("EnableActions")) : __m150;
         static global::H3Lib.Il2CppMethod __m152;
-        static global::H3Lib.Il2CppMethod _m152 => __m152.IsNull ? (__m152 = M.Class.Method("add_onActionChange", "System.Action<System.Object,UnityEngine.InputSystem.InputActionChange>")) : __m152;
+        static global::H3Lib.Il2CppMethod _m152 => __m152.IsNull ? (__m152 = M.Class.Method("DisableActions", "System.Boolean")) : __m152;
         static global::H3Lib.Il2CppMethod __m154;
-        static global::H3Lib.Il2CppMethod _m154 => __m154.IsNull ? (__m154 = M.Class.Method("remove_onActionChange", "System.Action<System.Object,UnityEngine.InputSystem.InputActionChange>")) : __m154;
+        static global::H3Lib.Il2CppMethod _m154 => __m154.IsNull ? (__m154 = M.Class.Method("add_onActionsChange", "System.Action")) : __m154;
         static global::H3Lib.Il2CppMethod __m156;
-        static global::H3Lib.Il2CppMethod _m156 => __m156.IsNull ? (__m156 = M.Class.Method("RegisterInteraction", "System.Type", "System.String")) : __m156;
+        static global::H3Lib.Il2CppMethod _m156 => __m156.IsNull ? (__m156 = M.Class.Method("remove_onActionsChange", "System.Action")) : __m156;
         static global::H3Lib.Il2CppMethod __m158;
-        static global::H3Lib.Il2CppMethod _m158 => __m158.IsNull ? (__m158 = M.Class.Method("TryGetInteraction", "System.String")) : __m158;
+        static global::H3Lib.Il2CppMethod _m158 => __m158.IsNull ? (__m158 = M.Class.Method("add_onActionChange", "System.Action<System.Object,UnityEngine.InputSystem.InputActionChange>")) : __m158;
         static global::H3Lib.Il2CppMethod __m160;
-        static global::H3Lib.Il2CppMethod _m160 => __m160.IsNull ? (__m160 = M.Class.Method("ListInteractions")) : __m160;
+        static global::H3Lib.Il2CppMethod _m160 => __m160.IsNull ? (__m160 = M.Class.Method("remove_onActionChange", "System.Action<System.Object,UnityEngine.InputSystem.InputActionChange>")) : __m160;
         static global::H3Lib.Il2CppMethod __m162;
-        static global::H3Lib.Il2CppMethod _m162 => __m162.IsNull ? (__m162 = M.Class.Method("RegisterBindingComposite", "System.Type", "System.String")) : __m162;
+        static global::H3Lib.Il2CppMethod _m162 => __m162.IsNull ? (__m162 = M.Class.Method("RegisterInteraction", "System.Type", "System.String")) : __m162;
         static global::H3Lib.Il2CppMethod __m164;
-        static global::H3Lib.Il2CppMethod _m164 => __m164.IsNull ? (__m164 = M.Class.Method("TryGetBindingComposite", "System.String")) : __m164;
+        static global::H3Lib.Il2CppMethod _m164 => __m164.IsNull ? (__m164 = M.Class.Method("TryGetInteraction", "System.String")) : __m164;
         static global::H3Lib.Il2CppMethod __m166;
-        static global::H3Lib.Il2CppMethod _m166 => __m166.IsNull ? (__m166 = M.Class.Method("DisableAllEnabledActions")) : __m166;
+        static global::H3Lib.Il2CppMethod _m166 => __m166.IsNull ? (__m166 = M.Class.Method("ListInteractions")) : __m166;
         static global::H3Lib.Il2CppMethod __m168;
-        static global::H3Lib.Il2CppMethod _m168 => __m168.IsNull ? (__m168 = M.Class.Method("ListEnabledActions")) : __m168;
+        static global::H3Lib.Il2CppMethod _m168 => __m168.IsNull ? (__m168 = M.Class.Method("RegisterBindingComposite", "System.Type", "System.String")) : __m168;
         static global::H3Lib.Il2CppMethod __m170;
-        static global::H3Lib.Il2CppMethod _m170 => __m170.IsNull ? (__m170 = M.Class.Method("ListEnabledActions", "System.Collections.Generic.List<UnityEngine.InputSystem.InputAction>")) : __m170;
+        static global::H3Lib.Il2CppMethod _m170 => __m170.IsNull ? (__m170 = M.Class.Method("TryGetBindingComposite", "System.String")) : __m170;
         static global::H3Lib.Il2CppMethod __m172;
-        static global::H3Lib.Il2CppMethod _m172 => __m172.IsNull ? (__m172 = M.Class.Method("RunInitializeInPlayer")) : __m172;
+        static global::H3Lib.Il2CppMethod _m172 => __m172.IsNull ? (__m172 = M.Class.Method("DisableAllEnabledActions")) : __m172;
         static global::H3Lib.Il2CppMethod __m174;
-        static global::H3Lib.Il2CppMethod _m174 => __m174.IsNull ? (__m174 = M.Class.Method("EnsureInitialized")) : __m174;
+        static global::H3Lib.Il2CppMethod _m174 => __m174.IsNull ? (__m174 = M.Class.Method("ListEnabledActions")) : __m174;
         static global::H3Lib.Il2CppMethod __m176;
-        static global::H3Lib.Il2CppMethod _m176 => __m176.IsNull ? (__m176 = M.Class.Method("InitializeInPlayer", "UnityEngine.InputSystem.LowLevel.IInputRuntime", "UnityEngine.InputSystem.InputSettings")) : __m176;
+        static global::H3Lib.Il2CppMethod _m176 => __m176.IsNull ? (__m176 = M.Class.Method("ListEnabledActions", "System.Collections.Generic.List<UnityEngine.InputSystem.InputAction>")) : __m176;
         static global::H3Lib.Il2CppMethod __m178;
-        static global::H3Lib.Il2CppMethod _m178 => __m178.IsNull ? (__m178 = M.Class.Method("RunInitialUpdate")) : __m178;
+        static global::H3Lib.Il2CppMethod _m178 => __m178.IsNull ? (__m178 = M.Class.Method("RunInitializeInPlayer")) : __m178;
         static global::H3Lib.Il2CppMethod __m180;
-        static global::H3Lib.Il2CppMethod _m180 => __m180.IsNull ? (__m180 = M.Class.Method("PerformDefaultPluginInitialization")) : __m180;
+        static global::H3Lib.Il2CppMethod _m180 => __m180.IsNull ? (__m180 = M.Class.Method("EnsureInitialized")) : __m180;
+        static global::H3Lib.Il2CppMethod __m182;
+        static global::H3Lib.Il2CppMethod _m182 => __m182.IsNull ? (__m182 = M.Class.Method("InitializeInPlayer", "UnityEngine.InputSystem.LowLevel.IInputRuntime", "UnityEngine.InputSystem.InputSettings")) : __m182;
+        static global::H3Lib.Il2CppMethod __m184;
+        static global::H3Lib.Il2CppMethod _m184 => __m184.IsNull ? (__m184 = M.Class.Method("RunInitialUpdate")) : __m184;
+        static global::H3Lib.Il2CppMethod __m186;
+        static global::H3Lib.Il2CppMethod _m186 => __m186.IsNull ? (__m186 = M.Class.Method("PerformDefaultPluginInitialization")) : __m186;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("k_InputResetMarker")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -22885,57 +23118,82 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = value;
             _m34.InvokeRaw(0, __a);
         }
+        public static void RegisterLayout(nint type, string name, global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceMatcher? matches)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = type;
+            __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
+            __a[2] = (nint)(&matches);
+            _m36.InvokeRaw(0, __a);
+        }
+        public static void RegisterLayout(string json, string name, global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceMatcher? matches)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = json == null ? 0 : global::H3Lib.Il2Cpp.String(json);
+            __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
+            __a[2] = (nint)(&matches);
+            _m38.InvokeRaw(0, __a);
+        }
         public static void RegisterLayoutOverride(string json, string name)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = json == null ? 0 : global::H3Lib.Il2Cpp.String(json);
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            _m36.InvokeRaw(0, __a);
+            _m40.InvokeRaw(0, __a);
         }
         public static void RegisterLayoutMatcher(string layoutName, global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceMatcher matcher)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = layoutName == null ? 0 : global::H3Lib.Il2Cpp.String(layoutName);
             __a[1] = (nint)(&matcher);
-            _m38.InvokeRaw(0, __a);
+            _m42.InvokeRaw(0, __a);
+        }
+        public static void RegisterLayoutBuilder(nint buildMethod, string name, string baseLayout, global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceMatcher? matches)
+        {
+            nint* __a = stackalloc nint[4];
+            __a[0] = buildMethod;
+            __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
+            __a[2] = baseLayout == null ? 0 : global::H3Lib.Il2Cpp.String(baseLayout);
+            __a[3] = (nint)(&matches);
+            _m44.InvokeRaw(0, __a);
         }
         public static void RemoveLayout(string name)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            _m40.InvokeRaw(0, __a);
+            _m46.InvokeRaw(0, __a);
         }
         public static string TryFindMatchingLayout(global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceDescription deviceDescription)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&deviceDescription);
-            nint __r = _m42.InvokeRaw(0, __a);
+            nint __r = _m48.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public static nint ListLayouts()
         {
-            nint __r = _m44.InvokeRaw(0, null);
+            nint __r = _m50.InvokeRaw(0, null);
             return __r;
         }
         public static nint ListLayoutsBasedOn(string baseLayout)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = baseLayout == null ? 0 : global::H3Lib.Il2Cpp.String(baseLayout);
-            nint __r = _m46.InvokeRaw(0, __a);
+            nint __r = _m52.InvokeRaw(0, __a);
             return __r;
         }
         public static global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout? LoadLayout(string name)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            nint __r = _m48.InvokeRaw(0, __a);
+            nint __r = _m54.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout.From(__r);
         }
         public static string GetNameOfBaseLayout(string layoutName)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = layoutName == null ? 0 : global::H3Lib.Il2Cpp.String(layoutName);
-            nint __r = _m50.InvokeRaw(0, __a);
+            nint __r = _m56.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public static bool IsFirstLayoutBasedOnSecond(string firstLayoutName, string secondLayoutName)
@@ -22943,7 +23201,7 @@ namespace H3Game.UnityEngine.InputSystem
             nint* __a = stackalloc nint[2];
             __a[0] = firstLayoutName == null ? 0 : global::H3Lib.Il2Cpp.String(firstLayoutName);
             __a[1] = secondLayoutName == null ? 0 : global::H3Lib.Il2Cpp.String(secondLayoutName);
-            nint __r = _m52.InvokeRaw(0, __a);
+            nint __r = _m58.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void RegisterProcessor(nint type, string name)
@@ -22951,55 +23209,55 @@ namespace H3Game.UnityEngine.InputSystem
             nint* __a = stackalloc nint[2];
             __a[0] = type;
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            _m54.InvokeRaw(0, __a);
+            _m60.InvokeRaw(0, __a);
         }
         public static nint TryGetProcessor(string name)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            nint __r = _m56.InvokeRaw(0, __a);
+            nint __r = _m62.InvokeRaw(0, __a);
             return __r;
         }
         public static nint ListProcessors()
         {
-            nint __r = _m58.InvokeRaw(0, null);
+            nint __r = _m64.InvokeRaw(0, null);
             return __r;
         }
         public static void add_onDeviceChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m60.InvokeRaw(0, __a);
+            _m66.InvokeRaw(0, __a);
         }
         public static void remove_onDeviceChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m62.InvokeRaw(0, __a);
+            _m68.InvokeRaw(0, __a);
         }
         public static void add_onDeviceCommand(global::H3Game.UnityEngine.InputSystem.LowLevel.InputDeviceCommandDelegate? value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)value;
-            _m64.InvokeRaw(0, __a);
+            _m70.InvokeRaw(0, __a);
         }
         public static void remove_onDeviceCommand(global::H3Game.UnityEngine.InputSystem.LowLevel.InputDeviceCommandDelegate? value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)value;
-            _m66.InvokeRaw(0, __a);
+            _m72.InvokeRaw(0, __a);
         }
         public static void add_onFindLayoutForDevice(global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceFindControlLayoutDelegate? value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)value;
-            _m68.InvokeRaw(0, __a);
+            _m74.InvokeRaw(0, __a);
         }
         public static void remove_onFindLayoutForDevice(global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceFindControlLayoutDelegate? value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)value;
-            _m70.InvokeRaw(0, __a);
+            _m76.InvokeRaw(0, __a);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputDevice? AddDevice(string layout, string name, string variants)
         {
@@ -23007,83 +23265,83 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = layout == null ? 0 : global::H3Lib.Il2Cpp.String(layout);
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
             __a[2] = variants == null ? 0 : global::H3Lib.Il2Cpp.String(variants);
-            nint __r = _m72.InvokeRaw(0, __a);
+            nint __r = _m78.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputDevice? AddDevice(global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceDescription description)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&description);
-            nint __r = _m74.InvokeRaw(0, __a);
+            nint __r = _m80.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
         }
         public static void AddDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            _m76.InvokeRaw(0, __a);
+            _m82.InvokeRaw(0, __a);
         }
         public static void RemoveDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            _m78.InvokeRaw(0, __a);
+            _m84.InvokeRaw(0, __a);
         }
         public static void FlushDisconnectedDevices()
         {
-            _m80.InvokeRaw(0, null);
+            _m86.InvokeRaw(0, null);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputDevice? GetDevice(string nameOrLayout)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = nameOrLayout == null ? 0 : global::H3Lib.Il2Cpp.String(nameOrLayout);
-            nint __r = _m82.InvokeRaw(0, __a);
+            nint __r = _m88.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputDevice? GetDevice(nint type)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = type;
-            nint __r = _m84.InvokeRaw(0, __a);
+            nint __r = _m90.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputDevice? GetDeviceById(int deviceId)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&deviceId);
-            nint __r = _m86.InvokeRaw(0, __a);
+            nint __r = _m92.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.InputDevice.From(__r);
         }
         public static global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceDescription>? GetUnsupportedDevices()
         {
-            nint __r = _m88.InvokeRaw(0, null);
+            nint __r = _m94.InvokeRaw(0, null);
             return global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceDescription>.From(__r, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceDescription>());
         }
         public static int GetUnsupportedDevices(global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Layouts.InputDeviceDescription>? descriptions)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)descriptions;
-            nint __r = _m90.InvokeRaw(0, __a);
+            nint __r = _m96.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void EnableDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            _m92.InvokeRaw(0, __a);
+            _m98.InvokeRaw(0, __a);
         }
         public static void DisableDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device, bool keepSendingEvents)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = (nint)(&keepSendingEvents);
-            _m94.InvokeRaw(0, __a);
+            _m100.InvokeRaw(0, __a);
         }
         public static bool TrySyncDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            nint __r = _m96.InvokeRaw(0, __a);
+            nint __r = _m102.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void ResetDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device, bool alsoResetDontResetControls)
@@ -23091,88 +23349,88 @@ namespace H3Game.UnityEngine.InputSystem
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = (nint)(&alsoResetDontResetControls);
-            _m98.InvokeRaw(0, __a);
+            _m104.InvokeRaw(0, __a);
         }
         public static bool TryResetDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            nint __r = _m100.InvokeRaw(0, __a);
+            nint __r = _m106.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void PauseHaptics()
         {
-            _m102.InvokeRaw(0, null);
+            _m108.InvokeRaw(0, null);
         }
         public static void ResumeHaptics()
         {
-            _m104.InvokeRaw(0, null);
+            _m110.InvokeRaw(0, null);
         }
         public static void ResetHaptics()
         {
-            _m106.InvokeRaw(0, null);
+            _m112.InvokeRaw(0, null);
         }
         public static void SetDeviceUsage(global::H3Game.UnityEngine.InputSystem.InputDevice? device, string usage)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = usage == null ? 0 : global::H3Lib.Il2Cpp.String(usage);
-            _m108.InvokeRaw(0, __a);
+            _m114.InvokeRaw(0, __a);
         }
         public static void SetDeviceUsage(global::H3Game.UnityEngine.InputSystem.InputDevice? device, global::H3Game.UnityEngine.InputSystem.Utilities.InternedString usage)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = (nint)(&usage);
-            _m110.InvokeRaw(0, __a);
+            _m116.InvokeRaw(0, __a);
         }
         public static void AddDeviceUsage(global::H3Game.UnityEngine.InputSystem.InputDevice? device, string usage)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = usage == null ? 0 : global::H3Lib.Il2Cpp.String(usage);
-            _m112.InvokeRaw(0, __a);
+            _m118.InvokeRaw(0, __a);
         }
         public static void AddDeviceUsage(global::H3Game.UnityEngine.InputSystem.InputDevice? device, global::H3Game.UnityEngine.InputSystem.Utilities.InternedString usage)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = (nint)(&usage);
-            _m114.InvokeRaw(0, __a);
+            _m120.InvokeRaw(0, __a);
         }
         public static void RemoveDeviceUsage(global::H3Game.UnityEngine.InputSystem.InputDevice? device, string usage)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = usage == null ? 0 : global::H3Lib.Il2Cpp.String(usage);
-            _m116.InvokeRaw(0, __a);
+            _m122.InvokeRaw(0, __a);
         }
         public static void RemoveDeviceUsage(global::H3Game.UnityEngine.InputSystem.InputDevice? device, global::H3Game.UnityEngine.InputSystem.Utilities.InternedString usage)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = (nint)(&usage);
-            _m118.InvokeRaw(0, __a);
+            _m124.InvokeRaw(0, __a);
         }
         public static global::H3Game.UnityEngine.InputSystem.InputControl? FindControl(string path)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = path == null ? 0 : global::H3Lib.Il2Cpp.String(path);
-            nint __r = _m120.InvokeRaw(0, __a);
+            nint __r = _m126.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.InputControl.From(__r);
         }
         public static void QueueEvent(global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr eventPtr)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&eventPtr);
-            _m122.InvokeRaw(0, __a);
+            _m128.InvokeRaw(0, __a);
         }
         public static void QueueConfigChangeEvent(global::H3Game.UnityEngine.InputSystem.InputDevice? device, double time)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = (nint)(&time);
-            _m124.InvokeRaw(0, __a);
+            _m130.InvokeRaw(0, __a);
         }
         public static void QueueTextEvent(global::H3Game.UnityEngine.InputSystem.InputDevice? device, char character, double time)
         {
@@ -23180,105 +23438,105 @@ namespace H3Game.UnityEngine.InputSystem
             __a[0] = (nint)device;
             __a[1] = (nint)(&character);
             __a[2] = (nint)(&time);
-            _m126.InvokeRaw(0, __a);
+            _m132.InvokeRaw(0, __a);
         }
         public static void Update()
         {
-            _m128.InvokeRaw(0, null);
+            _m134.InvokeRaw(0, null);
         }
         public static void Update(global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType updateType)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&updateType);
-            _m130.InvokeRaw(0, __a);
+            _m136.InvokeRaw(0, __a);
         }
         public static void add_onBeforeUpdate(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m132.InvokeRaw(0, __a);
+            _m138.InvokeRaw(0, __a);
         }
         public static void remove_onBeforeUpdate(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m134.InvokeRaw(0, __a);
+            _m140.InvokeRaw(0, __a);
         }
         public static void add_onAfterUpdate(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m136.InvokeRaw(0, __a);
+            _m142.InvokeRaw(0, __a);
         }
         public static void remove_onAfterUpdate(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m138.InvokeRaw(0, __a);
+            _m144.InvokeRaw(0, __a);
         }
         public static void add_onSettingsChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m140.InvokeRaw(0, __a);
+            _m146.InvokeRaw(0, __a);
         }
         public static void remove_onSettingsChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m142.InvokeRaw(0, __a);
+            _m148.InvokeRaw(0, __a);
         }
         public static void EnableActions()
         {
-            _m144.InvokeRaw(0, null);
+            _m150.InvokeRaw(0, null);
         }
         public static void DisableActions(bool triggerSetupChanged)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&triggerSetupChanged);
-            _m146.InvokeRaw(0, __a);
+            _m152.InvokeRaw(0, __a);
         }
         public static void add_onActionsChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m148.InvokeRaw(0, __a);
+            _m154.InvokeRaw(0, __a);
         }
         public static void remove_onActionsChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m150.InvokeRaw(0, __a);
+            _m156.InvokeRaw(0, __a);
         }
         public static void add_onActionChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m152.InvokeRaw(0, __a);
+            _m158.InvokeRaw(0, __a);
         }
         public static void remove_onActionChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m154.InvokeRaw(0, __a);
+            _m160.InvokeRaw(0, __a);
         }
         public static void RegisterInteraction(nint type, string name)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = type;
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            _m156.InvokeRaw(0, __a);
+            _m162.InvokeRaw(0, __a);
         }
         public static nint TryGetInteraction(string name)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            nint __r = _m158.InvokeRaw(0, __a);
+            nint __r = _m164.InvokeRaw(0, __a);
             return __r;
         }
         public static nint ListInteractions()
         {
-            nint __r = _m160.InvokeRaw(0, null);
+            nint __r = _m166.InvokeRaw(0, null);
             return __r;
         }
         public static void RegisterBindingComposite(nint type, string name)
@@ -23286,53 +23544,53 @@ namespace H3Game.UnityEngine.InputSystem
             nint* __a = stackalloc nint[2];
             __a[0] = type;
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            _m162.InvokeRaw(0, __a);
+            _m168.InvokeRaw(0, __a);
         }
         public static nint TryGetBindingComposite(string name)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            nint __r = _m164.InvokeRaw(0, __a);
+            nint __r = _m170.InvokeRaw(0, __a);
             return __r;
         }
         public static void DisableAllEnabledActions()
         {
-            _m166.InvokeRaw(0, null);
+            _m172.InvokeRaw(0, null);
         }
         public static global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.InputAction?>? ListEnabledActions()
         {
-            nint __r = _m168.InvokeRaw(0, null);
+            nint __r = _m174.InvokeRaw(0, null);
             return global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.InputAction?>.From(__r, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputAction.From));
         }
         public static int ListEnabledActions(global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.InputAction?>? actions)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)actions;
-            nint __r = _m170.InvokeRaw(0, __a);
+            nint __r = _m176.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void RunInitializeInPlayer()
         {
-            _m172.InvokeRaw(0, null);
+            _m178.InvokeRaw(0, null);
         }
         public static void EnsureInitialized()
         {
-            _m174.InvokeRaw(0, null);
+            _m180.InvokeRaw(0, null);
         }
         public static void InitializeInPlayer(nint runtime, global::H3Game.UnityEngine.InputSystem.InputSettings? settings)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = runtime;
             __a[1] = (nint)settings;
-            _m176.InvokeRaw(0, __a);
+            _m182.InvokeRaw(0, __a);
         }
         public static void RunInitialUpdate()
         {
-            _m178.InvokeRaw(0, null);
+            _m184.InvokeRaw(0, null);
         }
         public static void PerformDefaultPluginInitialization()
         {
-            _m180.InvokeRaw(0, null);
+            _m186.InvokeRaw(0, null);
         }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_InputResetMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
         public static global::H3Game.UnityEngine.InputSystem.InputManager? s_Manager { get => global::H3Game.UnityEngine.InputSystem.InputManager.From(_f1.GetStaticObject()); set => _f1.SetStaticObject((nint)value); }
@@ -23363,79 +23621,82 @@ namespace H3Game.UnityEngine.InputSystem
         {
             public static global::H3Lib.Il2CppMethod add_onLayoutChange => _m32;
             public static global::H3Lib.Il2CppMethod remove_onLayoutChange => _m34;
-            public static global::H3Lib.Il2CppMethod RegisterLayoutOverride => _m36;
-            public static global::H3Lib.Il2CppMethod RegisterLayoutMatcher => _m38;
-            public static global::H3Lib.Il2CppMethod RemoveLayout => _m40;
-            public static global::H3Lib.Il2CppMethod TryFindMatchingLayout => _m42;
-            public static global::H3Lib.Il2CppMethod ListLayouts => _m44;
-            public static global::H3Lib.Il2CppMethod ListLayoutsBasedOn => _m46;
-            public static global::H3Lib.Il2CppMethod LoadLayout => _m48;
-            public static global::H3Lib.Il2CppMethod GetNameOfBaseLayout => _m50;
-            public static global::H3Lib.Il2CppMethod IsFirstLayoutBasedOnSecond => _m52;
-            public static global::H3Lib.Il2CppMethod RegisterProcessor => _m54;
-            public static global::H3Lib.Il2CppMethod TryGetProcessor => _m56;
-            public static global::H3Lib.Il2CppMethod ListProcessors => _m58;
-            public static global::H3Lib.Il2CppMethod add_onDeviceChange => _m60;
-            public static global::H3Lib.Il2CppMethod remove_onDeviceChange => _m62;
-            public static global::H3Lib.Il2CppMethod add_onDeviceCommand => _m64;
-            public static global::H3Lib.Il2CppMethod remove_onDeviceCommand => _m66;
-            public static global::H3Lib.Il2CppMethod add_onFindLayoutForDevice => _m68;
-            public static global::H3Lib.Il2CppMethod remove_onFindLayoutForDevice => _m70;
-            public static global::H3Lib.Il2CppMethod AddDevice => _m72;
-            public static global::H3Lib.Il2CppMethod AddDevice_1 => _m74;
-            public static global::H3Lib.Il2CppMethod AddDevice_2 => _m76;
-            public static global::H3Lib.Il2CppMethod RemoveDevice => _m78;
-            public static global::H3Lib.Il2CppMethod FlushDisconnectedDevices => _m80;
-            public static global::H3Lib.Il2CppMethod GetDevice => _m82;
-            public static global::H3Lib.Il2CppMethod GetDevice_1 => _m84;
-            public static global::H3Lib.Il2CppMethod GetDeviceById => _m86;
-            public static global::H3Lib.Il2CppMethod GetUnsupportedDevices => _m88;
-            public static global::H3Lib.Il2CppMethod GetUnsupportedDevices_1 => _m90;
-            public static global::H3Lib.Il2CppMethod EnableDevice => _m92;
-            public static global::H3Lib.Il2CppMethod DisableDevice => _m94;
-            public static global::H3Lib.Il2CppMethod TrySyncDevice => _m96;
-            public static global::H3Lib.Il2CppMethod ResetDevice => _m98;
-            public static global::H3Lib.Il2CppMethod TryResetDevice => _m100;
-            public static global::H3Lib.Il2CppMethod PauseHaptics => _m102;
-            public static global::H3Lib.Il2CppMethod ResumeHaptics => _m104;
-            public static global::H3Lib.Il2CppMethod ResetHaptics => _m106;
-            public static global::H3Lib.Il2CppMethod SetDeviceUsage => _m108;
-            public static global::H3Lib.Il2CppMethod SetDeviceUsage_1 => _m110;
-            public static global::H3Lib.Il2CppMethod AddDeviceUsage => _m112;
-            public static global::H3Lib.Il2CppMethod AddDeviceUsage_1 => _m114;
-            public static global::H3Lib.Il2CppMethod RemoveDeviceUsage => _m116;
-            public static global::H3Lib.Il2CppMethod RemoveDeviceUsage_1 => _m118;
-            public static global::H3Lib.Il2CppMethod FindControl => _m120;
-            public static global::H3Lib.Il2CppMethod QueueEvent => _m122;
-            public static global::H3Lib.Il2CppMethod QueueConfigChangeEvent => _m124;
-            public static global::H3Lib.Il2CppMethod QueueTextEvent => _m126;
-            public static global::H3Lib.Il2CppMethod Update => _m128;
-            public static global::H3Lib.Il2CppMethod Update_1 => _m130;
-            public static global::H3Lib.Il2CppMethod add_onBeforeUpdate => _m132;
-            public static global::H3Lib.Il2CppMethod remove_onBeforeUpdate => _m134;
-            public static global::H3Lib.Il2CppMethod add_onAfterUpdate => _m136;
-            public static global::H3Lib.Il2CppMethod remove_onAfterUpdate => _m138;
-            public static global::H3Lib.Il2CppMethod add_onSettingsChange => _m140;
-            public static global::H3Lib.Il2CppMethod remove_onSettingsChange => _m142;
-            public static global::H3Lib.Il2CppMethod EnableActions => _m144;
-            public static global::H3Lib.Il2CppMethod DisableActions => _m146;
-            public static global::H3Lib.Il2CppMethod add_onActionsChange => _m148;
-            public static global::H3Lib.Il2CppMethod remove_onActionsChange => _m150;
-            public static global::H3Lib.Il2CppMethod add_onActionChange => _m152;
-            public static global::H3Lib.Il2CppMethod remove_onActionChange => _m154;
-            public static global::H3Lib.Il2CppMethod RegisterInteraction => _m156;
-            public static global::H3Lib.Il2CppMethod TryGetInteraction => _m158;
-            public static global::H3Lib.Il2CppMethod ListInteractions => _m160;
-            public static global::H3Lib.Il2CppMethod RegisterBindingComposite => _m162;
-            public static global::H3Lib.Il2CppMethod TryGetBindingComposite => _m164;
-            public static global::H3Lib.Il2CppMethod DisableAllEnabledActions => _m166;
-            public static global::H3Lib.Il2CppMethod ListEnabledActions => _m168;
-            public static global::H3Lib.Il2CppMethod ListEnabledActions_1 => _m170;
-            public static global::H3Lib.Il2CppMethod RunInitializeInPlayer => _m172;
-            public static global::H3Lib.Il2CppMethod EnsureInitialized => _m174;
-            public static global::H3Lib.Il2CppMethod InitializeInPlayer => _m176;
-            public static global::H3Lib.Il2CppMethod RunInitialUpdate => _m178;
-            public static global::H3Lib.Il2CppMethod PerformDefaultPluginInitialization => _m180;
+            public static global::H3Lib.Il2CppMethod RegisterLayout => _m36;
+            public static global::H3Lib.Il2CppMethod RegisterLayout_1 => _m38;
+            public static global::H3Lib.Il2CppMethod RegisterLayoutOverride => _m40;
+            public static global::H3Lib.Il2CppMethod RegisterLayoutMatcher => _m42;
+            public static global::H3Lib.Il2CppMethod RegisterLayoutBuilder => _m44;
+            public static global::H3Lib.Il2CppMethod RemoveLayout => _m46;
+            public static global::H3Lib.Il2CppMethod TryFindMatchingLayout => _m48;
+            public static global::H3Lib.Il2CppMethod ListLayouts => _m50;
+            public static global::H3Lib.Il2CppMethod ListLayoutsBasedOn => _m52;
+            public static global::H3Lib.Il2CppMethod LoadLayout => _m54;
+            public static global::H3Lib.Il2CppMethod GetNameOfBaseLayout => _m56;
+            public static global::H3Lib.Il2CppMethod IsFirstLayoutBasedOnSecond => _m58;
+            public static global::H3Lib.Il2CppMethod RegisterProcessor => _m60;
+            public static global::H3Lib.Il2CppMethod TryGetProcessor => _m62;
+            public static global::H3Lib.Il2CppMethod ListProcessors => _m64;
+            public static global::H3Lib.Il2CppMethod add_onDeviceChange => _m66;
+            public static global::H3Lib.Il2CppMethod remove_onDeviceChange => _m68;
+            public static global::H3Lib.Il2CppMethod add_onDeviceCommand => _m70;
+            public static global::H3Lib.Il2CppMethod remove_onDeviceCommand => _m72;
+            public static global::H3Lib.Il2CppMethod add_onFindLayoutForDevice => _m74;
+            public static global::H3Lib.Il2CppMethod remove_onFindLayoutForDevice => _m76;
+            public static global::H3Lib.Il2CppMethod AddDevice => _m78;
+            public static global::H3Lib.Il2CppMethod AddDevice_1 => _m80;
+            public static global::H3Lib.Il2CppMethod AddDevice_2 => _m82;
+            public static global::H3Lib.Il2CppMethod RemoveDevice => _m84;
+            public static global::H3Lib.Il2CppMethod FlushDisconnectedDevices => _m86;
+            public static global::H3Lib.Il2CppMethod GetDevice => _m88;
+            public static global::H3Lib.Il2CppMethod GetDevice_1 => _m90;
+            public static global::H3Lib.Il2CppMethod GetDeviceById => _m92;
+            public static global::H3Lib.Il2CppMethod GetUnsupportedDevices => _m94;
+            public static global::H3Lib.Il2CppMethod GetUnsupportedDevices_1 => _m96;
+            public static global::H3Lib.Il2CppMethod EnableDevice => _m98;
+            public static global::H3Lib.Il2CppMethod DisableDevice => _m100;
+            public static global::H3Lib.Il2CppMethod TrySyncDevice => _m102;
+            public static global::H3Lib.Il2CppMethod ResetDevice => _m104;
+            public static global::H3Lib.Il2CppMethod TryResetDevice => _m106;
+            public static global::H3Lib.Il2CppMethod PauseHaptics => _m108;
+            public static global::H3Lib.Il2CppMethod ResumeHaptics => _m110;
+            public static global::H3Lib.Il2CppMethod ResetHaptics => _m112;
+            public static global::H3Lib.Il2CppMethod SetDeviceUsage => _m114;
+            public static global::H3Lib.Il2CppMethod SetDeviceUsage_1 => _m116;
+            public static global::H3Lib.Il2CppMethod AddDeviceUsage => _m118;
+            public static global::H3Lib.Il2CppMethod AddDeviceUsage_1 => _m120;
+            public static global::H3Lib.Il2CppMethod RemoveDeviceUsage => _m122;
+            public static global::H3Lib.Il2CppMethod RemoveDeviceUsage_1 => _m124;
+            public static global::H3Lib.Il2CppMethod FindControl => _m126;
+            public static global::H3Lib.Il2CppMethod QueueEvent => _m128;
+            public static global::H3Lib.Il2CppMethod QueueConfigChangeEvent => _m130;
+            public static global::H3Lib.Il2CppMethod QueueTextEvent => _m132;
+            public static global::H3Lib.Il2CppMethod Update => _m134;
+            public static global::H3Lib.Il2CppMethod Update_1 => _m136;
+            public static global::H3Lib.Il2CppMethod add_onBeforeUpdate => _m138;
+            public static global::H3Lib.Il2CppMethod remove_onBeforeUpdate => _m140;
+            public static global::H3Lib.Il2CppMethod add_onAfterUpdate => _m142;
+            public static global::H3Lib.Il2CppMethod remove_onAfterUpdate => _m144;
+            public static global::H3Lib.Il2CppMethod add_onSettingsChange => _m146;
+            public static global::H3Lib.Il2CppMethod remove_onSettingsChange => _m148;
+            public static global::H3Lib.Il2CppMethod EnableActions => _m150;
+            public static global::H3Lib.Il2CppMethod DisableActions => _m152;
+            public static global::H3Lib.Il2CppMethod add_onActionsChange => _m154;
+            public static global::H3Lib.Il2CppMethod remove_onActionsChange => _m156;
+            public static global::H3Lib.Il2CppMethod add_onActionChange => _m158;
+            public static global::H3Lib.Il2CppMethod remove_onActionChange => _m160;
+            public static global::H3Lib.Il2CppMethod RegisterInteraction => _m162;
+            public static global::H3Lib.Il2CppMethod TryGetInteraction => _m164;
+            public static global::H3Lib.Il2CppMethod ListInteractions => _m166;
+            public static global::H3Lib.Il2CppMethod RegisterBindingComposite => _m168;
+            public static global::H3Lib.Il2CppMethod TryGetBindingComposite => _m170;
+            public static global::H3Lib.Il2CppMethod DisableAllEnabledActions => _m172;
+            public static global::H3Lib.Il2CppMethod ListEnabledActions => _m174;
+            public static global::H3Lib.Il2CppMethod ListEnabledActions_1 => _m176;
+            public static global::H3Lib.Il2CppMethod RunInitializeInPlayer => _m178;
+            public static global::H3Lib.Il2CppMethod EnsureInitialized => _m180;
+            public static global::H3Lib.Il2CppMethod InitializeInPlayer => _m182;
+            public static global::H3Lib.Il2CppMethod RunInitialUpdate => _m184;
+            public static global::H3Lib.Il2CppMethod PerformDefaultPluginInitialization => _m186;
         }
     }
 
@@ -32591,6 +32852,8 @@ namespace H3Game.UnityEngine.InputSystem.HID
         [global::System.Runtime.InteropServices.FieldOffset(44)] public int reportSizeInBits;
         [global::System.Runtime.InteropServices.FieldOffset(48)] public int reportOffsetInBits;
         [global::System.Runtime.InteropServices.FieldOffset(52)] public global::H3Game.UnityEngine.InputSystem.HID.HID_HIDElementFlags flags;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public int? usageMin;
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public int? usageMax;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_hasNullState")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -33040,6 +33303,16 @@ namespace H3Game.UnityEngine.InputSystem.HID
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.InputSystem.HID", "HIDParser").Nested("HIDItemStateGlobal"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int? usagePage;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public int? logicalMinimum;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public int? logicalMaximum;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public int? physicalMinimum;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public int? physicalMaximum;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public int? unitExponent;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public int? unit;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public int? reportSize;
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public int? reportCount;
+        [global::System.Runtime.InteropServices.FieldOffset(72)] public int? reportId;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetUsagePage", "System.Int32", "UnityEngine.InputSystem.HID.HIDParser.HIDItemStateLocal&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -33089,6 +33362,15 @@ namespace H3Game.UnityEngine.InputSystem.HID
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.InputSystem.HID", "HIDParser").Nested("HIDItemStateLocal"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int? usage;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public int? usageMinimum;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public int? usageMaximum;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public int? designatorIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public int? designatorMinimum;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public int? designatorMaximum;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public int? stringIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public int? stringMinimum;
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public int? stringMaximum;
         [global::System.Runtime.InteropServices.FieldOffset(72)] public nint __usageList;
         public global::H3Lib.GameList<int>? usageList { get => global::H3Lib.GameList<int>.From(__usageList, global::H3Lib.GameItem.Value<int>()); set => __usageList = (nint)value; }
         static global::H3Lib.Il2CppMethod __m0;
@@ -33174,6 +33456,22 @@ namespace H3Game.UnityEngine.InputSystem.HID
         [global::System.Runtime.InteropServices.FieldOffset(0)] public int reportId;
         [global::System.Runtime.InteropServices.FieldOffset(4)] public global::H3Game.UnityEngine.InputSystem.HID.HID_HIDReportType reportType;
         [global::System.Runtime.InteropServices.FieldOffset(8)] public int currentBitOffset;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("FindOrAddReport", "System.Nullable<System.Int32>", "UnityEngine.InputSystem.HID.HID.HIDReportType", "System.Collections.Generic.List<UnityEngine.InputSystem.HID.HIDParser.HIDReportData>")) : __m0;
+        public static int FindOrAddReport(int? reportId, global::H3Game.UnityEngine.InputSystem.HID.HID_HIDReportType reportType, global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.HID.HIDParser_HIDReportData>? reports)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)(&reportId);
+            __a[1] = (nint)(&reportType);
+            __a[2] = (nint)reports;
+            nint __r = _m0.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        /// <summary>The game methods of HIDParser_HIDReportData, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod FindOrAddReport => _m0;
+        }
     }
 
     // UnityEngine.InputSystem.HID.HIDSupport (Unity.InputSystem.dll)
@@ -34184,39 +34482,47 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
         static global::H3Lib.Il2CppMethod __m38;
         static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("set_isNoisy", "System.Boolean")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("get_Item", "System.String")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("get_canRunInBackground")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("GetValueType")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("set_canRunInBackground", "System.Nullable<System.Boolean>")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("FromType", "System.String", "System.Type")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("get_Item", "System.String")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("ToJson")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("FindControl", "UnityEngine.InputSystem.Utilities.InternedString")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("FromJson", "System.String")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("FindControlIncludingArrayElements", "System.String", "System.Int32&")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("AddControlItems", "System.Type", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>", "System.String")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("GetValueType")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("AddControlItemsFromFields", "System.Type", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>", "System.String")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("FromType", "System.String", "System.Type")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("AddControlItemsFromProperties", "System.Type", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>", "System.String")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("ToJson")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("AddControlItemsFromMembers", "System.Reflection.MemberInfo[]", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>", "System.String")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("FromJson", "System.String")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("AddControlItemsFromMember", "System.Reflection.MemberInfo", "UnityEngine.InputSystem.Layouts.InputControlAttribute[]", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("AddControlItems", "System.Type", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>", "System.String")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("CreateControlItemFromMember", "System.Reflection.MemberInfo", "UnityEngine.InputSystem.Layouts.InputControlAttribute")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("AddControlItemsFromFields", "System.Type", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>", "System.String")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("InferLayoutFromValueType", "System.Type")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("AddControlItemsFromProperties", "System.Type", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>", "System.String")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("MergeLayout", "UnityEngine.InputSystem.Layouts.InputControlLayout")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("AddControlItemsFromMembers", "System.Reflection.MemberInfo[]", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>", "System.String")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("CreateLookupTableForControls", "UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem[]", "System.Collections.Generic.List<System.String>")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("AddControlItemsFromMember", "System.Reflection.MemberInfo", "UnityEngine.InputSystem.Layouts.InputControlAttribute[]", "System.Collections.Generic.List<UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem>")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("VariantsMatch", "UnityEngine.InputSystem.Utilities.InternedString", "UnityEngine.InputSystem.Utilities.InternedString")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("CreateControlItemFromMember", "System.Reflection.MemberInfo", "UnityEngine.InputSystem.Layouts.InputControlAttribute")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("VariantsMatch", "System.String", "System.String")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("InferLayoutFromValueType", "System.Type")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("CacheRef")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("MergeLayout", "UnityEngine.InputSystem.Layouts.InputControlLayout")) : __m72;
+        static global::H3Lib.Il2CppMethod __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("CreateLookupTableForControls", "UnityEngine.InputSystem.Layouts.InputControlLayout.ControlItem[]", "System.Collections.Generic.List<System.String>")) : __m74;
+        static global::H3Lib.Il2CppMethod __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("VariantsMatch", "UnityEngine.InputSystem.Utilities.InternedString", "UnityEngine.InputSystem.Utilities.InternedString")) : __m76;
+        static global::H3Lib.Il2CppMethod __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("VariantsMatch", "System.String", "System.String")) : __m78;
+        static global::H3Lib.Il2CppMethod __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("CacheRef")) : __m80;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("s_DefaultVariant")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -34397,16 +34703,48 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
                 _m38.InvokeRaw(Ptr, __a);
             }
         }
+        public bool? canRunInBackground
+        {
+            get
+            {
+                nint __r = _m40.InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m42.InvokeRaw(Ptr, __a);
+            }
+        }
         public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem get_Item(string path)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = path == null ? 0 : global::H3Lib.Il2Cpp.String(path);
-            nint __r = _m40.InvokeRaw(Ptr, __a);
+            nint __r = _m44.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem? FindControl(global::H3Game.UnityEngine.InputSystem.Utilities.InternedString path)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&path);
+            nint __r = _m46.InvokeRaw(Ptr, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem? FindControlIncludingArrayElements(string path, ref int arrayIndex)
+        {
+            fixed (int* __p1 = &arrayIndex)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = path == null ? 0 : global::H3Lib.Il2Cpp.String(path);
+                __a[1] = (nint)__p1;
+                nint __r = _m48.InvokeRaw(Ptr, __a);
+                return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
         }
         public nint GetValueType()
         {
-            nint __r = _m42.InvokeRaw(Ptr, null);
+            nint __r = _m50.InvokeRaw(Ptr, null);
             return __r;
         }
         public static global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout? FromType(string name, nint type)
@@ -34414,19 +34752,19 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
             nint* __a = stackalloc nint[2];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
             __a[1] = type;
-            nint __r = _m44.InvokeRaw(0, __a);
+            nint __r = _m52.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout.From(__r);
         }
         public string ToJson()
         {
-            nint __r = _m46.InvokeRaw(Ptr, null);
+            nint __r = _m54.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout? FromJson(string json)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = json == null ? 0 : global::H3Lib.Il2Cpp.String(json);
-            nint __r = _m48.InvokeRaw(0, __a);
+            nint __r = _m56.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout.From(__r);
         }
         public static void AddControlItems(nint type, global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem>? controlLayouts, string layoutName)
@@ -34435,7 +34773,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
             __a[0] = type;
             __a[1] = (nint)controlLayouts;
             __a[2] = layoutName == null ? 0 : global::H3Lib.Il2Cpp.String(layoutName);
-            _m50.InvokeRaw(0, __a);
+            _m58.InvokeRaw(0, __a);
         }
         public static void AddControlItemsFromFields(nint type, global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem>? controlLayouts, string layoutName)
         {
@@ -34443,7 +34781,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
             __a[0] = type;
             __a[1] = (nint)controlLayouts;
             __a[2] = layoutName == null ? 0 : global::H3Lib.Il2Cpp.String(layoutName);
-            _m52.InvokeRaw(0, __a);
+            _m60.InvokeRaw(0, __a);
         }
         public static void AddControlItemsFromProperties(nint type, global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem>? controlLayouts, string layoutName)
         {
@@ -34451,7 +34789,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
             __a[0] = type;
             __a[1] = (nint)controlLayouts;
             __a[2] = layoutName == null ? 0 : global::H3Lib.Il2Cpp.String(layoutName);
-            _m54.InvokeRaw(0, __a);
+            _m62.InvokeRaw(0, __a);
         }
         public static void AddControlItemsFromMembers(nint members, global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem>? controlItems, string layoutName)
         {
@@ -34459,7 +34797,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
             __a[0] = members;
             __a[1] = (nint)controlItems;
             __a[2] = layoutName == null ? 0 : global::H3Lib.Il2Cpp.String(layoutName);
-            _m56.InvokeRaw(0, __a);
+            _m64.InvokeRaw(0, __a);
         }
         public static void AddControlItemsFromMember(nint member, global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.Layouts.InputControlAttribute?>? attributes, global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem>? controlItems)
         {
@@ -34467,35 +34805,35 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
             __a[0] = member;
             __a[1] = (nint)attributes;
             __a[2] = (nint)controlItems;
-            _m58.InvokeRaw(0, __a);
+            _m66.InvokeRaw(0, __a);
         }
         public static global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem CreateControlItemFromMember(nint member, global::H3Game.UnityEngine.InputSystem.Layouts.InputControlAttribute? attribute)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = member;
             __a[1] = (nint)attribute;
-            nint __r = _m60.InvokeRaw(0, __a);
+            nint __r = _m68.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static string InferLayoutFromValueType(nint type)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = type;
-            nint __r = _m62.InvokeRaw(0, __a);
+            nint __r = _m70.InvokeRaw(0, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public void MergeLayout(global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout? other)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)other;
-            _m64.InvokeRaw(Ptr, __a);
+            _m72.InvokeRaw(Ptr, __a);
         }
         public static global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem>? CreateLookupTableForControls(global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem>? controlItems, global::H3Lib.GameList<string?>? variants)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)controlItems;
             __a[1] = (nint)variants;
-            nint __r = _m66.InvokeRaw(0, __a);
+            nint __r = _m74.InvokeRaw(0, __a);
             return global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem>.From(__r, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_ControlItem>());
         }
         public static bool VariantsMatch(global::H3Game.UnityEngine.InputSystem.Utilities.InternedString expected, global::H3Game.UnityEngine.InputSystem.Utilities.InternedString actual)
@@ -34503,7 +34841,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&expected);
             __a[1] = (nint)(&actual);
-            nint __r = _m68.InvokeRaw(0, __a);
+            nint __r = _m76.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static bool VariantsMatch(string expected, string actual)
@@ -34511,12 +34849,12 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
             nint* __a = stackalloc nint[2];
             __a[0] = expected == null ? 0 : global::H3Lib.Il2Cpp.String(expected);
             __a[1] = actual == null ? 0 : global::H3Lib.Il2Cpp.String(actual);
-            nint __r = _m70.InvokeRaw(0, __a);
+            nint __r = _m78.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_CacheRefInstance CacheRef()
         {
-            nint __r = _m72.InvokeRaw(0, null);
+            nint __r = _m80.InvokeRaw(0, null);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_CacheRefInstance*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.Utilities.InternedString s_DefaultVariant { get => _f0.GetStatic<global::H3Game.UnityEngine.InputSystem.Utilities.InternedString>(); set => _f0.SetStatic(value); }
@@ -34536,23 +34874,25 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
         /// <summary>The game methods of InputControlLayout, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod get_Item => _m40;
-            public static global::H3Lib.Il2CppMethod GetValueType => _m42;
-            public static global::H3Lib.Il2CppMethod FromType => _m44;
-            public static global::H3Lib.Il2CppMethod ToJson => _m46;
-            public static global::H3Lib.Il2CppMethod FromJson => _m48;
-            public static global::H3Lib.Il2CppMethod AddControlItems => _m50;
-            public static global::H3Lib.Il2CppMethod AddControlItemsFromFields => _m52;
-            public static global::H3Lib.Il2CppMethod AddControlItemsFromProperties => _m54;
-            public static global::H3Lib.Il2CppMethod AddControlItemsFromMembers => _m56;
-            public static global::H3Lib.Il2CppMethod AddControlItemsFromMember => _m58;
-            public static global::H3Lib.Il2CppMethod CreateControlItemFromMember => _m60;
-            public static global::H3Lib.Il2CppMethod InferLayoutFromValueType => _m62;
-            public static global::H3Lib.Il2CppMethod MergeLayout => _m64;
-            public static global::H3Lib.Il2CppMethod CreateLookupTableForControls => _m66;
-            public static global::H3Lib.Il2CppMethod VariantsMatch => _m68;
-            public static global::H3Lib.Il2CppMethod VariantsMatch_1 => _m70;
-            public static global::H3Lib.Il2CppMethod CacheRef => _m72;
+            public static global::H3Lib.Il2CppMethod get_Item => _m44;
+            public static global::H3Lib.Il2CppMethod FindControl => _m46;
+            public static global::H3Lib.Il2CppMethod FindControlIncludingArrayElements => _m48;
+            public static global::H3Lib.Il2CppMethod GetValueType => _m50;
+            public static global::H3Lib.Il2CppMethod FromType => _m52;
+            public static global::H3Lib.Il2CppMethod ToJson => _m54;
+            public static global::H3Lib.Il2CppMethod FromJson => _m56;
+            public static global::H3Lib.Il2CppMethod AddControlItems => _m58;
+            public static global::H3Lib.Il2CppMethod AddControlItemsFromFields => _m60;
+            public static global::H3Lib.Il2CppMethod AddControlItemsFromProperties => _m62;
+            public static global::H3Lib.Il2CppMethod AddControlItemsFromMembers => _m64;
+            public static global::H3Lib.Il2CppMethod AddControlItemsFromMember => _m66;
+            public static global::H3Lib.Il2CppMethod CreateControlItemFromMember => _m68;
+            public static global::H3Lib.Il2CppMethod InferLayoutFromValueType => _m70;
+            public static global::H3Lib.Il2CppMethod MergeLayout => _m72;
+            public static global::H3Lib.Il2CppMethod CreateLookupTableForControls => _m74;
+            public static global::H3Lib.Il2CppMethod VariantsMatch => _m76;
+            public static global::H3Lib.Il2CppMethod VariantsMatch_1 => _m78;
+            public static global::H3Lib.Il2CppMethod CacheRef => _m80;
         }
     }
 
@@ -34588,21 +34928,25 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
         static global::H3Lib.Il2CppMethod __m22;
         static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_extendsLayout", "System.String")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("AddControl", "System.String")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_updateBeforeRender")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("WithName", "System.String")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("set_updateBeforeRender", "System.Nullable<System.Boolean>")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("WithDisplayName", "System.String")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("AddControl", "System.String")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("WithFormat", "UnityEngine.InputSystem.Utilities.FourCC")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("WithName", "System.String")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("WithFormat", "System.String")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("WithDisplayName", "System.String")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("WithSizeInBytes", "System.Int32")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("WithFormat", "UnityEngine.InputSystem.Utilities.FourCC")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("Extend", "System.String")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("WithFormat", "System.String")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("Build")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("WithSizeInBytes", "System.Int32")) : __m38;
+        static global::H3Lib.Il2CppMethod __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("Extend", "System.String")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("Build")) : __m42;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_ExtendsLayout")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -34693,58 +35037,72 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
+        public bool? updateBeforeRender
+        {
+            get
+            {
+                nint __r = _m24.InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m26.InvokeRaw(Ptr, __a);
+            }
+        }
         public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder_ControlBuilder AddControl(string name)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            nint __r = _m24.InvokeRaw(Ptr, __a);
+            nint __r = _m28.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder_ControlBuilder*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder? WithName(string name)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            nint __r = _m26.InvokeRaw(Ptr, __a);
+            nint __r = _m30.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder? WithDisplayName(string displayName)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = displayName == null ? 0 : global::H3Lib.Il2Cpp.String(displayName);
-            nint __r = _m28.InvokeRaw(Ptr, __a);
+            nint __r = _m32.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder? WithFormat(global::H3Game.UnityEngine.InputSystem.Utilities.FourCC format)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&format);
-            nint __r = _m30.InvokeRaw(Ptr, __a);
+            nint __r = _m34.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder? WithFormat(string format)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = format == null ? 0 : global::H3Lib.Il2Cpp.String(format);
-            nint __r = _m32.InvokeRaw(Ptr, __a);
+            nint __r = _m36.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder? WithSizeInBytes(int sizeInBytes)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&sizeInBytes);
-            nint __r = _m34.InvokeRaw(Ptr, __a);
+            nint __r = _m38.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder? Extend(string baseLayoutName)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = baseLayoutName == null ? 0 : global::H3Lib.Il2Cpp.String(baseLayoutName);
-            nint __r = _m36.InvokeRaw(Ptr, __a);
+            nint __r = _m40.InvokeRaw(Ptr, __a);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout_Builder.From(__r);
         }
         public global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout? Build()
         {
-            nint __r = _m38.InvokeRaw(Ptr, null);
+            nint __r = _m42.InvokeRaw(Ptr, null);
             return global::H3Game.UnityEngine.InputSystem.Layouts.InputControlLayout.From(__r);
         }
         public string m_ExtendsLayout { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
@@ -34753,14 +35111,14 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
         /// <summary>The game methods of InputControlLayout_Builder, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod AddControl => _m24;
-            public static global::H3Lib.Il2CppMethod WithName => _m26;
-            public static global::H3Lib.Il2CppMethod WithDisplayName => _m28;
-            public static global::H3Lib.Il2CppMethod WithFormat => _m30;
-            public static global::H3Lib.Il2CppMethod WithFormat_1 => _m32;
-            public static global::H3Lib.Il2CppMethod WithSizeInBytes => _m34;
-            public static global::H3Lib.Il2CppMethod Extend => _m36;
-            public static global::H3Lib.Il2CppMethod Build => _m38;
+            public static global::H3Lib.Il2CppMethod AddControl => _m28;
+            public static global::H3Lib.Il2CppMethod WithName => _m30;
+            public static global::H3Lib.Il2CppMethod WithDisplayName => _m32;
+            public static global::H3Lib.Il2CppMethod WithFormat => _m34;
+            public static global::H3Lib.Il2CppMethod WithFormat_1 => _m36;
+            public static global::H3Lib.Il2CppMethod WithSizeInBytes => _m38;
+            public static global::H3Lib.Il2CppMethod Extend => _m40;
+            public static global::H3Lib.Il2CppMethod Build => _m42;
         }
     }
 
@@ -38075,6 +38433,20 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
         public static InputDeviceCommandDelegate? From(nint p) => p == 0 ? null : new InputDeviceCommandDelegate(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.InputSystem.LowLevel", "InputDeviceCommandDelegate"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m0;
+        public long? EndInvoke(nint result)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = result;
+            nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            return __r == 0 ? null : *(long*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        /// <summary>The game methods of InputDeviceCommandDelegate, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod EndInvoke => _m0;
+        }
     }
 
     // UnityEngine.InputSystem.LowLevel.InputDeviceExecuteCommandDelegate (Unity.InputSystem.dll)
@@ -40780,6 +41152,9 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
         public int m_HeadIndex { get => _f6.Get<int>(Ptr); set => _f6.Set(Ptr, value); }
         public uint m_CurrentVersion { get => _f7.Get<uint>(Ptr); set => _f7.Set(Ptr, value); }
         public bool m_AddNewControls { get => _f8.Get<bool>(Ptr); set => _f8.Set(Ptr, value); }
+        /// <summary>Calls your function when onRecordAdded is raised.</summary>
+        public global::H3Lib.GameListener ListenOnRecordAdded(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputStateHistory_Record> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "<onRecordAdded>k__BackingField", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputStateHistory_Record>())), "System.Action<UnityEngine.InputSystem.LowLevel.InputStateHistory.Record>");
         /// <summary>The game methods of InputStateHistory, for Hook.Install.</summary>
         public static class Methods
         {
@@ -46545,105 +46920,113 @@ namespace H3Game.UnityEngine.InputSystem.Users
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_id")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_platformUserAccountName")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_platformUserAccountHandle")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_platformUserAccountId")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_platformUserAccountName")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_actions")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_platformUserAccountId")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_controlSchemeMatch")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_actions")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_hasMissingRequiredDevices")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_controlScheme")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_listenForUnpairedDeviceActivity")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_controlSchemeMatch")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_listenForUnpairedDeviceActivity", "System.Int32")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_hasMissingRequiredDevices")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("add_onChange", "System.Action<UnityEngine.InputSystem.Users.InputUser,UnityEngine.InputSystem.Users.InputUserChange,UnityEngine.InputSystem.InputDevice>")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_listenForUnpairedDeviceActivity")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("remove_onChange", "System.Action<UnityEngine.InputSystem.Users.InputUser,UnityEngine.InputSystem.Users.InputUserChange,UnityEngine.InputSystem.InputDevice>")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_listenForUnpairedDeviceActivity", "System.Int32")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("add_onUnpairedDeviceUsed", "System.Action<UnityEngine.InputSystem.InputControl,UnityEngine.InputSystem.LowLevel.InputEventPtr>")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("add_onChange", "System.Action<UnityEngine.InputSystem.Users.InputUser,UnityEngine.InputSystem.Users.InputUserChange,UnityEngine.InputSystem.InputDevice>")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("remove_onUnpairedDeviceUsed", "System.Action<UnityEngine.InputSystem.InputControl,UnityEngine.InputSystem.LowLevel.InputEventPtr>")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("remove_onChange", "System.Action<UnityEngine.InputSystem.Users.InputUser,UnityEngine.InputSystem.Users.InputUserChange,UnityEngine.InputSystem.InputDevice>")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("add_onPrefilterUnpairedDeviceActivity", "System.Func<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.LowLevel.InputEventPtr,System.Boolean>")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("add_onUnpairedDeviceUsed", "System.Action<UnityEngine.InputSystem.InputControl,UnityEngine.InputSystem.LowLevel.InputEventPtr>")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("remove_onPrefilterUnpairedDeviceActivity", "System.Func<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.LowLevel.InputEventPtr,System.Boolean>")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("remove_onUnpairedDeviceUsed", "System.Action<UnityEngine.InputSystem.InputControl,UnityEngine.InputSystem.LowLevel.InputEventPtr>")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("AssociateActionsWithUser", "UnityEngine.InputSystem.IInputActionCollection")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("add_onPrefilterUnpairedDeviceActivity", "System.Func<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.LowLevel.InputEventPtr,System.Boolean>")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ActivateControlScheme", "System.String")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("remove_onPrefilterUnpairedDeviceActivity", "System.Func<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.LowLevel.InputEventPtr,System.Boolean>")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("TryFindControlScheme", "System.String", "UnityEngine.InputSystem.InputControlScheme&")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("AssociateActionsWithUser", "UnityEngine.InputSystem.IInputActionCollection")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("FindControlScheme", "System.String", "UnityEngine.InputSystem.InputControlScheme&")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ActivateControlScheme", "System.String")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ActivateControlScheme", "UnityEngine.InputSystem.InputControlScheme")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("TryFindControlScheme", "System.String", "UnityEngine.InputSystem.InputControlScheme&")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ActivateControlSchemeInternal", "System.Int32", "UnityEngine.InputSystem.InputControlScheme")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("FindControlScheme", "System.String", "UnityEngine.InputSystem.InputControlScheme&")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("UnpairDevice", "UnityEngine.InputSystem.InputDevice")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("ActivateControlScheme", "UnityEngine.InputSystem.InputControlScheme")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("UnpairDevices")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("ActivateControlSchemeInternal", "System.Int32", "UnityEngine.InputSystem.InputControlScheme")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("RemoveLostDevicesForUser", "System.Int32")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("UnpairDevice", "UnityEngine.InputSystem.InputDevice")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("UnpairDevicesAndRemoveUser")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("UnpairDevices")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("CreateUserWithoutPairedDevices")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("RemoveLostDevicesForUser", "System.Int32")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("PerformPairingWithDevice", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Users.InputUser", "UnityEngine.InputSystem.Users.InputUserPairingOptions")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("UnpairDevicesAndRemoveUser")) : __m54;
         static global::H3Lib.Il2CppMethod __m56;
-        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("InitiateUserAccountSelection", "System.Int32", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Users.InputUserPairingOptions")) : __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("FindUserPairedToDevice", "UnityEngine.InputSystem.InputDevice")) : __m56;
         static global::H3Lib.Il2CppMethod __m58;
-        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("AddUser")) : __m58;
+        static global::H3Lib.Il2CppMethod _m58 => __m58.IsNull ? (__m58 = M.Class.Method("FindUserByAccount", "UnityEngine.InputSystem.Users.InputUserAccountHandle")) : __m58;
         static global::H3Lib.Il2CppMethod __m60;
-        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("RemoveUser", "System.Int32")) : __m60;
+        static global::H3Lib.Il2CppMethod _m60 => __m60.IsNull ? (__m60 = M.Class.Method("CreateUserWithoutPairedDevices")) : __m60;
         static global::H3Lib.Il2CppMethod __m62;
-        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("Notify", "System.Int32", "UnityEngine.InputSystem.Users.InputUserChange", "UnityEngine.InputSystem.InputDevice")) : __m62;
+        static global::H3Lib.Il2CppMethod _m62 => __m62.IsNull ? (__m62 = M.Class.Method("PerformPairingWithDevice", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Users.InputUser", "UnityEngine.InputSystem.Users.InputUserPairingOptions")) : __m62;
         static global::H3Lib.Il2CppMethod __m64;
-        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("TryFindUserIndex", "System.UInt32")) : __m64;
+        static global::H3Lib.Il2CppMethod _m64 => __m64.IsNull ? (__m64 = M.Class.Method("InitiateUserAccountSelection", "System.Int32", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.Users.InputUserPairingOptions")) : __m64;
         static global::H3Lib.Il2CppMethod __m66;
-        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("TryFindUserIndex", "UnityEngine.InputSystem.Users.InputUserAccountHandle")) : __m66;
+        static global::H3Lib.Il2CppMethod _m66 => __m66.IsNull ? (__m66 = M.Class.Method("AddUser")) : __m66;
         static global::H3Lib.Il2CppMethod __m68;
-        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("TryFindUserIndex", "UnityEngine.InputSystem.InputDevice")) : __m68;
+        static global::H3Lib.Il2CppMethod _m68 => __m68.IsNull ? (__m68 = M.Class.Method("RemoveUser", "System.Int32")) : __m68;
         static global::H3Lib.Il2CppMethod __m70;
-        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("AddDeviceToUser", "System.Int32", "UnityEngine.InputSystem.InputDevice", "System.Boolean", "System.Boolean")) : __m70;
+        static global::H3Lib.Il2CppMethod _m70 => __m70.IsNull ? (__m70 = M.Class.Method("Notify", "System.Int32", "UnityEngine.InputSystem.Users.InputUserChange", "UnityEngine.InputSystem.InputDevice")) : __m70;
         static global::H3Lib.Il2CppMethod __m72;
-        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("RemoveDeviceFromUser", "System.Int32", "UnityEngine.InputSystem.InputDevice", "System.Boolean")) : __m72;
+        static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("TryFindUserIndex", "System.UInt32")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("UpdateControlSchemeMatch", "System.Int32", "System.Boolean")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("TryFindUserIndex", "UnityEngine.InputSystem.Users.InputUserAccountHandle")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("UpdatePlatformUserAccount", "System.Int32", "UnityEngine.InputSystem.InputDevice")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("TryFindUserIndex", "UnityEngine.InputSystem.InputDevice")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("InitiateUserAccountSelectionAtPlatformLevel", "UnityEngine.InputSystem.InputDevice")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("AddDeviceToUser", "System.Int32", "UnityEngine.InputSystem.InputDevice", "System.Boolean", "System.Boolean")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("OnActionChange", "System.Object", "UnityEngine.InputSystem.InputActionChange")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("RemoveDeviceFromUser", "System.Int32", "UnityEngine.InputSystem.InputDevice", "System.Boolean")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("OnDeviceChange", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.InputDeviceChange")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("UpdateControlSchemeMatch", "System.Int32", "System.Boolean")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("FindLostDevice", "UnityEngine.InputSystem.InputDevice", "System.Int32")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("UpdatePlatformUserAccount", "System.Int32", "UnityEngine.InputSystem.InputDevice")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("OnEvent", "UnityEngine.InputSystem.LowLevel.InputEventPtr", "UnityEngine.InputSystem.InputDevice")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("InitiateUserAccountSelectionAtPlatformLevel", "UnityEngine.InputSystem.InputDevice")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("SaveAndResetState")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("OnActionChange", "System.Object", "UnityEngine.InputSystem.InputActionChange")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("HookIntoActionChange")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("OnDeviceChange", "UnityEngine.InputSystem.InputDevice", "UnityEngine.InputSystem.InputDeviceChange")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("UnhookFromActionChange")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("FindLostDevice", "UnityEngine.InputSystem.InputDevice", "System.Int32")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("HookIntoDeviceChange")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("OnEvent", "UnityEngine.InputSystem.LowLevel.InputEventPtr", "UnityEngine.InputSystem.InputDevice")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("UnhookFromDeviceChange")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("SaveAndResetState")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("HookIntoEvents")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("HookIntoActionChange")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("UnhookFromDeviceStateChange")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("UnhookFromActionChange")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("DisposeAndResetGlobalState")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("HookIntoDeviceChange")) : __m102;
         static global::H3Lib.Il2CppMethod __m104;
-        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("ResetGlobals")) : __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("UnhookFromDeviceChange")) : __m104;
+        static global::H3Lib.Il2CppMethod __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("HookIntoEvents")) : __m106;
+        static global::H3Lib.Il2CppMethod __m108;
+        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("UnhookFromDeviceStateChange")) : __m108;
+        static global::H3Lib.Il2CppMethod __m110;
+        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("DisposeAndResetGlobalState")) : __m110;
+        static global::H3Lib.Il2CppMethod __m112;
+        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("ResetGlobals")) : __m112;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("k_InputUserOnChangeMarker")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -46683,18 +47066,18 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 }
             }
         }
-        public string platformUserAccountName
+        public global::H3Game.UnityEngine.InputSystem.Users.InputUserAccountHandle? platformUserAccountHandle
         {
             get
             {
                 fixed (InputUser* __s = &this)
                 {
                     nint __r = _m6.InvokeRaw((nint)__s, null);
-                    return global::H3Lib.Il2Cpp.ToManaged(__r);
+                    return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.Users.InputUserAccountHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
                 }
             }
         }
-        public string platformUserAccountId
+        public string platformUserAccountName
         {
             get
             {
@@ -46705,14 +47088,36 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 }
             }
         }
-        public nint actions
+        public string platformUserAccountId
         {
             get
             {
                 fixed (InputUser* __s = &this)
                 {
                     nint __r = _m10.InvokeRaw((nint)__s, null);
+                    return global::H3Lib.Il2Cpp.ToManaged(__r);
+                }
+            }
+        }
+        public nint actions
+        {
+            get
+            {
+                fixed (InputUser* __s = &this)
+                {
+                    nint __r = _m12.InvokeRaw((nint)__s, null);
                     return __r;
+                }
+            }
+        }
+        public global::H3Game.UnityEngine.InputSystem.InputControlScheme? controlScheme
+        {
+            get
+            {
+                fixed (InputUser* __s = &this)
+                {
+                    nint __r = _m14.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.InputControlScheme*)global::H3Lib.Il2Cpp.Unbox(__r);
                 }
             }
         }
@@ -46722,7 +47127,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
             {
                 fixed (InputUser* __s = &this)
                 {
-                    nint __r = _m12.InvokeRaw((nint)__s, null);
+                    nint __r = _m16.InvokeRaw((nint)__s, null);
                     return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.InputControlScheme_MatchResult*)global::H3Lib.Il2Cpp.Unbox(__r);
                 }
             }
@@ -46733,7 +47138,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
             {
                 fixed (InputUser* __s = &this)
                 {
-                    nint __r = _m14.InvokeRaw((nint)__s, null);
+                    nint __r = _m18.InvokeRaw((nint)__s, null);
                     return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
                 }
             }
@@ -46742,51 +47147,51 @@ namespace H3Game.UnityEngine.InputSystem.Users
         {
             get
             {
-                nint __r = _m16.InvokeRaw(0, null);
+                nint __r = _m20.InvokeRaw(0, null);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m18.InvokeRaw(0, __a);
+                _m22.InvokeRaw(0, __a);
             }
         }
         public static void add_onChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m20.InvokeRaw(0, __a);
+            _m24.InvokeRaw(0, __a);
         }
         public static void remove_onChange(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m22.InvokeRaw(0, __a);
+            _m26.InvokeRaw(0, __a);
         }
         public static void add_onUnpairedDeviceUsed(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m24.InvokeRaw(0, __a);
+            _m28.InvokeRaw(0, __a);
         }
         public static void remove_onUnpairedDeviceUsed(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m26.InvokeRaw(0, __a);
+            _m30.InvokeRaw(0, __a);
         }
         public static void add_onPrefilterUnpairedDeviceActivity(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m28.InvokeRaw(0, __a);
+            _m32.InvokeRaw(0, __a);
         }
         public static void remove_onPrefilterUnpairedDeviceActivity(nint value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = value;
-            _m30.InvokeRaw(0, __a);
+            _m34.InvokeRaw(0, __a);
         }
         public void AssociateActionsWithUser(nint actions)
         {
@@ -46794,7 +47199,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = actions;
-                _m32.InvokeRaw((nint)__s, __a);
+                _m36.InvokeRaw((nint)__s, __a);
             }
         }
         public global::H3Game.UnityEngine.InputSystem.Users.InputUser_ControlSchemeChangeSyntax ActivateControlScheme(string schemeName)
@@ -46803,7 +47208,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = schemeName == null ? 0 : global::H3Lib.Il2Cpp.String(schemeName);
-                nint __r = _m34.InvokeRaw((nint)__s, __a);
+                nint __r = _m38.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.Users.InputUser_ControlSchemeChangeSyntax*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -46815,7 +47220,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 nint* __a = stackalloc nint[2];
                 __a[0] = schemeName == null ? 0 : global::H3Lib.Il2Cpp.String(schemeName);
                 __a[1] = (nint)__p1;
-                nint __r = _m36.InvokeRaw((nint)__s, __a);
+                nint __r = _m40.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -46827,7 +47232,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 nint* __a = stackalloc nint[2];
                 __a[0] = schemeName == null ? 0 : global::H3Lib.Il2Cpp.String(schemeName);
                 __a[1] = (nint)__p1;
-                _m38.InvokeRaw((nint)__s, __a);
+                _m42.InvokeRaw((nint)__s, __a);
             }
         }
         public global::H3Game.UnityEngine.InputSystem.Users.InputUser_ControlSchemeChangeSyntax ActivateControlScheme(global::H3Game.UnityEngine.InputSystem.InputControlScheme scheme)
@@ -46836,7 +47241,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&scheme);
-                nint __r = _m40.InvokeRaw((nint)__s, __a);
+                nint __r = _m44.InvokeRaw((nint)__s, __a);
                 return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.Users.InputUser_ControlSchemeChangeSyntax*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -46847,7 +47252,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&userIndex);
                 __a[1] = (nint)(&scheme);
-                _m42.InvokeRaw((nint)__s, __a);
+                _m46.InvokeRaw((nint)__s, __a);
             }
         }
         public void UnpairDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
@@ -46856,32 +47261,46 @@ namespace H3Game.UnityEngine.InputSystem.Users
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)device;
-                _m44.InvokeRaw((nint)__s, __a);
+                _m48.InvokeRaw((nint)__s, __a);
             }
         }
         public void UnpairDevices()
         {
             fixed (InputUser* __s = &this)
             {
-                _m46.InvokeRaw((nint)__s, null);
+                _m50.InvokeRaw((nint)__s, null);
             }
         }
         public static void RemoveLostDevicesForUser(int userIndex)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&userIndex);
-            _m48.InvokeRaw(0, __a);
+            _m52.InvokeRaw(0, __a);
         }
         public void UnpairDevicesAndRemoveUser()
         {
             fixed (InputUser* __s = &this)
             {
-                _m50.InvokeRaw((nint)__s, null);
+                _m54.InvokeRaw((nint)__s, null);
             }
+        }
+        public static global::H3Game.UnityEngine.InputSystem.Users.InputUser? FindUserPairedToDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)device;
+            nint __r = _m56.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.Users.InputUser*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.UnityEngine.InputSystem.Users.InputUser? FindUserByAccount(global::H3Game.UnityEngine.InputSystem.Users.InputUserAccountHandle platformUserAccountHandle)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&platformUserAccountHandle);
+            nint __r = _m58.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.Users.InputUser*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.Users.InputUser CreateUserWithoutPairedDevices()
         {
-            nint __r = _m52.InvokeRaw(0, null);
+            nint __r = _m60.InvokeRaw(0, null);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.Users.InputUser*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.UnityEngine.InputSystem.Users.InputUser PerformPairingWithDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device, global::H3Game.UnityEngine.InputSystem.Users.InputUser user, global::H3Game.UnityEngine.InputSystem.Users.InputUserPairingOptions options)
@@ -46890,7 +47309,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
             __a[0] = (nint)device;
             __a[1] = (nint)(&user);
             __a[2] = (nint)(&options);
-            nint __r = _m54.InvokeRaw(0, __a);
+            nint __r = _m62.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.InputSystem.Users.InputUser*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static bool InitiateUserAccountSelection(int userIndex, global::H3Game.UnityEngine.InputSystem.InputDevice? device, global::H3Game.UnityEngine.InputSystem.Users.InputUserPairingOptions options)
@@ -46899,19 +47318,19 @@ namespace H3Game.UnityEngine.InputSystem.Users
             __a[0] = (nint)(&userIndex);
             __a[1] = (nint)device;
             __a[2] = (nint)(&options);
-            nint __r = _m56.InvokeRaw(0, __a);
+            nint __r = _m64.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int AddUser()
         {
-            nint __r = _m58.InvokeRaw(0, null);
+            nint __r = _m66.InvokeRaw(0, null);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void RemoveUser(int userIndex)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&userIndex);
-            _m60.InvokeRaw(0, __a);
+            _m68.InvokeRaw(0, __a);
         }
         public static void Notify(int userIndex, global::H3Game.UnityEngine.InputSystem.Users.InputUserChange change, global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
@@ -46919,27 +47338,27 @@ namespace H3Game.UnityEngine.InputSystem.Users
             __a[0] = (nint)(&userIndex);
             __a[1] = (nint)(&change);
             __a[2] = (nint)device;
-            _m62.InvokeRaw(0, __a);
+            _m70.InvokeRaw(0, __a);
         }
         public static int TryFindUserIndex(uint userId)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&userId);
-            nint __r = _m64.InvokeRaw(0, __a);
+            nint __r = _m72.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int TryFindUserIndex(global::H3Game.UnityEngine.InputSystem.Users.InputUserAccountHandle platformHandle)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&platformHandle);
-            nint __r = _m66.InvokeRaw(0, __a);
+            nint __r = _m74.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int TryFindUserIndex(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            nint __r = _m68.InvokeRaw(0, __a);
+            nint __r = _m76.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void AddDeviceToUser(int userIndex, global::H3Game.UnityEngine.InputSystem.InputDevice? device, bool asLostDevice, bool dontUpdateControlScheme)
@@ -46949,7 +47368,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
             __a[1] = (nint)device;
             __a[2] = (nint)(&asLostDevice);
             __a[3] = (nint)(&dontUpdateControlScheme);
-            _m70.InvokeRaw(0, __a);
+            _m78.InvokeRaw(0, __a);
         }
         public static void RemoveDeviceFromUser(int userIndex, global::H3Game.UnityEngine.InputSystem.InputDevice? device, bool asLostDevice)
         {
@@ -46957,28 +47376,28 @@ namespace H3Game.UnityEngine.InputSystem.Users
             __a[0] = (nint)(&userIndex);
             __a[1] = (nint)device;
             __a[2] = (nint)(&asLostDevice);
-            _m72.InvokeRaw(0, __a);
+            _m80.InvokeRaw(0, __a);
         }
         public static void UpdateControlSchemeMatch(int userIndex, bool autoPairMissing)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&userIndex);
             __a[1] = (nint)(&autoPairMissing);
-            _m74.InvokeRaw(0, __a);
+            _m82.InvokeRaw(0, __a);
         }
         public static long UpdatePlatformUserAccount(int userIndex, global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&userIndex);
             __a[1] = (nint)device;
-            nint __r = _m76.InvokeRaw(0, __a);
+            nint __r = _m84.InvokeRaw(0, __a);
             return __r == 0 ? default : *(long*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static bool InitiateUserAccountSelectionAtPlatformLevel(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)device;
-            nint __r = _m78.InvokeRaw(0, __a);
+            nint __r = _m86.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void OnActionChange(nint obj, global::H3Game.UnityEngine.InputSystem.InputActionChange change)
@@ -46986,21 +47405,21 @@ namespace H3Game.UnityEngine.InputSystem.Users
             nint* __a = stackalloc nint[2];
             __a[0] = obj;
             __a[1] = (nint)(&change);
-            _m80.InvokeRaw(0, __a);
+            _m88.InvokeRaw(0, __a);
         }
         public static void OnDeviceChange(global::H3Game.UnityEngine.InputSystem.InputDevice? device, global::H3Game.UnityEngine.InputSystem.InputDeviceChange change)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = (nint)(&change);
-            _m82.InvokeRaw(0, __a);
+            _m90.InvokeRaw(0, __a);
         }
         public static int FindLostDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device, int startIndex)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)device;
             __a[1] = (nint)(&startIndex);
-            nint __r = _m84.InvokeRaw(0, __a);
+            nint __r = _m92.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void OnEvent(global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr eventPtr, global::H3Game.UnityEngine.InputSystem.InputDevice? device)
@@ -47008,44 +47427,44 @@ namespace H3Game.UnityEngine.InputSystem.Users
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&eventPtr);
             __a[1] = (nint)device;
-            _m86.InvokeRaw(0, __a);
+            _m94.InvokeRaw(0, __a);
         }
         public static nint SaveAndResetState()
         {
-            nint __r = _m88.InvokeRaw(0, null);
+            nint __r = _m96.InvokeRaw(0, null);
             return __r;
         }
         public static void HookIntoActionChange()
         {
-            _m90.InvokeRaw(0, null);
+            _m98.InvokeRaw(0, null);
         }
         public static void UnhookFromActionChange()
         {
-            _m92.InvokeRaw(0, null);
+            _m100.InvokeRaw(0, null);
         }
         public static void HookIntoDeviceChange()
         {
-            _m94.InvokeRaw(0, null);
+            _m102.InvokeRaw(0, null);
         }
         public static void UnhookFromDeviceChange()
         {
-            _m96.InvokeRaw(0, null);
+            _m104.InvokeRaw(0, null);
         }
         public static void HookIntoEvents()
         {
-            _m98.InvokeRaw(0, null);
+            _m106.InvokeRaw(0, null);
         }
         public static void UnhookFromDeviceStateChange()
         {
-            _m100.InvokeRaw(0, null);
+            _m108.InvokeRaw(0, null);
         }
         public static void DisposeAndResetGlobalState()
         {
-            _m102.InvokeRaw(0, null);
+            _m110.InvokeRaw(0, null);
         }
         public static void ResetGlobals()
         {
-            _m104.InvokeRaw(0, null);
+            _m112.InvokeRaw(0, null);
         }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_InputUserOnChangeMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker k_InputCheckForUnpairMarker { get => _f1.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f1.SetStatic(value); }
@@ -47053,49 +47472,51 @@ namespace H3Game.UnityEngine.InputSystem.Users
         /// <summary>The game methods of InputUser, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod add_onChange => _m20;
-            public static global::H3Lib.Il2CppMethod remove_onChange => _m22;
-            public static global::H3Lib.Il2CppMethod add_onUnpairedDeviceUsed => _m24;
-            public static global::H3Lib.Il2CppMethod remove_onUnpairedDeviceUsed => _m26;
-            public static global::H3Lib.Il2CppMethod add_onPrefilterUnpairedDeviceActivity => _m28;
-            public static global::H3Lib.Il2CppMethod remove_onPrefilterUnpairedDeviceActivity => _m30;
-            public static global::H3Lib.Il2CppMethod AssociateActionsWithUser => _m32;
-            public static global::H3Lib.Il2CppMethod ActivateControlScheme => _m34;
-            public static global::H3Lib.Il2CppMethod TryFindControlScheme => _m36;
-            public static global::H3Lib.Il2CppMethod FindControlScheme => _m38;
-            public static global::H3Lib.Il2CppMethod ActivateControlScheme_1 => _m40;
-            public static global::H3Lib.Il2CppMethod ActivateControlSchemeInternal => _m42;
-            public static global::H3Lib.Il2CppMethod UnpairDevice => _m44;
-            public static global::H3Lib.Il2CppMethod UnpairDevices => _m46;
-            public static global::H3Lib.Il2CppMethod RemoveLostDevicesForUser => _m48;
-            public static global::H3Lib.Il2CppMethod UnpairDevicesAndRemoveUser => _m50;
-            public static global::H3Lib.Il2CppMethod CreateUserWithoutPairedDevices => _m52;
-            public static global::H3Lib.Il2CppMethod PerformPairingWithDevice => _m54;
-            public static global::H3Lib.Il2CppMethod InitiateUserAccountSelection => _m56;
-            public static global::H3Lib.Il2CppMethod AddUser => _m58;
-            public static global::H3Lib.Il2CppMethod RemoveUser => _m60;
-            public static global::H3Lib.Il2CppMethod Notify => _m62;
-            public static global::H3Lib.Il2CppMethod TryFindUserIndex => _m64;
-            public static global::H3Lib.Il2CppMethod TryFindUserIndex_1 => _m66;
-            public static global::H3Lib.Il2CppMethod TryFindUserIndex_2 => _m68;
-            public static global::H3Lib.Il2CppMethod AddDeviceToUser => _m70;
-            public static global::H3Lib.Il2CppMethod RemoveDeviceFromUser => _m72;
-            public static global::H3Lib.Il2CppMethod UpdateControlSchemeMatch => _m74;
-            public static global::H3Lib.Il2CppMethod UpdatePlatformUserAccount => _m76;
-            public static global::H3Lib.Il2CppMethod InitiateUserAccountSelectionAtPlatformLevel => _m78;
-            public static global::H3Lib.Il2CppMethod OnActionChange => _m80;
-            public static global::H3Lib.Il2CppMethod OnDeviceChange => _m82;
-            public static global::H3Lib.Il2CppMethod FindLostDevice => _m84;
-            public static global::H3Lib.Il2CppMethod OnEvent => _m86;
-            public static global::H3Lib.Il2CppMethod SaveAndResetState => _m88;
-            public static global::H3Lib.Il2CppMethod HookIntoActionChange => _m90;
-            public static global::H3Lib.Il2CppMethod UnhookFromActionChange => _m92;
-            public static global::H3Lib.Il2CppMethod HookIntoDeviceChange => _m94;
-            public static global::H3Lib.Il2CppMethod UnhookFromDeviceChange => _m96;
-            public static global::H3Lib.Il2CppMethod HookIntoEvents => _m98;
-            public static global::H3Lib.Il2CppMethod UnhookFromDeviceStateChange => _m100;
-            public static global::H3Lib.Il2CppMethod DisposeAndResetGlobalState => _m102;
-            public static global::H3Lib.Il2CppMethod ResetGlobals => _m104;
+            public static global::H3Lib.Il2CppMethod add_onChange => _m24;
+            public static global::H3Lib.Il2CppMethod remove_onChange => _m26;
+            public static global::H3Lib.Il2CppMethod add_onUnpairedDeviceUsed => _m28;
+            public static global::H3Lib.Il2CppMethod remove_onUnpairedDeviceUsed => _m30;
+            public static global::H3Lib.Il2CppMethod add_onPrefilterUnpairedDeviceActivity => _m32;
+            public static global::H3Lib.Il2CppMethod remove_onPrefilterUnpairedDeviceActivity => _m34;
+            public static global::H3Lib.Il2CppMethod AssociateActionsWithUser => _m36;
+            public static global::H3Lib.Il2CppMethod ActivateControlScheme => _m38;
+            public static global::H3Lib.Il2CppMethod TryFindControlScheme => _m40;
+            public static global::H3Lib.Il2CppMethod FindControlScheme => _m42;
+            public static global::H3Lib.Il2CppMethod ActivateControlScheme_1 => _m44;
+            public static global::H3Lib.Il2CppMethod ActivateControlSchemeInternal => _m46;
+            public static global::H3Lib.Il2CppMethod UnpairDevice => _m48;
+            public static global::H3Lib.Il2CppMethod UnpairDevices => _m50;
+            public static global::H3Lib.Il2CppMethod RemoveLostDevicesForUser => _m52;
+            public static global::H3Lib.Il2CppMethod UnpairDevicesAndRemoveUser => _m54;
+            public static global::H3Lib.Il2CppMethod FindUserPairedToDevice => _m56;
+            public static global::H3Lib.Il2CppMethod FindUserByAccount => _m58;
+            public static global::H3Lib.Il2CppMethod CreateUserWithoutPairedDevices => _m60;
+            public static global::H3Lib.Il2CppMethod PerformPairingWithDevice => _m62;
+            public static global::H3Lib.Il2CppMethod InitiateUserAccountSelection => _m64;
+            public static global::H3Lib.Il2CppMethod AddUser => _m66;
+            public static global::H3Lib.Il2CppMethod RemoveUser => _m68;
+            public static global::H3Lib.Il2CppMethod Notify => _m70;
+            public static global::H3Lib.Il2CppMethod TryFindUserIndex => _m72;
+            public static global::H3Lib.Il2CppMethod TryFindUserIndex_1 => _m74;
+            public static global::H3Lib.Il2CppMethod TryFindUserIndex_2 => _m76;
+            public static global::H3Lib.Il2CppMethod AddDeviceToUser => _m78;
+            public static global::H3Lib.Il2CppMethod RemoveDeviceFromUser => _m80;
+            public static global::H3Lib.Il2CppMethod UpdateControlSchemeMatch => _m82;
+            public static global::H3Lib.Il2CppMethod UpdatePlatformUserAccount => _m84;
+            public static global::H3Lib.Il2CppMethod InitiateUserAccountSelectionAtPlatformLevel => _m86;
+            public static global::H3Lib.Il2CppMethod OnActionChange => _m88;
+            public static global::H3Lib.Il2CppMethod OnDeviceChange => _m90;
+            public static global::H3Lib.Il2CppMethod FindLostDevice => _m92;
+            public static global::H3Lib.Il2CppMethod OnEvent => _m94;
+            public static global::H3Lib.Il2CppMethod SaveAndResetState => _m96;
+            public static global::H3Lib.Il2CppMethod HookIntoActionChange => _m98;
+            public static global::H3Lib.Il2CppMethod UnhookFromActionChange => _m100;
+            public static global::H3Lib.Il2CppMethod HookIntoDeviceChange => _m102;
+            public static global::H3Lib.Il2CppMethod UnhookFromDeviceChange => _m104;
+            public static global::H3Lib.Il2CppMethod HookIntoEvents => _m106;
+            public static global::H3Lib.Il2CppMethod UnhookFromDeviceStateChange => _m108;
+            public static global::H3Lib.Il2CppMethod DisposeAndResetGlobalState => _m110;
+            public static global::H3Lib.Il2CppMethod ResetGlobals => _m112;
         }
     }
 
@@ -47106,6 +47527,20 @@ namespace H3Game.UnityEngine.InputSystem.Users
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.InputSystem.Users", "InputUser").Nested("CompareDevicesByUserAccount"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.UnityEngine.InputSystem.Users.InputUserAccountHandle platformUserAccountHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetUserAccountHandleForDevice", "UnityEngine.InputSystem.InputDevice")) : __m0;
+        public static global::H3Game.UnityEngine.InputSystem.Users.InputUserAccountHandle? GetUserAccountHandleForDevice(global::H3Game.UnityEngine.InputSystem.InputDevice? device)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)device;
+            nint __r = _m0.InvokeRaw(0, __a);
+            return __r == 0 ? null : *(global::H3Game.UnityEngine.InputSystem.Users.InputUserAccountHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        /// <summary>The game methods of InputUser_CompareDevicesByUserAccount, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetUserAccountHandleForDevice => _m0;
+        }
     }
 
     // UnityEngine.InputSystem.Users.InputUser/ControlSchemeChangeSyntax (Unity.InputSystem.dll)
@@ -47177,6 +47612,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
     {
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.InputSystem.Users", "InputUser").Nested("UserData"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.UnityEngine.InputSystem.Users.InputUserAccountHandle? platformUserAccountHandle;
         [global::System.Runtime.InteropServices.FieldOffset(24)] public nint __platformUserAccountName;
         public string? platformUserAccountName { get => global::H3Lib.Il2Cpp.ToManaged(__platformUserAccountName); set => __platformUserAccountName = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
         [global::System.Runtime.InteropServices.FieldOffset(32)] public nint __platformUserAccountId;
@@ -47184,6 +47620,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
         [global::System.Runtime.InteropServices.FieldOffset(40)] public int deviceCount;
         [global::System.Runtime.InteropServices.FieldOffset(44)] public int deviceStartIndex;
         [global::System.Runtime.InteropServices.FieldOffset(48)] public nint actions;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public global::H3Game.UnityEngine.InputSystem.InputControlScheme? controlScheme;
         [global::System.Runtime.InteropServices.FieldOffset(88)] public global::H3Game.UnityEngine.InputSystem.InputControlScheme_MatchResult controlSchemeMatch;
         [global::System.Runtime.InteropServices.FieldOffset(168)] public int lostDeviceCount;
         [global::System.Runtime.InteropServices.FieldOffset(172)] public int lostDeviceStartIndex;
@@ -47278,35 +47715,43 @@ namespace H3Game.UnityEngine.InputSystem.Users
         static global::H3Lib.Il2CppMethod __m10;
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_invertMouseY", "System.Boolean")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_invertStickX")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_mouseSmoothing")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_invertStickX", "System.Boolean")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_mouseSmoothing", "System.Nullable<System.Single>")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_invertStickY")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_mouseSensitivity")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_invertStickY", "System.Boolean")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_mouseSensitivity", "System.Nullable<System.Single>")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_swapSticks")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_invertStickX")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_swapSticks", "System.Boolean")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_invertStickX", "System.Boolean")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_swapBumpers")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_invertStickY")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("set_swapBumpers", "System.Boolean")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("set_invertStickY", "System.Boolean")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("get_swapTriggers")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("get_swapSticks")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("set_swapTriggers", "System.Boolean")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("set_swapSticks", "System.Boolean")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("get_swapDpadAndLeftStick")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("get_swapBumpers")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("set_swapDpadAndLeftStick", "System.Boolean")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("set_swapBumpers", "System.Boolean")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("get_vibrationStrength")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("get_swapTriggers")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("set_vibrationStrength", "System.Single")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("set_swapTriggers", "System.Boolean")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("Apply", "UnityEngine.InputSystem.IInputActionCollection")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("get_swapDpadAndLeftStick")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("set_swapDpadAndLeftStick", "System.Boolean")) : __m42;
+        static global::H3Lib.Il2CppMethod __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("get_vibrationStrength")) : __m44;
+        static global::H3Lib.Il2CppMethod __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("set_vibrationStrength", "System.Single")) : __m46;
+        static global::H3Lib.Il2CppMethod __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("Apply", "UnityEngine.InputSystem.IInputActionCollection")) : __m48;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_CustomBindings")) : __f0;
         public string customBindings
@@ -47351,12 +47796,12 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
-        public bool invertStickX
+        public float? mouseSmoothing
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return __r == 0 ? null : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
@@ -47365,12 +47810,12 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 _m14.InvokeRaw(Ptr, __a);
             }
         }
-        public bool invertStickY
+        public float? mouseSensitivity
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return __r == 0 ? null : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
@@ -47379,7 +47824,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
-        public bool swapSticks
+        public bool invertStickX
         {
             get
             {
@@ -47393,7 +47838,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
-        public bool swapBumpers
+        public bool invertStickY
         {
             get
             {
@@ -47407,7 +47852,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 _m26.InvokeRaw(Ptr, __a);
             }
         }
-        public bool swapTriggers
+        public bool swapSticks
         {
             get
             {
@@ -47421,7 +47866,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 _m30.InvokeRaw(Ptr, __a);
             }
         }
-        public bool swapDpadAndLeftStick
+        public bool swapBumpers
         {
             get
             {
@@ -47435,12 +47880,12 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 _m34.InvokeRaw(Ptr, __a);
             }
         }
-        public float vibrationStrength
+        public bool swapTriggers
         {
             get
             {
                 nint __r = _m36.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
@@ -47449,17 +47894,45 @@ namespace H3Game.UnityEngine.InputSystem.Users
                 _m38.InvokeRaw(Ptr, __a);
             }
         }
+        public bool swapDpadAndLeftStick
+        {
+            get
+            {
+                nint __r = _m40.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m42.InvokeRaw(Ptr, __a);
+            }
+        }
+        public float vibrationStrength
+        {
+            get
+            {
+                nint __r = _m44.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m46.InvokeRaw(Ptr, __a);
+            }
+        }
         public void Apply(nint actions)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = actions;
-            _m40.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m48.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public string m_CustomBindings { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         /// <summary>The game methods of InputUserSettings, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod Apply => _m40;
+            public static global::H3Lib.Il2CppMethod Apply => _m48;
         }
     }
 

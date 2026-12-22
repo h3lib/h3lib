@@ -13868,77 +13868,79 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod __m72;
         static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("CopyTexture", "UnityEngine.Texture", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "UnityEngine.Texture", "System.Int32", "System.Int32", "System.Int32", "System.Int32")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("GetCachedRenderInstancedDataLayout", "System.Type")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("RenderMesh", "UnityEngine.RenderParams&", "UnityEngine.Mesh", "System.Int32", "UnityEngine.Matrix4x4", "System.Nullable<UnityEngine.Matrix4x4>")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("RenderPrimitives", "UnityEngine.RenderParams&", "UnityEngine.MeshTopology", "System.Int32", "System.Int32")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("GetCachedRenderInstancedDataLayout", "System.Type")) : __m76;
         static global::H3Lib.Il2CppMethod __m78;
-        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("DrawMeshNow", "UnityEngine.Mesh", "UnityEngine.Matrix4x4", "System.Int32")) : __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("RenderPrimitives", "UnityEngine.RenderParams&", "UnityEngine.MeshTopology", "System.Int32", "System.Int32")) : __m78;
         static global::H3Lib.Il2CppMethod __m80;
-        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("DrawMeshNow", "UnityEngine.Mesh", "UnityEngine.Matrix4x4")) : __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("DrawMeshNow", "UnityEngine.Mesh", "UnityEngine.Matrix4x4", "System.Int32")) : __m80;
         static global::H3Lib.Il2CppMethod __m82;
-        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("DrawMesh", "UnityEngine.Mesh", "UnityEngine.Matrix4x4", "UnityEngine.Material", "System.Int32", "UnityEngine.Camera", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "UnityEngine.Transform", "UnityEngine.Rendering.LightProbeUsage", "UnityEngine.LightProbeProxyVolume")) : __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("DrawMeshNow", "UnityEngine.Mesh", "UnityEngine.Matrix4x4")) : __m82;
         static global::H3Lib.Il2CppMethod __m84;
-        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("DrawMeshInstanced", "UnityEngine.Mesh", "System.Int32", "UnityEngine.Material", "UnityEngine.Matrix4x4[]", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "UnityEngine.Camera", "UnityEngine.Rendering.LightProbeUsage", "UnityEngine.LightProbeProxyVolume")) : __m84;
+        static global::H3Lib.Il2CppMethod _m84 => __m84.IsNull ? (__m84 = M.Class.Method("DrawMesh", "UnityEngine.Mesh", "UnityEngine.Matrix4x4", "UnityEngine.Material", "System.Int32", "UnityEngine.Camera", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "UnityEngine.Transform", "UnityEngine.Rendering.LightProbeUsage", "UnityEngine.LightProbeProxyVolume")) : __m84;
         static global::H3Lib.Il2CppMethod __m86;
-        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("DrawMeshInstancedIndirect", "UnityEngine.Mesh", "System.Int32", "UnityEngine.Material", "UnityEngine.Bounds", "UnityEngine.ComputeBuffer", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "UnityEngine.Camera", "UnityEngine.Rendering.LightProbeUsage", "UnityEngine.LightProbeProxyVolume")) : __m86;
+        static global::H3Lib.Il2CppMethod _m86 => __m86.IsNull ? (__m86 = M.Class.Method("DrawMeshInstanced", "UnityEngine.Mesh", "System.Int32", "UnityEngine.Material", "UnityEngine.Matrix4x4[]", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "UnityEngine.Camera", "UnityEngine.Rendering.LightProbeUsage", "UnityEngine.LightProbeProxyVolume")) : __m86;
         static global::H3Lib.Il2CppMethod __m88;
-        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("DrawProceduralNow", "UnityEngine.MeshTopology", "System.Int32", "System.Int32")) : __m88;
+        static global::H3Lib.Il2CppMethod _m88 => __m88.IsNull ? (__m88 = M.Class.Method("DrawMeshInstancedIndirect", "UnityEngine.Mesh", "System.Int32", "UnityEngine.Material", "UnityEngine.Bounds", "UnityEngine.ComputeBuffer", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "UnityEngine.Camera", "UnityEngine.Rendering.LightProbeUsage", "UnityEngine.LightProbeProxyVolume")) : __m88;
         static global::H3Lib.Il2CppMethod __m90;
-        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("Blit", "UnityEngine.Texture", "UnityEngine.RenderTexture")) : __m90;
+        static global::H3Lib.Il2CppMethod _m90 => __m90.IsNull ? (__m90 = M.Class.Method("DrawProceduralNow", "UnityEngine.MeshTopology", "System.Int32", "System.Int32")) : __m90;
         static global::H3Lib.Il2CppMethod __m92;
-        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("Blit", "UnityEngine.Texture", "UnityEngine.RenderTexture", "UnityEngine.Vector2", "UnityEngine.Vector2")) : __m92;
+        static global::H3Lib.Il2CppMethod _m92 => __m92.IsNull ? (__m92 = M.Class.Method("Blit", "UnityEngine.Texture", "UnityEngine.RenderTexture")) : __m92;
         static global::H3Lib.Il2CppMethod __m94;
-        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("Blit", "UnityEngine.Texture", "UnityEngine.RenderTexture", "UnityEngine.Material", "System.Int32")) : __m94;
+        static global::H3Lib.Il2CppMethod _m94 => __m94.IsNull ? (__m94 = M.Class.Method("Blit", "UnityEngine.Texture", "UnityEngine.RenderTexture", "UnityEngine.Vector2", "UnityEngine.Vector2")) : __m94;
         static global::H3Lib.Il2CppMethod __m96;
-        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("Blit", "UnityEngine.Texture", "UnityEngine.RenderTexture", "UnityEngine.Material")) : __m96;
+        static global::H3Lib.Il2CppMethod _m96 => __m96.IsNull ? (__m96 = M.Class.Method("Blit", "UnityEngine.Texture", "UnityEngine.RenderTexture", "UnityEngine.Material", "System.Int32")) : __m96;
         static global::H3Lib.Il2CppMethod __m98;
-        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("DrawMesh", "UnityEngine.Mesh", "UnityEngine.Vector3", "UnityEngine.Quaternion", "UnityEngine.Material", "System.Int32", "UnityEngine.Camera")) : __m98;
+        static global::H3Lib.Il2CppMethod _m98 => __m98.IsNull ? (__m98 = M.Class.Method("Blit", "UnityEngine.Texture", "UnityEngine.RenderTexture", "UnityEngine.Material")) : __m98;
         static global::H3Lib.Il2CppMethod __m100;
-        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("DrawMesh", "UnityEngine.Mesh", "UnityEngine.Matrix4x4", "UnityEngine.Material", "System.Int32", "UnityEngine.Camera", "System.Int32")) : __m100;
+        static global::H3Lib.Il2CppMethod _m100 => __m100.IsNull ? (__m100 = M.Class.Method("DrawMesh", "UnityEngine.Mesh", "UnityEngine.Vector3", "UnityEngine.Quaternion", "UnityEngine.Material", "System.Int32", "UnityEngine.Camera")) : __m100;
         static global::H3Lib.Il2CppMethod __m102;
-        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("DrawMesh", "UnityEngine.Mesh", "UnityEngine.Matrix4x4", "UnityEngine.Material", "System.Int32", "UnityEngine.Camera", "System.Int32", "UnityEngine.MaterialPropertyBlock")) : __m102;
+        static global::H3Lib.Il2CppMethod _m102 => __m102.IsNull ? (__m102 = M.Class.Method("DrawMesh", "UnityEngine.Mesh", "UnityEngine.Matrix4x4", "UnityEngine.Material", "System.Int32", "UnityEngine.Camera", "System.Int32")) : __m102;
         static global::H3Lib.Il2CppMethod __m104;
-        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("DrawMeshInstanced", "UnityEngine.Mesh", "System.Int32", "UnityEngine.Material", "UnityEngine.Matrix4x4[]", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "UnityEngine.Camera")) : __m104;
+        static global::H3Lib.Il2CppMethod _m104 => __m104.IsNull ? (__m104 = M.Class.Method("DrawMesh", "UnityEngine.Mesh", "UnityEngine.Matrix4x4", "UnityEngine.Material", "System.Int32", "UnityEngine.Camera", "System.Int32", "UnityEngine.MaterialPropertyBlock")) : __m104;
         static global::H3Lib.Il2CppMethod __m106;
-        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("DrawMeshInstancedIndirect", "UnityEngine.Mesh", "System.Int32", "UnityEngine.Material", "UnityEngine.Bounds", "UnityEngine.ComputeBuffer", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "UnityEngine.Camera", "UnityEngine.Rendering.LightProbeUsage")) : __m106;
+        static global::H3Lib.Il2CppMethod _m106 => __m106.IsNull ? (__m106 = M.Class.Method("DrawMeshInstanced", "UnityEngine.Mesh", "System.Int32", "UnityEngine.Material", "UnityEngine.Matrix4x4[]", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "UnityEngine.Camera")) : __m106;
         static global::H3Lib.Il2CppMethod __m108;
-        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("SetRenderTarget", "UnityEngine.RenderTexture")) : __m108;
+        static global::H3Lib.Il2CppMethod _m108 => __m108.IsNull ? (__m108 = M.Class.Method("DrawMeshInstancedIndirect", "UnityEngine.Mesh", "System.Int32", "UnityEngine.Material", "UnityEngine.Bounds", "UnityEngine.ComputeBuffer", "System.Int32", "UnityEngine.MaterialPropertyBlock", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "UnityEngine.Camera", "UnityEngine.Rendering.LightProbeUsage")) : __m108;
         static global::H3Lib.Il2CppMethod __m110;
-        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("SetRenderTarget", "UnityEngine.RenderTexture", "System.Int32")) : __m110;
+        static global::H3Lib.Il2CppMethod _m110 => __m110.IsNull ? (__m110 = M.Class.Method("SetRenderTarget", "UnityEngine.RenderTexture")) : __m110;
         static global::H3Lib.Il2CppMethod __m112;
-        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("SetRenderTarget", "UnityEngine.RenderTexture", "System.Int32", "UnityEngine.CubemapFace")) : __m112;
+        static global::H3Lib.Il2CppMethod _m112 => __m112.IsNull ? (__m112 = M.Class.Method("SetRenderTarget", "UnityEngine.RenderTexture", "System.Int32")) : __m112;
         static global::H3Lib.Il2CppMethod __m114;
-        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("Internal_SetRTSimple_Injected", "UnityEngine.RenderBuffer&", "UnityEngine.RenderBuffer&", "System.Int32", "UnityEngine.CubemapFace", "System.Int32")) : __m114;
+        static global::H3Lib.Il2CppMethod _m114 => __m114.IsNull ? (__m114 = M.Class.Method("SetRenderTarget", "UnityEngine.RenderTexture", "System.Int32", "UnityEngine.CubemapFace")) : __m114;
         static global::H3Lib.Il2CppMethod __m116;
-        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("Internal_SetMRTFullSetup_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.RenderBuffer&", "System.Int32", "UnityEngine.CubemapFace", "System.Int32", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.Rendering.RenderBufferLoadAction", "UnityEngine.Rendering.RenderBufferStoreAction")) : __m116;
+        static global::H3Lib.Il2CppMethod _m116 => __m116.IsNull ? (__m116 = M.Class.Method("Internal_SetRTSimple_Injected", "UnityEngine.RenderBuffer&", "UnityEngine.RenderBuffer&", "System.Int32", "UnityEngine.CubemapFace", "System.Int32")) : __m116;
         static global::H3Lib.Il2CppMethod __m118;
-        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("CopyTexture_Full_Injected", "System.IntPtr", "System.IntPtr")) : __m118;
+        static global::H3Lib.Il2CppMethod _m118 => __m118.IsNull ? (__m118 = M.Class.Method("Internal_SetMRTFullSetup_Injected", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.RenderBuffer&", "System.Int32", "UnityEngine.CubemapFace", "System.Int32", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.Bindings.ManagedSpanWrapper&", "UnityEngine.Rendering.RenderBufferLoadAction", "UnityEngine.Rendering.RenderBufferStoreAction")) : __m118;
         static global::H3Lib.Il2CppMethod __m120;
-        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("CopyTexture_Slice_AllMips_Injected", "System.IntPtr", "System.Int32", "System.IntPtr", "System.Int32")) : __m120;
+        static global::H3Lib.Il2CppMethod _m120 => __m120.IsNull ? (__m120 = M.Class.Method("CopyTexture_Full_Injected", "System.IntPtr", "System.IntPtr")) : __m120;
         static global::H3Lib.Il2CppMethod __m122;
-        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("CopyTexture_Slice_Injected", "System.IntPtr", "System.Int32", "System.Int32", "System.IntPtr", "System.Int32", "System.Int32")) : __m122;
+        static global::H3Lib.Il2CppMethod _m122 => __m122.IsNull ? (__m122 = M.Class.Method("CopyTexture_Slice_AllMips_Injected", "System.IntPtr", "System.Int32", "System.IntPtr", "System.Int32")) : __m122;
         static global::H3Lib.Il2CppMethod __m124;
-        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("CopyTexture_Region_Injected", "System.IntPtr", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.IntPtr", "System.Int32", "System.Int32", "System.Int32", "System.Int32")) : __m124;
+        static global::H3Lib.Il2CppMethod _m124 => __m124.IsNull ? (__m124 = M.Class.Method("CopyTexture_Slice_Injected", "System.IntPtr", "System.Int32", "System.Int32", "System.IntPtr", "System.Int32", "System.Int32")) : __m124;
         static global::H3Lib.Il2CppMethod __m126;
-        static global::H3Lib.Il2CppMethod _m126 => __m126.IsNull ? (__m126 = M.Class.Method("Internal_DrawMeshNow2_Injected", "System.IntPtr", "System.Int32", "UnityEngine.Matrix4x4&")) : __m126;
+        static global::H3Lib.Il2CppMethod _m126 => __m126.IsNull ? (__m126 = M.Class.Method("CopyTexture_Region_Injected", "System.IntPtr", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.IntPtr", "System.Int32", "System.Int32", "System.Int32", "System.Int32")) : __m126;
         static global::H3Lib.Il2CppMethod __m128;
-        static global::H3Lib.Il2CppMethod _m128 => __m128.IsNull ? (__m128 = M.Class.Method("Internal_RenderMeshInstanced_Injected", "UnityEngine.RenderParams&", "System.IntPtr", "System.Int32", "System.IntPtr", "UnityEngine.RenderInstancedDataLayout&", "System.UInt32")) : __m128;
+        static global::H3Lib.Il2CppMethod _m128 => __m128.IsNull ? (__m128 = M.Class.Method("Internal_DrawMeshNow2_Injected", "System.IntPtr", "System.Int32", "UnityEngine.Matrix4x4&")) : __m128;
         static global::H3Lib.Il2CppMethod __m130;
-        static global::H3Lib.Il2CppMethod _m130 => __m130.IsNull ? (__m130 = M.Class.Method("Internal_RenderPrimitives_Injected", "UnityEngine.RenderParams&", "UnityEngine.MeshTopology", "System.Int32", "System.Int32")) : __m130;
+        static global::H3Lib.Il2CppMethod _m130 => __m130.IsNull ? (__m130 = M.Class.Method("Internal_RenderMeshInstanced_Injected", "UnityEngine.RenderParams&", "System.IntPtr", "System.Int32", "System.IntPtr", "UnityEngine.RenderInstancedDataLayout&", "System.UInt32")) : __m130;
         static global::H3Lib.Il2CppMethod __m132;
-        static global::H3Lib.Il2CppMethod _m132 => __m132.IsNull ? (__m132 = M.Class.Method("Internal_DrawMesh_Injected", "System.IntPtr", "System.Int32", "UnityEngine.Matrix4x4&", "System.IntPtr", "System.Int32", "System.IntPtr", "System.IntPtr", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.IntPtr", "UnityEngine.Rendering.LightProbeUsage", "System.IntPtr")) : __m132;
+        static global::H3Lib.Il2CppMethod _m132 => __m132.IsNull ? (__m132 = M.Class.Method("Internal_RenderPrimitives_Injected", "UnityEngine.RenderParams&", "UnityEngine.MeshTopology", "System.Int32", "System.Int32")) : __m132;
         static global::H3Lib.Il2CppMethod __m134;
-        static global::H3Lib.Il2CppMethod _m134 => __m134.IsNull ? (__m134 = M.Class.Method("Internal_DrawMeshInstanced_Injected", "System.IntPtr", "System.Int32", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32", "System.IntPtr", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "System.IntPtr", "UnityEngine.Rendering.LightProbeUsage", "System.IntPtr")) : __m134;
+        static global::H3Lib.Il2CppMethod _m134 => __m134.IsNull ? (__m134 = M.Class.Method("Internal_DrawMesh_Injected", "System.IntPtr", "System.Int32", "UnityEngine.Matrix4x4&", "System.IntPtr", "System.Int32", "System.IntPtr", "System.IntPtr", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.IntPtr", "UnityEngine.Rendering.LightProbeUsage", "System.IntPtr")) : __m134;
         static global::H3Lib.Il2CppMethod __m136;
-        static global::H3Lib.Il2CppMethod _m136 => __m136.IsNull ? (__m136 = M.Class.Method("Internal_DrawMeshInstancedIndirect_Injected", "System.IntPtr", "System.Int32", "System.IntPtr", "UnityEngine.Bounds&", "System.IntPtr", "System.Int32", "System.IntPtr", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "System.IntPtr", "UnityEngine.Rendering.LightProbeUsage", "System.IntPtr")) : __m136;
+        static global::H3Lib.Il2CppMethod _m136 => __m136.IsNull ? (__m136 = M.Class.Method("Internal_DrawMeshInstanced_Injected", "System.IntPtr", "System.Int32", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32", "System.IntPtr", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "System.IntPtr", "UnityEngine.Rendering.LightProbeUsage", "System.IntPtr")) : __m136;
         static global::H3Lib.Il2CppMethod __m138;
-        static global::H3Lib.Il2CppMethod _m138 => __m138.IsNull ? (__m138 = M.Class.Method("Internal_BlitMaterial5_Injected", "System.IntPtr", "System.IntPtr", "System.IntPtr", "System.Int32", "System.Boolean")) : __m138;
+        static global::H3Lib.Il2CppMethod _m138 => __m138.IsNull ? (__m138 = M.Class.Method("Internal_DrawMeshInstancedIndirect_Injected", "System.IntPtr", "System.Int32", "System.IntPtr", "UnityEngine.Bounds&", "System.IntPtr", "System.Int32", "System.IntPtr", "UnityEngine.Rendering.ShadowCastingMode", "System.Boolean", "System.Int32", "System.IntPtr", "UnityEngine.Rendering.LightProbeUsage", "System.IntPtr")) : __m138;
         static global::H3Lib.Il2CppMethod __m140;
-        static global::H3Lib.Il2CppMethod _m140 => __m140.IsNull ? (__m140 = M.Class.Method("Blit2_Injected", "System.IntPtr", "System.IntPtr")) : __m140;
+        static global::H3Lib.Il2CppMethod _m140 => __m140.IsNull ? (__m140 = M.Class.Method("Internal_BlitMaterial5_Injected", "System.IntPtr", "System.IntPtr", "System.IntPtr", "System.Int32", "System.Boolean")) : __m140;
         static global::H3Lib.Il2CppMethod __m142;
-        static global::H3Lib.Il2CppMethod _m142 => __m142.IsNull ? (__m142 = M.Class.Method("Blit4_Injected", "System.IntPtr", "System.IntPtr", "UnityEngine.Vector2&", "UnityEngine.Vector2&")) : __m142;
+        static global::H3Lib.Il2CppMethod _m142 => __m142.IsNull ? (__m142 = M.Class.Method("Blit2_Injected", "System.IntPtr", "System.IntPtr")) : __m142;
         static global::H3Lib.Il2CppMethod __m144;
-        static global::H3Lib.Il2CppMethod _m144 => __m144.IsNull ? (__m144 = M.Class.Method("ExecuteCommandBuffer_Injected", "System.IntPtr")) : __m144;
+        static global::H3Lib.Il2CppMethod _m144 => __m144.IsNull ? (__m144 = M.Class.Method("Blit4_Injected", "System.IntPtr", "System.IntPtr", "UnityEngine.Vector2&", "UnityEngine.Vector2&")) : __m144;
+        static global::H3Lib.Il2CppMethod __m146;
+        static global::H3Lib.Il2CppMethod _m146 => __m146.IsNull ? (__m146 = M.Class.Method("ExecuteCommandBuffer_Injected", "System.IntPtr")) : __m146;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("kMaxDrawMeshInstanceCount")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -14285,11 +14287,24 @@ namespace H3Game.UnityEngine
             __a[11] = (nint)(&dstY);
             _m72.InvokeRaw(0, __a);
         }
+        public static void RenderMesh(ref global::H3Game.UnityEngine.RenderParams rparams, global::H3Game.UnityEngine.Mesh? mesh, int submeshIndex, global::H3Game.UnityEngine.Matrix4x4 objectToWorld, global::H3Game.UnityEngine.Matrix4x4? prevObjectToWorld)
+        {
+            fixed (global::H3Game.UnityEngine.RenderParams* __p0 = &rparams)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)mesh;
+                __a[2] = (nint)(&submeshIndex);
+                __a[3] = (nint)(&objectToWorld);
+                __a[4] = (nint)(&prevObjectToWorld);
+                _m74.InvokeRaw(0, __a);
+            }
+        }
         public static global::H3Game.UnityEngine.RenderInstancedDataLayout GetCachedRenderInstancedDataLayout(nint type)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = type;
-            nint __r = _m74.InvokeRaw(0, __a);
+            nint __r = _m76.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Game.UnityEngine.RenderInstancedDataLayout*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void RenderPrimitives(ref global::H3Game.UnityEngine.RenderParams rparams, global::H3Game.UnityEngine.MeshTopology topology, int vertexCount, int instanceCount)
@@ -14301,7 +14316,7 @@ namespace H3Game.UnityEngine
                 __a[1] = (nint)(&topology);
                 __a[2] = (nint)(&vertexCount);
                 __a[3] = (nint)(&instanceCount);
-                _m76.InvokeRaw(0, __a);
+                _m78.InvokeRaw(0, __a);
             }
         }
         public static void DrawMeshNow(global::H3Game.UnityEngine.Mesh? mesh, global::H3Game.UnityEngine.Matrix4x4 matrix, int materialIndex)
@@ -14310,14 +14325,14 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)mesh;
             __a[1] = (nint)(&matrix);
             __a[2] = (nint)(&materialIndex);
-            _m78.InvokeRaw(0, __a);
+            _m80.InvokeRaw(0, __a);
         }
         public static void DrawMeshNow(global::H3Game.UnityEngine.Mesh? mesh, global::H3Game.UnityEngine.Matrix4x4 matrix)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)mesh;
             __a[1] = (nint)(&matrix);
-            _m80.InvokeRaw(0, __a);
+            _m82.InvokeRaw(0, __a);
         }
         public static void DrawMesh(global::H3Game.UnityEngine.Mesh? mesh, global::H3Game.UnityEngine.Matrix4x4 matrix, global::H3Game.UnityEngine.Material? material, int layer, global::H3Game.UnityEngine.Camera? camera, int submeshIndex, global::H3Game.UnityEngine.MaterialPropertyBlock? properties, global::H3Game.UnityEngine.Rendering.ShadowCastingMode castShadows, bool receiveShadows, global::H3Game.UnityEngine.Transform? probeAnchor, global::H3Game.UnityEngine.Rendering.LightProbeUsage lightProbeUsage, global::H3Game.UnityEngine.LightProbeProxyVolume? lightProbeProxyVolume)
         {
@@ -14334,7 +14349,7 @@ namespace H3Game.UnityEngine
             __a[9] = (nint)probeAnchor;
             __a[10] = (nint)(&lightProbeUsage);
             __a[11] = (nint)lightProbeProxyVolume;
-            _m82.InvokeRaw(0, __a);
+            _m84.InvokeRaw(0, __a);
         }
         public static void DrawMeshInstanced(global::H3Game.UnityEngine.Mesh? mesh, int submeshIndex, global::H3Game.UnityEngine.Material? material, global::H3Lib.GameArray<global::H3Game.UnityEngine.Matrix4x4>? matrices, int count, global::H3Game.UnityEngine.MaterialPropertyBlock? properties, global::H3Game.UnityEngine.Rendering.ShadowCastingMode castShadows, bool receiveShadows, int layer, global::H3Game.UnityEngine.Camera? camera, global::H3Game.UnityEngine.Rendering.LightProbeUsage lightProbeUsage, global::H3Game.UnityEngine.LightProbeProxyVolume? lightProbeProxyVolume)
         {
@@ -14351,7 +14366,7 @@ namespace H3Game.UnityEngine
             __a[9] = (nint)camera;
             __a[10] = (nint)(&lightProbeUsage);
             __a[11] = (nint)lightProbeProxyVolume;
-            _m84.InvokeRaw(0, __a);
+            _m86.InvokeRaw(0, __a);
         }
         public static void DrawMeshInstancedIndirect(global::H3Game.UnityEngine.Mesh? mesh, int submeshIndex, global::H3Game.UnityEngine.Material? material, global::H3Game.UnityEngine.Bounds bounds, global::H3Game.UnityEngine.ComputeBuffer? bufferWithArgs, int argsOffset, global::H3Game.UnityEngine.MaterialPropertyBlock? properties, global::H3Game.UnityEngine.Rendering.ShadowCastingMode castShadows, bool receiveShadows, int layer, global::H3Game.UnityEngine.Camera? camera, global::H3Game.UnityEngine.Rendering.LightProbeUsage lightProbeUsage, global::H3Game.UnityEngine.LightProbeProxyVolume? lightProbeProxyVolume)
         {
@@ -14369,7 +14384,7 @@ namespace H3Game.UnityEngine
             __a[10] = (nint)camera;
             __a[11] = (nint)(&lightProbeUsage);
             __a[12] = (nint)lightProbeProxyVolume;
-            _m86.InvokeRaw(0, __a);
+            _m88.InvokeRaw(0, __a);
         }
         public static void DrawProceduralNow(global::H3Game.UnityEngine.MeshTopology topology, int vertexCount, int instanceCount)
         {
@@ -14377,14 +14392,14 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)(&topology);
             __a[1] = (nint)(&vertexCount);
             __a[2] = (nint)(&instanceCount);
-            _m88.InvokeRaw(0, __a);
+            _m90.InvokeRaw(0, __a);
         }
         public static void Blit(global::H3Game.UnityEngine.Texture? source, global::H3Game.UnityEngine.RenderTexture? dest)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)source;
             __a[1] = (nint)dest;
-            _m90.InvokeRaw(0, __a);
+            _m92.InvokeRaw(0, __a);
         }
         public static void Blit(global::H3Game.UnityEngine.Texture? source, global::H3Game.UnityEngine.RenderTexture? dest, global::H3Lib.Unity.Vector2 scale, global::H3Lib.Unity.Vector2 offset)
         {
@@ -14393,7 +14408,7 @@ namespace H3Game.UnityEngine
             __a[1] = (nint)dest;
             __a[2] = (nint)(&scale);
             __a[3] = (nint)(&offset);
-            _m92.InvokeRaw(0, __a);
+            _m94.InvokeRaw(0, __a);
         }
         public static void Blit(global::H3Game.UnityEngine.Texture? source, global::H3Game.UnityEngine.RenderTexture? dest, global::H3Game.UnityEngine.Material? mat, int pass)
         {
@@ -14402,7 +14417,7 @@ namespace H3Game.UnityEngine
             __a[1] = (nint)dest;
             __a[2] = (nint)mat;
             __a[3] = (nint)(&pass);
-            _m94.InvokeRaw(0, __a);
+            _m96.InvokeRaw(0, __a);
         }
         public static void Blit(global::H3Game.UnityEngine.Texture? source, global::H3Game.UnityEngine.RenderTexture? dest, global::H3Game.UnityEngine.Material? mat)
         {
@@ -14410,7 +14425,7 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)source;
             __a[1] = (nint)dest;
             __a[2] = (nint)mat;
-            _m96.InvokeRaw(0, __a);
+            _m98.InvokeRaw(0, __a);
         }
         public static void DrawMesh(global::H3Game.UnityEngine.Mesh? mesh, global::H3Lib.Unity.Vector3 position, global::H3Lib.Unity.Quaternion rotation, global::H3Game.UnityEngine.Material? material, int layer, global::H3Game.UnityEngine.Camera? camera)
         {
@@ -14421,7 +14436,7 @@ namespace H3Game.UnityEngine
             __a[3] = (nint)material;
             __a[4] = (nint)(&layer);
             __a[5] = (nint)camera;
-            _m98.InvokeRaw(0, __a);
+            _m100.InvokeRaw(0, __a);
         }
         public static void DrawMesh(global::H3Game.UnityEngine.Mesh? mesh, global::H3Game.UnityEngine.Matrix4x4 matrix, global::H3Game.UnityEngine.Material? material, int layer, global::H3Game.UnityEngine.Camera? camera, int submeshIndex)
         {
@@ -14432,7 +14447,7 @@ namespace H3Game.UnityEngine
             __a[3] = (nint)(&layer);
             __a[4] = (nint)camera;
             __a[5] = (nint)(&submeshIndex);
-            _m100.InvokeRaw(0, __a);
+            _m102.InvokeRaw(0, __a);
         }
         public static void DrawMesh(global::H3Game.UnityEngine.Mesh? mesh, global::H3Game.UnityEngine.Matrix4x4 matrix, global::H3Game.UnityEngine.Material? material, int layer, global::H3Game.UnityEngine.Camera? camera, int submeshIndex, global::H3Game.UnityEngine.MaterialPropertyBlock? properties)
         {
@@ -14444,7 +14459,7 @@ namespace H3Game.UnityEngine
             __a[4] = (nint)camera;
             __a[5] = (nint)(&submeshIndex);
             __a[6] = (nint)properties;
-            _m102.InvokeRaw(0, __a);
+            _m104.InvokeRaw(0, __a);
         }
         public static void DrawMeshInstanced(global::H3Game.UnityEngine.Mesh? mesh, int submeshIndex, global::H3Game.UnityEngine.Material? material, global::H3Lib.GameArray<global::H3Game.UnityEngine.Matrix4x4>? matrices, int count, global::H3Game.UnityEngine.MaterialPropertyBlock? properties, global::H3Game.UnityEngine.Rendering.ShadowCastingMode castShadows, bool receiveShadows, int layer, global::H3Game.UnityEngine.Camera? camera)
         {
@@ -14459,7 +14474,7 @@ namespace H3Game.UnityEngine
             __a[7] = (nint)(&receiveShadows);
             __a[8] = (nint)(&layer);
             __a[9] = (nint)camera;
-            _m104.InvokeRaw(0, __a);
+            _m106.InvokeRaw(0, __a);
         }
         public static void DrawMeshInstancedIndirect(global::H3Game.UnityEngine.Mesh? mesh, int submeshIndex, global::H3Game.UnityEngine.Material? material, global::H3Game.UnityEngine.Bounds bounds, global::H3Game.UnityEngine.ComputeBuffer? bufferWithArgs, int argsOffset, global::H3Game.UnityEngine.MaterialPropertyBlock? properties, global::H3Game.UnityEngine.Rendering.ShadowCastingMode castShadows, bool receiveShadows, int layer, global::H3Game.UnityEngine.Camera? camera, global::H3Game.UnityEngine.Rendering.LightProbeUsage lightProbeUsage)
         {
@@ -14476,20 +14491,20 @@ namespace H3Game.UnityEngine
             __a[9] = (nint)(&layer);
             __a[10] = (nint)camera;
             __a[11] = (nint)(&lightProbeUsage);
-            _m106.InvokeRaw(0, __a);
+            _m108.InvokeRaw(0, __a);
         }
         public static void SetRenderTarget(global::H3Game.UnityEngine.RenderTexture? rt)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)rt;
-            _m108.InvokeRaw(0, __a);
+            _m110.InvokeRaw(0, __a);
         }
         public static void SetRenderTarget(global::H3Game.UnityEngine.RenderTexture? rt, int mipLevel)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)rt;
             __a[1] = (nint)(&mipLevel);
-            _m110.InvokeRaw(0, __a);
+            _m112.InvokeRaw(0, __a);
         }
         public static void SetRenderTarget(global::H3Game.UnityEngine.RenderTexture? rt, int mipLevel, global::H3Game.UnityEngine.CubemapFace face)
         {
@@ -14497,7 +14512,7 @@ namespace H3Game.UnityEngine
             __a[0] = (nint)rt;
             __a[1] = (nint)(&mipLevel);
             __a[2] = (nint)(&face);
-            _m112.InvokeRaw(0, __a);
+            _m114.InvokeRaw(0, __a);
         }
         public static void Internal_SetRTSimple_Injected(ref global::H3Game.UnityEngine.RenderBuffer color, ref global::H3Game.UnityEngine.RenderBuffer depth, int mip, global::H3Game.UnityEngine.CubemapFace face, int depthSlice)
         {
@@ -14510,7 +14525,7 @@ namespace H3Game.UnityEngine
                 __a[2] = (nint)(&mip);
                 __a[3] = (nint)(&face);
                 __a[4] = (nint)(&depthSlice);
-                _m114.InvokeRaw(0, __a);
+                _m116.InvokeRaw(0, __a);
             }
         }
         public static void Internal_SetMRTFullSetup_Injected(ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper color, ref global::H3Game.UnityEngine.RenderBuffer depth, int mip, global::H3Game.UnityEngine.CubemapFace face, int depthSlice, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper colorLA, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper colorSA, global::H3Game.UnityEngine.Rendering.RenderBufferLoadAction depthLA, global::H3Game.UnityEngine.Rendering.RenderBufferStoreAction depthSA)
@@ -14530,7 +14545,7 @@ namespace H3Game.UnityEngine
                 __a[6] = (nint)__p6;
                 __a[7] = (nint)(&depthLA);
                 __a[8] = (nint)(&depthSA);
-                _m116.InvokeRaw(0, __a);
+                _m118.InvokeRaw(0, __a);
             }
         }
         public static void CopyTexture_Full_Injected(nint src, nint dst)
@@ -14538,7 +14553,7 @@ namespace H3Game.UnityEngine
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&src);
             __a[1] = (nint)(&dst);
-            _m118.InvokeRaw(0, __a);
+            _m120.InvokeRaw(0, __a);
         }
         public static void CopyTexture_Slice_AllMips_Injected(nint src, int srcElement, nint dst, int dstElement)
         {
@@ -14547,7 +14562,7 @@ namespace H3Game.UnityEngine
             __a[1] = (nint)(&srcElement);
             __a[2] = (nint)(&dst);
             __a[3] = (nint)(&dstElement);
-            _m120.InvokeRaw(0, __a);
+            _m122.InvokeRaw(0, __a);
         }
         public static void CopyTexture_Slice_Injected(nint src, int srcElement, int srcMip, nint dst, int dstElement, int dstMip)
         {
@@ -14558,7 +14573,7 @@ namespace H3Game.UnityEngine
             __a[3] = (nint)(&dst);
             __a[4] = (nint)(&dstElement);
             __a[5] = (nint)(&dstMip);
-            _m122.InvokeRaw(0, __a);
+            _m124.InvokeRaw(0, __a);
         }
         public static void CopyTexture_Region_Injected(nint src, int srcElement, int srcMip, int srcX, int srcY, int srcWidth, int srcHeight, nint dst, int dstElement, int dstMip, int dstX, int dstY)
         {
@@ -14575,7 +14590,7 @@ namespace H3Game.UnityEngine
             __a[9] = (nint)(&dstMip);
             __a[10] = (nint)(&dstX);
             __a[11] = (nint)(&dstY);
-            _m124.InvokeRaw(0, __a);
+            _m126.InvokeRaw(0, __a);
         }
         public static void Internal_DrawMeshNow2_Injected(nint mesh, int subsetIndex, ref global::H3Game.UnityEngine.Matrix4x4 matrix)
         {
@@ -14585,7 +14600,7 @@ namespace H3Game.UnityEngine
                 __a[0] = (nint)(&mesh);
                 __a[1] = (nint)(&subsetIndex);
                 __a[2] = (nint)__p2;
-                _m126.InvokeRaw(0, __a);
+                _m128.InvokeRaw(0, __a);
             }
         }
         public static void Internal_RenderMeshInstanced_Injected(ref global::H3Game.UnityEngine.RenderParams rparams, nint mesh, int submeshIndex, nint instanceData, ref global::H3Game.UnityEngine.RenderInstancedDataLayout layout, uint instanceCount)
@@ -14600,7 +14615,7 @@ namespace H3Game.UnityEngine
                 __a[3] = (nint)(&instanceData);
                 __a[4] = (nint)__p4;
                 __a[5] = (nint)(&instanceCount);
-                _m128.InvokeRaw(0, __a);
+                _m130.InvokeRaw(0, __a);
             }
         }
         public static void Internal_RenderPrimitives_Injected(ref global::H3Game.UnityEngine.RenderParams rparams, global::H3Game.UnityEngine.MeshTopology topology, int vertexCount, int instanceCount)
@@ -14612,7 +14627,7 @@ namespace H3Game.UnityEngine
                 __a[1] = (nint)(&topology);
                 __a[2] = (nint)(&vertexCount);
                 __a[3] = (nint)(&instanceCount);
-                _m130.InvokeRaw(0, __a);
+                _m132.InvokeRaw(0, __a);
             }
         }
         public static void Internal_DrawMesh_Injected(nint mesh, int submeshIndex, ref global::H3Game.UnityEngine.Matrix4x4 matrix, nint material, int layer, nint camera, nint properties, global::H3Game.UnityEngine.Rendering.ShadowCastingMode castShadows, bool receiveShadows, nint probeAnchor, global::H3Game.UnityEngine.Rendering.LightProbeUsage lightProbeUsage, nint lightProbeProxyVolume)
@@ -14632,7 +14647,7 @@ namespace H3Game.UnityEngine
                 __a[9] = (nint)(&probeAnchor);
                 __a[10] = (nint)(&lightProbeUsage);
                 __a[11] = (nint)(&lightProbeProxyVolume);
-                _m132.InvokeRaw(0, __a);
+                _m134.InvokeRaw(0, __a);
             }
         }
         public static void Internal_DrawMeshInstanced_Injected(nint mesh, int submeshIndex, nint material, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper matrices, int count, nint properties, global::H3Game.UnityEngine.Rendering.ShadowCastingMode castShadows, bool receiveShadows, int layer, nint camera, global::H3Game.UnityEngine.Rendering.LightProbeUsage lightProbeUsage, nint lightProbeProxyVolume)
@@ -14652,7 +14667,7 @@ namespace H3Game.UnityEngine
                 __a[9] = (nint)(&camera);
                 __a[10] = (nint)(&lightProbeUsage);
                 __a[11] = (nint)(&lightProbeProxyVolume);
-                _m134.InvokeRaw(0, __a);
+                _m136.InvokeRaw(0, __a);
             }
         }
         public static void Internal_DrawMeshInstancedIndirect_Injected(nint mesh, int submeshIndex, nint material, ref global::H3Game.UnityEngine.Bounds bounds, nint bufferWithArgs, int argsOffset, nint properties, global::H3Game.UnityEngine.Rendering.ShadowCastingMode castShadows, bool receiveShadows, int layer, nint camera, global::H3Game.UnityEngine.Rendering.LightProbeUsage lightProbeUsage, nint lightProbeProxyVolume)
@@ -14673,7 +14688,7 @@ namespace H3Game.UnityEngine
                 __a[10] = (nint)(&camera);
                 __a[11] = (nint)(&lightProbeUsage);
                 __a[12] = (nint)(&lightProbeProxyVolume);
-                _m136.InvokeRaw(0, __a);
+                _m138.InvokeRaw(0, __a);
             }
         }
         public static void Internal_BlitMaterial5_Injected(nint source, nint dest, nint mat, int pass, bool setRT)
@@ -14684,14 +14699,14 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&mat);
             __a[3] = (nint)(&pass);
             __a[4] = (nint)(&setRT);
-            _m138.InvokeRaw(0, __a);
+            _m140.InvokeRaw(0, __a);
         }
         public static void Blit2_Injected(nint source, nint dest)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&source);
             __a[1] = (nint)(&dest);
-            _m140.InvokeRaw(0, __a);
+            _m142.InvokeRaw(0, __a);
         }
         public static void Blit4_Injected(nint source, nint dest, ref global::H3Lib.Unity.Vector2 scale, ref global::H3Lib.Unity.Vector2 offset)
         {
@@ -14703,14 +14718,14 @@ namespace H3Game.UnityEngine
                 __a[1] = (nint)(&dest);
                 __a[2] = (nint)__p2;
                 __a[3] = (nint)__p3;
-                _m142.InvokeRaw(0, __a);
+                _m144.InvokeRaw(0, __a);
             }
         }
         public static void ExecuteCommandBuffer_Injected(nint buffer)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&buffer);
-            _m144.InvokeRaw(0, __a);
+            _m146.InvokeRaw(0, __a);
         }
         public static int kMaxDrawMeshInstanceCount { get => _f0.GetStatic<int>(); set => _f0.SetStatic(value); }
         public static global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.RenderInstancedDataLayout>? s_RenderInstancedDataLayouts { get => global::H3Lib.GameDictionary<int, global::H3Game.UnityEngine.RenderInstancedDataLayout>.From(_f1.GetStaticObject(), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RenderInstancedDataLayout>()); set => _f1.SetStaticObject((nint)value); }
@@ -14751,42 +14766,43 @@ namespace H3Game.UnityEngine
             public static global::H3Lib.Il2CppMethod CopyTexture_5 => _m68;
             public static global::H3Lib.Il2CppMethod CopyTexture_6 => _m70;
             public static global::H3Lib.Il2CppMethod CopyTexture_7 => _m72;
-            public static global::H3Lib.Il2CppMethod GetCachedRenderInstancedDataLayout => _m74;
-            public static global::H3Lib.Il2CppMethod RenderPrimitives => _m76;
-            public static global::H3Lib.Il2CppMethod DrawMeshNow => _m78;
-            public static global::H3Lib.Il2CppMethod DrawMeshNow_1 => _m80;
-            public static global::H3Lib.Il2CppMethod DrawMesh => _m82;
-            public static global::H3Lib.Il2CppMethod DrawMeshInstanced => _m84;
-            public static global::H3Lib.Il2CppMethod DrawMeshInstancedIndirect => _m86;
-            public static global::H3Lib.Il2CppMethod DrawProceduralNow => _m88;
-            public static global::H3Lib.Il2CppMethod Blit => _m90;
-            public static global::H3Lib.Il2CppMethod Blit_1 => _m92;
-            public static global::H3Lib.Il2CppMethod Blit_2 => _m94;
-            public static global::H3Lib.Il2CppMethod Blit_3 => _m96;
-            public static global::H3Lib.Il2CppMethod DrawMesh_1 => _m98;
-            public static global::H3Lib.Il2CppMethod DrawMesh_2 => _m100;
-            public static global::H3Lib.Il2CppMethod DrawMesh_3 => _m102;
-            public static global::H3Lib.Il2CppMethod DrawMeshInstanced_1 => _m104;
-            public static global::H3Lib.Il2CppMethod DrawMeshInstancedIndirect_1 => _m106;
-            public static global::H3Lib.Il2CppMethod SetRenderTarget_2 => _m108;
-            public static global::H3Lib.Il2CppMethod SetRenderTarget_3 => _m110;
-            public static global::H3Lib.Il2CppMethod SetRenderTarget_4 => _m112;
-            public static global::H3Lib.Il2CppMethod Internal_SetRTSimple_Injected => _m114;
-            public static global::H3Lib.Il2CppMethod Internal_SetMRTFullSetup_Injected => _m116;
-            public static global::H3Lib.Il2CppMethod CopyTexture_Full_Injected => _m118;
-            public static global::H3Lib.Il2CppMethod CopyTexture_Slice_AllMips_Injected => _m120;
-            public static global::H3Lib.Il2CppMethod CopyTexture_Slice_Injected => _m122;
-            public static global::H3Lib.Il2CppMethod CopyTexture_Region_Injected => _m124;
-            public static global::H3Lib.Il2CppMethod Internal_DrawMeshNow2_Injected => _m126;
-            public static global::H3Lib.Il2CppMethod Internal_RenderMeshInstanced_Injected => _m128;
-            public static global::H3Lib.Il2CppMethod Internal_RenderPrimitives_Injected => _m130;
-            public static global::H3Lib.Il2CppMethod Internal_DrawMesh_Injected => _m132;
-            public static global::H3Lib.Il2CppMethod Internal_DrawMeshInstanced_Injected => _m134;
-            public static global::H3Lib.Il2CppMethod Internal_DrawMeshInstancedIndirect_Injected => _m136;
-            public static global::H3Lib.Il2CppMethod Internal_BlitMaterial5_Injected => _m138;
-            public static global::H3Lib.Il2CppMethod Blit2_Injected => _m140;
-            public static global::H3Lib.Il2CppMethod Blit4_Injected => _m142;
-            public static global::H3Lib.Il2CppMethod ExecuteCommandBuffer_Injected => _m144;
+            public static global::H3Lib.Il2CppMethod RenderMesh => _m74;
+            public static global::H3Lib.Il2CppMethod GetCachedRenderInstancedDataLayout => _m76;
+            public static global::H3Lib.Il2CppMethod RenderPrimitives => _m78;
+            public static global::H3Lib.Il2CppMethod DrawMeshNow => _m80;
+            public static global::H3Lib.Il2CppMethod DrawMeshNow_1 => _m82;
+            public static global::H3Lib.Il2CppMethod DrawMesh => _m84;
+            public static global::H3Lib.Il2CppMethod DrawMeshInstanced => _m86;
+            public static global::H3Lib.Il2CppMethod DrawMeshInstancedIndirect => _m88;
+            public static global::H3Lib.Il2CppMethod DrawProceduralNow => _m90;
+            public static global::H3Lib.Il2CppMethod Blit => _m92;
+            public static global::H3Lib.Il2CppMethod Blit_1 => _m94;
+            public static global::H3Lib.Il2CppMethod Blit_2 => _m96;
+            public static global::H3Lib.Il2CppMethod Blit_3 => _m98;
+            public static global::H3Lib.Il2CppMethod DrawMesh_1 => _m100;
+            public static global::H3Lib.Il2CppMethod DrawMesh_2 => _m102;
+            public static global::H3Lib.Il2CppMethod DrawMesh_3 => _m104;
+            public static global::H3Lib.Il2CppMethod DrawMeshInstanced_1 => _m106;
+            public static global::H3Lib.Il2CppMethod DrawMeshInstancedIndirect_1 => _m108;
+            public static global::H3Lib.Il2CppMethod SetRenderTarget_2 => _m110;
+            public static global::H3Lib.Il2CppMethod SetRenderTarget_3 => _m112;
+            public static global::H3Lib.Il2CppMethod SetRenderTarget_4 => _m114;
+            public static global::H3Lib.Il2CppMethod Internal_SetRTSimple_Injected => _m116;
+            public static global::H3Lib.Il2CppMethod Internal_SetMRTFullSetup_Injected => _m118;
+            public static global::H3Lib.Il2CppMethod CopyTexture_Full_Injected => _m120;
+            public static global::H3Lib.Il2CppMethod CopyTexture_Slice_AllMips_Injected => _m122;
+            public static global::H3Lib.Il2CppMethod CopyTexture_Slice_Injected => _m124;
+            public static global::H3Lib.Il2CppMethod CopyTexture_Region_Injected => _m126;
+            public static global::H3Lib.Il2CppMethod Internal_DrawMeshNow2_Injected => _m128;
+            public static global::H3Lib.Il2CppMethod Internal_RenderMeshInstanced_Injected => _m130;
+            public static global::H3Lib.Il2CppMethod Internal_RenderPrimitives_Injected => _m132;
+            public static global::H3Lib.Il2CppMethod Internal_DrawMesh_Injected => _m134;
+            public static global::H3Lib.Il2CppMethod Internal_DrawMeshInstanced_Injected => _m136;
+            public static global::H3Lib.Il2CppMethod Internal_DrawMeshInstancedIndirect_Injected => _m138;
+            public static global::H3Lib.Il2CppMethod Internal_BlitMaterial5_Injected => _m140;
+            public static global::H3Lib.Il2CppMethod Blit2_Injected => _m142;
+            public static global::H3Lib.Il2CppMethod Blit4_Injected => _m144;
+            public static global::H3Lib.Il2CppMethod ExecuteCommandBuffer_Injected => _m146;
         }
     }
 
@@ -36020,6 +36036,9 @@ namespace H3Game.UnityEngine
             }
         }
         public nint m_SpriteChangeEvent { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        /// <summary>Calls your function when m_SpriteChangeEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenM_SpriteChangeEvent(global::System.Action<global::H3Game.UnityEngine.SpriteRenderer?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_SpriteChangeEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.SpriteRenderer.From))), "UnityEngine.Events.UnityAction<UnityEngine.SpriteRenderer>");
         /// <summary>The game methods of SpriteRenderer, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -59971,41 +59990,43 @@ namespace H3Game.UnityEngine.Rendering
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Dispose", "System.Boolean")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("RemoveInstance", "System.Int32")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("AddInstance", "UnityEngine.Rendering.RayTracingMeshInstanceConfig&", "UnityEngine.Matrix4x4", "System.Nullable<UnityEngine.Matrix4x4>", "System.UInt32")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("UpdateInstanceTransform", "System.Int32", "UnityEngine.Matrix4x4")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("RemoveInstance", "System.Int32")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateInstanceID", "System.Int32", "System.UInt32")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateInstanceTransform", "System.Int32", "UnityEngine.Matrix4x4")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateInstanceMask", "System.Int32", "System.UInt32")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateInstanceID", "System.Int32", "System.UInt32")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ClearInstances")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("UpdateInstanceMask", "System.Int32", "System.UInt32")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Create", "UnityEngine.Rendering.RayTracingAccelerationStructure.Settings")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("ClearInstances")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("Destroy", "UnityEngine.Rendering.RayTracingAccelerationStructure")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("Create", "UnityEngine.Rendering.RayTracingAccelerationStructure.Settings")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("RemoveInstance_InstanceID", "System.Int32")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Destroy", "UnityEngine.Rendering.RayTracingAccelerationStructure")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("UpdateInstanceTransform_Handle", "System.Int32", "UnityEngine.Matrix4x4")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("RemoveInstance_InstanceID", "System.Int32")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("UpdateInstanceMask_Handle", "System.Int32", "System.UInt32")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("UpdateInstanceTransform_Handle", "System.Int32", "UnityEngine.Matrix4x4")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("UpdateInstanceID_Handle", "System.Int32", "System.UInt32")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("UpdateInstanceMask_Handle", "System.Int32", "System.UInt32")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ClearInstances_Injected", "System.IntPtr")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("UpdateInstanceID_Handle", "System.Int32", "System.UInt32")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("Create_Injected", "UnityEngine.Rendering.RayTracingAccelerationStructure.Settings&")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ClearInstances_Injected", "System.IntPtr")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("Destroy_Injected", "System.IntPtr")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("Create_Injected", "UnityEngine.Rendering.RayTracingAccelerationStructure.Settings&")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("RemoveInstance_InstanceID_Injected", "System.IntPtr", "System.Int32")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("Destroy_Injected", "System.IntPtr")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("UpdateInstanceTransform_Handle_Injected", "System.IntPtr", "System.Int32", "UnityEngine.Matrix4x4&")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("RemoveInstance_InstanceID_Injected", "System.IntPtr", "System.Int32")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("UpdateInstanceMask_Handle_Injected", "System.IntPtr", "System.Int32", "System.UInt32")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("UpdateInstanceTransform_Handle_Injected", "System.IntPtr", "System.Int32", "UnityEngine.Matrix4x4&")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("UpdateInstanceID_Handle_Injected", "System.IntPtr", "System.Int32", "System.UInt32")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("UpdateInstanceMask_Handle_Injected", "System.IntPtr", "System.Int32", "System.UInt32")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("UpdateInstanceID_Handle_Injected", "System.IntPtr", "System.Int32", "System.UInt32")) : __m42;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_Ptr")) : __f0;
         public void Finalize_()
@@ -60022,82 +60043,95 @@ namespace H3Game.UnityEngine.Rendering
             __a[0] = (nint)(&disposing);
             _m4.InvokeRaw(Ptr, __a);
         }
+        public int AddInstance(ref global::H3Game.UnityEngine.Rendering.RayTracingMeshInstanceConfig config, global::H3Game.UnityEngine.Matrix4x4 matrix, global::H3Game.UnityEngine.Matrix4x4? prevMatrix, uint id)
+        {
+            fixed (global::H3Game.UnityEngine.Rendering.RayTracingMeshInstanceConfig* __p0 = &config)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&matrix);
+                __a[2] = (nint)(&prevMatrix);
+                __a[3] = (nint)(&id);
+                nint __r = _m6.InvokeRaw(Ptr, __a);
+                return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void RemoveInstance(int handle)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&handle);
-            _m6.InvokeRaw(Ptr, __a);
+            _m8.InvokeRaw(Ptr, __a);
         }
         public void UpdateInstanceTransform(int handle, global::H3Game.UnityEngine.Matrix4x4 matrix)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&handle);
             __a[1] = (nint)(&matrix);
-            _m8.InvokeRaw(Ptr, __a);
+            _m10.InvokeRaw(Ptr, __a);
         }
         public void UpdateInstanceID(int handle, uint instanceID)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&handle);
             __a[1] = (nint)(&instanceID);
-            _m10.InvokeRaw(Ptr, __a);
+            _m12.InvokeRaw(Ptr, __a);
         }
         public void UpdateInstanceMask(int handle, uint mask)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&handle);
             __a[1] = (nint)(&mask);
-            _m12.InvokeRaw(Ptr, __a);
+            _m14.InvokeRaw(Ptr, __a);
         }
         public void ClearInstances()
         {
-            _m14.InvokeRaw(Ptr, null);
+            _m16.InvokeRaw(Ptr, null);
         }
         public static nint Create(global::H3Game.UnityEngine.Rendering.RayTracingAccelerationStructure_Settings desc)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&desc);
-            nint __r = _m16.InvokeRaw(0, __a);
+            nint __r = _m18.InvokeRaw(0, __a);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Destroy(global::H3Game.UnityEngine.Rendering.RayTracingAccelerationStructure? accelStruct)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)accelStruct;
-            _m18.InvokeRaw(0, __a);
+            _m20.InvokeRaw(0, __a);
         }
         public void RemoveInstance_InstanceID(int instanceID)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&instanceID);
-            _m20.InvokeRaw(Ptr, __a);
+            _m22.InvokeRaw(Ptr, __a);
         }
         public void UpdateInstanceTransform_Handle(int handle, global::H3Game.UnityEngine.Matrix4x4 matrix)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&handle);
             __a[1] = (nint)(&matrix);
-            _m22.InvokeRaw(Ptr, __a);
+            _m24.InvokeRaw(Ptr, __a);
         }
         public void UpdateInstanceMask_Handle(int handle, uint mask)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&handle);
             __a[1] = (nint)(&mask);
-            _m24.InvokeRaw(Ptr, __a);
+            _m26.InvokeRaw(Ptr, __a);
         }
         public void UpdateInstanceID_Handle(int handle, uint id)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&handle);
             __a[1] = (nint)(&id);
-            _m26.InvokeRaw(Ptr, __a);
+            _m28.InvokeRaw(Ptr, __a);
         }
         public static void ClearInstances_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
-            _m28.InvokeRaw(0, __a);
+            _m30.InvokeRaw(0, __a);
         }
         public static nint Create_Injected(ref global::H3Game.UnityEngine.Rendering.RayTracingAccelerationStructure_Settings desc)
         {
@@ -60105,7 +60139,7 @@ namespace H3Game.UnityEngine.Rendering
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                nint __r = _m30.InvokeRaw(0, __a);
+                nint __r = _m32.InvokeRaw(0, __a);
                 return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -60113,14 +60147,14 @@ namespace H3Game.UnityEngine.Rendering
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&accelStruct);
-            _m32.InvokeRaw(0, __a);
+            _m34.InvokeRaw(0, __a);
         }
         public static void RemoveInstance_InstanceID_Injected(nint _unity_self, int instanceID)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&_unity_self);
             __a[1] = (nint)(&instanceID);
-            _m34.InvokeRaw(0, __a);
+            _m36.InvokeRaw(0, __a);
         }
         public static void UpdateInstanceTransform_Handle_Injected(nint _unity_self, int handle, ref global::H3Game.UnityEngine.Matrix4x4 matrix)
         {
@@ -60130,7 +60164,7 @@ namespace H3Game.UnityEngine.Rendering
                 __a[0] = (nint)(&_unity_self);
                 __a[1] = (nint)(&handle);
                 __a[2] = (nint)__p2;
-                _m36.InvokeRaw(0, __a);
+                _m38.InvokeRaw(0, __a);
             }
         }
         public static void UpdateInstanceMask_Handle_Injected(nint _unity_self, int handle, uint mask)
@@ -60139,7 +60173,7 @@ namespace H3Game.UnityEngine.Rendering
             __a[0] = (nint)(&_unity_self);
             __a[1] = (nint)(&handle);
             __a[2] = (nint)(&mask);
-            _m38.InvokeRaw(0, __a);
+            _m40.InvokeRaw(0, __a);
         }
         public static void UpdateInstanceID_Handle_Injected(nint _unity_self, int handle, uint id)
         {
@@ -60147,7 +60181,7 @@ namespace H3Game.UnityEngine.Rendering
             __a[0] = (nint)(&_unity_self);
             __a[1] = (nint)(&handle);
             __a[2] = (nint)(&id);
-            _m40.InvokeRaw(0, __a);
+            _m42.InvokeRaw(0, __a);
         }
         public nint m_Ptr { get => _f0.Get<nint>(Ptr); set => _f0.Set(Ptr, value); }
         /// <summary>The game methods of RayTracingAccelerationStructure, for Hook.Install.</summary>
@@ -60156,24 +60190,25 @@ namespace H3Game.UnityEngine.Rendering
             public static global::H3Lib.Il2CppMethod Finalize_ => _m0;
             public static global::H3Lib.Il2CppMethod Dispose => _m2;
             public static global::H3Lib.Il2CppMethod Dispose_1 => _m4;
-            public static global::H3Lib.Il2CppMethod RemoveInstance => _m6;
-            public static global::H3Lib.Il2CppMethod UpdateInstanceTransform => _m8;
-            public static global::H3Lib.Il2CppMethod UpdateInstanceID => _m10;
-            public static global::H3Lib.Il2CppMethod UpdateInstanceMask => _m12;
-            public static global::H3Lib.Il2CppMethod ClearInstances => _m14;
-            public static global::H3Lib.Il2CppMethod Create => _m16;
-            public static global::H3Lib.Il2CppMethod Destroy => _m18;
-            public static global::H3Lib.Il2CppMethod RemoveInstance_InstanceID => _m20;
-            public static global::H3Lib.Il2CppMethod UpdateInstanceTransform_Handle => _m22;
-            public static global::H3Lib.Il2CppMethod UpdateInstanceMask_Handle => _m24;
-            public static global::H3Lib.Il2CppMethod UpdateInstanceID_Handle => _m26;
-            public static global::H3Lib.Il2CppMethod ClearInstances_Injected => _m28;
-            public static global::H3Lib.Il2CppMethod Create_Injected => _m30;
-            public static global::H3Lib.Il2CppMethod Destroy_Injected => _m32;
-            public static global::H3Lib.Il2CppMethod RemoveInstance_InstanceID_Injected => _m34;
-            public static global::H3Lib.Il2CppMethod UpdateInstanceTransform_Handle_Injected => _m36;
-            public static global::H3Lib.Il2CppMethod UpdateInstanceMask_Handle_Injected => _m38;
-            public static global::H3Lib.Il2CppMethod UpdateInstanceID_Handle_Injected => _m40;
+            public static global::H3Lib.Il2CppMethod AddInstance => _m6;
+            public static global::H3Lib.Il2CppMethod RemoveInstance => _m8;
+            public static global::H3Lib.Il2CppMethod UpdateInstanceTransform => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateInstanceID => _m12;
+            public static global::H3Lib.Il2CppMethod UpdateInstanceMask => _m14;
+            public static global::H3Lib.Il2CppMethod ClearInstances => _m16;
+            public static global::H3Lib.Il2CppMethod Create => _m18;
+            public static global::H3Lib.Il2CppMethod Destroy => _m20;
+            public static global::H3Lib.Il2CppMethod RemoveInstance_InstanceID => _m22;
+            public static global::H3Lib.Il2CppMethod UpdateInstanceTransform_Handle => _m24;
+            public static global::H3Lib.Il2CppMethod UpdateInstanceMask_Handle => _m26;
+            public static global::H3Lib.Il2CppMethod UpdateInstanceID_Handle => _m28;
+            public static global::H3Lib.Il2CppMethod ClearInstances_Injected => _m30;
+            public static global::H3Lib.Il2CppMethod Create_Injected => _m32;
+            public static global::H3Lib.Il2CppMethod Destroy_Injected => _m34;
+            public static global::H3Lib.Il2CppMethod RemoveInstance_InstanceID_Injected => _m36;
+            public static global::H3Lib.Il2CppMethod UpdateInstanceTransform_Handle_Injected => _m38;
+            public static global::H3Lib.Il2CppMethod UpdateInstanceMask_Handle_Injected => _m40;
+            public static global::H3Lib.Il2CppMethod UpdateInstanceID_Handle_Injected => _m42;
         }
     }
 
@@ -65147,6 +65182,7 @@ namespace H3Game.UnityEngine.Rendering.RendererUtils
         [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.UnityEngine.Rendering.SortingCriteria sortingCriteria;
         [global::System.Runtime.InteropServices.FieldOffset(4)] public global::H3Game.UnityEngine.Rendering.PerObjectData rendererConfiguration;
         [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.UnityEngine.Rendering.RenderQueueRange renderQueueRange;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public global::H3Game.UnityEngine.Rendering.RenderStateBlock? stateBlock;
         [global::System.Runtime.InteropServices.FieldOffset(128)] public nint __overrideShader;
         public global::H3Game.UnityEngine.Shader? overrideShader { get => global::H3Game.UnityEngine.Shader.From(__overrideShader); set => __overrideShader = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(136)] public nint __overrideMaterial;

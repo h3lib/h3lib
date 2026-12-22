@@ -195,6 +195,8 @@ GameLoop.WhenPlayerAppears(player =>
 A gun's own `_itemDef` is empty; use `GameItems.Of`. Spawning isn't tried in multiplayer: other players may
 not see the item.
 
+In the hub, `GameItems.KeepOutOfStorage(thing)` keeps what you spawned out of the player's storage and save.
+
 ## Sosigs and other content
 
 ```csharp
@@ -230,6 +232,10 @@ GamePlayer.Invincible = true;  GamePlayer.SpeedScale = 2;  GamePlayer.Teleport(p
 GameWorld.GravityScale = 0.3f;  GameWorld.SlowMotion(0.3f, 5);
 var hit = GameWorld.PointingAt(ControllerHand.Right);   // also LookingAt, Ray, Near
 ```
+
+`GamePlayer.AddEffect(PlayerEffect.LowGravity, 10, 0.5f)` gives a power-up's effect: also `InfiniteAmmo`, `Ghost`,
+`QuadDamage`, `Healing`, `DamageResist` and `MuscleMeat`. They start and end as they should, but only low gravity was
+seen to do its work.
 
 `GiveMoney`, `TakeMoney`, `GiveExperience`, `Hurt` and dying change the player's **save**. Those, `Explode` and `LoadScene` are
 not tested in the game.

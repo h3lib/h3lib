@@ -76,6 +76,15 @@ public static unsafe class ModHost
                 _mod = null;
                 return;
             }
+            // Without this, an exception in an "async void" function, such as an async button, kills the game.
+            try
+            {
+                GameTask.Start();
+            }
+            catch (Exception e)
+            {
+                Log.Error("GameTask can't start", e);
+            }
             Il2Cpp.WithThread(_mod.RunLoad);
         }
         catch (Exception e)

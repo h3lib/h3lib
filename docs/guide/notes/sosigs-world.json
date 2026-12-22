@@ -4104,12 +4104,12 @@
  "Footlong.StatusEffectCollection": {
   "area": "Status effects",
   "summary": "All status effects of one player. Has events for effects that come and go. The player's own is player._statusEffectCollection.",
-  "sure": "clear",
-  "use": "Player.I!._statusEffectCollection!.AddEffect(CommonStatusEffects.Slowmo, SlowmoStatusEffect.GameClass.TypeObject, 5, 1);   // not tested",
+  "sure": "tested",
+  "use": "GamePlayer.AddEffect(PlayerEffect.LowGravity, 10, 0.5f);",
   "members": {
    "AddEffect": {
-    "note": "Starts an effect. behaviorType is the class that does the work, such as SlowmoStatusEffect, as a System.Type object: SlowmoStatusEffect.GameClass.TypeObject. Which class goes with an effect that has no class of its own, such as infinite ammo, isn't known. Take the pair from a power-up in the game to be sure.",
-    "sure": "guess"
+    "note": "Starts an effect for some seconds. behaviorType is the class that does the work: HealingStatusEffect, LowGravityStatusEffect, or StatusEffect itself for those without one, such as infinite ammo. `GamePlayer.AddEffect` picks it.",
+    "sure": "tested"
    },
    "RemoveEffect": {
     "note": "Ends one, or all.",
@@ -4120,8 +4120,8 @@
     "sure": "clear"
    },
    "HasEffect": {
-    "note": "Whether it is there.",
-    "sure": "clear"
+    "note": "Whether it is active.",
+    "sure": "tested"
    },
    "TryGetStatusEffect": {
     "note": "Whether it is there.",
@@ -4138,6 +4138,14 @@
    "RestoreState": {
     "note": "Carry effects over to the next scene.",
     "sure": "clear"
+   },
+   "Added": {
+    "note": "Raised when an effect starts.",
+    "sure": "tested"
+   },
+   "Removed": {
+    "note": "Raised when one ends.",
+    "sure": "tested"
    }
   }
  },
@@ -4185,7 +4193,7 @@
  },
  "Footlong.Content.CommonStatusEffects": {
   "area": "Status effects",
-  "summary": "The usual ones, ready to use: damage resistance, ghost, healing, infinite ammo, low gravity, Muscle Meat, quad damage and slow motion.",
+  "summary": "The well-known effects by name. In the hub, Slowmo threw \"unset or invalid reference\"; `GamePlayer.AddEffect` finds them another way.",
   "sure": "clear",
   "use": "StatusEffectDef? infinite = CommonStatusEffects.InfiniteAmmo;",
   "members": {
@@ -4240,12 +4248,12 @@
  },
  "Footlong.LowGravityStatusEffect": {
   "area": "Status effects",
-  "summary": "Lowers your gravity through Gravity.ModifyPlayerGravity.",
-  "sure": "clear"
+  "summary": "The low gravity power-up. The magnitude is how much of the gravity goes away: 0.5 halves it, 1 makes it zero.",
+  "sure": "tested"
  },
  "Footlong.SlowmoStatusEffect": {
   "area": "Status effects",
-  "summary": "Slow motion, through TimeManager.",
+  "summary": "The slow motion power-up. Added by itself it does not change the speed of time (tested); GameWorld.SlowMotion does.",
   "sure": "clear"
  },
  "Footlong.NetworkStatusEffect": {

@@ -2737,16 +2737,16 @@
  "Footlong.Door": {
   "area": "Doors",
   "summary": "Any door that opens by itself. The kinds below only move differently. Find it with GetComponentInParent<Door>() on something of it.",
-  "sure": "clear",
-  "use": "foreach (Door door in GameObjects.All<Door>()) { door.Unlock(); door.Open(); }",
+  "sure": "tested",
+  "use": "foreach (Door door in GameObjects.All<Door>())\n    door.ListenOnStateChanged(open => Log.Info($\"{door.name} is {(open ? \"open\" : \"closed\")}\"));",
   "members": {
    "Open": {
-    "note": "Opens or closes it. A locked one most likely stays shut.",
-    "sure": "guess"
+    "note": "Opens it, also a door that is in the middle of the hub. A locked one stays shut, but remembers that it should open: `shouldOpen` stays true.",
+    "sure": "tested"
    },
    "Close": {
-    "note": "Opens or closes it. A locked one most likely stays shut.",
-    "sure": "guess"
+    "note": "Closes it. IsFullyClosed is true about a second or two later.",
+    "sure": "tested"
    },
    "ToggleOpen": {
     "note": "Opens or closes it. A locked one most likely stays shut.",
@@ -2761,12 +2761,12 @@
     "sure": "clear"
    },
    "Lock": {
-    "note": "Its own lock. Card and coin locks are apart: secLocks and coinLock.",
-    "sure": "clear"
+    "note": "Locks it. Needs CanLock.",
+    "sure": "tested"
    },
    "Unlock": {
-    "note": "Its own lock. Card and coin locks are apart: secLocks and coinLock.",
-    "sure": "clear"
+    "note": "Unlocks it.",
+    "sure": "tested"
    },
    "SetLocked": {
     "note": "Its own lock. Card and coin locks are apart: secLocks and coinLock.",
@@ -2801,8 +2801,8 @@
     "sure": "clear"
    },
    "OnStateChanged": {
-    "note": "Raised when it opens or closes, or is told to. They are properties holding an Action, so H3Lib has no Listen for them.",
-    "sure": "clear"
+    "note": "Raised with true when it is open and with false when it is closed. H3Lib: `ListenOnStateChanged`.",
+    "sure": "tested"
    },
    "OnDesiredStateChanged": {
     "note": "Raised when it opens or closes, or is told to. They are properties holding an Action, so H3Lib has no Listen for them.",
@@ -2821,8 +2821,8 @@
     "sure": "clear"
    },
    "SetCoinLockCost": {
-    "note": "Gives it a card or a coin lock. Not in H3Lib's wrappers, because of a Nullable.",
-    "sure": "clear"
+    "note": "Sets a price; null takes it away. That alone does not lock the door: call Lock too.",
+    "sure": "tested"
    },
    "SetLaserGridEmitterActive": {
     "note": "Lasers in the doorway, and which kind.",
@@ -2839,6 +2839,10 @@
    "UpdateNavElements": {
     "note": "Tells the Sosigs' paths whether it is open.",
     "sure": "clear"
+   },
+   "OnUpdate": {
+    "note": "Runs every frame for a door in the scene, called by the game's UpdateManager. A hook on it works, but take the method of the door's own class: `door.Class.Method(\"OnUpdate\")`. One on Door itself hears nothing from sliding doors.",
+    "sure": "tested"
    }
   }
  },
@@ -3958,18 +3962,19 @@
  },
  "Footlong.EventTracker": {
   "area": "World",
-  "summary": "Hears about almost everything that happens, for tasks and score: kills, shots, jumps, scans, money and more. EventTracker.I is the one.",
-  "sure": "clear",
+  "summary": "Hears about nearly everything the player does: kills, shots, grabs, throws, crouching, reloads. Work orders, lessons and the play stats count with it. The best single place to follow the player.",
+  "sure": "tested",
   "members": {
    "OnEventTracked": {
-    "note": "Raised for each. Its array of objects keeps H3Lib from making a Listen for it.",
-    "sure": "clear"
+    "note": "Every action, with the object it came from. H3Lib: `ListenOnEventTracked`. Some, such as UnCrouch, can come every frame.",
+    "sure": "tested"
    },
    "Track": {
     "note": "Tells the tracker something happened. Calling it yourself can move tasks along, and that goes into your save. The game calls it directly, so a hook on it most likely misses those calls.",
     "sure": "guess"
    }
-  }
+  },
+  "use": "EventTracker.I!.ListenOnEventTracked((what, source, more) => Log.Info($\"{what}\"));"
  },
  "Footlong.EventTracker/EventType": {
   "area": "World",

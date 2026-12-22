@@ -804,6 +804,15 @@ namespace H3Game.UnityEngine
         }
         public static global::H3Game.UnityEngine.Canvas_WillRenderCanvases? preWillRenderCanvases { get => global::H3Game.UnityEngine.Canvas_WillRenderCanvases.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.Canvas_WillRenderCanvases? willRenderCanvases { get => global::H3Game.UnityEngine.Canvas_WillRenderCanvases.From(_f1.GetStaticObject()); set => _f1.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when externBeginRenderOverlays is raised.</summary>
+        public static global::H3Lib.GameListener ListenExternBeginRenderOverlays(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "<externBeginRenderOverlays>k__BackingField", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<System.Int32>");
+        /// <summary>Calls your function when externEndRenderOverlays is raised.</summary>
+        public static global::H3Lib.GameListener ListenExternEndRenderOverlays(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "<externEndRenderOverlays>k__BackingField", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<System.Int32>");
+        /// <summary>Calls your function when externRenderOverlaysBefore is raised.</summary>
+        public static global::H3Lib.GameListener ListenExternRenderOverlaysBefore(global::System.Action<int, int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "<externRenderOverlaysBefore>k__BackingField", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<System.Int32,System.Int32>");
         /// <summary>Calls your function when preWillRenderCanvases is raised.</summary>
         public static global::H3Lib.GameListener ListenPreWillRenderCanvases(global::System.Action action) =>
             global::H3Lib.GameEvent.Listen(M.Class, 0, "preWillRenderCanvases", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Canvas.WillRenderCanvases()");

@@ -167,22 +167,21 @@ GameLoop.WhenPlayerAppears(_ =>
 
 ### Give the player a power-up
 
-**Untested.** A power-up has two parts: what it is called, and the class that does it. The last number is how strong it
-is; what counts as normal isn't known, so look at one of the game's (`PowerupCapsule`).
+**Tested**: all of these start and end, but only low gravity was seen to do its work. The last number is how strong it is;
+for low gravity, 0.5 halves it and 1 takes it away. Others: `InfiniteAmmo`, `Ghost`, `QuadDamage`, `Healing`,
+`DamageResist`, `MuscleMeat`.
 
 ```csharp
 Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () =>
-    Player.I?._statusEffectCollection?.AddEffect(
-        CommonStatusEffects.LowGravity, LowGravityStatusEffect.GameClass.TypeObject, 20, 1));
+    GamePlayer.AddEffect(PlayerEffect.LowGravity, 20, 0.5f));
 ```
 
 ### Use slow motion
 
-**Untested.** The numbers: 30% speed, 4 seconds, fade in, fade out, not for the player's walking, and a name of yours.
+**Tested.** Half speed for 4 seconds.
 
 ```csharp
-Controls.WhenPressed(ControllerHand.Right, ControllerButton.Primary, () =>
-    TimeManager.I?.StartSlowdown(0.3f, 4, 0.2f, 0.5f, false, "mymod"));
+Controls.WhenPressed(ControllerHand.Right, ControllerButton.Primary, () => GameWorld.SlowMotion(0.5f, 4));
 ```
 
 ### Fade the view to black and back
@@ -388,35 +387,53 @@ GameLoop.WhenPlayerAppears(_ =>
 
 ### Follow everything the player does
 
-**Untested.** The game reports kills, shots, grabs, jumps and about 50 more things to `PlayStatsManager`. This looks at each one
-and passes it on. Whether the hook is in time to catch them is the open question. The method goes into your mod's class,
-which needs the word `unsafe`.
-
-```csharp members
-static unsafe delegate* unmanaged<nint, EventTracker_EventType, nint, nint, nint, void> _tracked;
-
-[UnmanagedCallersOnly]
-static unsafe void Tracked(nint self, EventTracker_EventType what, nint thing, nint more, nint method)
-{
-    try { if (what == EventTracker_EventType.Kill) Log.Info("a kill"); }
-    catch (Exception e) { Log.Error(e.ToString()); }
-    _tracked(self, what, thing, more, method);
-}
-```
-
-and in `OnLoad`:
+**Tested.** The game reports kills, shots, grabs, jumps and about 50 more things. Some, such as `UnCrouch`, can come in
+every frame, so pick the ones you want.
 
 ```csharp
-unsafe
+Hook.After(PlayStatsManager.Methods.OnEventTracked, (PlayStatsManager stats, EventTracker_EventType what) =>
 {
-    Hook.Install(PlayStatsManager.Methods.OnEventTracked,
-        (delegate* unmanaged<nint, EventTracker_EventType, nint, nint, nint, void>)&Tracked,
-        o => _tracked = (delegate* unmanaged<nint, EventTracker_EventType, nint, nint, nint, void>)o);
-}
+    if (what == EventTracker_EventType.Grab) Log.Info("picked something up");
+});
 ```
 
-A hook sees what Unity or a virtual call starts, such as `Update`. It doesn't see most calls from one of the game's
-functions to another. `FirearmBase.Fire` is one of those.
+`EventTracker.I!.ListenOnEventTracked((what, source, more) => ...)` does the same once the player is there, and can be stopped.
+
+### Notice doors, and open them
+
+**Tested** in the hub. A locked door stays shut until `door.Unlock()`.
+
+```csharp
+GameLoop.WhenPlayerAppears(_ =>
+{
+    foreach (Door door in GameObjects.All<Door>())
+        door.ListenOnStateChanged(open => Log.Info($"{door.name} is {(open ? "open" : "closed")}"));
+});
+```
+
+### Copy a gun with everything on it
+
+**Tested** with a loaded AK: the magazine and all its rounds came along.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>
+{
+    if (GameGuns.Held(ControllerHand.Right)?.gameObject is not { } gun) return;
+    CompoundObjectState? copy = ObjectSerialization.SaveObjectState(gun, false);
+    ObjectSerialization.RestoreObjects(copy, gun.transform!.position + Vector3.up * 0.5f, Quaternion.identity);
+});
+```
+
+### Keep a spawned thing out of the player's storage
+
+**Tested**: the game then leaves it out when it saves the loose things of the hub.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () =>
+{
+    if (GameItems.SpawnInFront(GameItems.Find("AK74")!) is { } gun) GameItems.KeepOutOfStorage(gun);
+});
+```
 
 ### Make a backup of the save
 

@@ -61,6 +61,16 @@ public static unsafe class GameEvent
                 return listener;
             }
             Il2CppField field = type.Field(name);
+            Il2CppMethod listen = AddListener(field.Class);
+            if (!listen.IsNull)   // a UnityEvent: an object that keeps the listeners
+            {
+                nint action = Il2Cpp.Api.method_get_param(listen.Ptr, 0);
+                Check(action);
+                nint unityEvent = owner == 0 ? field.GetStaticObject() : field.GetObject(owner);
+                if (unityEvent == 0) throw new InvalidOperationException($"{type}.{name} isn't there yet");
+                listen.Invoke(unityEvent, MakeDelegate(new Il2CppClass(Il2Cpp.Api.class_from_type(action)), listener.Id));
+                return listener;
+            }
             Check(Il2Cpp.Api.field_get_type(field.Ptr));
             nint made = MakeDelegate(field.Class, listener.Id);
             nint before = owner == 0 ? field.GetStaticObject() : field.GetObject(owner);
@@ -80,6 +90,13 @@ public static unsafe class GameEvent
             if (signature != null && Signature(delegateType) is var now && now != signature)
                 throw new MissingMemberException($"the event {type}.{name} has changed: it is {now}, and this mod was made for {signature}");
         }
+    }
+
+    static Il2CppMethod AddListener(Il2CppClass type)
+    {
+        for (; !type.IsNull; type = type.Parent)
+            if (type.Methods().FirstOrDefault(m => m.Name == "AddListener" && m.ParamCount == 1) is { IsNull: false } found) return found;
+        return default;
     }
 
     // A delegate type and what it is called with: "System.Action<System.Single>", "Footlong.SomeEvent(System.Int32)".

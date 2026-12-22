@@ -86,49 +86,51 @@ namespace H3Game.UnityEngine
         static global::H3Lib.Il2CppMethod __m10;
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UnityEngine.Audio.GeneratorInstance.ICapabilities.get_isFinite")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Construct_Internal")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UnityEngine.Audio.GeneratorInstance.ICapabilities.get_length")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("GetName")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("Construct_Internal")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("CreateUserSound", "System.String", "System.Int32", "System.Int32", "System.Int32", "System.Boolean")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("GetName")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("GetData", "System.Single[]", "System.Int32")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("CreateUserSound", "System.String", "System.Int32", "System.Int32", "System.Int32", "System.Boolean")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("SetData", "System.Single[]", "System.Int32")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetData", "System.Single[]", "System.Int32")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("Create", "System.String", "System.Int32", "System.Int32", "System.Int32", "System.Boolean")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("SetData", "System.Single[]", "System.Int32")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Create", "System.String", "System.Int32", "System.Int32", "System.Int32", "System.Boolean", "UnityEngine.AudioClip.PCMReaderCallback", "UnityEngine.AudioClip.PCMSetPositionCallback")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Create", "System.String", "System.Int32", "System.Int32", "System.Int32", "System.Boolean")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("add_m_PCMReaderCallback", "UnityEngine.AudioClip.PCMReaderCallback")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("Create", "System.String", "System.Int32", "System.Int32", "System.Int32", "System.Boolean", "UnityEngine.AudioClip.PCMReaderCallback", "UnityEngine.AudioClip.PCMSetPositionCallback")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("remove_m_PCMReaderCallback", "UnityEngine.AudioClip.PCMReaderCallback")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("add_m_PCMReaderCallback", "UnityEngine.AudioClip.PCMReaderCallback")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("add_m_PCMSetPositionCallback", "UnityEngine.AudioClip.PCMSetPositionCallback")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("remove_m_PCMReaderCallback", "UnityEngine.AudioClip.PCMReaderCallback")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("remove_m_PCMSetPositionCallback", "UnityEngine.AudioClip.PCMSetPositionCallback")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("add_m_PCMSetPositionCallback", "UnityEngine.AudioClip.PCMSetPositionCallback")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("InvokePCMReaderCallback_Internal", "System.Single[]")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("remove_m_PCMSetPositionCallback", "UnityEngine.AudioClip.PCMSetPositionCallback")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("InvokePCMSetPositionCallback_Internal", "System.Int32")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("InvokePCMReaderCallback_Internal", "System.Single[]")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("GetData_Injected", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("InvokePCMSetPositionCallback_Internal", "System.Int32")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("SetData_Injected", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("GetData_Injected", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("Construct_Internal_Injected")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("SetData_Injected", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("GetName_Injected", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("Construct_Internal_Injected")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("CreateUserSound_Injected", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32", "System.Int32", "System.Int32", "System.Boolean")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("GetName_Injected", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("get_length_Injected", "System.IntPtr")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("CreateUserSound_Injected", "System.IntPtr", "UnityEngine.Bindings.ManagedSpanWrapper&", "System.Int32", "System.Int32", "System.Int32", "System.Boolean")) : __m48;
         static global::H3Lib.Il2CppMethod __m50;
-        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("get_samples_Injected", "System.IntPtr")) : __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("get_length_Injected", "System.IntPtr")) : __m50;
         static global::H3Lib.Il2CppMethod __m52;
-        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("get_channels_Injected", "System.IntPtr")) : __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("get_samples_Injected", "System.IntPtr")) : __m52;
         static global::H3Lib.Il2CppMethod __m54;
-        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("get_frequency_Injected", "System.IntPtr")) : __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("get_channels_Injected", "System.IntPtr")) : __m54;
+        static global::H3Lib.Il2CppMethod __m56;
+        static global::H3Lib.Il2CppMethod _m56 => __m56.IsNull ? (__m56 = M.Class.Method("get_frequency_Injected", "System.IntPtr")) : __m56;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("m_PCMReaderCallback")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -181,14 +183,22 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
+        public global::H3Game.Unity.IntegerTime.DiscreteTime? UnityEngine_Audio_GeneratorInstance_ICapabilities_length
+        {
+            get
+            {
+                nint __r = _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
+                return __r == 0 ? null : *(global::H3Game.Unity.IntegerTime.DiscreteTime*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public static global::H3Game.UnityEngine.AudioClip? Construct_Internal()
         {
-            nint __r = _m12.InvokeRaw(0, null);
+            nint __r = _m14.InvokeRaw(0, null);
             return global::H3Game.UnityEngine.AudioClip.From(__r);
         }
         public string GetName()
         {
-            nint __r = _m14.InvokeRaw(Ptr, null);
+            nint __r = _m16.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public void CreateUserSound(string name, int lengthSamples, int channels, int frequency, bool stream)
@@ -199,14 +209,14 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&channels);
             __a[3] = (nint)(&frequency);
             __a[4] = (nint)(&stream);
-            _m16.InvokeRaw(Ptr, __a);
+            _m18.InvokeRaw(Ptr, __a);
         }
         public bool GetData(global::H3Lib.GameArray<float>? data, int offsetSamples)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)data;
             __a[1] = (nint)(&offsetSamples);
-            nint __r = _m18.InvokeRaw(Ptr, __a);
+            nint __r = _m20.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool SetData(global::H3Lib.GameArray<float>? data, int offsetSamples)
@@ -214,7 +224,7 @@ namespace H3Game.UnityEngine
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)data;
             __a[1] = (nint)(&offsetSamples);
-            nint __r = _m20.InvokeRaw(Ptr, __a);
+            nint __r = _m22.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static global::H3Game.UnityEngine.AudioClip? Create(string name, int lengthSamples, int channels, int frequency, bool stream)
@@ -225,7 +235,7 @@ namespace H3Game.UnityEngine
             __a[2] = (nint)(&channels);
             __a[3] = (nint)(&frequency);
             __a[4] = (nint)(&stream);
-            nint __r = _m22.InvokeRaw(0, __a);
+            nint __r = _m24.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.AudioClip.From(__r);
         }
         public static global::H3Game.UnityEngine.AudioClip? Create(string name, int lengthSamples, int channels, int frequency, bool stream, global::H3Game.UnityEngine.AudioClip_PCMReaderCallback? pcmreadercallback, global::H3Game.UnityEngine.AudioClip_PCMSetPositionCallback? pcmsetpositioncallback)
@@ -238,58 +248,46 @@ namespace H3Game.UnityEngine
             __a[4] = (nint)(&stream);
             __a[5] = (nint)pcmreadercallback;
             __a[6] = (nint)pcmsetpositioncallback;
-            nint __r = _m24.InvokeRaw(0, __a);
+            nint __r = _m26.InvokeRaw(0, __a);
             return global::H3Game.UnityEngine.AudioClip.From(__r);
         }
         public void add_m_PCMReaderCallback(global::H3Game.UnityEngine.AudioClip_PCMReaderCallback? value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)value;
-            _m26.InvokeRaw(Ptr, __a);
+            _m28.InvokeRaw(Ptr, __a);
         }
         public void remove_m_PCMReaderCallback(global::H3Game.UnityEngine.AudioClip_PCMReaderCallback? value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)value;
-            _m28.InvokeRaw(Ptr, __a);
+            _m30.InvokeRaw(Ptr, __a);
         }
         public void add_m_PCMSetPositionCallback(global::H3Game.UnityEngine.AudioClip_PCMSetPositionCallback? value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)value;
-            _m30.InvokeRaw(Ptr, __a);
+            _m32.InvokeRaw(Ptr, __a);
         }
         public void remove_m_PCMSetPositionCallback(global::H3Game.UnityEngine.AudioClip_PCMSetPositionCallback? value)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)value;
-            _m32.InvokeRaw(Ptr, __a);
+            _m34.InvokeRaw(Ptr, __a);
         }
         public void InvokePCMReaderCallback_Internal(global::H3Lib.GameArray<float>? data)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)data;
-            _m34.InvokeRaw(Ptr, __a);
+            _m36.InvokeRaw(Ptr, __a);
         }
         public void InvokePCMSetPositionCallback_Internal(int position)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&position);
-            _m36.InvokeRaw(Ptr, __a);
+            _m38.InvokeRaw(Ptr, __a);
         }
         public static bool GetData_Injected(nint clip, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper data, int samplesOffset)
-        {
-            fixed (global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper* __p1 = &data)
-            {
-                nint* __a = stackalloc nint[3];
-                __a[0] = (nint)(&clip);
-                __a[1] = (nint)__p1;
-                __a[2] = (nint)(&samplesOffset);
-                nint __r = _m38.InvokeRaw(0, __a);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
-        }
-        public static bool SetData_Injected(nint clip, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper data, int samplesOffset)
         {
             fixed (global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper* __p1 = &data)
             {
@@ -301,9 +299,21 @@ namespace H3Game.UnityEngine
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
+        public static bool SetData_Injected(nint clip, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper data, int samplesOffset)
+        {
+            fixed (global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper* __p1 = &data)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&clip);
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)(&samplesOffset);
+                nint __r = _m42.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public static nint Construct_Internal_Injected()
         {
-            nint __r = _m42.InvokeRaw(0, null);
+            nint __r = _m44.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void GetName_Injected(nint _unity_self, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper ret)
@@ -313,7 +323,7 @@ namespace H3Game.UnityEngine
                 nint* __a = stackalloc nint[2];
                 __a[0] = (nint)(&_unity_self);
                 __a[1] = (nint)__p1;
-                _m44.InvokeRaw(0, __a);
+                _m46.InvokeRaw(0, __a);
             }
         }
         public static void CreateUserSound_Injected(nint _unity_self, ref global::H3Game.UnityEngine.Bindings.ManagedSpanWrapper name, int lengthSamples, int channels, int frequency, bool stream)
@@ -327,35 +337,35 @@ namespace H3Game.UnityEngine
                 __a[3] = (nint)(&channels);
                 __a[4] = (nint)(&frequency);
                 __a[5] = (nint)(&stream);
-                _m46.InvokeRaw(0, __a);
+                _m48.InvokeRaw(0, __a);
             }
         }
         public static float get_length_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
-            nint __r = _m48.InvokeRaw(0, __a);
+            nint __r = _m50.InvokeRaw(0, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int get_samples_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
-            nint __r = _m50.InvokeRaw(0, __a);
+            nint __r = _m52.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int get_channels_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
-            nint __r = _m52.InvokeRaw(0, __a);
+            nint __r = _m54.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static int get_frequency_Injected(nint _unity_self)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&_unity_self);
-            nint __r = _m54.InvokeRaw(0, __a);
+            nint __r = _m56.InvokeRaw(0, __a);
             return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.AudioClip_PCMReaderCallback? m_PCMReaderCallback { get => global::H3Game.UnityEngine.AudioClip_PCMReaderCallback.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
@@ -369,28 +379,28 @@ namespace H3Game.UnityEngine
         /// <summary>The game methods of AudioClip, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod Construct_Internal => _m12;
-            public static global::H3Lib.Il2CppMethod GetName => _m14;
-            public static global::H3Lib.Il2CppMethod CreateUserSound => _m16;
-            public static global::H3Lib.Il2CppMethod GetData => _m18;
-            public static global::H3Lib.Il2CppMethod SetData => _m20;
-            public static global::H3Lib.Il2CppMethod Create => _m22;
-            public static global::H3Lib.Il2CppMethod Create_1 => _m24;
-            public static global::H3Lib.Il2CppMethod add_m_PCMReaderCallback => _m26;
-            public static global::H3Lib.Il2CppMethod remove_m_PCMReaderCallback => _m28;
-            public static global::H3Lib.Il2CppMethod add_m_PCMSetPositionCallback => _m30;
-            public static global::H3Lib.Il2CppMethod remove_m_PCMSetPositionCallback => _m32;
-            public static global::H3Lib.Il2CppMethod InvokePCMReaderCallback_Internal => _m34;
-            public static global::H3Lib.Il2CppMethod InvokePCMSetPositionCallback_Internal => _m36;
-            public static global::H3Lib.Il2CppMethod GetData_Injected => _m38;
-            public static global::H3Lib.Il2CppMethod SetData_Injected => _m40;
-            public static global::H3Lib.Il2CppMethod Construct_Internal_Injected => _m42;
-            public static global::H3Lib.Il2CppMethod GetName_Injected => _m44;
-            public static global::H3Lib.Il2CppMethod CreateUserSound_Injected => _m46;
-            public static global::H3Lib.Il2CppMethod get_length_Injected => _m48;
-            public static global::H3Lib.Il2CppMethod get_samples_Injected => _m50;
-            public static global::H3Lib.Il2CppMethod get_channels_Injected => _m52;
-            public static global::H3Lib.Il2CppMethod get_frequency_Injected => _m54;
+            public static global::H3Lib.Il2CppMethod Construct_Internal => _m14;
+            public static global::H3Lib.Il2CppMethod GetName => _m16;
+            public static global::H3Lib.Il2CppMethod CreateUserSound => _m18;
+            public static global::H3Lib.Il2CppMethod GetData => _m20;
+            public static global::H3Lib.Il2CppMethod SetData => _m22;
+            public static global::H3Lib.Il2CppMethod Create => _m24;
+            public static global::H3Lib.Il2CppMethod Create_1 => _m26;
+            public static global::H3Lib.Il2CppMethod add_m_PCMReaderCallback => _m28;
+            public static global::H3Lib.Il2CppMethod remove_m_PCMReaderCallback => _m30;
+            public static global::H3Lib.Il2CppMethod add_m_PCMSetPositionCallback => _m32;
+            public static global::H3Lib.Il2CppMethod remove_m_PCMSetPositionCallback => _m34;
+            public static global::H3Lib.Il2CppMethod InvokePCMReaderCallback_Internal => _m36;
+            public static global::H3Lib.Il2CppMethod InvokePCMSetPositionCallback_Internal => _m38;
+            public static global::H3Lib.Il2CppMethod GetData_Injected => _m40;
+            public static global::H3Lib.Il2CppMethod SetData_Injected => _m42;
+            public static global::H3Lib.Il2CppMethod Construct_Internal_Injected => _m44;
+            public static global::H3Lib.Il2CppMethod GetName_Injected => _m46;
+            public static global::H3Lib.Il2CppMethod CreateUserSound_Injected => _m48;
+            public static global::H3Lib.Il2CppMethod get_length_Injected => _m50;
+            public static global::H3Lib.Il2CppMethod get_samples_Injected => _m52;
+            public static global::H3Lib.Il2CppMethod get_channels_Injected => _m54;
+            public static global::H3Lib.Il2CppMethod get_frequency_Injected => _m56;
         }
     }
 
@@ -1653,6 +1663,8 @@ namespace H3Game.UnityEngine.Audio
         [global::System.Runtime.InteropServices.FieldOffset(26)] public bool HasKnownLength;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_isRealtime")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_length")) : __m2;
         public bool isRealtime
         {
             get
@@ -1661,6 +1673,17 @@ namespace H3Game.UnityEngine.Audio
                 {
                     nint __r = _m0.InvokeRaw((nint)__s, null);
                     return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Game.Unity.IntegerTime.DiscreteTime? length
+        {
+            get
+            {
+                fixed (GeneratorInstance_Configuration* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? null : *(global::H3Game.Unity.IntegerTime.DiscreteTime*)global::H3Lib.Il2Cpp.Unbox(__r);
                 }
             }
         }

@@ -107,6 +107,7 @@ public sealed unsafe class AppTestMod : Mod
         PlayerTests.Listen();
         Wrist.Listen();
         Tasks.Listen();
+        Guesses.Listen();
         Log.Info("hooked");
     }
 
@@ -442,6 +443,7 @@ public sealed unsafe class AppTestMod : Mod
             (10, () => { Wrist.Run(Check); Photo(4, "wrist", () => Wrist.Shown, 0.45f, () => { }); }),
             (6, () => PlayerTests.Run(Check)),
             (6, () => WorldTests.Run(Check)),
+            (11, () => Guesses.Run(Check)),
         ];
         float at = 0;
         foreach ((float takes, Action run) in tests)

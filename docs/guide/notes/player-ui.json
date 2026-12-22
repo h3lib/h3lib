@@ -784,20 +784,20 @@
  "Footlong.StatusEffectCollection": {
   "area": "Status effects",
   "summary": "The power-ups and other effects on somebody. For the player: Player.I._statusEffectCollection.",
-  "sure": "clear",
-  "use": "// Ten seconds of slow motion\nvar effects = Player.I?._statusEffectCollection;\neffects?.AddEffect(CommonStatusEffects.Slowmo, SlowmoStatusEffect.GameClass.TypeObject, 10, 1);",
+  "sure": "tested",
+  "use": "GamePlayer.AddEffect(PlayerEffect.LowGravity, 10, 0.5f);",
   "members": {
    "AddEffect": {
-    "note": "Starts an effect: which one, the class that does the work, for how many seconds, how strong. See CommonStatusEffects and StatusEffect. Not tried in game yet.",
-    "sure": "guess"
+    "note": "Starts an effect for some seconds. behaviorType is the class that does the work: HealingStatusEffect, LowGravityStatusEffect, or StatusEffect itself for those without one, such as infinite ammo. `GamePlayer.AddEffect` picks it.",
+    "sure": "tested"
    },
    "RemoveEffect": {
     "note": "Ends one effect.",
     "sure": "clear"
    },
    "HasEffect": {
-    "note": "Whether this effect is on, and which object it is.",
-    "sure": "clear"
+    "note": "Whether it is active.",
+    "sure": "tested"
    },
    "TryGetStatusEffect": {
     "note": "Whether this effect is on, and which object it is.",
@@ -812,12 +812,12 @@
     "sure": "guess"
    },
    "Added": {
-    "note": "An effect started or ended. Use ListenAdded and ListenRemoved.",
-    "sure": "clear"
+    "note": "Raised when an effect starts.",
+    "sure": "tested"
    },
    "Removed": {
-    "note": "An effect started or ended. Use ListenAdded and ListenRemoved.",
-    "sure": "clear"
+    "note": "Raised when one ends.",
+    "sure": "tested"
    }
   }
  },
@@ -877,12 +877,12 @@
  },
  "Footlong.LowGravityStatusEffect": {
   "area": "Status effects",
-  "summary": "Weaker gravity for the player.",
-  "sure": "clear"
+  "summary": "The low gravity power-up. The magnitude is how much of the gravity goes away: 0.5 halves it, 1 makes it zero.",
+  "sure": "tested"
  },
  "Footlong.SlowmoStatusEffect": {
   "area": "Status effects",
-  "summary": "Slow motion.",
+  "summary": "The slow motion power-up. Added by itself it does not change the speed of time (tested); GameWorld.SlowMotion does.",
   "sure": "clear"
  },
  "Footlong.NetworkStatusEffect": {
@@ -920,7 +920,7 @@
  },
  "Footlong.Content.CommonStatusEffects": {
   "area": "Status effects",
-  "summary": "The well-known effects by name, ready to use with StatusEffectCollection.AddEffect.",
+  "summary": "The well-known effects by name. In the hub, Slowmo threw \"unset or invalid reference\"; `GamePlayer.AddEffect` finds them another way.",
   "sure": "clear",
   "members": {
    "DamageResistance": {
@@ -3057,16 +3057,16 @@
  "Footlong.Door": {
   "area": "Doors",
   "summary": "A door, of any kind: swinging, sliding or animated. Get one with GetComponentInParent<Door>(), or all with GameObjects.All<Door>().",
-  "sure": "clear",
-  "use": "foreach (Door door in GameObjects.All<Door>())\n    if (!door.IsLocked) door.Open();",
+  "sure": "tested",
+  "use": "foreach (Door door in GameObjects.All<Door>())\n    door.ListenOnStateChanged(open => Log.Info($\"{door.name} is {(open ? \"open\" : \"closed\")}\"));",
   "members": {
    "Open": {
-    "note": "Opens or closes it, moving as usual. Whether that works on a locked door is not tried.",
-    "sure": "clear"
+    "note": "Opens it, also a door that is in the middle of the hub. A locked one stays shut, but remembers that it should open: `shouldOpen` stays true.",
+    "sure": "tested"
    },
    "Close": {
-    "note": "Opens or closes it, moving as usual. Whether that works on a locked door is not tried.",
-    "sure": "clear"
+    "note": "Closes it. IsFullyClosed is true about a second or two later.",
+    "sure": "tested"
    },
    "ToggleOpen": {
     "note": "Opens or closes it, moving as usual. Whether that works on a locked door is not tried.",
@@ -3081,12 +3081,12 @@
     "sure": "clear"
    },
    "Lock": {
-    "note": "Locking it.",
-    "sure": "clear"
+    "note": "Locks it. Needs CanLock.",
+    "sure": "tested"
    },
    "Unlock": {
-    "note": "Locking it.",
-    "sure": "clear"
+    "note": "Unlocks it.",
+    "sure": "tested"
    },
    "SetLocked": {
     "note": "Locking it.",
@@ -3121,8 +3121,8 @@
     "sure": "clear"
    },
    "OnStateChanged": {
-    "note": "It opened or closed, or was told to. The wrapper only gives a pointer and there is no Listen method for it.",
-    "sure": "guess"
+    "note": "Raised with true when it is open and with false when it is closed. H3Lib: `ListenOnStateChanged`.",
+    "sure": "tested"
    },
    "OnDesiredStateChanged": {
     "note": "It opened or closed, or was told to. The wrapper only gives a pointer and there is no Listen method for it.",
@@ -3153,8 +3153,8 @@
     "sure": "guess"
    },
    "SetCoinLockCost": {
-    "note": "Gives it another lock, or another price. The wrappers may leave these out: they take a value that can be empty.",
-    "sure": "guess"
+    "note": "Sets a price; null takes it away. That alone does not lock the door: call Lock too.",
+    "sure": "tested"
    },
    "SetLaserGridEmitterActive": {
     "note": "The laser grid in the door frame.",
@@ -3177,8 +3177,8 @@
     "sure": "clear"
    },
    "OnUpdate": {
-    "note": "The game's own UpdateManager calls this, not Unity. A hook may not catch it.",
-    "sure": "guess"
+    "note": "Runs every frame for a door in the scene, called by the game's UpdateManager. A hook on it works, but take the method of the door's own class: `door.Class.Method(\"OnUpdate\")`. One on Door itself hears nothing from sliding doors.",
+    "sure": "tested"
    }
   }
  },

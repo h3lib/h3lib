@@ -559,23 +559,25 @@ namespace H3Game.UnityEngine.InputForUI
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("UnityEngine.InputForUI", "EventProvider"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Unsubscribe", "UnityEngine.InputForUI.EventConsumer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Subscribe", "UnityEngine.InputForUI.EventConsumer", "System.Int32", "System.Nullable<System.Int32>", "UnityEngine.InputForUI.Event.Type[]")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("SetEnabled", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Unsubscribe", "UnityEngine.InputForUI.EventConsumer")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Dispatch", "UnityEngine.InputForUI.Event&")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("SetEnabled", "System.Boolean")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Bootstrap")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Dispatch", "UnityEngine.InputForUI.Event&")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Initialize")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Bootstrap")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Shutdown")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Initialize")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("OnFocusChanged", "System.Boolean")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Shutdown")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("NotifyUpdate")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("OnFocusChanged", "System.Boolean")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("SetInputSystemProvider", "UnityEngine.InputForUI.IEventProviderImpl")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("NotifyUpdate")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("SetInputSystemProvider", "UnityEngine.InputForUI.IEventProviderImpl")) : __m18;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("s_impl")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -590,17 +592,26 @@ namespace H3Game.UnityEngine.InputForUI
         static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("m_IsInitialized")) : __f5;
         static global::H3Lib.Il2CppField __f6;
         static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_registrations")) : __f6;
+        public static void Subscribe(global::H3Game.UnityEngine.InputForUI.EventConsumer? handler, int priority, int? playerId, global::H3Lib.GameArray<global::H3Game.UnityEngine.InputForUI.Event_Type>? type)
+        {
+            nint* __a = stackalloc nint[4];
+            __a[0] = (nint)handler;
+            __a[1] = (nint)(&priority);
+            __a[2] = (nint)(&playerId);
+            __a[3] = (nint)type;
+            _m0.InvokeRaw(0, __a);
+        }
         public static void Unsubscribe(global::H3Game.UnityEngine.InputForUI.EventConsumer? handler)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)handler;
-            _m0.InvokeRaw(0, __a);
+            _m2.InvokeRaw(0, __a);
         }
         public static void SetEnabled(bool enable)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&enable);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static void Dispatch(ref global::H3Game.UnityEngine.InputForUI.Event ev)
         {
@@ -608,36 +619,36 @@ namespace H3Game.UnityEngine.InputForUI
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)__p0;
-                _m4.InvokeRaw(0, __a);
+                _m6.InvokeRaw(0, __a);
             }
         }
         public static void Bootstrap()
         {
-            _m6.InvokeRaw(0, null);
+            _m8.InvokeRaw(0, null);
         }
         public static void Initialize()
         {
-            _m8.InvokeRaw(0, null);
+            _m10.InvokeRaw(0, null);
         }
         public static void Shutdown()
         {
-            _m10.InvokeRaw(0, null);
+            _m12.InvokeRaw(0, null);
         }
         public static void OnFocusChanged(bool focus)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&focus);
-            _m12.InvokeRaw(0, __a);
+            _m14.InvokeRaw(0, __a);
         }
         public static void NotifyUpdate()
         {
-            _m14.InvokeRaw(0, null);
+            _m16.InvokeRaw(0, null);
         }
         public static void SetInputSystemProvider(nint impl)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = impl;
-            _m16.InvokeRaw(0, __a);
+            _m18.InvokeRaw(0, __a);
         }
         public static nint s_impl { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         public static global::H3Game.UnityEngine.InputForUI.EventSanitizer s_sanitizer { get => _f1.GetStatic<global::H3Game.UnityEngine.InputForUI.EventSanitizer>(); set => _f1.SetStatic(value); }
@@ -649,15 +660,16 @@ namespace H3Game.UnityEngine.InputForUI
         /// <summary>The game methods of EventProvider, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod Unsubscribe => _m0;
-            public static global::H3Lib.Il2CppMethod SetEnabled => _m2;
-            public static global::H3Lib.Il2CppMethod Dispatch => _m4;
-            public static global::H3Lib.Il2CppMethod Bootstrap => _m6;
-            public static global::H3Lib.Il2CppMethod Initialize => _m8;
-            public static global::H3Lib.Il2CppMethod Shutdown => _m10;
-            public static global::H3Lib.Il2CppMethod OnFocusChanged => _m12;
-            public static global::H3Lib.Il2CppMethod NotifyUpdate => _m14;
-            public static global::H3Lib.Il2CppMethod SetInputSystemProvider => _m16;
+            public static global::H3Lib.Il2CppMethod Subscribe => _m0;
+            public static global::H3Lib.Il2CppMethod Unsubscribe => _m2;
+            public static global::H3Lib.Il2CppMethod SetEnabled => _m4;
+            public static global::H3Lib.Il2CppMethod Dispatch => _m6;
+            public static global::H3Lib.Il2CppMethod Bootstrap => _m8;
+            public static global::H3Lib.Il2CppMethod Initialize => _m10;
+            public static global::H3Lib.Il2CppMethod Shutdown => _m12;
+            public static global::H3Lib.Il2CppMethod OnFocusChanged => _m14;
+            public static global::H3Lib.Il2CppMethod NotifyUpdate => _m16;
+            public static global::H3Lib.Il2CppMethod SetInputSystemProvider => _m18;
         }
     }
 
@@ -670,6 +682,7 @@ namespace H3Game.UnityEngine.InputForUI
         [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __handler;
         public global::H3Game.UnityEngine.InputForUI.EventConsumer? handler { get => global::H3Game.UnityEngine.InputForUI.EventConsumer.From(__handler); set => __handler = (nint)value; }
         [global::System.Runtime.InteropServices.FieldOffset(8)] public int priority;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public int? playerId;
         [global::System.Runtime.InteropServices.FieldOffset(24)] public nint ___types;
         public global::H3Lib.GameSet<global::H3Game.UnityEngine.InputForUI.Event_Type>? _types { get => global::H3Lib.GameSet<global::H3Game.UnityEngine.InputForUI.Event_Type>.From(___types, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputForUI.Event_Type>()); set => ___types = (nint)value; }
     }

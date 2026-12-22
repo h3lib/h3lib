@@ -10,7 +10,7 @@ namespace H3Lib;
 // For an object the mod needs for the rest of the game, GcHandle.KeepForever(obj).
 public sealed unsafe class GcHandle : IDisposable
 {
-    uint _handle;
+    nint _handle;
 
     public GcHandle(nint obj, bool pinned = false)
     {

@@ -1,10 +1,10 @@
 # Puts the user's own mods back after a test run: removes the test mods and restores Modloader,
 # Mods, modr.cfg and the loader's copy (files\h3mp2_sl2) from test-backup\pre-test, which holds the
-# mods as they were before testing (MODR 0.1.9, Sandbox Vendo 0.1.3, Cursed, H3MP2).
+# user's installed mods (MODR 0.2.2, Sandbox Vendo 0.1.3, Cursed, H3MP2).
 # Usage: .\restore-mods.ps1 [-Remove <mod id> ...]   (default removes every test mod id below)
 
 param(
-    [string[]]$Remove = @('hellocs', 'sandboxvendocs', 'h3dump', 'testautohub')
+    [string[]]$Remove = @('hellocs', 'sandboxvendocs', 'modrcs', 'h3dump', 'testautohub')
 )
 
 $ErrorActionPreference = 'Stop'

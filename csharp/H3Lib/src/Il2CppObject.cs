@@ -2,9 +2,10 @@ using System;
 
 namespace H3Lib;
 
-// Base of the typed wrappers (Unity.Transform, Game.VendOS, ...): a game object pointer plus C#
-// properties and methods that call the game. Wrappers are cheap and made on demand; two wrappers
-// of the same object are equal (==). Wrap a pointer with X.From(ptr), which gives null for 0.
+// Base of the typed wrappers (H3Game.UnityEngine.Transform, H3Game.Footlong.VendOS, ...): a game
+// object pointer plus C# properties and methods that call the game. Wrappers are cheap and made on
+// demand; two wrappers of the same object are equal (==). Wrap a pointer with X.From(ptr), which
+// gives null for 0.
 //
 // A wrapper does not keep its object alive (see GcHandle) and does not check that the pointer
 // really is that class: wrapping the wrong object calls the wrong code.

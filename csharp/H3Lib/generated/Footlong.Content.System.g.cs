@@ -28,6 +28,58 @@ namespace H3Game.Footlong.Content
         }
     }
 
+    // Footlong.Content.CallerInformation (Footlong.Content.System.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct CallerInformation
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "CallerInformation"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __MemberName_field;
+        public string? MemberName_field { get => global::H3Lib.Il2Cpp.ToManaged(__MemberName_field); set => __MemberName_field = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __FilePath_field;
+        public string? FilePath_field { get => global::H3Lib.Il2Cpp.ToManaged(__FilePath_field); set => __FilePath_field = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public int LineNumber_field;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_MemberName")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_FilePath")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_LineNumber")) : __m4;
+        public string MemberName
+        {
+            get
+            {
+                fixed (CallerInformation* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return global::H3Lib.Il2Cpp.ToManaged(__r);
+                }
+            }
+        }
+        public string FilePath
+        {
+            get
+            {
+                fixed (CallerInformation* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return global::H3Lib.Il2Cpp.ToManaged(__r);
+                }
+            }
+        }
+        public int LineNumber
+        {
+            get
+            {
+                fixed (CallerInformation* __s = &this)
+                {
+                    nint __r = _m4.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+    }
+
     // Footlong.Content.ContentAssetOrganization (Footlong.Content.System.dll)
     public unsafe partial class ContentAssetOrganization : global::H3Lib.Il2CppObject
     {
@@ -93,25 +145,27 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m26;
         static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("ReleaseSceneBundle", "System.String")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("LoadBundle", "Footlong.Content.ContentLoadManager.BundleLoadData")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("FindPackedFileEntry", "System.String", "System.String", "Footlong.Content.FourCC")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("LoadBundleAsync", "Footlong.Content.ContentLoadManager.BundleLoadData")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("LoadBundle", "Footlong.Content.ContentLoadManager.BundleLoadData")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("LoadInternalAsset", "Footlong.Content.ContentLoadManager.AssetLoadData", "Footlong.Content.InternalReference")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("LoadBundleAsync", "Footlong.Content.ContentLoadManager.BundleLoadData")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("LoadInternalAssetAsync", "Footlong.Content.ContentLoadManager.AssetLoadData", "Footlong.Content.InternalReference")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("LoadInternalAsset", "Footlong.Content.ContentLoadManager.AssetLoadData", "Footlong.Content.InternalReference")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("FindTargetObject", "UnityEngine.Object[]", "Footlong.Content.InternalReference")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("LoadInternalAssetAsync", "Footlong.Content.ContentLoadManager.AssetLoadData", "Footlong.Content.InternalReference")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("IncrementBundleRefCount", "Footlong.Content.ContentLoadManager.BundleLoadData")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("FindTargetObject", "UnityEngine.Object[]", "Footlong.Content.InternalReference")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("DecrementBundleRefCount", "Footlong.Content.ContentLoadManager.BundleLoadData")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("IncrementBundleRefCount", "Footlong.Content.ContentLoadManager.BundleLoadData")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ThrowIfNotInitialized")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("DecrementBundleRefCount", "Footlong.Content.ContentLoadManager.BundleLoadData")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("AsSystemTask", "UnityEngine.Awaitable")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("ThrowIfNotInitialized")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("TraceLog", "System.String")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("AsSystemTask", "UnityEngine.Awaitable")) : __m46;
+        static global::H3Lib.Il2CppMethod __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("TraceLog", "System.String")) : __m48;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("ReferencableAssetsByExtRef")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -128,6 +182,14 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_initializationCompleteDelegates")) : __f6;
         static global::H3Lib.Il2CppField __f7;
         static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_sb")) : __f7;
+        static global::H3Lib.Il2CppField __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("s_profilerMarkerLoadInternalAsset")) : __f8;
+        static global::H3Lib.Il2CppField __f9;
+        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("s_profilerMarkerLoadBundleSync")) : __f9;
+        static global::H3Lib.Il2CppField __f10;
+        static global::H3Lib.Il2CppField _f10 => __f10.IsNull ? (__f10 = M.Class.Field("s_profilerMarketWaitForCompletionSynchronously")) : __f10;
+        static global::H3Lib.Il2CppField __f11;
+        static global::H3Lib.Il2CppField _f11 => __f11.IsNull ? (__f11 = M.Class.Field("s_profilerMarkerGetInternalAsset")) : __f11;
         public static global::H3Game.Footlong.Content.ContentLoadManager_SystemState State
         {
             get
@@ -176,26 +238,26 @@ namespace H3Game.Footlong.Content
             __a[0] = value;
             _m12.InvokeRaw(0, __a);
         }
-        public static nint Initialize(string contentPath, nint allowedModules)
+        public static global::H3Game.UnityEngine.Awaitable? Initialize(string contentPath, nint allowedModules)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = contentPath == null ? 0 : global::H3Lib.Il2Cpp.String(contentPath);
             __a[1] = allowedModules;
             nint __r = _m14.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
-        public static nint UninitializeAsync()
+        public static global::H3Game.UnityEngine.Awaitable? UninitializeAsync()
         {
             nint __r = _m16.InvokeRaw(0, null);
-            return __r;
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
-        public static nint InitializeInternalAsync(string contentPath, nint allowedModules)
+        public static global::H3Game.UnityEngine.Awaitable? InitializeInternalAsync(string contentPath, nint allowedModules)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = contentPath == null ? 0 : global::H3Lib.Il2Cpp.String(contentPath);
             __a[1] = allowedModules;
             nint __r = _m18.InvokeRaw(0, __a);
-            return __r;
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
         public static nint GetLoadedModules()
         {
@@ -221,70 +283,79 @@ namespace H3Game.Footlong.Content
             __a[0] = sceneGuid == null ? 0 : global::H3Lib.Il2Cpp.String(sceneGuid);
             _m26.InvokeRaw(0, __a);
         }
+        public static global::H3Game.Footlong.Content.PackedFileEntry? FindPackedFileEntry(string moduleName, string fileName, global::H3Game.Footlong.Content.FourCC fileType)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = moduleName == null ? 0 : global::H3Lib.Il2Cpp.String(moduleName);
+            __a[1] = fileName == null ? 0 : global::H3Lib.Il2Cpp.String(fileName);
+            __a[2] = (nint)(&fileType);
+            nint __r = _m28.InvokeRaw(0, __a);
+            return global::H3Game.Footlong.Content.PackedFileEntry.From(__r);
+        }
         public static void LoadBundle(global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData? data)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)data;
-            _m28.InvokeRaw(0, __a);
+            _m30.InvokeRaw(0, __a);
         }
-        public static nint LoadBundleAsync(global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData? data)
+        public static global::H3Game.UnityEngine.Awaitable? LoadBundleAsync(global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData? data)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)data;
-            nint __r = _m30.InvokeRaw(0, __a);
-            return __r;
+            nint __r = _m32.InvokeRaw(0, __a);
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
         public static void LoadInternalAsset(global::H3Game.Footlong.Content.ContentLoadManager_AssetLoadData? data, global::H3Game.Footlong.Content.InternalReference? reference)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)data;
             __a[1] = (nint)reference;
-            _m32.InvokeRaw(0, __a);
+            _m34.InvokeRaw(0, __a);
         }
-        public static nint LoadInternalAssetAsync(global::H3Game.Footlong.Content.ContentLoadManager_AssetLoadData? data, global::H3Game.Footlong.Content.InternalReference? reference)
+        public static global::H3Game.UnityEngine.Awaitable? LoadInternalAssetAsync(global::H3Game.Footlong.Content.ContentLoadManager_AssetLoadData? data, global::H3Game.Footlong.Content.InternalReference? reference)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)data;
             __a[1] = (nint)reference;
-            nint __r = _m34.InvokeRaw(0, __a);
-            return __r;
+            nint __r = _m36.InvokeRaw(0, __a);
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
-        public static global::H3Lib.Unity.UnityObject? FindTargetObject(nint allAssets, global::H3Game.Footlong.Content.InternalReference? reference)
+        public static global::H3Game.UnityEngine.Object? FindTargetObject(nint allAssets, global::H3Game.Footlong.Content.InternalReference? reference)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = allAssets;
             __a[1] = (nint)reference;
-            nint __r = _m36.InvokeRaw(0, __a);
-            return global::H3Lib.Unity.UnityObject.From(__r);
+            nint __r = _m38.InvokeRaw(0, __a);
+            return global::H3Game.UnityEngine.Object.From(__r);
         }
         public static void IncrementBundleRefCount(global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData? data)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)data;
-            _m38.InvokeRaw(0, __a);
+            _m40.InvokeRaw(0, __a);
         }
         public static void DecrementBundleRefCount(global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData? data)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)data;
-            _m40.InvokeRaw(0, __a);
+            _m42.InvokeRaw(0, __a);
         }
         public static void ThrowIfNotInitialized()
         {
-            _m42.InvokeRaw(0, null);
+            _m44.InvokeRaw(0, null);
         }
-        public static nint AsSystemTask(nint awaitable)
+        public static nint AsSystemTask(global::H3Game.UnityEngine.Awaitable? awaitable)
         {
             nint* __a = stackalloc nint[1];
-            __a[0] = awaitable;
-            nint __r = _m44.InvokeRaw(0, __a);
+            __a[0] = (nint)awaitable;
+            nint __r = _m46.InvokeRaw(0, __a);
             return __r;
         }
         public static void TraceLog(string message)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = message == null ? 0 : global::H3Lib.Il2Cpp.String(message);
-            _m46.InvokeRaw(0, __a);
+            _m48.InvokeRaw(0, __a);
         }
         public static nint ReferencableAssetsByExtRef { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         public static nint ExtRefRemaps { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
@@ -294,6 +365,10 @@ namespace H3Game.Footlong.Content
         public static nint ModulesByName { get => _f5.GetStaticObject(); set => _f5.SetStaticObject(value); }
         public static nint _initializationCompleteDelegates { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
         public static nint _sb { get => _f7.GetStaticObject(); set => _f7.SetStaticObject(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker s_profilerMarkerLoadInternalAsset { get => _f8.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f8.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker s_profilerMarkerLoadBundleSync { get => _f9.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f9.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker s_profilerMarketWaitForCompletionSynchronously { get => _f10.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f10.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker s_profilerMarkerGetInternalAsset { get => _f11.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f11.SetStatic(value); }
         /// <summary>The game methods of ContentLoadManager, for Hook.Install.</summary>
         public static class Methods
         {
@@ -306,16 +381,17 @@ namespace H3Game.Footlong.Content
             public static global::H3Lib.Il2CppMethod ReleaseInternalAsset => _m22;
             public static global::H3Lib.Il2CppMethod LoadSceneBundleAsync => _m24;
             public static global::H3Lib.Il2CppMethod ReleaseSceneBundle => _m26;
-            public static global::H3Lib.Il2CppMethod LoadBundle => _m28;
-            public static global::H3Lib.Il2CppMethod LoadBundleAsync => _m30;
-            public static global::H3Lib.Il2CppMethod LoadInternalAsset => _m32;
-            public static global::H3Lib.Il2CppMethod LoadInternalAssetAsync => _m34;
-            public static global::H3Lib.Il2CppMethod FindTargetObject => _m36;
-            public static global::H3Lib.Il2CppMethod IncrementBundleRefCount => _m38;
-            public static global::H3Lib.Il2CppMethod DecrementBundleRefCount => _m40;
-            public static global::H3Lib.Il2CppMethod ThrowIfNotInitialized => _m42;
-            public static global::H3Lib.Il2CppMethod AsSystemTask => _m44;
-            public static global::H3Lib.Il2CppMethod TraceLog => _m46;
+            public static global::H3Lib.Il2CppMethod FindPackedFileEntry => _m28;
+            public static global::H3Lib.Il2CppMethod LoadBundle => _m30;
+            public static global::H3Lib.Il2CppMethod LoadBundleAsync => _m32;
+            public static global::H3Lib.Il2CppMethod LoadInternalAsset => _m34;
+            public static global::H3Lib.Il2CppMethod LoadInternalAssetAsync => _m36;
+            public static global::H3Lib.Il2CppMethod FindTargetObject => _m38;
+            public static global::H3Lib.Il2CppMethod IncrementBundleRefCount => _m40;
+            public static global::H3Lib.Il2CppMethod DecrementBundleRefCount => _m42;
+            public static global::H3Lib.Il2CppMethod ThrowIfNotInitialized => _m44;
+            public static global::H3Lib.Il2CppMethod AsSystemTask => _m46;
+            public static global::H3Lib.Il2CppMethod TraceLog => _m48;
         }
     }
 
@@ -351,9 +427,9 @@ namespace H3Game.Footlong.Content
         public global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData? Bundle { get => global::H3Game.Footlong.Content.ContentLoadManager_BundleLoadData.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public string AssetName { get => global::H3Lib.Il2Cpp.ToManaged(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public int RefCount { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
-        public global::H3Lib.Unity.UnityObject? LoadedObject { get => global::H3Lib.Unity.UnityObject.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
-        public nint AsyncOperation { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint CompletionSource { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.Object? LoadedObject { get => global::H3Game.UnityEngine.Object.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.AssetBundleRequest? AsyncOperation { get => global::H3Game.UnityEngine.AssetBundleRequest.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.AwaitableCompletionSource? CompletionSource { get => global::H3Game.UnityEngine.AwaitableCompletionSource.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public nint WaitTask { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
         /// <summary>The game methods of ContentLoadManager_AssetLoadData, for Hook.Install.</summary>
         public static class Methods
@@ -392,9 +468,9 @@ namespace H3Game.Footlong.Content
         public global::H3Game.Footlong.Content.PackedFileEntry? File { get => global::H3Game.Footlong.Content.PackedFileEntry.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public nint Dependencies { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public int RefCount { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
-        public nint LoadedBundle { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint AsyncOperation { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint CompletionSource { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.AssetBundle? LoadedBundle { get => global::H3Game.UnityEngine.AssetBundle.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.AssetBundleCreateRequest? AsyncOperation { get => global::H3Game.UnityEngine.AssetBundleCreateRequest.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.AwaitableCompletionSource? CompletionSource { get => global::H3Game.UnityEngine.AwaitableCompletionSource.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public nint WaitTask { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
         /// <summary>The game methods of ContentLoadManager_BundleLoadData, for Hook.Install.</summary>
         public static class Methods
@@ -420,7 +496,7 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("Files")) : __f3;
         public string Namespace { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public global::H3Game.Footlong.Content.PackedFileManifest? Manifest { get => global::H3Game.Footlong.Content.PackedFileManifest.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
-        public nint PersistentBundle { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.AssetBundle? PersistentBundle { get => global::H3Game.UnityEngine.AssetBundle.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public nint Files { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
     }
 
@@ -429,6 +505,149 @@ namespace H3Game.Footlong.Content
         Uninitialized = 0,
         Initializing = 1,
         Initialized = 2,
+    }
+
+    // Footlong.Content.ExternalReference (Footlong.Content.System.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 32)]
+    public unsafe partial struct ExternalReference
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "ExternalReference"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint ___refId;
+        public string? _refId { get => global::H3Lib.Il2Cpp.ToManaged(___refId); set => ___refId = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint ___cachedAsset;
+        public global::H3Game.Footlong.Content.ReferencableAsset? _cachedAsset { get => global::H3Game.Footlong.Content.ReferencableAsset.From(___cachedAsset); set => ___cachedAsset = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public nint ___moduleName;
+        public string? _moduleName { get => global::H3Lib.Il2Cpp.ToManaged(___moduleName); set => ___moduleName = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public nint ___objectPath;
+        public string? _objectPath { get => global::H3Lib.Il2Cpp.ToManaged(___objectPath); set => ___objectPath = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_RefId")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_ModuleName")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_ObjectPath")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_IsEmpty")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Empty")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("GetAsset")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("TryGetAsset", "Footlong.Content.ReferencableAsset&")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("Create", "System.String")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Create", "System.String", "System.String")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("TryCreate", "System.String", "Footlong.Content.ExternalReference&")) : __m18;
+        public string RefId
+        {
+            get
+            {
+                fixed (ExternalReference* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return global::H3Lib.Il2Cpp.ToManaged(__r);
+                }
+            }
+        }
+        public string ModuleName
+        {
+            get
+            {
+                fixed (ExternalReference* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return global::H3Lib.Il2Cpp.ToManaged(__r);
+                }
+            }
+        }
+        public string ObjectPath
+        {
+            get
+            {
+                fixed (ExternalReference* __s = &this)
+                {
+                    nint __r = _m4.InvokeRaw((nint)__s, null);
+                    return global::H3Lib.Il2Cpp.ToManaged(__r);
+                }
+            }
+        }
+        public bool IsEmpty
+        {
+            get
+            {
+                fixed (ExternalReference* __s = &this)
+                {
+                    nint __r = _m6.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public static global::H3Game.Footlong.Content.ExternalReference Empty
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(0, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Content.ExternalReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.Content.ReferencableAsset? GetAsset()
+        {
+            fixed (ExternalReference* __s = &this)
+            {
+                nint __r = _m10.InvokeRaw((nint)__s, null);
+                return global::H3Game.Footlong.Content.ReferencableAsset.From(__r);
+            }
+        }
+        public bool TryGetAsset(ref global::H3Game.Footlong.Content.ReferencableAsset? asset)
+        {
+            fixed (ExternalReference* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                nint __v0 = (nint)asset;
+                __a[0] = (nint)(&__v0);
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                asset = global::H3Game.Footlong.Content.ReferencableAsset.From(__v0);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static global::H3Game.Footlong.Content.ExternalReference Create(string refId)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = refId == null ? 0 : global::H3Lib.Il2Cpp.String(refId);
+            nint __r = _m14.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Footlong.Content.ExternalReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.Footlong.Content.ExternalReference Create(string moduleName, string objectPath)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = moduleName == null ? 0 : global::H3Lib.Il2Cpp.String(moduleName);
+            __a[1] = objectPath == null ? 0 : global::H3Lib.Il2Cpp.String(objectPath);
+            nint __r = _m16.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Footlong.Content.ExternalReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static bool TryCreate(string refId, ref global::H3Game.Footlong.Content.ExternalReference extRef)
+        {
+            fixed (global::H3Game.Footlong.Content.ExternalReference* __p1 = &extRef)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = refId == null ? 0 : global::H3Lib.Il2Cpp.String(refId);
+                __a[1] = (nint)__p1;
+                nint __r = _m18.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ExternalReference, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetAsset => _m10;
+            public static global::H3Lib.Il2CppMethod TryGetAsset => _m12;
+            public static global::H3Lib.Il2CppMethod Create => _m14;
+            public static global::H3Lib.Il2CppMethod Create_1 => _m16;
+            public static global::H3Lib.Il2CppMethod TryCreate => _m18;
+        }
     }
 
     // Footlong.Content.ExternalReferenceAttribute (Footlong.Content.System.dll)
@@ -461,6 +680,53 @@ namespace H3Game.Footlong.Content
         public static FootlongConstants? From(nint p) => p == 0 ? null : new FootlongConstants(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "FootlongConstants"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.Content.FourCC (Footlong.Content.System.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct FourCC
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "FourCC"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public uint _value;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Value")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_IsEmpty")) : __m2;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("FileTypeInfo")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("FileTypeAssetBundlePersistent")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("FileTypeAssetBundleReferenced")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("FileTypeFmodBank")) : __f3;
+        public uint Value
+        {
+            get
+            {
+                fixed (FourCC* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public bool IsEmpty
+        {
+            get
+            {
+                fixed (FourCC* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public static global::H3Game.Footlong.Content.FourCC FileTypeInfo { get => _f0.GetStatic<global::H3Game.Footlong.Content.FourCC>(); set => _f0.SetStatic(value); }
+        public static global::H3Game.Footlong.Content.FourCC FileTypeAssetBundlePersistent { get => _f1.GetStatic<global::H3Game.Footlong.Content.FourCC>(); set => _f1.SetStatic(value); }
+        public static global::H3Game.Footlong.Content.FourCC FileTypeAssetBundleReferenced { get => _f2.GetStatic<global::H3Game.Footlong.Content.FourCC>(); set => _f2.SetStatic(value); }
+        public static global::H3Game.Footlong.Content.FourCC FileTypeFmodBank { get => _f3.GetStatic<global::H3Game.Footlong.Content.FourCC>(); set => _f3.SetStatic(value); }
     }
 
     // Footlong.Content.InternalReference (Footlong.Content.System.dll)
@@ -576,6 +842,8 @@ namespace H3Game.Footlong.Content
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFileEntries", "System.String")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("TryGetFileEntries", "System.String", "Footlong.Content.PackedFileEntry[]&")) : __m2;
         public static nint GetFileEntries(string archiveFile)
         {
             nint* __a = stackalloc nint[1];
@@ -583,10 +851,22 @@ namespace H3Game.Footlong.Content
             nint __r = _m0.InvokeRaw(0, __a);
             return __r;
         }
+        public static bool TryGetFileEntries(string archiveFile, ref nint entries)
+        {
+            fixed (nint* __p1 = &entries)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = archiveFile == null ? 0 : global::H3Lib.Il2Cpp.String(archiveFile);
+                __a[1] = (nint)__p1;
+                nint __r = _m2.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         /// <summary>The game methods of PackedFile, for Hook.Install.</summary>
         public static class Methods
         {
             public static global::H3Lib.Il2CppMethod GetFileEntries => _m0;
+            public static global::H3Lib.Il2CppMethod TryGetFileEntries => _m2;
         }
     }
 
@@ -602,13 +882,15 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_FileName")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Offset")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_FileType")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Length")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Offset")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ToString")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Length")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("GetStream")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("ToString")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("GetStream")) : __m12;
         public string SourceFile
         {
             get
@@ -625,15 +907,15 @@ namespace H3Game.Footlong.Content
                 return global::H3Lib.Il2Cpp.ToManaged(__r);
             }
         }
-        public uint Offset
+        public global::H3Game.Footlong.Content.FourCC FileType
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Content.FourCC*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public uint Length
+        public uint Offset
         {
             get
             {
@@ -641,21 +923,29 @@ namespace H3Game.Footlong.Content
                 return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
+        public uint Length
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(uint*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public string ToString_()
         {
-            nint __r = _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public nint GetStream()
         {
-            nint __r = _m10.InvokeRaw(Ptr, null);
+            nint __r = _m12.InvokeRaw(Ptr, null);
             return __r;
         }
         /// <summary>The game methods of PackedFileEntry, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod ToString_ => _m8;
-            public static global::H3Lib.Il2CppMethod GetStream => _m10;
+            public static global::H3Lib.Il2CppMethod ToString_ => _m10;
+            public static global::H3Lib.Il2CppMethod GetStream => _m12;
         }
     }
 
@@ -887,12 +1177,25 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ReferencableAsset (Footlong.Content.System.dll)
-    public unsafe partial class ReferencableAsset : global::H3Lib.Unity.UnityObject
+    public unsafe partial class ReferencableAsset : global::H3Game.UnityEngine.ScriptableObject
     {
         public ReferencableAsset(nint ptr) : base(ptr) { }
         public static new ReferencableAsset? From(nint p) => p == 0 ? null : new ReferencableAsset(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "ReferencableAsset"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Footlong.Content.IReferencableAsset.get_RefId")) : __m0;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("RefId")) : __f0;
+        public global::H3Game.Footlong.Content.ExternalReference Footlong_Content_IReferencableAsset_RefId
+        {
+            get
+            {
+                nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Content.ExternalReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.Content.ExternalReference RefId { get => _f0.Get<global::H3Game.Footlong.Content.ExternalReference>(Ptr); set => _f0.Set(Ptr, value); }
     }
 
     // Footlong.Content.ReferenceUtils (Footlong.Content.System.dll)
@@ -903,38 +1206,69 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "ReferenceUtils"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("IsModuleNameValid", "System.String")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("TryParseRef", "System.String", "System.String&", "System.String&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("IsObjectPathValid", "System.String")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("IsModuleNameValid", "System.String")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("IsObjectPathValid", "System.String")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ParseRef", "System.String", "System.String&", "System.String&")) : __m6;
+        public static bool TryParseRef(string refId, ref string moduleName, ref string objectPath)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = refId == null ? 0 : global::H3Lib.Il2Cpp.String(refId);
+            nint __v1 = moduleName == null ? 0 : global::H3Lib.Il2Cpp.String(moduleName), __o1 = __v1;
+            __a[1] = (nint)(&__v1);
+            nint __v2 = objectPath == null ? 0 : global::H3Lib.Il2Cpp.String(objectPath), __o2 = __v2;
+            __a[2] = (nint)(&__v2);
+            nint __r = _m0.InvokeRaw(0, __a);
+            if (__v1 != __o1) moduleName = global::H3Lib.Il2Cpp.ToManaged(__v1)!;
+            if (__v2 != __o2) objectPath = global::H3Lib.Il2Cpp.ToManaged(__v2)!;
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public static bool IsModuleNameValid(string moduleName)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = moduleName == null ? 0 : global::H3Lib.Il2Cpp.String(moduleName);
-            nint __r = _m0.InvokeRaw(0, __a);
+            nint __r = _m2.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static bool IsObjectPathValid(string objectPath)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = objectPath == null ? 0 : global::H3Lib.Il2Cpp.String(objectPath);
-            nint __r = _m2.InvokeRaw(0, __a);
+            nint __r = _m4.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static void ParseRef(string refId, ref string moduleName, ref string objectPath)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = refId == null ? 0 : global::H3Lib.Il2Cpp.String(refId);
+            nint __v1 = moduleName == null ? 0 : global::H3Lib.Il2Cpp.String(moduleName), __o1 = __v1;
+            __a[1] = (nint)(&__v1);
+            nint __v2 = objectPath == null ? 0 : global::H3Lib.Il2Cpp.String(objectPath), __o2 = __v2;
+            __a[2] = (nint)(&__v2);
+            _m6.InvokeRaw(0, __a);
+            if (__v1 != __o1) moduleName = global::H3Lib.Il2Cpp.ToManaged(__v1)!;
+            if (__v2 != __o2) objectPath = global::H3Lib.Il2Cpp.ToManaged(__v2)!;
         }
         /// <summary>The game methods of ReferenceUtils, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod IsModuleNameValid => _m0;
-            public static global::H3Lib.Il2CppMethod IsObjectPathValid => _m2;
+            public static global::H3Lib.Il2CppMethod TryParseRef => _m0;
+            public static global::H3Lib.Il2CppMethod IsModuleNameValid => _m2;
+            public static global::H3Lib.Il2CppMethod IsObjectPathValid => _m4;
+            public static global::H3Lib.Il2CppMethod ParseRef => _m6;
         }
     }
 
     // Footlong.Content.ScenePickerAttribute (Footlong.Content.System.dll)
-    public unsafe partial class ScenePickerAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class ScenePickerAttribute : global::H3Game.UnityEngine.PropertyAttribute
     {
         public ScenePickerAttribute(nint ptr) : base(ptr) { }
-        public static ScenePickerAttribute? From(nint p) => p == 0 ? null : new ScenePickerAttribute(p);
+        public static new ScenePickerAttribute? From(nint p) => p == 0 ? null : new ScenePickerAttribute(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "ScenePickerAttribute"); }
-        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        public static new global::H3Lib.Il2CppClass GameClass => M.Class;
     }
 
     // Footlong.Content.SerializableTypeUtility (Footlong.Content.System.dll)

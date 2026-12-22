@@ -19,7 +19,7 @@ namespace H3Game
 namespace H3Game.Footlong
 {
     // Footlong.FootlongHapticClip (Footlong.Content.Definitions.dll)
-    public unsafe partial class FootlongHapticClip : global::H3Lib.Unity.UnityObject
+    public unsafe partial class FootlongHapticClip : global::H3Game.UnityEngine.ScriptableObject
     {
         public FootlongHapticClip(nint ptr) : base(ptr) { }
         public static new FootlongHapticClip? From(nint p) => p == 0 ? null : new FootlongHapticClip(p);
@@ -31,7 +31,7 @@ namespace H3Game.Footlong
     }
 
     // Footlong.SpawnedFromReference (Footlong.Content.Definitions.dll)
-    public unsafe partial class SpawnedFromReference : global::H3Lib.Unity.MonoBehaviour
+    public unsafe partial class SpawnedFromReference : global::H3Game.UnityEngine.MonoBehaviour
     {
         public SpawnedFromReference(nint ptr) : base(ptr) { }
         public static new SpawnedFromReference? From(nint p) => p == 0 ? null : new SpawnedFromReference(p);
@@ -65,13 +65,13 @@ namespace H3Game.Footlong
         {
             _m4.InvokeRaw(Ptr, null);
         }
-        public void TransferOwnership(global::H3Lib.Unity.GameObject? other)
+        public void TransferOwnership(global::H3Game.UnityEngine.GameObject? other)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)other;
             _m6.InvokeRaw(Ptr, __a);
         }
-        public static void Add(global::H3Lib.Unity.GameObject? gameObject, nint reference)
+        public static void Add(global::H3Game.UnityEngine.GameObject? gameObject, nint reference)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)gameObject;
@@ -99,46 +99,99 @@ namespace H3Game.Footlong.Ballistics.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics.Content", "BallisticMaterialDef"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnEnable")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Footlong.Ballistics.IBakeEcs.get_PrefabCache")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Footlong.Ballistics.IBakeEcs.set_PrefabCache", "Unity.Entities.Entity")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnEnable")) : __m4;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("ShardPrefab")) : __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Material")) : __f0;
         static global::H3Lib.Il2CppField __f1;
-        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("BulletHole")) : __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("ShardPrefab")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("BulletHole")) : __f2;
+        public global::H3Game.Unity.Entities.Entity Footlong_Ballistics_IBakeEcs_PrefabCache
+        {
+            get
+            {
+                nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.Entity*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            }
+        }
         public void OnEnable()
         {
-            _m0.InvokeRaw(Ptr, null);
+            _m4.InvokeRaw(Ptr, null);
         }
-        public global::H3Game.Footlong.Ballistics.Content.ProjectileDefinition? ShardPrefab { get => global::H3Game.Footlong.Ballistics.Content.ProjectileDefinition.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
-        public global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition? BulletHole { get => global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Game.Footlong.Ballistics.BallisticMaterial Material { get => _f0.Get<global::H3Game.Footlong.Ballistics.BallisticMaterial>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.Footlong.Ballistics.Content.ProjectileDefinition? ShardPrefab { get => global::H3Game.Footlong.Ballistics.Content.ProjectileDefinition.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition? BulletHole { get => global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of BallisticMaterialDef, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod OnEnable => _m0;
+            public static global::H3Lib.Il2CppMethod OnEnable => _m4;
         }
     }
 
     // Footlong.Ballistics.Content.BallisticVisualDefinition (Footlong.Content.Definitions.dll)
-    public unsafe partial class BallisticVisualDefinition : global::H3Lib.Unity.UnityObject
+    public unsafe partial class BallisticVisualDefinition : global::H3Game.UnityEngine.ScriptableObject
     {
         public BallisticVisualDefinition(nint ptr) : base(ptr) { }
         public static new BallisticVisualDefinition? From(nint p) => p == 0 ? null : new BallisticVisualDefinition(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics.Content", "BallisticVisualDefinition"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnEnable")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Footlong.Ballistics.IBakeEcs.get_PrefabCache")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Footlong.Ballistics.IBakeEcs.set_PrefabCache", "Unity.Entities.Entity")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnEnable")) : __m4;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Visual")) : __f0;
+        public global::H3Game.Unity.Entities.Entity Footlong_Ballistics_IBakeEcs_PrefabCache
+        {
+            get
+            {
+                nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.Entity*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            }
+        }
         public void OnEnable()
         {
-            _m0.InvokeRaw(Ptr, null);
+            _m4.InvokeRaw(Ptr, null);
         }
+        public global::H3Game.Footlong.Ballistics.BallisticVisual Visual { get => _f0.Get<global::H3Game.Footlong.Ballistics.BallisticVisual>(Ptr); set => _f0.Set(Ptr, value); }
         /// <summary>The game methods of BallisticVisualDefinition, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod OnEnable => _m0;
+            public static global::H3Lib.Il2CppMethod OnEnable => _m4;
         }
     }
 
+    // Footlong.Ballistics.Content.DamageSettings (Footlong.Content.Definitions.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 12)]
+    public unsafe partial struct DamageSettings
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics.Content", "DamageSettings"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float DamageMultiplier;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float IgnitionChance;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float PlayerArmorPenetrationDamage;
+    }
+
     // Footlong.Ballistics.Content.GlobalBallisticMaterial (Footlong.Content.Definitions.dll)
-    public unsafe partial class GlobalBallisticMaterial : global::H3Lib.Unity.MonoBehaviour
+    public unsafe partial class GlobalBallisticMaterial : global::H3Game.UnityEngine.MonoBehaviour
     {
         public GlobalBallisticMaterial(nint ptr) : base(ptr) { }
         public static new GlobalBallisticMaterial? From(nint p) => p == 0 ? null : new GlobalBallisticMaterial(p);
@@ -168,41 +221,53 @@ namespace H3Game.Footlong.Ballistics.Content
     }
 
     // Footlong.Ballistics.Content.GlobalProjectileDelete (Footlong.Content.Definitions.dll)
-    public unsafe partial class GlobalProjectileDelete : global::H3Lib.Unity.MonoBehaviour
+    public unsafe partial class GlobalProjectileDelete : global::H3Game.UnityEngine.MonoBehaviour
     {
         public GlobalProjectileDelete(nint ptr) : base(ptr) { }
         public static new GlobalProjectileDelete? From(nint p) => p == 0 ? null : new GlobalProjectileDelete(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics.Content", "GlobalProjectileDelete"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Awake")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("SetBounds", "UnityEngine.Bounds")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("UpdateData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Awake")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnDrawGizmos")) : __m4;
-        public void Awake()
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("UpdateData")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("OnDrawGizmos")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_freezeSetings")) : __f0;
+        public void SetBounds(global::H3Game.UnityEngine.Bounds bounds)
         {
-            _m0.InvokeRaw(Ptr, null);
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&bounds);
+            _m0.InvokeRaw(Ptr, __a);
         }
-        public void UpdateData()
+        public void Awake()
         {
             _m2.InvokeRaw(Ptr, null);
         }
-        public void OnDrawGizmos()
+        public void UpdateData()
         {
             _m4.InvokeRaw(Ptr, null);
         }
+        public void OnDrawGizmos()
+        {
+            _m6.InvokeRaw(Ptr, null);
+        }
+        public global::H3Game.Footlong.Ballistics.ProjectileFreezeSettings _freezeSetings { get => _f0.Get<global::H3Game.Footlong.Ballistics.ProjectileFreezeSettings>(Ptr); set => _f0.Set(Ptr, value); }
         /// <summary>The game methods of GlobalProjectileDelete, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod Awake => _m0;
-            public static global::H3Lib.Il2CppMethod UpdateData => _m2;
-            public static global::H3Lib.Il2CppMethod OnDrawGizmos => _m4;
+            public static global::H3Lib.Il2CppMethod SetBounds => _m0;
+            public static global::H3Lib.Il2CppMethod Awake => _m2;
+            public static global::H3Lib.Il2CppMethod UpdateData => _m4;
+            public static global::H3Lib.Il2CppMethod OnDrawGizmos => _m6;
         }
     }
 
     // Footlong.Ballistics.Content.GlobalProjectileEnvironment (Footlong.Content.Definitions.dll)
-    public unsafe partial class GlobalProjectileEnvironment : global::H3Lib.Unity.MonoBehaviour
+    public unsafe partial class GlobalProjectileEnvironment : global::H3Game.UnityEngine.MonoBehaviour
     {
         public GlobalProjectileEnvironment(nint ptr) : base(ptr) { }
         public static new GlobalProjectileEnvironment? From(nint p) => p == 0 ? null : new GlobalProjectileEnvironment(p);
@@ -212,6 +277,8 @@ namespace H3Game.Footlong.Ballistics.Content
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Awake")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("UpdateData")) : __m2;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_environment")) : __f0;
         public void Awake()
         {
             _m0.InvokeRaw(Ptr, null);
@@ -220,6 +287,7 @@ namespace H3Game.Footlong.Ballistics.Content
         {
             _m2.InvokeRaw(Ptr, null);
         }
+        public global::H3Game.Footlong.Ballistics.ProjectileEnvironment _environment { get => _f0.Get<global::H3Game.Footlong.Ballistics.ProjectileEnvironment>(Ptr); set => _f0.Set(Ptr, value); }
         /// <summary>The game methods of GlobalProjectileEnvironment, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -236,29 +304,56 @@ namespace H3Game.Footlong.Ballistics.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics.Content", "ProjectileDefinition"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnEnable")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Footlong.Ballistics.IBakeEcs.get_PrefabCache")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Footlong.Ballistics.IBakeEcs.set_PrefabCache", "Unity.Entities.Entity")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnEnable")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Visual")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("ProjectileMaterial")) : __f1;
         static global::H3Lib.Il2CppField __f2;
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("TracerMaterial")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("Shape")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("DamageSettings")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("ProjectileOverrides")) : __f5;
+        public global::H3Game.Unity.Entities.Entity Footlong_Ballistics_IBakeEcs_PrefabCache
+        {
+            get
+            {
+                nint __r = _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.Entity*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            }
+        }
         public void OnEnable()
         {
-            _m0.InvokeRaw(Ptr, null);
+            _m4.InvokeRaw(Ptr, null);
         }
         public global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition? Visual { get => global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Ballistics.Content.ProjectileMaterialDefinition? ProjectileMaterial { get => global::H3Game.Footlong.Ballistics.Content.ProjectileMaterialDefinition.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
-        public nint TracerMaterial { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.Material? TracerMaterial { get => global::H3Game.UnityEngine.Material.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Game.Footlong.Ballistics.ProjectileShape Shape { get => _f3.Get<global::H3Game.Footlong.Ballistics.ProjectileShape>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.Footlong.Ballistics.Content.DamageSettings DamageSettings { get => _f4.Get<global::H3Game.Footlong.Ballistics.Content.DamageSettings>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.Footlong.Ballistics.ProjectileOverrides ProjectileOverrides { get => _f5.Get<global::H3Game.Footlong.Ballistics.ProjectileOverrides>(Ptr); set => _f5.Set(Ptr, value); }
         /// <summary>The game methods of ProjectileDefinition, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod OnEnable => _m0;
+            public static global::H3Lib.Il2CppMethod OnEnable => _m4;
         }
     }
 
     // Footlong.Ballistics.Content.ProjectileMaterialDefinition (Footlong.Content.Definitions.dll)
-    public unsafe partial class ProjectileMaterialDefinition : global::H3Lib.Unity.UnityObject
+    public unsafe partial class ProjectileMaterialDefinition : global::H3Game.UnityEngine.ScriptableObject
     {
         public ProjectileMaterialDefinition(nint ptr) : base(ptr) { }
         public static new ProjectileMaterialDefinition? From(nint p) => p == 0 ? null : new ProjectileMaterialDefinition(p);
@@ -268,8 +363,20 @@ namespace H3Game.Footlong.Ballistics.Content
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_DisplayName")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("set_DisplayName", "System.String")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_BaseMaterial")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("set_BaseMaterial", "Footlong.Ballistics.ProjectileMaterial")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_PenetratorMaterial")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_PenetratorMaterial", "Footlong.Ballistics.ProjectileMaterial")) : __m10;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_displayName")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_baseMaterial")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_penetratorMaterial")) : __f2;
         public string DisplayName
         {
             get
@@ -284,68 +391,119 @@ namespace H3Game.Footlong.Ballistics.Content
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
+        public global::H3Game.Footlong.Ballistics.ProjectileMaterial BaseMaterial
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectileMaterial*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m6.InvokeRaw(Ptr, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.ProjectileMaterial PenetratorMaterial
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectileMaterial*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m10.InvokeRaw(Ptr, __a);
+            }
+        }
         public string _displayName { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
+        public global::H3Game.Footlong.Ballistics.ProjectileMaterial _baseMaterial { get => _f1.Get<global::H3Game.Footlong.Ballistics.ProjectileMaterial>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.Footlong.Ballistics.ProjectileMaterial _penetratorMaterial { get => _f2.Get<global::H3Game.Footlong.Ballistics.ProjectileMaterial>(Ptr); set => _f2.Set(Ptr, value); }
     }
 
     // Footlong.Ballistics.Content.SetBallisticMaterial (Footlong.Content.Definitions.dll)
-    public unsafe partial class SetBallisticMaterial : global::H3Lib.Unity.MonoBehaviour
+    public unsafe partial class SetBallisticMaterial : global::H3Game.UnityEngine.MonoBehaviour
     {
         public SetBallisticMaterial(nint ptr) : base(ptr) { }
         public static new SetBallisticMaterial? From(nint p) => p == 0 ? null : new SetBallisticMaterial(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics.Content", "SetBallisticMaterial"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("AddAllChildColliders")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_PhysicsData")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("UpgradeToDynamic")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("set_PhysicsData", "Footlong.Ballistics.BallisticMaterial")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Awake")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("AddAllChildColliders")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("WaitForContentSystemTemp")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("UpgradeToDynamic")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("OnDestroy")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Awake")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("LinkTargets")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("WaitForContentSystemTemp")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("OnDestroy")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("LinkTargets")) : __m14;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Targets")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_dynamic")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_materialEntity")) : __f2;
+        public global::H3Game.Footlong.Ballistics.BallisticMaterial PhysicsData
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.BallisticMaterial*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m2.InvokeRaw(Ptr, __a);
+            }
+        }
         public void AddAllChildColliders()
-        {
-            _m0.InvokeRaw(Ptr, null);
-        }
-        public void UpgradeToDynamic()
-        {
-            _m2.InvokeRaw(Ptr, null);
-        }
-        public void Awake()
         {
             _m4.InvokeRaw(Ptr, null);
         }
+        public void UpgradeToDynamic()
+        {
+            _m6.InvokeRaw(Ptr, null);
+        }
+        public void Awake()
+        {
+            _m8.InvokeRaw(Ptr, null);
+        }
         public nint WaitForContentSystemTemp()
         {
-            nint __r = _m6.InvokeRaw(Ptr, null);
+            nint __r = _m10.InvokeRaw(Ptr, null);
             return __r;
         }
         public void OnDestroy()
         {
-            _m8.InvokeRaw(Ptr, null);
+            _m12.InvokeRaw(Ptr, null);
         }
         public void LinkTargets()
         {
-            _m10.InvokeRaw(Ptr, null);
+            _m14.InvokeRaw(Ptr, null);
         }
         public nint Targets { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public bool _dynamic { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.Unity.Entities.Entity _materialEntity { get => _f2.Get<global::H3Game.Unity.Entities.Entity>(Ptr); set => _f2.Set(Ptr, value); }
         /// <summary>The game methods of SetBallisticMaterial, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod AddAllChildColliders => _m0;
-            public static global::H3Lib.Il2CppMethod UpgradeToDynamic => _m2;
-            public static global::H3Lib.Il2CppMethod Awake => _m4;
-            public static global::H3Lib.Il2CppMethod WaitForContentSystemTemp => _m6;
-            public static global::H3Lib.Il2CppMethod OnDestroy => _m8;
-            public static global::H3Lib.Il2CppMethod LinkTargets => _m10;
+            public static global::H3Lib.Il2CppMethod AddAllChildColliders => _m4;
+            public static global::H3Lib.Il2CppMethod UpgradeToDynamic => _m6;
+            public static global::H3Lib.Il2CppMethod Awake => _m8;
+            public static global::H3Lib.Il2CppMethod WaitForContentSystemTemp => _m10;
+            public static global::H3Lib.Il2CppMethod OnDestroy => _m12;
+            public static global::H3Lib.Il2CppMethod LinkTargets => _m14;
         }
     }
 
@@ -380,12 +538,12 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_renderDistance")) : __f1;
         static global::H3Lib.Il2CppField __f2;
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_density")) : __f2;
-        public global::H3Lib.Unity.GameObject? Prefab
+        public global::H3Game.UnityEngine.GameObject? Prefab
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
             set
             {
@@ -427,7 +585,7 @@ namespace H3Game.Footlong.Content
             nint __r = _m12.InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
-        public global::H3Lib.Unity.GameObject? _prefab { get => global::H3Lib.Unity.GameObject.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.GameObject? _prefab { get => global::H3Game.UnityEngine.GameObject.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public float _renderDistance { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
         public float _density { get => _f2.Get<float>(Ptr); set => _f2.Set(Ptr, value); }
         /// <summary>The game methods of AmbientParticlesDef, for Hook.Install.</summary>
@@ -553,6 +711,10 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("LoadSampleData", "FMODUnity.EventReference")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ReleaseSampleData", "FMODUnity.EventReference")) : __m6;
         public void LoadSampleData()
         {
             _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
@@ -561,11 +723,25 @@ namespace H3Game.Footlong.Content
         {
             _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public void LoadSampleData(global::H3Game.FMODUnity.EventReference evt)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&evt);
+            _m4.InvokeRaw(Ptr, __a);
+        }
+        public void ReleaseSampleData(global::H3Game.FMODUnity.EventReference evt)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&evt);
+            _m6.InvokeRaw(Ptr, __a);
+        }
         /// <summary>The game methods of AudioProfile, for Hook.Install.</summary>
         public static new class Methods
         {
             public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
             public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData_1 => _m4;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData_1 => _m6;
         }
     }
 
@@ -577,22 +753,61 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileAttachment"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Attach")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Detach")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_IndexClick")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("LoadSampleData")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ReleaseSampleData")) : __m8;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_attach")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_detach")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_indexClick")) : __f2;
+        public global::H3Game.FMODUnity.EventReference Attach
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Detach
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference IndexClick
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _attach { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _detach { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _indexClick { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileAttachment, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m6;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m8;
         }
     }
 
@@ -604,22 +819,74 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileChamber"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_InsertRound")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_InsertEmptyCasing")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_ExtractRound")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_ExtractEmptyCasing")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("LoadSampleData")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("ReleaseSampleData")) : __m10;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_insertRound")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_insertEmptyCasing")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_extractRound")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_extractEmptyCasing")) : __f3;
+        public global::H3Game.FMODUnity.EventReference InsertRound
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference InsertEmptyCasing
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ExtractRound
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ExtractEmptyCasing
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _insertRound { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _insertEmptyCasing { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _extractRound { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _extractEmptyCasing { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileChamber, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m8;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m10;
         }
     }
 
@@ -631,22 +898,139 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGrip"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Grab")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_GrabDouble")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_GrabMultiple")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Release")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_ReleaseDouble")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_ReleaseMultiple")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_Reposition")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_RepositionDouble")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_RepositionMultiple")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("LoadSampleData")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("ReleaseSampleData")) : __m20;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_grab")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_grabDouble")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_grabMultiple")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_release")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_releaseDouble")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_releaseMultiple")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_reposition")) : __f6;
+        static global::H3Lib.Il2CppField __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_repositionDouble")) : __f7;
+        static global::H3Lib.Il2CppField __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_repositionMultiple")) : __f8;
+        public global::H3Game.FMODUnity.EventReference Grab
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference GrabDouble
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference GrabMultiple
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Release
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ReleaseDouble
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ReleaseMultiple
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Reposition
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference RepositionDouble
+        {
+            get
+            {
+                nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference RepositionMultiple
+        {
+            get
+            {
+                nint __r = _m16.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m18.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m20.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _grab { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _grabDouble { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _grabMultiple { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _release { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _releaseDouble { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _releaseMultiple { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _reposition { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _repositionDouble { get => _f7.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f7.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _repositionMultiple { get => _f8.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f8.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGrip, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m18;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m20;
         }
     }
 
@@ -658,22 +1042,87 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunBipod"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Expand")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Collapse")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Manipulate")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Plant")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Remove")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("LoadSampleData")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ReleaseSampleData")) : __m12;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_expand")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_collapse")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_manipulate")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_plant")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_remove")) : __f4;
+        public global::H3Game.FMODUnity.EventReference Expand
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Collapse
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Manipulate
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Plant
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Remove
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _expand { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _collapse { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _manipulate { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _plant { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _remove { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunBipod, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m10;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m12;
         }
     }
 
@@ -685,22 +1134,152 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunBreach"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Open")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_OpenLoaded")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Close")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_CloseLoaded")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Cock")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_CockLoaded")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_BounceOpen")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_BounceClose")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_LatchOpen")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_LatchClose")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("LoadSampleData")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("ReleaseSampleData")) : __m22;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_open")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_openLoaded")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_close")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_closeLoaded")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_cock")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_cockLoaded")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_latchOpen")) : __f6;
+        static global::H3Lib.Il2CppField __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_latchClose")) : __f7;
+        static global::H3Lib.Il2CppField __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_bounceOpen")) : __f8;
+        static global::H3Lib.Il2CppField __f9;
+        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("_bounceClose")) : __f9;
+        public global::H3Game.FMODUnity.EventReference Open
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference OpenLoaded
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Close
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CloseLoaded
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Cock
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CockLoaded
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BounceOpen
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BounceClose
+        {
+            get
+            {
+                nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference LatchOpen
+        {
+            get
+            {
+                nint __r = _m16.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference LatchClose
+        {
+            get
+            {
+                nint __r = _m18.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m20.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m22.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _open { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _openLoaded { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _close { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _closeLoaded { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cock { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cockLoaded { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _latchOpen { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _latchClose { get => _f7.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f7.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _bounceOpen { get => _f8.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f8.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _bounceClose { get => _f9.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f9.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunBreach, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m20;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m22;
         }
     }
 
@@ -712,22 +1291,100 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunChargingHandle"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Back")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_BackHit")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Forward")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_ForwardIntoLock")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Lock")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_Unlock")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("LoadSampleData")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ReleaseSampleData")) : __m14;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_back")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_backHit")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_forward")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_forwardIntoLock")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_lock")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_unlock")) : __f5;
+        public global::H3Game.FMODUnity.EventReference Back
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BackHit
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Forward
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ForwardIntoLock
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Lock
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Unlock
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m14.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _back { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _backHit { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _forward { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _forwardIntoLock { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _lock { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _unlock { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunChargingHandle, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m12;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m14;
         }
     }
 
@@ -739,35 +1396,113 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunCollapsingStock"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SlotChangedCooldown")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SlotChanged")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("LoadSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_SlotChangedCooldown")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("ReleaseSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_SlotSnapped")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_StockCollapsed")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_StockExtended")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_ReleaseLeverPress")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_ReleaseLeverRelease")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("LoadSampleData")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("ReleaseSampleData")) : __m16;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_slotChangedCooldown")) : __f0;
-        public float SlotChangedCooldown
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_slotChanged")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_slotChangedCooldown")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_slotSnapped")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_stockCollapsed")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_stockExtended")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_releaseLeverPress")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_releaseLeverRelease")) : __f6;
+        public global::H3Game.FMODUnity.EventReference SlotChanged
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public float SlotChangedCooldown
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference SlotSnapped
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference StockCollapsed
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference StockExtended
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ReleaseLeverPress
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ReleaseLeverRelease
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
         public void LoadSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m14.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m16.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public float _slotChangedCooldown { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _slotChanged { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public float _slotChangedCooldown { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _slotSnapped { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _stockCollapsed { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _stockExtended { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _releaseLeverPress { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _releaseLeverRelease { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunCollapsingStock, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m2;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m14;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m16;
         }
     }
 
@@ -779,22 +1514,48 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunDustCover"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_DustCoverClose")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_DustCoverOpen")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("LoadSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ReleaseSampleData")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_dustCoverClose")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_dustCoverOpen")) : __f1;
+        public global::H3Game.FMODUnity.EventReference DustCoverClose
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference DustCoverOpen
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _dustCoverClose { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _dustCoverOpen { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunDustCover, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m6;
         }
     }
 
@@ -806,22 +1567,113 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunHammer"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Cock")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_CockEmpty")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_CockFast")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Drop")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_DropEmpty")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_ToHalfCock")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_ToSafe")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("LoadSampleData")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("ReleaseSampleData")) : __m16;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_cock")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_cockEmpty")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_cockFast")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_toHalfCock")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_toSafe")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_drop")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_dropEmpty")) : __f6;
+        public global::H3Game.FMODUnity.EventReference Cock
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CockEmpty
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CockFast
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Drop
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference DropEmpty
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ToHalfCock
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ToSafe
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m14.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m16.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _cock { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cockEmpty { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cockFast { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _toHalfCock { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _toSafe { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _drop { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _dropEmpty { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunHammer, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m14;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m16;
         }
     }
 
@@ -833,22 +1685,165 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunHandle"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Grab")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Release")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_UpEmpty")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_UpLoaded")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_UpCocking")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_BackEmpty")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_BackLoaded")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_ForwardEmpty")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_ForwardLoaded")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_DownEmpty")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_DownLoaded")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("LoadSampleData")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("ReleaseSampleData")) : __m24;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_grab")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_release")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_upEmpty")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_upLoaded")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_upCocking")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_backEmpty")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_backLoaded")) : __f6;
+        static global::H3Lib.Il2CppField __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_forwardEmpty")) : __f7;
+        static global::H3Lib.Il2CppField __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_forwardLoaded")) : __f8;
+        static global::H3Lib.Il2CppField __f9;
+        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("_downEmpty")) : __f9;
+        static global::H3Lib.Il2CppField __f10;
+        static global::H3Lib.Il2CppField _f10 => __f10.IsNull ? (__f10 = M.Class.Field("_downLoaded")) : __f10;
+        public global::H3Game.FMODUnity.EventReference Grab
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Release
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference UpEmpty
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference UpLoaded
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference UpCocking
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BackEmpty
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BackLoaded
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ForwardEmpty
+        {
+            get
+            {
+                nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ForwardLoaded
+        {
+            get
+            {
+                nint __r = _m16.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference DownEmpty
+        {
+            get
+            {
+                nint __r = _m18.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference DownLoaded
+        {
+            get
+            {
+                nint __r = _m20.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m22.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m24.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _grab { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _release { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _upEmpty { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _upLoaded { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _upCocking { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _backEmpty { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _backLoaded { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _forwardEmpty { get => _f7.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f7.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _forwardLoaded { get => _f8.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f8.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _downEmpty { get => _f9.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f9.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _downLoaded { get => _f10.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f10.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunHandle, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m22;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m24;
         }
     }
 
@@ -860,22 +1855,48 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunMagRelease"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_MagReleasePush")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_MagReleaseRelease")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("LoadSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ReleaseSampleData")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_magReleasePush")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_magReleaseRelease")) : __f1;
+        public global::H3Game.FMODUnity.EventReference MagReleasePush
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagReleaseRelease
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _magReleasePush { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magReleaseRelease { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunMagRelease, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m6;
         }
     }
 
@@ -889,11 +1910,47 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_UseMagazineBasedSounds")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("LoadSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_BoltSlideBackEmpty")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("ReleaseSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_BoltSlideBackExtracting")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_BoltSlideBackEmptyLoadedMagazine")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_BoltSlideBackExtractingLoadedMagazine")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_BoltSlideForwardEmpty")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_BoltSlideForwardChambering")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_BoltSlideRearHit")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_BoltSlideHitBoltCatch")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_BoltSlideCatchOnSear")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("LoadSampleData")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("ReleaseSampleData")) : __m22;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_useMagazineBasedSounds")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_boltSlideBackEmpty")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_boltSlideBackExtracting")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_boltSlideBackEmptyLoadedMagazine")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_boltSlideBackExtractingLoadedMagazine")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_boltSlideForwardEmpty")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_boltSlideForwardChambering")) : __f6;
+        static global::H3Lib.Il2CppField __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_boltSlideHitBoltCatch")) : __f7;
+        static global::H3Lib.Il2CppField __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_boltSlideRearHit")) : __f8;
+        static global::H3Lib.Il2CppField __f9;
+        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("_boltSlideCatchOnSear")) : __f9;
         public bool UseMagazineBasedSounds
         {
             get
@@ -902,20 +1959,101 @@ namespace H3Game.Footlong.Content
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
+        public global::H3Game.FMODUnity.EventReference BoltSlideBackEmpty
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BoltSlideBackExtracting
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BoltSlideBackEmptyLoadedMagazine
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BoltSlideBackExtractingLoadedMagazine
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BoltSlideForwardEmpty
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BoltSlideForwardChambering
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BoltSlideRearHit
+        {
+            get
+            {
+                nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BoltSlideHitBoltCatch
+        {
+            get
+            {
+                nint __r = _m16.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference BoltSlideCatchOnSear
+        {
+            get
+            {
+                nint __r = _m18.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m20.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m22.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public bool _useMagazineBasedSounds { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _boltSlideBackEmpty { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _boltSlideBackExtracting { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _boltSlideBackEmptyLoadedMagazine { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _boltSlideBackExtractingLoadedMagazine { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _boltSlideForwardEmpty { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _boltSlideForwardChambering { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _boltSlideHitBoltCatch { get => _f7.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f7.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _boltSlideRearHit { get => _f8.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f8.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _boltSlideCatchOnSear { get => _f9.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f9.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunReceiver, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m2;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m20;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m22;
         }
     }
 
@@ -927,22 +2065,48 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunSelector"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Forward")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Back")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("LoadSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ReleaseSampleData")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_forward")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_back")) : __f1;
+        public global::H3Game.FMODUnity.EventReference Forward
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Back
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _forward { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _back { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunSelector, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m6;
         }
     }
 
@@ -954,22 +2118,48 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunShot"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Shots")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_ShotsSuppressed")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("LoadSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ReleaseSampleData")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_shots")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_shotsSuppressed")) : __f1;
+        public global::H3Game.FMODUnity.EventReference Shots
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ShotsSuppressed
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _shots { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _shotsSuppressed { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunShot, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m6;
         }
     }
 
@@ -981,22 +2171,113 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunStock"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_BeginManipulate")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_EndManipulate")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Forward")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Rear")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Index")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_Shoulder")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_Unshoulder")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("LoadSampleData")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("ReleaseSampleData")) : __m16;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_beginManipulate")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_endManipulate")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_forward")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_rear")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_index")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_shoulder")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_unshoulder")) : __f6;
+        public global::H3Game.FMODUnity.EventReference BeginManipulate
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference EndManipulate
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Forward
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Rear
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Index
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Shoulder
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Unshoulder
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m14.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m16.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _beginManipulate { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _endManipulate { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _forward { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _rear { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _index { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _shoulder { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _unshoulder { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunStock, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m14;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m16;
         }
     }
 
@@ -1008,22 +2289,61 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileGunTrigger"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Pull")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Release")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Reset")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("LoadSampleData")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ReleaseSampleData")) : __m8;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_pull")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_release")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_reset")) : __f2;
+        public global::H3Game.FMODUnity.EventReference Pull
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Release
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Reset
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _pull { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _release { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _reset { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileGunTrigger, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m6;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m8;
         }
     }
 
@@ -1035,22 +2355,74 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileHandGrenade"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_PinPulled")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_SpoonDetached")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_FuzeEngaged")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_CapThread")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("LoadSampleData")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("ReleaseSampleData")) : __m10;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_pinPulled")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_spoonDetached")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_fuzeEngaged")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_capThread")) : __f3;
+        public global::H3Game.FMODUnity.EventReference PinPulled
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference SpoonDetached
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference FuzeEngaged
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CapThread
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _pinPulled { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _spoonDetached { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _fuzeEngaged { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _capThread { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileHandGrenade, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m8;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m10;
         }
     }
 
@@ -1062,22 +2434,191 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileMagazine"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_MagazineInsertEmpty")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_MagazineInsertLoaded")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_MagazineSeatEmpty")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_MagazineSeatLoaded")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_MagazineReleaseEmpty")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_MagazineReleaseLoaded")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_MagazineExtractEmpty")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_MagazineExtractLoaded")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_MagazineFallEmpty")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_MagazineFallLoaded")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_RattleFull")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("get_RattlePartial")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_RattleEmpty")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("LoadSampleData")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ReleaseSampleData")) : __m28;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_magazineInsertEmpty")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_magazineInsertLoaded")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_magazineSeatEmpty")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_magazineSeatLoaded")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_magazineReleaseEmpty")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_magazineReleaseLoaded")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_magazineExtractEmpty")) : __f6;
+        static global::H3Lib.Il2CppField __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_magazineExtractLoaded")) : __f7;
+        static global::H3Lib.Il2CppField __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_magazineFallEmpty")) : __f8;
+        static global::H3Lib.Il2CppField __f9;
+        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("_magazineFallLoaded")) : __f9;
+        static global::H3Lib.Il2CppField __f10;
+        static global::H3Lib.Il2CppField _f10 => __f10.IsNull ? (__f10 = M.Class.Field("_rattleFull")) : __f10;
+        static global::H3Lib.Il2CppField __f11;
+        static global::H3Lib.Il2CppField _f11 => __f11.IsNull ? (__f11 = M.Class.Field("_rattlePartial")) : __f11;
+        static global::H3Lib.Il2CppField __f12;
+        static global::H3Lib.Il2CppField _f12 => __f12.IsNull ? (__f12 = M.Class.Field("_rattleEmpty")) : __f12;
+        public global::H3Game.FMODUnity.EventReference MagazineInsertEmpty
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagazineInsertLoaded
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagazineSeatEmpty
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagazineSeatLoaded
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagazineReleaseEmpty
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagazineReleaseLoaded
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagazineExtractEmpty
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagazineExtractLoaded
+        {
+            get
+            {
+                nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagazineFallEmpty
+        {
+            get
+            {
+                nint __r = _m16.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagazineFallLoaded
+        {
+            get
+            {
+                nint __r = _m18.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference RattleFull
+        {
+            get
+            {
+                nint __r = _m20.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference RattlePartial
+        {
+            get
+            {
+                nint __r = _m22.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference RattleEmpty
+        {
+            get
+            {
+                nint __r = _m24.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m26.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m28.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _magazineInsertEmpty { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magazineInsertLoaded { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magazineSeatEmpty { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magazineSeatLoaded { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magazineReleaseEmpty { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magazineReleaseLoaded { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magazineExtractEmpty { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magazineExtractLoaded { get => _f7.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f7.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magazineFallEmpty { get => _f8.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f8.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magazineFallLoaded { get => _f9.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f9.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _rattleFull { get => _f10.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f10.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _rattlePartial { get => _f11.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f11.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _rattleEmpty { get => _f12.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f12.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileMagazine, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m26;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m28;
         }
     }
 
@@ -1089,22 +2630,217 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileMagazineRoundInsertion"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_CartridgeLoadFirstContact")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_CartridgeLoadFirstInsert")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_CartridgeLoadOneThirdContact")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_CartridgeLoadOneThirdInsert")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_CartridgeLoadTwoThirdsContact")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_CartridgeLoadTwoThirdsInsert")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_CartridgeLoadThreeThirdsContact")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_CartridgeLoadThreeThirdsInsert")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_CartridgeLoadLastContact")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_CartridgeLoadLastInsert")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_CartridgeUnloadFirst")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("get_CartridgeUnloadOneThird")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_CartridgeUnloadTwoThirds")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("get_CartridgeUnloadThreeThirds")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("get_CartridgeUnloadLast")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("LoadSampleData")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ReleaseSampleData")) : __m32;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_cartridgeLoadFirstContact")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_cartridgeLoadFirstInsert")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_cartridgeLoadOneThirdContact")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_cartridgeLoadOneThirdInsert")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_cartridgeLoadTwoThirdsContact")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_cartridgeLoadTwoThirdsInsert")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_cartridgeLoadThreeThirdsContact")) : __f6;
+        static global::H3Lib.Il2CppField __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_cartridgeLoadThreeThirdsInsert")) : __f7;
+        static global::H3Lib.Il2CppField __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_cartridgeLoadLastContact")) : __f8;
+        static global::H3Lib.Il2CppField __f9;
+        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("_cartridgeLoadLastInsert")) : __f9;
+        static global::H3Lib.Il2CppField __f10;
+        static global::H3Lib.Il2CppField _f10 => __f10.IsNull ? (__f10 = M.Class.Field("_cartridgeUnloadFirst")) : __f10;
+        static global::H3Lib.Il2CppField __f11;
+        static global::H3Lib.Il2CppField _f11 => __f11.IsNull ? (__f11 = M.Class.Field("_cartridgeUnloadOneThird")) : __f11;
+        static global::H3Lib.Il2CppField __f12;
+        static global::H3Lib.Il2CppField _f12 => __f12.IsNull ? (__f12 = M.Class.Field("_cartridgeUnloadTwoThirds")) : __f12;
+        static global::H3Lib.Il2CppField __f13;
+        static global::H3Lib.Il2CppField _f13 => __f13.IsNull ? (__f13 = M.Class.Field("_cartridgeUnloadThreeThirds")) : __f13;
+        static global::H3Lib.Il2CppField __f14;
+        static global::H3Lib.Il2CppField _f14 => __f14.IsNull ? (__f14 = M.Class.Field("_cartridgeUnloadLast")) : __f14;
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadFirstContact
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadFirstInsert
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadOneThirdContact
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadOneThirdInsert
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadTwoThirdsContact
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadTwoThirdsInsert
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadThreeThirdsContact
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadThreeThirdsInsert
+        {
+            get
+            {
+                nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadLastContact
+        {
+            get
+            {
+                nint __r = _m16.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeLoadLastInsert
+        {
+            get
+            {
+                nint __r = _m18.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeUnloadFirst
+        {
+            get
+            {
+                nint __r = _m20.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeUnloadOneThird
+        {
+            get
+            {
+                nint __r = _m22.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeUnloadTwoThirds
+        {
+            get
+            {
+                nint __r = _m24.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeUnloadThreeThirds
+        {
+            get
+            {
+                nint __r = _m26.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CartridgeUnloadLast
+        {
+            get
+            {
+                nint __r = _m28.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m30.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m32.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadFirstContact { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadFirstInsert { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadOneThirdContact { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadOneThirdInsert { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadTwoThirdsContact { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadTwoThirdsInsert { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadThreeThirdsContact { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadThreeThirdsInsert { get => _f7.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f7.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadLastContact { get => _f8.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f8.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeLoadLastInsert { get => _f9.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f9.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeUnloadFirst { get => _f10.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f10.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeUnloadOneThird { get => _f11.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f11.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeUnloadTwoThirds { get => _f12.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f12.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeUnloadThreeThirds { get => _f13.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f13.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cartridgeUnloadLast { get => _f14.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f14.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileMagazineRoundInsertion, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m30;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m32;
         }
     }
 
@@ -1116,22 +2852,48 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileMeleeBlade"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Stab")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Slash")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("LoadSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ReleaseSampleData")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_stab")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_slash")) : __f1;
+        public global::H3Game.FMODUnity.EventReference Stab
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Slash
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _stab { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _slash { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileMeleeBlade, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m6;
         }
     }
 
@@ -1143,35 +2905,74 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileObject"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_ImpactEvents")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Insert")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("LoadSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Remove")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("ReleaseSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Rattle")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_ImpactEvents")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("LoadSampleData")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("ReleaseSampleData")) : __m10;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_impactEvents")) : __f0;
-        public nint ImpactEvents
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_insert")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_remove")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_rattle")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_impactEvents")) : __f3;
+        public global::H3Game.FMODUnity.EventReference Insert
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Remove
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Rattle
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public nint ImpactEvents
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
                 return __r;
             }
         }
         public void LoadSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public nint _impactEvents { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _insert { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _remove { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _rattle { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public nint _impactEvents { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         /// <summary>The game methods of AudioProfileObject, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m2;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m8;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m10;
         }
     }
 
@@ -1183,173 +2984,186 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileObject").Nested("ImpactEvent"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Priority")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Event")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("set_Priority", "System.Int32")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Priority")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_AlwaysPlay")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("set_Priority", "System.Int32")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("set_AlwaysPlay", "System.Boolean")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_AlwaysPlay")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_SoundPool")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("set_AlwaysPlay", "System.Boolean")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_SoundPool", "Footlong.Content.ObjectImpactSoundPool")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_SoundPool")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_ImportantDistance")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("set_SoundPool", "Footlong.Content.ObjectImpactSoundPool")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_ImportantDistance", "System.Single")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_ImportantDistance")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_MaxDistance")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("set_ImportantDistance", "System.Single")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_MaxDistance", "System.Single")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_MaxDistance")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_MinVelocity")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("set_MaxDistance", "System.Single")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_MinVelocity", "System.Single")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("get_MinVelocity")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_MaxVelocity")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("set_MinVelocity", "System.Single")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("set_MaxVelocity", "System.Single")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("get_MaxVelocity")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("get_StrongIntensity")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("set_MaxVelocity", "System.Single")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("set_StrongIntensity", "System.Single")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("get_StrongIntensity")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("set_StrongIntensity", "System.Single")) : __m32;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_priority")) : __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_event")) : __f0;
         static global::H3Lib.Il2CppField __f1;
-        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_alwaysPlay")) : __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_priority")) : __f1;
         static global::H3Lib.Il2CppField __f2;
-        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_soundPool")) : __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_alwaysPlay")) : __f2;
         static global::H3Lib.Il2CppField __f3;
-        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_importantDistance")) : __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_soundPool")) : __f3;
         static global::H3Lib.Il2CppField __f4;
-        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_maxDistance")) : __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_importantDistance")) : __f4;
         static global::H3Lib.Il2CppField __f5;
-        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_minVelocity")) : __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_maxDistance")) : __f5;
         static global::H3Lib.Il2CppField __f6;
-        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_maxVelocity")) : __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_minVelocity")) : __f6;
         static global::H3Lib.Il2CppField __f7;
-        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_strongIntensity")) : __f7;
-        public int Priority
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_maxVelocity")) : __f7;
+        static global::H3Lib.Il2CppField __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_strongIntensity")) : __f8;
+        public global::H3Game.FMODUnity.EventReference Event
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public int Priority
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m2.InvokeRaw(Ptr, __a);
+                _m4.InvokeRaw(Ptr, __a);
             }
         }
         public bool AlwaysPlay
         {
             get
             {
-                nint __r = _m4.InvokeRaw(Ptr, null);
+                nint __r = _m6.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m6.InvokeRaw(Ptr, __a);
+                _m8.InvokeRaw(Ptr, __a);
             }
         }
         public global::H3Game.Footlong.Content.ObjectImpactSoundPool SoundPool
         {
             get
             {
-                nint __r = _m8.InvokeRaw(Ptr, null);
+                nint __r = _m10.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Game.Footlong.Content.ObjectImpactSoundPool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m10.InvokeRaw(Ptr, __a);
+                _m12.InvokeRaw(Ptr, __a);
             }
         }
         public float ImportantDistance
         {
             get
             {
-                nint __r = _m12.InvokeRaw(Ptr, null);
+                nint __r = _m14.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m14.InvokeRaw(Ptr, __a);
+                _m16.InvokeRaw(Ptr, __a);
             }
         }
         public float MaxDistance
         {
             get
             {
-                nint __r = _m16.InvokeRaw(Ptr, null);
+                nint __r = _m18.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m18.InvokeRaw(Ptr, __a);
+                _m20.InvokeRaw(Ptr, __a);
             }
         }
         public float MinVelocity
         {
             get
             {
-                nint __r = _m20.InvokeRaw(Ptr, null);
+                nint __r = _m22.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m22.InvokeRaw(Ptr, __a);
+                _m24.InvokeRaw(Ptr, __a);
             }
         }
         public float MaxVelocity
         {
             get
             {
-                nint __r = _m24.InvokeRaw(Ptr, null);
+                nint __r = _m26.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m26.InvokeRaw(Ptr, __a);
+                _m28.InvokeRaw(Ptr, __a);
             }
         }
         public float StrongIntensity
         {
             get
             {
-                nint __r = _m28.InvokeRaw(Ptr, null);
+                nint __r = _m30.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = (nint)(&value);
-                _m30.InvokeRaw(Ptr, __a);
+                _m32.InvokeRaw(Ptr, __a);
             }
         }
-        public int _priority { get => _f0.Get<int>(Ptr); set => _f0.Set(Ptr, value); }
-        public bool _alwaysPlay { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
-        public global::H3Game.Footlong.Content.ObjectImpactSoundPool _soundPool { get => _f2.Get<global::H3Game.Footlong.Content.ObjectImpactSoundPool>(Ptr); set => _f2.Set(Ptr, value); }
-        public float _importantDistance { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
-        public float _maxDistance { get => _f4.Get<float>(Ptr); set => _f4.Set(Ptr, value); }
-        public float _minVelocity { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
-        public float _maxVelocity { get => _f6.Get<float>(Ptr); set => _f6.Set(Ptr, value); }
-        public float _strongIntensity { get => _f7.Get<float>(Ptr); set => _f7.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _event { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public int _priority { get => _f1.Get<int>(Ptr); set => _f1.Set(Ptr, value); }
+        public bool _alwaysPlay { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.Footlong.Content.ObjectImpactSoundPool _soundPool { get => _f3.Get<global::H3Game.Footlong.Content.ObjectImpactSoundPool>(Ptr); set => _f3.Set(Ptr, value); }
+        public float _importantDistance { get => _f4.Get<float>(Ptr); set => _f4.Set(Ptr, value); }
+        public float _maxDistance { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
+        public float _minVelocity { get => _f6.Get<float>(Ptr); set => _f6.Set(Ptr, value); }
+        public float _maxVelocity { get => _f7.Get<float>(Ptr); set => _f7.Set(Ptr, value); }
+        public float _strongIntensity { get => _f8.Get<float>(Ptr); set => _f8.Set(Ptr, value); }
     }
 
     // Footlong.Content.AudioProfileObjectContainer (Footlong.Content.Definitions.dll)
@@ -1360,22 +3174,48 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileObjectContainer"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Insert")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Remove")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("LoadSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ReleaseSampleData")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_insert")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_remove")) : __f1;
+        public global::H3Game.FMODUnity.EventReference Insert
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Remove
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _insert { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _remove { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileObjectContainer, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m6;
         }
     }
 
@@ -1387,22 +3227,165 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileRevolverCylinder"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_CylinderOpenLoaded")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_CylinderOpenEmpty")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_CylinderCloseLoaded")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_CylinderCloseEmpty")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_ReleaseLatchPress")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_ReleaseLatchRelease")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_EjectorPressLoaded")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_EjectorPressSingle")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_EjectorPressEmpty")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_EjectorRelease")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_RoundsGravityDrop")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("LoadSampleData")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("ReleaseSampleData")) : __m24;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_cylinderOpenLoaded")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_cylinderOpenEmpty")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_cylinderCloseLoaded")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_cylinderCloseEmpty")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_releaseLatchPress")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_releaseLatchRelease")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_ejectorPressLoaded")) : __f6;
+        static global::H3Lib.Il2CppField __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_ejectorPressSingle")) : __f7;
+        static global::H3Lib.Il2CppField __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_ejectorPressEmpty")) : __f8;
+        static global::H3Lib.Il2CppField __f9;
+        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("_ejectorRelease")) : __f9;
+        static global::H3Lib.Il2CppField __f10;
+        static global::H3Lib.Il2CppField _f10 => __f10.IsNull ? (__f10 = M.Class.Field("_roundsGravityDrop")) : __f10;
+        public global::H3Game.FMODUnity.EventReference CylinderOpenLoaded
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CylinderOpenEmpty
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CylinderCloseLoaded
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference CylinderCloseEmpty
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ReleaseLatchPress
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ReleaseLatchRelease
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference EjectorPressLoaded
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference EjectorPressSingle
+        {
+            get
+            {
+                nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference EjectorPressEmpty
+        {
+            get
+            {
+                nint __r = _m16.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference EjectorRelease
+        {
+            get
+            {
+                nint __r = _m18.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference RoundsGravityDrop
+        {
+            get
+            {
+                nint __r = _m20.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m22.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m24.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _cylinderOpenLoaded { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cylinderOpenEmpty { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cylinderCloseLoaded { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _cylinderCloseEmpty { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _releaseLatchPress { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _releaseLatchRelease { get => _f5.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _ejectorPressLoaded { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _ejectorPressSingle { get => _f7.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f7.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _ejectorPressEmpty { get => _f8.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f8.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _ejectorRelease { get => _f9.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f9.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _roundsGravityDrop { get => _f10.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f10.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileRevolverCylinder, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m22;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m24;
         }
     }
 
@@ -1414,30 +3397,54 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileScrewThreads"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_TurnsPerScrewSoundPositive")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_ScrewPositive")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_UseExactSoundsPerTurnPositive")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_TurnsPerScrewSoundPositive")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_TurnsPerScrewSoundNegative")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_UseExactSoundsPerTurnPositive")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_UseExactSoundsPerTurnNegative")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_ScrewNegative")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("LoadSampleData")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_TurnsPerScrewSoundNegative")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("ReleaseSampleData")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_UseExactSoundsPerTurnNegative")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_ScrewEndPositive")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_ScrewEndNegative")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("LoadSampleData")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("ReleaseSampleData")) : __m18;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_turnsPerScrewSoundPositive")) : __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_screwPositive")) : __f0;
         static global::H3Lib.Il2CppField __f1;
-        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_useExactSoundsPerTurnPositive")) : __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_turnsPerScrewSoundPositive")) : __f1;
         static global::H3Lib.Il2CppField __f2;
-        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_turnsPerScrewSoundNegative")) : __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_useExactSoundsPerTurnPositive")) : __f2;
         static global::H3Lib.Il2CppField __f3;
-        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_useExactSoundsPerTurnNegative")) : __f3;
-        public float TurnsPerScrewSoundPositive
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_screwNegative")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_turnsPerScrewSoundNegative")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_useExactSoundsPerTurnNegative")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_screwEndPositive")) : __f6;
+        static global::H3Lib.Il2CppField __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_screwEndNegative")) : __f7;
+        public global::H3Game.FMODUnity.EventReference ScrewPositive
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public float TurnsPerScrewSoundPositive
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1445,15 +3452,23 @@ namespace H3Game.Footlong.Content
         {
             get
             {
-                nint __r = _m2.InvokeRaw(Ptr, null);
+                nint __r = _m4.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ScrewNegative
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
         public float TurnsPerScrewSoundNegative
         {
             get
             {
-                nint __r = _m4.InvokeRaw(Ptr, null);
+                nint __r = _m8.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1461,27 +3476,47 @@ namespace H3Game.Footlong.Content
         {
             get
             {
-                nint __r = _m6.InvokeRaw(Ptr, null);
+                nint __r = _m10.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ScrewEndPositive
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ScrewEndNegative
+        {
+            get
+            {
+                nint __r = _m14.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
         public void LoadSampleData()
         {
-            _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m16.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m18.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public float _turnsPerScrewSoundPositive { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
-        public bool _useExactSoundsPerTurnPositive { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
-        public float _turnsPerScrewSoundNegative { get => _f2.Get<float>(Ptr); set => _f2.Set(Ptr, value); }
-        public bool _useExactSoundsPerTurnNegative { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _screwPositive { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public float _turnsPerScrewSoundPositive { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
+        public bool _useExactSoundsPerTurnPositive { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _screwNegative { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public float _turnsPerScrewSoundNegative { get => _f4.Get<float>(Ptr); set => _f4.Set(Ptr, value); }
+        public bool _useExactSoundsPerTurnNegative { get => _f5.Get<bool>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _screwEndPositive { get => _f6.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f6.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _screwEndNegative { get => _f7.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f7.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileScrewThreads, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m8;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m10;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m16;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m18;
         }
     }
 
@@ -1493,22 +3528,87 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileSpeedloader"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Insert")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Empty")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_InsertRound")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_EjectRound")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Twist")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("LoadSampleData")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ReleaseSampleData")) : __m12;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_insert")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_empty")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_insertRound")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_ejectRound")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_twist")) : __f4;
+        public global::H3Game.FMODUnity.EventReference Insert
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Empty
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference InsertRound
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference EjectRound
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Twist
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _insert { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _empty { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _insertRound { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _ejectRound { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _twist { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileSpeedloader, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m10;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m12;
         }
     }
 
@@ -1520,22 +3620,87 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileStickyShoe"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_ButtonDown")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_ButtonUp")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_MagnetStart")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_MagnetLoop")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_MagnetEnd")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("LoadSampleData")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ReleaseSampleData")) : __m12;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_buttonDown")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_buttonUp")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_magnetStart")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_magnetLoop")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_magnetEnd")) : __f4;
+        public global::H3Game.FMODUnity.EventReference ButtonDown
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ButtonUp
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagnetStart
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagnetLoop
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference MagnetEnd
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _buttonDown { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _buttonUp { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magnetStart { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magnetLoop { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _magnetEnd { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileStickyShoe, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m10;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m12;
         }
     }
 
@@ -1547,22 +3712,87 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileStripperClip"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Affix")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Detach")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_InsertRound")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_EjectRound")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_ExtractRoundIntoGun")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("LoadSampleData")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ReleaseSampleData")) : __m12;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_affix")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_detach")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_insertRound")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_ejectRound")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_extractRoundIntoGun")) : __f4;
+        public global::H3Game.FMODUnity.EventReference Affix
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Detach
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference InsertRound
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference EjectRound
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference ExtractRoundIntoGun
+        {
+            get
+            {
+                nint __r = _m8.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _affix { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _detach { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _insertRound { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _ejectRound { get => _f3.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f3.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _extractRoundIntoGun { get => _f4.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f4.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileStripperClip, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m10;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m12;
         }
     }
 
@@ -1574,22 +3804,48 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "AudioProfileSwitch"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LoadSampleData")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_On")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ReleaseSampleData")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Off")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("LoadSampleData")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ReleaseSampleData")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_on")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_off")) : __f1;
+        public global::H3Game.FMODUnity.EventReference On
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.FMODUnity.EventReference Off
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public void LoadSampleData()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.FMODUnity.EventReference _on { get => _f0.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _off { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of AudioProfileSwitch, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m0;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m2;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m4;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m6;
         }
     }
 
@@ -1607,17 +3863,21 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m4;
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_VOTokenCount")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("GetVOToken", "System.Int32")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("GetSound", "System.Int32")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("LoadSampleData")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("GetVOToken", "System.Int32")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("ReleaseSampleData")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("LoadSampleData")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ReleaseSampleData")) : __m12;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_usesVOBank")) : __f0;
         static global::H3Lib.Il2CppField __f1;
-        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_voTokens")) : __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_voBank")) : __f1;
         static global::H3Lib.Il2CppField __f2;
-        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_sounds")) : __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_voTokens")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_sounds")) : __f3;
         public int SoundCount
         {
             get
@@ -1642,30 +3902,39 @@ namespace H3Game.Footlong.Content
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public string GetVOToken(int index)
+        public global::H3Game.FMODUnity.EventReference GetSound(int index)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&index);
             nint __r = _m6.InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public string GetVOToken(int index)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&index);
+            nint __r = _m8.InvokeRaw(Ptr, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public void LoadSampleData()
         {
-            _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public void ReleaseSampleData()
         {
-            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public bool _usesVOBank { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
-        public nint _voTokens { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _sounds { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _voBank { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public nint _voTokens { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public nint _sounds { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         /// <summary>The game methods of AudioProfileTippyToy, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetVOToken => _m6;
-            public static global::H3Lib.Il2CppMethod LoadSampleData => _m8;
-            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m10;
+            public static global::H3Lib.Il2CppMethod GetSound => _m6;
+            public static global::H3Lib.Il2CppMethod GetVOToken => _m8;
+            public static global::H3Lib.Il2CppMethod LoadSampleData => _m10;
+            public static global::H3Lib.Il2CppMethod ReleaseSampleData => _m12;
         }
     }
 
@@ -1713,15 +3982,19 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Icon")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Color")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Title")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Order")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Color")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Order")) : __m6;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_icon")) : __f0;
         static global::H3Lib.Il2CppField __f1;
-        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_color")) : __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_title")) : __f1;
         static global::H3Lib.Il2CppField __f2;
-        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_order")) : __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_color")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_order")) : __f3;
         public nint Icon
         {
             get
@@ -1730,11 +4003,19 @@ namespace H3Game.Footlong.Content
                 return __r;
             }
         }
-        public global::H3Lib.Unity.Color Color
+        public global::H3Game.I2.Loc.LocalizedString Title
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.I2.Loc.LocalizedString*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Lib.Unity.Color Color
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(global::H3Lib.Unity.Color*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -1742,13 +4023,14 @@ namespace H3Game.Footlong.Content
         {
             get
             {
-                nint __r = _m4.InvokeRaw(Ptr, null);
+                nint __r = _m6.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
         public nint _icon { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public global::H3Lib.Unity.Color _color { get => _f1.Get<global::H3Lib.Unity.Color>(Ptr); set => _f1.Set(Ptr, value); }
-        public int _order { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.I2.Loc.LocalizedString _title { get => _f1.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Lib.Unity.Color _color { get => _f2.Get<global::H3Lib.Unity.Color>(Ptr); set => _f2.Set(Ptr, value); }
+        public int _order { get => _f3.Get<int>(Ptr); set => _f3.Set(Ptr, value); }
     }
 
     // Footlong.Content.BaseUpgradeDef (Footlong.Content.Definitions.dll)
@@ -1769,13 +4051,21 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m8;
         static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Levels")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("GetValue", "System.Int32")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_Title")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_Description")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("GetValue", "System.Int32")) : __m14;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_order")) : __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_title")) : __f0;
         static global::H3Lib.Il2CppField __f1;
-        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_initialValue")) : __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_description")) : __f1;
         static global::H3Lib.Il2CppField __f2;
-        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_levels")) : __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_order")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_initialValue")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_levels")) : __f4;
         public global::H3Game.Footlong.Content.FacilityFlagDef? Flag
         {
             get
@@ -1816,20 +4106,38 @@ namespace H3Game.Footlong.Content
                 return __r;
             }
         }
+        public global::H3Game.I2.Loc.LocalizedString Title
+        {
+            get
+            {
+                nint __r = _m10.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.I2.Loc.LocalizedString*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.I2.Loc.LocalizedString Description
+        {
+            get
+            {
+                nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.I2.Loc.LocalizedString*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public float GetValue(int level)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&level);
-            nint __r = _m10.InvokeRaw(Ptr, __a);
+            nint __r = _m14.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public int _order { get => _f0.Get<int>(Ptr); set => _f0.Set(Ptr, value); }
-        public float _initialValue { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
-        public nint _levels { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Game.I2.Loc.LocalizedString _title { get => _f0.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.I2.Loc.LocalizedString _description { get => _f1.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f1.Set(Ptr, value); }
+        public int _order { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
+        public float _initialValue { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
+        public nint _levels { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         /// <summary>The game methods of BaseUpgradeDef, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetValue => _m10;
+            public static global::H3Lib.Il2CppMethod GetValue => _m14;
         }
     }
 
@@ -1853,30 +4161,66 @@ namespace H3Game.Footlong.Content
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "BaseUpgradeDef").Nested("Level"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Icon")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Title")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_BlockingFlags")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Description")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Value")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Icon")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Cost")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_BlockingFlags")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_Value")) : __m10;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_icon")) : __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_title")) : __f0;
         static global::H3Lib.Il2CppField __f1;
-        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_blockingFlags")) : __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_description")) : __f1;
         static global::H3Lib.Il2CppField __f2;
-        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_value")) : __f2;
-        public nint Icon
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_icon")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_cost")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_blockingFlags")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_value")) : __f5;
+        public global::H3Game.I2.Loc.LocalizedString Title
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.I2.Loc.LocalizedString*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.I2.Loc.LocalizedString Description
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.I2.Loc.LocalizedString*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public nint Icon
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
                 return __r;
+            }
+        }
+        public global::H3Game.Footlong.Content.Currencies Cost
+        {
+            get
+            {
+                nint __r = _m6.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Content.Currencies*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
         public nint BlockingFlags
         {
             get
             {
-                nint __r = _m2.InvokeRaw(Ptr, null);
+                nint __r = _m8.InvokeRaw(Ptr, null);
                 return __r;
             }
         }
@@ -1884,13 +4228,29 @@ namespace H3Game.Footlong.Content
         {
             get
             {
-                nint __r = _m4.InvokeRaw(Ptr, null);
+                nint __r = _m10.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint _icon { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _blockingFlags { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public float _value { get => _f2.Get<float>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.I2.Loc.LocalizedString _title { get => _f0.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.I2.Loc.LocalizedString _description { get => _f1.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f1.Set(Ptr, value); }
+        public nint _icon { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Game.Footlong.Content.Currencies _cost { get => _f3.Get<global::H3Game.Footlong.Content.Currencies>(Ptr); set => _f3.Set(Ptr, value); }
+        public nint _blockingFlags { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public float _value { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
+    }
+
+    // Footlong.Content.BaseZeroData (Footlong.Content.Definitions.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct BaseZeroData
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "BaseZeroData"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int DefaultIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Ranges;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Presets")) : __f0;
+        public static nint Presets { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
     }
 
     public enum BaseZeroPreset : int
@@ -2137,6 +4497,28 @@ namespace H3Game.Footlong.Content
             {
                 nint __r = _m14.InvokeRaw(0, null);
                 return global::H3Game.Footlong.Content.StatusEffectDef.From(__r);
+            }
+        }
+    }
+
+    // Footlong.Content.Currencies (Footlong.Content.Definitions.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct Currencies
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "Currencies"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int Meat;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public int Metal;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public int Mustard;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public int Money;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Empty")) : __m0;
+        public static global::H3Game.Footlong.Content.Currencies Empty
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(0, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Content.Currencies*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
     }
@@ -3287,6 +5669,46 @@ namespace H3Game.Footlong.Content
         public float _mass { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
     }
 
+    // Footlong.Content.IntMinMax (Footlong.Content.Definitions.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct IntMinMax
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "IntMinMax"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int Min;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public int Max;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Clamp", "System.Int32")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Random", "System.Random")) : __m2;
+        public int Clamp(int value)
+        {
+            fixed (IntMinMax* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public int Random(nint random)
+        {
+            fixed (IntMinMax* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = random;
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of IntMinMax, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Clamp => _m0;
+            public static global::H3Lib.Il2CppMethod Random => _m2;
+        }
+    }
+
     // Footlong.Content.ItemAttachmentDef (Footlong.Content.Definitions.dll)
     public unsafe partial class ItemAttachmentDef : global::H3Game.Footlong.Content.ItemDefProperty
     {
@@ -3339,7 +5761,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ItemBoundsOverride (Footlong.Content.Definitions.dll)
-    public unsafe partial class ItemBoundsOverride : global::H3Lib.Unity.MonoBehaviour
+    public unsafe partial class ItemBoundsOverride : global::H3Game.UnityEngine.MonoBehaviour
     {
         public ItemBoundsOverride(nint ptr) : base(ptr) { }
         public static new ItemBoundsOverride? From(nint p) => p == 0 ? null : new ItemBoundsOverride(p);
@@ -3347,10 +5769,13 @@ namespace H3Game.Footlong.Content
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnDrawGizmosSelected")) : __m0;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("bounds")) : __f0;
         public void OnDrawGizmosSelected()
         {
             _m0.InvokeRaw(Ptr, null);
         }
+        public global::H3Game.UnityEngine.Bounds bounds { get => _f0.Get<global::H3Game.UnityEngine.Bounds>(Ptr); set => _f0.Set(Ptr, value); }
         /// <summary>The game methods of ItemBoundsOverride, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -3857,45 +6282,53 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m10;
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_MassKilograms", "System.Single")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_Icon")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_Bounds")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_Icon", "Footlong.Content.InternalReference<UnityEngine.Texture2D>")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_Bounds", "UnityEngine.Bounds")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_ViewAxis")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_Icon")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_ViewAxis", "Footlong.Content.Axis")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_Icon", "Footlong.Content.InternalReference<UnityEngine.Texture2D>")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_SpawnUpAxis")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_ViewAxis")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_SpawnUpAxis", "Footlong.Content.CardinalDirection")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_ViewAxis", "Footlong.Content.Axis")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("OnEnable")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_SpawnUpAxis")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("HasProperty", "System.Type")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("set_SpawnUpAxis", "Footlong.Content.CardinalDirection")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GetProperty", "System.Type")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("OnEnable")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("AddProperty", "System.Type")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("HasProperty", "System.Type")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("RemoveProperty", "System.Type")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("TryGetProperty", "System.Type", "Footlong.Content.ItemDefProperty&")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetAllProperties")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetProperty", "System.Type")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("GenerateLoot", "Footlong.Content.LootGenerationContext")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("AddProperty", "System.Type")) : __m36;
+        static global::H3Lib.Il2CppMethod __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("RemoveProperty", "System.Type")) : __m38;
+        static global::H3Lib.Il2CppMethod __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("GetAllProperties")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("GenerateLoot", "Footlong.Content.LootGenerationContext")) : __m42;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_prefab")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_massGrams")) : __f1;
         static global::H3Lib.Il2CppField __f2;
-        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_icon")) : __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_bounds")) : __f2;
         static global::H3Lib.Il2CppField __f3;
-        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_viewAxis")) : __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_icon")) : __f3;
         static global::H3Lib.Il2CppField __f4;
-        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_spawnUpAxis")) : __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_viewAxis")) : __f4;
         static global::H3Lib.Il2CppField __f5;
-        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_propertiesList")) : __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_spawnUpAxis")) : __f5;
         static global::H3Lib.Il2CppField __f6;
-        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_propertiesByType")) : __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_propertiesList")) : __f6;
+        static global::H3Lib.Il2CppField __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_propertiesByType")) : __f7;
         public nint Prefab
         {
             get
@@ -3938,40 +6371,40 @@ namespace H3Game.Footlong.Content
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Icon
+        public global::H3Game.UnityEngine.Bounds Bounds
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.UnityEngine.Bounds*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m14.InvokeRaw(Ptr, __a);
+            }
+        }
+        public nint Icon
+        {
+            get
+            {
+                nint __r = _m16.InvokeRaw(Ptr, null);
                 return __r;
             }
             set
             {
                 nint* __a = stackalloc nint[1];
                 __a[0] = value;
-                _m14.InvokeRaw(Ptr, __a);
+                _m18.InvokeRaw(Ptr, __a);
             }
         }
         public global::H3Game.Footlong.Content.Axis ViewAxis
         {
             get
             {
-                nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(global::H3Game.Footlong.Content.Axis*)global::H3Lib.Il2Cpp.Unbox(__r);
-            }
-            set
-            {
-                nint* __a = stackalloc nint[1];
-                __a[0] = (nint)(&value);
-                _m18.InvokeRaw(Ptr, __a);
-            }
-        }
-        public global::H3Game.Footlong.Content.CardinalDirection SpawnUpAxis
-        {
-            get
-            {
                 nint __r = _m20.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(global::H3Game.Footlong.Content.CardinalDirection*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Content.Axis*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
@@ -3980,70 +6413,96 @@ namespace H3Game.Footlong.Content
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
+        public global::H3Game.Footlong.Content.CardinalDirection SpawnUpAxis
+        {
+            get
+            {
+                nint __r = _m24.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Content.CardinalDirection*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m26.InvokeRaw(Ptr, __a);
+            }
+        }
         public void OnEnable()
         {
-            _m24.InvokeRaw(Ptr, null);
+            _m28.InvokeRaw(Ptr, null);
         }
         public bool HasProperty(nint t)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = t;
-            nint __r = _m26.InvokeRaw(Ptr, __a);
+            nint __r = _m30.InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public bool TryGetProperty(nint t, ref global::H3Game.Footlong.Content.ItemDefProperty? property)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = t;
+            nint __v1 = (nint)property;
+            __a[1] = (nint)(&__v1);
+            nint __r = _m32.InvokeRaw(Ptr, __a);
+            property = global::H3Game.Footlong.Content.ItemDefProperty.From(__v1);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.Footlong.Content.ItemDefProperty? GetProperty(nint t)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = t;
-            nint __r = _m28.InvokeRaw(Ptr, __a);
+            nint __r = _m34.InvokeRaw(Ptr, __a);
             return global::H3Game.Footlong.Content.ItemDefProperty.From(__r);
         }
         public global::H3Game.Footlong.Content.ItemDefProperty? AddProperty(nint t)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = t;
-            nint __r = _m30.InvokeRaw(Ptr, __a);
+            nint __r = _m36.InvokeRaw(Ptr, __a);
             return global::H3Game.Footlong.Content.ItemDefProperty.From(__r);
         }
         public void RemoveProperty(nint t)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = t;
-            _m32.InvokeRaw(Ptr, __a);
+            _m38.InvokeRaw(Ptr, __a);
         }
         public nint GetAllProperties()
         {
-            nint __r = _m34.InvokeRaw(Ptr, null);
+            nint __r = _m40.InvokeRaw(Ptr, null);
             return __r;
         }
         public void GenerateLoot(global::H3Game.Footlong.Content.LootGenerationContext? ctx)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)ctx;
-            _m36.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m42.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public nint _prefab { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public float _massGrams { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
-        public nint _icon { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public global::H3Game.Footlong.Content.Axis _viewAxis { get => _f3.Get<global::H3Game.Footlong.Content.Axis>(Ptr); set => _f3.Set(Ptr, value); }
-        public global::H3Game.Footlong.Content.CardinalDirection _spawnUpAxis { get => _f4.Get<global::H3Game.Footlong.Content.CardinalDirection>(Ptr); set => _f4.Set(Ptr, value); }
-        public nint _propertiesList { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint _propertiesByType { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.Bounds _bounds { get => _f2.Get<global::H3Game.UnityEngine.Bounds>(Ptr); set => _f2.Set(Ptr, value); }
+        public nint _icon { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Game.Footlong.Content.Axis _viewAxis { get => _f4.Get<global::H3Game.Footlong.Content.Axis>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.Footlong.Content.CardinalDirection _spawnUpAxis { get => _f5.Get<global::H3Game.Footlong.Content.CardinalDirection>(Ptr); set => _f5.Set(Ptr, value); }
+        public nint _propertiesList { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public nint _propertiesByType { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
         /// <summary>The game methods of ItemDef, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod OnEnable => _m24;
-            public static global::H3Lib.Il2CppMethod HasProperty => _m26;
-            public static global::H3Lib.Il2CppMethod GetProperty => _m28;
-            public static global::H3Lib.Il2CppMethod AddProperty => _m30;
-            public static global::H3Lib.Il2CppMethod RemoveProperty => _m32;
-            public static global::H3Lib.Il2CppMethod GetAllProperties => _m34;
-            public static global::H3Lib.Il2CppMethod GenerateLoot => _m36;
+            public static global::H3Lib.Il2CppMethod OnEnable => _m28;
+            public static global::H3Lib.Il2CppMethod HasProperty => _m30;
+            public static global::H3Lib.Il2CppMethod TryGetProperty => _m32;
+            public static global::H3Lib.Il2CppMethod GetProperty => _m34;
+            public static global::H3Lib.Il2CppMethod AddProperty => _m36;
+            public static global::H3Lib.Il2CppMethod RemoveProperty => _m38;
+            public static global::H3Lib.Il2CppMethod GetAllProperties => _m40;
+            public static global::H3Lib.Il2CppMethod GenerateLoot => _m42;
         }
     }
 
     // Footlong.Content.ItemDefProperty (Footlong.Content.Definitions.dll)
-    public unsafe partial class ItemDefProperty : global::H3Lib.Unity.UnityObject
+    public unsafe partial class ItemDefProperty : global::H3Game.UnityEngine.ScriptableObject
     {
         public ItemDefProperty(nint ptr) : base(ptr) { }
         public static new ItemDefProperty? From(nint p) => p == 0 ? null : new ItemDefProperty(p);
@@ -5301,9 +7760,15 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m72;
         static global::H3Lib.Il2CppMethod _m72 => __m72.IsNull ? (__m72 = M.Class.Method("get_FiredMassGrams")) : __m72;
         static global::H3Lib.Il2CppMethod __m74;
-        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("get_BaseZeroType")) : __m74;
+        static global::H3Lib.Il2CppMethod _m74 => __m74.IsNull ? (__m74 = M.Class.Method("get_BaseZeroData")) : __m74;
         static global::H3Lib.Il2CppMethod __m76;
-        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("PropellantVelocity", "System.Single", "System.Single")) : __m76;
+        static global::H3Lib.Il2CppMethod _m76 => __m76.IsNull ? (__m76 = M.Class.Method("set_BaseZeroData", "Footlong.Content.BaseZeroData")) : __m76;
+        static global::H3Lib.Il2CppMethod __m78;
+        static global::H3Lib.Il2CppMethod _m78 => __m78.IsNull ? (__m78 = M.Class.Method("get_BaseZeroType")) : __m78;
+        static global::H3Lib.Il2CppMethod __m80;
+        static global::H3Lib.Il2CppMethod _m80 => __m80.IsNull ? (__m80 = M.Class.Method("RecoilMomenta", "System.Single", "System.Single&", "System.Single&", "System.Single&", "System.Single")) : __m80;
+        static global::H3Lib.Il2CppMethod __m82;
+        static global::H3Lib.Il2CppMethod _m82 => __m82.IsNull ? (__m82 = M.Class.Method("PropellantVelocity", "System.Single", "System.Single")) : __m82;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_displayName")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -5338,6 +7803,8 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f15 => __f15.IsNull ? (__f15 = M.Class.Field("_overrideBaseZeroPreset")) : __f15;
         static global::H3Lib.Il2CppField __f16;
         static global::H3Lib.Il2CppField _f16 => __f16.IsNull ? (__f16 = M.Class.Field("_baseZeroPreset")) : __f16;
+        static global::H3Lib.Il2CppField __f17;
+        static global::H3Lib.Il2CppField _f17 => __f17.IsNull ? (__f17 = M.Class.Field("_baseZeroData")) : __f17;
         public global::H3Game.Footlong.Content.RoundTypeDef? ParentType
         {
             get
@@ -5600,12 +8067,42 @@ namespace H3Game.Footlong.Content
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public int BaseZeroType
+        public global::H3Game.Footlong.Content.BaseZeroData BaseZeroData
         {
             get
             {
                 nint __r = _m74.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Content.BaseZeroData*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m76.InvokeRaw(Ptr, __a);
+            }
+        }
+        public int BaseZeroType
+        {
+            get
+            {
+                nint __r = _m78.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public float RecoilMomenta(float projectileVelocity, ref float bulletRecoilMomentum, ref float gasRecoilMomentum, ref float jetForceRecoilMomentum, float barrelLength)
+        {
+            fixed (float* __p1 = &bulletRecoilMomentum)
+            fixed (float* __p2 = &gasRecoilMomentum)
+            fixed (float* __p3 = &jetForceRecoilMomentum)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&projectileVelocity);
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&barrelLength);
+                nint __r = _m80.InvokeRaw(Ptr, __a);
+                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
         public float PropellantVelocity(float projectileVelocity, float barrelLength)
@@ -5613,7 +8110,7 @@ namespace H3Game.Footlong.Content
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&projectileVelocity);
             __a[1] = (nint)(&barrelLength);
-            nint __r = _m76.InvokeRaw(Ptr, __a);
+            nint __r = _m82.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public string _displayName { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
@@ -5633,10 +8130,12 @@ namespace H3Game.Footlong.Content
         public float _firedMassGramsOverride { get => _f14.Get<float>(Ptr); set => _f14.Set(Ptr, value); }
         public bool _overrideBaseZeroPreset { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.BaseZeroPreset _baseZeroPreset { get => _f16.Get<global::H3Game.Footlong.Content.BaseZeroPreset>(Ptr); set => _f16.Set(Ptr, value); }
+        public global::H3Game.Footlong.Content.BaseZeroData _baseZeroData { get => _f17.Get<global::H3Game.Footlong.Content.BaseZeroData>(Ptr); set => _f17.Set(Ptr, value); }
         /// <summary>The game methods of ItemRoundDef, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod PropellantVelocity => _m76;
+            public static global::H3Lib.Il2CppMethod RecoilMomenta => _m80;
+            public static global::H3Lib.Il2CppMethod PropellantVelocity => _m82;
         }
     }
 
@@ -5712,6 +8211,10 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("IsInOptimalFirearmRange", "System.Single")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
         static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("IsInUsableFirearmRange", "System.Single")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("GetOptimalFirearmRangeMinMax", "System.Single&", "System.Single&")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GetUsableFirearmRangeMinMax", "System.Single&", "System.Single&")) : __m28;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("type")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -5842,6 +8345,28 @@ namespace H3Game.Footlong.Content
             nint __r = _m24.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
+        public void GetOptimalFirearmRangeMinMax(ref float minRange, ref float maxRange)
+        {
+            fixed (float* __p0 = &minRange)
+            fixed (float* __p1 = &maxRange)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                _m26.InvokeRaw(Ptr, __a);
+            }
+        }
+        public void GetUsableFirearmRangeMinMax(ref float minRange, ref float maxRange)
+        {
+            fixed (float* __p0 = &minRange)
+            fixed (float* __p1 = &maxRange)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                _m28.InvokeRaw(Ptr, __a);
+            }
+        }
         public global::H3Game.Footlong.Content.ItemSosigHoldableDef_Type type { get => _f0.Get<global::H3Game.Footlong.Content.ItemSosigHoldableDef_Type>(Ptr); set => _f0.Set(Ptr, value); }
         public static nint TypePriorities { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public int holdPriorityFudge { get => _f2.Get<int>(Ptr); set => _f2.Set(Ptr, value); }
@@ -5865,6 +8390,8 @@ namespace H3Game.Footlong.Content
             public static global::H3Lib.Il2CppMethod GetFirearmRange => _m20;
             public static global::H3Lib.Il2CppMethod IsInOptimalFirearmRange => _m22;
             public static global::H3Lib.Il2CppMethod IsInUsableFirearmRange => _m24;
+            public static global::H3Lib.Il2CppMethod GetOptimalFirearmRangeMinMax => _m26;
+            public static global::H3Lib.Il2CppMethod GetUsableFirearmRangeMinMax => _m28;
         }
     }
 
@@ -6202,8 +8729,12 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Parent")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Name")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_LocalizedName")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_name")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_localizedName")) : __f1;
         public global::H3Game.Footlong.Content.ItemSpawnerFolder? Parent
         {
             get
@@ -6220,7 +8751,16 @@ namespace H3Game.Footlong.Content
                 return global::H3Lib.Il2Cpp.ToManaged(__r);
             }
         }
+        public global::H3Game.I2.Loc.LocalizedString LocalizedName
+        {
+            get
+            {
+                nint __r = _m4.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.I2.Loc.LocalizedString*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
         public string _name { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
+        public global::H3Game.I2.Loc.LocalizedString _localizedName { get => _f1.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f1.Set(Ptr, value); }
     }
 
     // Footlong.Content.ItemStorableDef (Footlong.Content.Definitions.dll)
@@ -6247,9 +8787,13 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m14;
         static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_AllowHarness", "System.Boolean")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_ForceFaceForwardInGrid")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_GridSize")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_ForceFaceForwardInGrid", "System.Boolean")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_GridSize", "UnityEngine.Vector2Int")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_ForceFaceForwardInGrid")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_ForceFaceForwardInGrid", "System.Boolean")) : __m22;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("allowPocket")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -6259,7 +8803,9 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField __f3;
         static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("allowHarness")) : __f3;
         static global::H3Lib.Il2CppField __f4;
-        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("forceFaceForwardInGrid")) : __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("gridSize")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("forceFaceForwardInGrid")) : __f5;
         public bool AllowPocket
         {
             get
@@ -6316,12 +8862,12 @@ namespace H3Game.Footlong.Content
                 _m14.InvokeRaw(Ptr, __a);
             }
         }
-        public bool ForceFaceForwardInGrid
+        public global::H3Game.UnityEngine.Vector2Int GridSize
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return __r == 0 ? default : *(global::H3Game.UnityEngine.Vector2Int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
@@ -6330,11 +8876,26 @@ namespace H3Game.Footlong.Content
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
+        public bool ForceFaceForwardInGrid
+        {
+            get
+            {
+                nint __r = _m20.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m22.InvokeRaw(Ptr, __a);
+            }
+        }
         public bool allowPocket { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.PocketSize pocketSize { get => _f1.Get<global::H3Game.Footlong.Content.PocketSize>(Ptr); set => _f1.Set(Ptr, value); }
         public bool allowSpawnLock { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public bool allowHarness { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
-        public bool forceFaceForwardInGrid { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.UnityEngine.Vector2Int gridSize { get => _f4.Get<global::H3Game.UnityEngine.Vector2Int>(Ptr); set => _f4.Set(Ptr, value); }
+        public bool forceFaceForwardInGrid { get => _f5.Get<bool>(Ptr); set => _f5.Set(Ptr, value); }
     }
 
     // Footlong.Content.ItemToolDef (Footlong.Content.Definitions.dll)
@@ -6387,7 +8948,9 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m22;
         static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_RandomMultiplierMinMax", "UnityEngine.Vector2")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_TotalMaterials")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_Currencies")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("get_TotalMaterials")) : __m26;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_meat")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -6484,11 +9047,19 @@ namespace H3Game.Footlong.Content
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
-        public int TotalMaterials
+        public global::H3Game.Footlong.Content.Currencies Currencies
         {
             get
             {
                 nint __r = _m24.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Content.Currencies*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public int TotalMaterials
+        {
+            get
+            {
+                nint __r = _m26.InvokeRaw(Ptr, null);
                 return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
@@ -6593,6 +9164,15 @@ namespace H3Game.Footlong.Content
         {
             public static global::H3Lib.Il2CppMethod IsCosmetic => _m8;
         }
+    }
+
+    // Footlong.Content.ItemWearableDef/PlayerArmorSlot (Footlong.Content.Definitions.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 40)]
+    public unsafe partial struct ItemWearableDef_PlayerArmorSlot
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "ItemWearableDef").Nested("PlayerArmorSlot"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Content.ItemWearableDef_PlayerSubHitbox Hitbox;
     }
 
     public enum ItemWearableDef_PlayerSubHitbox : int
@@ -7109,7 +9689,9 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GenerateLoot", "Footlong.Content.LootGenerationContext")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("GetReferencedLootAssets")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("GetHighestValueSquoin", "System.Int32", "System.Int32&")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("GetReferencedLootAssets")) : __m6;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("MaterialToMoneyConversionRate")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -7131,9 +9713,20 @@ namespace H3Game.Footlong.Content
             __a[0] = (nint)ctx;
             _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
+        public global::H3Game.Footlong.Content.ItemDef? GetHighestValueSquoin(int amountRemaining, ref int consumedBudget)
+        {
+            fixed (int* __p1 = &consumedBudget)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&amountRemaining);
+                __a[1] = (nint)__p1;
+                nint __r = _m4.InvokeRaw(Ptr, __a);
+                return global::H3Game.Footlong.Content.ItemDef.From(__r);
+            }
+        }
         public nint GetReferencedLootAssets()
         {
-            nint __r = _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r;
         }
         public float MaterialToMoneyConversionRate { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
@@ -7145,7 +9738,8 @@ namespace H3Game.Footlong.Content
         {
             public static global::H3Lib.Il2CppMethod GetLoot => _m0;
             public static global::H3Lib.Il2CppMethod GenerateLoot => _m2;
-            public static global::H3Lib.Il2CppMethod GetReferencedLootAssets => _m4;
+            public static global::H3Lib.Il2CppMethod GetHighestValueSquoin => _m4;
+            public static global::H3Lib.Il2CppMethod GetReferencedLootAssets => _m6;
         }
     }
 
@@ -7760,7 +10354,7 @@ namespace H3Game.Footlong.Content
         public nint _flashVFX { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         public bool _useRandomLightColor { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         public global::H3Lib.Unity.Color _lightColor { get => _f5.Get<global::H3Lib.Unity.Color>(Ptr); set => _f5.Set(Ptr, value); }
-        public nint _lightColorRandom { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.Gradient? _lightColorRandom { get => global::H3Game.UnityEngine.Gradient.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Lib.Unity.Vector2 _lightRadiusRange { get => _f7.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f7.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector2 _lightIntensityRange { get => _f8.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f8.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector2 _lightDurationRange { get => _f9.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f9.Set(Ptr, value); }
@@ -7771,6 +10365,72 @@ namespace H3Game.Footlong.Content
             public static global::H3Lib.Il2CppMethod GetLightColor => _m32;
             public static global::H3Lib.Il2CppMethod BeginLoadingAllPrefabs => _m34;
             public static global::H3Lib.Il2CppMethod ReleaseAllPrefabs => _m36;
+        }
+    }
+
+    // Footlong.Content.MuzzleVFXProfile/VFXObject (Footlong.Content.Definitions.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 32)]
+    public unsafe partial struct MuzzleVFXProfile_VFXObject
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "MuzzleVFXProfile").Nested("VFXObject"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint vfx;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float duration;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public bool useSizeRange;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public global::H3Lib.Unity.Vector2 sizeRange;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public nint _vfxLoadRequest;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_VfxPrefab")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_VfxReference")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("BeginLoadPrefab")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ReleaseVfxPrefab")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Default")) : __f0;
+        public global::H3Game.UnityEngine.GameObject? VfxPrefab
+        {
+            get
+            {
+                fixed (MuzzleVFXProfile_VFXObject* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return global::H3Game.UnityEngine.GameObject.From(__r);
+                }
+            }
+        }
+        public nint VfxReference
+        {
+            get
+            {
+                fixed (MuzzleVFXProfile_VFXObject* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r;
+                }
+            }
+        }
+        public void BeginLoadPrefab()
+        {
+            fixed (MuzzleVFXProfile_VFXObject* __s = &this)
+            {
+                _m4.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ReleaseVfxPrefab()
+        {
+            fixed (MuzzleVFXProfile_VFXObject* __s = &this)
+            {
+                _m6.InvokeRaw((nint)__s, null);
+            }
+        }
+        public static global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject Default { get => _f0.GetStatic<global::H3Game.Footlong.Content.MuzzleVFXProfile_VFXObject>(); set => _f0.SetStatic(value); }
+        /// <summary>The game methods of MuzzleVFXProfile_VFXObject, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod BeginLoadPrefab => _m4;
+            public static global::H3Lib.Il2CppMethod ReleaseVfxPrefab => _m6;
         }
     }
 
@@ -8126,134 +10786,134 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f23 => __f23.IsNull ? (__f23 = M.Class.Field("_loadRequestGrazingMassive")) : __f23;
         static global::H3Lib.Il2CppField __f24;
         static global::H3Lib.Il2CppField _f24 => __f24.IsNull ? (__f24 = M.Class.Field("_referenceCount")) : __f24;
-        public global::H3Lib.Unity.GameObject? PrefabDirectTiny
+        public global::H3Game.UnityEngine.GameObject? PrefabDirectTiny
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabDirectSmall
+        public global::H3Game.UnityEngine.GameObject? PrefabDirectSmall
         {
             get
             {
                 nint __r = _m2.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabDirectMedium
+        public global::H3Game.UnityEngine.GameObject? PrefabDirectMedium
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabDirectLarge
+        public global::H3Game.UnityEngine.GameObject? PrefabDirectLarge
         {
             get
             {
                 nint __r = _m6.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabDirectHuge
+        public global::H3Game.UnityEngine.GameObject? PrefabDirectHuge
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabDirectMassive
+        public global::H3Game.UnityEngine.GameObject? PrefabDirectMassive
         {
             get
             {
                 nint __r = _m10.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabGrazingTiny
+        public global::H3Game.UnityEngine.GameObject? PrefabGrazingTiny
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabGrazingSmall
+        public global::H3Game.UnityEngine.GameObject? PrefabGrazingSmall
         {
             get
             {
                 nint __r = _m14.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabGrazingMedium
+        public global::H3Game.UnityEngine.GameObject? PrefabGrazingMedium
         {
             get
             {
                 nint __r = _m16.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabGrazingLarge
+        public global::H3Game.UnityEngine.GameObject? PrefabGrazingLarge
         {
             get
             {
                 nint __r = _m18.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabGrazingHuge
+        public global::H3Game.UnityEngine.GameObject? PrefabGrazingHuge
         {
             get
             {
                 nint __r = _m20.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? PrefabGrazingMassive
+        public global::H3Game.UnityEngine.GameObject? PrefabGrazingMassive
         {
             get
             {
                 nint __r = _m22.InvokeRaw(Ptr, null);
-                return global::H3Lib.Unity.GameObject.From(__r);
+                return global::H3Game.UnityEngine.GameObject.From(__r);
             }
         }
-        public global::H3Lib.Unity.GameObject? GetPrefabDirect(float normalizedStrength)
+        public global::H3Game.UnityEngine.GameObject? GetPrefabDirect(float normalizedStrength)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&normalizedStrength);
             nint __r = _m24.InvokeRaw(Ptr, __a);
-            return global::H3Lib.Unity.GameObject.From(__r);
+            return global::H3Game.UnityEngine.GameObject.From(__r);
         }
-        public global::H3Lib.Unity.GameObject? GetPrefabDirect(int index)
+        public global::H3Game.UnityEngine.GameObject? GetPrefabDirect(int index)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&index);
             nint __r = _m26.InvokeRaw(Ptr, __a);
-            return global::H3Lib.Unity.GameObject.From(__r);
+            return global::H3Game.UnityEngine.GameObject.From(__r);
         }
-        public global::H3Lib.Unity.GameObject? GetPrefabGrazing(float normalizedStrength)
+        public global::H3Game.UnityEngine.GameObject? GetPrefabGrazing(float normalizedStrength)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&normalizedStrength);
             nint __r = _m28.InvokeRaw(Ptr, __a);
-            return global::H3Lib.Unity.GameObject.From(__r);
+            return global::H3Game.UnityEngine.GameObject.From(__r);
         }
-        public global::H3Lib.Unity.GameObject? GetPrefabGrazing(int index)
+        public global::H3Game.UnityEngine.GameObject? GetPrefabGrazing(int index)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&index);
             nint __r = _m30.InvokeRaw(Ptr, __a);
-            return global::H3Lib.Unity.GameObject.From(__r);
+            return global::H3Game.UnityEngine.GameObject.From(__r);
         }
-        public nint WaitForAllPrefabsAsync()
+        public global::H3Game.UnityEngine.Awaitable? WaitForAllPrefabsAsync()
         {
             nint __r = _m32.InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
         public void BeginLoadingAllPrefabs()
         {
@@ -8430,17 +11090,17 @@ namespace H3Game.Footlong.Content
                 return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
         }
-        public nint ReticleTexture
+        public global::H3Game.UnityEngine.Texture2D? ReticleTexture
         {
             get
             {
                 nint __r = _m20.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Game.UnityEngine.Texture2D.From(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
@@ -8518,17 +11178,17 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("GetTravelTimeMilliseconds", "System.Single", "System.Single", "System.Single")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_velMultCurve")) : __f0;
-        public nint VelMultCurve
+        public global::H3Game.UnityEngine.AnimationCurve? VelMultCurve
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Game.UnityEngine.AnimationCurve.From(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
@@ -8541,7 +11201,7 @@ namespace H3Game.Footlong.Content
             nint __r = _m4.InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
-        public nint _velMultCurve { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.AnimationCurve? _velMultCurve { get => global::H3Game.UnityEngine.AnimationCurve.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of RoundBarrelVelMultCurve, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -8674,17 +11334,17 @@ namespace H3Game.Footlong.Content
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint PressureMultCurve
+        public global::H3Game.UnityEngine.AnimationCurve? PressureMultCurve
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Game.UnityEngine.AnimationCurve.From(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
@@ -8702,17 +11362,17 @@ namespace H3Game.Footlong.Content
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
-        public nint PowderBurnCurve
+        public global::H3Game.UnityEngine.AnimationCurve? PowderBurnCurve
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Game.UnityEngine.AnimationCurve.From(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m14.InvokeRaw(Ptr, __a);
             }
         }
@@ -8730,17 +11390,17 @@ namespace H3Game.Footlong.Content
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
-        public nint TimeSinceIgnitionCurve
+        public global::H3Game.UnityEngine.AnimationCurve? TimeSinceIgnitionCurve
         {
             get
             {
                 nint __r = _m20.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Game.UnityEngine.AnimationCurve.From(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
@@ -8775,11 +11435,11 @@ namespace H3Game.Footlong.Content
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool _hasPressureMultCurve { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
-        public nint _pressureMultCurve { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.AnimationCurve? _pressureMultCurve { get => global::H3Game.UnityEngine.AnimationCurve.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public bool _hasPowderBurnCurve { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
-        public nint _powderBurnCurve { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.AnimationCurve? _powderBurnCurve { get => global::H3Game.UnityEngine.AnimationCurve.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public bool _hasTimeSinceIgnitionCurve { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
-        public nint _timeSinceIgnitionCurve { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.AnimationCurve? _timeSinceIgnitionCurve { get => global::H3Game.UnityEngine.AnimationCurve.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of RoundInternalBallisticsData, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -9214,17 +11874,17 @@ namespace H3Game.Footlong.Content
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
-        public nint Icon
+        public global::H3Game.UnityEngine.Sprite? Icon
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Game.UnityEngine.Sprite.From(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = value;
+                __a[0] = (nint)value;
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
@@ -9281,7 +11941,7 @@ namespace H3Game.Footlong.Content
         }
         public string _sceneGuid { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public string _name { get => global::H3Lib.Il2Cpp.ToManaged(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
-        public nint _icon { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.Sprite? _icon { get => global::H3Game.UnityEngine.Sprite.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public string _description { get => global::H3Lib.Il2Cpp.ToManaged(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public bool _showInMainMenu { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         /// <summary>The game methods of SceneDef, for Hook.Install.</summary>
@@ -9357,20 +12017,20 @@ namespace H3Game.Footlong.Content
                 return __r;
             }
         }
-        public nint Reticle1
+        public global::H3Game.UnityEngine.Texture2D? Reticle1
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Game.UnityEngine.Texture2D.From(__r);
             }
         }
-        public nint Reticle2
+        public global::H3Game.UnityEngine.Texture2D? Reticle2
         {
             get
             {
                 nint __r = _m6.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Game.UnityEngine.Texture2D.From(__r);
             }
         }
         public float Reticle1FOV
@@ -9440,6 +12100,48 @@ namespace H3Game.Footlong.Content
         }
     }
 
+    // Footlong.Content.SecID (Footlong.Content.Definitions.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct SecID
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "SecID"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Content.SecID_Type type;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public int numberLevel;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __specialID;
+        public string? specialID { get => global::H3Lib.Il2Cpp.ToManaged(__specialID); set => __specialID = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CanUnlock", "Footlong.Content.SecID")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CanBeUnlockedBy", "Footlong.Content.SecID")) : __m2;
+        public bool CanUnlock(global::H3Game.Footlong.Content.SecID other)
+        {
+            fixed (SecID* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&other);
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public bool CanBeUnlockedBy(global::H3Game.Footlong.Content.SecID other)
+        {
+            fixed (SecID* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&other);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of SecID, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CanUnlock => _m0;
+            public static global::H3Lib.Il2CppMethod CanBeUnlockedBy => _m2;
+        }
+    }
+
     public enum SecID_Type : int
     {
         Numbered = 0,
@@ -9458,7 +12160,9 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("set_LockDecal", "Footlong.Content.InternalReference<UnityEngine.Texture2D>")) : __m2;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("lockDecal")) : __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("id")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("lockDecal")) : __f1;
         public nint LockDecal
         {
             get
@@ -9473,7 +12177,8 @@ namespace H3Game.Footlong.Content
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public nint lockDecal { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Game.Footlong.Content.SecID id { get => _f0.Get<global::H3Game.Footlong.Content.SecID>(Ptr); set => _f0.Set(Ptr, value); }
+        public nint lockDecal { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
     }
 
     // Footlong.Content.ShaderPrewarmDef (Footlong.Content.Definitions.dll)
@@ -9491,24 +12196,27 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Initialize")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_graphicsStates")) : __f0;
-        public nint GraphicsStates
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_warmup")) : __f1;
+        public global::H3Game.UnityEngine.Experimental.Rendering.GraphicsStateCollection? GraphicsStates
         {
             get
             {
                 nint __r = _m0.InvokeRaw(Ptr, null);
-                return __r;
+                return global::H3Game.UnityEngine.Experimental.Rendering.GraphicsStateCollection.From(__r);
             }
         }
-        public static nint WaitForWarmupAsync()
+        public static global::H3Game.UnityEngine.Awaitable? WaitForWarmupAsync()
         {
             nint __r = _m2.InvokeRaw(0, null);
-            return __r;
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
         public static void Initialize()
         {
             _m4.InvokeRaw(0, null);
         }
-        public nint _graphicsStates { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.Experimental.Rendering.GraphicsStateCollection? _graphicsStates { get => global::H3Game.UnityEngine.Experimental.Rendering.GraphicsStateCollection.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        public static global::H3Game.Unity.Jobs.JobHandle _warmup { get => _f1.GetStatic<global::H3Game.Unity.Jobs.JobHandle>(); set => _f1.SetStatic(value); }
         /// <summary>The game methods of ShaderPrewarmDef, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -9524,6 +12232,8 @@ namespace H3Game.Footlong.Content
         public static new SosigHandAnim? From(nint p) => p == 0 ? null : new SosigHandAnim(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Content", "SosigHandAnim"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Evaluate", "UnityEngine.Vector3&", "UnityEngine.Quaternion&", "System.Boolean&", "System.Single")) : __m0;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("length")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -9544,16 +12254,35 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("eventTime")) : __f8;
         static global::H3Lib.Il2CppField __f9;
         static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("damageCurve")) : __f9;
+        public void Evaluate(ref global::H3Lib.Unity.Vector3 pos, ref global::H3Lib.Unity.Quaternion rot, ref bool damage, float t)
+        {
+            fixed (global::H3Lib.Unity.Vector3* __p0 = &pos)
+            fixed (global::H3Lib.Unity.Quaternion* __p1 = &rot)
+            fixed (bool* __p2 = &damage)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                __a[3] = (nint)(&t);
+                _m0.InvokeRaw(Ptr, __a);
+            }
+        }
         public float length { get => _f0.Get<float>(Ptr); set => _f0.Set(Ptr, value); }
-        public nint posX { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint posY { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint posZ { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint rotX { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
-        public nint rotY { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
-        public nint rotZ { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.AnimationCurve? posX { get => global::H3Game.UnityEngine.AnimationCurve.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.AnimationCurve? posY { get => global::H3Game.UnityEngine.AnimationCurve.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.AnimationCurve? posZ { get => global::H3Game.UnityEngine.AnimationCurve.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.AnimationCurve? rotX { get => global::H3Game.UnityEngine.AnimationCurve.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.AnimationCurve? rotY { get => global::H3Game.UnityEngine.AnimationCurve.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.AnimationCurve? rotZ { get => global::H3Game.UnityEngine.AnimationCurve.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public bool hasEvent { get => _f7.Get<bool>(Ptr); set => _f7.Set(Ptr, value); }
         public float eventTime { get => _f8.Get<float>(Ptr); set => _f8.Set(Ptr, value); }
-        public nint damageCurve { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.AnimationCurve? damageCurve { get => global::H3Game.UnityEngine.AnimationCurve.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
+        /// <summary>The game methods of SosigHandAnim, for Hook.Install.</summary>
+        public static new class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Evaluate => _m0;
+        }
     }
 
     // Footlong.Content.StatusEffectDef (Footlong.Content.Definitions.dll)
@@ -9675,11 +12404,14 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("source")) : __f3;
         static global::H3Lib.Il2CppField __f4;
         static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("amount")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("numberMinMax")) : __f5;
         public string id { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public float priceMultiplier { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
         public float probability { get => _f2.Get<float>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.StoreDef_Inventory_Source source { get => _f3.Get<global::H3Game.Footlong.Content.StoreDef_Inventory_Source>(Ptr); set => _f3.Set(Ptr, value); }
         public global::H3Game.Footlong.Content.StoreDef_Inventory_Amount amount { get => _f4.Get<global::H3Game.Footlong.Content.StoreDef_Inventory_Amount>(Ptr); set => _f4.Set(Ptr, value); }
+        public global::H3Game.UnityEngine.Vector2Int numberMinMax { get => _f5.Get<global::H3Game.UnityEngine.Vector2Int>(Ptr); set => _f5.Set(Ptr, value); }
     }
 
     public enum StoreDef_Inventory_Amount : int
@@ -9715,63 +12447,79 @@ namespace H3Game.Footlong.Content
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("set_ObjectImpactAudio", "Footlong.Content.AudioSurfaceType")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_ProjectileImpactEffect")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_BallisticMaterial")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("set_ProjectileImpactEffect", "Footlong.Content.ProjectileImpactEffectDef")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("set_BallisticMaterial", "Footlong.Ballistics.BallisticMaterial")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_SosigShellDamagePassthrough")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_ProjectileImpactAudio")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_SosigShellDamagePassthrough", "System.Single")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("set_ProjectileImpactAudio", "FMODUnity.EventReference")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_SosigShellDamagePassthroughOnPenetration")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_ProjectileImpactEffect")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_SosigShellDamagePassthroughOnPenetration", "System.Single")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("set_ProjectileImpactEffect", "Footlong.Content.ProjectileImpactEffectDef")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_SosigStaggerStrength")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_SosigShellDamagePassthrough")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_SosigStaggerStrength", "System.Single")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("set_SosigShellDamagePassthrough", "System.Single")) : __m18;
         static global::H3Lib.Il2CppMethod __m20;
-        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_Ferromagnetism")) : __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_SosigShellDamagePassthroughOnPenetration")) : __m20;
         static global::H3Lib.Il2CppMethod __m22;
-        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_Ferromagnetism", "System.Single")) : __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("set_SosigShellDamagePassthroughOnPenetration", "System.Single")) : __m22;
         static global::H3Lib.Il2CppMethod __m24;
-        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_Cuttable")) : __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_SosigStaggerStrength")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("set_Cuttable", "System.Boolean")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("set_SosigStaggerStrength", "System.Single")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("get_CutResistancePierce")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("get_Ferromagnetism")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("set_CutResistancePierce", "System.Single")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("set_Ferromagnetism", "System.Single")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("get_CutResistanceSlice")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("get_Cuttable")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("set_CutResistanceSlice", "System.Single")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("set_Cuttable", "System.Boolean")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("get_CutFriction")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("get_CutResistancePierce")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("set_CutFriction", "System.Single")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("set_CutResistancePierce", "System.Single")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("OnEnable")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("get_CutResistanceSlice")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("set_CutResistanceSlice", "System.Single")) : __m42;
+        static global::H3Lib.Il2CppMethod __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("get_CutFriction")) : __m44;
+        static global::H3Lib.Il2CppMethod __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("set_CutFriction", "System.Single")) : __m46;
+        static global::H3Lib.Il2CppMethod __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("Footlong.Ballistics.IBakeEcs.get_PrefabCache")) : __m48;
+        static global::H3Lib.Il2CppMethod __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("Footlong.Ballistics.IBakeEcs.set_PrefabCache", "Unity.Entities.Entity")) : __m50;
+        static global::H3Lib.Il2CppMethod __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("OnEnable")) : __m52;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_objectImpactAudio")) : __f0;
         static global::H3Lib.Il2CppField __f1;
-        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_bulletHole")) : __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_projectileImpactAudio")) : __f1;
         static global::H3Lib.Il2CppField __f2;
-        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_cuttable")) : __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_bulletHole")) : __f2;
         static global::H3Lib.Il2CppField __f3;
-        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_cutResistancePierce")) : __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_ballisticMaterial")) : __f3;
         static global::H3Lib.Il2CppField __f4;
-        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_cutResistanceSlice")) : __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_cuttable")) : __f4;
         static global::H3Lib.Il2CppField __f5;
-        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_cutFriction")) : __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_cutResistancePierce")) : __f5;
         static global::H3Lib.Il2CppField __f6;
-        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_sosigShellDamagePassthrough")) : __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_cutResistanceSlice")) : __f6;
         static global::H3Lib.Il2CppField __f7;
-        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_sosigShellDamagePassthroughOnPenetration")) : __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_cutFriction")) : __f7;
         static global::H3Lib.Il2CppField __f8;
-        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_sosigStaggerStrength")) : __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_sosigShellDamagePassthrough")) : __f8;
         static global::H3Lib.Il2CppField __f9;
-        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("_ferromagnetism")) : __f9;
+        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("_sosigShellDamagePassthroughOnPenetration")) : __f9;
+        static global::H3Lib.Il2CppField __f10;
+        static global::H3Lib.Il2CppField _f10 => __f10.IsNull ? (__f10 = M.Class.Field("_sosigStaggerStrength")) : __f10;
+        static global::H3Lib.Il2CppField __f11;
+        static global::H3Lib.Il2CppField _f11 => __f11.IsNull ? (__f11 = M.Class.Field("_ferromagnetism")) : __f11;
         public global::H3Game.Footlong.Content.AudioSurfaceType ObjectImpactAudio
         {
             get
@@ -9786,26 +12534,26 @@ namespace H3Game.Footlong.Content
                 _m2.InvokeRaw(Ptr, __a);
             }
         }
-        public global::H3Game.Footlong.Content.ProjectileImpactEffectDef? ProjectileImpactEffect
+        public global::H3Game.Footlong.Ballistics.BallisticMaterial BallisticMaterial
         {
             get
             {
                 nint __r = _m4.InvokeRaw(Ptr, null);
-                return global::H3Game.Footlong.Content.ProjectileImpactEffectDef.From(__r);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.BallisticMaterial*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = (nint)value;
+                __a[0] = (nint)(&value);
                 _m6.InvokeRaw(Ptr, __a);
             }
         }
-        public float SosigShellDamagePassthrough
+        public global::H3Game.FMODUnity.EventReference ProjectileImpactAudio
         {
             get
             {
                 nint __r = _m8.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return __r == 0 ? default : *(global::H3Game.FMODUnity.EventReference*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
@@ -9814,21 +12562,21 @@ namespace H3Game.Footlong.Content
                 _m10.InvokeRaw(Ptr, __a);
             }
         }
-        public float SosigShellDamagePassthroughOnPenetration
+        public global::H3Game.Footlong.Content.ProjectileImpactEffectDef? ProjectileImpactEffect
         {
             get
             {
                 nint __r = _m12.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return global::H3Game.Footlong.Content.ProjectileImpactEffectDef.From(__r);
             }
             set
             {
                 nint* __a = stackalloc nint[1];
-                __a[0] = (nint)(&value);
+                __a[0] = (nint)value;
                 _m14.InvokeRaw(Ptr, __a);
             }
         }
-        public float SosigStaggerStrength
+        public float SosigShellDamagePassthrough
         {
             get
             {
@@ -9842,7 +12590,7 @@ namespace H3Game.Footlong.Content
                 _m18.InvokeRaw(Ptr, __a);
             }
         }
-        public float Ferromagnetism
+        public float SosigShellDamagePassthroughOnPenetration
         {
             get
             {
@@ -9856,12 +12604,12 @@ namespace H3Game.Footlong.Content
                 _m22.InvokeRaw(Ptr, __a);
             }
         }
-        public bool Cuttable
+        public float SosigStaggerStrength
         {
             get
             {
                 nint __r = _m24.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
@@ -9870,7 +12618,7 @@ namespace H3Game.Footlong.Content
                 _m26.InvokeRaw(Ptr, __a);
             }
         }
-        public float CutResistancePierce
+        public float Ferromagnetism
         {
             get
             {
@@ -9884,12 +12632,12 @@ namespace H3Game.Footlong.Content
                 _m30.InvokeRaw(Ptr, __a);
             }
         }
-        public float CutResistanceSlice
+        public bool Cuttable
         {
             get
             {
                 nint __r = _m32.InvokeRaw(Ptr, null);
-                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
             }
             set
             {
@@ -9898,7 +12646,7 @@ namespace H3Game.Footlong.Content
                 _m34.InvokeRaw(Ptr, __a);
             }
         }
-        public float CutFriction
+        public float CutResistancePierce
         {
             get
             {
@@ -9912,24 +12660,68 @@ namespace H3Game.Footlong.Content
                 _m38.InvokeRaw(Ptr, __a);
             }
         }
+        public float CutResistanceSlice
+        {
+            get
+            {
+                nint __r = _m40.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m42.InvokeRaw(Ptr, __a);
+            }
+        }
+        public float CutFriction
+        {
+            get
+            {
+                nint __r = _m44.InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m46.InvokeRaw(Ptr, __a);
+            }
+        }
+        public global::H3Game.Unity.Entities.Entity Footlong_Ballistics_IBakeEcs_PrefabCache
+        {
+            get
+            {
+                nint __r = _m48.ForObject(Ptr).InvokeRaw(Ptr, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.Entity*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+            set
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&value);
+                _m50.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            }
+        }
         public void OnEnable()
         {
-            _m40.InvokeRaw(Ptr, null);
+            _m52.InvokeRaw(Ptr, null);
         }
         public global::H3Game.Footlong.Content.AudioSurfaceType _objectImpactAudio { get => _f0.Get<global::H3Game.Footlong.Content.AudioSurfaceType>(Ptr); set => _f0.Set(Ptr, value); }
-        public global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition? _bulletHole { get => global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
-        public bool _cuttable { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
-        public float _cutResistancePierce { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
-        public float _cutResistanceSlice { get => _f4.Get<float>(Ptr); set => _f4.Set(Ptr, value); }
-        public float _cutFriction { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
-        public float _sosigShellDamagePassthrough { get => _f6.Get<float>(Ptr); set => _f6.Set(Ptr, value); }
-        public float _sosigShellDamagePassthroughOnPenetration { get => _f7.Get<float>(Ptr); set => _f7.Set(Ptr, value); }
-        public float _sosigStaggerStrength { get => _f8.Get<float>(Ptr); set => _f8.Set(Ptr, value); }
-        public float _ferromagnetism { get => _f9.Get<float>(Ptr); set => _f9.Set(Ptr, value); }
+        public global::H3Game.FMODUnity.EventReference _projectileImpactAudio { get => _f1.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f1.Set(Ptr, value); }
+        public global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition? _bulletHole { get => global::H3Game.Footlong.Ballistics.Content.BallisticVisualDefinition.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Game.Footlong.Ballistics.BallisticMaterial _ballisticMaterial { get => _f3.Get<global::H3Game.Footlong.Ballistics.BallisticMaterial>(Ptr); set => _f3.Set(Ptr, value); }
+        public bool _cuttable { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
+        public float _cutResistancePierce { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
+        public float _cutResistanceSlice { get => _f6.Get<float>(Ptr); set => _f6.Set(Ptr, value); }
+        public float _cutFriction { get => _f7.Get<float>(Ptr); set => _f7.Set(Ptr, value); }
+        public float _sosigShellDamagePassthrough { get => _f8.Get<float>(Ptr); set => _f8.Set(Ptr, value); }
+        public float _sosigShellDamagePassthroughOnPenetration { get => _f9.Get<float>(Ptr); set => _f9.Set(Ptr, value); }
+        public float _sosigStaggerStrength { get => _f10.Get<float>(Ptr); set => _f10.Set(Ptr, value); }
+        public float _ferromagnetism { get => _f11.Get<float>(Ptr); set => _f11.Set(Ptr, value); }
         /// <summary>The game methods of SurfaceMaterialDef, for Hook.Install.</summary>
         public static new class Methods
         {
-            public static global::H3Lib.Il2CppMethod OnEnable => _m40;
+            public static global::H3Lib.Il2CppMethod OnEnable => _m52;
         }
     }
 
@@ -10424,13 +13216,13 @@ namespace H3Game.Footlong.Content
         {
             _m4.InvokeRaw(Ptr, null);
         }
-        public global::H3Lib.Unity.GameObject? Instantiate(global::H3Lib.Unity.Vector3 position, global::H3Lib.Unity.Quaternion rotation)
+        public global::H3Game.UnityEngine.GameObject? Instantiate(global::H3Lib.Unity.Vector3 position, global::H3Lib.Unity.Quaternion rotation)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&position);
             __a[1] = (nint)(&rotation);
             nint __r = _m6.InvokeRaw(Ptr, __a);
-            return global::H3Lib.Unity.GameObject.From(__r);
+            return global::H3Game.UnityEngine.GameObject.From(__r);
         }
         public nint effect { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint _effectLoadRequest { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }

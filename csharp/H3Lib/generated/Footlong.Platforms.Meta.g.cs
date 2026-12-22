@@ -129,29 +129,35 @@ namespace H3Game.Footlong.Platforms.Meta
         static global::H3Lib.Il2CppMethod __m24;
         static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("DoFallbackHandAnims")) : __m24;
         static global::H3Lib.Il2CppMethod __m26;
-        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("GetOVRHandTracking")) : __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("DoFallbackHandAnim", "Footlong.Input.XRHand", "Footlong.Platforms.Meta.MetaPlatform.FallbackHandState&", "Footlong.HandPose")) : __m26;
         static global::H3Lib.Il2CppMethod __m28;
-        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GetHandTracking", "Footlong.Input.XRHand")) : __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("GetOVRHandTracking")) : __m28;
         static global::H3Lib.Il2CppMethod __m30;
-        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("TryBeginAuthenticate", "BrainCloudWrapper", "BrainCloud.SuccessCallback", "BrainCloud.FailureCallback")) : __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ConvertHandPose", "OVRPlugin.HandState", "Footlong.HandPose")) : __m30;
         static global::H3Lib.Il2CppMethod __m32;
-        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("GetDisplayName")) : __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("GetHandTracking", "Footlong.Input.XRHand")) : __m32;
         static global::H3Lib.Il2CppMethod __m34;
-        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetPlatform")) : __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("GetControllerTracking", "Footlong.Input.XRHand")) : __m34;
         static global::H3Lib.Il2CppMethod __m36;
-        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("GetAvatarUrl")) : __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("TryBeginAuthenticate", "BrainCloudWrapper", "BrainCloud.SuccessCallback", "BrainCloud.FailureCallback")) : __m36;
         static global::H3Lib.Il2CppMethod __m38;
-        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("GetOwnedDlc")) : __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("GetDisplayName")) : __m38;
         static global::H3Lib.Il2CppMethod __m40;
-        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("PromptPurchaseDlc", "System.String")) : __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("GetPlatform")) : __m40;
         static global::H3Lib.Il2CppMethod __m42;
-        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("BeginInstallDlc", "System.String", "System.Action<System.Single>", "System.Action")) : __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("GetAvatarUrl")) : __m42;
         static global::H3Lib.Il2CppMethod __m44;
-        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("AssetFileDownloadUpdateCallback", "Oculus.Platform.Message<Oculus.Platform.Models.AssetFileDownloadUpdate>")) : __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("GetOwnedDlc")) : __m44;
         static global::H3Lib.Il2CppMethod __m46;
-        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("ShowOverlay", "Footlong.OverlayRenderer")) : __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("PromptPurchaseDlc", "System.String")) : __m46;
         static global::H3Lib.Il2CppMethod __m48;
-        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("HideOverlay", "Footlong.OverlayRenderer")) : __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("BeginInstallDlc", "System.String", "System.Action<System.Single>", "System.Action")) : __m48;
+        static global::H3Lib.Il2CppMethod __m50;
+        static global::H3Lib.Il2CppMethod _m50 => __m50.IsNull ? (__m50 = M.Class.Method("AssetFileDownloadUpdateCallback", "Oculus.Platform.Message<Oculus.Platform.Models.AssetFileDownloadUpdate>")) : __m50;
+        static global::H3Lib.Il2CppMethod __m52;
+        static global::H3Lib.Il2CppMethod _m52 => __m52.IsNull ? (__m52 = M.Class.Method("ShowOverlay", "Footlong.OverlayRenderer")) : __m52;
+        static global::H3Lib.Il2CppMethod __m54;
+        static global::H3Lib.Il2CppMethod _m54 => __m54.IsNull ? (__m54 = M.Class.Method("HideOverlay", "Footlong.OverlayRenderer")) : __m54;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_onlineServicesProvider")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -165,11 +171,25 @@ namespace H3Game.Footlong.Platforms.Meta
         static global::H3Lib.Il2CppField __f5;
         static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("a")) : __f5;
         static global::H3Lib.Il2CppField __f6;
-        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("leftHandPose")) : __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("handStateLeft")) : __f6;
         static global::H3Lib.Il2CppField __f7;
-        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("rightHandPose")) : __f7;
+        static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("handStateRight")) : __f7;
         static global::H3Lib.Il2CppField __f8;
-        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("_assetFileDownloadCallbacks")) : __f8;
+        static global::H3Lib.Il2CppField _f8 => __f8.IsNull ? (__f8 = M.Class.Field("leftHandPose")) : __f8;
+        static global::H3Lib.Il2CppField __f9;
+        static global::H3Lib.Il2CppField _f9 => __f9.IsNull ? (__f9 = M.Class.Field("rightHandPose")) : __f9;
+        static global::H3Lib.Il2CppField __f10;
+        static global::H3Lib.Il2CppField _f10 => __f10.IsNull ? (__f10 = M.Class.Field("fallbackHandStateLeft")) : __f10;
+        static global::H3Lib.Il2CppField __f11;
+        static global::H3Lib.Il2CppField _f11 => __f11.IsNull ? (__f11 = M.Class.Field("fallbackHandStateRight")) : __f11;
+        static global::H3Lib.Il2CppField __f12;
+        static global::H3Lib.Il2CppField _f12 => __f12.IsNull ? (__f12 = M.Class.Field("thumbMask")) : __f12;
+        static global::H3Lib.Il2CppField __f13;
+        static global::H3Lib.Il2CppField _f13 => __f13.IsNull ? (__f13 = M.Class.Field("indexMask")) : __f13;
+        static global::H3Lib.Il2CppField __f14;
+        static global::H3Lib.Il2CppField _f14 => __f14.IsNull ? (__f14 = M.Class.Field("gripMask")) : __f14;
+        static global::H3Lib.Il2CppField __f15;
+        static global::H3Lib.Il2CppField _f15 => __f15.IsNull ? (__f15 = M.Class.Field("_assetFileDownloadCallbacks")) : __f15;
         public bool IsDevice
         {
             get
@@ -202,10 +222,10 @@ namespace H3Game.Footlong.Platforms.Meta
                 return __r;
             }
         }
-        public nint InitializeAsync()
+        public global::H3Game.UnityEngine.Awaitable? InitializeAsync()
         {
             nint __r = _m8.ForObject(Ptr).InvokeRaw(Ptr, null);
-            return __r;
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
         public static void TryEnableOvrManager()
         {
@@ -243,16 +263,41 @@ namespace H3Game.Footlong.Platforms.Meta
         {
             _m24.InvokeRaw(Ptr, null);
         }
+        public void DoFallbackHandAnim(global::H3Game.Footlong.Input_XRHand hand, ref global::H3Game.Footlong.Platforms.Meta.MetaPlatform_FallbackHandState state, global::H3Game.Footlong.HandPose? pose)
+        {
+            fixed (global::H3Game.Footlong.Platforms.Meta.MetaPlatform_FallbackHandState* __p1 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&hand);
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)pose;
+                _m26.InvokeRaw(Ptr, __a);
+            }
+        }
         public void GetOVRHandTracking()
         {
-            _m26.InvokeRaw(Ptr, null);
+            _m28.InvokeRaw(Ptr, null);
+        }
+        public void ConvertHandPose(global::H3Game.OVRPlugin_HandState handState, global::H3Game.Footlong.HandPose? handPose)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&handState);
+            __a[1] = (nint)handPose;
+            _m30.InvokeRaw(Ptr, __a);
         }
         public global::H3Game.Footlong.HandPose? GetHandTracking(global::H3Game.Footlong.Input_XRHand hand)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&hand);
-            nint __r = _m28.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m32.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Game.Footlong.HandPose.From(__r);
+        }
+        public global::H3Game.UnityEngine.Pose GetControllerTracking(global::H3Game.Footlong.Input_XRHand hand)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&hand);
+            nint __r = _m34.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(global::H3Game.UnityEngine.Pose*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public bool TryBeginAuthenticate(nint wrapper, nint successCallback, nint failureCallback)
         {
@@ -260,62 +305,62 @@ namespace H3Game.Footlong.Platforms.Meta
             __a[0] = wrapper;
             __a[1] = successCallback;
             __a[2] = failureCallback;
-            nint __r = _m30.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m36.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public string GetDisplayName()
         {
-            nint __r = _m32.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m38.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public global::H3Game.Footlong.OnlinePlatform GetPlatform()
         {
-            nint __r = _m34.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m40.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r == 0 ? default : *(global::H3Game.Footlong.OnlinePlatform*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public string GetAvatarUrl()
         {
-            nint __r = _m36.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m42.ForObject(Ptr).InvokeRaw(Ptr, null);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public nint GetOwnedDlc()
         {
-            nint __r = _m38.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint __r = _m44.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r;
         }
         public nint PromptPurchaseDlc(string sku)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = sku == null ? 0 : global::H3Lib.Il2Cpp.String(sku);
-            nint __r = _m40.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            nint __r = _m46.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return __r;
         }
-        public nint BeginInstallDlc(string sku, nint progressCallback, nint completeCallback)
+        public global::H3Game.UnityEngine.Awaitable? BeginInstallDlc(string sku, nint progressCallback, nint completeCallback)
         {
             nint* __a = stackalloc nint[3];
             __a[0] = sku == null ? 0 : global::H3Lib.Il2Cpp.String(sku);
             __a[1] = progressCallback;
             __a[2] = completeCallback;
-            nint __r = _m42.ForObject(Ptr).InvokeRaw(Ptr, __a);
-            return __r;
+            nint __r = _m48.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            return global::H3Game.UnityEngine.Awaitable.From(__r);
         }
         public void AssetFileDownloadUpdateCallback(nint msg)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = msg;
-            _m44.InvokeRaw(Ptr, __a);
+            _m50.InvokeRaw(Ptr, __a);
         }
         public void ShowOverlay(global::H3Game.Footlong.OverlayRenderer? overlay)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)overlay;
-            _m46.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m52.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void HideOverlay(global::H3Game.Footlong.OverlayRenderer? overlay)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)overlay;
-            _m48.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m54.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public nint _onlineServicesProvider { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint _user { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
@@ -323,9 +368,16 @@ namespace H3Game.Footlong.Platforms.Meta
         public nint _ownedDlc { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         public global::H3Game.Footlong.HandPoseAsset? handPoseFist { get => global::H3Game.Footlong.HandPoseAsset.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public string a { get => global::H3Lib.Il2Cpp.ToManaged(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
-        public global::H3Game.Footlong.HandPose? leftHandPose { get => global::H3Game.Footlong.HandPose.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
-        public global::H3Game.Footlong.HandPose? rightHandPose { get => global::H3Game.Footlong.HandPose.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
-        public nint _assetFileDownloadCallbacks { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        public global::H3Game.OVRPlugin_HandState handStateLeft { get => _f6.Get<global::H3Game.OVRPlugin_HandState>(Ptr); set => _f6.Set(Ptr, value); }
+        public global::H3Game.OVRPlugin_HandState handStateRight { get => _f7.Get<global::H3Game.OVRPlugin_HandState>(Ptr); set => _f7.Set(Ptr, value); }
+        public global::H3Game.Footlong.HandPose? leftHandPose { get => global::H3Game.Footlong.HandPose.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
+        public global::H3Game.Footlong.HandPose? rightHandPose { get => global::H3Game.Footlong.HandPose.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
+        public global::H3Game.Footlong.Platforms.Meta.MetaPlatform_FallbackHandState fallbackHandStateLeft { get => _f10.Get<global::H3Game.Footlong.Platforms.Meta.MetaPlatform_FallbackHandState>(Ptr); set => _f10.Set(Ptr, value); }
+        public global::H3Game.Footlong.Platforms.Meta.MetaPlatform_FallbackHandState fallbackHandStateRight { get => _f11.Get<global::H3Game.Footlong.Platforms.Meta.MetaPlatform_FallbackHandState>(Ptr); set => _f11.Set(Ptr, value); }
+        public static global::H3Game.Footlong.HandPose_HandMask thumbMask { get => _f12.GetStatic<global::H3Game.Footlong.HandPose_HandMask>(); set => _f12.SetStatic(value); }
+        public static global::H3Game.Footlong.HandPose_HandMask indexMask { get => _f13.GetStatic<global::H3Game.Footlong.HandPose_HandMask>(); set => _f13.SetStatic(value); }
+        public static global::H3Game.Footlong.HandPose_HandMask gripMask { get => _f14.GetStatic<global::H3Game.Footlong.HandPose_HandMask>(); set => _f14.SetStatic(value); }
+        public nint _assetFileDownloadCallbacks { get => _f15.GetObject(Ptr); set => _f15.SetObject(Ptr, value); }
         /// <summary>The game methods of MetaPlatform, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -338,18 +390,21 @@ namespace H3Game.Footlong.Platforms.Meta
             public static global::H3Lib.Il2CppMethod ApplyPerformanceLevels => _m20;
             public static global::H3Lib.Il2CppMethod UpdateHandTracking => _m22;
             public static global::H3Lib.Il2CppMethod DoFallbackHandAnims => _m24;
-            public static global::H3Lib.Il2CppMethod GetOVRHandTracking => _m26;
-            public static global::H3Lib.Il2CppMethod GetHandTracking => _m28;
-            public static global::H3Lib.Il2CppMethod TryBeginAuthenticate => _m30;
-            public static global::H3Lib.Il2CppMethod GetDisplayName => _m32;
-            public static global::H3Lib.Il2CppMethod GetPlatform => _m34;
-            public static global::H3Lib.Il2CppMethod GetAvatarUrl => _m36;
-            public static global::H3Lib.Il2CppMethod GetOwnedDlc => _m38;
-            public static global::H3Lib.Il2CppMethod PromptPurchaseDlc => _m40;
-            public static global::H3Lib.Il2CppMethod BeginInstallDlc => _m42;
-            public static global::H3Lib.Il2CppMethod AssetFileDownloadUpdateCallback => _m44;
-            public static global::H3Lib.Il2CppMethod ShowOverlay => _m46;
-            public static global::H3Lib.Il2CppMethod HideOverlay => _m48;
+            public static global::H3Lib.Il2CppMethod DoFallbackHandAnim => _m26;
+            public static global::H3Lib.Il2CppMethod GetOVRHandTracking => _m28;
+            public static global::H3Lib.Il2CppMethod ConvertHandPose => _m30;
+            public static global::H3Lib.Il2CppMethod GetHandTracking => _m32;
+            public static global::H3Lib.Il2CppMethod GetControllerTracking => _m34;
+            public static global::H3Lib.Il2CppMethod TryBeginAuthenticate => _m36;
+            public static global::H3Lib.Il2CppMethod GetDisplayName => _m38;
+            public static global::H3Lib.Il2CppMethod GetPlatform => _m40;
+            public static global::H3Lib.Il2CppMethod GetAvatarUrl => _m42;
+            public static global::H3Lib.Il2CppMethod GetOwnedDlc => _m44;
+            public static global::H3Lib.Il2CppMethod PromptPurchaseDlc => _m46;
+            public static global::H3Lib.Il2CppMethod BeginInstallDlc => _m48;
+            public static global::H3Lib.Il2CppMethod AssetFileDownloadUpdateCallback => _m50;
+            public static global::H3Lib.Il2CppMethod ShowOverlay => _m52;
+            public static global::H3Lib.Il2CppMethod HideOverlay => _m54;
         }
     }
 
@@ -406,6 +461,19 @@ namespace H3Game.Footlong.Platforms.Meta
                 _m8.InvokeRaw(Ptr, __a);
             }
         }
+    }
+
+    // Footlong.Platforms.Meta.MetaPlatform/FallbackHandState (Footlong.Platforms.Meta.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 20)]
+    public unsafe partial struct MetaPlatform_FallbackHandState
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Platforms.Meta", "MetaPlatform").Nested("FallbackHandState"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float thumbTouchSmooth;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float indexTouchSmooth;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float indexCurlSmooth;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public float gripTouchSmooth;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public float gripCurlSmooth;
     }
 
     // Footlong.Platforms.Meta.Utils (Footlong.Platforms.Meta.dll)

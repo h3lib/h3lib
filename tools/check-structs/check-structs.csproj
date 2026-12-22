@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs on the PC: checks the generated structs' sizes. See Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS8603;CS8981</NoWarn>
+    <RunAnalyzers>false</RunAnalyzers>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\csharp\H3Lib\src\**\*.cs" LinkBase="H3Lib" />
+    <Compile Include="..\..\csharp\H3Lib\generated\*.g.cs" LinkBase="H3Lib\generated" />
+  </ItemGroup>
+</Project>

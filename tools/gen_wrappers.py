@@ -1,19 +1,23 @@
 """Generates H3Lib's typed C# wrappers from the h3dump.json the H3Dump mod writes.
 
 Usage: python tools/gen_wrappers.py metadata/h3dump.json csharp/H3Lib/generated [assembly prefix ...]
-       (default prefix: Footlong, which covers Footlong*.dll and FootlongAI.dll)
+       (default prefixes: Footlong (Footlong*.dll and FootlongAI.dll), UnityEngine (Unity's
+       engine modules) and Unity.InputSystem (the new input system))
 
 For each class of those assemblies (not generic, not compiler-generated) it writes a C# class in
 namespace H3Game.<game namespace>, nested classes flattened as Outer_Inner:
-  - a wrapper class deriving from its game parent's wrapper (H3Lib.Unity's hand-written ones for the
-    core Unity classes, H3Lib.Il2CppObject at the top);
+  - a wrapper class deriving from its game parent's wrapper (H3Lib.Unity's hand-written structs
+    for the Unity math types, H3Lib.Il2CppObject at the top);
   - properties for the game's properties and fields, methods for its methods. Calls go through
     il2cpp_runtime_invoke (game exceptions become Il2CppException) and virtual methods are resolved
     on the object first, so overrides run;
   - Methods.<name>: the Il2CppMethod of each method, for Hook.Install;
   - C# enums for the game's enums.
-Members whose types the wrappers can't express (by-ref, pointers, generic parameters, structs other
-than Unity's math types) are left out; the count per assembly is printed.
+  - C# structs for the game's structs, with the game's exact field offsets and size, and their own
+    properties and methods. Structs of other assemblies are written too when a member uses them.
+By-ref parameters (ref and out alike, il2cpp doesn't tell them apart) are C# ref parameters.
+Members whose types the wrappers can't express (pointers, generic structs, generic parameters,
+by-ref returns) are left out; the counts are printed.
 
 Types: primitives and enums as themselves, string as string, Vector3 & co as H3Lib.Unity structs,
 wrapped classes as their wrapper, any other object as nint.
@@ -40,15 +44,7 @@ PRIM_BY_NAME = {"System.Boolean": "bool", "System.Char": "char", "System.SByte":
                 "System.IntPtr": "nint", "System.UIntPtr": "nuint"}
 ENUM_BITS = {"sbyte": 8, "byte": 8, "short": 16, "ushort": 16, "int": 32, "uint": 32, "long": 64, "ulong": 64}
 
-# Game classes with hand-written wrappers in H3Lib.Unity: used as bases and types, not generated.
-HANDWRITTEN = {
-    "UnityEngine.Object": "global::H3Lib.Unity.UnityObject",
-    "UnityEngine.GameObject": "global::H3Lib.Unity.GameObject",
-    "UnityEngine.Component": "global::H3Lib.Unity.Component",
-    "UnityEngine.Behaviour": "global::H3Lib.Unity.Behaviour",
-    "UnityEngine.MonoBehaviour": "global::H3Lib.Unity.MonoBehaviour",
-    "UnityEngine.Transform": "global::H3Lib.Unity.Transform",
-}
+# Unity's math structs: hand-written in H3Lib.Unity, used as types and bases, not generated.
 STRUCTS = {
     "UnityEngine.Vector3": "global::H3Lib.Unity.Vector3",
     "UnityEngine.Vector2": "global::H3Lib.Unity.Vector2",
@@ -84,6 +80,12 @@ class Gen:
         self.wrap = {}       # game full name -> C# full type name (wrapper classes)
         self.enums = {}      # game full name -> C# full type name
         self.cs_name = {}    # game full name -> (C# namespace, C# simple name)
+        self.structs = {}    # game full name -> C# full type name (generated structs)
+        # by-ref types carry only il2cpp's dotted name ("Outer.Inner&"): find the class by it
+        self.by_dotted = {}
+        for k, c in self.classes.items():
+            if not c.get("generic"):
+                self.by_dotted.setdefault(k.replace("/", "."), k)
         self.plan()
 
     @staticmethod
@@ -102,8 +104,10 @@ class Gen:
     def wanted(self, c):
         if not any(c["asm"].startswith(p) for p in self.prefixes):
             return False
-        if c["kind"] not in ("class", "enum") or c.get("generic"):
-            return False
+        return c["kind"] in ("class", "enum", "struct") and self.nameable(c)
+
+    def nameable(self, c):
+        """Not generic, not compiler-generated, and neither is any class around it."""
         k = c
         while True:
             if "<" in k["name"] or "`" in k["name"] or k.get("generic"):
@@ -114,8 +118,35 @@ class Gen:
             if k is None:
                 return False
 
+    def struct_refs(self, c):
+        """Keys of the structs c's members use (only fields for structs of other assemblies)."""
+        types = [f["type"] for f in c["fields"] if not (f.get("static") and not self.wanted(c))]
+        if self.wanted(c):
+            for m in c["methods"]:
+                types.append(m["ret"])
+                types += [p["type"] for p in m["params"]]
+        for t in types:
+            k = self.class_key(t)
+            sc = self.classes.get(k) if k else None
+            if sc is not None and sc["kind"] == "struct" and k not in STRUCTS and self.nameable(sc):
+                yield k
+
+    def class_key(self, t):
+        if t.get("byref"):
+            return self.by_dotted.get(t.get("name", "").rstrip("&"))
+        return t.get("class")
+
     def plan(self):
-        wanted = [c for c in self.classes.values() if self.wanted(c)]
+        wanted = [c for c in self.classes.values() if self.wanted(c) and self.key(c) not in STRUCTS]
+        have = {self.key(c) for c in wanted}
+        todo = list(wanted)
+        while todo:   # structs from other assemblies, and the structs inside those
+            for k in self.struct_refs(todo.pop()):
+                if k not in have:
+                    have.add(k)
+                    wanted.append(self.classes[k])
+                    todo.append(self.classes[k])
+        self.planned = wanted
         namespaces = set()
         for c in wanted:
             ns = self.root(c)["ns"]
@@ -139,7 +170,7 @@ class Gen:
                 full = cns + "." + simple.lstrip("@")
             taken.add(full)
             self.cs_name[k] = (cns, simple)
-            target = self.enums if c["kind"] == "enum" else self.wrap
+            target = {"enum": self.enums, "struct": self.structs}.get(c["kind"], self.wrap)
             target[k] = "global::" + full
 
     # --- types -------------------------------------------------------------------------------
@@ -170,12 +201,12 @@ class Gen:
                 return p, "prim"
             if cls in STRUCTS:
                 return STRUCTS[cls], "struct"
+            if cls in self.structs:
+                return self.structs[cls], "struct"
             return None
         if k in (18, 28, 29, 20):
             if cls in self.wrap:
                 return self.wrap[cls] + "?", "wrap"
-            if cls in HANDWRITTEN:
-                return HANDWRITTEN[cls] + "?", "wrap"
             return "nint", "ptr"
         if k == 21:
             c = self.classes.get(cls) if cls else None
@@ -186,13 +217,30 @@ class Gen:
             return "nint", "ptr"
         return None
 
+    def map_param(self, t):
+        """(C# type, how, by-ref) or None."""
+        if not t.get("byref"):
+            m = self.map_type(t)
+            return m and (m[0], m[1], False)
+        inner = {"name": t["name"].rstrip("&"), "kind": t["kind"]}
+        if inner["kind"] in (17, 18):
+            inner["class"] = self.by_dotted.get(inner["name"])
+            if inner["class"] is None and inner["kind"] == 17:
+                return None
+        elif inner["kind"] == 21:
+            # Without the class, only generics known to be classes: a struct would need its size.
+            if not re.match(r"^System\.(Collections\.Generic\.(List|Dictionary|HashSet|Queue|Stack|IEnumerable|IList)|Action|Func)<", inner["name"]) \
+                    or not inner["name"].endswith(">"):
+                return None
+            return "nint", "ptr", True
+        m = self.map_type(inner)
+        return m and (m[0], m[1], True)
+
     def base_of(self, c):
         p = c.get("parent")
         while p:
             if p in self.wrap:
                 return self.wrap[p]
-            if p in HANDWRITTEN:
-                return HANDWRITTEN[p]
             pc = self.classes.get(p)
             if pc is None:
                 break
@@ -232,15 +280,32 @@ class Gen:
             out.append(f"    {n} = {v},")
         out.append("}\n")
 
-    def call_body(self, mref, m, params, ret, is_static, indent):
-        """C# statements calling the method through runtime_invoke. params: [(cs name, (type, how))]."""
-        lines = []
+    def call_body(self, mref, m, params, ret, self_expr, indent):
+        """C# statements calling the method through runtime_invoke. params: [(cs name, (type, how, by-ref))].
+        self_expr: "0" (static), "Ptr" (class), or "&this" (struct: il2cpp takes a pointer to the value)."""
+        pre, fixed, lines, post = [], [], [], []
         n = len(params)
         args = "null"
         if n:
             lines.append(f"nint* __a = stackalloc nint[{n}];")
-            for i, (pn, (pt, how)) in enumerate(params):
-                if how in ("prim", "enum", "struct"):
+            for i, (pn, (pt, how, byref)) in enumerate(params):
+                if byref:
+                    # By-ref arguments: a pointer to the value, or to a slot holding the object pointer.
+                    if how in ("prim", "enum", "struct"):
+                        fixed.append(f"fixed ({pt}* __p{i} = &{pn})")
+                        lines.append(f"__a[{i}] = (nint)__p{i};")
+                    elif how == "ptr":
+                        fixed.append(f"fixed (nint* __p{i} = &{pn})")
+                        lines.append(f"__a[{i}] = (nint)__p{i};")
+                    elif how == "wrap":
+                        lines.append(f"nint __v{i} = (nint){pn};")
+                        lines.append(f"__a[{i}] = (nint)(&__v{i});")
+                        post.append(f"{pn} = {pt.rstrip('?')}.From(__v{i});")
+                    else:
+                        lines.append(f"nint __v{i} = {pn} == null ? 0 : global::H3Lib.Il2Cpp.String({pn}), __o{i} = __v{i};")
+                        lines.append(f"__a[{i}] = (nint)(&__v{i});")
+                        post.append(f"if (__v{i} != __o{i}) {pn} = global::H3Lib.Il2Cpp.ToManaged(__v{i})!;")
+                elif how in ("prim", "enum", "struct"):
                     lines.append(f"__a[{i}] = (nint)(&{pn});")
                 elif how == "string":
                     lines.append(f"__a[{i}] = {pn} == null ? 0 : global::H3Lib.Il2Cpp.String({pn});")
@@ -249,14 +314,19 @@ class Gen:
                 else:
                     lines.append(f"__a[{i}] = {pn};")
             args = "__a"
-        self_expr = "0" if is_static else "Ptr"
-        target = mref if (is_static or not m.get("virtual")) else f"{mref}.ForObject(Ptr)"
+        if self_expr == "&this":
+            _, simple = self.cs_name[self.current]
+            fixed.append(f"fixed ({simple}* __s = &this)")
+            self_expr = "(nint)__s"
+        target = mref if (self_expr != "Ptr" or not m.get("virtual")) else f"{mref}.ForObject(Ptr)"
         call = f"{target}.InvokeRaw({self_expr}, {args})"
         rt, how = ret
         if how == "void":
             lines.append(call + ";")
+            lines += post
         else:
             lines.append(f"nint __r = {call};")
+            lines += post
             if how in ("prim", "enum", "struct"):
                 lines.append(f"return __r == 0 ? default : *({rt}*)global::H3Lib.Il2Cpp.Unbox(__r);")
             elif how == "string":
@@ -265,18 +335,26 @@ class Gen:
                 lines.append(f"return {rt.rstrip('?')}.From(__r);")
             else:
                 lines.append("return __r;")
+        if fixed:
+            lines = fixed + ["{"] + ["    " + l for l in lines] + ["}"]
         return [indent + l for l in lines]
 
     def emit_class(self, c, out):
-        k = self.key(c)
+        k = self.current = self.key(c)
+        is_struct = c["kind"] == "struct"
+        inst = "&this" if is_struct else "Ptr"
         _, simple = self.cs_name[k]
-        base = self.base_of(c)
-        is_new = "" if base == "global::H3Lib.Il2CppObject" else "new "
+        base = None if is_struct else self.base_of(c)
+        is_new = "" if is_struct or base == "global::H3Lib.Il2CppObject" else "new "
         abstract = ""
         out.append(f"// {k} ({c['asm']})")
-        out.append(f"public unsafe partial class {simple} : {base}\n{{")
-        out.append(f"    public {simple}(nint ptr) : base(ptr) {{ }}")
-        out.append(f"    public static {is_new}{simple}? From(nint p) => p == 0 ? null : new {simple}(p);")
+        if is_struct:
+            out.append(f"[global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = {c['size']})]")
+            out.append(f"public unsafe partial struct {simple}\n{{")
+        else:
+            out.append(f"public unsafe partial class {simple} : {base}\n{{")
+            out.append(f"    public {simple}(nint ptr) : base(ptr) {{ }}")
+            out.append(f"    public static {is_new}{simple}? From(nint p) => p == 0 ? null : new {simple}(p);")
         out.append(f"    static class M {{ public static readonly global::H3Lib.Il2CppClass Class = {self.lookup_expr(c)}; }}")
         out.append(f"    public static {is_new}global::H3Lib.Il2CppClass GameClass => M.Class;")
 
@@ -285,6 +363,35 @@ class Gen:
         lookups = []   # lines defining lazy statics
         members = []
         hooks = []
+
+        # A struct's own fields first, so they keep their names. Object fields are stored as the game's
+        # pointer and read through a property.
+        if is_struct:
+            for f in c["fields"]:
+                if f.get("literal") or f.get("static"):
+                    continue
+                t = self.map_type(f["type"])
+                off = f["offset"] - 16   # il2cpp counts the object header
+                auto = re.match(r"^<(\w+)>k__BackingField$", f["name"])
+                name = ident(auto.group(1) + "_field" if auto else f["name"])
+                if t is None or ("<" in f["name"] and not auto):
+                    self.skipped["struct field (its bytes are kept)"] += 1
+                    continue
+                if name.lstrip("@") in used:
+                    name = ident("f_" + name.lstrip("@"))
+                used.add(name.lstrip("@"))
+                at = f"    [global::System.Runtime.InteropServices.FieldOffset({off})] "
+                tt, how = t
+                if how in ("wrap", "string"):
+                    raw = "__" + name.lstrip("@")
+                    out.append(f"{at}public nint {raw};")
+                    if how == "wrap":
+                        g, st_ = f"{tt.rstrip('?')}.From({raw})", f"{raw} = (nint)value"
+                    else:
+                        tt, g, st_ = "string?", f"global::H3Lib.Il2Cpp.ToManaged({raw})", f"{raw} = value == null ? 0 : global::H3Lib.Il2Cpp.String(value)"
+                    out.append(f"    public {tt} {name} {{ get => {g}; set => {st_}; }}")
+                else:
+                    out.append(f"{at}public {tt} {name};")
 
         methods = [m for m in c["methods"]]
         by_name = defaultdict(list)
@@ -307,6 +414,8 @@ class Gen:
                 continue
             if (getter and getter.get("generic")) or (setter and setter.get("generic")):
                 continue
+            if is_struct and (getter or setter).get("virtual"):
+                continue
             t = self.map_type(getter["ret"]) if getter else self.map_type(setter["params"][0]["type"])
             if t is None or (setter and getter and self.map_type(setter["params"][0]["type"]) != t):
                 self.skipped["property"] += 1
@@ -322,13 +431,13 @@ class Gen:
                 consumed.add(id(getter))
                 ref = method_ref(getter)
                 members.append("        get\n        {")
-                members += self.call_body(ref, getter, [], t, is_static, "            ")
+                members += self.call_body(ref, getter, [], t, "0" if is_static else inst, "            ")
                 members.append("        }")
             if setter:
                 consumed.add(id(setter))
                 ref = method_ref(setter)
                 members.append("        set\n        {")
-                members += self.call_body(ref, setter, [("value", t)], ("void", "void"), is_static, "            ")
+                members += self.call_body(ref, setter, [("value", (*t, False))], ("void", "void"), "0" if is_static else inst, "            ")
                 members.append("        }")
             members.append("    }")
 
@@ -339,15 +448,17 @@ class Gen:
             if id(m) in consumed or m.get("generic") or m["name"].startswith(".") or "<" in m["name"] \
                     or m["name"].startswith("op_") or "." in m["name"]:
                 continue
+            if is_struct and m.get("virtual"):   # Equals, GetHashCode, ToString, interface methods
+                continue
             ret = self.map_type(m["ret"], allow_void=True)
-            ps = [self.map_type(p["type"]) for p in m["params"]]
+            ps = [self.map_param(p["type"]) for p in m["params"]]
             if ret is None or any(p is None for p in ps):
                 self.skipped["method"] += 1
                 continue
             name = ident(m["name"])
             if name.lstrip("@") in used and name.lstrip("@") not in method_names:
                 name += "_"
-            sig = (name, tuple(p[0].rstrip("?") for p in ps), m.get("static", False))
+            sig = (name, tuple((p[0].rstrip("?"), p[2]) for p in ps), m.get("static", False))
             if sig in sigs:
                 continue
             sigs.add(sig)
@@ -363,9 +474,9 @@ class Gen:
             ref = method_ref(m)
             is_static = m.get("static", False)
             st = "static " if is_static else ""
-            plist = ", ".join(f"{p[0]} {n}" for p, n in zip(ps, pnames))
+            plist = ", ".join(f"{'ref ' if p[2] else ''}{p[0]} {n}" for p, n in zip(ps, pnames))
             members.append(f"    public {st}{ret[0]} {name}({plist})\n    {{")
-            members += self.call_body(ref, m, list(zip(pnames, ps)), ret, is_static, "        ")
+            members += self.call_body(ref, m, list(zip(pnames, ps)), ret, "0" if is_static else inst, "        ")
             members.append("    }")
             hk = name.lstrip("@")
             cnt = sum(1 for h in hooks if h[0] == hk or h[0].startswith(hk + "_"))
@@ -374,7 +485,7 @@ class Gen:
         # fields
         fidx = 0
         for f in c["fields"]:
-            if f.get("literal") or "<" in f["name"]:
+            if f.get("literal") or "<" in f["name"] or (is_struct and not f.get("static")):
                 continue
             t = self.map_type(f["type"])
             if t is None:
@@ -464,7 +575,7 @@ def main():
         print(__doc__)
         sys.exit(1)
     dump = json.load(open(sys.argv[1], encoding="utf-8"))
-    prefixes = sys.argv[3:] or ["Footlong"]
+    prefixes = sys.argv[3:] or ["Footlong", "UnityEngine", "Unity.InputSystem", "Unity.TextMeshPro"]
     Gen(dump, prefixes).write(sys.argv[2])
 
 

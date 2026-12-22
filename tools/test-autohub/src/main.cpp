@@ -3,14 +3,16 @@
 //
 // Starting is two presses, as for a player: about 5 s after the menu starts updating it presses
 // the first saved (not "new game") slot button; the slot's tween then shows the StartupOptions
-// panel, and 3 s later it presses that panel's Continue, which loads the hub. It also logs the
+// panel, and 3 s later it presses that panel's Continue, which loads the hub. The hub vendo only
+// starts once the player is near it (spawn is too far), so a few seconds after the hub has loaded
+// it teleports the player in front of the vendo and checks that a VendOS is running. It also logs the
 // code offsets of the methods involved, for disassembly. Log tag "TestAutoHub".
 
 #include <dlfcn.h>
 
 #include "h3lib/h3lib.hpp"
 
-H3LIB_MOD("testautohub", "0.3.0", "TestAutoHub")
+H3LIB_MOD("testautohub", "0.4.1", "TestAutoHub")
 
 using namespace h3lib;
 using namespace h3lib::il2cpp;
@@ -36,6 +38,17 @@ int g_options_frames, g_tries;
 void (*orig_options_update)(void*, const MethodInfo*);
 Il2CppClass* c_options;
 const MethodInfo* m_continue;  // StartupOptions.Continue()
+
+// In front of the hub vendo (which is at -2.60, 3.00, 15.74), facing it; a spot players have stood on.
+constexpr Vector3 kVendoSpot{0.76f, 3.05f, 14.47f};
+constexpr Vector3 kVendoFacing{-1.0f, 0.0f, 0.0f};
+constexpr int kTeleportFrame = 360;  // ~5 s after the hub has loaded
+constexpr int kMaxTeleports = 5;
+Il2CppClass* c_vendos;
+const MethodInfo* m_teleport;  // Player.Teleport(Vector3 position, Vector3 forward, Boolean keepVelocity)
+void (*orig_player_update)(void*, const MethodInfo*);
+int g_hub_frames, g_teleports;
+bool g_arrived;
 
 void log_offset(const char* what, const MethodInfo* m) {
     if (!m) return;
@@ -105,6 +118,34 @@ void hook_options_update(void* self, const MethodInfo* m) {
     LOGI("IsLoadingNewScene=%d", g_continued);
 }
 
+// Third step: walk to the vendo. Ticks from Player.Update once Continue has started the hub load.
+// Every 5 s: if a VendOS is active, done; otherwise teleport (again).
+void hook_player_update(void* self, const MethodInfo* m) {
+    orig_player_update(self, m);
+    if (!g_continued || g_arrived) return;
+    if (g_hub_frames % 72 == 0 && call<bool>(m_is_loading, nullptr)) return;  // still loading
+    if (++g_hub_frames % kTeleportFrame) return;
+    Il2CppArray* found = call<Il2CppArray*>(m_find_objects, nullptr, type_of(c_vendos), false);
+    size_t n = found ? *reinterpret_cast<uintptr_t*>(reinterpret_cast<char*>(found) + 24) : 0;
+    if (n) {
+        // h3lib's GcHandle: freeing one crashed before h3lib 0.1.2 (handles are pointers in Unity 6).
+        Il2CppObject* obj = reinterpret_cast<Il2CppObject*>(str("held"));
+        GcHandle handle(obj);
+        bool held = handle.get() == obj;
+        handle.reset();
+        LOGI("GcHandle held %d, freed %d", held, !handle);
+        LOGI("%zu VendOS active after %d teleport(s)", n, g_teleports);
+        g_arrived = true;
+    } else if (g_teleports >= kMaxTeleports) {
+        LOGE("no VendOS active after %d teleports, giving up", g_teleports);
+        g_arrived = true;
+    } else {
+        ++g_teleports;
+        LOGI("no VendOS active; teleporting to the hub vendo (try %d)", g_teleports);
+        call<void>(m_teleport, self, kVendoSpot, kVendoFacing, false);
+    }
+}
+
 bool install() {
     if (!il2cpp::init()) return false;
     Il2CppClass* menu = find_class("Footlong", "MainMenuController");
@@ -112,16 +153,19 @@ bool install() {
     Il2CppClass* scenes = find_class("Footlong", "FLSceneManager");
     c_button = find_class("Footlong", "SaveSlotButtonNew");
     c_options = find_class("Footlong", "StartupOptions");
-    if (!c_options || !menu || !object || !scenes || !c_button) return false;
+    c_vendos = find_class("Footlong.VendOS", "VendOS");
+    Il2CppClass* player = find_class("Footlong", "Player");
+    if (!c_vendos || !player || !c_options || !menu || !object || !scenes || !c_button) return false;
     m_button_load = find_method(c_button, "LoadSlot", {});
     m_menu_load = find_method(menu, "LoadSlot", {"System.Int32"});
     m_menu_lambda = find_method(menu, "<LoadSlot>b__14_0", {});
     m_find_objects = find_method(object, "FindObjectsOfType", {"System.Type", "System.Boolean"});
     m_is_loading = find_method(scenes, "get_IsLoadingNewScene", {});
     m_continue = find_method(c_options, "Continue", {});
+    m_teleport = find_method(player, "Teleport", {"UnityEngine.Vector3", "UnityEngine.Vector3", "System.Boolean"});
     f_is_new_game = find_field<bool>(c_button, "_isNewGame");
     f_slot = find_field<int>(c_button, "_slot");
-    if (!m_continue || !m_button_load || !m_menu_load || !m_menu_lambda || !m_find_objects || !m_is_loading ||
+    if (!m_teleport || !m_continue || !m_button_load || !m_menu_load || !m_menu_lambda || !m_find_objects || !m_is_loading ||
         !f_is_new_game || !f_slot)
         return false;
 
@@ -137,6 +181,7 @@ bool install() {
     if (!hook(m_menu_lambda, hook_lambda, orig_lambda)) return false;
     if (!hook(m_menu_load, hook_menu_load, orig_menu_load)) return false;
     if (!hook(find_method(c_options, "Update", {}), hook_options_update, orig_options_update)) return false;
+    if (!hook(find_method(player, "Update", {}), hook_player_update, orig_player_update)) return false;
     return hook(find_method(menu, "Update", {}), hook_update, orig_update);
 }
 

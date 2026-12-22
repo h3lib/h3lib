@@ -13,7 +13,7 @@ namespace H3Dump;
 //
 // Format (one object per class):
 //   { "asm", "ns", "name", "declaring", "parent", "kind": class|struct|enum|interface,
-//     "abstract", "sealed", "generic", "enumBase",
+//     "abstract", "sealed", "generic", "enumBase", "size", "align" (structs, without object header),
 //     "fields": [{ "name", "type", "static", "literal", "value", "offset" }],
 //     "methods": [{ "name", "ret", "params": [{ "name", "type" }], "static", "virtual", "abstract",
 //                   "generic", "code" }],
@@ -203,6 +203,13 @@ public sealed unsafe class Dumper : Mod
             w.WriteEndObject();
         }
         w.WriteEndArray();
+        // After the fields: reading them makes il2cpp lay the struct out.
+        if (kind == "struct" && !Il2Cpp.Api.class_is_generic(k))
+        {
+            uint align = 0;
+            w.WriteNumber("size", Il2Cpp.Api.class_value_size(k, &align));
+            w.WriteNumber("align", align);
+        }
 
         w.WriteStartArray("methods");
         iter = 0;

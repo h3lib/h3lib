@@ -173,6 +173,11 @@ float set_text_page(void* vendos, Il2CppObject* app, const std::string& text) {
         H3LIB_LOGI("  disabled FivR's HighFiveCounter");
     }
 
+    // FivR.Update watches the player's hands and high-fives the page when it's slapped. Nothing else in
+    // an app needs Update; VendOS opens and closes it through plain method calls.
+    call(m_set_enabled, app, false);
+    H3LIB_LOGI("  disabled FivR's high-five detection");
+
     Il2CppObject* tmp = call<Il2CppObject*>(m_get_component_in_children, app, type_of(c_tmp_text), true);
     if (!tmp) {
         H3LIB_LOGE("FivR copy has no text to reuse");

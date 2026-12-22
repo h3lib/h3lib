@@ -37,9 +37,9 @@ Il2CppArray* (*array_new)(Il2CppClass*, uintptr_t);
 size_t (*field_get_offset)(FieldInfo*);
 void (*field_get_value)(Il2CppObject*, FieldInfo*, void*);
 void (*field_set_value)(Il2CppObject*, FieldInfo*, void*);
-uint32_t (*gchandle_new)(Il2CppObject*, bool);
-void (*gchandle_free)(uint32_t);
-Il2CppObject* (*gchandle_get_target)(uint32_t);
+void* (*gchandle_new)(Il2CppObject*, bool);
+void (*gchandle_free)(void*);
+Il2CppObject* (*gchandle_get_target)(void*);
 }  // namespace api
 
 namespace {

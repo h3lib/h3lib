@@ -56,6 +56,740 @@ namespace H3Game
 
 namespace H3Game.Footlong.Ballistics
 {
+    // Footlong.Ballistics.ApplySpawnPositionSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 128)]
+    public unsafe partial struct ApplySpawnPositionSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ApplySpawnPositionSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EntityQuery _query;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(96)] public global::H3Game.Unity.Entities.EntityQuery __query_1986483825_0;
+        [global::System.Runtime.InteropServices.FieldOffset(112)] public global::H3Game.Unity.Entities.EntityQuery __query_1986483825_1;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m6;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ApplySpawnPositionSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of ApplySpawnPositionSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m6;
+        }
+    }
+
+    // Footlong.Ballistics.ApplySpawnPositionSystem/IFE_1986483825_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct ApplySpawnPositionSystem_IFE_1986483825_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ApplySpawnPositionSystem").Nested("IFE_1986483825_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.ApplySpawnPositionSystem.IFE_1986483825_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of ApplySpawnPositionSystem_IFE_1986483825_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.ApplySpawnPositionSystem/IFE_1986483825_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 352)]
+    public unsafe partial struct ApplySpawnPositionSystem_IFE_1986483825_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ApplySpawnPositionSystem").Nested("IFE_1986483825_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(328)] public global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(344)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(348)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_Enumerator GetEnumerator()
+        {
+            fixed (ApplySpawnPositionSystem_IFE_1986483825_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ApplySpawnPositionSystem_IFE_1986483825_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ApplySpawnPositionSystem/IFE_1986483825_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct ApplySpawnPositionSystem_IFE_1986483825_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ApplySpawnPositionSystem").Nested("IFE_1986483825_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint item2_IntPtr;
+    }
+
+    // Footlong.Ballistics.ApplySpawnPositionSystem/IFE_1986483825_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 80)]
+    public unsafe partial struct ApplySpawnPositionSystem_IFE_1986483825_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ApplySpawnPositionSystem").Nested("IFE_1986483825_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (ApplySpawnPositionSystem_IFE_1986483825_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (ApplySpawnPositionSystem_IFE_1986483825_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ApplySpawnPositionSystem_IFE_1986483825_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.ApplySpawnPositionSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 80)]
+    public unsafe partial struct ApplySpawnPositionSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ApplySpawnPositionSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ApplySpawnPositionSystem_IFE_1986483825_0_TypeHandle __IFE_1986483825_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ApplySpawnPositionSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ApplySpawnPositionSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.BackwardRayJob (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 208)]
+    public unsafe partial struct BackwardRayJob
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BackwardRayJob"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public int _entityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(68)] public int LayerMask;
+        [global::System.Runtime.InteropServices.FieldOffset(112)] public bool HasSourceColliders;
+        [global::System.Runtime.InteropServices.FieldOffset(120)] public global::H3Game.Footlong.Ballistics.BackwardRayJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnChunkBegin", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnChunkEnd", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Execute", "Unity.Entities.Entity", "Unity.Transforms.LocalTransform&", "Footlong.Ballistics.ProjectileStepRemaining&")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Execute", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__ThrowCodeGenException")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Run")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("RunByRef")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("Run", "Unity.Entities.EntityQuery")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("RunByRef", "Unity.Entities.EntityQuery")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("Schedule", "Unity.Jobs.JobHandle")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("ScheduleByRef", "Unity.Jobs.JobHandle")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("Schedule")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ScheduleByRef")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ScheduleParallel", "Unity.Jobs.JobHandle")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ScheduleParallelByRef", "Unity.Jobs.JobHandle")) : __m36;
+        static global::H3Lib.Il2CppMethod __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m38;
+        static global::H3Lib.Il2CppMethod __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ScheduleParallel")) : __m42;
+        static global::H3Lib.Il2CppMethod __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("ScheduleParallelByRef")) : __m44;
+        static global::H3Lib.Il2CppMethod __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery")) : __m46;
+        static global::H3Lib.Il2CppMethod __m48;
+        static global::H3Lib.Il2CppMethod _m48 => __m48.IsNull ? (__m48 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery")) : __m48;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_castMarker")) : __f0;
+        public bool OnChunkBegin(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int unfilteredChunkIndex, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&unfilteredChunkIndex);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void OnChunkEnd(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int unfilteredChunkIndex, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask, bool chunkWasExecuted)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&unfilteredChunkIndex);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&chunkWasExecuted);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Execute(global::H3Game.Unity.Entities.Entity entity, ref global::H3Game.Unity.Transforms.LocalTransform transform, ref global::H3Game.Footlong.Ballistics.ProjectileStepRemaining stepRemaining)
+        {
+            fixed (global::H3Game.Unity.Transforms.LocalTransform* __p1 = &transform)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileStepRemaining* __p2 = &stepRemaining)
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entity);
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Execute(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int chunkIndexInQuery, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&chunkIndexInQuery);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                _m6.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ThrowCodeGenException()
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint __r = _m8.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Run()
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                _m10.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void RunByRef()
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                _m12.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Run(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void RunByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m16.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m18.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m20.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m22.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m24.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Schedule()
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                _m26.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleByRef()
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                _m28.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Schedule(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m30.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m32.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m34.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m36.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m38.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m40.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void ScheduleParallel()
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                _m42.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallelByRef()
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                _m44.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m46.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (BackwardRayJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m48.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _castMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        /// <summary>The game methods of BackwardRayJob, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod OnChunkBegin => _m0;
+            public static global::H3Lib.Il2CppMethod OnChunkEnd => _m2;
+            public static global::H3Lib.Il2CppMethod Execute => _m4;
+            public static global::H3Lib.Il2CppMethod Execute_1 => _m6;
+            public static global::H3Lib.Il2CppMethod __ThrowCodeGenException => _m8;
+            public static global::H3Lib.Il2CppMethod Run => _m10;
+            public static global::H3Lib.Il2CppMethod RunByRef => _m12;
+            public static global::H3Lib.Il2CppMethod Run_1 => _m14;
+            public static global::H3Lib.Il2CppMethod RunByRef_1 => _m16;
+            public static global::H3Lib.Il2CppMethod Schedule => _m18;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef => _m20;
+            public static global::H3Lib.Il2CppMethod Schedule_1 => _m22;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_1 => _m24;
+            public static global::H3Lib.Il2CppMethod Schedule_2 => _m26;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_2 => _m28;
+            public static global::H3Lib.Il2CppMethod Schedule_3 => _m30;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_3 => _m32;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m34;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef => _m36;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_1 => _m38;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_1 => _m40;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_2 => _m42;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_2 => _m44;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_3 => _m46;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_3 => _m48;
+        }
+    }
+
+    // Footlong.Ballistics.BackwardRayJob/InternalCompiler (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct BackwardRayJob_InternalCompiler
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BackwardRayJob").Nested("InternalCompiler"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CheckForErrors", "System.Int32")) : __m0;
+        public static void CheckForErrors(int scheduleType)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&scheduleType);
+            _m0.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of BackwardRayJob_InternalCompiler, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CheckForErrors => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.BackwardRayJob/InternalCompilerQueryAndHandleData (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 104)]
+    public unsafe partial struct BackwardRayJob_InternalCompilerQueryAndHandleData
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BackwardRayJob").Nested("InternalCompilerQueryAndHandleData"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.BackwardRayJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(88)] public global::H3Game.Unity.Entities.EntityQuery DefaultQuery;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Init", "Unity.Entities.SystemState&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run", "Footlong.Ballistics.BackwardRayJob&", "Unity.Entities.EntityQuery")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Schedule", "Footlong.Ballistics.BackwardRayJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ScheduleParallel", "Footlong.Ballistics.BackwardRayJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.Ballistics.BackwardRayJob&", "Unity.Entities.EntityQuery", "Unity.Entities.SystemState&")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.Ballistics.BackwardRayJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("AssignEntityManager", "Footlong.Ballistics.BackwardRayJob&", "Unity.Entities.EntityManager")) : __m14;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Init(ref global::H3Game.Unity.Entities.SystemState state, bool assignDefaultQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&assignDefaultQuery);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Run(ref global::H3Game.Footlong.Ballistics.BackwardRayJob job, global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.BackwardRayJob* __p0 = &job)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(ref global::H3Game.Footlong.Ballistics.BackwardRayJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.BackwardRayJob* __p0 = &job)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(ref global::H3Game.Footlong.Ballistics.BackwardRayJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.BackwardRayJob* __p0 = &job)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m8.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.Ballistics.BackwardRayJob job, global::H3Game.Unity.Entities.EntityQuery query, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.BackwardRayJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)__p2;
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.Ballistics.BackwardRayJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.BackwardRayJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void AssignEntityManager(ref global::H3Game.Footlong.Ballistics.BackwardRayJob job, global::H3Game.Unity.Entities.EntityManager entityManager)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.BackwardRayJob* __p0 = &job)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&entityManager);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of BackwardRayJob_InternalCompilerQueryAndHandleData, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod Init => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod Schedule => _m6;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m8;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray_1 => _m12;
+            public static global::H3Lib.Il2CppMethod AssignEntityManager => _m14;
+        }
+    }
+
+    // Footlong.Ballistics.BackwardRayJob/InternalCompilerQueryAndHandleData/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 88)]
+    public unsafe partial struct BackwardRayJob_InternalCompilerQueryAndHandleData_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BackwardRayJob").Nested("InternalCompilerQueryAndHandleData").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EntityTypeHandle __Unity_Entities_Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m2;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Update(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (BackwardRayJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of BackwardRayJob_InternalCompilerQueryAndHandleData_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+            public static global::H3Lib.Il2CppMethod Update => _m2;
+        }
+    }
+
     // Footlong.Ballistics.BakeEcsExt (Footlong.Ballistics.dll)
     public unsafe partial class BakeEcsExt : global::H3Lib.Il2CppObject
     {
@@ -63,6 +797,352 @@ namespace H3Game.Footlong.Ballistics
         public static BakeEcsExt? From(nint p) => p == 0 ? null : new BakeEcsExt(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BakeEcsExt"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Baked", "Footlong.Ballistics.IBakeEcs")) : __m0;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_ecsBakeMarker")) : __f0;
+        public static global::H3Game.Unity.Entities.Entity Baked(nint source)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = source;
+            nint __r = _m0.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Unity.Entities.Entity*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _ecsBakeMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        /// <summary>The game methods of BakeEcsExt, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Baked => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 192)]
+    public unsafe partial struct BallisticFreezeSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(128)] public global::H3Game.Unity.Entities.EntityQuery __query_132508393_0;
+        [global::System.Runtime.InteropServices.FieldOffset(144)] public global::H3Game.Unity.Entities.EntityQuery __query_132508393_1;
+        [global::System.Runtime.InteropServices.FieldOffset(160)] public global::H3Game.Unity.Entities.EntityQuery __query_132508393_2;
+        [global::System.Runtime.InteropServices.FieldOffset(176)] public global::H3Game.Unity.Entities.EntityQuery __query_132508393_3;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m8;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (BallisticFreezeSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m8.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of BallisticFreezeSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m6;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m8;
+        }
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem/IFE_132508393_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct BallisticFreezeSystem_IFE_132508393_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("IFE_132508393_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.BallisticFreezeSystem.IFE_132508393_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of BallisticFreezeSystem_IFE_132508393_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem/IFE_132508393_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 376)]
+    public unsafe partial struct BallisticFreezeSystem_IFE_132508393_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("IFE_132508393_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(328)] public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(368)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(372)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_Enumerator GetEnumerator()
+        {
+            fixed (BallisticFreezeSystem_IFE_132508393_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of BallisticFreezeSystem_IFE_132508393_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem/IFE_132508393_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 40)]
+    public unsafe partial struct BallisticFreezeSystem_IFE_132508393_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("IFE_132508393_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem/IFE_132508393_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 80)]
+    public unsafe partial struct BallisticFreezeSystem_IFE_132508393_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("IFE_132508393_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(72)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (BallisticFreezeSystem_IFE_132508393_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (BallisticFreezeSystem_IFE_132508393_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of BallisticFreezeSystem_IFE_132508393_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem/IFE_132508393_1 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct BallisticFreezeSystem_IFE_132508393_1
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("IFE_132508393_1"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.BallisticFreezeSystem.IFE_132508393_1.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of BallisticFreezeSystem_IFE_132508393_1, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem/IFE_132508393_1/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 320)]
+    public unsafe partial struct BallisticFreezeSystem_IFE_132508393_1_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("IFE_132508393_1").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(316)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_Enumerator GetEnumerator()
+        {
+            fixed (BallisticFreezeSystem_IFE_132508393_1_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of BallisticFreezeSystem_IFE_132508393_1_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem/IFE_132508393_1/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct BallisticFreezeSystem_IFE_132508393_1_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("IFE_132508393_1").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem/IFE_132508393_1/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct BallisticFreezeSystem_IFE_132508393_1_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("IFE_132508393_1").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (BallisticFreezeSystem_IFE_132508393_1_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (BallisticFreezeSystem_IFE_132508393_1_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of BallisticFreezeSystem_IFE_132508393_1_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.BallisticFreezeSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 128)]
+    public unsafe partial struct BallisticFreezeSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_0_TypeHandle __IFE_132508393_0_TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(80)] public global::H3Game.Footlong.Ballistics.BallisticFreezeSystem_IFE_132508393_1_TypeHandle __IFE_132508393_1_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (BallisticFreezeSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of BallisticFreezeSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
     }
 
     // Footlong.Ballistics.BallisticFreezeSystem/__codegen__OnUpdate_0000007C$BurstDirectCall (Footlong.Ballistics.dll)
@@ -73,14 +1153,25 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticFreezeSystem").Nested("__codegen__OnUpdate_0000007C$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -88,14 +1179,15 @@ namespace H3Game.Footlong.Ballistics
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of BallisticFreezeSystem___codegen__OnUpdate_0000007C_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -144,6 +1236,75 @@ namespace H3Game.Footlong.Ballistics
         }
     }
 
+    // Footlong.Ballistics.BallisticMaterial (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 92)]
+    public unsafe partial struct BallisticMaterial
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticMaterial"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Lib.Unity.Vector2 RicochetRestitutionMinMax;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float RicochetElasticity;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public float MinRicochetAngle;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public float SurfaceRoughness;
+        [global::System.Runtime.InteropServices.FieldOffset(20)] public float SurfaceTumble;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public float InternalRoughness;
+        [global::System.Runtime.InteropServices.FieldOffset(28)] public float InternalTumble;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public float Density;
+        [global::System.Runtime.InteropServices.FieldOffset(36)] public float PenetrationEnergyPerCm3;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public float ShatterThresholdMPa;
+        [global::System.Runtime.InteropServices.FieldOffset(44)] public float Hardness;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public float SpeedOfSound;
+        [global::System.Runtime.InteropServices.FieldOffset(52)] public float Thickness;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public bool HasShell;
+        [global::System.Runtime.InteropServices.FieldOffset(60)] public float ShellPenetrationEnergyPerCm3;
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public float ShellDensity;
+        [global::System.Runtime.InteropServices.FieldOffset(68)] public float ShellHardness;
+        [global::System.Runtime.InteropServices.FieldOffset(72)] public float ShellThickness;
+        [global::System.Runtime.InteropServices.FieldOffset(76)] public global::H3Game.Unity.Entities.Entity ShardPrefab;
+        [global::System.Runtime.InteropServices.FieldOffset(84)] public global::H3Game.Unity.Entities.Entity BulletHole;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_GlobalDefault")) : __m0;
+        public static global::H3Game.Footlong.Ballistics.BallisticMaterial GlobalDefault
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(0, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.BallisticMaterial*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+    }
+
+    // Footlong.Ballistics.BallisticVisual (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct BallisticVisual
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "BallisticVisual"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __Mesh;
+        public global::H3Game.UnityEngine.Mesh? Mesh { get => global::H3Game.UnityEngine.Mesh.From(__Mesh); set => __Mesh = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __Material;
+        public global::H3Game.UnityEngine.Material? Material { get => global::H3Game.UnityEngine.Material.From(__Material); set => __Material = (nint)value; }
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public nint __GoFollow;
+        public global::H3Game.UnityEngine.GameObject? GoFollow { get => global::H3Game.UnityEngine.GameObject.From(__GoFollow); set => __GoFollow = (nint)value; }
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Bake", "Unity.Entities.EntityManager", "Unity.Entities.Entity")) : __m0;
+        public void Bake(global::H3Game.Unity.Entities.EntityManager em, global::H3Game.Unity.Entities.Entity entity)
+        {
+            fixed (BallisticVisual* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&em);
+                __a[1] = (nint)(&entity);
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of BallisticVisual, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Bake => _m0;
+        }
+    }
+
     // Footlong.Ballistics.Ballistics (Footlong.Ballistics.dll)
     public unsafe partial class Ballistics : global::H3Lib.Il2CppObject
     {
@@ -152,37 +1313,120 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "Ballistics"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnCreate")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_EM")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnDestroy")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnCreate")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnUpdate")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnDestroy")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("CheckValid", "Unity.Entities.Entity")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Spawn", "Unity.Entities.Entity", "UnityEngine.Vector3")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("OnUpdate")) : __m10;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Instance")) : __f0;
-        public void OnCreate()
+        public static global::H3Game.Unity.Entities.EntityManager EM
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            get
+            {
+                nint __r = _m0.InvokeRaw(0, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityManager*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
         }
-        public void OnDestroy()
+        public void OnCreate()
         {
             _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public void OnUpdate()
+        public void OnDestroy()
         {
             _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
+        }
+        public static void CheckValid(global::H3Game.Unity.Entities.Entity prefab)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&prefab);
+            _m6.InvokeRaw(0, __a);
+        }
+        public global::H3Game.Footlong.Ballistics.Ballistics_ProjectileBuild Spawn(global::H3Game.Unity.Entities.Entity prefab, global::H3Lib.Unity.Vector3 velocity)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&prefab);
+            __a[1] = (nint)(&velocity);
+            nint __r = _m8.InvokeRaw(Ptr, __a);
+            return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.Ballistics_ProjectileBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public void OnUpdate()
+        {
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public static global::H3Game.Footlong.Ballistics.Ballistics? Instance { get => global::H3Game.Footlong.Ballistics.Ballistics.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of Ballistics, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod OnCreate => _m0;
-            public static global::H3Lib.Il2CppMethod OnDestroy => _m2;
-            public static global::H3Lib.Il2CppMethod OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod OnDestroy => _m4;
+            public static global::H3Lib.Il2CppMethod CheckValid => _m6;
+            public static global::H3Lib.Il2CppMethod Spawn => _m8;
+            public static global::H3Lib.Il2CppMethod OnUpdate => _m10;
+        }
+    }
+
+    // Footlong.Ballistics.Ballistics/ProjectileBuild (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct Ballistics_ProjectileBuild
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "Ballistics").Nested("ProjectileBuild"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Entity Entity;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Entities.EntityManager Em;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("WithPosition", "UnityEngine.Transform")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("WithPosition", "UnityEngine.Vector3")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("WithSource", "Footlong.Content.DamageSource")) : __m4;
+        public global::H3Game.Footlong.Ballistics.Ballistics_ProjectileBuild WithPosition(global::H3Game.UnityEngine.Transform? transform)
+        {
+            fixed (Ballistics_ProjectileBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)transform;
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.Ballistics_ProjectileBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.Ballistics_ProjectileBuild WithPosition(global::H3Lib.Unity.Vector3 position)
+        {
+            fixed (Ballistics_ProjectileBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&position);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.Ballistics_ProjectileBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.Ballistics_ProjectileBuild WithSource(global::H3Game.Footlong.Content.DamageSource damageSource)
+        {
+            fixed (Ballistics_ProjectileBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&damageSource);
+                nint __r = _m4.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.Ballistics_ProjectileBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of Ballistics_ProjectileBuild, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod WithPosition => _m0;
+            public static global::H3Lib.Il2CppMethod WithPosition_1 => _m2;
+            public static global::H3Lib.Il2CppMethod WithSource => _m4;
         }
     }
 
     // Footlong.Ballistics.BallisticsEventManager (Footlong.Ballistics.dll)
-    public unsafe partial class BallisticsEventManager : global::H3Lib.Unity.MonoBehaviour
+    public unsafe partial class BallisticsEventManager : global::H3Game.UnityEngine.MonoBehaviour
     {
         public BallisticsEventManager(nint ptr) : base(ptr) { }
         public static new BallisticsEventManager? From(nint p) => p == 0 ? null : new BallisticsEventManager(p);
@@ -193,7 +1437,9 @@ namespace H3Game.Footlong.Ballistics
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnDestroy")) : __m2;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Instance")) : __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("LayerMask")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("Instance")) : __f1;
         public void Awake()
         {
             _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
@@ -202,7 +1448,8 @@ namespace H3Game.Footlong.Ballistics
         {
             _m2.InvokeRaw(Ptr, null);
         }
-        public static global::H3Game.Footlong.Ballistics.BallisticsEventManager? Instance { get => global::H3Game.Footlong.Ballistics.BallisticsEventManager.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
+        public global::H3Game.UnityEngine.LayerMask LayerMask { get => _f0.Get<global::H3Game.UnityEngine.LayerMask>(Ptr); set => _f0.Set(Ptr, value); }
+        public static global::H3Game.Footlong.Ballistics.BallisticsEventManager? Instance { get => global::H3Game.Footlong.Ballistics.BallisticsEventManager.From(_f1.GetStaticObject()); set => _f1.SetStaticObject((nint)value); }
         /// <summary>The game methods of BallisticsEventManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -212,7 +1459,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.BulletTrailSettings (Footlong.Ballistics.dll)
-    public unsafe partial class BulletTrailSettings : global::H3Lib.Unity.MonoBehaviour
+    public unsafe partial class BulletTrailSettings : global::H3Game.UnityEngine.MonoBehaviour
     {
         public BulletTrailSettings(nint ptr) : base(ptr) { }
         public static new BulletTrailSettings? From(nint p) => p == 0 ? null : new BulletTrailSettings(p);
@@ -241,10 +1488,10 @@ namespace H3Game.Footlong.Ballistics
             _m0.InvokeRaw(Ptr, null);
         }
         public bool EnableTrails { get => _f0.Get<bool>(Ptr); set => _f0.Set(Ptr, value); }
-        public nint TrailMaterialFront { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint TrailMaterialBack { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public nint EventMaterial { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
-        public nint QuadMesh { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.Material? TrailMaterialFront { get => global::H3Game.UnityEngine.Material.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.Material? TrailMaterialBack { get => global::H3Game.UnityEngine.Material.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.Material? EventMaterial { get => global::H3Game.UnityEngine.Material.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.Mesh? QuadMesh { get => global::H3Game.UnityEngine.Mesh.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public float EventMarkerSize { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
         public float SegmentLifetime { get => _f6.Get<float>(Ptr); set => _f6.Set(Ptr, value); }
         public static global::H3Game.Footlong.Ballistics.BulletTrailSettings? Instance { get => global::H3Game.Footlong.Ballistics.BulletTrailSettings.From(_f7.GetStaticObject()); set => _f7.SetStaticObject((nint)value); }
@@ -252,6 +1499,99 @@ namespace H3Game.Footlong.Ballistics
         public static new class Methods
         {
             public static global::H3Lib.Il2CppMethod Awake => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ClearSourceCollidersSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 40)]
+    public unsafe partial struct ClearSourceCollidersSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ClearSourceCollidersSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EntityQuery _query;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public global::H3Game.Footlong.Ballistics.ClearSourceCollidersSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public global::H3Game.Unity.Entities.EntityQuery __query_1986483854_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m8;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ClearSourceCollidersSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m8.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of ClearSourceCollidersSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m6;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m8;
+        }
+    }
+
+    // Footlong.Ballistics.ClearSourceCollidersSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct ClearSourceCollidersSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ClearSourceCollidersSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ClearSourceCollidersSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ClearSourceCollidersSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
         }
     }
 
@@ -263,14 +1603,25 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ClearSourceCollidersSystem").Nested("__codegen__OnUpdate_000000F2$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -278,14 +1629,15 @@ namespace H3Game.Footlong.Ballistics
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -342,7 +1694,116 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "Dynamics"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("VelocityAfterPenetration", "System.Single", "System.Single", "System.Single", "System.Single")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("KineticEnergy", "Unity.Mathematics.float3", "System.Single")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("HemisphereRandom", "Unity.Mathematics.float3", "System.Single", "Unity.Mathematics.Random&")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("RandomReflect", "Unity.Mathematics.float3", "Unity.Mathematics.float3", "System.Single", "Unity.Mathematics.Random&")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("MakeQueryParams", "System.Int32")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("GetImpactProperties", "Footlong.Ballistics.Dynamics.ProjectileImpactProperties&", "Footlong.Ballistics.ProjectileShape&", "Footlong.Ballistics.BallisticMaterial&")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("GetImpactPropertiesShell", "Footlong.Ballistics.Dynamics.ProjectileImpactProperties&", "Footlong.Ballistics.ProjectileShape&", "Footlong.Ballistics.BallisticMaterial&")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ExpandProjectile", "Footlong.Ballistics.Dynamics.ProjectileImpactProperties&", "Footlong.Ballistics.ProjectileShape&", "Footlong.Ballistics.BallisticMaterial&", "System.Boolean", "System.Single")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ErodeProjectile", "Footlong.Ballistics.Dynamics.ProjectileImpactProperties&", "Footlong.Ballistics.ProjectileShape&")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("VelocityAfterPenetration", "System.Single", "System.Single", "System.Single", "System.Single")) : __m16;
+        public static float KineticEnergy(global::H3Game.Unity.Mathematics.float3 velocity, float mass)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&velocity);
+            __a[1] = (nint)(&mass);
+            nint __r = _m0.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.Unity.Mathematics.float3 HemisphereRandom(global::H3Game.Unity.Mathematics.float3 direction, float spread, ref global::H3Game.Unity.Mathematics.Random rand)
+        {
+            fixed (global::H3Game.Unity.Mathematics.Random* __p2 = &rand)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&direction);
+                __a[1] = (nint)(&spread);
+                __a[2] = (nint)__p2;
+                nint __r = _m2.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.float3*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static global::H3Game.Unity.Mathematics.float3 RandomReflect(global::H3Game.Unity.Mathematics.float3 velocity, global::H3Game.Unity.Mathematics.float3 normal, float roughness, ref global::H3Game.Unity.Mathematics.Random rand)
+        {
+            fixed (global::H3Game.Unity.Mathematics.Random* __p3 = &rand)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)(&velocity);
+                __a[1] = (nint)(&normal);
+                __a[2] = (nint)(&roughness);
+                __a[3] = (nint)__p3;
+                nint __r = _m4.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.float3*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static global::H3Game.UnityEngine.QueryParameters MakeQueryParams(int layermask)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&layermask);
+            nint __r = _m6.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.UnityEngine.QueryParameters*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static void GetImpactProperties(ref global::H3Game.Footlong.Ballistics.Dynamics_ProjectileImpactProperties impact, ref global::H3Game.Footlong.Ballistics.ProjectileShape projectileShape, ref global::H3Game.Footlong.Ballistics.BallisticMaterial bmat)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.Dynamics_ProjectileImpactProperties* __p0 = &impact)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileShape* __p1 = &projectileShape)
+            fixed (global::H3Game.Footlong.Ballistics.BallisticMaterial* __p2 = &bmat)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m8.InvokeRaw(0, __a);
+            }
+        }
+        public static void GetImpactPropertiesShell(ref global::H3Game.Footlong.Ballistics.Dynamics_ProjectileImpactProperties impact, ref global::H3Game.Footlong.Ballistics.ProjectileShape projectileShape, ref global::H3Game.Footlong.Ballistics.BallisticMaterial bmat)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.Dynamics_ProjectileImpactProperties* __p0 = &impact)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileShape* __p1 = &projectileShape)
+            fixed (global::H3Game.Footlong.Ballistics.BallisticMaterial* __p2 = &bmat)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m10.InvokeRaw(0, __a);
+            }
+        }
+        public static bool ExpandProjectile(ref global::H3Game.Footlong.Ballistics.Dynamics_ProjectileImpactProperties impact, ref global::H3Game.Footlong.Ballistics.ProjectileShape projectileShape, ref global::H3Game.Footlong.Ballistics.BallisticMaterial bmat, bool useShell, float velocity)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.Dynamics_ProjectileImpactProperties* __p0 = &impact)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileShape* __p1 = &projectileShape)
+            fixed (global::H3Game.Footlong.Ballistics.BallisticMaterial* __p2 = &bmat)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                __a[3] = (nint)(&useShell);
+                __a[4] = (nint)(&velocity);
+                nint __r = _m12.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void ErodeProjectile(ref global::H3Game.Footlong.Ballistics.Dynamics_ProjectileImpactProperties impact, ref global::H3Game.Footlong.Ballistics.ProjectileShape projectileShape)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.Dynamics_ProjectileImpactProperties* __p0 = &impact)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileShape* __p1 = &projectileShape)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                _m14.InvokeRaw(0, __a);
+            }
+        }
         public static float VelocityAfterPenetration(float velocity, float projectileMassKg, float targetMassKg, float penetrationEnergyJ)
         {
             nint* __a = stackalloc nint[4];
@@ -350,14 +1811,36 @@ namespace H3Game.Footlong.Ballistics
             __a[1] = (nint)(&projectileMassKg);
             __a[2] = (nint)(&targetMassKg);
             __a[3] = (nint)(&penetrationEnergyJ);
-            nint __r = _m0.InvokeRaw(0, __a);
+            nint __r = _m16.InvokeRaw(0, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         /// <summary>The game methods of Dynamics, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod VelocityAfterPenetration => _m0;
+            public static global::H3Lib.Il2CppMethod KineticEnergy => _m0;
+            public static global::H3Lib.Il2CppMethod HemisphereRandom => _m2;
+            public static global::H3Lib.Il2CppMethod RandomReflect => _m4;
+            public static global::H3Lib.Il2CppMethod MakeQueryParams => _m6;
+            public static global::H3Lib.Il2CppMethod GetImpactProperties => _m8;
+            public static global::H3Lib.Il2CppMethod GetImpactPropertiesShell => _m10;
+            public static global::H3Lib.Il2CppMethod ExpandProjectile => _m12;
+            public static global::H3Lib.Il2CppMethod ErodeProjectile => _m14;
+            public static global::H3Lib.Il2CppMethod VelocityAfterPenetration => _m16;
         }
+    }
+
+    // Footlong.Ballistics.Dynamics/ProjectileImpactProperties (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct Dynamics_ProjectileImpactProperties
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "Dynamics").Nested("ProjectileImpactProperties"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float projectileMassKg;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float areaMm2;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float targetVolumeMm3;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public float targetMassKg;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public float penetrationThresholdJ;
+        [global::System.Runtime.InteropServices.FieldOffset(20)] public float combinedHardness;
     }
 
     // Footlong.Ballistics.EcsBakePrewarm (Footlong.Ballistics.dll)
@@ -414,6 +1897,775 @@ namespace H3Game.Footlong.Ballistics
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
     }
 
+    // Footlong.Ballistics.GameObjectFollowSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 104)]
+    public unsafe partial struct GameObjectFollowSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GameObjectFollowSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(88)] public global::H3Game.Unity.Entities.EntityQuery __query_1189134249_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (GameObjectFollowSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of GameObjectFollowSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+        }
+    }
+
+    // Footlong.Ballistics.GameObjectFollowSystem/IFE_1189134249_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct GameObjectFollowSystem_IFE_1189134249_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GameObjectFollowSystem").Nested("IFE_1189134249_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.GameObjectFollowSystem.IFE_1189134249_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of GameObjectFollowSystem_IFE_1189134249_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.GameObjectFollowSystem/IFE_1189134249_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 384)]
+    public unsafe partial struct GameObjectFollowSystem_IFE_1189134249_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GameObjectFollowSystem").Nested("IFE_1189134249_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(336)] public global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(376)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(380)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_Enumerator GetEnumerator()
+        {
+            fixed (GameObjectFollowSystem_IFE_1189134249_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of GameObjectFollowSystem_IFE_1189134249_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.GameObjectFollowSystem/IFE_1189134249_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 40)]
+    public unsafe partial struct GameObjectFollowSystem_IFE_1189134249_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GameObjectFollowSystem").Nested("IFE_1189134249_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint item2_IntPtr;
+    }
+
+    // Footlong.Ballistics.GameObjectFollowSystem/IFE_1189134249_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 88)]
+    public unsafe partial struct GameObjectFollowSystem_IFE_1189134249_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GameObjectFollowSystem").Nested("IFE_1189134249_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EntityManager _entityManager;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (GameObjectFollowSystem_IFE_1189134249_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (GameObjectFollowSystem_IFE_1189134249_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of GameObjectFollowSystem_IFE_1189134249_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.GameObjectFollowSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 88)]
+    public unsafe partial struct GameObjectFollowSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GameObjectFollowSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.GameObjectFollowSystem_IFE_1189134249_0_TypeHandle __IFE_1189134249_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (GameObjectFollowSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of GameObjectFollowSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.GatherAllNewEvents (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 104)]
+    public unsafe partial struct GatherAllNewEvents
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GatherAllNewEvents"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.GatherAllNewEvents_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(72)] public global::H3Game.Unity.Entities.EntityQuery __query_703050514_0;
+        [global::System.Runtime.InteropServices.FieldOffset(88)] public global::H3Game.Unity.Entities.EntityQuery __query_703050514_1;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnDestroy", "System.IntPtr", "System.IntPtr")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m8;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_copyMarker")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_dispatchMarker")) : __f1;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (GatherAllNewEvents* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnDestroy(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m8.InvokeRaw(0, __a);
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _copyMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _dispatchMarker { get => _f1.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f1.SetStatic(value); }
+        /// <summary>The game methods of GatherAllNewEvents, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnDestroy => _m6;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m8;
+        }
+    }
+
+    // Footlong.Ballistics.GatherAllNewEvents/IFE_703050514_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct GatherAllNewEvents_IFE_703050514_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GatherAllNewEvents").Nested("IFE_703050514_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.GatherAllNewEvents.IFE_703050514_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of GatherAllNewEvents_IFE_703050514_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.GatherAllNewEvents/IFE_703050514_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 360)]
+    public unsafe partial struct GatherAllNewEvents_IFE_703050514_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GatherAllNewEvents").Nested("IFE_703050514_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(320)] public global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(352)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(356)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_Enumerator GetEnumerator()
+        {
+            fixed (GatherAllNewEvents_IFE_703050514_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of GatherAllNewEvents_IFE_703050514_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.GatherAllNewEvents/IFE_703050514_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 32)]
+    public unsafe partial struct GatherAllNewEvents_IFE_703050514_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GatherAllNewEvents").Nested("IFE_703050514_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+    }
+
+    // Footlong.Ballistics.GatherAllNewEvents/IFE_703050514_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 72)]
+    public unsafe partial struct GatherAllNewEvents_IFE_703050514_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GatherAllNewEvents").Nested("IFE_703050514_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (GatherAllNewEvents_IFE_703050514_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (GatherAllNewEvents_IFE_703050514_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of GatherAllNewEvents_IFE_703050514_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.GatherAllNewEvents/Singleton (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct GatherAllNewEvents_Singleton
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GatherAllNewEvents").Nested("Singleton"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Reset")) : __m0;
+        public void Reset()
+        {
+            fixed (GatherAllNewEvents_Singleton* __s = &this)
+            {
+                _m0.InvokeRaw((nint)__s, null);
+            }
+        }
+        /// <summary>The game methods of GatherAllNewEvents_Singleton, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Reset => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.GatherAllNewEvents/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 72)]
+    public unsafe partial struct GatherAllNewEvents_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "GatherAllNewEvents").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.GatherAllNewEvents_IFE_703050514_0_TypeHandle __IFE_703050514_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (GatherAllNewEvents_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of GatherAllNewEvents_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.HitTarget (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct HitTarget
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "HitTarget"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int Target;
+    }
+
+    // Footlong.Ballistics.InfoTrail (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct InfoTrail
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrail"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.UnityEngine.Bounds Bounds;
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 272)]
+    public unsafe partial struct InfoTrailExtractionSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(224)] public global::H3Game.Unity.Entities.EntityQuery __query_1390960487_0;
+        [global::System.Runtime.InteropServices.FieldOffset(240)] public global::H3Game.Unity.Entities.EntityQuery __query_1390960487_1;
+        [global::System.Runtime.InteropServices.FieldOffset(256)] public global::H3Game.Unity.Entities.EntityQuery __query_1390960487_2;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m8;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (InfoTrailExtractionSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m8.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of InfoTrailExtractionSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m6;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m8;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem/IFE_1390960487_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct InfoTrailExtractionSystem_IFE_1390960487_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("IFE_1390960487_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.InfoTrailExtractionSystem.IFE_1390960487_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of InfoTrailExtractionSystem_IFE_1390960487_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem/IFE_1390960487_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 320)]
+    public unsafe partial struct InfoTrailExtractionSystem_IFE_1390960487_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("IFE_1390960487_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(316)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_Enumerator GetEnumerator()
+        {
+            fixed (InfoTrailExtractionSystem_IFE_1390960487_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of InfoTrailExtractionSystem_IFE_1390960487_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem/IFE_1390960487_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct InfoTrailExtractionSystem_IFE_1390960487_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("IFE_1390960487_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem/IFE_1390960487_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct InfoTrailExtractionSystem_IFE_1390960487_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("IFE_1390960487_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (InfoTrailExtractionSystem_IFE_1390960487_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (InfoTrailExtractionSystem_IFE_1390960487_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of InfoTrailExtractionSystem_IFE_1390960487_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem/IFE_1390960487_1 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct InfoTrailExtractionSystem_IFE_1390960487_1
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("IFE_1390960487_1"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.InfoTrailExtractionSystem.IFE_1390960487_1.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of InfoTrailExtractionSystem_IFE_1390960487_1, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem/IFE_1390960487_1/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 520)]
+    public unsafe partial struct InfoTrailExtractionSystem_IFE_1390960487_1_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("IFE_1390960487_1").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(424)] public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(512)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(516)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_Enumerator GetEnumerator()
+        {
+            fixed (InfoTrailExtractionSystem_IFE_1390960487_1_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of InfoTrailExtractionSystem_IFE_1390960487_1_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem/IFE_1390960487_1/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 88)]
+    public unsafe partial struct InfoTrailExtractionSystem_IFE_1390960487_1_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("IFE_1390960487_1").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public nint item4_IntPtr;
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem/IFE_1390960487_1/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 176)]
+    public unsafe partial struct InfoTrailExtractionSystem_IFE_1390960487_1_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("IFE_1390960487_1").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (InfoTrailExtractionSystem_IFE_1390960487_1_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (InfoTrailExtractionSystem_IFE_1390960487_1_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of InfoTrailExtractionSystem_IFE_1390960487_1_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailExtractionSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 224)]
+    public unsafe partial struct InfoTrailExtractionSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_0_TypeHandle __IFE_1390960487_0_TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public global::H3Game.Footlong.Ballistics.InfoTrailExtractionSystem_IFE_1390960487_1_TypeHandle __IFE_1390960487_1_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (InfoTrailExtractionSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of InfoTrailExtractionSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
     // Footlong.Ballistics.InfoTrailExtractionSystem/__codegen__OnUpdate_000001FE$BurstDirectCall (Footlong.Ballistics.dll)
     public unsafe partial class InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_BurstDirectCall : global::H3Lib.Il2CppObject
     {
@@ -422,14 +2674,25 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailExtractionSystem").Nested("__codegen__OnUpdate_000001FE$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -437,14 +2700,15 @@ namespace H3Game.Footlong.Ballistics
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -505,13 +2769,21 @@ namespace H3Game.Footlong.Ballistics
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnDestroy")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnUpdate")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnBeginCameraRendering", "UnityEngine.Rendering.ScriptableRenderContext", "UnityEngine.Camera")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("OnCreateForCompiler")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("OnUpdate")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("OnCreateForCompiler")) : __m10;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_renderers")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_activeTrails")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("__TypeHandle")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("__query_1390960735_0")) : __f3;
         public void OnCreate()
         {
             _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
@@ -520,23 +2792,444 @@ namespace H3Game.Footlong.Ballistics
         {
             _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public void OnUpdate()
+        public void OnBeginCameraRendering(global::H3Game.UnityEngine.Rendering.ScriptableRenderContext ctx, global::H3Game.UnityEngine.Camera? camera)
         {
-            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&ctx);
+            __a[1] = (nint)camera;
+            _m4.InvokeRaw(Ptr, __a);
         }
-        public void OnCreateForCompiler()
+        public void OnUpdate()
         {
             _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m8.InvokeRaw(Ptr, __a);
+            }
+        }
+        public void OnCreateForCompiler()
+        {
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
+        }
         public nint _renderers { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint _activeTrails { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_TypeHandle __TypeHandle { get => _f2.Get<global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_TypeHandle>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.Unity.Entities.EntityQuery __query_1390960735_0 { get => _f3.Get<global::H3Game.Unity.Entities.EntityQuery>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>The game methods of InfoTrailRenderSystem, for Hook.Install.</summary>
         public static class Methods
         {
             public static global::H3Lib.Il2CppMethod OnCreate => _m0;
             public static global::H3Lib.Il2CppMethod OnDestroy => _m2;
-            public static global::H3Lib.Il2CppMethod OnUpdate => _m4;
-            public static global::H3Lib.Il2CppMethod OnCreateForCompiler => _m6;
+            public static global::H3Lib.Il2CppMethod OnBeginCameraRendering => _m4;
+            public static global::H3Lib.Il2CppMethod OnUpdate => _m6;
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m8;
+            public static global::H3Lib.Il2CppMethod OnCreateForCompiler => _m10;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailRenderSystem/IFE_1390960735_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct InfoTrailRenderSystem_IFE_1390960735_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailRenderSystem").Nested("IFE_1390960735_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.InfoTrailRenderSystem.IFE_1390960735_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of InfoTrailRenderSystem_IFE_1390960735_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailRenderSystem/IFE_1390960735_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 432)]
+    public unsafe partial struct InfoTrailRenderSystem_IFE_1390960735_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailRenderSystem").Nested("IFE_1390960735_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(360)] public global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(424)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(428)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_Enumerator GetEnumerator()
+        {
+            fixed (InfoTrailRenderSystem_IFE_1390960735_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of InfoTrailRenderSystem_IFE_1390960735_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailRenderSystem/IFE_1390960735_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 64)]
+    public unsafe partial struct InfoTrailRenderSystem_IFE_1390960735_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailRenderSystem").Nested("IFE_1390960735_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.Ballistics.InfoTrailRenderSystem/IFE_1390960735_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 112)]
+    public unsafe partial struct InfoTrailRenderSystem_IFE_1390960735_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailRenderSystem").Nested("IFE_1390960735_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(104)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (InfoTrailRenderSystem_IFE_1390960735_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (InfoTrailRenderSystem_IFE_1390960735_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of InfoTrailRenderSystem_IFE_1390960735_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.InfoTrailRenderSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 112)]
+    public unsafe partial struct InfoTrailRenderSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InfoTrailRenderSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.InfoTrailRenderSystem_IFE_1390960735_0_TypeHandle __IFE_1390960735_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (InfoTrailRenderSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of InfoTrailRenderSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.InstanceLink (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct InstanceLink
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "InstanceLink"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int InstanceID;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("AddGlobalLink", "Unity.Entities.Entity")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("AddLinkedInstance", "Unity.Entities.Entity", "UnityEngine.Object")) : __m2;
+        public static void AddGlobalLink(global::H3Game.Unity.Entities.Entity entity)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&entity);
+            _m0.InvokeRaw(0, __a);
+        }
+        public static void AddLinkedInstance(global::H3Game.Unity.Entities.Entity entity, global::H3Game.UnityEngine.Object? obj)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&entity);
+            __a[1] = (nint)obj;
+            _m2.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of InstanceLink, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod AddGlobalLink => _m0;
+            public static global::H3Lib.Il2CppMethod AddLinkedInstance => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.LinkEntities (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 72)]
+    public unsafe partial struct LinkEntities
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "LinkEntities"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.LinkEntities_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityQuery __query_1290204584_0;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public global::H3Game.Unity.Entities.EntityQuery __query_1290204584_1;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnDestroy", "System.IntPtr", "System.IntPtr")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m10;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (LinkEntities* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnDestroy(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m8.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m10.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of LinkEntities, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnDestroy => _m6;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m8;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m10;
+        }
+    }
+
+    // Footlong.Ballistics.LinkEntities/IFE_1290204584_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct LinkEntities_IFE_1290204584_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "LinkEntities").Nested("IFE_1290204584_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.LinkEntities.IFE_1290204584_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of LinkEntities_IFE_1290204584_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.LinkEntities/IFE_1290204584_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 328)]
+    public unsafe partial struct LinkEntities_IFE_1290204584_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "LinkEntities").Nested("IFE_1290204584_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(288)] public global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(320)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(324)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_Enumerator GetEnumerator()
+        {
+            fixed (LinkEntities_IFE_1290204584_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of LinkEntities_IFE_1290204584_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.LinkEntities/IFE_1290204584_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 32)]
+    public unsafe partial struct LinkEntities_IFE_1290204584_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "LinkEntities").Nested("IFE_1290204584_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.Ballistics.LinkEntities/IFE_1290204584_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 40)]
+    public unsafe partial struct LinkEntities_IFE_1290204584_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "LinkEntities").Nested("IFE_1290204584_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (LinkEntities_IFE_1290204584_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (LinkEntities_IFE_1290204584_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of LinkEntities_IFE_1290204584_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.LinkEntities/Singleton (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct LinkEntities_Singleton
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "LinkEntities").Nested("Singleton"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.Ballistics.LinkEntities/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 40)]
+    public unsafe partial struct LinkEntities_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "LinkEntities").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.LinkEntities_IFE_1290204584_0_TypeHandle __IFE_1290204584_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (LinkEntities_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of LinkEntities_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
         }
     }
 
@@ -548,14 +3241,25 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "LinkEntities").Nested("__codegen__OnUpdate_0000003E$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -563,14 +3267,15 @@ namespace H3Game.Footlong.Ballistics
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of LinkEntities___codegen__OnUpdate_0000003E_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -641,9 +3346,15 @@ namespace H3Game.Footlong.Ballistics
         static global::H3Lib.Il2CppMethod __m12;
         static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("GetOgiveOrigin", "System.Single", "System.Single", "System.Single")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("BoattailDragAboveMachOne", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("EvaluateDragCoefficient", "System.Single", "Footlong.Ballistics.ProjectileShape", "Footlong.Ballistics.McDrag.DragCoefficientComponent")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("EvaluateSphereDragCoefficient", "System.Single")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("BoattailDragAboveMachOne", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("EvaluateSphereDragCoefficient", "System.Single")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("CalcAcceleration", "Unity.Mathematics.float3", "Footlong.Ballistics.ProjectileShape", "System.Single", "System.Single")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("ClampMagnitude", "Unity.Mathematics.float3", "System.Single")) : __m22;
         public static float GetBoattailLength(float boattailBaseDiameter, float boattailAngle)
         {
             nint* __a = stackalloc nint[2];
@@ -703,6 +3414,15 @@ namespace H3Game.Footlong.Ballistics
             nint __r = _m12.InvokeRaw(0, __a);
             return __r == 0 ? default : *(global::H3Lib.Unity.Vector2*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
+        public static float EvaluateDragCoefficient(float mach, global::H3Game.Footlong.Ballistics.ProjectileShape shape, global::H3Game.Footlong.Ballistics.McDrag_DragCoefficientComponent component)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)(&mach);
+            __a[1] = (nint)(&shape);
+            __a[2] = (nint)(&component);
+            nint __r = _m14.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
         public static float BoattailDragAboveMachOne(float mach, float t2, float boattailLength, float headshape, float totalLength, float noseLength, float thicknessRatio, float ratioOfSpecificHeats)
         {
             nint* __a = stackalloc nint[8];
@@ -714,15 +3434,33 @@ namespace H3Game.Footlong.Ballistics
             __a[5] = (nint)(&noseLength);
             __a[6] = (nint)(&thicknessRatio);
             __a[7] = (nint)(&ratioOfSpecificHeats);
-            nint __r = _m14.InvokeRaw(0, __a);
+            nint __r = _m16.InvokeRaw(0, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static float EvaluateSphereDragCoefficient(float mach)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&mach);
-            nint __r = _m16.InvokeRaw(0, __a);
+            nint __r = _m18.InvokeRaw(0, __a);
             return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.Unity.Mathematics.float3 CalcAcceleration(global::H3Game.Unity.Mathematics.float3 velocity, global::H3Game.Footlong.Ballistics.ProjectileShape shape, float envDensity, float speedOfSound)
+        {
+            nint* __a = stackalloc nint[4];
+            __a[0] = (nint)(&velocity);
+            __a[1] = (nint)(&shape);
+            __a[2] = (nint)(&envDensity);
+            __a[3] = (nint)(&speedOfSound);
+            nint __r = _m20.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.float3*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.Unity.Mathematics.float3 ClampMagnitude(global::H3Game.Unity.Mathematics.float3 vec, float maxMag)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&vec);
+            __a[1] = (nint)(&maxMag);
+            nint __r = _m22.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.float3*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         /// <summary>The game methods of McDrag, for Hook.Install.</summary>
         public static class Methods
@@ -734,8 +3472,11 @@ namespace H3Game.Footlong.Ballistics
             public static global::H3Lib.Il2CppMethod GetHeadshape => _m8;
             public static global::H3Lib.Il2CppMethod GetOgiveRadius => _m10;
             public static global::H3Lib.Il2CppMethod GetOgiveOrigin => _m12;
-            public static global::H3Lib.Il2CppMethod BoattailDragAboveMachOne => _m14;
-            public static global::H3Lib.Il2CppMethod EvaluateSphereDragCoefficient => _m16;
+            public static global::H3Lib.Il2CppMethod EvaluateDragCoefficient => _m14;
+            public static global::H3Lib.Il2CppMethod BoattailDragAboveMachOne => _m16;
+            public static global::H3Lib.Il2CppMethod EvaluateSphereDragCoefficient => _m18;
+            public static global::H3Lib.Il2CppMethod CalcAcceleration => _m20;
+            public static global::H3Lib.Il2CppMethod ClampMagnitude => _m22;
         }
     }
 
@@ -749,6 +3490,364 @@ namespace H3Game.Footlong.Ballistics
         RotatingBand = 5,
     }
 
+    // Footlong.Ballistics.Phase (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct Phase
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "Phase"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Mathematics.float3 Position;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public global::H3Game.Unity.Mathematics.float3 Velocity;
+    }
+
+    // Footlong.Ballistics.ProjectileEnvironment (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 32)]
+    public unsafe partial struct ProjectileEnvironment
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileEnvironment"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Temperature;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float Humidity;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float Pressure;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public global::H3Lib.Unity.Vector3 Gravity;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public float EarthRotationalVelocity;
+        [global::System.Runtime.InteropServices.FieldOffset(28)] public float Latitude;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Density")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_SpeedOfSound")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("GetDensity", "System.Single", "System.Single", "System.Single")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("GetSpeedOfSound", "System.Single")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Standard")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("SummerDay")) : __f1;
+        public float Density
+        {
+            get
+            {
+                fixed (ProjectileEnvironment* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float SpeedOfSound
+        {
+            get
+            {
+                fixed (ProjectileEnvironment* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public static float GetDensity(float temperature, float humidity, float pressure)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)(&temperature);
+            __a[1] = (nint)(&humidity);
+            __a[2] = (nint)(&pressure);
+            nint __r = _m4.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static float GetSpeedOfSound(float temperature)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&temperature);
+            nint __r = _m6.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.Footlong.Ballistics.ProjectileEnvironment Standard { get => _f0.GetStatic<global::H3Game.Footlong.Ballistics.ProjectileEnvironment>(); set => _f0.SetStatic(value); }
+        public static global::H3Game.Footlong.Ballistics.ProjectileEnvironment SummerDay { get => _f1.GetStatic<global::H3Game.Footlong.Ballistics.ProjectileEnvironment>(); set => _f1.SetStatic(value); }
+        /// <summary>The game methods of ProjectileEnvironment, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetDensity => _m4;
+            public static global::H3Lib.Il2CppMethod GetSpeedOfSound => _m6;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileEvent (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 120)]
+    public unsafe partial struct ProjectileEvent
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileEvent"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Entity Instance;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Lib.Unity.Vector3 Velocity;
+        [global::System.Runtime.InteropServices.FieldOffset(20)] public global::H3Lib.Unity.Vector3 VelocityAfterShell;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public global::H3Lib.Unity.Vector3 VelocityAfter;
+        [global::System.Runtime.InteropServices.FieldOffset(44)] public float Mass;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public float MassAfterShell;
+        [global::System.Runtime.InteropServices.FieldOffset(52)] public float MassAfter;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public global::H3Game.UnityEngine.RaycastHit Hit;
+        [global::System.Runtime.InteropServices.FieldOffset(100)] public global::H3Game.Footlong.Ballistics.ProjectileEventType Type;
+        [global::System.Runtime.InteropServices.FieldOffset(104)] public double Time;
+        [global::System.Runtime.InteropServices.FieldOffset(112)] public global::H3Game.UnityEngine.EntityId InsideColliderID;
+        [global::System.Runtime.InteropServices.FieldOffset(116)] public int Depth;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_IsFirstHit")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Inside")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_HitCollider")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_HitRigidbody")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_InsideCollider")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_Position")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_KineticEnergy")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_KineticEnergyAfterShell")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_KineticEnergyAfter")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_KineticEnergyImparted")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_KineticEnergyImpartedShell")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("get_KineticEnergyImpartedCore")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_Momentum")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("get_MomentumAfterShell")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("get_MomentumAfter")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("get_MomentumImparted")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("get_MomentumImpartedShell")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("get_MomentumImpartedCore")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("get_Importance")) : __m36;
+        public bool IsFirstHit
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public bool Inside
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Game.UnityEngine.Collider? HitCollider
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m4.InvokeRaw((nint)__s, null);
+                    return global::H3Game.UnityEngine.Collider.From(__r);
+                }
+            }
+        }
+        public global::H3Game.UnityEngine.Rigidbody? HitRigidbody
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m6.InvokeRaw((nint)__s, null);
+                    return global::H3Game.UnityEngine.Rigidbody.From(__r);
+                }
+            }
+        }
+        public global::H3Game.UnityEngine.Collider? InsideCollider
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m8.InvokeRaw((nint)__s, null);
+                    return global::H3Game.UnityEngine.Collider.From(__r);
+                }
+            }
+        }
+        public global::H3Lib.Unity.Vector3 Position
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m10.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(global::H3Lib.Unity.Vector3*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float KineticEnergy
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m12.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float KineticEnergyAfterShell
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m14.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float KineticEnergyAfter
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m16.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float KineticEnergyImparted
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m18.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float KineticEnergyImpartedShell
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m20.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float KineticEnergyImpartedCore
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m22.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float Momentum
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m24.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float MomentumAfterShell
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m26.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float MomentumAfter
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m28.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float MomentumImparted
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m30.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float MomentumImpartedShell
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m32.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float MomentumImpartedCore
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m34.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float Importance
+        {
+            get
+            {
+                fixed (ProjectileEvent* __s = &this)
+                {
+                    nint __r = _m36.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileEventFresh (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct ProjectileEventFresh
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileEventFresh"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int BufferIndex;
+    }
+
     public enum ProjectileEventType : byte
     {
         Start = 0,
@@ -756,6 +3855,231 @@ namespace H3Game.Footlong.Ballistics
         Ricochet = 2,
         Enter = 3,
         Exit = 4,
+    }
+
+    // Footlong.Ballistics.ProjectileFreezeSettings (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 36)]
+    public unsafe partial struct ProjectileFreezeSettings
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileFreezeSettings"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.UnityEngine.Bounds Bounds;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public float MaxTimeBeforeFreeze;
+        [global::System.Runtime.InteropServices.FieldOffset(28)] public float NoEventTime;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public float FreezeDeleteTime;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Standard")) : __f0;
+        public static global::H3Game.Footlong.Ballistics.ProjectileFreezeSettings Standard { get => _f0.GetStatic<global::H3Game.Footlong.Ballistics.ProjectileFreezeSettings>(); set => _f0.SetStatic(value); }
+    }
+
+    // Footlong.Ballistics.ProjectileFrozen (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct ProjectileFrozen
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileFrozen"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float FrozenTime;
+    }
+
+    // Footlong.Ballistics.ProjectileInitSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 144)]
+    public unsafe partial struct ProjectileInitSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileInitSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ProjectileInitSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(128)] public global::H3Game.Unity.Entities.EntityQuery __query_1986483875_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m6;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectileInitSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of ProjectileInitSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m6;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileInitSystem/IFE_1986483875_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct ProjectileInitSystem_IFE_1986483875_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileInitSystem").Nested("IFE_1986483875_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.ProjectileInitSystem.IFE_1986483875_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectileInitSystem_IFE_1986483875_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileInitSystem/IFE_1986483875_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 416)]
+    public unsafe partial struct ProjectileInitSystem_IFE_1986483875_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileInitSystem").Nested("IFE_1986483875_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(376)] public global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(408)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(412)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_Enumerator GetEnumerator()
+        {
+            fixed (ProjectileInitSystem_IFE_1986483875_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ProjectileInitSystem_IFE_1986483875_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileInitSystem/IFE_1986483875_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 32)]
+    public unsafe partial struct ProjectileInitSystem_IFE_1986483875_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileInitSystem").Nested("IFE_1986483875_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint item2_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public nint item3_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.Ballistics.ProjectileInitSystem/IFE_1986483875_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 128)]
+    public unsafe partial struct ProjectileInitSystem_IFE_1986483875_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileInitSystem").Nested("IFE_1986483875_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(120)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (ProjectileInitSystem_IFE_1986483875_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (ProjectileInitSystem_IFE_1986483875_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ProjectileInitSystem_IFE_1986483875_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileInitSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 128)]
+    public unsafe partial struct ProjectileInitSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileInitSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ProjectileInitSystem_IFE_1986483875_0_TypeHandle __IFE_1986483875_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectileInitSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectileInitSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
     }
 
     // Footlong.Ballistics.ProjectileInitSystem/__codegen__OnUpdate_000000F8$BurstDirectCall (Footlong.Ballistics.dll)
@@ -766,14 +4090,25 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileInitSystem").Nested("__codegen__OnUpdate_000000F8$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -781,14 +4116,15 @@ namespace H3Game.Footlong.Ballistics
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of ProjectileInitSystem___codegen__OnUpdate_000000F8_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -835,6 +4171,256 @@ namespace H3Game.Footlong.Ballistics
             public static global::H3Lib.Il2CppMethod BeginInvoke => _m2;
             public static global::H3Lib.Il2CppMethod EndInvoke => _m4;
         }
+    }
+
+    // Footlong.Ballistics.ProjectileMaterial (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 12)]
+    public unsafe partial struct ProjectileMaterial
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileMaterial"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Density;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float Hardness;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float ErosionEnergyPerGram;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Default")) : __f0;
+        public static global::H3Game.Footlong.Ballistics.ProjectileMaterial Default { get => _f0.GetStatic<global::H3Game.Footlong.Ballistics.ProjectileMaterial>(); set => _f0.SetStatic(value); }
+    }
+
+    // Footlong.Ballistics.ProjectileMaterialStack (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 72)]
+    public unsafe partial struct ProjectileMaterialStack
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileMaterialStack"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.UnityEngine.EntityId ColliderID;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Collider")) : __m0;
+        public global::H3Game.UnityEngine.Collider? Collider
+        {
+            get
+            {
+                fixed (ProjectileMaterialStack* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return global::H3Game.UnityEngine.Collider.From(__r);
+                }
+            }
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileOverrides (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct ProjectileOverrides
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileOverrides"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float AirDragMultiplier;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float FlightVelocityMultiplier;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Mathematics.float4 GravityOverride;
+    }
+
+    // Footlong.Ballistics.ProjectilePhysicsMoveSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 208)]
+    public unsafe partial struct ProjectilePhysicsMoveSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectilePhysicsMoveSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(192)] public global::H3Game.Unity.Entities.EntityQuery __query_953454706_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectilePhysicsMoveSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of ProjectilePhysicsMoveSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectilePhysicsMoveSystem/IFE_953454706_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct ProjectilePhysicsMoveSystem_IFE_953454706_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectilePhysicsMoveSystem").Nested("IFE_953454706_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.ProjectilePhysicsMoveSystem.IFE_953454706_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectilePhysicsMoveSystem_IFE_953454706_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectilePhysicsMoveSystem/IFE_953454706_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 528)]
+    public unsafe partial struct ProjectilePhysicsMoveSystem_IFE_953454706_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectilePhysicsMoveSystem").Nested("IFE_953454706_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(440)] public global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(520)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(524)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_Enumerator GetEnumerator()
+        {
+            fixed (ProjectilePhysicsMoveSystem_IFE_953454706_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ProjectilePhysicsMoveSystem_IFE_953454706_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectilePhysicsMoveSystem/IFE_953454706_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 80)]
+    public unsafe partial struct ProjectilePhysicsMoveSystem_IFE_953454706_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectilePhysicsMoveSystem").Nested("IFE_953454706_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint item2_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public nint item3_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(72)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.Ballistics.ProjectilePhysicsMoveSystem/IFE_953454706_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 192)]
+    public unsafe partial struct ProjectilePhysicsMoveSystem_IFE_953454706_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectilePhysicsMoveSystem").Nested("IFE_953454706_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(184)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (ProjectilePhysicsMoveSystem_IFE_953454706_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (ProjectilePhysicsMoveSystem_IFE_953454706_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ProjectilePhysicsMoveSystem_IFE_953454706_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectilePhysicsMoveSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 192)]
+    public unsafe partial struct ProjectilePhysicsMoveSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectilePhysicsMoveSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ProjectilePhysicsMoveSystem_IFE_953454706_0_TypeHandle __IFE_953454706_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectilePhysicsMoveSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectilePhysicsMoveSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileProperties (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct ProjectileProperties
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileProperties"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float VolumeMm3;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float DensityGcc;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float CenterOfMass;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public float CenterOfPressure;
     }
 
     // Footlong.Ballistics.ProjectileRateManager (Footlong.Ballistics.dll)
@@ -914,7 +4500,13 @@ namespace H3Game.Footlong.Ballistics
         static global::H3Lib.Il2CppMethod __m10;
         static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("OnDestroy")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("OnCreateForCompiler")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("OnCreateForCompiler")) : __m14;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("__TypeHandle")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("__query_130514386_0")) : __f1;
         public global::H3Game.Footlong.Ballistics.ProjectileRateManager? ProjRate
         {
             get
@@ -953,16 +4545,28 @@ namespace H3Game.Footlong.Ballistics
         {
             _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m12.InvokeRaw(Ptr, __a);
+            }
+        }
         public void OnCreateForCompiler()
         {
-            _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m14.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public global::H3Game.Footlong.Ballistics.ProjectileResolveGroup_TypeHandle __TypeHandle { get => _f0.Get<global::H3Game.Footlong.Ballistics.ProjectileResolveGroup_TypeHandle>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.Unity.Entities.EntityQuery __query_130514386_0 { get => _f1.Get<global::H3Game.Unity.Entities.EntityQuery>(Ptr); set => _f1.Set(Ptr, value); }
         /// <summary>The game methods of ProjectileResolveGroup, for Hook.Install.</summary>
         public static class Methods
         {
             public static global::H3Lib.Il2CppMethod OnCreate => _m8;
             public static global::H3Lib.Il2CppMethod OnDestroy => _m10;
-            public static global::H3Lib.Il2CppMethod OnCreateForCompiler => _m12;
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m12;
+            public static global::H3Lib.Il2CppMethod OnCreateForCompiler => _m14;
         }
     }
 
@@ -986,6 +4590,123 @@ namespace H3Game.Footlong.Ballistics
         }
     }
 
+    // Footlong.Ballistics.ProjectileResolveGroup/EndECB/Singleton (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct ProjectileResolveGroup_EndECB_Singleton
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveGroup").Nested("EndECB").Nested("Singleton"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Collections.AllocatorManager_AllocatorHandle Allocator;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CreateCommandBuffer", "Unity.Entities.WorldUnmanaged")) : __m0;
+        public global::H3Game.Unity.Entities.EntityCommandBuffer CreateCommandBuffer(global::H3Game.Unity.Entities.WorldUnmanaged world)
+        {
+            fixed (ProjectileResolveGroup_EndECB_Singleton* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&world);
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityCommandBuffer*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ProjectileResolveGroup_EndECB_Singleton, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CreateCommandBuffer => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileResolveGroup/ProjectileGroupUpdateCheck (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 40)]
+    public unsafe partial struct ProjectileResolveGroup_ProjectileGroupUpdateCheck
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveGroup").Nested("ProjectileGroupUpdateCheck"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ProjectileResolveGroup_ProjectileGroupUpdateCheck_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Entities.EntityQuery __query_130514450_0;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public global::H3Game.Unity.Entities.EntityQuery __query_130514450_1;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m6;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectileResolveGroup_ProjectileGroupUpdateCheck* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of ProjectileResolveGroup_ProjectileGroupUpdateCheck, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m6;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileResolveGroup/ProjectileGroupUpdateCheck/Singleton (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct ProjectileResolveGroup_ProjectileGroupUpdateCheck_Singleton
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveGroup").Nested("ProjectileGroupUpdateCheck").Nested("Singleton"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.Ballistics.ProjectileResolveGroup/ProjectileGroupUpdateCheck/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct ProjectileResolveGroup_ProjectileGroupUpdateCheck_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveGroup").Nested("ProjectileGroupUpdateCheck").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectileResolveGroup_ProjectileGroupUpdateCheck_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectileResolveGroup_ProjectileGroupUpdateCheck_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
     // Footlong.Ballistics.ProjectileResolveGroup/StartECB (Footlong.Ballistics.dll)
     public unsafe partial class ProjectileResolveGroup_StartECB : global::H3Lib.Il2CppObject
     {
@@ -1006,6 +4727,365 @@ namespace H3Game.Footlong.Ballistics
         }
     }
 
+    // Footlong.Ballistics.ProjectileResolveGroup/StartECB/Singleton (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct ProjectileResolveGroup_StartECB_Singleton
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveGroup").Nested("StartECB").Nested("Singleton"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Collections.AllocatorManager_AllocatorHandle Allocator;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CreateCommandBuffer", "Unity.Entities.WorldUnmanaged")) : __m0;
+        public global::H3Game.Unity.Entities.EntityCommandBuffer CreateCommandBuffer(global::H3Game.Unity.Entities.WorldUnmanaged world)
+        {
+            fixed (ProjectileResolveGroup_StartECB_Singleton* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&world);
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityCommandBuffer*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ProjectileResolveGroup_StartECB_Singleton, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CreateCommandBuffer => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileResolveGroup/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct ProjectileResolveGroup_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveGroup").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectileResolveGroup_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectileResolveGroup_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileResolveSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 880)]
+    public unsafe partial struct ProjectileResolveSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Mathematics.Random _random;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public global::H3Game.Unity.Jobs.JobHandle _scratchDependency;
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(784)] public global::H3Game.Unity.Entities.EntityQuery __query_115225947_0;
+        [global::System.Runtime.InteropServices.FieldOffset(800)] public global::H3Game.Unity.Entities.EntityQuery __query_115225947_1;
+        [global::System.Runtime.InteropServices.FieldOffset(816)] public global::H3Game.Unity.Entities.EntityQuery __query_115225947_2;
+        [global::System.Runtime.InteropServices.FieldOffset(832)] public global::H3Game.Unity.Entities.EntityQuery __query_115225947_3;
+        [global::System.Runtime.InteropServices.FieldOffset(848)] public global::H3Game.Unity.Entities.EntityQuery __query_115225947_4;
+        [global::System.Runtime.InteropServices.FieldOffset(864)] public global::H3Game.Unity.Entities.EntityQuery __query_115225947_5;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("ScheduleFlight", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("ScheduleBackward", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("ScheduleResolve", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("ScheduleFlight", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ScheduleBackward", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("ScheduleResolve", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("__ScheduleViaJobChunkExtension_0", "Footlong.Ballistics.ResolveFlightJob", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&", "System.Boolean")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("__ScheduleViaJobChunkExtension_1", "Footlong.Ballistics.BackwardRayJob", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&", "System.Boolean")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("__ScheduleViaJobChunkExtension_2", "Footlong.Ballistics.ResolveHitsJob", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&", "System.Boolean")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("__codegen__OnDestroy", "System.IntPtr", "System.IntPtr")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ScheduleFlight$BurstManaged", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ScheduleBackward$BurstManaged", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ScheduleResolve$BurstManaged", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("__codegen__OnDestroy$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m34;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_lookupsMarker")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_queryMarker")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_allocateMarker")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_flightMarker")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_backwardMarker")) : __f4;
+        static global::H3Lib.Il2CppField __f5;
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_resolveMarker")) : __f5;
+        public static void ScheduleFlight(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
+        public static void ScheduleBackward(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        public static void ScheduleResolve(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m4.InvokeRaw(0, __a);
+            }
+        }
+        public void ScheduleFlight(ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p1 = &batch)
+            fixed (ProjectileResolveSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                _m6.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleBackward(ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p1 = &batch)
+            fixed (ProjectileResolveSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                _m8.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleResolve(ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p1 = &batch)
+            fixed (ProjectileResolveSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ScheduleViaJobChunkExtension_0(global::H3Game.Footlong.Ballistics.ResolveFlightJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state, bool hasUserDefinedQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (ProjectileResolveSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&job);
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&hasUserDefinedQuery);
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ScheduleViaJobChunkExtension_1(global::H3Game.Footlong.Ballistics.BackwardRayJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state, bool hasUserDefinedQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (ProjectileResolveSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&job);
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&hasUserDefinedQuery);
+                nint __r = _m14.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ScheduleViaJobChunkExtension_2(global::H3Game.Footlong.Ballistics.ResolveHitsJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state, bool hasUserDefinedQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (ProjectileResolveSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&job);
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&hasUserDefinedQuery);
+                nint __r = _m16.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectileResolveSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m18.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m20.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m22.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnDestroy(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m24.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m26.InvokeRaw(0, __a);
+        }
+        public static void ScheduleFlight_BurstManaged(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m28.InvokeRaw(0, __a);
+            }
+        }
+        public static void ScheduleBackward_BurstManaged(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m30.InvokeRaw(0, __a);
+            }
+        }
+        public static void ScheduleResolve_BurstManaged(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m32.InvokeRaw(0, __a);
+            }
+        }
+        public static void __codegen__OnDestroy_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m34.InvokeRaw(0, __a);
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _lookupsMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _queryMarker { get => _f1.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f1.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _allocateMarker { get => _f2.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f2.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _flightMarker { get => _f3.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f3.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _backwardMarker { get => _f4.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f4.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _resolveMarker { get => _f5.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f5.SetStatic(value); }
+        /// <summary>The game methods of ProjectileResolveSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod ScheduleFlight => _m0;
+            public static global::H3Lib.Il2CppMethod ScheduleBackward => _m2;
+            public static global::H3Lib.Il2CppMethod ScheduleResolve => _m4;
+            public static global::H3Lib.Il2CppMethod ScheduleFlight_1 => _m6;
+            public static global::H3Lib.Il2CppMethod ScheduleBackward_1 => _m8;
+            public static global::H3Lib.Il2CppMethod ScheduleResolve_1 => _m10;
+            public static global::H3Lib.Il2CppMethod __ScheduleViaJobChunkExtension_0 => _m12;
+            public static global::H3Lib.Il2CppMethod __ScheduleViaJobChunkExtension_1 => _m14;
+            public static global::H3Lib.Il2CppMethod __ScheduleViaJobChunkExtension_2 => _m16;
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m18;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m20;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m22;
+            public static global::H3Lib.Il2CppMethod __codegen__OnDestroy => _m24;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m26;
+            public static global::H3Lib.Il2CppMethod ScheduleFlight_BurstManaged => _m28;
+            public static global::H3Lib.Il2CppMethod ScheduleBackward_BurstManaged => _m30;
+            public static global::H3Lib.Il2CppMethod ScheduleResolve_BurstManaged => _m32;
+            public static global::H3Lib.Il2CppMethod __codegen__OnDestroy_BurstManaged => _m34;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileResolveSystem/ResolveBatch (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 120)]
+    public unsafe partial struct ProjectileResolveSystem_ResolveBatch
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem").Nested("ResolveBatch"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EntityQuery Query;
+        [global::System.Runtime.InteropServices.FieldOffset(112)] public int Count;
+        [global::System.Runtime.InteropServices.FieldOffset(116)] public int LayerMask;
+    }
+
     // Footlong.Ballistics.ProjectileResolveSystem/ScheduleBackward_000001CE$BurstDirectCall (Footlong.Ballistics.dll)
     public unsafe partial class ProjectileResolveSystem_ScheduleBackward_000001CE_BurstDirectCall : global::H3Lib.Il2CppObject
     {
@@ -1014,19 +5094,47 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem").Nested("ScheduleBackward_000001CE$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static void Invoke(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m4.InvokeRaw(0, __a);
+            }
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of ProjectileResolveSystem_ScheduleBackward_000001CE_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -1038,17 +5146,52 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem").Nested("ScheduleBackward_000001CE$PostfixBurstDelegate"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Invoke", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("BeginInvoke", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&", "System.AsyncCallback", "System.Object")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m4;
+        public void Invoke(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            }
+        }
+        public nint BeginInvoke(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch, nint arg, nint arg_)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                __a[3] = arg;
+                __a[4] = arg_;
+                nint __r = _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
+                return __r;
+            }
+        }
         public void EndInvoke(nint arg)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = arg;
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         /// <summary>The game methods of ProjectileResolveSystem_ScheduleBackward_000001CE_PostfixBurstDelegate, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod EndInvoke => _m0;
+            public static global::H3Lib.Il2CppMethod Invoke => _m0;
+            public static global::H3Lib.Il2CppMethod BeginInvoke => _m2;
+            public static global::H3Lib.Il2CppMethod EndInvoke => _m4;
         }
     }
 
@@ -1060,19 +5203,47 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem").Nested("ScheduleFlight_000001CD$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static void Invoke(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m4.InvokeRaw(0, __a);
+            }
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of ProjectileResolveSystem_ScheduleFlight_000001CD_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -1084,17 +5255,52 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem").Nested("ScheduleFlight_000001CD$PostfixBurstDelegate"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Invoke", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("BeginInvoke", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&", "System.AsyncCallback", "System.Object")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m4;
+        public void Invoke(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            }
+        }
+        public nint BeginInvoke(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch, nint arg, nint arg_)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                __a[3] = arg;
+                __a[4] = arg_;
+                nint __r = _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
+                return __r;
+            }
+        }
         public void EndInvoke(nint arg)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = arg;
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         /// <summary>The game methods of ProjectileResolveSystem_ScheduleFlight_000001CD_PostfixBurstDelegate, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod EndInvoke => _m0;
+            public static global::H3Lib.Il2CppMethod Invoke => _m0;
+            public static global::H3Lib.Il2CppMethod BeginInvoke => _m2;
+            public static global::H3Lib.Il2CppMethod EndInvoke => _m4;
         }
     }
 
@@ -1106,19 +5312,47 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem").Nested("ScheduleResolve_000001CF$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static void Invoke(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m4.InvokeRaw(0, __a);
+            }
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of ProjectileResolveSystem_ScheduleResolve_000001CF_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -1130,17 +5364,80 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem").Nested("ScheduleResolve_000001CF$PostfixBurstDelegate"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Invoke", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("BeginInvoke", "Footlong.Ballistics.ProjectileResolveSystem&", "Unity.Entities.SystemState&", "Footlong.Ballistics.ProjectileResolveSystem.ResolveBatch&", "System.AsyncCallback", "System.Object")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("EndInvoke", "System.IAsyncResult")) : __m4;
+        public void Invoke(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            }
+        }
+        public nint BeginInvoke(ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem system, ref global::H3Game.Unity.Entities.SystemState state, ref global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch batch, nint arg, nint arg_)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem* __p0 = &system)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p1 = &state)
+            fixed (global::H3Game.Footlong.Ballistics.ProjectileResolveSystem_ResolveBatch* __p2 = &batch)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)__p1;
+                __a[2] = (nint)__p2;
+                __a[3] = arg;
+                __a[4] = arg_;
+                nint __r = _m2.ForObject(Ptr).InvokeRaw(Ptr, __a);
+                return __r;
+            }
+        }
         public void EndInvoke(nint arg)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = arg;
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         /// <summary>The game methods of ProjectileResolveSystem_ScheduleResolve_000001CF_PostfixBurstDelegate, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod EndInvoke => _m0;
+            public static global::H3Lib.Il2CppMethod Invoke => _m0;
+            public static global::H3Lib.Il2CppMethod BeginInvoke => _m2;
+            public static global::H3Lib.Il2CppMethod EndInvoke => _m4;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileResolveSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 720)]
+    public unsafe partial struct ProjectileResolveSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ResolveFlightJob_InternalCompilerQueryAndHandleData __Footlong_Ballistics_ResolveFlightJob_WithoutDefaultQuery_JobEntityTypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(288)] public global::H3Game.Footlong.Ballistics.BackwardRayJob_InternalCompilerQueryAndHandleData __Footlong_Ballistics_BackwardRayJob_WithoutDefaultQuery_JobEntityTypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(472)] public global::H3Game.Footlong.Ballistics.ResolveHitsJob_InternalCompilerQueryAndHandleData __Footlong_Ballistics_ResolveHitsJob_WithoutDefaultQuery_JobEntityTypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectileResolveSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectileResolveSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
         }
     }
 
@@ -1152,14 +5449,25 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileResolveSystem").Nested("__codegen__OnDestroy_000001DB$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -1167,14 +5475,15 @@ namespace H3Game.Footlong.Ballistics
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of ProjectileResolveSystem___codegen__OnDestroy_000001DB_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -1223,11 +5532,466 @@ namespace H3Game.Footlong.Ballistics
         }
     }
 
+    // Footlong.Ballistics.ProjectileShape (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 116)]
+    public unsafe partial struct ProjectileShape
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileShape"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public bool IsSpherical;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float ReferenceDiameter;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float TotalLength;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public float NoseLength;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public float MeplatDiameter;
+        [global::System.Runtime.InteropServices.FieldOffset(20)] public float BoattailBaseDiameter;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public float BoattailLength;
+        [global::System.Runtime.InteropServices.FieldOffset(28)] public float RotatingBandDiameter;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public float MassKg;
+        [global::System.Runtime.InteropServices.FieldOffset(36)] public float Headshape;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Footlong.Ballistics.ProjectileShape_BoundaryLayerType BoundaryLayer;
+        [global::System.Runtime.InteropServices.FieldOffset(44)] public bool HasPenetrator;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public float PenetratorDiameter;
+        [global::System.Runtime.InteropServices.FieldOffset(52)] public float PenetratorLength;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public float PenetratorMassKg;
+        [global::System.Runtime.InteropServices.FieldOffset(60)] public bool IsExpanding;
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public float MaxExpansion;
+        [global::System.Runtime.InteropServices.FieldOffset(68)] public bool ExpansionUsesHydraulicPressure;
+        [global::System.Runtime.InteropServices.FieldOffset(72)] public float ExpansionMinimumVelocity;
+        [global::System.Runtime.InteropServices.FieldOffset(76)] public float ExpansionRate;
+        [global::System.Runtime.InteropServices.FieldOffset(80)] public float ExpansionNrm;
+        [global::System.Runtime.InteropServices.FieldOffset(84)] public global::H3Game.Footlong.Ballistics.ProjectileMaterial Material;
+        [global::System.Runtime.InteropServices.FieldOffset(96)] public global::H3Game.Footlong.Ballistics.ProjectileMaterial PenetratorMaterial;
+        [global::System.Runtime.InteropServices.FieldOffset(108)] public float Tumble;
+        [global::System.Runtime.InteropServices.FieldOffset(112)] public float Erosion;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_ExpansionRadiusScale")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_ExpansionAreaScale")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_FrontSurfaceArea")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_FrontSurfaceAreaMm2")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_TotalLengthMeters")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_TumbledFrontAreaUnexpanded")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("get_TumbledFrontAreaMm2Unexpanded")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("get_TumbledFrontArea")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("get_TumbledFrontAreaMm2")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("get_MassKgEroded")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("get_ProjectedSideArea")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("get_ProjectedSideAreaMm2")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("get_SideSurfaceArea")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("CalculateProperties")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ApplyPenetrator")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("Bake", "Unity.Entities.EntityManager", "Unity.Entities.Entity")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("Bake", "Unity.Entities.EntityManager", "Unity.Entities.Entity", "Footlong.Ballistics.ProjectileMaterial", "Footlong.Ballistics.ProjectileMaterial")) : __m32;
+        public float ExpansionRadiusScale
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float ExpansionAreaScale
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float FrontSurfaceArea
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m4.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float FrontSurfaceAreaMm2
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m6.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float TotalLengthMeters
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m8.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float TumbledFrontAreaUnexpanded
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m10.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float TumbledFrontAreaMm2Unexpanded
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m12.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float TumbledFrontArea
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m14.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float TumbledFrontAreaMm2
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m16.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float MassKgEroded
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m18.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float ProjectedSideArea
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m20.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float ProjectedSideAreaMm2
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m22.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float SideSurfaceArea
+        {
+            get
+            {
+                fixed (ProjectileShape* __s = &this)
+                {
+                    nint __r = _m24.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.ProjectileProperties CalculateProperties()
+        {
+            fixed (ProjectileShape* __s = &this)
+            {
+                nint __r = _m26.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectileProperties*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public bool ApplyPenetrator()
+        {
+            fixed (ProjectileShape* __s = &this)
+            {
+                nint __r = _m28.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Bake(global::H3Game.Unity.Entities.EntityManager em, global::H3Game.Unity.Entities.Entity entity)
+        {
+            fixed (ProjectileShape* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&em);
+                __a[1] = (nint)(&entity);
+                _m30.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Bake(global::H3Game.Unity.Entities.EntityManager em, global::H3Game.Unity.Entities.Entity entity, global::H3Game.Footlong.Ballistics.ProjectileMaterial baseMaterial, global::H3Game.Footlong.Ballistics.ProjectileMaterial penetratorMaterial)
+        {
+            fixed (ProjectileShape* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)(&em);
+                __a[1] = (nint)(&entity);
+                __a[2] = (nint)(&baseMaterial);
+                __a[3] = (nint)(&penetratorMaterial);
+                _m32.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectileShape, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CalculateProperties => _m26;
+            public static global::H3Lib.Il2CppMethod ApplyPenetrator => _m28;
+            public static global::H3Lib.Il2CppMethod Bake => _m30;
+            public static global::H3Lib.Il2CppMethod Bake_1 => _m32;
+        }
+    }
+
     public enum ProjectileShape_BoundaryLayerType : int
     {
         LaminarTurbulent = 0,
         TurbulentTurbulent = 1,
         LaminarLaminar = 2,
+    }
+
+    // Footlong.Ballistics.ProjectileSignalInitSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 136)]
+    public unsafe partial struct ProjectileSignalInitSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileSignalInitSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(120)] public global::H3Game.Unity.Entities.EntityQuery __query_1849843247_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m6;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectileSignalInitSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of ProjectileSignalInitSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m6;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileSignalInitSystem/IFE_1849843247_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct ProjectileSignalInitSystem_IFE_1849843247_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileSignalInitSystem").Nested("IFE_1849843247_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.ProjectileSignalInitSystem.IFE_1849843247_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectileSignalInitSystem_IFE_1849843247_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileSignalInitSystem/IFE_1849843247_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 416)]
+    public unsafe partial struct ProjectileSignalInitSystem_IFE_1849843247_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileSignalInitSystem").Nested("IFE_1849843247_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(368)] public global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(408)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(412)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_Enumerator GetEnumerator()
+        {
+            fixed (ProjectileSignalInitSystem_IFE_1849843247_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ProjectileSignalInitSystem_IFE_1849843247_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileSignalInitSystem/IFE_1849843247_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 40)]
+    public unsafe partial struct ProjectileSignalInitSystem_IFE_1849843247_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileSignalInitSystem").Nested("IFE_1849843247_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Entities.EnabledMask item2_EnabledMask;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint item3_IntPtr;
+    }
+
+    // Footlong.Ballistics.ProjectileSignalInitSystem/IFE_1849843247_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 120)]
+    public unsafe partial struct ProjectileSignalInitSystem_IFE_1849843247_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileSignalInitSystem").Nested("IFE_1849843247_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (ProjectileSignalInitSystem_IFE_1849843247_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (ProjectileSignalInitSystem_IFE_1849843247_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ProjectileSignalInitSystem_IFE_1849843247_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.ProjectileSignalInitSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 120)]
+    public unsafe partial struct ProjectileSignalInitSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileSignalInitSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ProjectileSignalInitSystem_IFE_1849843247_0_TypeHandle __IFE_1849843247_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ProjectileSignalInitSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ProjectileSignalInitSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
     }
 
     // Footlong.Ballistics.ProjectileSignalInitSystem/__codegen__OnUpdate_000001E1$BurstDirectCall (Footlong.Ballistics.dll)
@@ -1238,14 +6002,25 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileSignalInitSystem").Nested("__codegen__OnUpdate_000001E1$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -1253,14 +6028,15 @@ namespace H3Game.Footlong.Ballistics
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -1309,6 +6085,1108 @@ namespace H3Game.Footlong.Ballistics
         }
     }
 
+    // Footlong.Ballistics.ProjectileSource (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 264)]
+    public unsafe partial struct ProjectileSource
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileSource"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Content.DamageSource Source;
+    }
+
+    // Footlong.Ballistics.ProjectileSourceCollider (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct ProjectileSourceCollider
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileSourceCollider"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.UnityEngine.EntityId ColliderID;
+    }
+
+    // Footlong.Ballistics.ProjectileStepRemaining (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 28)]
+    public unsafe partial struct ProjectileStepRemaining
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ProjectileStepRemaining"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float RemainingDeltaTime;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float CurStep;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public bool CastActive;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public global::H3Game.Unity.Mathematics.float3 PrevCastVec;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public float TotalTravelDistance;
+    }
+
+    // Footlong.Ballistics.RaycastHitComparer (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 12)]
+    public unsafe partial struct RaycastHitComparer
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "RaycastHitComparer"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Mathematics.float3 Reference;
+    }
+
+    // Footlong.Ballistics.ResolveFlightJob (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 328)]
+    public unsafe partial struct ResolveFlightJob
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ResolveFlightJob"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public int _entityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public global::H3Game.Footlong.Ballistics.ProjectileEnvironment Environment;
+        [global::System.Runtime.InteropServices.FieldOffset(88)] public int LayerMask;
+        [global::System.Runtime.InteropServices.FieldOffset(92)] public int LookbackOffset;
+        [global::System.Runtime.InteropServices.FieldOffset(96)] public global::H3Game.Footlong.Ballistics.ResolveFlightJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnChunkBegin", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnChunkEnd", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Execute", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__ThrowCodeGenException")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Run")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("RunByRef")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Run", "Unity.Entities.EntityQuery")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("RunByRef", "Unity.Entities.EntityQuery")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Schedule", "Unity.Jobs.JobHandle")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("ScheduleByRef", "Unity.Jobs.JobHandle")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Schedule")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("ScheduleByRef")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ScheduleParallel", "Unity.Jobs.JobHandle")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ScheduleParallelByRef", "Unity.Jobs.JobHandle")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m36;
+        static global::H3Lib.Il2CppMethod __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m38;
+        static global::H3Lib.Il2CppMethod __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ScheduleParallel")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ScheduleParallelByRef")) : __m42;
+        static global::H3Lib.Il2CppMethod __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery")) : __m44;
+        static global::H3Lib.Il2CppMethod __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery")) : __m46;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_integrateMarker")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_castMarker")) : __f1;
+        public bool OnChunkBegin(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int unfilteredChunkIndex, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&unfilteredChunkIndex);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void OnChunkEnd(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int unfilteredChunkIndex, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask, bool chunkWasExecuted)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&unfilteredChunkIndex);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&chunkWasExecuted);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Execute(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int chunkIndexInQuery, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&chunkIndexInQuery);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ThrowCodeGenException()
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint __r = _m6.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Run()
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                _m8.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void RunByRef()
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                _m10.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Run(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m12.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void RunByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m16.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m18.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m20.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m22.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Schedule()
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                _m24.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleByRef()
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                _m26.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Schedule(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m28.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m30.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m32.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m34.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m36.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m38.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void ScheduleParallel()
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                _m40.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallelByRef()
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                _m42.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m44.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveFlightJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m46.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _integrateMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _castMarker { get => _f1.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f1.SetStatic(value); }
+        /// <summary>The game methods of ResolveFlightJob, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod OnChunkBegin => _m0;
+            public static global::H3Lib.Il2CppMethod OnChunkEnd => _m2;
+            public static global::H3Lib.Il2CppMethod Execute => _m4;
+            public static global::H3Lib.Il2CppMethod __ThrowCodeGenException => _m6;
+            public static global::H3Lib.Il2CppMethod Run => _m8;
+            public static global::H3Lib.Il2CppMethod RunByRef => _m10;
+            public static global::H3Lib.Il2CppMethod Run_1 => _m12;
+            public static global::H3Lib.Il2CppMethod RunByRef_1 => _m14;
+            public static global::H3Lib.Il2CppMethod Schedule => _m16;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef => _m18;
+            public static global::H3Lib.Il2CppMethod Schedule_1 => _m20;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_1 => _m22;
+            public static global::H3Lib.Il2CppMethod Schedule_2 => _m24;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_2 => _m26;
+            public static global::H3Lib.Il2CppMethod Schedule_3 => _m28;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_3 => _m30;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m32;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef => _m34;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_1 => _m36;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_1 => _m38;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_2 => _m40;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_2 => _m42;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_3 => _m44;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_3 => _m46;
+        }
+    }
+
+    // Footlong.Ballistics.ResolveFlightJob/InternalCompiler (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct ResolveFlightJob_InternalCompiler
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ResolveFlightJob").Nested("InternalCompiler"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CheckForErrors", "System.Int32")) : __m0;
+        public static void CheckForErrors(int scheduleType)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&scheduleType);
+            _m0.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of ResolveFlightJob_InternalCompiler, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CheckForErrors => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ResolveFlightJob/InternalCompilerQueryAndHandleData (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 248)]
+    public unsafe partial struct ResolveFlightJob_InternalCompilerQueryAndHandleData
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ResolveFlightJob").Nested("InternalCompilerQueryAndHandleData"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ResolveFlightJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(232)] public global::H3Game.Unity.Entities.EntityQuery DefaultQuery;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Init", "Unity.Entities.SystemState&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run", "Footlong.Ballistics.ResolveFlightJob&", "Unity.Entities.EntityQuery")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Schedule", "Footlong.Ballistics.ResolveFlightJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ScheduleParallel", "Footlong.Ballistics.ResolveFlightJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.Ballistics.ResolveFlightJob&", "Unity.Entities.EntityQuery", "Unity.Entities.SystemState&")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.Ballistics.ResolveFlightJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("AssignEntityManager", "Footlong.Ballistics.ResolveFlightJob&", "Unity.Entities.EntityManager")) : __m14;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Init(ref global::H3Game.Unity.Entities.SystemState state, bool assignDefaultQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&assignDefaultQuery);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Run(ref global::H3Game.Footlong.Ballistics.ResolveFlightJob job, global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveFlightJob* __p0 = &job)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(ref global::H3Game.Footlong.Ballistics.ResolveFlightJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveFlightJob* __p0 = &job)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(ref global::H3Game.Footlong.Ballistics.ResolveFlightJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveFlightJob* __p0 = &job)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m8.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.Ballistics.ResolveFlightJob job, global::H3Game.Unity.Entities.EntityQuery query, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveFlightJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)__p2;
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.Ballistics.ResolveFlightJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveFlightJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void AssignEntityManager(ref global::H3Game.Footlong.Ballistics.ResolveFlightJob job, global::H3Game.Unity.Entities.EntityManager entityManager)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveFlightJob* __p0 = &job)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&entityManager);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ResolveFlightJob_InternalCompilerQueryAndHandleData, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod Init => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod Schedule => _m6;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m8;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray_1 => _m12;
+            public static global::H3Lib.Il2CppMethod AssignEntityManager => _m14;
+        }
+    }
+
+    // Footlong.Ballistics.ResolveFlightJob/InternalCompilerQueryAndHandleData/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 232)]
+    public unsafe partial struct ResolveFlightJob_InternalCompilerQueryAndHandleData_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ResolveFlightJob").Nested("InternalCompilerQueryAndHandleData").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m2;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Update(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ResolveFlightJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ResolveFlightJob_InternalCompilerQueryAndHandleData_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+            public static global::H3Lib.Il2CppMethod Update => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.ResolveHitsJob (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 488)]
+    public unsafe partial struct ResolveHitsJob
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ResolveHitsJob"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public int _entityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(208)] public bool HasSourceColliders;
+        [global::System.Runtime.InteropServices.FieldOffset(216)] public global::H3Game.Unity.Entities.EntityCommandBuffer_ParallelWriter ECB;
+        [global::System.Runtime.InteropServices.FieldOffset(232)] public int RandomSeed;
+        [global::System.Runtime.InteropServices.FieldOffset(240)] public double CurTime;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public int LookbackOffset;
+        [global::System.Runtime.InteropServices.FieldOffset(256)] public global::H3Game.Footlong.Ballistics.ResolveHitsJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnChunkBegin", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnChunkEnd", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Execute", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__ThrowCodeGenException")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Run")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("RunByRef")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Run", "Unity.Entities.EntityQuery")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("RunByRef", "Unity.Entities.EntityQuery")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Schedule", "Unity.Jobs.JobHandle")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("ScheduleByRef", "Unity.Jobs.JobHandle")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Schedule")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("ScheduleByRef")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ScheduleParallel", "Unity.Jobs.JobHandle")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ScheduleParallelByRef", "Unity.Jobs.JobHandle")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m36;
+        static global::H3Lib.Il2CppMethod __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m38;
+        static global::H3Lib.Il2CppMethod __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ScheduleParallel")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ScheduleParallelByRef")) : __m42;
+        static global::H3Lib.Il2CppMethod __m44;
+        static global::H3Lib.Il2CppMethod _m44 => __m44.IsNull ? (__m44 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery")) : __m44;
+        static global::H3Lib.Il2CppMethod __m46;
+        static global::H3Lib.Il2CppMethod _m46 => __m46.IsNull ? (__m46 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery")) : __m46;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_hitsMarker")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_moveMarker")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_materialsMarker")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_responseMarker")) : __f3;
+        static global::H3Lib.Il2CppField __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_eventsMarker")) : __f4;
+        public bool OnChunkBegin(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int unfilteredChunkIndex, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&unfilteredChunkIndex);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void OnChunkEnd(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int unfilteredChunkIndex, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask, bool chunkWasExecuted)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&unfilteredChunkIndex);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&chunkWasExecuted);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Execute(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int chunkIndexInQuery, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&chunkIndexInQuery);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ThrowCodeGenException()
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint __r = _m6.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Run()
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                _m8.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void RunByRef()
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                _m10.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Run(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m12.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void RunByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m16.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m18.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m20.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m22.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Schedule()
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                _m24.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleByRef()
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                _m26.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Schedule(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m28.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m30.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m32.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m34.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m36.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m38.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void ScheduleParallel()
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                _m40.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallelByRef()
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                _m42.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m44.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (ResolveHitsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m46.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _hitsMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _moveMarker { get => _f1.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f1.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _materialsMarker { get => _f2.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f2.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _responseMarker { get => _f3.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f3.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _eventsMarker { get => _f4.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f4.SetStatic(value); }
+        /// <summary>The game methods of ResolveHitsJob, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod OnChunkBegin => _m0;
+            public static global::H3Lib.Il2CppMethod OnChunkEnd => _m2;
+            public static global::H3Lib.Il2CppMethod Execute => _m4;
+            public static global::H3Lib.Il2CppMethod __ThrowCodeGenException => _m6;
+            public static global::H3Lib.Il2CppMethod Run => _m8;
+            public static global::H3Lib.Il2CppMethod RunByRef => _m10;
+            public static global::H3Lib.Il2CppMethod Run_1 => _m12;
+            public static global::H3Lib.Il2CppMethod RunByRef_1 => _m14;
+            public static global::H3Lib.Il2CppMethod Schedule => _m16;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef => _m18;
+            public static global::H3Lib.Il2CppMethod Schedule_1 => _m20;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_1 => _m22;
+            public static global::H3Lib.Il2CppMethod Schedule_2 => _m24;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_2 => _m26;
+            public static global::H3Lib.Il2CppMethod Schedule_3 => _m28;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_3 => _m30;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m32;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef => _m34;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_1 => _m36;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_1 => _m38;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_2 => _m40;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_2 => _m42;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_3 => _m44;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_3 => _m46;
+        }
+    }
+
+    // Footlong.Ballistics.ResolveHitsJob/InternalCompiler (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct ResolveHitsJob_InternalCompiler
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ResolveHitsJob").Nested("InternalCompiler"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CheckForErrors", "System.Int32")) : __m0;
+        public static void CheckForErrors(int scheduleType)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&scheduleType);
+            _m0.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of ResolveHitsJob_InternalCompiler, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CheckForErrors => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.ResolveHitsJob/InternalCompilerQueryAndHandleData (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 248)]
+    public unsafe partial struct ResolveHitsJob_InternalCompilerQueryAndHandleData
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ResolveHitsJob").Nested("InternalCompilerQueryAndHandleData"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.ResolveHitsJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(232)] public global::H3Game.Unity.Entities.EntityQuery DefaultQuery;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Init", "Unity.Entities.SystemState&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run", "Footlong.Ballistics.ResolveHitsJob&", "Unity.Entities.EntityQuery")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Schedule", "Footlong.Ballistics.ResolveHitsJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ScheduleParallel", "Footlong.Ballistics.ResolveHitsJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.Ballistics.ResolveHitsJob&", "Unity.Entities.EntityQuery", "Unity.Entities.SystemState&")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.Ballistics.ResolveHitsJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("AssignEntityManager", "Footlong.Ballistics.ResolveHitsJob&", "Unity.Entities.EntityManager")) : __m14;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Init(ref global::H3Game.Unity.Entities.SystemState state, bool assignDefaultQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&assignDefaultQuery);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Run(ref global::H3Game.Footlong.Ballistics.ResolveHitsJob job, global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveHitsJob* __p0 = &job)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(ref global::H3Game.Footlong.Ballistics.ResolveHitsJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveHitsJob* __p0 = &job)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(ref global::H3Game.Footlong.Ballistics.ResolveHitsJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveHitsJob* __p0 = &job)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m8.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.Ballistics.ResolveHitsJob job, global::H3Game.Unity.Entities.EntityQuery query, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveHitsJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)__p2;
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.Ballistics.ResolveHitsJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveHitsJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void AssignEntityManager(ref global::H3Game.Footlong.Ballistics.ResolveHitsJob job, global::H3Game.Unity.Entities.EntityManager entityManager)
+        {
+            fixed (global::H3Game.Footlong.Ballistics.ResolveHitsJob* __p0 = &job)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&entityManager);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ResolveHitsJob_InternalCompilerQueryAndHandleData, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod Init => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod Schedule => _m6;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m8;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray_1 => _m12;
+            public static global::H3Lib.Il2CppMethod AssignEntityManager => _m14;
+        }
+    }
+
+    // Footlong.Ballistics.ResolveHitsJob/InternalCompilerQueryAndHandleData/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 232)]
+    public unsafe partial struct ResolveHitsJob_InternalCompilerQueryAndHandleData_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "ResolveHitsJob").Nested("InternalCompilerQueryAndHandleData").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EntityTypeHandle __Unity_Entities_Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m2;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Update(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (ResolveHitsJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of ResolveHitsJob_InternalCompilerQueryAndHandleData_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+            public static global::H3Lib.Il2CppMethod Update => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.SpawnPositionSource (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct SpawnPositionSource
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "SpawnPositionSource"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
     // Footlong.Ballistics.SpawnPrefabFollower (Footlong.Ballistics.dll)
     public unsafe partial class SpawnPrefabFollower : global::H3Lib.Il2CppObject
     {
@@ -1331,13 +7209,24 @@ namespace H3Game.Footlong.Ballistics
             nint __r = _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
             return __r;
         }
-        public global::H3Lib.Unity.Transform? Source { get => global::H3Lib.Unity.Transform.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.Transform? Source { get => global::H3Game.UnityEngine.Transform.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         /// <summary>The game methods of SpawnPrefabFollower, for Hook.Install.</summary>
         public static class Methods
         {
             public static global::H3Lib.Il2CppMethod Dispose => _m0;
             public static global::H3Lib.Il2CppMethod Clone => _m2;
         }
+    }
+
+    // Footlong.Ballistics.TrailEventMarker (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 28)]
+    public unsafe partial struct TrailEventMarker
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "TrailEventMarker"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Mathematics.float3 Position;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public global::H3Game.Unity.Mathematics.float3 Normal;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public float Time;
     }
 
     // Footlong.Ballistics.TrailRenderData (Footlong.Ballistics.dll)
@@ -1352,21 +7241,23 @@ namespace H3Game.Footlong.Ballistics
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Dispose")) : __m2;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_segmentBuffer")) : __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Bounds")) : __f0;
         static global::H3Lib.Il2CppField __f1;
-        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_colorBuffer")) : __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_segmentBuffer")) : __f1;
         static global::H3Lib.Il2CppField __f2;
-        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_block")) : __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_colorBuffer")) : __f2;
         static global::H3Lib.Il2CppField __f3;
-        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_propPositions")) : __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("_block")) : __f3;
         static global::H3Lib.Il2CppField __f4;
-        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_propColors")) : __f4;
+        static global::H3Lib.Il2CppField _f4 => __f4.IsNull ? (__f4 = M.Class.Field("_propPositions")) : __f4;
         static global::H3Lib.Il2CppField __f5;
-        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_segmentCapacity")) : __f5;
-        public void Draw(nint camera, global::H3Game.Footlong.Ballistics.BulletTrailSettings? settings, int segmentCount)
+        static global::H3Lib.Il2CppField _f5 => __f5.IsNull ? (__f5 = M.Class.Field("_propColors")) : __f5;
+        static global::H3Lib.Il2CppField __f6;
+        static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_segmentCapacity")) : __f6;
+        public void Draw(global::H3Game.UnityEngine.Camera? camera, global::H3Game.Footlong.Ballistics.BulletTrailSettings? settings, int segmentCount)
         {
             nint* __a = stackalloc nint[3];
-            __a[0] = camera;
+            __a[0] = (nint)camera;
             __a[1] = (nint)settings;
             __a[2] = (nint)(&segmentCount);
             _m0.InvokeRaw(Ptr, __a);
@@ -1375,17 +7266,439 @@ namespace H3Game.Footlong.Ballistics
         {
             _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public nint _segmentBuffer { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _colorBuffer { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _block { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
-        public static int _propPositions { get => _f3.GetStatic<int>(); set => _f3.SetStatic(value); }
-        public static int _propColors { get => _f4.GetStatic<int>(); set => _f4.SetStatic(value); }
-        public int _segmentCapacity { get => _f5.Get<int>(Ptr); set => _f5.Set(Ptr, value); }
+        public global::H3Game.UnityEngine.Bounds Bounds { get => _f0.Get<global::H3Game.UnityEngine.Bounds>(Ptr); set => _f0.Set(Ptr, value); }
+        public global::H3Game.UnityEngine.GraphicsBuffer? _segmentBuffer { get => global::H3Game.UnityEngine.GraphicsBuffer.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.GraphicsBuffer? _colorBuffer { get => global::H3Game.UnityEngine.GraphicsBuffer.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.MaterialPropertyBlock? _block { get => global::H3Game.UnityEngine.MaterialPropertyBlock.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
+        public static int _propPositions { get => _f4.GetStatic<int>(); set => _f4.SetStatic(value); }
+        public static int _propColors { get => _f5.GetStatic<int>(); set => _f5.SetStatic(value); }
+        public int _segmentCapacity { get => _f6.Get<int>(Ptr); set => _f6.Set(Ptr, value); }
         /// <summary>The game methods of TrailRenderData, for Hook.Install.</summary>
         public static class Methods
         {
             public static global::H3Lib.Il2CppMethod Draw => _m0;
             public static global::H3Lib.Il2CppMethod Dispose => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.TrailSegment (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 32)]
+    public unsafe partial struct TrailSegment
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "TrailSegment"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Mathematics.float3 Position;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public float Time;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public global::H3Game.Unity.Mathematics.float4 Color;
+    }
+
+    // Footlong.Ballistics.TrailSettings (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct TrailSettings
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "TrailSettings"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public bool EnableTrails;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float SegmentLifetime;
+    }
+
+    // Footlong.Ballistics.TrailSettingsUpdateSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct TrailSettingsUpdateSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "TrailSettingsUpdateSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.TrailSettingsUpdateSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Entities.EntityQuery __query_1390960462_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m6;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (TrailSettingsUpdateSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of TrailSettingsUpdateSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m6;
+        }
+    }
+
+    // Footlong.Ballistics.TrailSettingsUpdateSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct TrailSettingsUpdateSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "TrailSettingsUpdateSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (TrailSettingsUpdateSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of TrailSettingsUpdateSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.UpdateSettingsSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct UpdateSettingsSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "UpdateSettingsSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.UpdateSettingsSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Entities.EntityQuery __query_115225915_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m6;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSettingsSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of UpdateSettingsSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m6;
+        }
+    }
+
+    // Footlong.Ballistics.UpdateSettingsSystem/SettingsSingleton (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct UpdateSettingsSystem_SettingsSingleton
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "UpdateSettingsSystem").Nested("SettingsSingleton"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int LayerMask;
+    }
+
+    // Footlong.Ballistics.UpdateSettingsSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct UpdateSettingsSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "UpdateSettingsSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSettingsSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSettingsSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.Velocity (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 28)]
+    public unsafe partial struct Velocity
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "Velocity"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Mathematics.float3 InitialVelocity;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public global::H3Game.Unity.Mathematics.float3 CurrentVelocity;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public float RotVelocity;
+    }
+
+    // Footlong.Ballistics.VfxTrail (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct VfxTrail
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrail"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.Ballistics.VfxTrailBounds (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct VfxTrailBounds
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailBounds"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.UnityEngine.Bounds Value;
+    }
+
+    // Footlong.Ballistics.VfxTrailExtractionSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 200)]
+    public unsafe partial struct VfxTrailExtractionSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailExtractionSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(184)] public global::H3Game.Unity.Entities.EntityQuery __query_1237298519_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m6;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (VfxTrailExtractionSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of VfxTrailExtractionSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m6;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailExtractionSystem/IFE_1237298519_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct VfxTrailExtractionSystem_IFE_1237298519_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailExtractionSystem").Nested("IFE_1237298519_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.VfxTrailExtractionSystem.IFE_1237298519_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of VfxTrailExtractionSystem_IFE_1237298519_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailExtractionSystem/IFE_1237298519_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 512)]
+    public unsafe partial struct VfxTrailExtractionSystem_IFE_1237298519_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailExtractionSystem").Nested("IFE_1237298519_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(432)] public global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(504)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(508)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_Enumerator GetEnumerator()
+        {
+            fixed (VfxTrailExtractionSystem_IFE_1237298519_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of VfxTrailExtractionSystem_IFE_1237298519_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailExtractionSystem/IFE_1237298519_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 72)]
+    public unsafe partial struct VfxTrailExtractionSystem_IFE_1237298519_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailExtractionSystem").Nested("IFE_1237298519_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint item2_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public nint item4_IntPtr;
+    }
+
+    // Footlong.Ballistics.VfxTrailExtractionSystem/IFE_1237298519_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 184)]
+    public unsafe partial struct VfxTrailExtractionSystem_IFE_1237298519_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailExtractionSystem").Nested("IFE_1237298519_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (VfxTrailExtractionSystem_IFE_1237298519_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (VfxTrailExtractionSystem_IFE_1237298519_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of VfxTrailExtractionSystem_IFE_1237298519_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailExtractionSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 184)]
+    public unsafe partial struct VfxTrailExtractionSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailExtractionSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.VfxTrailExtractionSystem_IFE_1237298519_0_TypeHandle __IFE_1237298519_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (VfxTrailExtractionSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of VfxTrailExtractionSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
         }
     }
 
@@ -1397,14 +7710,25 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailExtractionSystem").Nested("__codegen__OnUpdate_0000024D$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -1412,14 +7736,15 @@ namespace H3Game.Footlong.Ballistics
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -1468,6 +7793,195 @@ namespace H3Game.Footlong.Ballistics
         }
     }
 
+    // Footlong.Ballistics.VfxTrailInitializationSystem (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 64)]
+    public unsafe partial struct VfxTrailInitializationSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailInitializationSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public global::H3Game.Unity.Entities.EntityQuery __query_1237298488_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (VfxTrailInitializationSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of VfxTrailInitializationSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailInitializationSystem/IFE_1237298488_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct VfxTrailInitializationSystem_IFE_1237298488_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailInitializationSystem").Nested("IFE_1237298488_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.VfxTrailInitializationSystem.IFE_1237298488_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of VfxTrailInitializationSystem_IFE_1237298488_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailInitializationSystem/IFE_1237298488_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 320)]
+    public unsafe partial struct VfxTrailInitializationSystem_IFE_1237298488_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailInitializationSystem").Nested("IFE_1237298488_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(316)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_Enumerator GetEnumerator()
+        {
+            fixed (VfxTrailInitializationSystem_IFE_1237298488_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of VfxTrailInitializationSystem_IFE_1237298488_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailInitializationSystem/IFE_1237298488_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct VfxTrailInitializationSystem_IFE_1237298488_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailInitializationSystem").Nested("IFE_1237298488_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.Ballistics.VfxTrailInitializationSystem/IFE_1237298488_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct VfxTrailInitializationSystem_IFE_1237298488_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailInitializationSystem").Nested("IFE_1237298488_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (VfxTrailInitializationSystem_IFE_1237298488_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (VfxTrailInitializationSystem_IFE_1237298488_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of VfxTrailInitializationSystem_IFE_1237298488_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailInitializationSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct VfxTrailInitializationSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailInitializationSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.VfxTrailInitializationSystem_IFE_1237298488_0_TypeHandle __IFE_1237298488_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (VfxTrailInitializationSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of VfxTrailInitializationSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
     // Footlong.Ballistics.VfxTrailRenderData (Footlong.Ballistics.dll)
     public unsafe partial class VfxTrailRenderData : global::H3Lib.Il2CppObject
     {
@@ -1476,7 +7990,11 @@ namespace H3Game.Footlong.Ballistics
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailRenderData"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Dispose")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("RotateAroundAxis", "Unity.Mathematics.float3", "Unity.Mathematics.float3", "System.Single")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Draw", "UnityEngine.Camera", "Footlong.Ballistics.VfxTrail", "UnityEngine.Bounds", "System.Int32")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Dispose")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_segmentBuffer")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -1493,13 +8011,31 @@ namespace H3Game.Footlong.Ballistics
         static global::H3Lib.Il2CppField _f6 => __f6.IsNull ? (__f6 = M.Class.Field("_propSides")) : __f6;
         static global::H3Lib.Il2CppField __f7;
         static global::H3Lib.Il2CppField _f7 => __f7.IsNull ? (__f7 = M.Class.Field("_segmentCapacity")) : __f7;
+        public static global::H3Game.Unity.Mathematics.float3 RotateAroundAxis(global::H3Game.Unity.Mathematics.float3 v, global::H3Game.Unity.Mathematics.float3 axis, float angle)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)(&v);
+            __a[1] = (nint)(&axis);
+            __a[2] = (nint)(&angle);
+            nint __r = _m0.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.float3*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public void Draw(global::H3Game.UnityEngine.Camera? camera, global::H3Game.Footlong.Ballistics.VfxTrail trail, global::H3Game.UnityEngine.Bounds bounds, int segmentCount)
+        {
+            nint* __a = stackalloc nint[4];
+            __a[0] = (nint)camera;
+            __a[1] = (nint)(&trail);
+            __a[2] = (nint)(&bounds);
+            __a[3] = (nint)(&segmentCount);
+            _m2.InvokeRaw(Ptr, __a);
+        }
         public void Dispose()
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public nint _segmentBuffer { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
-        public nint _normalBuffer { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
-        public nint _trailBlock { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        public global::H3Game.UnityEngine.GraphicsBuffer? _segmentBuffer { get => global::H3Game.UnityEngine.GraphicsBuffer.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.GraphicsBuffer? _normalBuffer { get => global::H3Game.UnityEngine.GraphicsBuffer.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        public global::H3Game.UnityEngine.MaterialPropertyBlock? _trailBlock { get => global::H3Game.UnityEngine.MaterialPropertyBlock.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public static int _propPositions { get => _f3.GetStatic<int>(); set => _f3.SetStatic(value); }
         public static int _propNormals { get => _f4.GetStatic<int>(); set => _f4.SetStatic(value); }
         public static int _propSegmentCount { get => _f5.GetStatic<int>(); set => _f5.SetStatic(value); }
@@ -1508,7 +8044,9 @@ namespace H3Game.Footlong.Ballistics
         /// <summary>The game methods of VfxTrailRenderData, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod Dispose => _m0;
+            public static global::H3Lib.Il2CppMethod RotateAroundAxis => _m0;
+            public static global::H3Lib.Il2CppMethod Draw => _m2;
+            public static global::H3Lib.Il2CppMethod Dispose => _m4;
         }
     }
 
@@ -1524,13 +8062,21 @@ namespace H3Game.Footlong.Ballistics
         static global::H3Lib.Il2CppMethod __m2;
         static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnDestroy")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnUpdate")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnBeginCameraRendering", "UnityEngine.Rendering.ScriptableRenderContext", "UnityEngine.Camera")) : __m4;
         static global::H3Lib.Il2CppMethod __m6;
-        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("OnCreateForCompiler")) : __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("OnUpdate")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("OnCreateForCompiler")) : __m10;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_renderers")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_activeTrails")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("__TypeHandle")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("__query_1237298735_0")) : __f3;
         public void OnCreate()
         {
             _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
@@ -1539,24 +8085,207 @@ namespace H3Game.Footlong.Ballistics
         {
             _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public void OnUpdate()
+        public void OnBeginCameraRendering(global::H3Game.UnityEngine.Rendering.ScriptableRenderContext ctx, global::H3Game.UnityEngine.Camera? camera)
         {
-            _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&ctx);
+            __a[1] = (nint)camera;
+            _m4.InvokeRaw(Ptr, __a);
         }
-        public void OnCreateForCompiler()
+        public void OnUpdate()
         {
             _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m8.InvokeRaw(Ptr, __a);
+            }
+        }
+        public void OnCreateForCompiler()
+        {
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
+        }
         public nint _renderers { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint _activeTrails { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        public global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_TypeHandle __TypeHandle { get => _f2.Get<global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_TypeHandle>(Ptr); set => _f2.Set(Ptr, value); }
+        public global::H3Game.Unity.Entities.EntityQuery __query_1237298735_0 { get => _f3.Get<global::H3Game.Unity.Entities.EntityQuery>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>The game methods of VfxTrailRenderSystem, for Hook.Install.</summary>
         public static class Methods
         {
             public static global::H3Lib.Il2CppMethod OnCreate => _m0;
             public static global::H3Lib.Il2CppMethod OnDestroy => _m2;
-            public static global::H3Lib.Il2CppMethod OnUpdate => _m4;
-            public static global::H3Lib.Il2CppMethod OnCreateForCompiler => _m6;
+            public static global::H3Lib.Il2CppMethod OnBeginCameraRendering => _m4;
+            public static global::H3Lib.Il2CppMethod OnUpdate => _m6;
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m8;
+            public static global::H3Lib.Il2CppMethod OnCreateForCompiler => _m10;
         }
+    }
+
+    // Footlong.Ballistics.VfxTrailRenderSystem/IFE_1237298735_0 (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct VfxTrailRenderSystem_IFE_1237298735_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailRenderSystem").Nested("IFE_1237298735_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.Ballistics.VfxTrailRenderSystem.IFE_1237298735_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of VfxTrailRenderSystem_IFE_1237298735_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailRenderSystem/IFE_1237298735_0/Enumerator (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 424)]
+    public unsafe partial struct VfxTrailRenderSystem_IFE_1237298735_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailRenderSystem").Nested("IFE_1237298735_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(368)] public global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(416)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(420)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_Enumerator GetEnumerator()
+        {
+            fixed (VfxTrailRenderSystem_IFE_1237298735_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of VfxTrailRenderSystem_IFE_1237298735_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailRenderSystem/IFE_1237298735_0/ResolvedChunk (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct VfxTrailRenderSystem_IFE_1237298735_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailRenderSystem").Nested("IFE_1237298735_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint item2_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.Ballistics.VfxTrailRenderSystem/IFE_1237298735_0/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 120)]
+    public unsafe partial struct VfxTrailRenderSystem_IFE_1237298735_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailRenderSystem").Nested("IFE_1237298735_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(112)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (VfxTrailRenderSystem_IFE_1237298735_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (VfxTrailRenderSystem_IFE_1237298735_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of VfxTrailRenderSystem_IFE_1237298735_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailRenderSystem/TypeHandle (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 120)]
+    public unsafe partial struct VfxTrailRenderSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailRenderSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.Ballistics.VfxTrailRenderSystem_IFE_1237298735_0_TypeHandle __IFE_1237298735_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (VfxTrailRenderSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of VfxTrailRenderSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.Ballistics.VfxTrailRuntimeSettings (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct VfxTrailRuntimeSettings
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailRuntimeSettings"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Lifetime;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float Width;
+    }
+
+    // Footlong.Ballistics.VfxTrailSegment (Footlong.Ballistics.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct VfxTrailSegment
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Ballistics", "VfxTrailSegment"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Mathematics.float3 Position;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public float Time;
     }
 
     // Footlong.Ballistics.VfxTrailShaderProperties (Footlong.Ballistics.dll)

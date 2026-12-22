@@ -86,7 +86,8 @@ the compiled il2cpp ones: `(self, args..., const MethodInfo*)`; static methods h
 
 ### `gc.hpp`
 
-`GcHandle h(obj)`: RAII strong handle (`il2cpp_gchandle_new`/`free`), move-only, `h.get()`.
+`GcHandle h(obj)`: RAII strong handle (`il2cpp_gchandle_new`/`free`), move-only, `h.get()`. Freeing one crashed before h3lib 0.1.2 (handles are
+pointers in Unity 6, and were cut to 32 bits).
 `keep_forever(obj)` takes a handle that is never freed, for objects handed to the game for good.
 
 ### `mod.hpp`, `log.hpp`, `config.hpp`

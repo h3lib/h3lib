@@ -5,7 +5,6 @@
 // Texture2D had been). Hold such objects with a GC handle.
 #pragma once
 
-#include <cstdint>
 #include <utility>
 
 #include "h3lib/il2cpp.hpp"
@@ -20,11 +19,11 @@ public:
     explicit GcHandle(void* obj, bool pinned = false) { reset(obj, pinned); }
     ~GcHandle() { reset(); }
 
-    GcHandle(GcHandle&& o) noexcept : handle_(std::exchange(o.handle_, 0)) {}
+    GcHandle(GcHandle&& o) noexcept : handle_(std::exchange(o.handle_, nullptr)) {}
     GcHandle& operator=(GcHandle&& o) noexcept {
         if (this != &o) {
             reset();
-            handle_ = std::exchange(o.handle_, 0);
+            handle_ = std::exchange(o.handle_, nullptr);
         }
         return *this;
     }
@@ -33,7 +32,7 @@ public:
 
     void reset(void* obj = nullptr, bool pinned = false) {
         if (handle_) il2cpp::api::gchandle_free(handle_);
-        handle_ = obj ? il2cpp::api::gchandle_new(static_cast<Il2CppObject*>(obj), pinned) : 0;
+        handle_ = obj ? il2cpp::api::gchandle_new(static_cast<Il2CppObject*>(obj), pinned) : nullptr;
     }
 
     Il2CppObject* get() const { return handle_ ? il2cpp::api::gchandle_get_target(handle_) : nullptr; }
@@ -41,10 +40,10 @@ public:
     T* as() const {
         return reinterpret_cast<T*>(get());
     }
-    explicit operator bool() const { return handle_ != 0; }
+    explicit operator bool() const { return handle_ != nullptr; }
 
 private:
-    uint32_t handle_ = 0;
+    void* handle_ = nullptr;
 };
 
 // Takes a strong handle that is never freed, and returns obj. For objects handed to the game that

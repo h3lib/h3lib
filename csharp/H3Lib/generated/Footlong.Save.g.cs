@@ -58,6 +58,44 @@ namespace H3Game.Footlong.Save
         }
     }
 
+    // Footlong.Save.NamespacedName (Footlong.Save.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct NamespacedName
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Save", "NamespacedName"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint __Namespace_field;
+        public string? Namespace_field { get => global::H3Lib.Il2Cpp.ToManaged(__Namespace_field); set => __Namespace_field = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __Name_field;
+        public string? Name_field { get => global::H3Lib.Il2Cpp.ToManaged(__Name_field); set => __Name_field = value == null ? 0 : global::H3Lib.Il2Cpp.String(value); }
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Namespace")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Name")) : __m2;
+        public string Namespace
+        {
+            get
+            {
+                fixed (NamespacedName* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return global::H3Lib.Il2Cpp.ToManaged(__r);
+                }
+            }
+        }
+        public string Name
+        {
+            get
+            {
+                fixed (NamespacedName* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return global::H3Lib.Il2Cpp.ToManaged(__r);
+                }
+            }
+        }
+    }
+
     // Footlong.Save.SaveComponentNotFoundException (Footlong.Save.dll)
     public unsafe partial class SaveComponentNotFoundException : global::H3Lib.Il2CppObject
     {
@@ -83,23 +121,27 @@ namespace H3Game.Footlong.Save
         static global::H3Lib.Il2CppMethod __m6;
         static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("GetFilePath", "System.String", "System.String")) : __m6;
         static global::H3Lib.Il2CppMethod __m8;
-        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Save", "System.Boolean")) : __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("GetFilePath", "Footlong.Save.NamespacedName")) : __m8;
         static global::H3Lib.Il2CppMethod __m10;
-        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Dispose")) : __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Save", "System.Boolean")) : __m10;
         static global::H3Lib.Il2CppMethod __m12;
-        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ValidateNamespaceName", "System.String", "System.String")) : __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Dispose")) : __m12;
         static global::H3Lib.Il2CppMethod __m14;
-        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("CheckFileName", "System.String")) : __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ValidateNamespaceName", "System.String", "System.String")) : __m14;
         static global::H3Lib.Il2CppMethod __m16;
-        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("GetFilePathInternal", "System.String", "System.String")) : __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("CheckFileName", "System.String")) : __m16;
         static global::H3Lib.Il2CppMethod __m18;
-        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("GetDictKey", "System.String", "System.String")) : __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("GetFilePathInternal", "System.String", "System.String")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("GetDictKey", "System.String", "System.String")) : __m20;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_rootFolder")) : __f0;
         static global::H3Lib.Il2CppField __f1;
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_loadedSaveComponents")) : __f1;
         static global::H3Lib.Il2CppField __f2;
         static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_disposed")) : __f2;
+        static global::H3Lib.Il2CppField __f3;
+        static global::H3Lib.Il2CppField _f3 => __f3.IsNull ? (__f3 = M.Class.Field("s_saveMarker")) : __f3;
         public nint JsonSerializerSettings
         {
             get
@@ -130,28 +172,35 @@ namespace H3Game.Footlong.Save
             nint __r = _m6.ForObject(Ptr).InvokeRaw(Ptr, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
+        public string GetFilePath(global::H3Game.Footlong.Save.NamespacedName namespacedName)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&namespacedName);
+            nint __r = _m8.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            return global::H3Lib.Il2Cpp.ToManaged(__r);
+        }
         public void Save(bool immediate)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = (nint)(&immediate);
-            _m8.ForObject(Ptr).InvokeRaw(Ptr, __a);
+            _m10.ForObject(Ptr).InvokeRaw(Ptr, __a);
         }
         public void Dispose()
         {
-            _m10.ForObject(Ptr).InvokeRaw(Ptr, null);
+            _m12.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
         public static void ValidateNamespaceName(string @namespace, string name)
         {
             nint* __a = stackalloc nint[2];
             __a[0] = @namespace == null ? 0 : global::H3Lib.Il2Cpp.String(@namespace);
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            _m12.InvokeRaw(0, __a);
+            _m14.InvokeRaw(0, __a);
         }
         public static bool CheckFileName(string fileName)
         {
             nint* __a = stackalloc nint[1];
             __a[0] = fileName == null ? 0 : global::H3Lib.Il2Cpp.String(fileName);
-            nint __r = _m14.InvokeRaw(0, __a);
+            nint __r = _m16.InvokeRaw(0, __a);
             return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public string GetFilePathInternal(string @namespace, string name)
@@ -159,7 +208,7 @@ namespace H3Game.Footlong.Save
             nint* __a = stackalloc nint[2];
             __a[0] = @namespace == null ? 0 : global::H3Lib.Il2Cpp.String(@namespace);
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            nint __r = _m16.InvokeRaw(Ptr, __a);
+            nint __r = _m18.InvokeRaw(Ptr, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public string GetDictKey(string @namespace, string name)
@@ -167,22 +216,24 @@ namespace H3Game.Footlong.Save
             nint* __a = stackalloc nint[2];
             __a[0] = @namespace == null ? 0 : global::H3Lib.Il2Cpp.String(@namespace);
             __a[1] = name == null ? 0 : global::H3Lib.Il2Cpp.String(name);
-            nint __r = _m18.InvokeRaw(Ptr, __a);
+            nint __r = _m20.InvokeRaw(Ptr, __a);
             return global::H3Lib.Il2Cpp.ToManaged(__r);
         }
         public string _rootFolder { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public nint _loadedSaveComponents { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public bool _disposed { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker s_saveMarker { get => _f3.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f3.SetStatic(value); }
         /// <summary>The game methods of SaveDataScope, for Hook.Install.</summary>
         public static class Methods
         {
             public static global::H3Lib.Il2CppMethod GetFilePath => _m6;
-            public static global::H3Lib.Il2CppMethod Save => _m8;
-            public static global::H3Lib.Il2CppMethod Dispose => _m10;
-            public static global::H3Lib.Il2CppMethod ValidateNamespaceName => _m12;
-            public static global::H3Lib.Il2CppMethod CheckFileName => _m14;
-            public static global::H3Lib.Il2CppMethod GetFilePathInternal => _m16;
-            public static global::H3Lib.Il2CppMethod GetDictKey => _m18;
+            public static global::H3Lib.Il2CppMethod GetFilePath_1 => _m8;
+            public static global::H3Lib.Il2CppMethod Save => _m10;
+            public static global::H3Lib.Il2CppMethod Dispose => _m12;
+            public static global::H3Lib.Il2CppMethod ValidateNamespaceName => _m14;
+            public static global::H3Lib.Il2CppMethod CheckFileName => _m16;
+            public static global::H3Lib.Il2CppMethod GetFilePathInternal => _m18;
+            public static global::H3Lib.Il2CppMethod GetDictKey => _m20;
         }
     }
 
@@ -351,6 +402,43 @@ namespace H3Game.Footlong.Save
             public static global::H3Lib.Il2CppMethod Invoke => _m0;
             public static global::H3Lib.Il2CppMethod BeginInvoke => _m2;
             public static global::H3Lib.Il2CppMethod EndInvoke => _m4;
+        }
+    }
+
+    // Footlong.Save.VersionedJsonSaveComponent/Migration (Footlong.Save.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct VersionedJsonSaveComponent_Migration
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.Save", "VersionedJsonSaveComponent").Nested("Migration"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int Version_field;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint __Delegate_field;
+        public global::H3Game.Footlong.Save.VersionedJsonSaveComponent_MigrateDelegate? Delegate_field { get => global::H3Game.Footlong.Save.VersionedJsonSaveComponent_MigrateDelegate.From(__Delegate_field); set => __Delegate_field = (nint)value; }
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Version")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Delegate")) : __m2;
+        public int Version
+        {
+            get
+            {
+                fixed (VersionedJsonSaveComponent_Migration* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Game.Footlong.Save.VersionedJsonSaveComponent_MigrateDelegate? Delegate
+        {
+            get
+            {
+                fixed (VersionedJsonSaveComponent_Migration* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return global::H3Game.Footlong.Save.VersionedJsonSaveComponent_MigrateDelegate.From(__r);
+                }
+            }
         }
     }
 

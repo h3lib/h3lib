@@ -7,3 +7,4 @@ obj/
 test-backup/
 set-rustdesk-password.ps1
 metadata/
+__pycache__/

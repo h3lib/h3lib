@@ -1,4 +1,4 @@
-# H3Lib (C#) 0.2
+# H3Lib (C#) 0.5
 
 Write H3VR2 mods in C#. H3Lib is the C# side of [h3lib](../../h3lib): the same il2cpp access,
 hooks, logging and config, plus typed wrappers for every class of the game's own code, generated
@@ -16,9 +16,9 @@ A mod is compiled ahead of time with .NET NativeAOT into an arm64 Android `.so` 
 `setup`/`load`/`late_load`, so H3MP2's loader loads it like a C++ mod. Each mod carries its own
 small .NET runtime (about 1 MB); there is no JIT and nothing to install on the device.
 
-Tested on 2026-12-20 on the XR simulator (game 20261210B): two C# mods and C++ MODR in one game,
-hooks chained across all three, and the C# Sandbox Vendo, written on the generated wrappers, with a
-log identical line for line to the C++ one.
+Tested on 2026-12-22 on the XR simulator (game 20261210B): two C# mods and C++ MODR in one game,
+hooks chained across all three, and the C# Sandbox Vendo and MODR, written on the generated wrappers, with
+logs that match the C++ ones.
 
 ## A mod
 
@@ -114,7 +114,9 @@ Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-v
 | `field.GetObject(obj)` / `SetObject(obj, value)` | Fields holding objects (classes, strings, arrays). |
 | `field.Get<T>(obj)` / `Set<T>(obj, value)` | Value-type fields. |
 | `Hook.Install(method, replacement)` | Swaps the method's code pointer; returns the old one to call as the original. Chains with other mods' hooks, C++ or C#. |
-| `GcHandle`, `GcHandle.KeepForever(obj)` | Keep a game object alive across frames. |
+| `GcHandle`, `GcHandle.KeepForever(obj)` | Keep a game object alive across frames. Freeing one crashed before 0.5 (handles are pointers in Unity 6, and were cut to 32 bits). |
+| `VendoApps.Add(vendos, new AppSpec(name, color, icon, text))` | Adds an app to a vendo: a copy of FivR with your name, colour, icon and text page. Call it from a `VendOS.Start` hook, before the original. The single steps (`CopyFivR`, `SetNameColor`, `SetTextPage`...) are public too; [modr-cs](../modr-cs) uses them. |
+| `VendoApps.MakeSprite(w, h, pixels)` | A sprite from RGBA pixels, bottom row first, safe to use as an app icon. |
 | `Il2Cpp.String(s)`, `Il2Cpp.ToManaged(str)` | Game strings to and from C#. |
 | `Il2Cpp.ClassOf(obj)`, `Unbox<T>`, `ArrayData<T>`, `ArrayLength` | |
 | `Config.Load(path)`, `ModData.Path`, `ModData.Combine(rel)` | `key=value` config files, same format as the C++ one. `ModData.Path` is `/sdcard/ModData/com.rustltd.h3vr2`. |
@@ -124,16 +126,21 @@ Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-v
 `Il2CppObject` subclasses wrap a game object pointer with C# properties: `X.From(ptr)` (null for 0)
 or `new X(ptr)`. They convert to `nint` implicitly and compare by pointer.
 
-**Hand-written, `H3Lib.Unity`:** `UnityObject` (`name`, `Instantiate`, `Destroy`), `GameObject`,
-`Component`, `Behaviour` (`enabled`), `MonoBehaviour`, `Transform` (`position`, `localPosition`,
-`right`/`forward`/`up`, `parent`, `SetParent`); structs `Vector3` (with operators), `Vector2`,
-`Quaternion`, `Color`, `Color32`, `Rect`. These use direct calls.
+**Hand-written, `H3Lib.Unity`:** the Unity math structs `Vector3` (with operators), `Vector2`,
+`Quaternion`, `Color`, `Color32`, `Rect`. They have the game's value layout, so they pass straight
+to and from game calls.
 
-**Generated, `H3Game.*`:** every non-generic class and enum of the game's Footlong assemblies (2206
-types), in namespace `H3Game.<game namespace>`; nested classes are flattened to `Outer_Inner`. So
-`Footlong.Vendo` is `H3Game.Footlong.Vendo`, and `Footlong.VendOS.VendOS` is
-`H3Game.Footlong.VendOS.VendOS` (an alias, `using VendOS = H3Game.Footlong.VendOS.VendOS;`, reads best).
-Each wrapper derives from its game parent's wrapper (the hand-written ones for Unity's core classes) and has:
+**Generated, `H3Game.*`:** every non-generic class, struct and enum of the game's assemblies — `Footlong*`
+and the Unity engine modules (`UnityEngine*`, `Unity.InputSystem`, `Unity.TextMeshPro`), plus the structs they use
+from other assemblies (6840 types in all) — in namespace
+`H3Game.<game namespace>`; nested classes are flattened to `Outer_Inner`. So `Footlong.Vendo` is
+`H3Game.Footlong.Vendo`, `Footlong.VendOS.VendOS` is `H3Game.Footlong.VendOS.VendOS` (an alias,
+`using VendOS = H3Game.Footlong.VendOS.VendOS;`, reads best), and Unity's own classes are
+`H3Game.UnityEngine.Object`, `.GameObject`, `.Component`, `.Behaviour`, `.MonoBehaviour`,
+`.Transform`, `.Camera`, `.Physics`, `.Rigidbody`, `.Renderer`, `.Material`, `.Canvas`, `.Button`,
+`.RectTransform`, `H3Game.UnityEngine.UI.*`, `H3Game.UnityEngine.InputSystem.*`, ... (`using
+UnityEngine = H3Game.UnityEngine;` reads best). Each wrapper derives from its game parent's wrapper
+and has:
 
 | | |
 |---|---|
@@ -144,20 +151,44 @@ Each wrapper derives from its game parent's wrapper (the hand-written ones for U
 
 Calls go through `il2cpp_runtime_invoke`, so a game exception becomes an `Il2CppException` you can
 catch, and virtual methods run the object's override. Each method or field is looked up the first
-time it's used. Types: primitives and the game's enums as themselves, `string`, the Unity structs
-above, wrapped classes as their wrapper, any other object as `nint`. Members using anything else
-(by-ref and pointer parameters, other structs, generic parameters) are left out: about 1400 methods,
-1600 fields and 270 properties. Unused wrappers are trimmed from the `.so`; a mod stays about 1 MB.
+time it's used. Types: primitives and the game's enums as themselves, `string`, the Unity math
+structs above, generated structs, wrapped classes as their wrapper, any other object as `nint`. Wrapper-typed
+properties and returns are nullable (`Transform?`); add `!` where you know it is not null. Members
+using anything else (pointers, generic structs such as `Nullable<T>`, generic parameters, by-ref
+returns) are left out: about 1500 methods, 700 fields and 200 properties across all generated types. Unused
+wrappers are trimmed from the `.so`; a mod stays about 1 MB.
+
+**Structs** have the game's exact size and field offsets, with the game's field names, and their own
+properties and methods. A field the wrappers can't express is left out, but its bytes are kept.
+
+**By-ref parameters** (`ref` and `out` alike: il2cpp's metadata doesn't tell them apart) are C# `ref`
+parameters, so give the variable a value first:
+
+```csharp
+UnityEngine.RaycastHit hit = default;
+if (UnityEngine.Physics.Raycast(from, direction, ref hit))
+    Log.Info($"{hit.collider?.name} at {hit.point}");
+```
+
+A struct property returns a copy, as in any C#: change the copy and assign it back
+(`var t = vendo.soundCooldown; t.resetTime = 1; vendo.soundCooldown = t;`).
 
 ### Regenerating (after a game update)
 
 1. Build `csharp/h3dump` and install it with `tools/run-sim-test.ps1 -Install csharp\h3dump`
    (it dumps at the start screen, no input needed; about 10 s, 47 MB). Remove it afterwards.
 2. Move `<ModData>/h3dump.json` to `metadata/h3dump.json` (not in git).
-3. `python tools/gen_wrappers.py metadata/h3dump.json csharp/H3Lib/generated` (other assemblies: add
-   prefixes, e.g. `Footlong Unity.XR`).
+3. `python tools/gen_wrappers.py metadata/h3dump.json csharp/H3Lib/generated` (by default prefixes
+   `Footlong`, `UnityEngine` and `Unity.InputSystem`; other assemblies: add prefixes, e.g.
+   `Unity.TextMeshPro Unity.Entities`).
+4. `D:\dotnet\dotnet run --project tools/check-structs -c Release -- metadata/h3dump.json` checks the
+   C# size of every struct against the game's, on the PC, in a few seconds.
 
 ## Gotchas
+
+- **Unity members the game never uses don't exist.** The game build strips them, so the wrappers
+  don't have them either (`Animator.speed`, for example). A compile error on a well-known Unity
+  member usually means that.
 
 - **`load()` runs on a thread il2cpp's GC doesn't know.** The loader calls it on the process's main
   thread (tid = pid), not Unity's. If game code allocates enough there to start a garbage collection,
@@ -190,5 +221,4 @@ above, wrapped classes as their wrapper, any other object as `nint`. Members usi
 
 ## Not yet
 
-Wrappers for Unity's own modules and for game structs, generic types, vendo app helpers (h3lib's
-`vendo::`), inline hooks, a shared runtime for all C# mods.
+Wrappers for generic types and generic structs, pointer parameters, inline hooks, a shared runtime for all C# mods.

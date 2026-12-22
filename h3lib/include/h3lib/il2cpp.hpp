@@ -58,9 +58,10 @@ extern Il2CppArray* (*array_new)(Il2CppClass*, uintptr_t);
 extern size_t (*field_get_offset)(FieldInfo*);
 extern void (*field_get_value)(Il2CppObject*, FieldInfo*, void*);
 extern void (*field_set_value)(Il2CppObject*, FieldInfo*, void*);
-extern uint32_t (*gchandle_new)(Il2CppObject*, bool);
-extern void (*gchandle_free)(uint32_t);
-extern Il2CppObject* (*gchandle_get_target)(uint32_t);
+// Unity 6: a handle is a pointer (Il2CppGCHandle), not the 32-bit number older versions had.
+extern void* (*gchandle_new)(Il2CppObject*, bool);
+extern void (*gchandle_free)(void*);
+extern Il2CppObject* (*gchandle_get_target)(void*);
 }  // namespace api
 
 // Resolves every export above with dlsym from the already-loaded libil2cpp.so. Logs each missing

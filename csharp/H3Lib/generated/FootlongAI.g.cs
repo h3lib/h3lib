@@ -56,12 +56,242 @@ namespace H3Game
 
 namespace H3Game.Footlong.AI
 {
+    // Footlong.AI.AIAudio (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct AIAudio
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIAudio"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Volume;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public global::H3Game.Footlong.AI.AIAudio_SoundType Type;
+    }
+
     public enum AIAudio_SoundType : int
     {
         Gunshot = 0,
         Explosion = 1,
         BulletImpact = 2,
         Misc = 3,
+    }
+
+    // Footlong.AI.AIBuild (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct AIBuild
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIBuild"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Entity Entity;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Entities.EntityManager Em;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("WithShape", "Footlong.AI.AIShape")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("WithVisual", "Footlong.AI.AIVisual")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("WithTeam", "System.Int32")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("AsEvent", "Footlong.AI.AIEvent")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("WithSensor", "Footlong.AI.AISensor", "Unity.Entities.EntityQueryBuilder", "System.Single", "System.Int32")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("WithSensor", "Footlong.AI.AISensor", "System.Single", "System.Int32")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("WithThink", "System.Single", "Footlong.AI.IAIThink")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("WithWriter", "System.Single", "Footlong.AI.IAIWrite")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("WithChild", "Unity.Entities.Entity")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("WithLinkedComponent", "UnityEngine.Component")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("WithPosition", "UnityEngine.Vector3", "System.Single")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("WithAudio", "System.Single", "Footlong.AI.AIAudio.SoundType")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("WithSuppression", "System.Single")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("WithTransform", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("SetMaxRange", "System.Single")) : __m28;
+        public global::H3Game.Footlong.AI.AIBuild WithShape(global::H3Game.Footlong.AI.AIShape shape)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&shape);
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithVisual(global::H3Game.Footlong.AI.AIVisual visual)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&visual);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithTeam(int team)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&team);
+                nint __r = _m4.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild AsEvent(global::H3Game.Footlong.AI.AIEvent evt)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&evt);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithSensor(global::H3Game.Footlong.AI.AISensor sensor, global::H3Game.Unity.Entities.EntityQueryBuilder filter, float maxMemoryTime, int maxObjects)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)(&sensor);
+                __a[1] = (nint)(&filter);
+                __a[2] = (nint)(&maxMemoryTime);
+                __a[3] = (nint)(&maxObjects);
+                nint __r = _m8.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithSensor(global::H3Game.Footlong.AI.AISensor sensor, float maxMemoryTime, int maxObjects)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&sensor);
+                __a[1] = (nint)(&maxMemoryTime);
+                __a[2] = (nint)(&maxObjects);
+                nint __r = _m10.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithThink(float interval, nint thinker)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&interval);
+                __a[1] = thinker;
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithWriter(float interval, nint writer)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&interval);
+                __a[1] = writer;
+                nint __r = _m14.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithChild(global::H3Game.Unity.Entities.Entity child)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&child);
+                nint __r = _m16.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithLinkedComponent(global::H3Game.UnityEngine.Component? component)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)component;
+                nint __r = _m18.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithPosition(global::H3Lib.Unity.Vector3 position, float scale)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&position);
+                __a[1] = (nint)(&scale);
+                nint __r = _m20.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithAudio(float volume, global::H3Game.Footlong.AI.AIAudio_SoundType type)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&volume);
+                __a[1] = (nint)(&type);
+                nint __r = _m22.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithSuppression(float suppression)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&suppression);
+                nint __r = _m24.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild WithTransform(global::H3Lib.Unity.Vector3 position, global::H3Lib.Unity.Vector3 forward, float scale)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&position);
+                __a[1] = (nint)(&forward);
+                __a[2] = (nint)(&scale);
+                nint __r = _m26.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Footlong.AI.AIBuild SetMaxRange(float range)
+        {
+            fixed (AIBuild* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&range);
+                nint __r = _m28.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of AIBuild, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod WithShape => _m0;
+            public static global::H3Lib.Il2CppMethod WithVisual => _m2;
+            public static global::H3Lib.Il2CppMethod WithTeam => _m4;
+            public static global::H3Lib.Il2CppMethod AsEvent => _m6;
+            public static global::H3Lib.Il2CppMethod WithSensor => _m8;
+            public static global::H3Lib.Il2CppMethod WithSensor_1 => _m10;
+            public static global::H3Lib.Il2CppMethod WithThink => _m12;
+            public static global::H3Lib.Il2CppMethod WithWriter => _m14;
+            public static global::H3Lib.Il2CppMethod WithChild => _m16;
+            public static global::H3Lib.Il2CppMethod WithLinkedComponent => _m18;
+            public static global::H3Lib.Il2CppMethod WithPosition => _m20;
+            public static global::H3Lib.Il2CppMethod WithAudio => _m22;
+            public static global::H3Lib.Il2CppMethod WithSuppression => _m24;
+            public static global::H3Lib.Il2CppMethod WithTransform => _m26;
+            public static global::H3Lib.Il2CppMethod SetMaxRange => _m28;
+        }
     }
 
     // Footlong.AI.AIDebug (FootlongAI.dll)
@@ -73,7 +303,67 @@ namespace H3Game.Footlong.AI
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("ReportingActive")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("FootAiCategory")) : __f1;
         public static bool ReportingActive { get => _f0.GetStatic<bool>(); set => _f0.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerCategory FootAiCategory { get => _f1.GetStatic<global::H3Game.Unity.Profiling.ProfilerCategory>(); set => _f1.SetStatic(value); }
+    }
+
+    // Footlong.AI.AIDemoralization (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct AIDemoralization
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIDemoralization"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float demoralization;
+    }
+
+    // Footlong.AI.AIEntity (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct AIEntity
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIEntity"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float MaxPerceivedRange;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public double MaxActiveTime;
+    }
+
+    // Footlong.AI.AIEvent (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct AIEvent
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIEvent"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float PropagateSpeed;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Default")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_SoundSpeed")) : __m2;
+        public static global::H3Game.Footlong.AI.AIEvent Default
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(0, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIEvent*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static global::H3Game.Footlong.AI.AIEvent SoundSpeed
+        {
+            get
+            {
+                nint __r = _m2.InvokeRaw(0, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIEvent*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+    }
+
+    // Footlong.AI.AIEventTarget (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct AIEventTarget
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIEventTarget"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Entity Sensor;
     }
 
     // Footlong.AI.AIGizmos (FootlongAI.dll)
@@ -145,6 +435,14 @@ namespace H3Game.Footlong.AI
         }
     }
 
+    // Footlong.AI.AILinkedComponent (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct AILinkedComponent
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AILinkedComponent"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
     // Footlong.AI.AIReadSystemGroup (FootlongAI.dll)
     public unsafe partial class AIReadSystemGroup : global::H3Lib.Il2CppObject
     {
@@ -154,11 +452,202 @@ namespace H3Game.Footlong.AI
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
     }
 
+    // Footlong.AI.AISensor (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 36)]
+    public unsafe partial struct AISensor
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AISensor"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Interval;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float HorizontalAngle;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float VerticalAngle;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public float MaxRadius;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public float Transition;
+        [global::System.Runtime.InteropServices.FieldOffset(20)] public float TransitionSlope;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public float MinFalloff;
+        [global::System.Runtime.InteropServices.FieldOffset(28)] public float MinOcclusion;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public global::H3Game.UnityEngine.LayerMask LayerMask;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Default")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Spherical", "System.Single", "System.Single")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("DrawGizmos", "UnityEngine.Transform")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("GetFalloffAt", "System.Single")) : __m6;
+        public static global::H3Game.Footlong.AI.AISensor Default
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(0, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AISensor*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static global::H3Game.Footlong.AI.AISensor Spherical(float interval, float radius)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&interval);
+            __a[1] = (nint)(&radius);
+            nint __r = _m2.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Footlong.AI.AISensor*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public void DrawGizmos(global::H3Game.UnityEngine.Transform? transform)
+        {
+            fixed (AISensor* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)transform;
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public float GetFalloffAt(float distance)
+        {
+            fixed (AISensor* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&distance);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of AISensor, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Spherical => _m2;
+            public static global::H3Lib.Il2CppMethod DrawGizmos => _m4;
+            public static global::H3Lib.Il2CppMethod GetFalloffAt => _m6;
+        }
+    }
+
+    // Footlong.AI.AIShape (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct AIShape
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIShape"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.AIShapeType Type;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float _f0;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public float _f1;
+        [global::System.Runtime.InteropServices.FieldOffset(12)] public float _f2;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Radius")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Width")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Height")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Depth")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Sphere", "System.Single")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("Box", "System.Single", "System.Single", "System.Single")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Capsule", "System.Single", "System.Single")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("SamplePointOnSurface", "Unity.Mathematics.Random&")) : __m14;
+        public float Radius
+        {
+            get
+            {
+                fixed (AIShape* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float Width
+        {
+            get
+            {
+                fixed (AIShape* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float Height
+        {
+            get
+            {
+                fixed (AIShape* __s = &this)
+                {
+                    nint __r = _m4.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float Depth
+        {
+            get
+            {
+                fixed (AIShape* __s = &this)
+                {
+                    nint __r = _m6.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public static global::H3Game.Footlong.AI.AIShape Sphere(float radius)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&radius);
+            nint __r = _m8.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIShape*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.Footlong.AI.AIShape Box(float width, float height, float depth)
+        {
+            nint* __a = stackalloc nint[3];
+            __a[0] = (nint)(&width);
+            __a[1] = (nint)(&height);
+            __a[2] = (nint)(&depth);
+            nint __r = _m10.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIShape*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public static global::H3Game.Footlong.AI.AIShape Capsule(float radius, float height)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&radius);
+            __a[1] = (nint)(&height);
+            nint __r = _m12.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIShape*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public global::H3Game.Unity.Mathematics.float3 SamplePointOnSurface(ref global::H3Game.Unity.Mathematics.Random rng)
+        {
+            fixed (global::H3Game.Unity.Mathematics.Random* __p0 = &rng)
+            fixed (AIShape* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                nint __r = _m14.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.float3*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of AIShape, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Sphere => _m8;
+            public static global::H3Lib.Il2CppMethod Box => _m10;
+            public static global::H3Lib.Il2CppMethod Capsule => _m12;
+            public static global::H3Lib.Il2CppMethod SamplePointOnSurface => _m14;
+        }
+    }
+
     public enum AIShapeType : int
     {
         Sphere = 0,
         Box = 1,
         Capsule = 2,
+    }
+
+    // Footlong.AI.AISuppression (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct AISuppression
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AISuppression"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float suppression;
     }
 
     // Footlong.AI.AISystem (FootlongAI.dll)
@@ -169,33 +658,79 @@ namespace H3Game.Footlong.AI
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AISystem"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnCreate")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_EM")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnDestroy")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("OnCreate")) : __m2;
         static global::H3Lib.Il2CppMethod __m4;
-        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnUpdate")) : __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("OnDestroy")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("OnUpdate")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Spawn")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("MarkDestroy", "Unity.Entities.Entity")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateTransform", "Unity.Entities.Entity", "UnityEngine.Transform")) : __m12;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Instance")) : __f0;
-        public void OnCreate()
+        public static global::H3Game.Unity.Entities.EntityManager EM
         {
-            _m0.ForObject(Ptr).InvokeRaw(Ptr, null);
+            get
+            {
+                nint __r = _m0.InvokeRaw(0, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Entities.EntityManager*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
         }
-        public void OnDestroy()
+        public void OnCreate()
         {
             _m2.ForObject(Ptr).InvokeRaw(Ptr, null);
         }
-        public void OnUpdate()
+        public void OnDestroy()
         {
             _m4.ForObject(Ptr).InvokeRaw(Ptr, null);
+        }
+        public void OnUpdate()
+        {
+            _m6.ForObject(Ptr).InvokeRaw(Ptr, null);
+        }
+        public global::H3Game.Footlong.AI.AIBuild Spawn()
+        {
+            nint __r = _m8.InvokeRaw(Ptr, null);
+            return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIBuild*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public void MarkDestroy(global::H3Game.Unity.Entities.Entity entity)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&entity);
+            _m10.InvokeRaw(Ptr, __a);
+        }
+        public void UpdateTransform(global::H3Game.Unity.Entities.Entity entity, global::H3Game.UnityEngine.Transform? transform)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&entity);
+            __a[1] = (nint)transform;
+            _m12.InvokeRaw(Ptr, __a);
         }
         public static global::H3Game.Footlong.AI.AISystem? Instance { get => global::H3Game.Footlong.AI.AISystem.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>The game methods of AISystem, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod OnCreate => _m0;
-            public static global::H3Lib.Il2CppMethod OnDestroy => _m2;
-            public static global::H3Lib.Il2CppMethod OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod OnDestroy => _m4;
+            public static global::H3Lib.Il2CppMethod OnUpdate => _m6;
+            public static global::H3Lib.Il2CppMethod Spawn => _m8;
+            public static global::H3Lib.Il2CppMethod MarkDestroy => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateTransform => _m12;
         }
+    }
+
+    // Footlong.AI.AITeam (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct AITeam
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AITeam"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int Team;
     }
 
     // Footlong.AI.AIThinkCallback (FootlongAI.dll)
@@ -205,9 +740,26 @@ namespace H3Game.Footlong.AI
         public static AIThinkCallback? From(nint p) => p == 0 ? null : new AIThinkCallback(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIThinkCallback"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CallThink", "Unity.Entities.Entity", "Unity.Entities.EntityManager")) : __m0;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_onThink")) : __f0;
-        public nint _onThink { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_thinkMarker")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_onThink")) : __f1;
+        public void CallThink(global::H3Game.Unity.Entities.Entity entity, global::H3Game.Unity.Entities.EntityManager manager)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&entity);
+            __a[1] = (nint)(&manager);
+            _m0.InvokeRaw(Ptr, __a);
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _thinkMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        public nint _onThink { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        /// <summary>The game methods of AIThinkCallback, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CallThink => _m0;
+        }
     }
 
     // Footlong.AI.AIThinkSystemGroup (FootlongAI.dll)
@@ -219,6 +771,25 @@ namespace H3Game.Footlong.AI
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
     }
 
+    // Footlong.AI.AIVisual (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct AIVisual
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIVisual"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Visibility;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Default")) : __m0;
+        public static global::H3Game.Footlong.AI.AIVisual Default
+        {
+            get
+            {
+                nint __r = _m0.InvokeRaw(0, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.AIVisual*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+    }
+
     // Footlong.AI.AIWriteCallback (FootlongAI.dll)
     public unsafe partial class AIWriteCallback : global::H3Lib.Il2CppObject
     {
@@ -226,9 +797,26 @@ namespace H3Game.Footlong.AI
         public static AIWriteCallback? From(nint p) => p == 0 ? null : new AIWriteCallback(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "AIWriteCallback"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CallWrite", "Unity.Entities.Entity", "Unity.Entities.EntityManager")) : __m0;
         static global::H3Lib.Il2CppField __f0;
-        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_writer")) : __f0;
-        public nint _writer { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_writeMarker")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_writer")) : __f1;
+        public void CallWrite(global::H3Game.Unity.Entities.Entity entity, global::H3Game.Unity.Entities.EntityManager manager)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&entity);
+            __a[1] = (nint)(&manager);
+            _m0.InvokeRaw(Ptr, __a);
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _writeMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        public nint _writer { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        /// <summary>The game methods of AIWriteCallback, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CallWrite => _m0;
+        }
     }
 
     // Footlong.AI.AIWriteSystemGroup (FootlongAI.dll)
@@ -240,6 +828,216 @@ namespace H3Game.Footlong.AI
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
     }
 
+    // Footlong.AI.DeleteDeadAIEntities (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 120)]
+    public unsafe partial struct DeleteDeadAIEntities
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "DeleteDeadAIEntities"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.DeleteDeadAIEntities_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(88)] public global::H3Game.Unity.Entities.EntityQuery __query_1690344652_0;
+        [global::System.Runtime.InteropServices.FieldOffset(104)] public global::H3Game.Unity.Entities.EntityQuery __query_1690344652_1;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m8;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (DeleteDeadAIEntities* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m8.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of DeleteDeadAIEntities, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m6;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m8;
+        }
+    }
+
+    // Footlong.AI.DeleteDeadAIEntities/IFE_1690344652_0 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct DeleteDeadAIEntities_IFE_1690344652_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "DeleteDeadAIEntities").Nested("IFE_1690344652_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.DeleteDeadAIEntities.IFE_1690344652_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of DeleteDeadAIEntities_IFE_1690344652_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.DeleteDeadAIEntities/IFE_1690344652_0/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 320)]
+    public unsafe partial struct DeleteDeadAIEntities_IFE_1690344652_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "DeleteDeadAIEntities").Nested("IFE_1690344652_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(316)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_Enumerator GetEnumerator()
+        {
+            fixed (DeleteDeadAIEntities_IFE_1690344652_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of DeleteDeadAIEntities_IFE_1690344652_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.DeleteDeadAIEntities/IFE_1690344652_0/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct DeleteDeadAIEntities_IFE_1690344652_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "DeleteDeadAIEntities").Nested("IFE_1690344652_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.AI.DeleteDeadAIEntities/IFE_1690344652_0/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct DeleteDeadAIEntities_IFE_1690344652_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "DeleteDeadAIEntities").Nested("IFE_1690344652_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (DeleteDeadAIEntities_IFE_1690344652_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (DeleteDeadAIEntities_IFE_1690344652_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of DeleteDeadAIEntities_IFE_1690344652_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.DeleteDeadAIEntities/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 88)]
+    public unsafe partial struct DeleteDeadAIEntities_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "DeleteDeadAIEntities").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.DeleteDeadAIEntities_IFE_1690344652_0_TypeHandle __IFE_1690344652_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (DeleteDeadAIEntities_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of DeleteDeadAIEntities_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
     // Footlong.AI.DeleteDeadAIEntities/__codegen__OnUpdate_0000000C$BurstDirectCall (FootlongAI.dll)
     public unsafe partial class DeleteDeadAIEntities___codegen__OnUpdate_0000000C_BurstDirectCall : global::H3Lib.Il2CppObject
     {
@@ -248,14 +1046,25 @@ namespace H3Game.Footlong.AI
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "DeleteDeadAIEntities").Nested("__codegen__OnUpdate_0000000C$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -263,14 +1072,15 @@ namespace H3Game.Footlong.AI
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of DeleteDeadAIEntities___codegen__OnUpdate_0000000C_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -319,6 +1129,441 @@ namespace H3Game.Footlong.AI
         }
     }
 
+    // Footlong.AI.EndUpdates (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 312)]
+    public unsafe partial struct EndUpdates
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.EndUpdates_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(264)] public global::H3Game.Unity.Entities.EntityQuery __query_159654093_0;
+        [global::System.Runtime.InteropServices.FieldOffset(280)] public global::H3Game.Unity.Entities.EntityQuery __query_159654093_1;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Unity.Entities.EntityQuery __query_159654093_2;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m6;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (EndUpdates* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of EndUpdates, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m6;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_0 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct EndUpdates_IFE_159654093_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.EndUpdates.IFE_159654093_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_IFE_159654093_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_0/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 320)]
+    public unsafe partial struct EndUpdates_IFE_159654093_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(316)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_Enumerator GetEnumerator()
+        {
+            fixed (EndUpdates_IFE_159654093_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_IFE_159654093_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_0/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct EndUpdates_IFE_159654093_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_0/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct EndUpdates_IFE_159654093_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (EndUpdates_IFE_159654093_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (EndUpdates_IFE_159654093_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_IFE_159654093_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_1 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct EndUpdates_IFE_159654093_1
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_1"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.EndUpdates.IFE_159654093_1.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_IFE_159654093_1, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_1/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 320)]
+    public unsafe partial struct EndUpdates_IFE_159654093_1_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_1").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(316)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_Enumerator GetEnumerator()
+        {
+            fixed (EndUpdates_IFE_159654093_1_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_IFE_159654093_1_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_1/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct EndUpdates_IFE_159654093_1_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_1").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_1/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct EndUpdates_IFE_159654093_1_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_1").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (EndUpdates_IFE_159654093_1_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (EndUpdates_IFE_159654093_1_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_IFE_159654093_1_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_2 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct EndUpdates_IFE_159654093_2
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_2"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.EndUpdates.IFE_159654093_2.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_IFE_159654093_2, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_2/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 320)]
+    public unsafe partial struct EndUpdates_IFE_159654093_2_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_2").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(316)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_Enumerator GetEnumerator()
+        {
+            fixed (EndUpdates_IFE_159654093_2_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_IFE_159654093_2_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_2/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct EndUpdates_IFE_159654093_2_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_2").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.AI.EndUpdates/IFE_159654093_2/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct EndUpdates_IFE_159654093_2_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("IFE_159654093_2").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (EndUpdates_IFE_159654093_2_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (EndUpdates_IFE_159654093_2_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_IFE_159654093_2_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.EndUpdates/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 264)]
+    public unsafe partial struct EndUpdates_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_0_TypeHandle __IFE_159654093_0_TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_1_TypeHandle __IFE_159654093_1_TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(96)] public global::H3Game.Footlong.AI.EndUpdates_IFE_159654093_2_TypeHandle __IFE_159654093_2_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (EndUpdates_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of EndUpdates_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
     // Footlong.AI.EndUpdates/__codegen__OnUpdate_000000C7$BurstDirectCall (FootlongAI.dll)
     public unsafe partial class EndUpdates___codegen__OnUpdate_000000C7_BurstDirectCall : global::H3Lib.Il2CppObject
     {
@@ -327,14 +1572,25 @@ namespace H3Game.Footlong.AI
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "EndUpdates").Nested("__codegen__OnUpdate_000000C7$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -342,14 +1598,15 @@ namespace H3Game.Footlong.AI
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of EndUpdates___codegen__OnUpdate_000000C7_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -398,6 +1655,214 @@ namespace H3Game.Footlong.AI
         }
     }
 
+    // Footlong.AI.Inds (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct Inds
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "Inds"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int Start;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public int Count;
+    }
+
+    // Footlong.AI.MarkEventsDead (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 96)]
+    public unsafe partial struct MarkEventsDead
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "MarkEventsDead"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.MarkEventsDead_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(80)] public global::H3Game.Unity.Entities.EntityQuery __query_801596806_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m6;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (MarkEventsDead* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of MarkEventsDead, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m6;
+        }
+    }
+
+    // Footlong.AI.MarkEventsDead/IFE_801596806_0 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct MarkEventsDead_IFE_801596806_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "MarkEventsDead").Nested("IFE_801596806_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.MarkEventsDead.IFE_801596806_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of MarkEventsDead_IFE_801596806_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.MarkEventsDead/IFE_801596806_0/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 368)]
+    public unsafe partial struct MarkEventsDead_IFE_801596806_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "MarkEventsDead").Nested("IFE_801596806_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(328)] public global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(360)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(364)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_Enumerator GetEnumerator()
+        {
+            fixed (MarkEventsDead_IFE_801596806_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of MarkEventsDead_IFE_801596806_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.MarkEventsDead/IFE_801596806_0/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 32)]
+    public unsafe partial struct MarkEventsDead_IFE_801596806_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "MarkEventsDead").Nested("IFE_801596806_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EnabledMask item1_EnabledMask;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public nint item2_IntPtr;
+    }
+
+    // Footlong.AI.MarkEventsDead/IFE_801596806_0/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 80)]
+    public unsafe partial struct MarkEventsDead_IFE_801596806_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "MarkEventsDead").Nested("IFE_801596806_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (MarkEventsDead_IFE_801596806_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (MarkEventsDead_IFE_801596806_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of MarkEventsDead_IFE_801596806_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.MarkEventsDead/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 80)]
+    public unsafe partial struct MarkEventsDead_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "MarkEventsDead").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.MarkEventsDead_IFE_801596806_0_TypeHandle __IFE_801596806_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (MarkEventsDead_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of MarkEventsDead_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
     // Footlong.AI.MarkEventsDead/__codegen__OnUpdate_00000022$BurstDirectCall (FootlongAI.dll)
     public unsafe partial class MarkEventsDead___codegen__OnUpdate_00000022_BurstDirectCall : global::H3Lib.Il2CppObject
     {
@@ -406,14 +1871,25 @@ namespace H3Game.Footlong.AI
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "MarkEventsDead").Nested("__codegen__OnUpdate_00000022$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -421,14 +1897,15 @@ namespace H3Game.Footlong.AI
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of MarkEventsDead___codegen__OnUpdate_00000022_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -477,6 +1954,708 @@ namespace H3Game.Footlong.AI
         }
     }
 
+    // Footlong.AI.ObsResults (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct ObsResults
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "ObsResults"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Entity")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_FirstObs")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_LastObs")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_TimeSinceObs")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("get_Length")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("get_Item", "System.Int32")) : __m10;
+        public global::H3Game.Unity.Entities.Entity Entity
+        {
+            get
+            {
+                fixed (ObsResults* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(global::H3Game.Unity.Entities.Entity*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Game.Footlong.AI.Observation FirstObs
+        {
+            get
+            {
+                fixed (ObsResults* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(global::H3Game.Footlong.AI.Observation*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Game.Footlong.AI.Observation LastObs
+        {
+            get
+            {
+                fixed (ObsResults* __s = &this)
+                {
+                    nint __r = _m4.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(global::H3Game.Footlong.AI.Observation*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public double TimeSinceObs
+        {
+            get
+            {
+                fixed (ObsResults* __s = &this)
+                {
+                    nint __r = _m6.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(double*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public int Length
+        {
+            get
+            {
+                fixed (ObsResults* __s = &this)
+                {
+                    nint __r = _m8.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Game.Footlong.AI.Observation get_Item(int i)
+        {
+            fixed (ObsResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&i);
+                nint __r = _m10.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.Observation*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ObsResults, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod get_Item => _m10;
+        }
+    }
+
+    // Footlong.AI.Observation (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 88)]
+    public unsafe partial struct Observation
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "Observation"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Entity Entity;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public global::H3Game.Unity.Entities.Entity ObservedPart;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public double Time;
+        [global::System.Runtime.InteropServices.FieldOffset(24)] public global::H3Game.UnityEngine.RaycastCommand Command;
+        [global::System.Runtime.InteropServices.FieldOffset(76)] public float Occlusion;
+        [global::System.Runtime.InteropServices.FieldOffset(80)] public float Falloff;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Distance")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_Direction")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_SensedPos")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("get_Weight")) : __m6;
+        public float Distance
+        {
+            get
+            {
+                fixed (Observation* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Lib.Unity.Vector3 Direction
+        {
+            get
+            {
+                fixed (Observation* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(global::H3Lib.Unity.Vector3*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Lib.Unity.Vector3 SensedPos
+        {
+            get
+            {
+                fixed (Observation* __s = &this)
+                {
+                    nint __r = _m4.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(global::H3Lib.Unity.Vector3*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public float Weight
+        {
+            get
+            {
+                fixed (Observation* __s = &this)
+                {
+                    nint __r = _m6.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+    }
+
+    // Footlong.AI.QueryResults (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct QueryResults
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "QueryResults"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Length")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("get_TotalEvents")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("get_Item", "System.Int32")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Add", "Footlong.AI.Observation")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ResetLen", "System.Int32")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("CommitResult", "System.Int32", "System.Int32")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("ObsResFrom", "Footlong.AI.Inds")) : __m12;
+        public int Length
+        {
+            get
+            {
+                fixed (QueryResults* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public int TotalEvents
+        {
+            get
+            {
+                fixed (QueryResults* __s = &this)
+                {
+                    nint __r = _m2.InvokeRaw((nint)__s, null);
+                    return __r == 0 ? default : *(int*)global::H3Lib.Il2Cpp.Unbox(__r);
+                }
+            }
+        }
+        public global::H3Game.Footlong.AI.ObsResults get_Item(int index)
+        {
+            fixed (QueryResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&index);
+                nint __r = _m4.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.ObsResults*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Add(global::H3Game.Footlong.AI.Observation evt)
+        {
+            fixed (QueryResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&evt);
+                _m6.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ResetLen(int length)
+        {
+            fixed (QueryResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&length);
+                _m8.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void CommitResult(int startIndex, int count)
+        {
+            fixed (QueryResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&startIndex);
+                __a[1] = (nint)(&count);
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.ObsResults ObsResFrom(global::H3Game.Footlong.AI.Inds inds)
+        {
+            fixed (QueryResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&inds);
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.ObsResults*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of QueryResults, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod get_Item => _m4;
+            public static global::H3Lib.Il2CppMethod Add => _m6;
+            public static global::H3Lib.Il2CppMethod ResetLen => _m8;
+            public static global::H3Lib.Il2CppMethod CommitResult => _m10;
+            public static global::H3Lib.Il2CppMethod ObsResFrom => _m12;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 392)]
+    public unsafe partial struct SelectUpdatesSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(344)] public global::H3Game.Unity.Entities.EntityQuery __query_159653962_0;
+        [global::System.Runtime.InteropServices.FieldOffset(360)] public global::H3Game.Unity.Entities.EntityQuery __query_159653962_1;
+        [global::System.Runtime.InteropServices.FieldOffset(376)] public global::H3Game.Unity.Entities.EntityQuery __query_159653962_2;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m6;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_thinkMarker")) : __f0;
+        static global::H3Lib.Il2CppField __f1;
+        static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("_writeMarker")) : __f1;
+        static global::H3Lib.Il2CppField __f2;
+        static global::H3Lib.Il2CppField _f2 => __f2.IsNull ? (__f2 = M.Class.Field("_senseMarker")) : __f2;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (SelectUpdatesSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _thinkMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _writeMarker { get => _f1.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f1.SetStatic(value); }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _senseMarker { get => _f2.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f2.SetStatic(value); }
+        /// <summary>The game methods of SelectUpdatesSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m6;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_0 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.SelectUpdatesSystem.IFE_159653962_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_IFE_159653962_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_0/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 320)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(316)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_Enumerator GetEnumerator()
+        {
+            fixed (SelectUpdatesSystem_IFE_159653962_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_IFE_159653962_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_0/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_0/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (SelectUpdatesSystem_IFE_159653962_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (SelectUpdatesSystem_IFE_159653962_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_IFE_159653962_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_1 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_1
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_1"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.SelectUpdatesSystem.IFE_159653962_1.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_IFE_159653962_1, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_1/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 320)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_1_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_1").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(316)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_Enumerator GetEnumerator()
+        {
+            fixed (SelectUpdatesSystem_IFE_159653962_1_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_IFE_159653962_1_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_1/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_1_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_1").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_1/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_1_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_1").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (SelectUpdatesSystem_IFE_159653962_1_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (SelectUpdatesSystem_IFE_159653962_1_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_IFE_159653962_1_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_2 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_2
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_2"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.SelectUpdatesSystem.IFE_159653962_2.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_IFE_159653962_2, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_2/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 368)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_2_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_2").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(336)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(360)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(364)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_Enumerator GetEnumerator()
+        {
+            fixed (SelectUpdatesSystem_IFE_159653962_2_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_IFE_159653962_2_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_2/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 24)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_2_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_2").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public nint item1_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public nint item2_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/IFE_159653962_2/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 88)]
+    public unsafe partial struct SelectUpdatesSystem_IFE_159653962_2_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("IFE_159653962_2").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(80)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (SelectUpdatesSystem_IFE_159653962_2_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (SelectUpdatesSystem_IFE_159653962_2_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_IFE_159653962_2_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.SelectUpdatesSystem/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 344)]
+    public unsafe partial struct SelectUpdatesSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_0_TypeHandle __IFE_159653962_0_TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_1_TypeHandle __IFE_159653962_1_TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(96)] public global::H3Game.Footlong.AI.SelectUpdatesSystem_IFE_159653962_2_TypeHandle __IFE_159653962_2_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (SelectUpdatesSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of SelectUpdatesSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
     // Footlong.AI.SelectUpdatesSystem/__codegen__OnUpdate_00000074$BurstDirectCall (FootlongAI.dll)
     public unsafe partial class SelectUpdatesSystem___codegen__OnUpdate_00000074_BurstDirectCall : global::H3Lib.Il2CppObject
     {
@@ -485,14 +2664,25 @@ namespace H3Game.Footlong.AI
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SelectUpdatesSystem").Nested("__codegen__OnUpdate_00000074$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -500,14 +2690,15 @@ namespace H3Game.Footlong.AI
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of SelectUpdatesSystem___codegen__OnUpdate_00000074_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -556,6 +2747,188 @@ namespace H3Game.Footlong.AI
         }
     }
 
+    // Footlong.AI.SensorCortex (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 112)]
+    public unsafe partial struct SensorCortex
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SensorCortex"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float MaxMemoryTime;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public int MaxObjects;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public int EventWatermark;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public global::H3Game.Unity.Entities.EntityQueryMask Mask;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public global::H3Game.Unity.Entities.Entity Sensor;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public double LastUpdate;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_DbSize")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("WipeMemory")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Dispose")) : __m4;
+        public nint DbSize
+        {
+            get
+            {
+                fixed (SensorCortex* __s = &this)
+                {
+                    nint __r = _m0.InvokeRaw((nint)__s, null);
+                    return __r;
+                }
+            }
+        }
+        public void WipeMemory()
+        {
+            fixed (SensorCortex* __s = &this)
+            {
+                _m2.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Dispose()
+        {
+            fixed (SensorCortex* __s = &this)
+            {
+                _m4.InvokeRaw((nint)__s, null);
+            }
+        }
+        /// <summary>The game methods of SensorCortex, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod WipeMemory => _m2;
+            public static global::H3Lib.Il2CppMethod Dispose => _m4;
+        }
+    }
+
+    // Footlong.AI.SensorRaycastSystem (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 360)]
+    public unsafe partial struct SensorRaycastSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SensorRaycastSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.SensorRaycastSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(344)] public global::H3Game.Unity.Entities.EntityQuery __query_5175644_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__ScheduleViaJobChunkExtension_0", "Footlong.AI.UpdateSensorsSystem.UpdateCommandResults", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&", "System.Boolean")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__ScheduleViaJobChunkExtension_1", "Footlong.AI.UpdateSensorsSystem.UpdateSensorCortexJob", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m8;
+        static global::H3Lib.Il2CppField __f0;
+        static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("_completeMarker")) : __f0;
+        public global::H3Game.Unity.Jobs.JobHandle __ScheduleViaJobChunkExtension_0(global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state, bool hasUserDefinedQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (SensorRaycastSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&job);
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&hasUserDefinedQuery);
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ScheduleViaJobChunkExtension_1(global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state, bool hasUserDefinedQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (SensorRaycastSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&job);
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&hasUserDefinedQuery);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (SensorRaycastSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m6.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m8.InvokeRaw(0, __a);
+        }
+        public static global::H3Game.Unity.Profiling.ProfilerMarker _completeMarker { get => _f0.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f0.SetStatic(value); }
+        /// <summary>The game methods of SensorRaycastSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __ScheduleViaJobChunkExtension_0 => _m0;
+            public static global::H3Lib.Il2CppMethod __ScheduleViaJobChunkExtension_1 => _m2;
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m4;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m6;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m8;
+        }
+    }
+
+    // Footlong.AI.SensorRaycastSystem/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 344)]
+    public unsafe partial struct SensorRaycastSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SensorRaycastSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData __Footlong_AI_UpdateSensorsSystem_UpdateCommandResults_WithDefaultQuery_JobEntityTypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(208)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData __Footlong_AI_UpdateSensorsSystem_UpdateSensorCortexJob_WithDefaultQuery_JobEntityTypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (SensorRaycastSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of SensorRaycastSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.AI.SensorRaycasts (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 32)]
+    public unsafe partial struct SensorRaycasts
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SensorRaycasts"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public global::H3Game.Unity.Jobs.JobHandle Gathered;
+    }
+
+    // Footlong.AI.SensorUpdate (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct SensorUpdate
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "SensorUpdate"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float WriteVal;
+    }
+
     // Footlong.AI.ShapeSampling (FootlongAI.dll)
     public unsafe partial class ShapeSampling : global::H3Lib.Il2CppObject
     {
@@ -563,6 +2936,2200 @@ namespace H3Game.Footlong.AI
         public static ShapeSampling? From(nint p) => p == 0 ? null : new ShapeSampling(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "ShapeSampling"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("SampleSphere", "System.Single", "Unity.Mathematics.Random&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("SampleBox", "System.Single", "System.Single", "System.Single", "Unity.Mathematics.Random&")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("SampleCapsule", "System.Single", "System.Single", "Unity.Mathematics.Random&")) : __m4;
+        public static global::H3Game.Unity.Mathematics.float3 SampleSphere(float radius, ref global::H3Game.Unity.Mathematics.Random rng)
+        {
+            fixed (global::H3Game.Unity.Mathematics.Random* __p1 = &rng)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&radius);
+                __a[1] = (nint)__p1;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.float3*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static global::H3Game.Unity.Mathematics.float3 SampleBox(float width, float height, float depth, ref global::H3Game.Unity.Mathematics.Random rng)
+        {
+            fixed (global::H3Game.Unity.Mathematics.Random* __p3 = &rng)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)(&width);
+                __a[1] = (nint)(&height);
+                __a[2] = (nint)(&depth);
+                __a[3] = (nint)__p3;
+                nint __r = _m2.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.float3*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static global::H3Game.Unity.Mathematics.float3 SampleCapsule(float radius, float height, ref global::H3Game.Unity.Mathematics.Random rng)
+        {
+            fixed (global::H3Game.Unity.Mathematics.Random* __p2 = &rng)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&radius);
+                __a[1] = (nint)(&height);
+                __a[2] = (nint)__p2;
+                nint __r = _m4.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.float3*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of ShapeSampling, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod SampleSphere => _m0;
+            public static global::H3Lib.Il2CppMethod SampleBox => _m2;
+            public static global::H3Lib.Il2CppMethod SampleCapsule => _m4;
+        }
+    }
+
+    // Footlong.AI.ThinkUpdate (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct ThinkUpdate
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "ThinkUpdate"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Interval;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float UpdateVal;
+        [global::System.Runtime.InteropServices.FieldOffset(8)] public double LastUpdate;
+    }
+
+    // Footlong.AI.UpdateSensorsSystem (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 704)]
+    public unsafe partial struct UpdateSensorsSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_RandomAccess _random;
+        [global::System.Runtime.InteropServices.FieldOffset(16)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(640)] public global::H3Game.Unity.Entities.EntityQuery __query_5175218_0;
+        [global::System.Runtime.InteropServices.FieldOffset(656)] public global::H3Game.Unity.Entities.EntityQuery __query_5175218_1;
+        [global::System.Runtime.InteropServices.FieldOffset(672)] public global::H3Game.Unity.Entities.EntityQuery __query_5175218_2;
+        [global::System.Runtime.InteropServices.FieldOffset(688)] public global::H3Game.Unity.Entities.EntityQuery __query_5175218_3;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CheckSensorShape", "Unity.Mathematics.float4x4", "System.Single", "System.Single", "Unity.Mathematics.float3")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__ScheduleViaJobChunkExtension_0", "Footlong.AI.UpdateSensorsSystem.AddSensorObservations", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__ScheduleViaJobChunkExtension_1", "Footlong.AI.UpdateSensorsSystem.AddSensorObservations", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&", "System.Boolean")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("__ScheduleViaJobChunkExtension_2", "Footlong.AI.UpdateSensorsSystem.GatherCommandsJob", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&", "System.Boolean")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("__codegen__OnCreate", "System.IntPtr", "System.IntPtr")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("__codegen__OnDestroy", "System.IntPtr", "System.IntPtr")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("__codegen__OnUpdate$BurstManaged", "System.IntPtr", "System.IntPtr")) : __m18;
+        public static bool CheckSensorShape(global::H3Game.Unity.Mathematics.float4x4 coneTransform, float horizontalAngle, float verticalAngle, global::H3Game.Unity.Mathematics.float3 worldPoint)
+        {
+            nint* __a = stackalloc nint[4];
+            __a[0] = (nint)(&coneTransform);
+            __a[1] = (nint)(&horizontalAngle);
+            __a[2] = (nint)(&verticalAngle);
+            __a[3] = (nint)(&worldPoint);
+            nint __r = _m0.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ScheduleViaJobChunkExtension_0(global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state, bool hasUserDefinedQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (UpdateSensorsSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&job);
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&hasUserDefinedQuery);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ScheduleViaJobChunkExtension_1(global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state, bool hasUserDefinedQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (UpdateSensorsSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&job);
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&hasUserDefinedQuery);
+                nint __r = _m4.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ScheduleViaJobChunkExtension_2(global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state, bool hasUserDefinedQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (UpdateSensorsSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[5];
+                __a[0] = (nint)(&job);
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                __a[4] = (nint)(&hasUserDefinedQuery);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m8.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnCreate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m10.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m12.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnDestroy(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m14.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m16.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnUpdate_BurstManaged(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m18.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of UpdateSensorsSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CheckSensorShape => _m0;
+            public static global::H3Lib.Il2CppMethod __ScheduleViaJobChunkExtension_0 => _m2;
+            public static global::H3Lib.Il2CppMethod __ScheduleViaJobChunkExtension_1 => _m4;
+            public static global::H3Lib.Il2CppMethod __ScheduleViaJobChunkExtension_2 => _m6;
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m8;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreate => _m10;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m12;
+            public static global::H3Lib.Il2CppMethod __codegen__OnDestroy => _m14;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m16;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate_BurstManaged => _m18;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/AddSensorObservations (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 480)]
+    public unsafe partial struct UpdateSensorsSystem_AddSensorObservations
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("AddSensorObservations"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(296)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_RandomAccess Random;
+        [global::System.Runtime.InteropServices.FieldOffset(312)] public double ElapsedTime;
+        [global::System.Runtime.InteropServices.FieldOffset(320)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Execute", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__ThrowCodeGenException")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("RunByRef")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Run", "Unity.Entities.EntityQuery")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("RunByRef", "Unity.Entities.EntityQuery")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Schedule", "Unity.Jobs.JobHandle")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ScheduleByRef", "Unity.Jobs.JobHandle")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Schedule")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("ScheduleByRef")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ScheduleParallel", "Unity.Jobs.JobHandle")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ScheduleParallelByRef", "Unity.Jobs.JobHandle")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ScheduleParallel")) : __m36;
+        static global::H3Lib.Il2CppMethod __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ScheduleParallelByRef")) : __m38;
+        static global::H3Lib.Il2CppMethod __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery")) : __m42;
+        public void Execute(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int chunkIndexInQuery, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&chunkIndexInQuery);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ThrowCodeGenException()
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint __r = _m2.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Run()
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                _m4.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void RunByRef()
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                _m6.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Run(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m8.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void RunByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m14.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m16.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m18.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Schedule()
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                _m20.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleByRef()
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                _m22.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Schedule(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m24.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m26.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m28.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m30.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m32.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m34.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void ScheduleParallel()
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                _m36.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallelByRef()
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                _m38.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m40.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_AddSensorObservations* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m42.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_AddSensorObservations, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Execute => _m0;
+            public static global::H3Lib.Il2CppMethod __ThrowCodeGenException => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod RunByRef => _m6;
+            public static global::H3Lib.Il2CppMethod Run_1 => _m8;
+            public static global::H3Lib.Il2CppMethod RunByRef_1 => _m10;
+            public static global::H3Lib.Il2CppMethod Schedule => _m12;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef => _m14;
+            public static global::H3Lib.Il2CppMethod Schedule_1 => _m16;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_1 => _m18;
+            public static global::H3Lib.Il2CppMethod Schedule_2 => _m20;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_2 => _m22;
+            public static global::H3Lib.Il2CppMethod Schedule_3 => _m24;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_3 => _m26;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m28;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef => _m30;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_1 => _m32;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_1 => _m34;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_2 => _m36;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_2 => _m38;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_3 => _m40;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_3 => _m42;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/AddSensorObservations/InternalCompiler (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct UpdateSensorsSystem_AddSensorObservations_InternalCompiler
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("AddSensorObservations").Nested("InternalCompiler"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CheckForErrors", "System.Int32")) : __m0;
+        public static void CheckForErrors(int scheduleType)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&scheduleType);
+            _m0.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_AddSensorObservations_InternalCompiler, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CheckForErrors => _m0;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/AddSensorObservations/InternalCompilerQueryAndHandleData (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 176)]
+    public unsafe partial struct UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("AddSensorObservations").Nested("InternalCompilerQueryAndHandleData"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(160)] public global::H3Game.Unity.Entities.EntityQuery DefaultQuery;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Init", "Unity.Entities.SystemState&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run", "Footlong.AI.UpdateSensorsSystem.AddSensorObservations&", "Unity.Entities.EntityQuery")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Schedule", "Footlong.AI.UpdateSensorsSystem.AddSensorObservations&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ScheduleParallel", "Footlong.AI.UpdateSensorsSystem.AddSensorObservations&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.AI.UpdateSensorsSystem.AddSensorObservations&", "Unity.Entities.EntityQuery", "Unity.Entities.SystemState&")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.AI.UpdateSensorsSystem.AddSensorObservations&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("AssignEntityManager", "Footlong.AI.UpdateSensorsSystem.AddSensorObservations&", "Unity.Entities.EntityManager")) : __m14;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Init(ref global::H3Game.Unity.Entities.SystemState state, bool assignDefaultQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&assignDefaultQuery);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Run(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations job, global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations* __p0 = &job)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations* __p0 = &job)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations* __p0 = &job)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m8.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations job, global::H3Game.Unity.Entities.EntityQuery query, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)__p2;
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void AssignEntityManager(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations job, global::H3Game.Unity.Entities.EntityManager entityManager)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations* __p0 = &job)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&entityManager);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod Init => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod Schedule => _m6;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m8;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray_1 => _m12;
+            public static global::H3Lib.Il2CppMethod AssignEntityManager => _m14;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/AddSensorObservations/InternalCompilerQueryAndHandleData/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 160)]
+    public unsafe partial struct UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("AddSensorObservations").Nested("InternalCompilerQueryAndHandleData").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(152)] public global::H3Game.Unity.Entities.EntityTypeHandle __Unity_Entities_Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m2;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Update(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+            public static global::H3Lib.Il2CppMethod Update => _m2;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/GatherCommandsJob (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 176)]
+    public unsafe partial struct UpdateSensorsSystem_GatherCommandsJob
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("GatherCommandsJob"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public double ElapsedTime;
+        [global::System.Runtime.InteropServices.FieldOffset(64)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Execute", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__ThrowCodeGenException")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("RunByRef")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Run", "Unity.Entities.EntityQuery")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("RunByRef", "Unity.Entities.EntityQuery")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Schedule", "Unity.Jobs.JobHandle")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ScheduleByRef", "Unity.Jobs.JobHandle")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Schedule")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("ScheduleByRef")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ScheduleParallel", "Unity.Jobs.JobHandle")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ScheduleParallelByRef", "Unity.Jobs.JobHandle")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ScheduleParallel")) : __m36;
+        static global::H3Lib.Il2CppMethod __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ScheduleParallelByRef")) : __m38;
+        static global::H3Lib.Il2CppMethod __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery")) : __m42;
+        public void Execute(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int chunkIndexInQuery, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&chunkIndexInQuery);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ThrowCodeGenException()
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint __r = _m2.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Run()
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                _m4.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void RunByRef()
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                _m6.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Run(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m8.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void RunByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m14.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m16.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m18.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Schedule()
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                _m20.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleByRef()
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                _m22.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Schedule(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m24.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m26.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m28.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m30.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m32.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m34.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void ScheduleParallel()
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                _m36.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallelByRef()
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                _m38.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m40.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_GatherCommandsJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m42.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_GatherCommandsJob, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Execute => _m0;
+            public static global::H3Lib.Il2CppMethod __ThrowCodeGenException => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod RunByRef => _m6;
+            public static global::H3Lib.Il2CppMethod Run_1 => _m8;
+            public static global::H3Lib.Il2CppMethod RunByRef_1 => _m10;
+            public static global::H3Lib.Il2CppMethod Schedule => _m12;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef => _m14;
+            public static global::H3Lib.Il2CppMethod Schedule_1 => _m16;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_1 => _m18;
+            public static global::H3Lib.Il2CppMethod Schedule_2 => _m20;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_2 => _m22;
+            public static global::H3Lib.Il2CppMethod Schedule_3 => _m24;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_3 => _m26;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m28;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef => _m30;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_1 => _m32;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_1 => _m34;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_2 => _m36;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_2 => _m38;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_3 => _m40;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_3 => _m42;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/GatherCommandsJob/InternalCompiler (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct UpdateSensorsSystem_GatherCommandsJob_InternalCompiler
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("GatherCommandsJob").Nested("InternalCompiler"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CheckForErrors", "System.Int32")) : __m0;
+        public static void CheckForErrors(int scheduleType)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&scheduleType);
+            _m0.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_GatherCommandsJob_InternalCompiler, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CheckForErrors => _m0;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/GatherCommandsJob/InternalCompilerQueryAndHandleData (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 128)]
+    public unsafe partial struct UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("GatherCommandsJob").Nested("InternalCompilerQueryAndHandleData"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(112)] public global::H3Game.Unity.Entities.EntityQuery DefaultQuery;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Init", "Unity.Entities.SystemState&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run", "Footlong.AI.UpdateSensorsSystem.GatherCommandsJob&", "Unity.Entities.EntityQuery")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Schedule", "Footlong.AI.UpdateSensorsSystem.GatherCommandsJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ScheduleParallel", "Footlong.AI.UpdateSensorsSystem.GatherCommandsJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.AI.UpdateSensorsSystem.GatherCommandsJob&", "Unity.Entities.EntityQuery", "Unity.Entities.SystemState&")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.AI.UpdateSensorsSystem.GatherCommandsJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("AssignEntityManager", "Footlong.AI.UpdateSensorsSystem.GatherCommandsJob&", "Unity.Entities.EntityManager")) : __m14;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Init(ref global::H3Game.Unity.Entities.SystemState state, bool assignDefaultQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&assignDefaultQuery);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Run(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob job, global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob* __p0 = &job)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob* __p0 = &job)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob* __p0 = &job)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m8.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob job, global::H3Game.Unity.Entities.EntityQuery query, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)__p2;
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void AssignEntityManager(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob job, global::H3Game.Unity.Entities.EntityManager entityManager)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob* __p0 = &job)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&entityManager);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod Init => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod Schedule => _m6;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m8;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray_1 => _m12;
+            public static global::H3Lib.Il2CppMethod AssignEntityManager => _m14;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/GatherCommandsJob/InternalCompilerQueryAndHandleData/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 112)]
+    public unsafe partial struct UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("GatherCommandsJob").Nested("InternalCompilerQueryAndHandleData").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m2;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Update(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+            public static global::H3Lib.Il2CppMethod Update => _m2;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/OnCommandsJob (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct UpdateSensorsSystem_OnCommandsJob
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("OnCommandsJob"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/RandomAccess (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 16)]
+    public unsafe partial struct UpdateSensorsSystem_RandomAccess
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("RandomAccess"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Get")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Set", "Unity.Mathematics.Random")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Dispose")) : __m4;
+        public global::H3Game.Unity.Mathematics.Random Get()
+        {
+            fixed (UpdateSensorsSystem_RandomAccess* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Mathematics.Random*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Set(global::H3Game.Unity.Mathematics.Random random)
+        {
+            fixed (UpdateSensorsSystem_RandomAccess* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&random);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Dispose()
+        {
+            fixed (UpdateSensorsSystem_RandomAccess* __s = &this)
+            {
+                _m4.InvokeRaw((nint)__s, null);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_RandomAccess, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Get => _m0;
+            public static global::H3Lib.Il2CppMethod Set => _m2;
+            public static global::H3Lib.Il2CppMethod Dispose => _m4;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 624)]
+    public unsafe partial struct UpdateSensorsSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(280)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_AddSensorObservations_InternalCompilerQueryAndHandleData __Footlong_AI_UpdateSensorsSystem_AddSensorObservations_WithoutDefaultQuery_JobEntityTypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(496)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_GatherCommandsJob_InternalCompilerQueryAndHandleData __Footlong_AI_UpdateSensorsSystem_GatherCommandsJob_WithDefaultQuery_JobEntityTypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/UpdateCommandResults (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 160)]
+    public unsafe partial struct UpdateSensorsSystem_UpdateCommandResults
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("UpdateCommandResults"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Execute", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__ThrowCodeGenException")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("RunByRef")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Run", "Unity.Entities.EntityQuery")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("RunByRef", "Unity.Entities.EntityQuery")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Schedule", "Unity.Jobs.JobHandle")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ScheduleByRef", "Unity.Jobs.JobHandle")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Schedule")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("ScheduleByRef")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ScheduleParallel", "Unity.Jobs.JobHandle")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ScheduleParallelByRef", "Unity.Jobs.JobHandle")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ScheduleParallel")) : __m36;
+        static global::H3Lib.Il2CppMethod __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ScheduleParallelByRef")) : __m38;
+        static global::H3Lib.Il2CppMethod __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery")) : __m42;
+        public void Execute(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int chunkIndexInQuery, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&chunkIndexInQuery);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ThrowCodeGenException()
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint __r = _m2.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Run()
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                _m4.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void RunByRef()
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                _m6.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Run(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m8.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void RunByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m14.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m16.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m18.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Schedule()
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                _m20.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleByRef()
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                _m22.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Schedule(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m24.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m26.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m28.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m30.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m32.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m34.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void ScheduleParallel()
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                _m36.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallelByRef()
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                _m38.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m40.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateCommandResults* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m42.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_UpdateCommandResults, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Execute => _m0;
+            public static global::H3Lib.Il2CppMethod __ThrowCodeGenException => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod RunByRef => _m6;
+            public static global::H3Lib.Il2CppMethod Run_1 => _m8;
+            public static global::H3Lib.Il2CppMethod RunByRef_1 => _m10;
+            public static global::H3Lib.Il2CppMethod Schedule => _m12;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef => _m14;
+            public static global::H3Lib.Il2CppMethod Schedule_1 => _m16;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_1 => _m18;
+            public static global::H3Lib.Il2CppMethod Schedule_2 => _m20;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_2 => _m22;
+            public static global::H3Lib.Il2CppMethod Schedule_3 => _m24;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_3 => _m26;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m28;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef => _m30;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_1 => _m32;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_1 => _m34;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_2 => _m36;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_2 => _m38;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_3 => _m40;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_3 => _m42;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/UpdateCommandResults/InternalCompiler (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct UpdateSensorsSystem_UpdateCommandResults_InternalCompiler
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("UpdateCommandResults").Nested("InternalCompiler"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CheckForErrors", "System.Int32")) : __m0;
+        public static void CheckForErrors(int scheduleType)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&scheduleType);
+            _m0.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_UpdateCommandResults_InternalCompiler, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CheckForErrors => _m0;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/UpdateCommandResults/InternalCompilerQueryAndHandleData (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 128)]
+    public unsafe partial struct UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("UpdateCommandResults").Nested("InternalCompilerQueryAndHandleData"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(112)] public global::H3Game.Unity.Entities.EntityQuery DefaultQuery;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Init", "Unity.Entities.SystemState&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run", "Footlong.AI.UpdateSensorsSystem.UpdateCommandResults&", "Unity.Entities.EntityQuery")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Schedule", "Footlong.AI.UpdateSensorsSystem.UpdateCommandResults&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ScheduleParallel", "Footlong.AI.UpdateSensorsSystem.UpdateCommandResults&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.AI.UpdateSensorsSystem.UpdateCommandResults&", "Unity.Entities.EntityQuery", "Unity.Entities.SystemState&")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.AI.UpdateSensorsSystem.UpdateCommandResults&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("AssignEntityManager", "Footlong.AI.UpdateSensorsSystem.UpdateCommandResults&", "Unity.Entities.EntityManager")) : __m14;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Init(ref global::H3Game.Unity.Entities.SystemState state, bool assignDefaultQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&assignDefaultQuery);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Run(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults job, global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults* __p0 = &job)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults* __p0 = &job)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults* __p0 = &job)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m8.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults job, global::H3Game.Unity.Entities.EntityQuery query, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)__p2;
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void AssignEntityManager(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults job, global::H3Game.Unity.Entities.EntityManager entityManager)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateCommandResults* __p0 = &job)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&entityManager);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod Init => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod Schedule => _m6;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m8;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray_1 => _m12;
+            public static global::H3Lib.Il2CppMethod AssignEntityManager => _m14;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/UpdateCommandResults/InternalCompilerQueryAndHandleData/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 112)]
+    public unsafe partial struct UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("UpdateCommandResults").Nested("InternalCompilerQueryAndHandleData").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m2;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Update(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_UpdateCommandResults_InternalCompilerQueryAndHandleData_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+            public static global::H3Lib.Il2CppMethod Update => _m2;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/UpdateSensorCortexJob (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 208)]
+    public unsafe partial struct UpdateSensorsSystem_UpdateSensorCortexJob
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("UpdateSensorCortexJob"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public double ElapsedTime;
+        [global::System.Runtime.InteropServices.FieldOffset(88)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Execute", "Unity.Entities.ArchetypeChunk&", "System.Int32", "System.Boolean", "Unity.Burst.Intrinsics.v128&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__ThrowCodeGenException")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("RunByRef")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("Run", "Unity.Entities.EntityQuery")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("RunByRef", "Unity.Entities.EntityQuery")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("Schedule", "Unity.Jobs.JobHandle")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("ScheduleByRef", "Unity.Jobs.JobHandle")) : __m14;
+        static global::H3Lib.Il2CppMethod __m16;
+        static global::H3Lib.Il2CppMethod _m16 => __m16.IsNull ? (__m16 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m16;
+        static global::H3Lib.Il2CppMethod __m18;
+        static global::H3Lib.Il2CppMethod _m18 => __m18.IsNull ? (__m18 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m18;
+        static global::H3Lib.Il2CppMethod __m20;
+        static global::H3Lib.Il2CppMethod _m20 => __m20.IsNull ? (__m20 = M.Class.Method("Schedule")) : __m20;
+        static global::H3Lib.Il2CppMethod __m22;
+        static global::H3Lib.Il2CppMethod _m22 => __m22.IsNull ? (__m22 = M.Class.Method("ScheduleByRef")) : __m22;
+        static global::H3Lib.Il2CppMethod __m24;
+        static global::H3Lib.Il2CppMethod _m24 => __m24.IsNull ? (__m24 = M.Class.Method("Schedule", "Unity.Entities.EntityQuery")) : __m24;
+        static global::H3Lib.Il2CppMethod __m26;
+        static global::H3Lib.Il2CppMethod _m26 => __m26.IsNull ? (__m26 = M.Class.Method("ScheduleByRef", "Unity.Entities.EntityQuery")) : __m26;
+        static global::H3Lib.Il2CppMethod __m28;
+        static global::H3Lib.Il2CppMethod _m28 => __m28.IsNull ? (__m28 = M.Class.Method("ScheduleParallel", "Unity.Jobs.JobHandle")) : __m28;
+        static global::H3Lib.Il2CppMethod __m30;
+        static global::H3Lib.Il2CppMethod _m30 => __m30.IsNull ? (__m30 = M.Class.Method("ScheduleParallelByRef", "Unity.Jobs.JobHandle")) : __m30;
+        static global::H3Lib.Il2CppMethod __m32;
+        static global::H3Lib.Il2CppMethod _m32 => __m32.IsNull ? (__m32 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m32;
+        static global::H3Lib.Il2CppMethod __m34;
+        static global::H3Lib.Il2CppMethod _m34 => __m34.IsNull ? (__m34 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m34;
+        static global::H3Lib.Il2CppMethod __m36;
+        static global::H3Lib.Il2CppMethod _m36 => __m36.IsNull ? (__m36 = M.Class.Method("ScheduleParallel")) : __m36;
+        static global::H3Lib.Il2CppMethod __m38;
+        static global::H3Lib.Il2CppMethod _m38 => __m38.IsNull ? (__m38 = M.Class.Method("ScheduleParallelByRef")) : __m38;
+        static global::H3Lib.Il2CppMethod __m40;
+        static global::H3Lib.Il2CppMethod _m40 => __m40.IsNull ? (__m40 = M.Class.Method("ScheduleParallel", "Unity.Entities.EntityQuery")) : __m40;
+        static global::H3Lib.Il2CppMethod __m42;
+        static global::H3Lib.Il2CppMethod _m42 => __m42.IsNull ? (__m42 = M.Class.Method("ScheduleParallelByRef", "Unity.Entities.EntityQuery")) : __m42;
+        public void Execute(ref global::H3Game.Unity.Entities.ArchetypeChunk chunk, int chunkIndexInQuery, bool useEnabledMask, ref global::H3Game.Unity.Burst.Intrinsics.v128 chunkEnabledMask)
+        {
+            fixed (global::H3Game.Unity.Entities.ArchetypeChunk* __p0 = &chunk)
+            fixed (global::H3Game.Unity.Burst.Intrinsics.v128* __p3 = &chunkEnabledMask)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&chunkIndexInQuery);
+                __a[2] = (nint)(&useEnabledMask);
+                __a[3] = (nint)__p3;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle __ThrowCodeGenException()
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint __r = _m2.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Run()
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                _m4.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void RunByRef()
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                _m6.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Run(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m8.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void RunByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m14.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m16.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m18.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void Schedule()
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                _m20.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleByRef()
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                _m22.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void Schedule(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m24.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m26.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m28.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&dependsOn);
+                nint __r = _m30.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m32.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependsOn)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)(&query);
+                __a[1] = (nint)(&dependsOn);
+                nint __r = _m34.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void ScheduleParallel()
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                _m36.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallelByRef()
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                _m38.InvokeRaw((nint)__s, null);
+            }
+        }
+        public void ScheduleParallel(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m40.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void ScheduleParallelByRef(global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&query);
+                _m42.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_UpdateSensorCortexJob, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Execute => _m0;
+            public static global::H3Lib.Il2CppMethod __ThrowCodeGenException => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod RunByRef => _m6;
+            public static global::H3Lib.Il2CppMethod Run_1 => _m8;
+            public static global::H3Lib.Il2CppMethod RunByRef_1 => _m10;
+            public static global::H3Lib.Il2CppMethod Schedule => _m12;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef => _m14;
+            public static global::H3Lib.Il2CppMethod Schedule_1 => _m16;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_1 => _m18;
+            public static global::H3Lib.Il2CppMethod Schedule_2 => _m20;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_2 => _m22;
+            public static global::H3Lib.Il2CppMethod Schedule_3 => _m24;
+            public static global::H3Lib.Il2CppMethod ScheduleByRef_3 => _m26;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m28;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef => _m30;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_1 => _m32;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_1 => _m34;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_2 => _m36;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_2 => _m38;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel_3 => _m40;
+            public static global::H3Lib.Il2CppMethod ScheduleParallelByRef_3 => _m42;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/UpdateSensorCortexJob/InternalCompiler (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompiler
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("UpdateSensorCortexJob").Nested("InternalCompiler"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CheckForErrors", "System.Int32")) : __m0;
+        public static void CheckForErrors(int scheduleType)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&scheduleType);
+            _m0.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompiler, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod CheckForErrors => _m0;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/UpdateSensorCortexJob/InternalCompilerQueryAndHandleData (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 136)]
+    public unsafe partial struct UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("UpdateSensorCortexJob").Nested("InternalCompilerQueryAndHandleData"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(120)] public global::H3Game.Unity.Entities.EntityQuery DefaultQuery;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Init", "Unity.Entities.SystemState&", "System.Boolean")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Run", "Footlong.AI.UpdateSensorsSystem.UpdateSensorCortexJob&", "Unity.Entities.EntityQuery")) : __m4;
+        static global::H3Lib.Il2CppMethod __m6;
+        static global::H3Lib.Il2CppMethod _m6 => __m6.IsNull ? (__m6 = M.Class.Method("Schedule", "Footlong.AI.UpdateSensorsSystem.UpdateSensorCortexJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m6;
+        static global::H3Lib.Il2CppMethod __m8;
+        static global::H3Lib.Il2CppMethod _m8 => __m8.IsNull ? (__m8 = M.Class.Method("ScheduleParallel", "Footlong.AI.UpdateSensorsSystem.UpdateSensorCortexJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle")) : __m8;
+        static global::H3Lib.Il2CppMethod __m10;
+        static global::H3Lib.Il2CppMethod _m10 => __m10.IsNull ? (__m10 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.AI.UpdateSensorsSystem.UpdateSensorCortexJob&", "Unity.Entities.EntityQuery", "Unity.Entities.SystemState&")) : __m10;
+        static global::H3Lib.Il2CppMethod __m12;
+        static global::H3Lib.Il2CppMethod _m12 => __m12.IsNull ? (__m12 = M.Class.Method("UpdateBaseEntityIndexArray", "Footlong.AI.UpdateSensorsSystem.UpdateSensorCortexJob&", "Unity.Entities.EntityQuery", "Unity.Jobs.JobHandle", "Unity.Entities.SystemState&")) : __m12;
+        static global::H3Lib.Il2CppMethod __m14;
+        static global::H3Lib.Il2CppMethod _m14 => __m14.IsNull ? (__m14 = M.Class.Method("AssignEntityManager", "Footlong.AI.UpdateSensorsSystem.UpdateSensorCortexJob&", "Unity.Entities.EntityManager")) : __m14;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Init(ref global::H3Game.Unity.Entities.SystemState state, bool assignDefaultQuery)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&assignDefaultQuery);
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Run(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob job, global::H3Game.Unity.Entities.EntityQuery query)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob* __p0 = &job)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                _m4.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle Schedule(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob* __p0 = &job)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m6.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle ScheduleParallel(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob* __p0 = &job)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                nint __r = _m8.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob job, global::H3Game.Unity.Entities.EntityQuery query, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)__p2;
+                _m10.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Unity.Jobs.JobHandle UpdateBaseEntityIndexArray(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob job, global::H3Game.Unity.Entities.EntityQuery query, global::H3Game.Unity.Jobs.JobHandle dependency, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob* __p0 = &job)
+            fixed (global::H3Game.Unity.Entities.SystemState* __p3 = &state)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[4];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&query);
+                __a[2] = (nint)(&dependency);
+                __a[3] = (nint)__p3;
+                nint __r = _m12.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Unity.Jobs.JobHandle*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public void AssignEntityManager(ref global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob job, global::H3Game.Unity.Entities.EntityManager entityManager)
+        {
+            fixed (global::H3Game.Footlong.AI.UpdateSensorsSystem_UpdateSensorCortexJob* __p0 = &job)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData* __s = &this)
+            {
+                nint* __a = stackalloc nint[2];
+                __a[0] = (nint)__p0;
+                __a[1] = (nint)(&entityManager);
+                _m14.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod Init => _m2;
+            public static global::H3Lib.Il2CppMethod Run => _m4;
+            public static global::H3Lib.Il2CppMethod Schedule => _m6;
+            public static global::H3Lib.Il2CppMethod ScheduleParallel => _m8;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray => _m10;
+            public static global::H3Lib.Il2CppMethod UpdateBaseEntityIndexArray_1 => _m12;
+            public static global::H3Lib.Il2CppMethod AssignEntityManager => _m14;
+        }
+    }
+
+    // Footlong.AI.UpdateSensorsSystem/UpdateSensorCortexJob/InternalCompilerQueryAndHandleData/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 120)]
+    public unsafe partial struct UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("UpdateSensorCortexJob").Nested("InternalCompilerQueryAndHandleData").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EntityTypeHandle __Unity_Entities_Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m2;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public void Update(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateSensorsSystem_UpdateSensorCortexJob_InternalCompilerQueryAndHandleData_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+            public static global::H3Lib.Il2CppMethod Update => _m2;
+        }
     }
 
     // Footlong.AI.UpdateSensorsSystem/__codegen__OnUpdate_00000104$BurstDirectCall (FootlongAI.dll)
@@ -573,14 +5140,25 @@ namespace H3Game.Footlong.AI
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateSensorsSystem").Nested("__codegen__OnUpdate_00000104$BurstDirectCall"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
         static global::H3Lib.Il2CppMethod __m0;
-        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointer")) : __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetFunctionPointerDiscard", "System.IntPtr&")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
-        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("GetFunctionPointer")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("Invoke", "System.IntPtr", "System.IntPtr")) : __m4;
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("Pointer")) : __f0;
+        public static void GetFunctionPointerDiscard(ref nint arg)
+        {
+            fixed (nint* __p0 = &arg)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw(0, __a);
+            }
+        }
         public static nint GetFunctionPointer()
         {
-            nint __r = _m0.InvokeRaw(0, null);
+            nint __r = _m2.InvokeRaw(0, null);
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public static void Invoke(nint self, nint state)
@@ -588,14 +5166,15 @@ namespace H3Game.Footlong.AI
             nint* __a = stackalloc nint[2];
             __a[0] = (nint)(&self);
             __a[1] = (nint)(&state);
-            _m2.InvokeRaw(0, __a);
+            _m4.InvokeRaw(0, __a);
         }
         public static nint Pointer { get => _f0.GetStatic<nint>(); set => _f0.SetStatic(value); }
         /// <summary>The game methods of UpdateSensorsSystem___codegen__OnUpdate_00000104_BurstDirectCall, for Hook.Install.</summary>
         public static class Methods
         {
-            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m0;
-            public static global::H3Lib.Il2CppMethod Invoke => _m2;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointerDiscard => _m0;
+            public static global::H3Lib.Il2CppMethod GetFunctionPointer => _m2;
+            public static global::H3Lib.Il2CppMethod Invoke => _m4;
         }
     }
 
@@ -644,10 +5223,431 @@ namespace H3Game.Footlong.AI
         }
     }
 
+    // Footlong.AI.UpdateThinkingSystem (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 112)]
+    public unsafe partial struct UpdateThinkingSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateThinkingSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateThinkingSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(96)] public global::H3Game.Unity.Entities.EntityQuery __query_159654071_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateThinkingSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of UpdateThinkingSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+        }
+    }
+
+    // Footlong.AI.UpdateThinkingSystem/IFE_159654071_0 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct UpdateThinkingSystem_IFE_159654071_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateThinkingSystem").Nested("IFE_159654071_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.UpdateThinkingSystem.IFE_159654071_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateThinkingSystem_IFE_159654071_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.UpdateThinkingSystem/IFE_159654071_0/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 400)]
+    public unsafe partial struct UpdateThinkingSystem_IFE_159654071_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateThinkingSystem").Nested("IFE_159654071_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(344)] public global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(392)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(396)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_Enumerator GetEnumerator()
+        {
+            fixed (UpdateThinkingSystem_IFE_159654071_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of UpdateThinkingSystem_IFE_159654071_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.UpdateThinkingSystem/IFE_159654071_0/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 48)]
+    public unsafe partial struct UpdateThinkingSystem_IFE_159654071_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateThinkingSystem").Nested("IFE_159654071_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint item2_IntPtr;
+        [global::System.Runtime.InteropServices.FieldOffset(40)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.AI.UpdateThinkingSystem/IFE_159654071_0/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 96)]
+    public unsafe partial struct UpdateThinkingSystem_IFE_159654071_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateThinkingSystem").Nested("IFE_159654071_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EntityManager _entityManager;
+        [global::System.Runtime.InteropServices.FieldOffset(88)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (UpdateThinkingSystem_IFE_159654071_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (UpdateThinkingSystem_IFE_159654071_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of UpdateThinkingSystem_IFE_159654071_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.UpdateThinkingSystem/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 96)]
+    public unsafe partial struct UpdateThinkingSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateThinkingSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateThinkingSystem_IFE_159654071_0_TypeHandle __IFE_159654071_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateThinkingSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateThinkingSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.AI.UpdateWriteSystem (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 72)]
+    public unsafe partial struct UpdateWriteSystem
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateWriteSystem"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateWriteSystem_TypeHandle __TypeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(56)] public global::H3Game.Unity.Entities.EntityQuery __query_159654053_0;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignQueries", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("__codegen__OnUpdate", "System.IntPtr", "System.IntPtr")) : __m2;
+        static global::H3Lib.Il2CppMethod __m4;
+        static global::H3Lib.Il2CppMethod _m4 => __m4.IsNull ? (__m4 = M.Class.Method("__codegen__OnCreateForCompiler", "System.IntPtr", "System.IntPtr")) : __m4;
+        public void __AssignQueries(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateWriteSystem* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public static void __codegen__OnUpdate(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m2.InvokeRaw(0, __a);
+        }
+        public static void __codegen__OnCreateForCompiler(nint self, nint state)
+        {
+            nint* __a = stackalloc nint[2];
+            __a[0] = (nint)(&self);
+            __a[1] = (nint)(&state);
+            _m4.InvokeRaw(0, __a);
+        }
+        /// <summary>The game methods of UpdateWriteSystem, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignQueries => _m0;
+            public static global::H3Lib.Il2CppMethod __codegen__OnUpdate => _m2;
+            public static global::H3Lib.Il2CppMethod __codegen__OnCreateForCompiler => _m4;
+        }
+    }
+
+    // Footlong.AI.UpdateWriteSystem/IFE_159654053_0 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct UpdateWriteSystem_IFE_159654053_0
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateWriteSystem").Nested("IFE_159654053_0"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Query", "Unity.Entities.EntityQuery", "Footlong.AI.UpdateWriteSystem.IFE_159654053_0.TypeHandle", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("CompleteDependencies", "Unity.Entities.SystemState&")) : __m2;
+        public static global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_Enumerator Query(global::H3Game.Unity.Entities.EntityQuery entityQuery, global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_TypeHandle typeHandle, ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p2 = &state)
+            {
+                nint* __a = stackalloc nint[3];
+                __a[0] = (nint)(&entityQuery);
+                __a[1] = (nint)(&typeHandle);
+                __a[2] = (nint)__p2;
+                nint __r = _m0.InvokeRaw(0, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        public static void CompleteDependencies(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m2.InvokeRaw(0, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateWriteSystem_IFE_159654053_0, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Query => _m0;
+            public static global::H3Lib.Il2CppMethod CompleteDependencies => _m2;
+        }
+    }
+
+    // Footlong.AI.UpdateWriteSystem/IFE_159654053_0/Enumerator (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 352)]
+    public unsafe partial struct UpdateWriteSystem_IFE_159654053_0_Enumerator
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateWriteSystem").Nested("IFE_159654053_0").Nested("Enumerator"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Internal.InternalEntityQueryEnumerator _entityQueryEnumerator;
+        [global::System.Runtime.InteropServices.FieldOffset(248)] public global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_TypeHandle _typeHandle;
+        [global::System.Runtime.InteropServices.FieldOffset(304)] public global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_ResolvedChunk _resolvedChunk;
+        [global::System.Runtime.InteropServices.FieldOffset(344)] public int _currentEntityIndex;
+        [global::System.Runtime.InteropServices.FieldOffset(348)] public int _endEntityIndex;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetEnumerator")) : __m0;
+        public global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_Enumerator GetEnumerator()
+        {
+            fixed (UpdateWriteSystem_IFE_159654053_0_Enumerator* __s = &this)
+            {
+                nint __r = _m0.InvokeRaw((nint)__s, null);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_Enumerator*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of UpdateWriteSystem_IFE_159654053_0_Enumerator, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod GetEnumerator => _m0;
+        }
+    }
+
+    // Footlong.AI.UpdateWriteSystem/IFE_159654053_0/ResolvedChunk (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 40)]
+    public unsafe partial struct UpdateWriteSystem_IFE_159654053_0_ResolvedChunk
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateWriteSystem").Nested("IFE_159654053_0").Nested("ResolvedChunk"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(32)] public nint Entity_IntPtr;
+    }
+
+    // Footlong.AI.UpdateWriteSystem/IFE_159654053_0/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 56)]
+    public unsafe partial struct UpdateWriteSystem_IFE_159654053_0_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateWriteSystem").Nested("IFE_159654053_0").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.EntityManager _entityManager;
+        [global::System.Runtime.InteropServices.FieldOffset(48)] public global::H3Game.Unity.Entities.EntityTypeHandle Entity_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Update", "Unity.Entities.SystemState&")) : __m0;
+        static global::H3Lib.Il2CppMethod __m2;
+        static global::H3Lib.Il2CppMethod _m2 => __m2.IsNull ? (__m2 = M.Class.Method("Resolve", "Unity.Entities.ArchetypeChunk")) : __m2;
+        public void Update(ref global::H3Game.Unity.Entities.SystemState systemState)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &systemState)
+            fixed (UpdateWriteSystem_IFE_159654053_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        public global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_ResolvedChunk Resolve(global::H3Game.Unity.Entities.ArchetypeChunk archetypeChunk)
+        {
+            fixed (UpdateWriteSystem_IFE_159654053_0_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)(&archetypeChunk);
+                nint __r = _m2.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_ResolvedChunk*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of UpdateWriteSystem_IFE_159654053_0_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Update => _m0;
+            public static global::H3Lib.Il2CppMethod Resolve => _m2;
+        }
+    }
+
+    // Footlong.AI.UpdateWriteSystem/TypeHandle (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 56)]
+    public unsafe partial struct UpdateWriteSystem_TypeHandle
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "UpdateWriteSystem").Nested("TypeHandle"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Footlong.AI.UpdateWriteSystem_IFE_159654053_0_TypeHandle __IFE_159654053_0_TypeHandle;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("__AssignHandles", "Unity.Entities.SystemState&")) : __m0;
+        public void __AssignHandles(ref global::H3Game.Unity.Entities.SystemState state)
+        {
+            fixed (global::H3Game.Unity.Entities.SystemState* __p0 = &state)
+            fixed (UpdateWriteSystem_TypeHandle* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                _m0.InvokeRaw((nint)__s, __a);
+            }
+        }
+        /// <summary>The game methods of UpdateWriteSystem_TypeHandle, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod __AssignHandles => _m0;
+        }
+    }
+
+    // Footlong.AI.WriteUpdate (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct WriteUpdate
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI", "WriteUpdate"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Interval;
+        [global::System.Runtime.InteropServices.FieldOffset(4)] public float UpdateVal;
+    }
+
 }
 
 namespace H3Game.Footlong.AI.CortexQuery
 {
+    // Footlong.AI.CortexQuery.AnyEntity (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct AnyEntity
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "AnyEntity"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.CortexQuery.AnyObservation (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct AnyObservation
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "AnyObservation"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.CortexQuery.AnyResult (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct AnyResult
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "AnyResult"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.CortexQuery.DistanceMap (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct DistanceMap
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "DistanceMap"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
     // Footlong.AI.CortexQuery.EntityFilterOperationExtensions (FootlongAI.dll)
     public unsafe partial class EntityFilterOperationExtensions : global::H3Lib.Il2CppObject
     {
@@ -657,12 +5657,60 @@ namespace H3Game.Footlong.AI.CortexQuery
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
     }
 
+    // Footlong.AI.CortexQuery.FalloffMap (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct FalloffMap
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "FalloffMap"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.CortexQuery.FreshObservation (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct FreshObservation
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "FreshObservation"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public double _lastTime;
+    }
+
+    // Footlong.AI.CortexQuery.InLastTime (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct InLastTime
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "InLastTime"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float _maxTime;
+    }
+
     // Footlong.AI.CortexQuery.IntegrateFunc (FootlongAI.dll)
     public unsafe partial class IntegrateFunc : global::H3Lib.Il2CppObject
     {
         public IntegrateFunc(nint ptr) : base(ptr) { }
         public static IntegrateFunc? From(nint p) => p == 0 ? null : new IntegrateFunc(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "IntegrateFunc"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("IntegrateWeight", "Footlong.AI.ObsResults")) : __m0;
+        public static float IntegrateWeight(global::H3Game.Footlong.AI.ObsResults result)
+        {
+            nint* __a = stackalloc nint[1];
+            __a[0] = (nint)(&result);
+            nint __r = _m0.InvokeRaw(0, __a);
+            return __r == 0 ? default : *(float*)global::H3Lib.Il2Cpp.Unbox(__r);
+        }
+        /// <summary>The game methods of IntegrateFunc, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod IntegrateWeight => _m0;
+        }
+    }
+
+    // Footlong.AI.CortexQuery.IsEvent (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct IsEvent
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "IsEvent"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
     }
 
@@ -673,6 +5721,32 @@ namespace H3Game.Footlong.AI.CortexQuery
         public static ObservationFilterOperationExtensions? From(nint p) => p == 0 ? null : new ObservationFilterOperationExtensions(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "ObservationFilterOperationExtensions"); }
         public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.CortexQuery.ObservedForAtLeast (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct ObservedForAtLeast
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "ObservedForAtLeast"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float MinTime;
+    }
+
+    // Footlong.AI.CortexQuery.OcclusionMap (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct OcclusionMap
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "OcclusionMap"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.CortexQuery.OnTeam (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct OnTeam
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "OnTeam"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public int Team;
     }
 
     // Footlong.AI.CortexQuery.ResultFilterOperationExtensions (FootlongAI.dll)
@@ -688,6 +5762,87 @@ namespace H3Game.Footlong.AI.CortexQuery
     {
         Ascending = 0,
         Descending = 1,
+    }
+
+    // Footlong.AI.CortexQuery.SoundMap (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct SoundMap
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "SoundMap"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.CortexQuery.SoundThreshold (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct SoundThreshold
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "SoundThreshold"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Threshold;
+    }
+
+    // Footlong.AI.CortexQuery.SpecificEntity (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+    public unsafe partial struct SpecificEntity
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "SpecificEntity"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public global::H3Game.Unity.Entities.Entity Ent;
+        static global::H3Lib.Il2CppMethod __m0;
+        static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Single", "Unity.Entities.Entity&")) : __m0;
+        public bool Single(ref global::H3Game.Unity.Entities.Entity single)
+        {
+            fixed (global::H3Game.Unity.Entities.Entity* __p0 = &single)
+            fixed (SpecificEntity* __s = &this)
+            {
+                nint* __a = stackalloc nint[1];
+                __a[0] = (nint)__p0;
+                nint __r = _m0.InvokeRaw((nint)__s, __a);
+                return __r == 0 ? default : *(bool*)global::H3Lib.Il2Cpp.Unbox(__r);
+            }
+        }
+        /// <summary>The game methods of SpecificEntity, for Hook.Install.</summary>
+        public static class Methods
+        {
+            public static global::H3Lib.Il2CppMethod Single => _m0;
+        }
+    }
+
+    // Footlong.AI.CortexQuery.Unsorted (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct Unsorted
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "Unsorted"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.CortexQuery.VisSecMap (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 1)]
+    public unsafe partial struct VisSecMap
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "VisSecMap"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+    }
+
+    // Footlong.AI.CortexQuery.VisSecThreshold (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 4)]
+    public unsafe partial struct VisSecThreshold
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong.AI.CortexQuery", "VisSecThreshold"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public float Threshold;
+    }
+
+}
+
+namespace H3Game.Unity.Entities.CodeGeneratedRegistry
+{
+    // Unity.Entities.CodeGeneratedRegistry.AssemblyTypeRegistry/ConstantData3 (FootlongAI.dll)
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = 384)]
+    public unsafe partial struct AssemblyTypeRegistry_ConstantData3
+    {
+        static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Unity.Entities.CodeGeneratedRegistry", "AssemblyTypeRegistry").Nested("ConstantData3"); }
+        public static global::H3Lib.Il2CppClass GameClass => M.Class;
     }
 
 }

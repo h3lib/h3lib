@@ -42,9 +42,10 @@ public static unsafe class Il2Cpp
         public static delegate* unmanaged<nint, nint, void*, void> field_get_value;
         public static delegate* unmanaged<nint, nint, void*, void> field_set_value;
         public static delegate* unmanaged<nint, nuint> field_get_offset;
-        public static delegate* unmanaged<nint, bool, uint> gchandle_new;
-        public static delegate* unmanaged<uint, void> gchandle_free;
-        public static delegate* unmanaged<uint, nint> gchandle_get_target;
+        // Unity 6: a handle is a pointer (Il2CppGCHandle), not the 32-bit number older versions had.
+        public static delegate* unmanaged<nint, bool, nint> gchandle_new;
+        public static delegate* unmanaged<nint, void> gchandle_free;
+        public static delegate* unmanaged<nint, nint> gchandle_get_target;
         public static delegate* unmanaged<nint, nint, nint> object_get_virtual_method;
         public static delegate* unmanaged<nint, void*, void> field_static_get_value;
         public static delegate* unmanaged<nint, void*, void> field_static_set_value;
@@ -56,6 +57,7 @@ public static unsafe class Il2Cpp
         public static delegate* unmanaged<nint, nint*, nint> class_get_fields;
         public static delegate* unmanaged<nint, nint*, nint> class_get_properties;
         public static delegate* unmanaged<nint, int> class_get_flags;
+        public static delegate* unmanaged<nint, uint*, int> class_value_size;
         public static delegate* unmanaged<nint, bool> class_is_valuetype;
         public static delegate* unmanaged<nint, bool> class_is_enum;
         public static delegate* unmanaged<nint, bool> class_is_interface;
@@ -130,9 +132,9 @@ public static unsafe class Il2Cpp
         Api.field_get_value = (delegate* unmanaged<nint, nint, void*, void>)R("field_get_value");
         Api.field_set_value = (delegate* unmanaged<nint, nint, void*, void>)R("field_set_value");
         Api.field_get_offset = (delegate* unmanaged<nint, nuint>)R("field_get_offset");
-        Api.gchandle_new = (delegate* unmanaged<nint, bool, uint>)R("gchandle_new");
-        Api.gchandle_free = (delegate* unmanaged<uint, void>)R("gchandle_free");
-        Api.gchandle_get_target = (delegate* unmanaged<uint, nint>)R("gchandle_get_target");
+        Api.gchandle_new = (delegate* unmanaged<nint, bool, nint>)R("gchandle_new");
+        Api.gchandle_free = (delegate* unmanaged<nint, void>)R("gchandle_free");
+        Api.gchandle_get_target = (delegate* unmanaged<nint, nint>)R("gchandle_get_target");
         Api.object_get_virtual_method = (delegate* unmanaged<nint, nint, nint>)R("object_get_virtual_method");
         Api.field_static_get_value = (delegate* unmanaged<nint, void*, void>)R("field_static_get_value");
         Api.field_static_set_value = (delegate* unmanaged<nint, void*, void>)R("field_static_set_value");
@@ -142,6 +144,7 @@ public static unsafe class Il2Cpp
         Api.class_get_fields = (delegate* unmanaged<nint, nint*, nint>)R("class_get_fields");
         Api.class_get_properties = (delegate* unmanaged<nint, nint*, nint>)R("class_get_properties");
         Api.class_get_flags = (delegate* unmanaged<nint, int>)R("class_get_flags");
+        Api.class_value_size = (delegate* unmanaged<nint, uint*, int>)R("class_value_size");
         Api.class_is_valuetype = (delegate* unmanaged<nint, bool>)R("class_is_valuetype");
         Api.class_is_enum = (delegate* unmanaged<nint, bool>)R("class_is_enum");
         Api.class_is_interface = (delegate* unmanaged<nint, bool>)R("class_is_interface");

@@ -10,4 +10,4 @@
 #include "h3lib/unity.hpp"
 #include "h3lib/vendo.hpp"
 
-#define H3LIB_VERSION "0.1.1"
+#define H3LIB_VERSION "0.1.3"

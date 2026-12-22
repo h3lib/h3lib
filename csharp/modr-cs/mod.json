@@ -1,0 +1,18 @@
+{
+  "_QPVersion": "1.2.0",
+  "name": "MODR (C#)",
+  "id": "modrcs",
+  "author": "Tom",
+  "version": "0.3.1",
+  "packageId": "com.rustltd.h3vr2",
+  "packageVersion": "20261210B",
+  "modloader": "Scotland2",
+  "description": "MODR written in C# on H3Lib: adds a MODR app to the vendo that lists your installed mods and whether they are on. Don't install it together with the C++ MODR.",
+  "modFiles": [
+    "libmodrcs.so"
+  ],
+  "lateModFiles": [],
+  "libraryFiles": [],
+  "dependencies": [],
+  "fileCopies": []
+}

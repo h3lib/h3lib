@@ -217,7 +217,10 @@ public sealed unsafe class AppTestMod : Mod
         UnityEngine.UI.Button Launcher() => new(Launchers(os).First(l => l._app == d.App).GetComponent(UnityEngine.UI.Button.GameClass.TypeObject)!);
         switch (n / 40)
         {
-            case 2: StartCamera(os); break;
+            case 2:
+                StartCamera(os);
+                StructHooks.Run(Check);
+                break;
             case 3:
                 Shot("home");
                 if (FillerApp.Count > 0)

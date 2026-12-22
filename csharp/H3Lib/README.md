@@ -268,6 +268,9 @@ A struct property returns a copy, as in any C#: change the copy and assign it ba
   method's: `self` (instance methods), the parameters (objects as `nint`, value types as
   themselves), then the `MethodInfo*` as a last `nint`. An exception escaping one kills the game:
   wrap the body in `try`/`catch` and make sure the original still runs exactly once.
+  Structs go by value as themselves, `static Vector3 PointHook(nint self, Vector3 p, nint method)`; use
+  `byte` for `bool`. A struct's own methods get a pointer to it as `self`.
+  [StructHooks.cs](../apptest/src/StructHooks.cs) has one of each kind.
 - **Pointer-swap hooks don't see direct calls.** Unity messages (`Start`, `Update`), virtual calls
   and `runtime_invoke` go through the `MethodInfo`; a non-virtual call compiled into the game jumps
   straight to the original.

@@ -69,7 +69,7 @@ namespace H3Game
         public static new ActivityTracker? From(nint p) => p == 0 ? null : new ActivityTracker(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("", "ActivityTracker"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static ActivityTracker? I => global::H3Lib.GameSingleton<ActivityTracker>.Get(M.Class);
+        public static ActivityTracker? I => global::H3Lib.GameSingleton<ActivityTracker>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Localizations")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -302,7 +302,7 @@ namespace H3Game
         public static new Audio? From(nint p) => p == 0 ? null : new Audio(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("", "Audio"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Audio? I => global::H3Lib.GameSingleton<Audio>.Get(M.Class);
+        public static Audio? I => global::H3Lib.GameSingleton<Audio>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_ActiveEventCount")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -5242,7 +5242,7 @@ namespace H3Game
         public static new Perf? From(nint p) => p == 0 ? null : new Perf(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("", "Perf"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Perf? I => global::H3Lib.GameSingleton<Perf>.Get(M.Class);
+        public static Perf? I => global::H3Lib.GameSingleton<Perf>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("AddData", "System.Single")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -8771,7 +8771,7 @@ namespace H3Game
         public static new ViewFade? From(nint p) => p == 0 ? null : new ViewFade(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("", "ViewFade"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static ViewFade? I => global::H3Lib.GameSingleton<ViewFade>.Get(M.Class);
+        public static ViewFade? I => global::H3Lib.GameSingleton<ViewFade>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("FadeToColor", "UnityEngine.Color", "System.Single", "System.Boolean")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -8835,7 +8835,7 @@ namespace H3Game
         public static new WorkOrderManager? From(nint p) => p == 0 ? null : new WorkOrderManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("", "WorkOrderManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static WorkOrderManager? I => global::H3Lib.GameSingleton<WorkOrderManager>.Get(M.Class);
+        public static WorkOrderManager? I => global::H3Lib.GameSingleton<WorkOrderManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_IsInitialized")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -9549,7 +9549,7 @@ namespace H3Game.Footlong
         public static new AIManager? From(nint p) => p == 0 ? null : new AIManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "AIManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static AIManager? I => global::H3Lib.GameSingleton<AIManager>.Get(M.Class);
+        public static AIManager? I => global::H3Lib.GameSingleton<AIManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_StatEffects")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -11038,7 +11038,7 @@ namespace H3Game.Footlong
         public static new AmbientParticleManager? From(nint p) => p == 0 ? null : new AmbientParticleManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "AmbientParticleManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static AmbientParticleManager? I => global::H3Lib.GameSingleton<AmbientParticleManager>.Get(M.Class);
+        public static AmbientParticleManager? I => global::H3Lib.GameSingleton<AmbientParticleManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("RegisterVolume", "Footlong.AmbientParticleVolume")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -11509,7 +11509,7 @@ namespace H3Game.Footlong
         public static new AreaController? From(nint p) => p == 0 ? null : new AreaController(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "AreaController"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static AreaController? I => global::H3Lib.GameSingleton<AreaController>.Get(M.Class);
+        public static AreaController? I => global::H3Lib.GameSingleton<AreaController>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_DefaultArea")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -18408,7 +18408,7 @@ namespace H3Game.Footlong
         public static new ChallengesHelper? From(nint p) => p == 0 ? null : new ChallengesHelper(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "ChallengesHelper"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static ChallengesHelper? I => global::H3Lib.GameSingleton<ChallengesHelper>.Get(M.Class);
+        public static ChallengesHelper? I => global::H3Lib.GameSingleton<ChallengesHelper>.Get();
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("challengeToRun")) : __f0;
         static global::H3Lib.Il2CppField __f1;
@@ -18433,7 +18433,7 @@ namespace H3Game.Footlong
         public static new CheatManager? From(nint p) => p == 0 ? null : new CheatManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "CheatManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static CheatManager? I => global::H3Lib.GameSingleton<CheatManager>.Get(M.Class);
+        public static CheatManager? I => global::H3Lib.GameSingleton<CheatManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SaveDataLocation")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -21848,7 +21848,7 @@ namespace H3Game.Footlong
         public static new DeathPlane? From(nint p) => p == 0 ? null : new DeathPlane(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "DeathPlane"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static DeathPlane? I => global::H3Lib.GameSingleton<DeathPlane>.Get(M.Class);
+        public static DeathPlane? I => global::H3Lib.GameSingleton<DeathPlane>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnDrawGizmosSelected")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -22087,7 +22087,7 @@ namespace H3Game.Footlong
         public static new DebugSettings? From(nint p) => p == 0 ? null : new DebugSettings(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "DebugSettings"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static DebugSettings? I => global::H3Lib.GameSingleton<DebugSettings>.Get(M.Class);
+        public static DebugSettings? I => global::H3Lib.GameSingleton<DebugSettings>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("AddDebugLine", "System.String")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -22442,7 +22442,7 @@ namespace H3Game.Footlong
         public static new DifficultyManager? From(nint p) => p == 0 ? null : new DifficultyManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "DifficultyManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static DifficultyManager? I => global::H3Lib.GameSingleton<DifficultyManager>.Get(M.Class);
+        public static DifficultyManager? I => global::H3Lib.GameSingleton<DifficultyManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("GetCurrentDifficulty")) : __m0;
         public global::H3Game.Footlong.DifficultyManager_Difficulty GetCurrentDifficulty()
@@ -24097,7 +24097,7 @@ namespace H3Game.Footlong
         public static new EconomyManager? From(nint p) => p == 0 ? null : new EconomyManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "EconomyManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static EconomyManager? I => global::H3Lib.GameSingleton<EconomyManager>.Get(M.Class);
+        public static EconomyManager? I => global::H3Lib.GameSingleton<EconomyManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SaveDataLocation")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -25115,7 +25115,7 @@ namespace H3Game.Footlong
         public static new EventTracker? From(nint p) => p == 0 ? null : new EventTracker(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "EventTracker"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static EventTracker? I => global::H3Lib.GameSingleton<EventTracker>.Get(M.Class);
+        public static EventTracker? I => global::H3Lib.GameSingleton<EventTracker>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Start")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -25308,7 +25308,7 @@ namespace H3Game.Footlong
         public static new ExperienceManager? From(nint p) => p == 0 ? null : new ExperienceManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "ExperienceManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static ExperienceManager? I => global::H3Lib.GameSingleton<ExperienceManager>.Get(M.Class);
+        public static ExperienceManager? I => global::H3Lib.GameSingleton<ExperienceManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SaveDataLocation")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -26253,7 +26253,7 @@ namespace H3Game.Footlong
         public static new FLSceneManager? From(nint p) => p == 0 ? null : new FLSceneManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "FLSceneManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static FLSceneManager? I => global::H3Lib.GameSingleton<FLSceneManager>.Get(M.Class);
+        public static FLSceneManager? I => global::H3Lib.GameSingleton<FLSceneManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get__loadingScreen")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -26467,7 +26467,7 @@ namespace H3Game.Footlong
         public static new Facility? From(nint p) => p == 0 ? null : new Facility(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Facility"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Facility? I => global::H3Lib.GameSingleton<Facility>.Get(M.Class);
+        public static Facility? I => global::H3Lib.GameSingleton<Facility>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_MusicController")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -31289,7 +31289,7 @@ namespace H3Game.Footlong
         public static new FacilitySpawnRoom? From(nint p) => p == 0 ? null : new FacilitySpawnRoom(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "FacilitySpawnRoom"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static FacilitySpawnRoom? I => global::H3Lib.GameSingleton<FacilitySpawnRoom>.Get(M.Class);
+        public static FacilitySpawnRoom? I => global::H3Lib.GameSingleton<FacilitySpawnRoom>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_IsExtrudingPlayer")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -33055,7 +33055,7 @@ namespace H3Game.Footlong
         public static new FlagManager? From(nint p) => p == 0 ? null : new FlagManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "FlagManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static FlagManager? I => global::H3Lib.GameSingleton<FlagManager>.Get(M.Class);
+        public static FlagManager? I => global::H3Lib.GameSingleton<FlagManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SaveDataLocation")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -33518,7 +33518,7 @@ namespace H3Game.Footlong
         public static new FogManager? From(nint p) => p == 0 ? null : new FogManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "FogManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static FogManager? I => global::H3Lib.GameSingleton<FogManager>.Get(M.Class);
+        public static FogManager? I => global::H3Lib.GameSingleton<FogManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("RegisterVolume", "Footlong.FogVolume")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -36216,7 +36216,7 @@ namespace H3Game.Footlong
         public static new GoreManager? From(nint p) => p == 0 ? null : new GoreManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "GoreManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static GoreManager? I => global::H3Lib.GameSingleton<GoreManager>.Get(M.Class);
+        public static GoreManager? I => global::H3Lib.GameSingleton<GoreManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_ConfettiSosigVFX")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -37463,7 +37463,7 @@ namespace H3Game.Footlong
         public static new Gravity? From(nint p) => p == 0 ? null : new Gravity(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Gravity"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Gravity? I => global::H3Lib.GameSingleton<Gravity>.Get(M.Class);
+        public static Gravity? I => global::H3Lib.GameSingleton<Gravity>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("add_ModifyAllGravity", "Footlong.Gravity.GravityMod")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -41213,7 +41213,7 @@ namespace H3Game.Footlong
         public static new Haptic? From(nint p) => p == 0 ? null : new Haptic(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Haptic"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Haptic? I => global::H3Lib.GameSingleton<Haptic>.Get(M.Class);
+        public static Haptic? I => global::H3Lib.GameSingleton<Haptic>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnAwake")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -42423,7 +42423,7 @@ namespace H3Game.Footlong
         public static new HubPlayerStateSaver? From(nint p) => p == 0 ? null : new HubPlayerStateSaver(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "HubPlayerStateSaver"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static HubPlayerStateSaver? I => global::H3Lib.GameSingleton<HubPlayerStateSaver>.Get(M.Class);
+        public static HubPlayerStateSaver? I => global::H3Lib.GameSingleton<HubPlayerStateSaver>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Start")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -44392,7 +44392,7 @@ namespace H3Game.Footlong
         public static new Input? From(nint p) => p == 0 ? null : new Input(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Input"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Input? I => global::H3Lib.GameSingleton<Input>.Get(M.Class);
+        public static Input? I => global::H3Lib.GameSingleton<Input>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("IsKeyType", "Footlong.Input.XRKeyCode", "Footlong.Input.XRKeyType")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -47316,7 +47316,7 @@ namespace H3Game.Footlong
         public static new InventoryManager? From(nint p) => p == 0 ? null : new InventoryManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "InventoryManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static InventoryManager? I => global::H3Lib.GameSingleton<InventoryManager>.Get(M.Class);
+        public static InventoryManager? I => global::H3Lib.GameSingleton<InventoryManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SaveDataLocation")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -47792,7 +47792,7 @@ namespace H3Game.Footlong
         public static new Items? From(nint p) => p == 0 ? null : new Items(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Items"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Items? I => global::H3Lib.GameSingleton<Items>.Get(M.Class);
+        public static Items? I => global::H3Lib.GameSingleton<Items>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("SpawnItem", "Footlong.Content.ItemDef", "UnityEngine.Vector3", "UnityEngine.Quaternion")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -65236,7 +65236,7 @@ namespace H3Game.Footlong
         public static new MuzzleFlashManager? From(nint p) => p == 0 ? null : new MuzzleFlashManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "MuzzleFlashManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static MuzzleFlashManager? I => global::H3Lib.GameSingleton<MuzzleFlashManager>.Get(M.Class);
+        public static MuzzleFlashManager? I => global::H3Lib.GameSingleton<MuzzleFlashManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("InstantiatePooledMuzzleVFX", "Footlong.MuzzleFlashSimpleProfile")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -66338,7 +66338,7 @@ namespace H3Game.Footlong
         public static new ObjectImpacts? From(nint p) => p == 0 ? null : new ObjectImpacts(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "ObjectImpacts"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static ObjectImpacts? I => global::H3Lib.GameSingleton<ObjectImpacts>.Get(M.Class);
+        public static ObjectImpacts? I => global::H3Lib.GameSingleton<ObjectImpacts>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("LateUpdate")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -66582,7 +66582,7 @@ namespace H3Game.Footlong
         public static new OnlineServices? From(nint p) => p == 0 ? null : new OnlineServices(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "OnlineServices"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static OnlineServices? I => global::H3Lib.GameSingleton<OnlineServices>.Get(M.Class);
+        public static OnlineServices? I => global::H3Lib.GameSingleton<OnlineServices>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_State")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -68053,7 +68053,7 @@ namespace H3Game.Footlong
         public static new Pause? From(nint p) => p == 0 ? null : new Pause(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Pause"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Pause? I => global::H3Lib.GameSingleton<Pause>.Get(M.Class);
+        public static Pause? I => global::H3Lib.GameSingleton<Pause>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_IsPaused")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -69010,7 +69010,7 @@ namespace H3Game.Footlong
         public static new Platform? From(nint p) => p == 0 ? null : new Platform(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Platform"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Platform? I => global::H3Lib.GameSingleton<Platform>.Get(M.Class);
+        public static Platform? I => global::H3Lib.GameSingleton<Platform>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Current")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -69418,7 +69418,7 @@ namespace H3Game.Footlong
         public static new PlayStatsManager? From(nint p) => p == 0 ? null : new PlayStatsManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "PlayStatsManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static PlayStatsManager? I => global::H3Lib.GameSingleton<PlayStatsManager>.Get(M.Class);
+        public static PlayStatsManager? I => global::H3Lib.GameSingleton<PlayStatsManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SaveDataLocation")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -69667,7 +69667,7 @@ namespace H3Game.Footlong
         public static new Player? From(nint p) => p == 0 ? null : new Player(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Player"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Player? I => global::H3Lib.GameSingleton<Player>.Get(M.Class);
+        public static Player? I => global::H3Lib.GameSingleton<Player>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_PlayerDamageScale")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -74228,7 +74228,7 @@ namespace H3Game.Footlong
         public static new ProcGenWorkOrderManager? From(nint p) => p == 0 ? null : new ProcGenWorkOrderManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "ProcGenWorkOrderManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static ProcGenWorkOrderManager? I => global::H3Lib.GameSingleton<ProcGenWorkOrderManager>.Get(M.Class);
+        public static ProcGenWorkOrderManager? I => global::H3Lib.GameSingleton<ProcGenWorkOrderManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CreateRandomWorkOrderForNPC", "Footlong.NPCIdentity", "System.Int32", "System.Boolean", "Footlong.WorkOrderProcTemplate")) : __m0;
         static global::H3Lib.Il2CppField __f0;
@@ -77116,7 +77116,7 @@ namespace H3Game.Footlong
         public static new ReflectionProbeLookup? From(nint p) => p == 0 ? null : new ReflectionProbeLookup(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "ReflectionProbeLookup"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static ReflectionProbeLookup? I => global::H3Lib.GameSingleton<ReflectionProbeLookup>.Get(M.Class);
+        public static ReflectionProbeLookup? I => global::H3Lib.GameSingleton<ReflectionProbeLookup>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Start")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -83134,7 +83134,7 @@ namespace H3Game.Footlong
         public static new ScanManager? From(nint p) => p == 0 ? null : new ScanManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "ScanManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static ScanManager? I => global::H3Lib.GameSingleton<ScanManager>.Get(M.Class);
+        public static ScanManager? I => global::H3Lib.GameSingleton<ScanManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SaveDataLocation")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -86657,7 +86657,7 @@ namespace H3Game.Footlong
         public static new SecuritySystem? From(nint p) => p == 0 ? null : new SecuritySystem(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "SecuritySystem"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static SecuritySystem? I => global::H3Lib.GameSingleton<SecuritySystem>.Get(M.Class);
+        public static SecuritySystem? I => global::H3Lib.GameSingleton<SecuritySystem>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_Exists")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -87421,7 +87421,7 @@ namespace H3Game.Footlong
         public static new Settings? From(nint p) => p == 0 ? null : new Settings(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Settings"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Settings? I => global::H3Lib.GameSingleton<Settings>.Get(M.Class);
+        public static Settings? I => global::H3Lib.GameSingleton<Settings>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("OnAwake")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -100333,7 +100333,7 @@ namespace H3Game.Footlong
         public static new StoreManager? From(nint p) => p == 0 ? null : new StoreManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "StoreManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static StoreManager? I => global::H3Lib.GameSingleton<StoreManager>.Get(M.Class);
+        public static StoreManager? I => global::H3Lib.GameSingleton<StoreManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_SaveDataLocation")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -100546,7 +100546,7 @@ namespace H3Game.Footlong
         public static new StoryWorkOrderManager? From(nint p) => p == 0 ? null : new StoryWorkOrderManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "StoryWorkOrderManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static StoryWorkOrderManager? I => global::H3Lib.GameSingleton<StoryWorkOrderManager>.Get(M.Class);
+        public static StoryWorkOrderManager? I => global::H3Lib.GameSingleton<StoryWorkOrderManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("Start")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -102053,7 +102053,7 @@ namespace H3Game.Footlong
         public static new Subtitle? From(nint p) => p == 0 ? null : new Subtitle(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "Subtitle"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static Subtitle? I => global::H3Lib.GameSingleton<Subtitle>.Get(M.Class);
+        public static Subtitle? I => global::H3Lib.GameSingleton<Subtitle>.Get();
     }
 
     // Footlong.SurfaceMaterial (Footlong.dll)
@@ -104578,7 +104578,7 @@ namespace H3Game.Footlong
         public static new TimeManager? From(nint p) => p == 0 ? null : new TimeManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "TimeManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static TimeManager? I => global::H3Lib.GameSingleton<TimeManager>.Get(M.Class);
+        public static TimeManager? I => global::H3Lib.GameSingleton<TimeManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_GameTimeScale")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -106668,7 +106668,7 @@ namespace H3Game.Footlong
         public static new UI? From(nint p) => p == 0 ? null : new UI(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "UI"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static UI? I => global::H3Lib.GameSingleton<UI>.Get(M.Class);
+        public static UI? I => global::H3Lib.GameSingleton<UI>.Get();
     }
 
     // Footlong.UIDragRaycastExtender (Footlong.dll)
@@ -113017,7 +113017,7 @@ namespace H3Game.Footlong
         public static new WikiManager? From(nint p) => p == 0 ? null : new WikiManager(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "WikiManager"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static WikiManager? I => global::H3Lib.GameSingleton<WikiManager>.Get(M.Class);
+        public static WikiManager? I => global::H3Lib.GameSingleton<WikiManager>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("get_ScanWikiLookup")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;
@@ -113144,7 +113144,7 @@ namespace H3Game.Footlong
         public static new WorkOrderCreator? From(nint p) => p == 0 ? null : new WorkOrderCreator(p);
         static class M { public static readonly global::H3Lib.Il2CppClass Class = global::H3Lib.Il2CppClass.Find("Footlong", "WorkOrderCreator"); }
         public static new global::H3Lib.Il2CppClass GameClass => M.Class;
-        public static WorkOrderCreator? I => global::H3Lib.GameSingleton<WorkOrderCreator>.Get(M.Class);
+        public static WorkOrderCreator? I => global::H3Lib.GameSingleton<WorkOrderCreator>.Get();
         static global::H3Lib.Il2CppMethod __m0;
         static global::H3Lib.Il2CppMethod _m0 => __m0.IsNull ? (__m0 = M.Class.Method("CreateRandomWorkOrder")) : __m0;
         static global::H3Lib.Il2CppMethod __m2;

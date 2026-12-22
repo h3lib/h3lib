@@ -6,6 +6,7 @@ namespace H3Lib;
 public interface IWrapper<T> where T : class
 {
     static abstract T? From(nint ptr);
+    static abstract Il2CppClass GameClass { get; }
 }
 
 // The game's ExternalReference<T>: how it points at items, rounds, scenes and other content by id,

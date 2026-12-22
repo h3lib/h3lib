@@ -550,7 +550,7 @@ class Gen:
         out.append(f"    public static {is_new}global::H3Lib.Il2CppClass GameClass => M.Class;")
         singleton = not is_struct and self.is_singleton(c)
         if singleton:
-            out.append(f"    public static {simple}? I => global::H3Lib.GameSingleton<{simple}>.Get(M.Class);")
+            out.append(f"    public static {simple}? I => global::H3Lib.GameSingleton<{simple}>.Get();")
 
         used = {simple.lstrip("@"), "Ptr", "Class", "GameClass", "From", "Equals", "GetHashCode", "ToString", "M", "Methods",
                 "GetType", "MemberwiseClone", "Finalize"}

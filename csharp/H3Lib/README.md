@@ -173,22 +173,29 @@ gravity.ListenModifyPlayerGravity(g => g.Value *= 0.5f);
 Footlong.Sosig.ListenModifySpeedGlobal(speed => speed.Value *= 2);   // every Sosig
 ```
 
-## Spawning items
+## Items
 
-The game does it itself, on Unity's thread (a button of a vendo app, a hook, `GameLoop.EveryFrame`):
+On Unity's thread (a button of a vendo app, a hook, any `GameLoop` function):
 
 ```csharp
-using Footlong = H3Game.Footlong;
-using H3Game.Footlong.Content;
+ItemDef? ak = GameItems.Find("AK-74");               // also by the game's own name, AK74, or by id
+var guns = GameItems.With<ItemFirearmDef>();         // or GameItems.All: 944 in game 20261210B
+GameItems.SpawnInFront(ak!);                         // or Spawn(item, position)
 
-// Every item (944 in game 20261210B), by name or by kind.
-ItemDef? ak = ItemDb.AllItems!.FirstOrDefault(i => i!.name == "AK74");
-var guns = ItemDb.AllItems!.Where(i => i!.HasProperty(ItemFirearmDef.GameClass.TypeObject));
+ItemDef? held = GameItems.Held(ControllerHand.Right);
+ItemDef? what = GameItems.Of(someGameObject);        // which item it is, or is a part of
 
-GameObject? made = Footlong.Items.SpawnItem(ak!, position, Quaternion.identity);
+GameLoop.WhenPlayerAppears(player =>
+    player.RightInteractionHand!.ListenOnGrabbed((hand, thing, source) => ...));   // and ListenOnDropped
 ```
 
-`Items.SpawnItem` waits until the item is loaded. Not tried in multiplayer: other players may not see it.
+A gun's own `_itemDef` is empty; use `GameItems.Of`. Spawning isn't tried in multiplayer: other players may
+not see the item.
+
+## Components
+
+As in Unity: `thing.GetComponent<FirearmBase>()`, `GetComponentInChildren`, `GetComponentInParent`,
+`AddComponent`; `GameObjects.All<FirearmBase>()` finds every one in the scene, which is slow.
 
 ## Setup
 

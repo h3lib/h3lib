@@ -1,0 +1,44 @@
+using System.Linq;
+using H3Game.Footlong.Content;
+using H3Game.UnityEngine;
+
+namespace H3Lib;
+
+// Unity's generic functions, which the game's code doesn't have for every type:
+//
+//   FirearmBase? gun = thing.GetComponent<FirearmBase>();
+//   FirearmBase[] guns = GameObjects.All<FirearmBase>();
+//   ItemFirearmDef? def = item.GetProperty<ItemFirearmDef>();
+//
+// On Unity's thread only.
+public static class GameObjects
+{
+    // Every one in the loaded scenes. Slow, so not every frame.
+    public static T[] All<T>(bool includeInactive = false) where T : Object, IWrapper<T> =>
+        Object.FindObjectsOfType(T.GameClass.TypeObject, includeInactive)?.Select(o => T.From(o!)!).ToArray() ?? [];
+
+    public static T? GetComponent<T>(this GameObject o) where T : Component, IWrapper<T> =>
+        T.From(o.GetComponent(T.GameClass.TypeObject));
+    public static T? GetComponent<T>(this Component c) where T : Component, IWrapper<T> =>
+        T.From(c.GetComponent(T.GameClass.TypeObject));
+
+    // On the object itself or the first one below it.
+    public static T? GetComponentInChildren<T>(this GameObject o, bool includeInactive = false) where T : Component, IWrapper<T> =>
+        T.From(o.GetComponentInChildren(T.GameClass.TypeObject, includeInactive));
+    public static T? GetComponentInChildren<T>(this Component c, bool includeInactive = false) where T : Component, IWrapper<T> =>
+        c.gameObject!.GetComponentInChildren<T>(includeInactive);
+
+    // On the object itself or the nearest one above it.
+    public static T? GetComponentInParent<T>(this GameObject o, bool includeInactive = false) where T : Component, IWrapper<T> =>
+        T.From(o.GetComponentInParent(T.GameClass.TypeObject, includeInactive));
+    public static T? GetComponentInParent<T>(this Component c, bool includeInactive = false) where T : Component, IWrapper<T> =>
+        c.gameObject!.GetComponentInParent<T>(includeInactive);
+
+    public static T AddComponent<T>(this GameObject o) where T : Component, IWrapper<T> =>
+        T.From(o.AddComponent(T.GameClass.TypeObject))!;
+
+    public static bool HasProperty<T>(this ItemDef item) where T : ItemDefProperty, IWrapper<T> =>
+        item.HasProperty(T.GameClass.TypeObject);
+    public static T? GetProperty<T>(this ItemDef item) where T : ItemDefProperty, IWrapper<T> =>
+        item.HasProperty<T>() ? T.From(item.GetProperty(T.GameClass.TypeObject)) : null;
+}

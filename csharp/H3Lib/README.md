@@ -22,6 +22,15 @@ logs that match the C++ ones.
 
 ## A mod
 
+The quick way, which makes `csharp\mymod` with a vendo app that has a button, a switch and a slider:
+
+```powershell
+.\tools\new-mod.ps1 "My Mod"
+.\csharp\mymod\build.ps1
+```
+
+`-Id`, `-App`, `-Author` and `-Description` change what it fills in. What a mod consists of:
+
 ```
 mymod/
   mod.json          id, version, name...; modFiles must be ["lib<id>.so"]

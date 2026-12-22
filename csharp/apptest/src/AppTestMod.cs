@@ -54,6 +54,17 @@ sealed class DemoApp : VendoApp
     }
 }
 
+// To fill the home screen: apptest.cfg "apps=30" adds APP1 to APP30.
+sealed class FillerApp : VendoApp
+{
+    public static int Count;
+    static int made;
+
+    public FillerApp() : base($"APP{made++ % Count + 1}", new Color(0.2f, 0.4f, 0.7f)) { }
+
+    protected override void Build(VendoPage page) => page.Title(Name);
+}
+
 // Opens the app on the hub vendo by clicking, clicks its buttons, and takes pictures of the vendo
 // (<ModData>/apptest-*.png). Clicks go through the vendo's own "shoot the screen" code, so they pass
 // the canvas and raycasters like a real one.
@@ -68,6 +79,8 @@ public sealed unsafe class AppTestMod : Mod
         // As if the player had changed one setting before.
         File.WriteAllText(ModData.Combine("testr.cfg"), "# keep me\ngravity = 0.5\n");
         VendoApp.Register<DemoApp>();
+        FillerApp.Count = Config.Load(ModData.Combine("apptest.cfg")).GetInt("apps", 0);
+        for (int i = 0; i < FillerApp.Count; i++) VendoApp.Register<FillerApp>();
         press = Config.Load(ModData.Combine("apptest.cfg")).Get("press");
         vendo2 = Config.Load(ModData.Combine("apptest.cfg")).GetInt("vendo", 1) == 2;
         origUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(H3Game.Footlong.Player.Methods.Update, (delegate* unmanaged<nint, nint, void>)&UpdateHook);
@@ -193,7 +206,16 @@ public sealed unsafe class AppTestMod : Mod
         switch (n / 40)
         {
             case 2: StartCamera(os); break;
-            case 3: Shot("home"); Click(os, Launcher().transform!); break;
+            case 3:
+                Shot("home");
+                if (FillerApp.Count > 0)
+                {
+                    DescribeHome(os);
+                    done = true;
+                    Log.Info("app test done, home screen");
+                    break;
+                }
+                Click(os, Launcher().transform!); break;
             case 4:
                 Check("clicking the launcher opens the app", d.App.IsCurrentApp);
                 Shot("app");
@@ -233,22 +255,78 @@ public sealed unsafe class AppTestMod : Mod
             case 9:
                 Check("second page", d.Page == d.Second && d.Second!.Visible && !d.Main!.Visible);
                 Shot("second");
-                d.Back();
+                ClickHeader(os, "Back");
                 break;
             case 10:
-                Check("back", d.Page == d.Main && d.Main!.Visible && !d.Second!.Visible);
+                Check("the vendo's Back button goes back a page", OnPage(d, d.Main!));
+                ClickHeader(os, "Forward");
+                break;
+            case 11:
+                Check("the vendo's Forward button goes to it again", OnPage(d, d.Second!));
+                d.Back();
+                break;
+            case 12:
+                Check("our own Back", OnPage(d, d.Main!));
+                ClickHeader(os, "Back");
+                break;
+            case 13:
+                Check("Back on the first page leaves the app", !d.App.IsCurrentApp);
+                d.Open();
+                d.Show(d.Second!);
+                Check("Show right after Open", OnPage(d, d.Second!));
+                os.NavigateHome();
+                d.Open();
+                Check("opened again: first page", OnPage(d, d.Main!));
+                os.NavigateHome();
+                d.Show(d.Second!);
+                Check("Show doesn't open the app", !d.App.IsCurrentApp);
+                d.Open();
+                Check("but it starts at that page", OnPage(d, d.Second!));
+                d.Back();
+                Check("our Back stays in the app", OnPage(d, d.Main!));
                 Config saved = Config.Load(ModData.Combine("testr.cfg"));
                 Check($"saved: {string.Join(" ", saved.Values)}", saved.GetBool("infinite_ammo", false) && saved.GetFloat("gravity", 0) == 1.5f && saved.Get("speed") == "Fast");
                 Check("comment kept", File.ReadAllText(ModData.Combine("testr.cfg")).StartsWith("# keep me"));
                 os.NavigateHome();
                 break;
-            case 11: d.Open(); break;
-            case 12:
+            case 14: d.Open(); break;
+            case 15:
                 Check("Open()", d.App.IsCurrentApp);
                 Log.Info($"app test done, {failed} failed");
                 done = true;
                 break;
         }
+    }
+
+    static bool OnPage(DemoApp d, VendoPage page) =>
+        d.App.IsCurrentApp && d.Page == page && d.Main!.Visible == (page == d.Main) && d.Second!.Visible == (page == d.Second);
+
+    // How the launchers are laid out: every object from a launcher up to the vendo, with its components.
+    static void DescribeHome(VendOS os)
+    {
+        var all = Launchers(os);
+        foreach (var l in all)
+        {
+            Vector3 c = os.transform!.InverseTransformPoint(Center(l.transform!));
+            Log.Info($"launcher {l._app?._appName} at {F(c.x)}, {F(c.y)} active {l.gameObject!.activeInHierarchy}");
+        }
+        for (UnityEngine.Transform? t = all[0].transform; t != null && t.Ptr != os.transform!.Ptr; t = t.parent)
+        {
+            Rect r = new UnityEngine.RectTransform(t).rect;
+            nint a = t.gameObject!.GetComponentsInternal(UnityEngine.Component.GameClass.TypeObject, true, false, true, false, 0);
+            var names = Enumerable.Range(0, (int)Il2Cpp.ArrayLength(a)).Select(i => Il2Cpp.ClassOf(Il2Cpp.ArrayData<nint>(a)[i]).Name);
+            Log.Info($"'{t.name}' {F(r.width)} x {F(r.height)}, {t.childCount} children: {string.Join(", ", names)}");
+        }
+    }
+
+    // Back, Forward or Exit, at the top of the vendo. Their texts are an icon and then the word.
+    static void ClickHeader(VendOS os, string label)
+    {
+        UnityEngine.Transform apps = os._appContainer!;
+        List<H3Game.TMPro.TMP_Text> texts = Texts(os.transform!.parent!).Where(t => !t.transform!.IsChildOf(apps)).ToList();
+        H3Game.TMPro.TMP_Text? found = texts.Find(t => t.text!.TrimEnd().EndsWith(label, StringComparison.OrdinalIgnoreCase));
+        if (found == null) throw new InvalidOperationException($"no {label} among: {string.Join(" | ", texts.Select(t => $"{t.transform!.parent?.name}/{t.name} '{t.text}'"))}");
+        Click(os, found.transform!);
     }
 
     static H3Game.Footlong.VendOS.Home.AppLauncher[] Launchers(VendOS os)

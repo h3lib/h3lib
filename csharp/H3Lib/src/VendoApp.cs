@@ -5,7 +5,11 @@ using H3Lib.Unity;
 using App = H3Game.Footlong.VendOS.App;
 using ConfiguR = H3Game.Footlong.VendOS.ConfiguR.ConfiguR;
 using FivR = H3Game.Footlong.VendOS.FivR.FivR;
+using AppState = H3Game.Footlong.VendOS.VendOS_AppState;
+using HeaderBar = H3Game.Footlong.VendOS.Header.HeaderBar;
+using NavigateDelegate = H3Game.Footlong.VendOS.VendOS_NavigateDelegate;
 using VendOS = H3Game.Footlong.VendOS.VendOS;
+using WikiState = H3Game.Footlong.VendOS.WienRpedia.WienRpedia_WikiAppState;
 using UnityEngine = H3Game.UnityEngine;
 
 namespace H3Lib;
@@ -57,12 +61,19 @@ public abstract unsafe class VendoApp(string name, Color color)
     public void Open() => VendOS.NavigateAppState(App, 0);
 
     // --- pages -----------------------------------------------------------------------------------
+    //
+    // The vendo keeps a history for its Back and Forward buttons: an app, and a state object that says
+    // where in the app. Our pages go in there too. A state must be one of the game's own classes; the
+    // wiki's just holds a string, which for us is the page's number.
 
-    readonly Stack<VendoPage> _back = new();
+    const string PageMark = "h3lib page ";
+
+    readonly List<VendoPage> _pages = [];
+    VendoPage? _next;   // chosen while another app was open
     UnityEngine.UI.Image? _pageRoot;
     ConfiguR? _templates;
 
-    // The page on show.
+    // The page on show. Opening the app from the home screen starts at the first one.
     public VendoPage Page { get; private set; } = null!;
 
     // Another page, with a heading and a Back button at the top. Make pages in Build; Show opens one.
@@ -76,17 +87,54 @@ public abstract unsafe class VendoApp(string name, Color color)
         return page;
     }
 
+    // Goes to a page; the vendo's Back button returns from it. If another app is open, that one stays,
+    // and yours starts at this page when it is opened.
     public void Show(VendoPage page)
     {
-        if (page == Page) return;
-        _back.Push(Page);
-        Switch(page);
+        if (VendOS.CurrentApp != App)
+        {
+            _next = page;
+            Switch(page);
+        }
+        else if (page != Page)
+            VendOS.NavigateAppState(App, WikiAppState(PageMark + _pages.IndexOf(page)));
     }
 
-    // To the page Show was called from.
+    // To the page Show was called from, like the vendo's Back button, but never out of the app.
     public void Back()
     {
-        if (_back.TryPop(out VendoPage? page)) Switch(page);
+        if (PreviousApp() == App) VendOS.NavigateBackward();
+        else Show(_pages[0]);
+    }
+
+    // The app that the vendo's Back button would go to.
+    App? PreviousApp()
+    {
+        nint history = VendOS._historyBackward;
+        if (history == 0) return null;
+        Il2CppClass stack = Il2Cpp.ClassOf(history);
+        int count = stack.Field("_size").Get<int>(history);
+        nint states = stack.Field("_array").GetObject(history);
+        return count == 0 ? null : AppState.From(Il2Cpp.ArrayData<nint>(states)[count - 1])?.App;
+    }
+
+    static nint WikiAppState(string text)
+    {
+        nint state = WikiState.GameClass.New();
+        WikiState.GameClass.Method(".ctor", "System.String").Invoke(state, Il2Cpp.String(text));
+        return state;
+    }
+
+    // The vendo went somewhere, by any button.
+    void Navigated(AppState? to)
+    {
+        if (to == null || !Alive || to.App != App) return;
+        VendoPage page = _next ?? _pages[0];
+        _next = null;
+        if (to.State != 0 && Il2Cpp.ClassOf(to.State).Ptr == WikiState.GameClass.Ptr
+            && new WikiState(to.State).Page is { } text && text.StartsWith(PageMark))
+            page = _pages[int.Parse(text.AsSpan(PageMark.Length))];
+        Switch(page);
     }
 
     void Switch(VendoPage page)
@@ -99,7 +147,9 @@ public abstract unsafe class VendoApp(string name, Color color)
     VendoPage MakePage()
     {
         if (_templates == null) throw new InvalidOperationException("pages can only be made in Build");
-        return new VendoPage(this, _pageRoot!.transform!, _templates);
+        var page = new VendoPage(this, _pageRoot!.transform!, _templates);
+        _pages.Add(page);
+        return page;
     }
 
     // --- registering -----------------------------------------------------------------------------
@@ -177,6 +227,8 @@ public abstract unsafe class VendoApp(string name, Color color)
             Build(Page = MakePage());
             _pageRoot = null;
             _templates = null;
+            vendos.add_Navigated(new NavigateDelegate(GameDelegate.TwoObjects(NavigateDelegate.GameClass, vendos,
+                HeaderBar.Methods.VendOSOnNavigated, (_, to) => Navigated(AppState.From(to)))));
         }
         catch
         {

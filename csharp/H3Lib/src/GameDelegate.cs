@@ -54,6 +54,10 @@ public static unsafe class GameDelegate
     public static nint FloatFunc(Il2CppClass type, nint target, Func<float> function) =>
         Create(type, target, UI.Slider.GameClass.Method("get_minValue"), (delegate* unmanaged<nint, nint, float>)&RunFloatFunc, function);
 
+    // A delegate that gets two game objects. type is its class and model any game method that takes the same.
+    internal static nint TwoObjects(Il2CppClass type, nint target, Il2CppMethod model, Action<nint, nint> action) =>
+        Create(type, target, model, (delegate* unmanaged<nint, nint, nint, nint, void>)&RunTwoObjects, action);
+
     static nint Create(Il2CppClass type, nint target, Il2CppMethod model, void* code, Delegate function)
     {
         if (target == 0) throw new ArgumentException("GameDelegate needs a target object");
@@ -92,6 +96,9 @@ public static unsafe class GameDelegate
 
     [UnmanagedCallersOnly]
     static void RunFloat(nint target, float value, nint method) => Guard<Action<float>>(method, f => f(value));
+
+    [UnmanagedCallersOnly]
+    static void RunTwoObjects(nint target, nint a, nint b, nint method) => Guard<Action<nint, nint>>(method, f => f(a, b));
 
     [UnmanagedCallersOnly]
     static float RunFloatFunc(nint target, nint method)

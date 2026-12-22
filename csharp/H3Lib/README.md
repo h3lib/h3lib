@@ -1,4 +1,4 @@
-# H3Lib (C#) 0.7
+# H3Lib (C#) 0.8
 
 Write H3VR2 mods in C#. H3Lib is the C# side of [h3lib](../../h3lib): the same il2cpp access,
 hooks, logging and config, plus typed wrappers for every class of the game's own code, generated
@@ -172,7 +172,11 @@ if (Config.Shared(ModData.Combine("myapp.cfg")).GetBool("infinite_ammo", false))
 as long as you call it each time instead of keeping what it returns.
 
 **More pages.** `VendoPage more = NewPage("More");` in `Build` makes one with a heading and a Back
-button; `Show(more)` opens it.
+button; `Show(more)` opens it. Pages are in the vendo's own history, so its Back and Forward buttons go
+through them too. Opening the app from the home screen starts at the first page.
+
+**Every frame, and sounds.** `GameLoop.EveryFrame(() => ...)` runs while there is a player.
+`GameSound.Load(path).Play(0.5f)` plays a .wav, .ogg or .mp3, once the game runs; `GameSound.WriteTone` makes a beep.
 
 [apptest](../apptest) uses all of this.
 

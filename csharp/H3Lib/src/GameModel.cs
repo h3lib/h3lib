@@ -102,7 +102,14 @@ public sealed class GameModel : IDisposable
 
     // --- size --------------------------------------------------------------------------------------
 
-    public Vector3 Size => Bounds().Max - Bounds().Min;
+    public Vector3 Size
+    {
+        get
+        {
+            (Vector3 min, Vector3 max) = Bounds();
+            return max - min;
+        }
+    }
 
     // Makes the longest side this many metres and puts the middle at 0, 0, 0. For models in some other unit.
     public GameModel Fit(float longest)

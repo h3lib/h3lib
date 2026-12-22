@@ -1,0 +1,12 @@
+# Materials for house.obj
+newmtl wall
+Kd 1 1 1
+Ns 40
+map_Kd -s 1 1 1 C:\somewhere\else\Wall.png
+
+newmtl roof
+Kd 0.75 0.1 0.08
+Ns 10
+
+newmtl ground
+Kd 0.15 0.5 0.15

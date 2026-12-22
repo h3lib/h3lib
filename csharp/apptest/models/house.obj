@@ -1,0 +1,48 @@
+# A house: textured walls, a red roof, and ground with a dent in it. The F on each wall reads the right way
+# round. Counter-clockwise from outside, y up, the front at +z, as in every OBJ.
+mtllib house.mtl
+o House
+v -0.5 0 0.5
+v 0.5 0 0.5
+v 0.5 0.8 0.5
+v -0.5 0.8 0.5
+v -0.5 0 -0.5
+v 0.5 0 -0.5
+v 0.5 0.8 -0.5
+v -0.5 0.8 -0.5
+vt 0 0
+vt 1 0
+vt 1 1
+vt 0 1
+vn 0 0 1
+vn 0 0 -1
+vn 1 0 0
+vn -1 0 0
+usemtl wall
+f 1/1/1 2/2/1 3/3/1 4/4/1
+f 6/1/2 5/2/2 8/3/2 7/4/2
+f 2/1/3 6/2/3 7/3/3 3/4/3
+f 5/1/4 1/2/4 4/3/4 8/4/4
+# The roof has no normals, counts back from its last point, and has a line that goes on in the next.
+usemtl roof
+v -0.6 0.75 0.6
+v 0.6 0.75 0.6
+v 0.6 0.75 -0.6
+v -0.6 0.75 -0.6
+v 0 1.3 0.6
+v 0 1.3 -0.6
+f -6 -5 -2
+f -4 -3 -1
+f -5 -4 \
+  -1 -2
+f -3 -6 -2 -1
+f -6 -3 -4 -5
+# Six corners, one of them pointing inwards. Seen from above.
+usemtl ground
+v -0.9 0 0.9
+v 0.9 0 0.9
+v 0.9 0 -0.9
+v 0 0 -0.9
+v 0 0 -0.4
+v -0.9 0 -0.4
+f 15 16 17 18 19 20

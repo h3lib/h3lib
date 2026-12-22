@@ -106,8 +106,8 @@ public sealed class ModelPart
             for (int i = 0; i < Around; i++)
             {
                 int a = first + j * (Around + 1) + i, below = a + Around + 1;
-                if (j > 0) Triangles.AddRange([a, a + 1, below]);
-                if (j < Down - 1) Triangles.AddRange([a + 1, below + 1, below]);
+                if (j > 0) Triangles.AddRange([a, below, a + 1]);
+                if (j < Down - 1) Triangles.AddRange([a + 1, below, below + 1]);
             }
     }
 

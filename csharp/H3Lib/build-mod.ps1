@@ -28,9 +28,11 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 
 # Shims for libc functions Venture's emulated libc lacks (see native\venture_shim.c).
 New-Item -ItemType Directory -Force (Join-Path $lib 'obj') | Out-Null
-& (Join-Path $bin 'clang.exe') --target=aarch64-linux-android29 -O2 -fPIC -fvisibility=hidden `
-    -c (Join-Path $lib 'native\venture_shim.c') -o (Join-Path $lib 'obj\venture_shim.o')
-if ($LASTEXITCODE -ne 0) { throw "shim compile failed" }
+foreach ($c in 'venture_shim', 'original') {
+    & (Join-Path $bin 'clang.exe') --target=aarch64-linux-android29 -O2 -fPIC -fvisibility=hidden -funwind-tables `
+        -c (Join-Path $lib "native\$c.c") -o (Join-Path $lib "obj\$c.o")
+    if ($LASTEXITCODE -ne 0) { throw "$c.c didn't compile" }
+}
 
 Push-Location $ModDir
 try {

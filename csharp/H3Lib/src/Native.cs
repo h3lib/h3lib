@@ -22,6 +22,10 @@ internal static unsafe class Native
     [DllImport("libdl.so")]
     public static extern nint dlsym(nint handle, byte* name);
 
+    // In native/original.c, linked into every mod.
+    [DllImport("__Internal")]
+    public static extern nint h3lib_invoke_real();
+
     public const int RTLD_NOW = 2, RTLD_NOLOAD = 4;
 
     public static nint Open(string name, int flags)

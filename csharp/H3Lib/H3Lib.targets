@@ -56,6 +56,9 @@
     <EmbeddedResource Include="@(_H3Model)" LogicalName="models/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
     <!-- libc functions Venture's emulated libc lacks; build-mod.ps1 compiles native\venture_shim.c to this. -->
     <NativeLibrary Include="$(H3LibDir)obj\venture_shim.o" />
+    <!-- And native\original.c, for calling what a hook replaced. -->
+    <NativeLibrary Include="$(H3LibDir)obj\original.o" />
+    <DirectPInvoke Include="__Internal" />
     <!-- Every NativeAOT .so exports the same runtime symbols (__start___modules, ...). Bind each mod's
          references to its own copies, so two C# mods in one game don't use each other's runtime data. -->
     <LinkerArg Include="-Wl,-Bsymbolic" />

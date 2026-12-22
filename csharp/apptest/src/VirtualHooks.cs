@@ -14,9 +14,10 @@ static unsafe class VirtualHooks
 {
     static delegate* unmanaged<nint, nint, void> opened, closed;
     static readonly List<string> calls = [];
+    static nint told;   // the method Opened was called for
 
     [UnmanagedCallersOnly]
-    static void Opened(nint self, nint m) { calls.Add("opened " + Il2Cpp.ClassOf(self).Name); opened(self, m); }
+    static void Opened(nint self, nint m) { told = m; calls.Add("opened " + Il2Cpp.ClassOf(self).Name); opened(self, m); }
 
     [UnmanagedCallersOnly]
     static void Closed(nint self, nint m) { calls.Add("closed " + Il2Cpp.ClassOf(self).Name); closed(self, m); }
@@ -35,6 +36,7 @@ static unsafe class VirtualHooks
         });
         check("the original is stored before the hook is live", !live);
         check("then the hook is live", *(nint*)method.Ptr == (nint)(delegate* unmanaged<nint, nint, void>)&Opened);
+        HookListener above = Hook.Before(method, (App app) => calls.Add("above"));   // so the library calls Opened
         var fivr = new App(os._appContainer!.GetComponentInChildren(H3Game.Footlong.VendOS.FivR.FivR.GameClass.TypeObject, true)!);
         calls.Clear();
         os.NavigateAppState(ours, 0);
@@ -45,5 +47,7 @@ static unsafe class VirtualHooks
         check("early hook, a subclass", calls.Contains("closed FivR"));
         check("late hook, the class itself", calls.Contains("opened App"));
         check("late hook, a subclass", calls.Contains("opened FivR"));
+        check($"a hook under one of ours gets the real method: {told:x}, {method.Ptr:x}", calls.Contains("above") && told == method.Ptr);
+        above.Stop();
     }
 }

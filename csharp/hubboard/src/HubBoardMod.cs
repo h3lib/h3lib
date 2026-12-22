@@ -75,22 +75,23 @@ public sealed class HubBoardMod : Mod
         Log.Info($"board at {center}, {width:0.00} x {height:0.00} m, facing {normal}, up {up}; sides {string.Join(", ", sides.Select(s => s.Size.ToString("0.000")))}");
 
         root = Empty("Hub Board", null);
-        root.transform!.position = center + normal * 0.02f;
+        root.transform!.position = center + normal * 0.006f;
         root.transform.LookAt(center - normal, up);   // forward is away from the reader, as text wants it
 
         panel = Empty("Page", root.transform);
-        Flat(panel.transform!, width, height, dark, 0, 0, 0.005f);
+        Flat(panel.transform!, width, height, dark, 0, 0, 0.002f);
         float edge = width * 0.05f;
         title = Text(panel.transform!, 0, height * 0.42f, width - edge * 2, height * 0.1f, width * 0.75f, TextAlignmentOptions.Left);
         text = Text(panel.transform!, 0, -height * 0.05f, width - edge * 2, height * 0.8f, width * 0.45f, TextAlignmentOptions.TopLeft);
 
         for (int i = 0; i < 2; i++)
         {
-            Flat(root.transform, 0.18f, 0.12f, blue, ButtonX(i), ButtonY, 0);
-            Text(root.transform, ButtonX(i), ButtonY, 0.18f, 0.09f, 0.6f, TextAlignmentOptions.Center).text = i == 0 ? "<" : ">";
+            float z = wallZ[i] = Wall(i, normal);
+            Flat(root.transform, 0.18f, 0.12f, blue, ButtonX(i), ButtonY, z);
+            Text(root.transform, ButtonX(i), ButtonY, 0.18f, 0.09f, 0.6f, TextAlignmentOptions.Center, z).text = i == 0 ? "<" : ">";
         }
-        Flat(root.transform, 0.18f, 0.07f, dark, ButtonX(1), ButtonY - 0.11f, 0);
-        count = Text(root.transform, ButtonX(1), ButtonY - 0.11f, 0.18f, 0.07f, 0.4f, TextAlignmentOptions.Center);
+        Flat(root.transform, 0.18f, 0.07f, dark, ButtonX(1), ButtonY - 0.11f, wallZ[1]);
+        count = Text(root.transform, ButtonX(1), ButtonY - 0.11f, 0.18f, 0.07f, 0.4f, TextAlignmentOptions.Center, wallZ[1]);
 
         Pages.Changed();
         pages = Pages.All();
@@ -99,6 +100,16 @@ public sealed class HubBoardMod : Mod
 
     // On the concrete left and right of the screen, 1.15 m above its lower edge, which is nearly on the floor.
     static float ButtonX(int button) => (button == 0 ? -1 : 1) * (width / 2 + 0.15f);
+    static readonly float[] wallZ = new float[2];   // how far behind the page the concrete is, for each button
+
+    static float Wall(int button, Vector3 normal)
+    {
+        Vector3 from = root!.transform!.TransformPoint(new Vector3(ButtonX(button), ButtonY, 0)) + normal * 0.5f;
+        WorldHit? hit = GameWorld.Ray(from, -normal, 1.2f);
+        Log.Info($"the wall behind button {button}: {hit?.Object.name}, {hit?.Distance - 0.5f:0.000} m behind the page");
+        return hit is { } wall ? wall.Distance - 0.5f - 0.004f : 0;
+    }
+
     static float ButtonY => -height / 2 + 1.15f;
 
     static float Dot(Vector3 a, Vector3 b) => a.x * b.x + a.y * b.y + a.z * b.z;
@@ -124,12 +135,12 @@ public sealed class HubBoardMod : Mod
         return made;
     }
 
-    static TextMeshPro Text(UnityEngine.Transform parent, float x, float y, float w, float h, float size, TextAlignmentOptions align)
+    static TextMeshPro Text(UnityEngine.Transform parent, float x, float y, float w, float h, float size, TextAlignmentOptions align, float z = 0)
     {
         TextMeshPro made = Empty("Text", parent).AddComponent<TextMeshPro>();
         if (GameObjects.All<TMP_Text>(true).Select(t => t.font).FirstOrDefault(f => f != null) is { } font) made.font = font;
         made.rectTransform!.sizeDelta = new Vector2(w, h);
-        made.transform!.localPosition = new Vector3(x, y, -0.005f);
+        made.transform!.localPosition = new Vector3(x, y, z - 0.002f);
         made.fontSize = size;
         made.alignment = align;
         made.color = light;
@@ -160,7 +171,7 @@ public sealed class HubBoardMod : Mod
             pictureTexture = GameTexture.Load(now.Picture);
             float shape = (float)pictureTexture.width / pictureTexture.height;   // as large as fits
             float w = MathF.Min(width, height * shape);
-            picture = Flat(panel.transform!, w, w / shape, new Color(2, 2, 2), 0, 0, -0.01f, pictureTexture);
+            picture = Flat(panel.transform!, w, w / shape, new Color(2, 2, 2), 0, 0, -0.003f, pictureTexture);
         }
         catch (Exception e)
         {
@@ -193,7 +204,7 @@ public sealed class HubBoardMod : Mod
         else if (page > 0 && pages[page - 1].Live is { } live) text.text = live();
     }
 
-    static Vector3 ButtonPlace(int button) => root!.transform!.TransformPoint(new Vector3(ButtonX(button), ButtonY, 0));
+    static Vector3 ButtonPlace(int button) => root!.transform!.TransformPoint(new Vector3(ButtonX(button), ButtonY, wallZ[button]));
 
     static void Press(int button)
     {

@@ -53,7 +53,7 @@ static class Boards
             GameLoop.After(12 + i * 2, () =>   // the auto hub mod moves the player for a while
             {
                 if (n == 0) check("the board has its buttons", Find(s => s == ">") != null);
-                GamePlayer.Teleport(new Vector3(2, 0, 6.4f));
+                GamePlayer.Teleport(new Vector3(2, 0, 5.6f), new Vector3(0, 0, 1));
                 GameLoop.After(0.5f, () => photo($"board{n}"));
                 GameLoop.After(1.2f, () =>
                 {
@@ -64,6 +64,9 @@ static class Boards
                 });
             });
         }
-        GameLoop.After(26, then);
+        // Along the wall, to see how far everything stands out from it.
+        GameLoop.After(25, () => GamePlayer.Teleport(new Vector3(0.2f, 0, 7.4f), new Vector3(1, 0, 0.25f)));
+        GameLoop.After(25.6f, () => photo("side"));
+        GameLoop.After(27, then);
     }
 }

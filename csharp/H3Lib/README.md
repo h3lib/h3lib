@@ -386,13 +386,14 @@ A page is 512 x 230 units, fills from the top down and scrolls when it is too fu
 | Call | Gives |
 |---|---|
 | `Title(text)`, `Text(text, size)` | Rich text that wraps; change it later through `.Text` |
-| `Button(label, onClick)` | `.Label`, `.Enabled` |
+| `Button(label, onClick)` | `.Label`, `.Enabled`, `.TextSize`, `.Color`; width and height can be given too |
 | `Toggle(label, value, onChange)` | An on/off switch |
 | `Slider(label, min, max, value, onChange, whole)` | A number, shown next to the label |
 | `Choice(label, options, index, onChange)` | One of a few names |
 | `Input(label, text, onChange)` | A text, changed with a keyboard on the vendo |
 | `Image(sprite, width, height)`, `Space(height)` | |
 | `Row()`, `Grid()` | Containers: side by side, or as many as fit per line |
+| `Card(color)` | A row on a coloured panel as wide as the page. `.Background` recolours it, and `page.Background` a whole page |
 
 Everything has `.Visible`. Setting a control's value from code does not run its `onChange`.
 

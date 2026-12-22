@@ -146,7 +146,7 @@ public static unsafe partial class Hook
                 if (any) patched++;
             }
         }
-        Log.Info($"virtual hook: {patched} of {loaded.Count} loaded classes updated");
+        if (patched > 0) Log.Info($"virtual hook: {patched} of {loaded.Count} loaded classes updated");
     }
 
     [UnmanagedCallersOnly]

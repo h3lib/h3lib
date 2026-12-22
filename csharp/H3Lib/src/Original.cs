@@ -9,16 +9,21 @@ namespace H3Lib;
 // own bookkeeping and can crash the game much later.
 static unsafe class Original
 {
-    const int MethodInfoSize = 88, FlagsOffset = 76, Virtual = 0x40;   // il2cpp's MethodInfo in Unity 6
+    const int MethodInfoSize = 88, FlagsOffset = 76, Virtual = 0x40, Invoker = 2;   // il2cpp's MethodInfo in Unity 6
 
     static readonly ConcurrentDictionary<(nint Method, nint Code), Il2CppMethod> made = new();
 
+    // The method is a copy with other code. The code still gets the real one as its last argument: another
+    // mod's hook may know its methods by that. native/original.c swaps it, and reads what follows the copy.
     // code: what Hook.Install gave as the original. The result's InvokeRaw runs that, not the hook.
     public static Il2CppMethod Of(Il2CppMethod method, nint code) => made.GetOrAdd((method.Ptr, code), _ =>
     {
-        nint* copy = (nint*)NativeMemory.Alloc(MethodInfoSize);
+        nint* copy = (nint*)NativeMemory.Alloc(MethodInfoSize + 2 * (nuint)sizeof(nint));
         Buffer.MemoryCopy((void*)method.Ptr, copy, MethodInfoSize, MethodInfoSize);
         copy[0] = copy[1] = code;
+        copy[MethodInfoSize / sizeof(nint)] = method.Ptr;
+        copy[MethodInfoSize / sizeof(nint) + 1] = copy[Invoker];
+        copy[Invoker] = Native.h3lib_invoke_real();
         *(ushort*)((byte*)copy + FlagsOffset) &= unchecked((ushort)~Virtual);
         return new Il2CppMethod((nint)copy);
     });

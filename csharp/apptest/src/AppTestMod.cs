@@ -26,7 +26,8 @@ sealed class DemoApp : VendoApp
     public VendoPage? Main, Second;
     public readonly List<string> Heard = new();
 
-    public DemoApp() : base("TESTR", new Color(0.85f, 0.35f, 0.15f)) => All.Add(this);
+    // Steps on another app (press=): out of the way, as that one may be the TESTR mod.
+    public DemoApp() : base(AppTestMod.Pressing ? "DEMO" : "TESTR", new Color(0.85f, 0.35f, 0.15f)) => All.Add(this);
 
     protected override void Build(VendoPage page)
     {
@@ -143,6 +144,7 @@ public sealed unsafe class AppTestMod : Mod
     // !Back and !Forward press the vendo's buttons; "!set testr.cfg gravity 2" changes a settings file.
     // vendo=2 does it on the second vendo (Sandbox Vendo's copy) instead of the first.
     static string press = "";
+    public static bool Pressing => press != "";
     static bool vendo2;
 
     static void PressStep(int n)

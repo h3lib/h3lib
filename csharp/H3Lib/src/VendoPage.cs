@@ -67,10 +67,10 @@ public class VendoGroup : VendoItem
 
     // --- controls --------------------------------------------------------------------------------
 
-    public VendoButton Button(string label, Action onClick, float width = 140)
+    public VendoButton Button(string label, Action onClick, float width = 140, float height = 24)
     {
         var button = new GameUI.Button(Copy(Templates._tabButton!, "Button " + label));
-        Ui.SetSize(button.gameObject!, width, 24);
+        Ui.SetSize(button.gameObject!, width, height);
         button.onClick!.AddListener(GameDelegate.UnityAction(button, onClick));
         return new VendoButton(button) { Label = label };
     }
@@ -156,6 +156,28 @@ public class VendoGroup : VendoItem
 
     public void Space(float height) => Ui.SetSize(Ui.NewObject("Space", Parent), 1, height);
 
+    // Items side by side on a panel of that colour, as wide as the page.
+    public VendoGroup Card(Color color, int padding = 8)
+    {
+        VendoGroup row = Row();
+        var component = new UnityEngine.Component(row.Ptr);
+        var back = new GameUI.Image(component.gameObject!.AddComponent(GameUI.Image.GameClass.TypeObject)!);
+        back.color = color;
+        new GameUI.LayoutElement(component.gameObject!.AddComponent(GameUI.LayoutElement.GameClass.TypeObject)!).flexibleWidth = 1;
+        UnityEngine.RectOffset around = new GameUI.HorizontalLayoutGroup(row.Ptr).padding!;
+        around.left = around.right = around.top = around.bottom = padding;
+        return row;
+    }
+
+    // Behind everything on it: a page, or the panel of a Card. Other rows and grids have none.
+    public Color Background
+    {
+        set { if (Panel() is { } panel) panel.color = value; }
+    }
+
+    private protected virtual GameUI.Image? Panel() =>
+        Alive ? GameUI.Image.From(new UnityEngine.Component(Ptr).GetComponent(GameUI.Image.GameClass.TypeObject)) : null;
+
     // Items side by side.
     public VendoGroup Row()
     {
@@ -227,6 +249,9 @@ public sealed class VendoPage : VendoGroup
             Log.Error("in a page's Shown", e);
         }
     }
+
+    private protected override GameUI.Image? Panel() =>
+        Ui.IsAlive(_scroll) ? GameUI.Image.From(new UnityEngine.Component(_scroll.Target).GetComponent(GameUI.Image.GameClass.TypeObject)) : null;
 
     // How far down it is scrolled: 0 top, 1 bottom.
     public float Scroll
@@ -332,6 +357,23 @@ public sealed class VendoButton : VendoItem
     {
         get => Alive ? Find()?.text ?? "" : "";
         set { if (Alive && Find() is { } label) label.text = value; }
+    }
+
+    // The size of the label's letters.
+    public float TextSize
+    {
+        set
+        {
+            if (!Alive || Find() is not { } label) return;
+            label.enableAutoSizing = false;
+            label.fontSize = value;
+        }
+    }
+
+    // The button itself. The game's own picture is tinted with it, and still lights up when pointed at.
+    public Color Color
+    {
+        set { if (Alive && Component.image is { } image) image.color = value; }
     }
 
     // A disabled button is greyed out and can't be pressed.

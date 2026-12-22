@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- TESTR, a demo app for the vendo. Id and version are in mod.json; build with build.ps1. -->
+  <PropertyGroup>
+    <RootNamespace>Testr</RootNamespace>
+    <H3ModClass>Testr.TestrMod</H3ModClass>
+    <H3ModTag>TESTR</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

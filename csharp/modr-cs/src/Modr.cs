@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using H3Lib;
 using H3Lib.Unity;
+using static H3Lib.VendoText;
 
 namespace ModrCs;
 
@@ -88,7 +89,4 @@ public sealed class ModrApp : VendoApp
             ? "<color=#FFC857>Restart the game for your changes to work.</color>"
             : "Press ON or OFF to switch a mod. Changes work after a restart.";
     }
-
-    // Keeps TextMeshPro from reading a mod's text as rich-text tags.
-    static string Plain(string s) => s.Replace("<", "<noparse><</noparse>");
 }

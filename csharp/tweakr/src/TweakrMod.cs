@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text.Json;
 using H3Lib;
 using H3Lib.Unity;
+using static H3Lib.VendoText;
 
 namespace Tweakr;
 
@@ -124,8 +125,9 @@ public sealed class TweakrApp : VendoApp
                 break;
 
             default:
-                // No keyboard here. The value isn't shown: it may be a name, an address or a password.
-                name += $"  {Gray}text, change it in {Plain(file.Name)}.cfg</color>";
+                // The value isn't shown: it may be a name, an address or a password.
+                row.Button("Change", () => AskText($"New {s.Label}", "", typed => { if (typed.Trim().Length > 0) Set(_ => typed.Trim()); }, 200), 60);
+                name += $"  {Gray}text, hidden here</color>";
                 show = _ => { };
                 break;
         }
@@ -156,7 +158,8 @@ public sealed class TweakrApp : VendoApp
             string value = change(now);
             if (value == now.Value) return;
             file.Set(key, value);
-            Log.Info($"{file.Name}: {key} = {value}");
+            bool known = now.Kind is Kind.Switch or Kind.Choice or Kind.Range or Kind.Number;
+            Log.Info($"{file.Name}: {key} = {(known ? value : "(hidden)")}");   // a text may be a password
             foreach (TweakrApp app in Living()) app.Refresh(file);
         }
         catch
@@ -199,7 +202,4 @@ public sealed class TweakrApp : VendoApp
             return id;
         }
     }
-
-    // Keeps TextMeshPro from reading a file's text as rich-text tags.
-    static string Plain(string s) => s.Replace("<", "<noparse><</noparse>");
 }

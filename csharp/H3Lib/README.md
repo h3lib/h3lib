@@ -154,6 +154,7 @@ A page is 512 x 230 units, fills from the top down and scrolls when it is too fu
 | `Toggle(label, value, onChange)` | An on/off switch |
 | `Slider(label, min, max, value, onChange, whole)` | A number, shown next to the label |
 | `Choice(label, options, index, onChange)` | One of a few names |
+| `Input(label, text, onChange)` | A text, changed with a keyboard on the vendo |
 | `Image(sprite, width, height)`, `Space(height)` | |
 | `Row()`, `Grid()` | Containers: side by side, or as many as fit per line |
 
@@ -175,6 +176,9 @@ as long as you call it each time instead of keeping what it returns.
 button; `Show(more)` opens it. Pages are in the vendo's own history, so its Back and Forward buttons go
 through them too. Opening the app from the home screen starts at the first page.
 `more.Shown += () => ...` runs each time the player gets to a page, by any button: refresh it there.
+
+**Typing.** `AskText("Name", text, typed => ...)` in an app opens the keyboard that `Input` uses.
+Put text from a file or a player through `VendoText.Plain` before showing it, so `<` isn't read as a tag.
 
 **Icon.** Put a 512 x 128 PNG, white on transparent, in the mod's folder as `icons/<app name>.png` and the
 build puts it into the mod. Without one, the launcher shows the name in block letters.

@@ -71,13 +71,13 @@ public abstract unsafe class VendoApp(string name, Color color)
 
     readonly List<VendoPage> _pages = [];
     VendoPage? _next;   // chosen while another app was open
-    UnityEngine.UI.Image? _pageRoot;
-    ConfiguR? _templates;
+    GcHandle? _pageRoot;
+    VendoKeyboard? _keyboard;
 
     // The page on show. Opening the app from the home screen starts at the first one.
     public VendoPage Page { get; private set; } = null!;
 
-    // Another page, with a heading and a Back button at the top. Make pages in Build; Show opens one.
+    // Another page, with a heading and a Back button at the top. Show opens it.
     protected VendoPage NewPage(string title)
     {
         VendoPage page = MakePage();
@@ -99,6 +99,19 @@ public abstract unsafe class VendoApp(string name, Color color)
         }
         else if (page != Page)
             VendOS.NavigateAppState(App, WikiAppState(PageMark + _pages.IndexOf(page)));
+    }
+
+    // Opens a keyboard to change a text. done gets the new text, unless the player goes back instead.
+    public void AskText(string title, string text, Action<string> done, int maxLength = 100)
+    {
+        if (_keyboard == null)
+        {
+            VendoPage page = MakePage();
+            page.Visible = false;
+            _keyboard = new VendoKeyboard(this, page);
+        }
+        _keyboard.Ask(title, text, done, maxLength);
+        Show(_keyboard.Page);
     }
 
     // To the page Show was called from, like the vendo's Back button, but never out of the app.
@@ -148,8 +161,8 @@ public abstract unsafe class VendoApp(string name, Color color)
 
     VendoPage MakePage()
     {
-        if (_templates == null) throw new InvalidOperationException("pages can only be made in Build");
-        var page = new VendoPage(this, _pageRoot!.transform!, _templates);
+        var root = new UnityEngine.UI.Image(Living(_pageRoot));
+        var page = new VendoPage(this, root.transform!, Templates(VendoApps.Container(VendOS)!));
         _pages.Add(page);
         return page;
     }
@@ -224,11 +237,8 @@ public abstract unsafe class VendoApp(string name, Color color)
 
             UnityEngine.UI.Image background = Ui.NewImage(mark, go.transform!, new Color(0.09f, 0.10f, 0.12f));
             Ui.Fill(background.transform!);
-            _pageRoot = background;
-            _templates = Templates(container);
+            _pageRoot = GcHandle.Weak(background);
             Build(Page = MakePage());
-            _pageRoot = null;
-            _templates = null;
             vendos.add_Navigated(new NavigateDelegate(GameDelegate.TwoObjects(NavigateDelegate.GameClass, vendos,
                 HeaderBar.Methods.VendOSOnNavigated, (_, to) => Navigated(AppState.From(to)))));
         }

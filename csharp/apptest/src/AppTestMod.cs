@@ -22,6 +22,7 @@ sealed class DemoApp : VendoApp
     public VendoToggle? Switch;
     public VendoSlider? Free;
     public VendoChoice? Pick;
+    public VendoInput? Callsign;
     public VendoPage? Main, Second;
     public readonly List<string> Heard = new();
 
@@ -47,6 +48,7 @@ sealed class DemoApp : VendoApp
         Pick = grid.Choice("Speed", ["Slow", "Normal", "Fast"], "speed", "Normal", i => Heard.Add($"choice {i}"));
         grid.Slider("Count", 0, 10, 4, _ => { }, whole: true);
 
+        Callsign = page.Input("Callsign", "callsign", "", s => Heard.Add($"text {s}"));
         page.Image(VendoIcon.FromText("PICTURE"), 256, 64);
         Second = NewPage("Second page");
         Second.Shown += () => SecondShown++;
@@ -79,7 +81,7 @@ public sealed unsafe class AppTestMod : Mod
     protected override void OnLoad()
     {
         // As if the player had changed one setting before.
-        File.WriteAllText(ModData.Combine("testr.cfg"), "# keep me\ngravity = 0.5\n");
+        File.WriteAllText(ModData.Combine("testr.cfg"), "# keep me\ngravity = 0.5\nmotto = hello there\n");
         VendoApp.Register<DemoApp>();
         FillerApp.Count = Config.Load(ModData.Combine("apptest.cfg")).GetInt("apps", 0);
         for (int i = 0; i < FillerApp.Count; i++) VendoApp.Register<FillerApp>();
@@ -305,6 +307,26 @@ public sealed unsafe class AppTestMod : Mod
             case 14: d.Open(); break;
             case 15:
                 Check("Open()", d.App.IsCurrentApp);
+                d.Callsign!.Button.Component.onClick!.Invoke();
+                break;
+            case 16: Shot("keyboard"); ClickKey(d, "Shift"); break;
+            case 17: ClickKey(d, "H"); break;
+            case 18: ClickKey(d, "3"); break;
+            case 19: ClickKey(d, "x"); break;
+            case 20: ClickKey(d, "Delete"); break;
+            case 21: ClickKey(d, "Space"); break;
+            case 22: ClickKey(d, "#+="); break;
+            case 23: ClickKey(d, "<"); break;
+            case 24: Shot("symbols"); ClickKey(d, "Done"); break;
+            case 25:
+                Check($"typed '{d.Callsign!.Text}', heard '{string.Join(", ", d.Heard)}'", d.Callsign.Text == "H3 <" && Heard() == "text H3 <");
+                Check("Done goes back to the page", OnPage(d, d.Main!));
+                Check("typed text on the other vendo", DemoApp.All.Where(a => a.Alive).All(a => a.Callsign!.Text == "H3 <"));
+                d.Main!.Scroll = 1;
+                break;
+            case 26:
+                Shot("typed");
+                Check("typed text saved", Config.Load(ModData.Combine("testr.cfg")).Get("callsign") == "H3 <");
                 Log.Info($"app test done, {failed} failed");
                 done = true;
                 break;
@@ -330,6 +352,13 @@ public sealed unsafe class AppTestMod : Mod
             var names = Enumerable.Range(0, (int)Il2Cpp.ArrayLength(a)).Select(i => Il2Cpp.ClassOf(Il2Cpp.ArrayData<nint>(a)[i]).Name);
             Log.Info($"'{t.name}' {F(r.width)} x {F(r.height)}, {t.childCount} children: {string.Join(", ", names)}");
         }
+    }
+
+    // A key of the keyboard on show, by its label.
+    static void ClickKey(DemoApp d, string key)
+    {
+        string label = VendoText.Plain(key);
+        Click(d.VendOS, Texts(d.App.transform!).First(t => t.text == label || t.text == $"<color=#7CFC7C>{label}</color>").transform!.parent!);
     }
 
     // Back, Forward or Exit, at the top of the vendo. Their texts are an icon and then the word.

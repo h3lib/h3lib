@@ -118,6 +118,29 @@ public class VendoGroup : VendoItem
         return choice;
     }
 
+    // A text the player can change with a keyboard: a button with the text, and the label next to it.
+    public VendoInput Input(string label, string text, Action<string> onChange, int maxLength = 100)
+    {
+        VendoGroup row = Row();
+        VendoInput input = null!;
+        VendoButton button = row.Button("", () => App.AskText(label, input.Text, typed =>
+        {
+            if (typed == input.Text) return;
+            input.Text = typed;
+            onChange(typed);
+        }, maxLength));
+        row.Text(label);
+        return input = new VendoInput(new UnityEngine.Component(row.Ptr), button) { Text = text };
+    }
+
+    public VendoInput Input(string label, string key, string def, Action<string>? onChange = null, int maxLength = 100)
+    {
+        Config settings = App.Settings;
+        VendoInput input = Input(label, settings.Get(key, def), typed => { settings.Set(key, typed); onChange?.Invoke(typed); }, maxLength);
+        settings.Watch(key, () => { input.Text = settings.Get(key, def); return input.Alive; });
+        return input;
+    }
+
     // --- pictures and layout ---------------------------------------------------------------------
 
     // A picture (see VendoIcon for making sprites), fitted inside width x height.
@@ -272,6 +295,31 @@ public sealed class VendoText : VendoItem
     public TMP_Text Component => new(Ptr);
     public string Text { get => Alive ? Component.text ?? "" : ""; set { if (Alive) Component.text = value; } }
     public Color Color { set { if (Alive) Component.color = value; } }
+
+    // For text from elsewhere, such as a file: keeps TextMeshPro from reading it as rich-text tags.
+    public static string Plain(string s) => s.Replace("<", "<noparse><</noparse>");
+}
+
+public sealed class VendoInput : VendoItem
+{
+    const int MostShown = 22;
+    string _text = "";
+
+    internal VendoInput(UnityEngine.Component row, VendoButton button) : base(row) => Button = button;
+
+    public VendoButton Button { get; }
+
+    // Setting it from code does not run onChange.
+    public string Text
+    {
+        get => _text;
+        set
+        {
+            _text = value;
+            Button.Label = value.Length == 0 ? "<color=#AAAAAA>empty</color>"
+                : VendoText.Plain(value.Length > MostShown ? value[..(MostShown - 3)] + "..." : value);
+        }
+    }
 }
 
 public sealed class VendoButton : VendoItem

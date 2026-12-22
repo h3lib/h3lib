@@ -196,10 +196,10 @@ namespace H3Game.UnityEngine
         public global::H3Game.UnityEngine.Font_FontTextureRebuildCallback? m_FontTextureRebuildCallback { get => global::H3Game.UnityEngine.Font_FontTextureRebuildCallback.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when m_FontTextureRebuildCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_FontTextureRebuildCallback(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_FontTextureRebuildCallback", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_FontTextureRebuildCallback", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.Font.FontTextureRebuildCallback()");
         /// <summary>Calls your function when textureRebuilt is raised.</summary>
         public static global::H3Lib.GameListener ListenTextureRebuilt(global::System.Action<global::H3Game.UnityEngine.Font?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "textureRebuilt", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Font.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "textureRebuilt", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Font.From))), "System.Action<UnityEngine.Font>");
         /// <summary>The game methods of Font, for Hook.Install.</summary>
         public static new class Methods
         {

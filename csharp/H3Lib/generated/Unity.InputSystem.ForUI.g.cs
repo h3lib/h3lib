@@ -389,7 +389,7 @@ namespace H3Game.UnityEngine.InputSystem.Plugins.InputForUI
         public static nint s_OnRegisterActions { get => _f20.GetStaticObject(); set => _f20.SetStaticObject(value); }
         /// <summary>Calls your function when s_OnRegisterActions is raised.</summary>
         public static global::H3Lib.GameListener ListenS_OnRegisterActions(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputActionAsset?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_OnRegisterActions", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionAsset.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_OnRegisterActions", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionAsset.From))), "System.Action<UnityEngine.InputSystem.InputActionAsset>");
         /// <summary>The game methods of InputSystemProvider, for Hook.Install.</summary>
         public static class Methods
         {

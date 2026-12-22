@@ -370,7 +370,7 @@ namespace H3Game.UnityEngine.AI
         public static global::H3Game.UnityEngine.AI.NavMesh_OnNavMeshPreUpdate? onPreUpdate { get => global::H3Game.UnityEngine.AI.NavMesh_OnNavMeshPreUpdate.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         /// <summary>Calls your function when onPreUpdate is raised.</summary>
         public static global::H3Lib.GameListener ListenOnPreUpdate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onPreUpdate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onPreUpdate", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.AI.NavMesh.OnNavMeshPreUpdate()");
         /// <summary>The game methods of NavMesh, for Hook.Install.</summary>
         public static class Methods
         {

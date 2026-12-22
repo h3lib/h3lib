@@ -516,7 +516,7 @@ namespace H3Game.UnityEngine.VFX
         public nint outputEventReceived { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         /// <summary>Calls your function when outputEventReceived is raised.</summary>
         public global::H3Lib.GameListener ListenOutputEventReceived(global::System.Action<global::H3Game.UnityEngine.VFX.VFXOutputEventArgs> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "outputEventReceived", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.VFX.VFXOutputEventArgs>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "outputEventReceived", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.VFX.VFXOutputEventArgs>())), "System.Action<UnityEngine.VFX.VFXOutputEventArgs>");
         /// <summary>The game methods of VisualEffect, for Hook.Install.</summary>
         public static new class Methods
         {

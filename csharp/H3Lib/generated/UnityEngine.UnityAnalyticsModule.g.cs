@@ -29,7 +29,7 @@ namespace H3Game.UnityEngine
         public nint Updated { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         /// <summary>Calls your function when Updated is raised.</summary>
         public global::H3Lib.GameListener ListenUpdated(global::System.Action<bool> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "Updated", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "Updated", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "System.Action<System.Boolean>");
         /// <summary>The game methods of RemoteConfigSettings, for Hook.Install.</summary>
         public static class Methods
         {
@@ -103,13 +103,13 @@ namespace H3Game.UnityEngine
         public static nint Completed { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         /// <summary>Calls your function when BeforeFetchFromServer is raised.</summary>
         public static global::H3Lib.GameListener ListenBeforeFetchFromServer(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "BeforeFetchFromServer", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "BeforeFetchFromServer", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when Completed is raised.</summary>
         public static global::H3Lib.GameListener ListenCompleted(global::System.Action<bool, bool, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "Completed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>()), v.Whole(global::H3Lib.GameItem.Value<bool>()), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "Completed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>()), v.Whole(global::H3Lib.GameItem.Value<bool>()), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<System.Boolean,System.Boolean,System.Int32>");
         /// <summary>Calls your function when Updated is raised.</summary>
         public static global::H3Lib.GameListener ListenUpdated(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "Updated", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "Updated", (ref global::H3Lib.EventValues v) => action(), "UnityEngine.RemoteSettings.UpdatedEventHandler()");
         /// <summary>The game methods of RemoteSettings, for Hook.Install.</summary>
         public static class Methods
         {
@@ -311,10 +311,10 @@ namespace H3Game.UnityEngine.Analytics
         public static global::H3Game.UnityEngine.Analytics.AnalyticsSessionInfo_IdentityTokenChanged? identityTokenChanged { get => global::H3Game.UnityEngine.Analytics.AnalyticsSessionInfo_IdentityTokenChanged.From(_f1.GetStaticObject()); set => _f1.SetStaticObject((nint)value); }
         /// <summary>Calls your function when identityTokenChanged is raised.</summary>
         public static global::H3Lib.GameListener ListenIdentityTokenChanged(global::System.Action<string?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "identityTokenChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String)));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "identityTokenChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String)), "UnityEngine.Analytics.AnalyticsSessionInfo.IdentityTokenChanged(System.String)");
         /// <summary>Calls your function when sessionStateChanged is raised.</summary>
         public static global::H3Lib.GameListener ListenSessionStateChanged(global::System.Action<global::H3Game.UnityEngine.Analytics.AnalyticsSessionState, long, long, bool> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "sessionStateChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Analytics.AnalyticsSessionState>()), v.Whole(global::H3Lib.GameItem.Value<long>()), v.Whole(global::H3Lib.GameItem.Value<long>()), v.Whole(global::H3Lib.GameItem.Value<bool>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "sessionStateChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Analytics.AnalyticsSessionState>()), v.Whole(global::H3Lib.GameItem.Value<long>()), v.Whole(global::H3Lib.GameItem.Value<long>()), v.Whole(global::H3Lib.GameItem.Value<bool>())), "UnityEngine.Analytics.AnalyticsSessionInfo.SessionStateChanged(UnityEngine.Analytics.AnalyticsSessionState, System.Int64, System.Int64, System.Boolean)");
         /// <summary>The game methods of AnalyticsSessionInfo, for Hook.Install.</summary>
         public static class Methods
         {

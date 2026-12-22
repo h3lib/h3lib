@@ -362,10 +362,10 @@ namespace H3Game.UnityEngine
         public global::H3Game.UnityEngine.AudioClip_PCMSetPositionCallback? m_PCMSetPositionCallback { get => global::H3Game.UnityEngine.AudioClip_PCMSetPositionCallback.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when m_PCMReaderCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_PCMReaderCallback(global::System.Action<global::H3Lib.GameArray<float>?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_PCMReaderCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<float>.From(__p, global::H3Lib.GameItem.Value<float>())))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_PCMReaderCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<float>.From(__p, global::H3Lib.GameItem.Value<float>())))), "UnityEngine.AudioClip.PCMReaderCallback(System.Single[])");
         /// <summary>Calls your function when m_PCMSetPositionCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_PCMSetPositionCallback(global::System.Action<int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_PCMSetPositionCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_PCMSetPositionCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())), "UnityEngine.AudioClip.PCMSetPositionCallback(System.Int32)");
         /// <summary>The game methods of AudioClip, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -557,13 +557,13 @@ namespace H3Game.UnityEngine
         public static nint OnAudioSystemStartedUp { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         /// <summary>Calls your function when OnAudioConfigurationChanged is raised.</summary>
         public static global::H3Lib.GameListener ListenOnAudioConfigurationChanged(global::System.Action<bool> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnAudioConfigurationChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnAudioConfigurationChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "UnityEngine.AudioSettings.AudioConfigurationChangeHandler(System.Boolean)");
         /// <summary>Calls your function when OnAudioSystemShuttingDown is raised.</summary>
         public static global::H3Lib.GameListener ListenOnAudioSystemShuttingDown(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnAudioSystemShuttingDown", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnAudioSystemShuttingDown", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when OnAudioSystemStartedUp is raised.</summary>
         public static global::H3Lib.GameListener ListenOnAudioSystemStartedUp(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnAudioSystemStartedUp", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnAudioSystemStartedUp", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of AudioSettings, for Hook.Install.</summary>
         public static class Methods
         {
@@ -670,7 +670,7 @@ namespace H3Game.UnityEngine
         public static nint OnMuteStateChanged { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         /// <summary>Calls your function when OnMuteStateChanged is raised.</summary>
         public static global::H3Lib.GameListener ListenOnMuteStateChanged(global::System.Action<bool> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnMuteStateChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnMuteStateChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "System.Action<System.Boolean>");
         /// <summary>The game methods of AudioSettings_Mobile, for Hook.Install.</summary>
         public static class Methods
         {
@@ -1827,10 +1827,10 @@ namespace H3Game.UnityEngine.Experimental.Audio
         public global::H3Game.UnityEngine.Experimental.Audio.AudioSampleProvider_SampleFramesHandler? sampleFramesOverflow { get => global::H3Game.UnityEngine.Experimental.Audio.AudioSampleProvider_SampleFramesHandler.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when sampleFramesAvailable is raised.</summary>
         public global::H3Lib.GameListener ListenSampleFramesAvailable(global::System.Action<global::H3Game.UnityEngine.Experimental.Audio.AudioSampleProvider?, uint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "sampleFramesAvailable", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Experimental.Audio.AudioSampleProvider.From)), v.Whole(global::H3Lib.GameItem.Value<uint>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "sampleFramesAvailable", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Experimental.Audio.AudioSampleProvider.From)), v.Whole(global::H3Lib.GameItem.Value<uint>())), "UnityEngine.Experimental.Audio.AudioSampleProvider.SampleFramesHandler(UnityEngine.Experimental.Audio.AudioSampleProvider, System.UInt32)");
         /// <summary>Calls your function when sampleFramesOverflow is raised.</summary>
         public global::H3Lib.GameListener ListenSampleFramesOverflow(global::System.Action<global::H3Game.UnityEngine.Experimental.Audio.AudioSampleProvider?, uint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "sampleFramesOverflow", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Experimental.Audio.AudioSampleProvider.From)), v.Whole(global::H3Lib.GameItem.Value<uint>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "sampleFramesOverflow", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Experimental.Audio.AudioSampleProvider.From)), v.Whole(global::H3Lib.GameItem.Value<uint>())), "UnityEngine.Experimental.Audio.AudioSampleProvider.SampleFramesHandler(UnityEngine.Experimental.Audio.AudioSampleProvider, System.UInt32)");
         /// <summary>The game methods of AudioSampleProvider, for Hook.Install.</summary>
         public static class Methods
         {

@@ -25,7 +25,7 @@ namespace H3Game.UnityEngine.XR
         public static nint deviceLoaded { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         /// <summary>Calls your function when deviceLoaded is raised.</summary>
         public static global::H3Lib.GameListener ListenDeviceLoaded(global::System.Action<string?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "deviceLoaded", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String)));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "deviceLoaded", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String)), "System.Action<System.String>");
         /// <summary>The game methods of XRDevice, for Hook.Install.</summary>
         public static class Methods
         {

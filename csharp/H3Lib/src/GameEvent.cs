@@ -43,7 +43,9 @@ public static unsafe class GameEvent
     static long lastId;
 
     // owner: the object, or 0 for a static event. name: the event (add_name) or the field with the delegate.
-    public static GameListener Listen(Il2CppClass type, nint owner, string name, Handler handler)
+    // signature: what the handler expects, as Signature gives it. A game update can change an event, and reading
+    // the wrong types would crash, so then this throws. The generated wrappers pass it.
+    public static GameListener Listen(Il2CppClass type, nint owner, string name, Handler handler, string? signature = null)
     {
         var listener = new GameListener { Id = Interlocked.Increment(ref lastId), Handler = handler };
         listeners[listener.Id] = listener;
@@ -52,11 +54,14 @@ public static unsafe class GameEvent
             Il2CppMethod add = type.Methods().FirstOrDefault(m => m.Name == "add_" + name && m.ParamCount == 1);
             if (!add.IsNull)
             {
-                var kind = new Il2CppClass(Il2Cpp.Api.class_from_type(Il2Cpp.Api.method_get_param(add.Ptr, 0)));
+                nint added = Il2Cpp.Api.method_get_param(add.Ptr, 0);
+                Check(added);
+                var kind = new Il2CppClass(Il2Cpp.Api.class_from_type(added));
                 add.Invoke(owner, MakeDelegate(kind, listener.Id));
                 return listener;
             }
             Il2CppField field = type.Field(name);
+            Check(Il2Cpp.Api.field_get_type(field.Ptr));
             nint made = MakeDelegate(field.Class, listener.Id);
             nint before = owner == 0 ? field.GetStaticObject() : field.GetObject(owner);
             nint both = Il2CppClass.Find("System", "Delegate").Method("Combine", "System.Delegate", "System.Delegate").Invoke(0, before, made);
@@ -69,6 +74,21 @@ public static unsafe class GameEvent
             listener.Stop();
             throw;
         }
+
+        void Check(nint delegateType)
+        {
+            if (signature != null && Signature(delegateType) is var now && now != signature)
+                throw new MissingMemberException($"the event {type}.{name} has changed: it is {now}, and this mod was made for {signature}");
+        }
+    }
+
+    // A delegate type and what it is called with: "System.Action<System.Single>", "Footlong.SomeEvent(System.Int32)".
+    static string Signature(nint delegateType)
+    {
+        string name = Il2Cpp.Str(Il2Cpp.Api.type_get_name(delegateType)) ?? "";
+        if (name.Contains('<')) return name;   // says it already
+        Il2CppMethod invoke = new Il2CppClass(Il2Cpp.Api.class_from_type(delegateType)).Methods().First(m => m.Name == "Invoke");
+        return $"{name}({string.Join(", ", Enumerable.Range(0, invoke.ParamCount).Select(invoke.ParamTypeName))})";
     }
 
     internal static void Forget(GameListener listener) => listeners.TryRemove(listener.Id, out _);

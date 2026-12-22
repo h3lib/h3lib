@@ -496,7 +496,7 @@ namespace H3Game.Unity.Hierarchy
         public global::H3Game.Unity.Hierarchy.Hierarchy_HandlerCreatedEventHandler? HandlerCreated { get => global::H3Game.Unity.Hierarchy.Hierarchy_HandlerCreatedEventHandler.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when HandlerCreated is raised.</summary>
         public global::H3Lib.GameListener ListenHandlerCreated(global::System.Action<global::H3Game.Unity.Hierarchy.HierarchyNodeTypeHandlerBase?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "HandlerCreated", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Unity.Hierarchy.HierarchyNodeTypeHandlerBase.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "HandlerCreated", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Unity.Hierarchy.HierarchyNodeTypeHandlerBase.From))), "Unity.Hierarchy.Hierarchy.HandlerCreatedEventHandler(Unity.Hierarchy.HierarchyNodeTypeHandlerBase)");
         /// <summary>The game methods of Hierarchy, for Hook.Install.</summary>
         public static class Methods
         {
@@ -2661,7 +2661,7 @@ namespace H3Game.Unity.Hierarchy
         public global::H3Game.Unity.Hierarchy.HierarchyViewModel_FlagsChangedEventHandler? FlagsChanged { get => global::H3Game.Unity.Hierarchy.HierarchyViewModel_FlagsChangedEventHandler.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when FlagsChanged is raised.</summary>
         public global::H3Lib.GameListener ListenFlagsChanged(global::System.Action<global::H3Game.Unity.Hierarchy.HierarchyNodeFlags> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "FlagsChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Unity.Hierarchy.HierarchyNodeFlags>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "FlagsChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Unity.Hierarchy.HierarchyNodeFlags>())), "Unity.Hierarchy.HierarchyViewModel.FlagsChangedEventHandler(Unity.Hierarchy.HierarchyNodeFlags)");
         /// <summary>The game methods of HierarchyViewModel, for Hook.Install.</summary>
         public static class Methods
         {

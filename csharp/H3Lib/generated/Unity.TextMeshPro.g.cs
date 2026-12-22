@@ -14978,10 +14978,10 @@ namespace H3Game.TMPro
         public static int k_LargeNegativeInt { get => _f223.GetStatic<int>(); set => _f223.SetStatic(value); }
         /// <summary>Calls your function when OnMissingCharacter is raised.</summary>
         public static global::H3Lib.GameListener ListenOnMissingCharacter(global::System.Action<int, int, string?, global::H3Game.TMPro.TMP_FontAsset?, global::H3Game.TMPro.TMP_Text?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnMissingCharacter", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.String), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_FontAsset.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Text.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnMissingCharacter", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.String), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_FontAsset.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_Text.From))), "TMPro.TMP_Text.MissingCharacterEventCallback(System.Int32, System.Int32, System.String, TMPro.TMP_FontAsset, TMPro.TMP_Text)");
         /// <summary>Calls your function when OnPreRenderText is raised.</summary>
         public global::H3Lib.GameListener ListenOnPreRenderText(global::System.Action<global::H3Game.TMPro.TMP_TextInfo?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPreRenderText", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_TextInfo.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPreRenderText", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_TextInfo.From))), "System.Action<TMPro.TMP_TextInfo>");
         /// <summary>The game methods of TMP_Text, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -18019,7 +18019,7 @@ namespace H3Game.TMPro
         public global::H3Lib.GameDictionary<int, int>? materialIndexPairs { get => global::H3Lib.GameDictionary<int, int>.From(_f37.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Value<int>()); set => _f37.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when OnPreRenderText is raised.</summary>
         public global::H3Lib.GameListener ListenOnPreRenderText(global::System.Action<global::H3Game.TMPro.TMP_TextInfo?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPreRenderText", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_TextInfo.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPreRenderText", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_TextInfo.From))), "System.Action<TMPro.TMP_TextInfo>");
         /// <summary>The game methods of TextMeshPro, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -18746,7 +18746,7 @@ namespace H3Game.TMPro
         public global::H3Lib.GameDictionary<int, int>? materialIndexPairs { get => global::H3Lib.GameDictionary<int, int>.From(_f42.GetObject(Ptr), global::H3Lib.GameItem.Value<int>(), global::H3Lib.GameItem.Value<int>()); set => _f42.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when OnPreRenderText is raised.</summary>
         public global::H3Lib.GameListener ListenOnPreRenderText(global::System.Action<global::H3Game.TMPro.TMP_TextInfo?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPreRenderText", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_TextInfo.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPreRenderText", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.TMPro.TMP_TextInfo.From))), "System.Action<TMPro.TMP_TextInfo>");
         /// <summary>The game methods of TextMeshProUGUI, for Hook.Install.</summary>
         public static new class Methods
         {

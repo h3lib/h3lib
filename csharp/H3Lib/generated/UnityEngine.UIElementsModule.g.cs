@@ -188,7 +188,7 @@ namespace H3Game.UnityEngine.UIElements
         public int currentLinkIDHash { get => _f13.Get<int>(Ptr); set => _f13.Set(Ptr, value); }
         /// <summary>Calls your function when onComplexHyperlinkClicked is raised.</summary>
         public static global::H3Lib.GameListener ListenOnComplexHyperlinkClicked(global::System.Action<global::H3Lib.GameDictionary<string, string?>?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onComplexHyperlinkClicked", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameDictionary<string, string?>.From(__p, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.String)))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onComplexHyperlinkClicked", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameDictionary<string, string?>.From(__p, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.String)))), "System.Action<System.Collections.Generic.Dictionary<System.String,System.String>>");
         /// <summary>The game methods of ATGTextEventHandler, for Hook.Install.</summary>
         public static class Methods
         {
@@ -313,13 +313,13 @@ namespace H3Game.UnityEngine.UIElements
         public static global::H3Lib.GameList<uint>? s_GlyphsToAddBuffer { get => global::H3Lib.GameList<uint>.From(_f12.GetStaticObject(), global::H3Lib.GameItem.Value<uint>()); set => _f12.SetStaticObject((nint)value); }
         /// <summary>Calls your function when m_AddDrawEntriesCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_AddDrawEntriesCallback(global::System.Action<global::H3Game.UnityEngine.UIElements.MeshGenerationContext?, nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_AddDrawEntriesCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_AddDrawEntriesCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)), "UnityEngine.UIElements.UIR.MeshGenerationCallback(UnityEngine.UIElements.MeshGenerationContext, System.Object)");
         /// <summary>Calls your function when m_GenerateTextJobifiedCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_GenerateTextJobifiedCallback(global::System.Action<global::H3Game.UnityEngine.UIElements.MeshGenerationContext?, nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_GenerateTextJobifiedCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_GenerateTextJobifiedCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)), "UnityEngine.UIElements.UIR.MeshGenerationCallback(UnityEngine.UIElements.MeshGenerationContext, System.Object)");
         /// <summary>Calls your function when m_PopulateGlyphsCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_PopulateGlyphsCallback(global::System.Action<global::H3Game.UnityEngine.UIElements.MeshGenerationContext?, nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_PopulateGlyphsCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_PopulateGlyphsCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)), "UnityEngine.UIElements.UIR.MeshGenerationCallback(UnityEngine.UIElements.MeshGenerationContext, System.Object)");
         /// <summary>The game methods of ATGTextJobSystem, for Hook.Install.</summary>
         public static class Methods
         {
@@ -3231,25 +3231,25 @@ namespace H3Game.UnityEngine.UIElements
         public static string k_EmptyListStr { get => global::H3Lib.Il2Cpp.ToManaged(_f69.GetStaticObject()); set => _f69.SetStaticObject(value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         /// <summary>Calls your function when itemsSourceSizeChanged is raised.</summary>
         public global::H3Lib.GameListener ListenItemsSourceSizeChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemsSourceSizeChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemsSourceSizeChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when m_ItemsSourceSizeChangedCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_ItemsSourceSizeChangedCallback(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ItemsSourceSizeChangedCallback", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ItemsSourceSizeChangedCallback", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when m_OnAdd is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnAdd(global::System.Action<global::H3Game.UnityEngine.UIElements.BaseListView?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnAdd", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseListView.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnAdd", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseListView.From))), "System.Action<UnityEngine.UIElements.BaseListView>");
         /// <summary>Calls your function when m_OnRemove is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnRemove(global::System.Action<global::H3Game.UnityEngine.UIElements.BaseListView?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnRemove", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseListView.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnRemove", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseListView.From))), "System.Action<UnityEngine.UIElements.BaseListView>");
         /// <summary>Calls your function when m_OverridingAddButtonBehavior is raised.</summary>
         public global::H3Lib.GameListener ListenM_OverridingAddButtonBehavior(global::System.Action<global::H3Game.UnityEngine.UIElements.BaseListView?, global::H3Game.UnityEngine.UIElements.Button?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OverridingAddButtonBehavior", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseListView.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Button.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OverridingAddButtonBehavior", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseListView.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Button.From))), "System.Action<UnityEngine.UIElements.BaseListView,UnityEngine.UIElements.Button>");
         /// <summary>Calls your function when m_TrackCount is raised.</summary>
         public global::H3Lib.GameListener ListenM_TrackCount(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_TrackCount", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_TrackCount", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when reorderModeChanged is raised.</summary>
         public global::H3Lib.GameListener ListenReorderModeChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "reorderModeChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "reorderModeChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of BaseListView, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -3550,7 +3550,7 @@ namespace H3Game.UnityEngine.UIElements
         public nint itemsRemoved { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         /// <summary>Calls your function when itemsSourceSizeChanged is raised.</summary>
         public global::H3Lib.GameListener ListenItemsSourceSizeChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemsSourceSizeChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemsSourceSizeChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of BaseListViewController, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4000,10 +4000,10 @@ namespace H3Game.UnityEngine.UIElements
         public nint m_ScreenToPanelSpace { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
         /// <summary>Calls your function when destroyed is raised.</summary>
         public global::H3Lib.GameListener ListenDestroyed(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "destroyed", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "destroyed", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when drawsInCamerasChanged is raised.</summary>
         public global::H3Lib.GameListener ListenDrawsInCamerasChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "drawsInCamerasChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "drawsInCamerasChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of BaseRuntimePanel, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4284,7 +4284,7 @@ namespace H3Game.UnityEngine.UIElements
         public global::H3Lib.GameList<int>? m_ExpandedItemIds { get => global::H3Lib.GameList<int>.From(_f10.GetObject(Ptr), global::H3Lib.GameItem.Value<int>()); set => _f10.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when itemExpandedChanged is raised.</summary>
         public global::H3Lib.GameListener ListenItemExpandedChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.TreeViewExpansionChangedArgs?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemExpandedChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.TreeViewExpansionChangedArgs.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemExpandedChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.TreeViewExpansionChangedArgs.From))), "System.Action<UnityEngine.UIElements.TreeViewExpansionChangedArgs>");
         /// <summary>The game methods of BaseTreeView, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4838,7 +4838,7 @@ namespace H3Game.UnityEngine.UIElements
         public static global::H3Game.Unity.Profiling.ProfilerMarker K_ExpandItemByIndex { get => _f7.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f7.SetStatic(value); }
         /// <summary>Calls your function when itemExpandedChanged is raised.</summary>
         public global::H3Lib.GameListener ListenItemExpandedChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.TreeViewExpansionChangedArgs?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemExpandedChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.TreeViewExpansionChangedArgs.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemExpandedChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.TreeViewExpansionChangedArgs.From))), "System.Action<UnityEngine.UIElements.TreeViewExpansionChangedArgs>");
         /// <summary>The game methods of BaseTreeViewController, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -5844,19 +5844,19 @@ namespace H3Game.UnityEngine.UIElements
         public int m_PointerDownCount { get => _f59.Get<int>(Ptr); set => _f59.Set(Ptr, value); }
         /// <summary>Calls your function when itemIndexChanged is raised.</summary>
         public global::H3Lib.GameListener ListenItemIndexChanged(global::System.Action<int, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemIndexChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemIndexChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<System.Int32,System.Int32>");
         /// <summary>Calls your function when itemsSourceChanged is raised.</summary>
         public global::H3Lib.GameListener ListenItemsSourceChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemsSourceChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemsSourceChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when m_ItemIndexChangedCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_ItemIndexChangedCallback(global::System.Action<int, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ItemIndexChangedCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ItemIndexChangedCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<System.Int32,System.Int32>");
         /// <summary>Calls your function when m_ItemsSourceChangedCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_ItemsSourceChangedCallback(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ItemsSourceChangedCallback", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ItemsSourceChangedCallback", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when m_SelectionNotChanged is raised.</summary>
         public global::H3Lib.GameListener ListenM_SelectionNotChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_SelectionNotChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_SelectionNotChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of BaseVerticalCollectionView, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -7009,16 +7009,16 @@ namespace H3Game.UnityEngine.UIElements
         public nint CreateMenuFunctor { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
         /// <summary>Calls your function when atlasChanged is raised.</summary>
         public global::H3Lib.GameListener ListenAtlasChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "atlasChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "atlasChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when beforeUpdate is raised.</summary>
         public global::H3Lib.GameListener ListenBeforeUpdate(global::System.Action<nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "beforeUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "beforeUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer)), "System.Action<UnityEngine.UIElements.IPanel>");
         /// <summary>Calls your function when isFlatChanged is raised.</summary>
         public global::H3Lib.GameListener ListenIsFlatChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "isFlatChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "isFlatChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when panelDisposed is raised.</summary>
         public global::H3Lib.GameListener ListenPanelDisposed(global::System.Action<global::H3Game.UnityEngine.UIElements.BaseVisualElementPanel?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "panelDisposed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseVisualElementPanel.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "panelDisposed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseVisualElementPanel.From))), "System.Action<UnityEngine.UIElements.BaseVisualElementPanel>");
         /// <summary>The game methods of BaseVisualElementPanel, for Hook.Install.</summary>
         public static class Methods
         {
@@ -7269,7 +7269,7 @@ namespace H3Game.UnityEngine.UIElements
         public global::H3Game.UnityEngine.UIElements.BaseVisualElementPanel? m_Panel { get => global::H3Game.UnityEngine.UIElements.BaseVisualElementPanel.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when panelChanged is raised.</summary>
         public global::H3Lib.GameListener ListenPanelChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.BaseVisualElementPanel?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "panelChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseVisualElementPanel.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "panelChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseVisualElementPanel.From))), "System.Action<UnityEngine.UIElements.BaseVisualElementPanel>");
         /// <summary>The game methods of BaseVisualTreeUpdater, for Hook.Install.</summary>
         public static class Methods
         {
@@ -9289,10 +9289,10 @@ namespace H3Game.UnityEngine.UIElements
         public nint m_PendingActivePseudoStateReset { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
         /// <summary>Calls your function when clicked is raised.</summary>
         public global::H3Lib.GameListener ListenClicked(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "clicked", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "clicked", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when clickedWithEventInfo is raised.</summary>
         public global::H3Lib.GameListener ListenClickedWithEventInfo(global::System.Action<global::H3Game.UnityEngine.UIElements.EventBase?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "clickedWithEventInfo", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.EventBase.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "clickedWithEventInfo", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.EventBase.From))), "System.Action<UnityEngine.UIElements.EventBase>");
         /// <summary>The game methods of Clickable, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -9567,10 +9567,10 @@ namespace H3Game.UnityEngine.UIElements
         public nint itemIndexChanged { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         /// <summary>Calls your function when itemIndexChanged is raised.</summary>
         public global::H3Lib.GameListener ListenItemIndexChanged(global::System.Action<int, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemIndexChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemIndexChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<System.Int32,System.Int32>");
         /// <summary>Calls your function when itemsSourceChanged is raised.</summary>
         public global::H3Lib.GameListener ListenItemsSourceChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemsSourceChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "itemsSourceChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of CollectionViewController, for Hook.Install.</summary>
         public static class Methods
         {
@@ -10450,25 +10450,25 @@ namespace H3Game.UnityEngine.UIElements
         public nint resized { get => _f36.GetObject(Ptr); set => _f36.SetObject(Ptr, value); }
         /// <summary>Calls your function when changed is raised.</summary>
         public global::H3Lib.GameListener ListenChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.Column?, global::H3Game.UnityEngine.UIElements.ColumnDataType> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "changed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.ColumnDataType>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "changed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.ColumnDataType>())), "System.Action<UnityEngine.UIElements.Column,UnityEngine.UIElements.ColumnDataType>");
         /// <summary>Calls your function when m_BindCell is raised.</summary>
         public global::H3Lib.GameListener ListenM_BindCell(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_BindCell", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_BindCell", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.UIElements.VisualElement,System.Int32>");
         /// <summary>Calls your function when m_BindHeader is raised.</summary>
         public global::H3Lib.GameListener ListenM_BindHeader(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_BindHeader", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_BindHeader", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))), "System.Action<UnityEngine.UIElements.VisualElement>");
         /// <summary>Calls your function when m_DestroyHeader is raised.</summary>
         public global::H3Lib.GameListener ListenM_DestroyHeader(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_DestroyHeader", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_DestroyHeader", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))), "System.Action<UnityEngine.UIElements.VisualElement>");
         /// <summary>Calls your function when m_UnbindCellItem is raised.</summary>
         public global::H3Lib.GameListener ListenM_UnbindCellItem(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnbindCellItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnbindCellItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.UIElements.VisualElement,System.Int32>");
         /// <summary>Calls your function when m_UnbindHeader is raised.</summary>
         public global::H3Lib.GameListener ListenM_UnbindHeader(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnbindHeader", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnbindHeader", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))), "System.Action<UnityEngine.UIElements.VisualElement>");
         /// <summary>Calls your function when resized is raised.</summary>
         public global::H3Lib.GameListener ListenResized(global::System.Action<global::H3Game.UnityEngine.UIElements.Column?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "resized", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "resized", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))), "System.Action<UnityEngine.UIElements.Column>");
         /// <summary>The game methods of Column, for Hook.Install.</summary>
         public static class Methods
         {
@@ -10957,7 +10957,7 @@ namespace H3Game.UnityEngine.UIElements
         public nint layoutRequested { get => _f21.GetObject(Ptr); set => _f21.SetObject(Ptr, value); }
         /// <summary>Calls your function when layoutRequested is raised.</summary>
         public global::H3Lib.GameListener ListenLayoutRequested(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "layoutRequested", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "layoutRequested", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of ColumnLayout, for Hook.Install.</summary>
         public static class Methods
         {
@@ -11490,22 +11490,22 @@ namespace H3Game.UnityEngine.UIElements
         public nint columnReordered { get => _f20.GetObject(Ptr); set => _f20.SetObject(Ptr, value); }
         /// <summary>Calls your function when changed is raised.</summary>
         public global::H3Lib.GameListener ListenChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.ColumnsDataType> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "changed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.ColumnsDataType>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "changed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.ColumnsDataType>())), "System.Action<UnityEngine.UIElements.ColumnsDataType>");
         /// <summary>Calls your function when columnAdded is raised.</summary>
         public global::H3Lib.GameListener ListenColumnAdded(global::System.Action<global::H3Game.UnityEngine.UIElements.Column?, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnAdded", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnAdded", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From)), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.UIElements.Column,System.Int32>");
         /// <summary>Calls your function when columnChanged is raised.</summary>
         public global::H3Lib.GameListener ListenColumnChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.Column?, global::H3Game.UnityEngine.UIElements.ColumnDataType> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.ColumnDataType>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.ColumnDataType>())), "System.Action<UnityEngine.UIElements.Column,UnityEngine.UIElements.ColumnDataType>");
         /// <summary>Calls your function when columnRemoved is raised.</summary>
         public global::H3Lib.GameListener ListenColumnRemoved(global::System.Action<global::H3Game.UnityEngine.UIElements.Column?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnRemoved", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnRemoved", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))), "System.Action<UnityEngine.UIElements.Column>");
         /// <summary>Calls your function when columnReordered is raised.</summary>
         public global::H3Lib.GameListener ListenColumnReordered(global::System.Action<global::H3Game.UnityEngine.UIElements.Column?, int, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnReordered", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From)), v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnReordered", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From)), v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.UIElements.Column,System.Int32,System.Int32>");
         /// <summary>Calls your function when columnResized is raised.</summary>
         public global::H3Lib.GameListener ListenColumnResized(global::System.Action<global::H3Game.UnityEngine.UIElements.Column?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnResized", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnResized", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))), "System.Action<UnityEngine.UIElements.Column>");
         /// <summary>The game methods of Columns, for Hook.Install.</summary>
         public static class Methods
         {
@@ -13948,7 +13948,7 @@ namespace H3Game.UnityEngine.UIElements
         public nint m_MenuBuilder { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         /// <summary>Calls your function when m_MenuBuilder is raised.</summary>
         public global::H3Lib.GameListener ListenM_MenuBuilder(global::System.Action<global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_MenuBuilder", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_MenuBuilder", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From))), "System.Action<UnityEngine.UIElements.ContextualMenuPopulateEvent>");
         /// <summary>The game methods of ContextualMenuManipulator, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -18275,7 +18275,7 @@ namespace H3Game.UnityEngine.UIElements
         public nint actionStatusCallback { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         /// <summary>Calls your function when actionCallback is raised.</summary>
         public global::H3Lib.GameListener ListenActionCallback(global::System.Action<global::H3Game.UnityEngine.UIElements.DropdownMenuAction?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "actionCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.DropdownMenuAction.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "actionCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.DropdownMenuAction.From))), "System.Action<UnityEngine.UIElements.DropdownMenuAction>");
         /// <summary>The game methods of DropdownMenuAction, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -23174,10 +23174,10 @@ namespace H3Game.UnityEngine.UIElements
         public global::H3Lib.Unity.Vector2 m_MousePosition { get => _f24.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f24.Set(Ptr, value); }
         /// <summary>Calls your function when onClose is raised.</summary>
         public global::H3Lib.GameListener ListenOnClose(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onClose", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onClose", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when onOpen is raised.</summary>
         public global::H3Lib.GameListener ListenOnOpen(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onOpen", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onOpen", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of GenericDropdownMenu, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -23230,10 +23230,10 @@ namespace H3Game.UnityEngine.UIElements
         public nint actionUserData { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         /// <summary>Calls your function when action is raised.</summary>
         public global::H3Lib.GameListener ListenAction(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "action", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "action", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when actionUserData is raised.</summary>
         public global::H3Lib.GameListener ListenActionUserData(global::System.Action<nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "actionUserData", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "actionUserData", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer)), "System.Action<System.Object>");
     }
 
     // UnityEngine.UIElements.GeometryChangedEvent (UnityEngine.UIElementsModule.dll)
@@ -24362,7 +24362,7 @@ namespace H3Game.UnityEngine.UIElements
         public static global::H3Game.UnityEngine.Event? s_CurrentEvent { get => global::H3Game.UnityEngine.Event.From(_f25.GetStaticObject()); set => _f25.SetStaticObject((nint)value); }
         /// <summary>Calls your function when m_OnGUIHandler is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnGUIHandler(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnGUIHandler", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnGUIHandler", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of IMGUIContainer, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -32386,7 +32386,7 @@ namespace H3Game.UnityEngine.UIElements
         public nint m_Action { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         /// <summary>Calls your function when m_Action is raised.</summary>
         public global::H3Lib.GameListener ListenM_Action(global::System.Action<global::H3Game.UnityEngine.UIElements.KeyboardNavigationOperation, global::H3Game.UnityEngine.UIElements.EventBase?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_Action", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.KeyboardNavigationOperation>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.EventBase.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_Action", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.KeyboardNavigationOperation>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.EventBase.From))), "System.Action<UnityEngine.UIElements.KeyboardNavigationOperation,UnityEngine.UIElements.EventBase>");
         /// <summary>The game methods of KeyboardNavigationManipulator, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -33027,13 +33027,13 @@ namespace H3Game.UnityEngine.UIElements
         public nint m_DestroyItem { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
         /// <summary>Calls your function when m_BindItem is raised.</summary>
         public global::H3Lib.GameListener ListenM_BindItem(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_BindItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_BindItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.UIElements.VisualElement,System.Int32>");
         /// <summary>Calls your function when m_DestroyItem is raised.</summary>
         public global::H3Lib.GameListener ListenM_DestroyItem(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_DestroyItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_DestroyItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))), "System.Action<UnityEngine.UIElements.VisualElement>");
         /// <summary>Calls your function when m_UnbindItem is raised.</summary>
         public global::H3Lib.GameListener ListenM_UnbindItem(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnbindItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnbindItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.UIElements.VisualElement,System.Int32>");
         /// <summary>The game methods of ListView, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -36385,10 +36385,10 @@ namespace H3Game.UnityEngine.UIElements
         public global::H3Game.UnityEngine.UIElements.Internal.MultiColumnCollectionHeader? m_MultiColumnHeader { get => global::H3Game.UnityEngine.UIElements.Internal.MultiColumnCollectionHeader.From(_f16.GetObject(Ptr)); set => _f16.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when columnSortingChanged is raised.</summary>
         public global::H3Lib.GameListener ListenColumnSortingChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnSortingChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnSortingChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when headerContextMenuPopulateEvent is raised.</summary>
         public global::H3Lib.GameListener ListenHeaderContextMenuPopulateEvent(global::System.Action<global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent?, global::H3Game.UnityEngine.UIElements.Column?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "headerContextMenuPopulateEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "headerContextMenuPopulateEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))), "System.Action<UnityEngine.UIElements.ContextualMenuPopulateEvent,UnityEngine.UIElements.Column>");
         /// <summary>The game methods of MultiColumnController, for Hook.Install.</summary>
         public static class Methods
         {
@@ -36570,10 +36570,10 @@ namespace H3Game.UnityEngine.UIElements
         public nint headerContextMenuPopulateEvent { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
         /// <summary>Calls your function when columnSortingChanged is raised.</summary>
         public global::H3Lib.GameListener ListenColumnSortingChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnSortingChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnSortingChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when headerContextMenuPopulateEvent is raised.</summary>
         public global::H3Lib.GameListener ListenHeaderContextMenuPopulateEvent(global::System.Action<global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent?, global::H3Game.UnityEngine.UIElements.Column?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "headerContextMenuPopulateEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "headerContextMenuPopulateEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))), "System.Action<UnityEngine.UIElements.ContextualMenuPopulateEvent,UnityEngine.UIElements.Column>");
         /// <summary>The game methods of MultiColumnListView, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -36920,10 +36920,10 @@ namespace H3Game.UnityEngine.UIElements
         public nint headerContextMenuPopulateEvent { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
         /// <summary>Calls your function when columnSortingChanged is raised.</summary>
         public global::H3Lib.GameListener ListenColumnSortingChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnSortingChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnSortingChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when headerContextMenuPopulateEvent is raised.</summary>
         public global::H3Lib.GameListener ListenHeaderContextMenuPopulateEvent(global::System.Action<global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent?, global::H3Game.UnityEngine.UIElements.Column?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "headerContextMenuPopulateEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "headerContextMenuPopulateEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))), "System.Action<UnityEngine.UIElements.ContextualMenuPopulateEvent,UnityEngine.UIElements.Column>");
         /// <summary>The game methods of MultiColumnTreeView, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -37573,7 +37573,7 @@ namespace H3Game.UnityEngine.UIElements
         public global::H3Game.UnityEngine.UIElements.UIR.MeshGenerationCallback? m_OnMeshGenerationDelegate { get => global::H3Game.UnityEngine.UIElements.UIR.MeshGenerationCallback.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when m_OnMeshGenerationDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnMeshGenerationDelegate(global::System.Action<global::H3Game.UnityEngine.UIElements.MeshGenerationContext?, nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnMeshGenerationDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnMeshGenerationDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)), "UnityEngine.UIElements.UIR.MeshGenerationCallback(UnityEngine.UIElements.MeshGenerationContext, System.Object)");
         /// <summary>The game methods of Painter2D, for Hook.Install.</summary>
         public static class Methods
         {
@@ -38111,7 +38111,7 @@ namespace H3Game.UnityEngine.UIElements
         public static nint beforeAnyRepaint { get => _f20.GetStaticObject(); set => _f20.SetStaticObject(value); }
         /// <summary>Calls your function when beforeAnyRepaint is raised.</summary>
         public static global::H3Lib.GameListener ListenBeforeAnyRepaint(global::System.Action<global::H3Game.UnityEngine.UIElements.Panel?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "beforeAnyRepaint", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Panel.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "beforeAnyRepaint", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Panel.From))), "System.Action<UnityEngine.UIElements.Panel>");
         /// <summary>The game methods of Panel, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -38343,7 +38343,7 @@ namespace H3Game.UnityEngine.UIElements
         public global::H3Game.UnityEngine.UIElements.PanelInputConfiguration_Settings m_Settings { get => _f2.Get<global::H3Game.UnityEngine.UIElements.PanelInputConfiguration_Settings>(Ptr); set => _f2.Set(Ptr, value); }
         /// <summary>Calls your function when onApply is raised.</summary>
         public static global::H3Lib.GameListener ListenOnApply(global::System.Action<global::H3Game.UnityEngine.UIElements.PanelInputConfiguration?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onApply", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.PanelInputConfiguration.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onApply", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.PanelInputConfiguration.From))), "System.Action<UnityEngine.UIElements.PanelInputConfiguration>");
         /// <summary>The game methods of PanelInputConfiguration, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -49337,10 +49337,10 @@ namespace H3Game.UnityEngine.UIElements
         public nint onDestroy { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         /// <summary>Calls your function when onDestroy is raised.</summary>
         public global::H3Lib.GameListener ListenOnDestroy(global::System.Action<global::H3Game.UnityEngine.UIElements.ReusableCollectionItem?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDestroy", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ReusableCollectionItem.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDestroy", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ReusableCollectionItem.From))), "System.Action<UnityEngine.UIElements.ReusableCollectionItem>");
         /// <summary>Calls your function when onGeometryChanged is raised.</summary>
         public global::H3Lib.GameListener ListenOnGeometryChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.ReusableCollectionItem?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onGeometryChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ReusableCollectionItem.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onGeometryChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ReusableCollectionItem.From))), "System.Action<UnityEngine.UIElements.ReusableCollectionItem>");
         /// <summary>The game methods of ReusableCollectionItem, for Hook.Install.</summary>
         public static class Methods
         {
@@ -49729,7 +49729,7 @@ namespace H3Game.UnityEngine.UIElements
         public nint m_ToggleGeometryChangedCallback { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
         /// <summary>Calls your function when onPointerUp is raised.</summary>
         public global::H3Lib.GameListener ListenOnPointerUp(global::System.Action<global::H3Game.UnityEngine.UIElements.PointerUpEvent?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPointerUp", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.PointerUpEvent.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPointerUp", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.PointerUpEvent.From))), "System.Action<UnityEngine.UIElements.PointerUpEvent>");
         /// <summary>The game methods of ReusableTreeViewItem, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -51713,7 +51713,7 @@ namespace H3Game.UnityEngine.UIElements
         public static string highButtonUssClassName { get => global::H3Lib.Il2Cpp.ToManaged(_f10.GetStaticObject()); set => _f10.SetStaticObject(value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         /// <summary>Calls your function when valueChanged is raised.</summary>
         public global::H3Lib.GameListener ListenValueChanged(global::System.Action<float> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "valueChanged", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "valueChanged", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>())), "System.Action<System.Single>");
         /// <summary>The game methods of Scroller, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -52328,7 +52328,7 @@ namespace H3Game.UnityEngine.UIElements
         public nint changed { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
         /// <summary>Calls your function when changed is raised.</summary>
         public global::H3Lib.GameListener ListenChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.SortColumnDescription?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "changed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.SortColumnDescription.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "changed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.SortColumnDescription.From))), "System.Action<UnityEngine.UIElements.SortColumnDescription>");
         /// <summary>The game methods of SortColumnDescription, for Hook.Install.</summary>
         public static class Methods
         {
@@ -52465,7 +52465,7 @@ namespace H3Game.UnityEngine.UIElements
         public nint changed { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         /// <summary>Calls your function when changed is raised.</summary>
         public global::H3Lib.GameListener ListenChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "changed", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "changed", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of SortColumnDescriptions, for Hook.Install.</summary>
         public static class Methods
         {
@@ -53132,7 +53132,7 @@ namespace H3Game.UnityEngine.UIElements
         public global::H3Game.UnityEngine.UIElements.AncestorFilter? ancestorFilter { get => global::H3Game.UnityEngine.UIElements.AncestorFilter.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when processResult is raised.</summary>
         public global::H3Lib.GameListener ListenProcessResult(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?, global::H3Game.UnityEngine.UIElements.StyleSheets.MatchResultInfo> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "processResult", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.StyleSheets.MatchResultInfo>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "processResult", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.StyleSheets.MatchResultInfo>())), "System.Action<UnityEngine.UIElements.VisualElement,UnityEngine.UIElements.StyleSheets.MatchResultInfo>");
         /// <summary>The game methods of StyleMatchingContext, for Hook.Install.</summary>
         public static class Methods
         {
@@ -57906,10 +57906,10 @@ namespace H3Game.UnityEngine.UIElements
         public global::H3Game.UnityEngine.UIElements.Label? m_TabHeaderLabel { get => global::H3Game.UnityEngine.UIElements.Label.From(_f29.GetObject(Ptr)); set => _f29.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when closed is raised.</summary>
         public global::H3Lib.GameListener ListenClosed(global::System.Action<global::H3Game.UnityEngine.UIElements.Tab?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "closed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "closed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From))), "System.Action<UnityEngine.UIElements.Tab>");
         /// <summary>Calls your function when selected is raised.</summary>
         public global::H3Lib.GameListener ListenSelected(global::System.Action<global::H3Game.UnityEngine.UIElements.Tab?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "selected", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "selected", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From))), "System.Action<UnityEngine.UIElements.Tab>");
         /// <summary>The game methods of Tab, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -58681,13 +58681,13 @@ namespace H3Game.UnityEngine.UIElements
         public bool m_Reorderable { get => _f20.Get<bool>(Ptr); set => _f20.Set(Ptr, value); }
         /// <summary>Calls your function when activeTabChanged is raised.</summary>
         public global::H3Lib.GameListener ListenActiveTabChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.Tab?, global::H3Game.UnityEngine.UIElements.Tab?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "activeTabChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "activeTabChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From))), "System.Action<UnityEngine.UIElements.Tab,UnityEngine.UIElements.Tab>");
         /// <summary>Calls your function when tabClosed is raised.</summary>
         public global::H3Lib.GameListener ListenTabClosed(global::System.Action<global::H3Game.UnityEngine.UIElements.Tab?, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "tabClosed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "tabClosed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Tab.From)), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.UIElements.Tab,System.Int32>");
         /// <summary>Calls your function when tabReordered is raised.</summary>
         public global::H3Lib.GameListener ListenTabReordered(global::System.Action<int, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "tabReordered", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "tabReordered", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<System.Int32,System.Int32>");
         /// <summary>The game methods of TabView, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -61001,7 +61001,7 @@ namespace H3Game.UnityEngine.UIElements
         public float m_CursorWidth { get => _f56.Get<float>(Ptr); set => _f56.Set(Ptr, value); }
         /// <summary>Calls your function when onIsReadOnlyChanged is raised.</summary>
         public global::H3Lib.GameListener ListenOnIsReadOnlyChanged(global::System.Action<bool> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onIsReadOnlyChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onIsReadOnlyChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "System.Action<System.Boolean>");
         /// <summary>The game methods of TextElement, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -64121,13 +64121,13 @@ namespace H3Game.UnityEngine.UIElements
         public nint m_DestroyItem { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
         /// <summary>Calls your function when m_BindItem is raised.</summary>
         public global::H3Lib.GameListener ListenM_BindItem(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_BindItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_BindItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.UIElements.VisualElement,System.Int32>");
         /// <summary>Calls your function when m_DestroyItem is raised.</summary>
         public global::H3Lib.GameListener ListenM_DestroyItem(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_DestroyItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_DestroyItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From))), "System.Action<UnityEngine.UIElements.VisualElement>");
         /// <summary>Calls your function when m_UnbindItem is raised.</summary>
         public global::H3Lib.GameListener ListenM_UnbindItem(global::System.Action<global::H3Game.UnityEngine.UIElements.VisualElement?, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnbindItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnbindItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.VisualElement.From)), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.UIElements.VisualElement,System.Int32>");
         /// <summary>The game methods of TreeView, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -64375,7 +64375,7 @@ namespace H3Game.UnityEngine.UIElements
         public nint m_ExpandDropItemCallback { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         /// <summary>Calls your function when m_ExpandDropItemCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_ExpandDropItemCallback(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ExpandDropItemCallback", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ExpandDropItemCallback", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of TreeViewReorderableDragAndDropController, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -66173,10 +66173,10 @@ namespace H3Game.UnityEngine.UIElements
         public static global::H3Lib.GameList<global::H3Game.UnityEngine.UIElements.PanelSettings?>? s_PotentiallyEmptyPanelSettings { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UIElements.PanelSettings?>.From(_f10.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.PanelSettings.From)); set => _f10.SetStaticObject((nint)value); }
         /// <summary>Calls your function when onCreatePanel is raised.</summary>
         public static global::H3Lib.GameListener ListenOnCreatePanel(global::System.Action<global::H3Game.UnityEngine.UIElements.BaseRuntimePanel?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onCreatePanel", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseRuntimePanel.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onCreatePanel", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseRuntimePanel.From))), "System.Action<UnityEngine.UIElements.BaseRuntimePanel>");
         /// <summary>Calls your function when onWillDestroyPanel is raised.</summary>
         public static global::H3Lib.GameListener ListenOnWillDestroyPanel(global::System.Action<global::H3Game.UnityEngine.UIElements.BaseRuntimePanel?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onWillDestroyPanel", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseRuntimePanel.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onWillDestroyPanel", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.BaseRuntimePanel.From))), "System.Action<UnityEngine.UIElements.BaseRuntimePanel>");
         /// <summary>The game methods of UIElementsRuntimeUtility, for Hook.Install.</summary>
         public static class Methods
         {
@@ -66320,13 +66320,13 @@ namespace H3Game.UnityEngine.UIElements
         public static nint RenderOffscreenPanelsCallback { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         /// <summary>Calls your function when RenderOffscreenPanelsCallback is raised.</summary>
         public static global::H3Lib.GameListener ListenRenderOffscreenPanelsCallback(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "RenderOffscreenPanelsCallback", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "RenderOffscreenPanelsCallback", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when RepaintPanelsCallback is raised.</summary>
         public static global::H3Lib.GameListener ListenRepaintPanelsCallback(global::System.Action<bool> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "RepaintPanelsCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "RepaintPanelsCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "System.Action<System.Boolean>");
         /// <summary>Calls your function when UpdatePanelsCallback is raised.</summary>
         public static global::H3Lib.GameListener ListenUpdatePanelsCallback(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "UpdatePanelsCallback", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "UpdatePanelsCallback", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of UIElementsRuntimeUtilityNative, for Hook.Install.</summary>
         public static class Methods
         {
@@ -66533,7 +66533,7 @@ namespace H3Game.UnityEngine.UIElements
         public static global::H3Lib.GameList<string?>? s_ReimportedStyleSheetsPathList { get => global::H3Lib.GameList<string?>.From(_f17.GetStaticObject(), global::H3Lib.GameItem.String); set => _f17.SetStaticObject((nint)value); }
         /// <summary>Calls your function when testFrameUpdateCallback is raised.</summary>
         public static global::H3Lib.GameListener ListenTestFrameUpdateCallback(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "testFrameUpdateCallback", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "testFrameUpdateCallback", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of UIElementsUtility, for Hook.Install.</summary>
         public static class Methods
         {
@@ -68053,13 +68053,13 @@ namespace H3Game.UnityEngine.UIElements
         public global::H3Game.UnityEngine.UIElements.UIR.MeshGenerationCallback? m_AddDrawEntriesCallback { get => global::H3Game.UnityEngine.UIElements.UIR.MeshGenerationCallback.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when m_AddDrawEntriesCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_AddDrawEntriesCallback(global::System.Action<global::H3Game.UnityEngine.UIElements.MeshGenerationContext?, nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_AddDrawEntriesCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_AddDrawEntriesCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)), "UnityEngine.UIElements.UIR.MeshGenerationCallback(UnityEngine.UIElements.MeshGenerationContext, System.Object)");
         /// <summary>Calls your function when m_GenerateTextJobifiedCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_GenerateTextJobifiedCallback(global::System.Action<global::H3Game.UnityEngine.UIElements.MeshGenerationContext?, nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_GenerateTextJobifiedCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_GenerateTextJobifiedCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)), "UnityEngine.UIElements.UIR.MeshGenerationCallback(UnityEngine.UIElements.MeshGenerationContext, System.Object)");
         /// <summary>Calls your function when m_PrepareTextJobifiedCallback is raised.</summary>
         public global::H3Lib.GameListener ListenM_PrepareTextJobifiedCallback(global::System.Action<global::H3Game.UnityEngine.UIElements.MeshGenerationContext?, nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_PrepareTextJobifiedCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_PrepareTextJobifiedCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)), "UnityEngine.UIElements.UIR.MeshGenerationCallback(UnityEngine.UIElements.MeshGenerationContext, System.Object)");
         /// <summary>The game methods of UITKTextJobSystem, for Hook.Install.</summary>
         public static class Methods
         {
@@ -80147,10 +80147,10 @@ namespace H3Game.UnityEngine.UIElements.Internal
         public nint movingChanged { get => _f14.GetObject(Ptr); set => _f14.SetObject(Ptr, value); }
         /// <summary>Calls your function when activeChanged is raised.</summary>
         public global::H3Lib.GameListener ListenActiveChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.Internal.ColumnMover?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "activeChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Internal.ColumnMover.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "activeChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Internal.ColumnMover.From))), "System.Action<UnityEngine.UIElements.Internal.ColumnMover>");
         /// <summary>Calls your function when movingChanged is raised.</summary>
         public global::H3Lib.GameListener ListenMovingChanged(global::System.Action<global::H3Game.UnityEngine.UIElements.Internal.ColumnMover?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "movingChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Internal.ColumnMover.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "movingChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Internal.ColumnMover.From))), "System.Action<UnityEngine.UIElements.Internal.ColumnMover>");
         /// <summary>The game methods of ColumnMover, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -80758,16 +80758,16 @@ namespace H3Game.UnityEngine.UIElements.Internal
         public nint viewDataRestored { get => _f15.GetObject(Ptr); set => _f15.SetObject(Ptr, value); }
         /// <summary>Calls your function when columnResized is raised.</summary>
         public global::H3Lib.GameListener ListenColumnResized(global::System.Action<int, float> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnResized", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Floats(global::H3Lib.GameItem.Value<float>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnResized", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Floats(global::H3Lib.GameItem.Value<float>())), "System.Action<System.Int32,System.Single>");
         /// <summary>Calls your function when columnSortingChanged is raised.</summary>
         public global::H3Lib.GameListener ListenColumnSortingChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnSortingChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "columnSortingChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when contextMenuPopulateEvent is raised.</summary>
         public global::H3Lib.GameListener ListenContextMenuPopulateEvent(global::System.Action<global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent?, global::H3Game.UnityEngine.UIElements.Column?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "contextMenuPopulateEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "contextMenuPopulateEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.ContextualMenuPopulateEvent.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Column.From))), "System.Action<UnityEngine.UIElements.ContextualMenuPopulateEvent,UnityEngine.UIElements.Column>");
         /// <summary>Calls your function when viewDataRestored is raised.</summary>
         public global::H3Lib.GameListener ListenViewDataRestored(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "viewDataRestored", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "viewDataRestored", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of MultiColumnCollectionHeader, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -81979,7 +81979,7 @@ namespace H3Game.UnityEngine.UIElements.Layout
         public static nint s_InvokeBaselineFunction { get => _f5.GetStatic<nint>(); set => _f5.SetStatic(value); }
         /// <summary>Calls your function when s_InvokeMeasureDelegate is raised.</summary>
         public static global::H3Lib.GameListener ListenS_InvokeMeasureDelegate(global::System.Action<global::H3Lib.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutNode>, float, global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode, float, global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode, global::H3Lib.Changeable<nint>, global::H3Lib.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutSize>> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_InvokeMeasureDelegate", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutNode>(), v.Floats(global::H3Lib.GameItem.Value<float>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode>()), v.Floats(global::H3Lib.GameItem.Value<float>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode>()), v.Changeable<nint>(), v.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutSize>()));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_InvokeMeasureDelegate", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutNode>(), v.Floats(global::H3Lib.GameItem.Value<float>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode>()), v.Floats(global::H3Lib.GameItem.Value<float>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode>()), v.Changeable<nint>(), v.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutSize>()), "UnityEngine.UIElements.Layout.InvokeMeasureFunctionDelegate(UnityEngine.UIElements.Layout.LayoutNode&, System.Single, UnityEngine.UIElements.Layout.LayoutMeasureMode, System.Single, UnityEngine.UIElements.Layout.LayoutMeasureMode, System.IntPtr&, UnityEngine.UIElements.Layout.LayoutSize&)");
         /// <summary>The game methods of LayoutDelegates, for Hook.Install.</summary>
         public static class Methods
         {
@@ -82413,7 +82413,7 @@ namespace H3Game.UnityEngine.UIElements.Layout
         public static nint onLayoutLog { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         /// <summary>Calls your function when onLayoutLog is raised.</summary>
         public static global::H3Lib.GameListener ListenOnLayoutLog(global::System.Action<global::H3Game.UnityEngine.UIElements.Layout.LayoutNative_LayoutLogData?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onLayoutLog", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Layout.LayoutNative_LayoutLogData.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onLayoutLog", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.Layout.LayoutNative_LayoutLogData.From))), "System.Action<UnityEngine.UIElements.Layout.LayoutNative.LayoutLogData>");
         /// <summary>The game methods of LayoutNative, for Hook.Install.</summary>
         public static class Methods
         {
@@ -89243,7 +89243,7 @@ namespace H3Game.UnityEngine.UIElements.UIR
         public global::H3Game.UnityEngine.UIElements.UIR.Entry? lastChild { get => global::H3Game.UnityEngine.UIElements.UIR.Entry.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when immediateCallback is raised.</summary>
         public global::H3Lib.GameListener ListenImmediateCallback(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "immediateCallback", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "immediateCallback", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of Entry, for Hook.Install.</summary>
         public static class Methods
         {
@@ -89291,7 +89291,7 @@ namespace H3Game.UnityEngine.UIElements.UIR
         public static nint k_ResetAction { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
         /// <summary>Calls your function when k_ResetAction is raised.</summary>
         public static global::H3Lib.GameListener ListenK_ResetAction(global::System.Action<global::H3Game.UnityEngine.UIElements.UIR.Entry?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "k_ResetAction", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.UIR.Entry.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "k_ResetAction", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.UIR.Entry.From))), "System.Action<UnityEngine.UIElements.UIR.Entry>");
         /// <summary>The game methods of EntryPool, for Hook.Install.</summary>
         public static class Methods
         {
@@ -91018,7 +91018,7 @@ namespace H3Game.UnityEngine.UIElements.UIR
         public global::H3Lib.GameList<global::H3Game.UnityEngine.UIElements.UIR.MeshGenerator_TessellationJobParameters>? m_TesselationJobParameters { get => global::H3Lib.GameList<global::H3Game.UnityEngine.UIElements.UIR.MeshGenerator_TessellationJobParameters>.From(_f17.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.UIElements.UIR.MeshGenerator_TessellationJobParameters>()); set => _f17.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when m_OnMeshGenerationDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnMeshGenerationDelegate(global::System.Action<global::H3Game.UnityEngine.UIElements.MeshGenerationContext?, nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnMeshGenerationDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnMeshGenerationDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.UIElements.MeshGenerationContext.From)), v.Whole(global::H3Lib.GameItem.Pointer)), "UnityEngine.UIElements.UIR.MeshGenerationCallback(UnityEngine.UIElements.MeshGenerationContext, System.Object)");
         /// <summary>The game methods of MeshGenerator, for Hook.Install.</summary>
         public static class Methods
         {
@@ -91713,7 +91713,7 @@ namespace H3Game.UnityEngine.UIElements.UIR
         public static global::H3Game.Unity.Profiling.ProfilerMarker s_ImmediateOverheadMarker { get => _f15.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f15.SetStatic(value); }
         /// <summary>Calls your function when callback is raised.</summary>
         public global::H3Lib.GameListener ListenCallback(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "callback", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "callback", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of RenderChainCommand, for Hook.Install.</summary>
         public static class Methods
         {
@@ -95853,13 +95853,13 @@ namespace H3Game.UnityEngine.UIElements.UIR
         public static global::H3Game.Unity.Profiling.ProfilerMarker s_MarkerRaiseEngineUpdate { get => _f3.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f3.SetStatic(value); }
         /// <summary>Calls your function when EngineUpdate is raised.</summary>
         public static global::H3Lib.GameListener ListenEngineUpdate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "EngineUpdate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "EngineUpdate", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when FlushPendingResources is raised.</summary>
         public static global::H3Lib.GameListener ListenFlushPendingResources(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "FlushPendingResources", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "FlushPendingResources", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when GraphicsResourcesRecreate is raised.</summary>
         public static global::H3Lib.GameListener ListenGraphicsResourcesRecreate(global::System.Action<bool> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "GraphicsResourcesRecreate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "GraphicsResourcesRecreate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "System.Action<System.Boolean>");
         /// <summary>The game methods of Utility, for Hook.Install.</summary>
         public static class Methods
         {

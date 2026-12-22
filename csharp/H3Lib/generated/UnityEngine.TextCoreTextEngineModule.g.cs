@@ -378,7 +378,7 @@ namespace H3Game.UnityEngine
         public char m_HighSurrogate { get => _f11.Get<char>(Ptr); set => _f11.Set(Ptr, value); }
         /// <summary>Calls your function when OnTextChanged is raised.</summary>
         public global::H3Lib.GameListener ListenOnTextChanged(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTextChanged", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTextChanged", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of TextEditingUtilities, for Hook.Install.</summary>
         public static class Methods
         {
@@ -1092,13 +1092,13 @@ namespace H3Game.UnityEngine
         public nint OnRevealCursorChange { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
         /// <summary>Calls your function when OnCursorIndexChange is raised.</summary>
         public global::H3Lib.GameListener ListenOnCursorIndexChange(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCursorIndexChange", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCursorIndexChange", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when OnRevealCursorChange is raised.</summary>
         public global::H3Lib.GameListener ListenOnRevealCursorChange(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnRevealCursorChange", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnRevealCursorChange", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when OnSelectIndexChange is raised.</summary>
         public global::H3Lib.GameListener ListenOnSelectIndexChange(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSelectIndexChange", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSelectIndexChange", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of TextSelectingUtilities, for Hook.Install.</summary>
         public static class Methods
         {
@@ -7295,7 +7295,7 @@ namespace H3Game.UnityEngine.TextCore.Text
         public static bool EnableCheckerboardPattern { get => _f102.GetStatic<bool>(); set => _f102.SetStatic(value); }
         /// <summary>Calls your function when OnMissingCharacter is raised.</summary>
         public static global::H3Lib.GameListener ListenOnMissingCharacter(global::System.Action<uint, int, global::H3Game.UnityEngine.TextCore.Text.TextInfo?, global::H3Game.UnityEngine.TextCore.Text.FontAsset?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnMissingCharacter", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<uint>()), v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.TextInfo.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnMissingCharacter", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<uint>()), v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.TextInfo.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.TextCore.Text.FontAsset.From))), "UnityEngine.TextCore.Text.TextGenerator.MissingCharacterEventCallback(System.UInt32, System.Int32, UnityEngine.TextCore.Text.TextInfo, UnityEngine.TextCore.Text.FontAsset)");
         /// <summary>The game methods of TextGenerator, for Hook.Install.</summary>
         public static class Methods
         {

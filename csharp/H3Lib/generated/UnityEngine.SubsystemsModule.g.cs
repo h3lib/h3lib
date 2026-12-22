@@ -454,16 +454,16 @@ namespace H3Game.UnityEngine
         public static nint reloadSubsytemsCompleted { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
         /// <summary>Calls your function when afterReloadSubsystems is raised.</summary>
         public static global::H3Lib.GameListener ListenAfterReloadSubsystems(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "afterReloadSubsystems", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "afterReloadSubsystems", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when beforeReloadSubsystems is raised.</summary>
         public static global::H3Lib.GameListener ListenBeforeReloadSubsystems(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "beforeReloadSubsystems", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "beforeReloadSubsystems", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when reloadSubsytemsCompleted is raised.</summary>
         public static global::H3Lib.GameListener ListenReloadSubsytemsCompleted(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "reloadSubsytemsCompleted", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "reloadSubsytemsCompleted", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when reloadSubsytemsStarted is raised.</summary>
         public static global::H3Lib.GameListener ListenReloadSubsytemsStarted(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "reloadSubsytemsStarted", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "reloadSubsytemsStarted", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of SubsystemManager, for Hook.Install.</summary>
         public static class Methods
         {

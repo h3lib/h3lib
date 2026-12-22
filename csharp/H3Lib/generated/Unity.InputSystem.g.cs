@@ -9479,13 +9479,13 @@ namespace H3Game.UnityEngine.InputSystem
         public global::H3Game.UnityEngine.InputSystem.InputActionMap? m_ActionMap { get => global::H3Game.UnityEngine.InputSystem.InputActionMap.From(_f15.GetObject(Ptr)); set => _f15.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when canceled is raised.</summary>
         public global::H3Lib.GameListener ListenCanceled(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "canceled", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "canceled", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when performed is raised.</summary>
         public global::H3Lib.GameListener ListenPerformed(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "performed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "performed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when started is raised.</summary>
         public global::H3Lib.GameListener ListenStarted(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "started", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "started", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>The game methods of InputAction, for Hook.Install.</summary>
         public static class Methods
         {
@@ -10507,7 +10507,7 @@ namespace H3Game.UnityEngine.InputSystem
         public static bool s_NeedToResolveBindings { get => _f18.GetStatic<bool>(); set => _f18.SetStatic(value); }
         /// <summary>Calls your function when actionTriggered is raised.</summary>
         public global::H3Lib.GameListener ListenActionTriggered(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "actionTriggered", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "actionTriggered", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>The game methods of InputActionMap, for Hook.Install.</summary>
         public static class Methods
         {
@@ -12088,22 +12088,22 @@ namespace H3Game.UnityEngine.InputSystem
         public global::H3Lib.GameDictionary<global::H3Game.UnityEngine.InputSystem.InputControl, float>? m_StartingActuations { get => global::H3Lib.GameDictionary<global::H3Game.UnityEngine.InputSystem.InputControl, float>.From(_f30.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputControl.From)!, global::H3Lib.GameItem.Value<float>()); set => _f30.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when m_OnAfterUpdateDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnAfterUpdateDelegate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnAfterUpdateDelegate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnAfterUpdateDelegate", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when m_OnApplyBinding is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnApplyBinding(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation?, string?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnApplyBinding", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From)), v.Whole(global::H3Lib.GameItem.String)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnApplyBinding", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From)), v.Whole(global::H3Lib.GameItem.String)), "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation,System.String>");
         /// <summary>Calls your function when m_OnCancel is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnCancel(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnCancel", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnCancel", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From))), "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation>");
         /// <summary>Calls your function when m_OnComplete is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnComplete(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnComplete", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnComplete", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From))), "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation>");
         /// <summary>Calls your function when m_OnEventDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnEventDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr, global::H3Game.UnityEngine.InputSystem.InputDevice?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnEventDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnEventDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))), "System.Action<UnityEngine.InputSystem.LowLevel.InputEventPtr,UnityEngine.InputSystem.InputDevice>");
         /// <summary>Calls your function when m_OnPotentialMatch is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnPotentialMatch(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnPotentialMatch", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnPotentialMatch", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionRebindingExtensions_RebindingOperation.From))), "System.Action<UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation>");
         /// <summary>The game methods of InputActionRebindingExtensions_RebindingOperation, for Hook.Install.</summary>
         public static class Methods
         {
@@ -14026,10 +14026,10 @@ namespace H3Game.UnityEngine.InputSystem
         public static global::H3Game.UnityEngine.InputSystem.InputActionState_GlobalState s_GlobalState { get => _f19.GetStatic<global::H3Game.UnityEngine.InputSystem.InputActionState_GlobalState>(); set => _f19.SetStatic(value); }
         /// <summary>Calls your function when m_OnAfterUpdateDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnAfterUpdateDelegate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnAfterUpdateDelegate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnAfterUpdateDelegate", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when m_OnBeforeUpdateDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnBeforeUpdateDelegate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnBeforeUpdateDelegate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnBeforeUpdateDelegate", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of InputActionState, for Hook.Install.</summary>
         public static class Methods
         {
@@ -21108,28 +21108,28 @@ namespace H3Game.UnityEngine.InputSystem
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputManager_StateChangeMonitorsForDevice>? m_StateChangeMonitors { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.InputManager_StateChangeMonitorsForDevice>.From(_f47.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputManager_StateChangeMonitorsForDevice>()); set => _f47.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when onActionsChange is raised.</summary>
         public global::H3Lib.GameListener ListenOnActionsChange(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onActionsChange", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onActionsChange", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when onAfterUpdate is raised.</summary>
         public global::H3Lib.GameListener ListenOnAfterUpdate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onAfterUpdate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onAfterUpdate", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when onBeforeUpdate is raised.</summary>
         public global::H3Lib.GameListener ListenOnBeforeUpdate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onBeforeUpdate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onBeforeUpdate", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when onDeviceChange is raised.</summary>
         public global::H3Lib.GameListener ListenOnDeviceChange(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputDevice?, global::H3Game.UnityEngine.InputSystem.InputDeviceChange> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDeviceChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputDeviceChange>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDeviceChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputDeviceChange>())), "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.InputDeviceChange>");
         /// <summary>Calls your function when onDeviceStateChange is raised.</summary>
         public global::H3Lib.GameListener ListenOnDeviceStateChange(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputDevice?, global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDeviceStateChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDeviceStateChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())), "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.LowLevel.InputEventPtr>");
         /// <summary>Calls your function when onEvent is raised.</summary>
         public global::H3Lib.GameListener ListenOnEvent(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr, global::H3Game.UnityEngine.InputSystem.InputDevice?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))), "System.Action<UnityEngine.InputSystem.LowLevel.InputEventPtr,UnityEngine.InputSystem.InputDevice>");
         /// <summary>Calls your function when onLayoutChange is raised.</summary>
         public global::H3Lib.GameListener ListenOnLayoutChange(global::System.Action<string?, global::H3Game.UnityEngine.InputSystem.InputControlLayoutChange> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onLayoutChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputControlLayoutChange>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onLayoutChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputControlLayoutChange>())), "System.Action<System.String,UnityEngine.InputSystem.InputControlLayoutChange>");
         /// <summary>Calls your function when onSettingsChange is raised.</summary>
         public global::H3Lib.GameListener ListenOnSettingsChange(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onSettingsChange", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onSettingsChange", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of InputManager, for Hook.Install.</summary>
         public static class Methods
         {
@@ -23339,25 +23339,25 @@ namespace H3Game.UnityEngine.InputSystem
         public static global::H3Game.UnityEngine.InputSystem.InputRemoting? s_Remote { get => global::H3Game.UnityEngine.InputSystem.InputRemoting.From(_f2.GetStaticObject()); set => _f2.SetStaticObject((nint)value); }
         /// <summary>Calls your function when onActionChange is raised.</summary>
         public static global::H3Lib.GameListener ListenOnActionChange(global::System.Action<nint, global::H3Game.UnityEngine.InputSystem.InputActionChange> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onActionChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputActionChange>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onActionChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputActionChange>())), "System.Action<System.Object,UnityEngine.InputSystem.InputActionChange>");
         /// <summary>Calls your function when onActionsChange is raised.</summary>
         public static global::H3Lib.GameListener ListenOnActionsChange(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onActionsChange", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onActionsChange", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when onAfterUpdate is raised.</summary>
         public static global::H3Lib.GameListener ListenOnAfterUpdate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onAfterUpdate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onAfterUpdate", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when onBeforeUpdate is raised.</summary>
         public static global::H3Lib.GameListener ListenOnBeforeUpdate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onBeforeUpdate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onBeforeUpdate", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when onDeviceChange is raised.</summary>
         public static global::H3Lib.GameListener ListenOnDeviceChange(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputDevice?, global::H3Game.UnityEngine.InputSystem.InputDeviceChange> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onDeviceChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputDeviceChange>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onDeviceChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputDeviceChange>())), "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.InputDeviceChange>");
         /// <summary>Calls your function when onLayoutChange is raised.</summary>
         public static global::H3Lib.GameListener ListenOnLayoutChange(global::System.Action<string?, global::H3Game.UnityEngine.InputSystem.InputControlLayoutChange> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onLayoutChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputControlLayoutChange>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onLayoutChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputControlLayoutChange>())), "System.Action<System.String,UnityEngine.InputSystem.InputControlLayoutChange>");
         /// <summary>Calls your function when onSettingsChange is raised.</summary>
         public static global::H3Lib.GameListener ListenOnSettingsChange(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onSettingsChange", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onSettingsChange", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of InputSystem, for Hook.Install.</summary>
         public static class Methods
         {
@@ -25347,10 +25347,10 @@ namespace H3Game.UnityEngine.InputSystem
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.Controls.KeyControl?>? m_Keys { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.InputSystem.Controls.KeyControl?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.Controls.KeyControl.From)); set => _f1.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when onIMECompositionChange is raised.</summary>
         public global::H3Lib.GameListener ListenOnIMECompositionChange(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.IMECompositionString> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onIMECompositionChange", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.LowLevel.IMECompositionString>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onIMECompositionChange", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.LowLevel.IMECompositionString>())), "System.Action<UnityEngine.InputSystem.LowLevel.IMECompositionString>");
         /// <summary>Calls your function when onTextInput is raised.</summary>
         public global::H3Lib.GameListener ListenOnTextInput(global::System.Action<char> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onTextInput", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<char>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onTextInput", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<char>())), "System.Action<System.Char>");
         /// <summary>The game methods of Keyboard, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -26769,28 +26769,28 @@ namespace H3Game.UnityEngine.InputSystem
         public static bool s_DestroyIfDeviceSetupUnsuccessful { get => _f35.GetStatic<bool>(); set => _f35.SetStatic(value); }
         /// <summary>Calls your function when m_ActionTriggeredDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_ActionTriggeredDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ActionTriggeredDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ActionTriggeredDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_DeviceChangeDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_DeviceChangeDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputDevice?, global::H3Game.UnityEngine.InputSystem.InputDeviceChange> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_DeviceChangeDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputDeviceChange>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_DeviceChangeDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputDeviceChange>())), "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.InputDeviceChange>");
         /// <summary>Calls your function when m_UnpairedDeviceUsedDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_UnpairedDeviceUsedDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputControl?, global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnpairedDeviceUsedDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputControl.From)), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnpairedDeviceUsedDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputControl.From)), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())), "System.Action<UnityEngine.InputSystem.InputControl,UnityEngine.InputSystem.LowLevel.InputEventPtr>");
         /// <summary>Calls your function when onActionTriggered is raised.</summary>
         public global::H3Lib.GameListener ListenOnActionTriggered(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onActionTriggered", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onActionTriggered", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when onControlsChanged is raised.</summary>
         public global::H3Lib.GameListener ListenOnControlsChanged(global::System.Action<global::H3Game.UnityEngine.InputSystem.PlayerInput?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onControlsChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onControlsChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))), "System.Action<UnityEngine.InputSystem.PlayerInput>");
         /// <summary>Calls your function when onDeviceLost is raised.</summary>
         public global::H3Lib.GameListener ListenOnDeviceLost(global::System.Action<global::H3Game.UnityEngine.InputSystem.PlayerInput?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDeviceLost", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDeviceLost", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))), "System.Action<UnityEngine.InputSystem.PlayerInput>");
         /// <summary>Calls your function when onDeviceRegained is raised.</summary>
         public global::H3Lib.GameListener ListenOnDeviceRegained(global::System.Action<global::H3Game.UnityEngine.InputSystem.PlayerInput?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDeviceRegained", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDeviceRegained", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))), "System.Action<UnityEngine.InputSystem.PlayerInput>");
         /// <summary>Calls your function when s_UserChangeDelegate is raised.</summary>
         public static global::H3Lib.GameListener ListenS_UserChangeDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.Users.InputUser, global::H3Game.UnityEngine.InputSystem.Users.InputUserChange, global::H3Game.UnityEngine.InputSystem.InputDevice?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_UserChangeDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.Users.InputUser>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.Users.InputUserChange>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_UserChangeDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.Users.InputUser>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.Users.InputUserChange>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))), "System.Action<UnityEngine.InputSystem.Users.InputUser,UnityEngine.InputSystem.Users.InputUserChange,UnityEngine.InputSystem.InputDevice>");
         /// <summary>The game methods of PlayerInput, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -27319,16 +27319,16 @@ namespace H3Game.UnityEngine.InputSystem
         public nint m_UnpairedDeviceUsedDelegate { get => _f15.GetObject(Ptr); set => _f15.SetObject(Ptr, value); }
         /// <summary>Calls your function when m_JoinActionDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_JoinActionDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_JoinActionDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_JoinActionDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_UnpairedDeviceUsedDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_UnpairedDeviceUsedDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputControl?, global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnpairedDeviceUsedDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputControl.From)), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_UnpairedDeviceUsedDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputControl.From)), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())), "System.Action<UnityEngine.InputSystem.InputControl,UnityEngine.InputSystem.LowLevel.InputEventPtr>");
         /// <summary>Calls your function when onPlayerJoined is raised.</summary>
         public global::H3Lib.GameListener ListenOnPlayerJoined(global::System.Action<global::H3Game.UnityEngine.InputSystem.PlayerInput?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPlayerJoined", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPlayerJoined", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))), "System.Action<UnityEngine.InputSystem.PlayerInput>");
         /// <summary>Calls your function when onPlayerLeft is raised.</summary>
         public global::H3Lib.GameListener ListenOnPlayerLeft(global::System.Action<global::H3Game.UnityEngine.InputSystem.PlayerInput?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPlayerLeft", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPlayerLeft", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.PlayerInput.From))), "System.Action<UnityEngine.InputSystem.PlayerInput>");
         /// <summary>The game methods of PlayerInputManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -32174,10 +32174,10 @@ namespace H3Game.UnityEngine.InputSystem.EnhancedTouch
         public static global::H3Game.UnityEngine.InputSystem.EnhancedTouch.TouchSimulation? s_Instance { get => global::H3Game.UnityEngine.InputSystem.EnhancedTouch.TouchSimulation.From(_f9.GetStaticObject()); set => _f9.SetStaticObject((nint)value); }
         /// <summary>Calls your function when m_OnDeviceChange is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnDeviceChange(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputDevice?, global::H3Game.UnityEngine.InputSystem.InputDeviceChange> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnDeviceChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputDeviceChange>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnDeviceChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputDeviceChange>())), "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.InputDeviceChange>");
         /// <summary>Calls your function when m_OnEvent is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnEvent(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr, global::H3Game.UnityEngine.InputSystem.InputDevice?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))), "System.Action<UnityEngine.InputSystem.LowLevel.InputEventPtr,UnityEngine.InputSystem.InputDevice>");
         /// <summary>The game methods of TouchSimulation, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -38459,7 +38459,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
         public nint onEventDelegate { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         /// <summary>Calls your function when onEventDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenOnEventDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr, global::H3Game.UnityEngine.InputSystem.InputDevice?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onEventDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onEventDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From))), "System.Action<UnityEngine.InputSystem.LowLevel.InputEventPtr,UnityEngine.InputSystem.InputDevice>");
     }
 
     // UnityEngine.InputSystem.LowLevel.InputEventPtr (Unity.InputSystem.dll)
@@ -39114,7 +39114,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
         public static int kFileVersion { get => _f16.GetStatic<int>(); set => _f16.SetStatic(value); }
         /// <summary>Calls your function when onEvent is raised.</summary>
         public global::H3Lib.GameListener ListenOnEvent(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())), "System.Action<UnityEngine.InputSystem.LowLevel.InputEventPtr>");
         /// <summary>The game methods of InputEventTrace, for Hook.Install.</summary>
         public static class Methods
         {
@@ -39559,10 +39559,10 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
         public global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>? m_AllEventsByTime { get => global::H3Lib.GameList<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()); set => _f8.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when m_OnEvent is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnEvent(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())), "System.Action<UnityEngine.InputSystem.LowLevel.InputEventPtr>");
         /// <summary>Calls your function when m_OnFinished is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnFinished(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnFinished", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnFinished", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of InputEventTrace_ReplayController, for Hook.Install.</summary>
         public static class Methods
         {
@@ -40060,7 +40060,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
         }
         /// <summary>Calls your function when onChange is raised.</summary>
         public static global::H3Lib.GameListener ListenOnChange(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputDevice?, global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "onChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputDevice.From)), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>())), "System.Action<UnityEngine.InputSystem.InputDevice,UnityEngine.InputSystem.LowLevel.InputEventPtr>");
         /// <summary>The game methods of InputState, for Hook.Install.</summary>
         public static class Methods
         {
@@ -40113,10 +40113,10 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
         public nint timerExpiredCallback { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         /// <summary>Calls your function when timerExpiredCallback is raised.</summary>
         public global::H3Lib.GameListener ListenTimerExpiredCallback(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputControl?, double, long, int> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "timerExpiredCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputControl.From)), v.Double(), v.Whole(global::H3Lib.GameItem.Value<long>()), v.Whole(global::H3Lib.GameItem.Value<int>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "timerExpiredCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputControl.From)), v.Double(), v.Whole(global::H3Lib.GameItem.Value<long>()), v.Whole(global::H3Lib.GameItem.Value<int>())), "System.Action<UnityEngine.InputSystem.InputControl,System.Double,System.Int64,System.Int32>");
         /// <summary>Calls your function when valueChangeCallback is raised.</summary>
         public global::H3Lib.GameListener ListenValueChangeCallback(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputControl?, double, global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr, long> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "valueChangeCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputControl.From)), v.Double(), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Value<long>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "valueChangeCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputControl.From)), v.Double(), v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventPtr>()), v.Whole(global::H3Lib.GameItem.Value<long>())), "System.Action<UnityEngine.InputSystem.InputControl,System.Double,UnityEngine.InputSystem.LowLevel.InputEventPtr,System.Int64>");
         /// <summary>The game methods of InputState_StateChangeMonitorDelegate, for Hook.Install.</summary>
         public static class Methods
         {
@@ -41681,16 +41681,16 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
         public nint m_FocusChangedMethod { get => _f7.GetObject(Ptr); set => _f7.SetObject(Ptr, value); }
         /// <summary>Calls your function when m_FocusChangedMethod is raised.</summary>
         public global::H3Lib.GameListener ListenM_FocusChangedMethod(global::System.Action<bool> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_FocusChangedMethod", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_FocusChangedMethod", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())), "System.Action<System.Boolean>");
         /// <summary>Calls your function when m_OnBeforeUpdate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnBeforeUpdate(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnBeforeUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnBeforeUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType>())), "System.Action<UnityEngine.InputSystem.LowLevel.InputUpdateType>");
         /// <summary>Calls your function when m_OnUpdate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnUpdate(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType, global::H3Lib.Changeable<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventBuffer>> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType>()), v.Changeable<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventBuffer>()));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType>()), v.Changeable<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventBuffer>()), "UnityEngine.InputSystem.LowLevel.InputUpdateDelegate(UnityEngine.InputSystem.LowLevel.InputUpdateType, UnityEngine.InputSystem.LowLevel.InputEventBuffer&)");
         /// <summary>Calls your function when m_ShutdownMethod is raised.</summary>
         public global::H3Lib.GameListener ListenM_ShutdownMethod(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ShutdownMethod", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ShutdownMethod", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>The game methods of NativeInputRuntime, for Hook.Install.</summary>
         public static class Methods
         {
@@ -45179,34 +45179,34 @@ namespace H3Game.UnityEngine.InputSystem.UI
         public global::H3Game.UnityEngine.GameObject? m_LocalMultiPlayerRoot { get => global::H3Game.UnityEngine.GameObject.From(_f38.GetObject(Ptr)); set => _f38.SetObject(Ptr, (nint)value); }
         /// <summary>Calls your function when m_OnControlsChangedDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnControlsChangedDelegate(global::System.Action<nint> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnControlsChangedDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer)));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnControlsChangedDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer)), "System.Action<System.Object>");
         /// <summary>Calls your function when m_OnLeftClickDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnLeftClickDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnLeftClickDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnLeftClickDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_OnMiddleClickDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnMiddleClickDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnMiddleClickDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnMiddleClickDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_OnMoveDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnMoveDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnMoveDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnMoveDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_OnPointDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnPointDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnPointDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnPointDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_OnRightClickDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnRightClickDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnRightClickDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnRightClickDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_OnScrollWheelDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnScrollWheelDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnScrollWheelDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnScrollWheelDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_OnSubmitCancelDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnSubmitCancelDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnSubmitCancelDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnSubmitCancelDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_OnTrackedDeviceOrientationDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnTrackedDeviceOrientationDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnTrackedDeviceOrientationDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnTrackedDeviceOrientationDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>Calls your function when m_OnTrackedDevicePositionDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnTrackedDevicePositionDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnTrackedDevicePositionDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnTrackedDevicePositionDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>The game methods of InputSystemUIInputModule, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -46502,10 +46502,10 @@ namespace H3Game.UnityEngine.InputSystem.UI
         public global::H3Lib.Unity.Vector2 m_LastStickValue { get => _f18.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f18.Set(Ptr, value); }
         /// <summary>Calls your function when m_AfterInputUpdateDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_AfterInputUpdateDelegate(global::System.Action action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_AfterInputUpdateDelegate", (ref global::H3Lib.EventValues v) => action());
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_AfterInputUpdateDelegate", (ref global::H3Lib.EventValues v) => action(), "System.Action()");
         /// <summary>Calls your function when m_ButtonActionTriggeredDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_ButtonActionTriggeredDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ButtonActionTriggeredDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ButtonActionTriggeredDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>The game methods of VirtualMouseInput, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -47875,10 +47875,10 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
         public nint m_ActionChangeDelegate { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         /// <summary>Calls your function when m_ActionChangeDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_ActionChangeDelegate(global::System.Action<nint, global::H3Game.UnityEngine.InputSystem.InputActionChange> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ActionChangeDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputActionChange>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ActionChangeDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.InputActionChange>())), "System.Action<System.Object,UnityEngine.InputSystem.InputActionChange>");
         /// <summary>Calls your function when m_CallbackDelegate is raised.</summary>
         public global::H3Lib.GameListener ListenM_CallbackDelegate(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_CallbackDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())));
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_CallbackDelegate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.InputSystem.InputAction_CallbackContext>())), "System.Action<UnityEngine.InputSystem.InputAction.CallbackContext>");
         /// <summary>The game methods of InputActionTrace, for Hook.Install.</summary>
         public static class Methods
         {

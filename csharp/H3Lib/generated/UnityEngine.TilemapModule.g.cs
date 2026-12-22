@@ -677,7 +677,7 @@ namespace H3Game.UnityEngine.Tilemaps
         public bool m_BufferSyncTile { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
         /// <summary>Calls your function when tilemapTileChanged is raised.</summary>
         public static global::H3Lib.GameListener ListenTilemapTileChanged(global::System.Action<global::H3Game.UnityEngine.Tilemaps.Tilemap?, global::H3Lib.GameArray<global::H3Game.UnityEngine.Tilemaps.Tilemap_SyncTile>?> action) =>
-            global::H3Lib.GameEvent.Listen(M.Class, 0, "tilemapTileChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Tilemaps.Tilemap.From)), v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<global::H3Game.UnityEngine.Tilemaps.Tilemap_SyncTile>.From(__p, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.Tilemaps.Tilemap_SyncTile>())))));
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "tilemapTileChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Tilemaps.Tilemap.From)), v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<global::H3Game.UnityEngine.Tilemaps.Tilemap_SyncTile>.From(__p, global::H3Lib.GameItem.Struct<global::H3Game.UnityEngine.Tilemaps.Tilemap_SyncTile>())))), "System.Action<UnityEngine.Tilemaps.Tilemap,UnityEngine.Tilemaps.Tilemap.SyncTile[]>");
         /// <summary>The game methods of Tilemap, for Hook.Install.</summary>
         public static new class Methods
         {

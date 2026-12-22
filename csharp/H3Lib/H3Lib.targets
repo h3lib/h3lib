@@ -51,6 +51,9 @@
     <Compile Include="$(_H3EntryFile)" />
     <!-- Launcher icons: icons\<app name>.png in the mod's folder (VendoIcon.BuiltIn). -->
     <EmbeddedResource Include="$(MSBuildProjectDirectory)\icons\*.png" LogicalName="icons/%(Filename)%(Extension)" />
+    <!-- 3D models with their materials and textures: everything in models\ in the mod's folder (GameModel.BuiltIn). -->
+    <_H3Model Include="$(MSBuildProjectDirectory)\models\**\*.obj;$(MSBuildProjectDirectory)\models\**\*.mtl;$(MSBuildProjectDirectory)\models\**\*.png;$(MSBuildProjectDirectory)\models\**\*.jpg;$(MSBuildProjectDirectory)\models\**\*.jpeg" />
+    <EmbeddedResource Include="@(_H3Model)" LogicalName="models/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
     <!-- libc functions Venture's emulated libc lacks; build-mod.ps1 compiles native\venture_shim.c to this. -->
     <NativeLibrary Include="$(H3LibDir)obj\venture_shim.o" />
     <!-- Every NativeAOT .so exports the same runtime symbols (__start___modules, ...). Bind each mod's

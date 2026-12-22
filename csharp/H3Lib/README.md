@@ -1,4 +1,6 @@
-# H3Lib (C#) 0.10
+# H3Lib (C#) 0.11
+
+Looking for what a class of the game does, or how to do something? See the [guide and recipes](../../docs/guide/README.md).
 
 Write H3VR2 mods in C#. H3Lib is the C# side of [h3lib](../../h3lib): the same il2cpp access,
 hooks, logging and config, plus typed wrappers for every class of the game's own code, generated
@@ -206,6 +208,106 @@ foreach (Sosig here in GameSosigs.All) ...           // a new one joins in the n
 `GameContent.All<SceneDef>()` lists any other kind of content the game defines, and
 `GameContent.Find<SceneDef>("extref://footlong.base/SceneDef_Hub")` gets one by id.
 
+## Guns
+
+```csharp
+GameGuns.WhenFired((gun, held) => ...);              // every shot of any gun; from OnLoad too
+FirearmBase? gun = GameGuns.Held(ControllerHand.Right);
+GameGuns.AddMagazine(gun);  GameGuns.FillUp(gun);    // doesn't cock it: gun.SetHammerCocked(true)
+GameGuns.SetInfiniteAmmo(gun, true);                 // refills after every shot
+GameGuns.SetFireRate(gun, 2);  GameGuns.SetRecoil(gun, 0.5f);  GameGuns.SetMode(gun, FireMode.FullAuto);
+GameGuns.Restore(gun);                               // as it was
+```
+
+`Rounds`, `Round`, `IsLoaded`, `Mode` and `Modes` tell what it is like now. `SetRecoil` sets the game's number, but
+whether it feels right hasn't been tried: the simulator's hands don't grip.
+
+## The player and the world
+
+```csharp
+GamePlayer.WhenHurt(...);  GamePlayer.WhenDies(...);
+GamePlayer.Invincible = true;  GamePlayer.SpeedScale = 2;  GamePlayer.Teleport(position);
+GameWorld.GravityScale = 0.3f;  GameWorld.SlowMotion(0.3f, 5);
+var hit = GameWorld.PointingAt(ControllerHand.Right);   // also LookingAt, Ray, Near
+```
+
+`GiveMoney`, `TakeMoney`, `GiveExperience`, `Hurt` and dying change the player's **save**. Those, `Explode` and `LoadScene` are
+not tested in the game.
+
+## The wrist menu
+
+```csharp
+WristMenu.Title = "My Mod";                                   // from OnLoad, once each
+WristMenu.Button("Give me an AK", () => GameItems.SpawnInFront(GameItems.Find("AK74")!));
+WristSwitch god = WristMenu.Switch("God mode", "god_mode", false);   // remembered in <mod id>.cfg
+WristMenu.Switch("Low gravity", false, on => GameWorld.GravityScale = on ? 0.3f : 1);
+```
+
+They are on a "Mods" page that all mods share. Items have `Label`, `Visible` and `Enabled`.
+
+## Your own models
+
+```csharp
+static readonly GameModel crate = GameModel.BuiltIn("crate");   // models/crate.obj, with its .mtl and pictures
+crate.Fit(0.3f);                                                // longest side in metres
+crate.PlaceInFront();   crate.Place(position, rotation, solid: true);
+crate.SpawnGrabbable(position);                                 // an item that looks like it
+GameModel ball = GameModel.Ball(0.1f, new Color(1, 0, 0));      // also Box, Cylinder, and AddPart to build one
+```
+
+No transparency or normal maps. A picture's alpha is its roughness in this game. A grabbable one is still the
+original item to the game, in weight, sound and probably saves; how it sits in a real hand isn't tested.
+
+## Saving
+
+```csharp
+class Progress { public int Kills { get; set; } }      // properties only: fields aren't saved
+[JsonSerializable(typeof(Progress))] partial class MyJson : JsonSerializerContext { }
+
+static readonly SaveData<Progress> save = SaveData.Open("mymod.json", MyJson.Default.Progress);   // autosave: true if you like
+save.Value.Kills++;  save.Save();
+```
+
+Your own file in `ModData`, not the player's save. A broken one is kept as `mymod.broken.json`.
+
+## Waiting
+
+```csharp
+static async GameTask Countdown()
+{
+    await GameTask.Seconds(2);                         // also NextFrame, Frames, Until, All
+    string text = await GameTask.InBackground(() => File.ReadAllText(path));   // nothing of the game in there
+    GameObject? gun = await GameTask.For<GameObject>(Items.SpawnItemAsync(ak));
+}
+GameTaskRun run = GameTask.Run(Countdown, untilSceneChanges: true);   // run.Stop()
+```
+
+Use `async GameTask`, not `async void`: an exception in the latter can kill the game.
+
+## Sounds
+
+```csharp
+GameSound beep = GameSound.Load(path);
+beep.Play(0.5f);   beep.PlayAt(position, near: 1, far: 50);
+PlayingSound hum = beep.PlayOn(gun, loop: true);  hum.Stop();
+GameSound.PlayGameSound(name, position);               // names: GameSound.GameSounds
+```
+
+Your own sounds ignore the game's volume settings and walls.
+
+## Hooks
+
+```csharp
+Hook.After(VendOS.Methods.Start, (VendOS os) => Log.Info($"{os.name} started"));
+Hook.Before(Thing.Methods.AddRecoil, (Thing t, HookArg<float> amount) => amount.Value *= 0.5f);
+Hook.Before(Thing.Methods.CanFire, (Thing t, HookCall<bool> call) => call.Skip(true));
+HookListener l = Hook.After(Thing.Methods.GetDamage, (Thing t, HookCall<float> call) => call.Result *= 2);   // l.Stop()
+```
+
+The object first (not for static methods), then as many parameters as you need, then a `HookCall` if you want it.
+Exceptions are logged. Take `GameList` and `GameArray` parameters as `nint`. Generic methods can't be hooked, and one
+the game calls directly isn't seen (see Gotchas). `Hook.Install` is the bare version.
+
 ## Components
 
 As in Unity: `thing.GetComponent<FirearmBase>()`, `GetComponentInChildren`, `GetComponentInParent`,
@@ -385,7 +487,7 @@ A struct property returns a copy, as in any C#: change the copy and assign it ba
   for heavy work (or creating game objects), hook something Unity calls, such as an `Update`, and do
   it there the first time (see `csharp/h3dump`).
 
-- **Hooks are `[UnmanagedCallersOnly]` static methods.** Their parameters are the compiled
+- **`Hook.Install` hooks are `[UnmanagedCallersOnly]` static methods.** Their parameters are the compiled
   method's: `self` (instance methods), the parameters (objects as `nint`, value types as
   themselves), then the `MethodInfo*` as a last `nint`. An exception escaping one kills the game:
   wrap the body in `try`/`catch` and make sure the original still runs exactly once.

@@ -96,7 +96,8 @@ public static unsafe class GameGuns
         bool held = false;
         try
         {
-            held = gun.IsHeld();
+            // The game's own IsHeld can say no while the gun is in a hand.
+            held = gun.IsHeld() || Held(ControllerHand.Right)?.Ptr == gun.Ptr || Held(ControllerHand.Left)?.Ptr == gun.Ptr;
             if (Known(gun) is { Infinite: true }) Refill(gun);
         }
         catch (Exception e)

@@ -20,6 +20,7 @@ sealed unsafe class HookedMethod
 
     // In il2cpp's MethodInfo in Unity 6.
     const int ClassOffset = 32, TokenOffset = 72, GenericFlagsOffset = 83, FullySharedGeneric = 8;
+    const uint Abstract = 0x400;
     const int Words = 16 + HookStubs.StackWords;   // x0 to x7, d0 to d7, the stack
 
     static readonly Dictionary<nint, HookedMethod> known = new();   // also the lock for adding and removing
@@ -55,7 +56,9 @@ sealed unsafe class HookedMethod
         Name = method.ToString();
         nint owner = method.DeclaringClass.Ptr;
         if (method.IsGeneric || Il2Cpp.Api.class_is_generic(owner)) throw Unsupported("it is generic");
-        if (method.CodePointer == 0) throw Unsupported("it has no code. If it is abstract or an interface's, hook the method of the class that implements it");
+        uint more;
+        // An interface's has a code pointer all the same, to a stub that many methods share.
+        if (method.CodePointer == 0 || (Il2Cpp.Api.method_get_flags(method.Ptr, &more) & Abstract) != 0) throw Unsupported("it has no code. If it is abstract or an interface's, hook the method of the class that implements it");
         if ((*(byte*)(method.Ptr + GenericFlagsOffset) & FullySharedGeneric) != 0) throw Unsupported("its code is shared between all types");
 
         const uint isStatic = 0x10;

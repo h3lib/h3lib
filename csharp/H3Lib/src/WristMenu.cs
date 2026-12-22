@@ -508,6 +508,7 @@ public static class WristMenu
             text.fontSizeMax = text.fontSize;
             text.fontSizeMin = text.fontSize * 0.4f;
             text.enableAutoSizing = true;
+            text.margin = new UnityEngine.Vector4 { x = 1.5f, z = 1.5f };   // the button's border
         }
         text.text = value;
     }

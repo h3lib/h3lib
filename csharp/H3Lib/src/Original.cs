@@ -11,10 +11,10 @@ static unsafe class Original
 {
     const int MethodInfoSize = 88, FlagsOffset = 76, Virtual = 0x40;   // il2cpp's MethodInfo in Unity 6
 
-    static readonly ConcurrentDictionary<nint, Il2CppMethod> made = new();   // by code
+    static readonly ConcurrentDictionary<(nint Method, nint Code), Il2CppMethod> made = new();
 
     // code: what Hook.Install gave as the original. The result's InvokeRaw runs that, not the hook.
-    public static Il2CppMethod Of(Il2CppMethod method, nint code) => made.GetOrAdd(code, _ =>
+    public static Il2CppMethod Of(Il2CppMethod method, nint code) => made.GetOrAdd((method.Ptr, code), _ =>
     {
         nint* copy = (nint*)NativeMemory.Alloc(MethodInfoSize);
         Buffer.MemoryCopy((void*)method.Ptr, copy, MethodInfoSize, MethodInfoSize);

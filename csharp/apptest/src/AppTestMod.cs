@@ -106,6 +106,7 @@ public sealed unsafe class AppTestMod : Mod
         GunTests.Listen();
         PlayerTests.Listen();
         Wrist.Listen();
+        Tasks.Listen();
         Log.Info("hooked");
     }
 
@@ -243,6 +244,7 @@ public sealed unsafe class AppTestMod : Mod
             case 2:
                 StartCamera(os);
                 StructHooks.Run(Check);
+                EasyHooks.Run(Check);
                 VirtualHooks.Run(os, d.App, Check);
                 Lists.Run(os, Check);
                 References.Run(os, Check);
@@ -252,10 +254,8 @@ public sealed unsafe class AppTestMod : Mod
                 Things.Run(Check);
                 Sosigs.Run(Check);
                 Fixes.Run(Check);
-                GunTests.Run(Check);
-                PlayerTests.Run(Check);
-                WorldTests.Run(Check);
-                Wrist.Run(Check);
+                Saving.Run(Check);
+                Tasks.Run(Check);
                 Check($"every frame: {frames} times, a failing one {failing}, one after it {framesAfter}", frames > 100 && failing == 1 && framesAfter == frames);
                 d.MainShown = 0;
                 break;
@@ -368,7 +368,7 @@ public sealed unsafe class AppTestMod : Mod
             case 26:
                 Shot("typed");
                 Check("typed text saved", Config.Load(ModData.Combine("testr.cfg")).Get("callsign") == "H3 <");
-                Log.Info($"app test done, {failed} failed");
+                RunSlow(os);
                 done = true;
                 break;
         }
@@ -430,6 +430,39 @@ public sealed unsafe class AppTestMod : Mod
         os._shootUIHandler.SendClick(Center(t));
     }
 
+    // Those that use the hands, move the player or take a while: one after another, once the vendo is done.
+    static void RunSlow(VendOS os)
+    {
+        StartPhotos(os);
+        (float Takes, Action Run)[] tests =
+        [
+            (8.5f, () => GunTests.Run(Check)),
+            (3.5f, () => { Models.Run(Check); Photo(1.2f, "house", () => Models.Shown, 0.8f, Models.Remove); }),
+            (4, () => SoundTests.Run(Check)),
+            (10, () => { Wrist.Run(Check); Photo(4, "wrist", () => Wrist.Shown, 0.45f, () => { }); }),
+            (6, () => PlayerTests.Run(Check)),
+            (6, () => WorldTests.Run(Check)),
+        ];
+        float at = 0;
+        foreach ((float takes, Action run) in tests)
+        {
+            GameLoop.After(at, () =>
+            {
+                try
+                {
+                    run();
+                }
+                catch (Exception e)
+                {
+                    Log.Error("a slow test", e);
+                    failed++;
+                }
+            });
+            at += takes;
+        }
+        GameLoop.After(at, () => Log.Info($"app test done, {failed} failed"));
+    }
+
     // --- pictures ------------------------------------------------------------------------------
 
     static UnityEngine.RenderTexture? target;
@@ -458,6 +491,38 @@ public sealed unsafe class AppTestMod : Mod
         cam.targetTexture = target;
         Log.Info($"screen {F(height)} m high, camera at {go.transform.position}");
     }
+
+    static UnityEngine.RenderTexture? photoTarget;
+    static UnityEngine.Transform? photoCamera;
+
+    // Another one, for things that aren't on the vendo.
+    static void StartPhotos(VendOS os)
+    {
+        (UnityEngine.RenderTexture? t, UnityEngine.Transform? c) = (target, camera);
+        StartCamera(os);
+        (photoTarget, photoCamera) = (target, camera);
+        (target, camera) = (t, c);
+    }
+
+    // From behind the thing, looking the way it faces: that is the side to read a menu from.
+    static void Photo(float when, string name, Func<UnityEngine.GameObject?> thing, float away, Action then) => GameLoop.After(when, () =>
+    {
+        if (thing() is not { } o)
+        {
+            Log.Info($"no picture of the {name}: it isn't there");
+            return;
+        }
+        photoCamera!.position = o.transform!.position - o.transform.forward * away;
+        photoCamera.rotation = o.transform.rotation;
+        GameLoop.After(0.2f, () =>
+        {
+            UnityEngine.RenderTexture? before = target;
+            target = photoTarget;
+            Shot(name);
+            target = before;
+            then();
+        });
+    });
 
     static void Shot(string name)
     {

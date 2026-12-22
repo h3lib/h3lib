@@ -60,7 +60,7 @@ static class SoundTests
         });
         GameLoop.After(1.2f, () =>
         {
-            check("its thing is gone: the loop stops, the other goes on", !hum.IsPlaying && once.IsPlaying);
+            check($"its thing is gone: the loop stops {!hum.IsPlaying}, the other goes on {once.IsPlaying}", !hum.IsPlaying && once.IsPlaying);
             middle.Stop();
             once.Stop();
         });

@@ -7,7 +7,9 @@
 #   -Seconds is still the upper limit. Example: -StopOn '[SandboxVendo] copy started'.
 #   -Install copies each mod's build\<so> and mod.json into the game's ModData before starting.
 #   -Remove takes installed mods out first (by id), e.g. the C++ sandboxvendo when testing the C# one.
-# Nothing is put back afterwards: back up ModData before, restore it after.
+# ModData is not put back afterwards: back it up before, restore it after (restore-mods.ps1).
+# The player's save is: the game saves while it runs, so it is copied to test-backup\saves\<time> first and
+# put back when the game has exited. The last 10 copies are kept.
 
 param(
     [Parameter(Mandatory = $true)][string]$Log,
@@ -45,6 +47,17 @@ $env:XR_ENABLE_API_LAYERS = 'XR_APILAYER_TOM_venture_xrsim_fix'
 
 # The runtime writes to stderr; with 'Stop', Windows PowerShell would treat that as fatal.
 $ErrorActionPreference = 'Continue'
+$save = Join-Path $app.FullName 'external-data\files\SaveData'
+$prefs = Join-Path $app.FullName 'shared_prefs'
+$copies = Join-Path $PSScriptRoot '..\test-backup\saves'
+$copy = Join-Path $copies (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss')
+function Get-Hashes($dir) { Get-ChildItem $dir -Recurse -File | Sort-Object FullName | ForEach-Object { $_.FullName.Substring((Resolve-Path $dir).Path.Length) + ' ' + (Get-FileHash $_.FullName).Hash } }
+New-Item -ItemType Directory $copy -Force | Out-Null
+Copy-Item $save "$copy\SaveData" -Recurse -Force
+Copy-Item $prefs "$copy\shared_prefs" -Recurse -Force
+if (Compare-Object @(Get-Hashes $save) @(Get-Hashes "$copy\SaveData")) { throw "couldn't copy the save; not running" }
+
+try {
 $exe = "$env:LOCALAPPDATA\Programs\Venture\venture-runtime.exe"
 if (-not $StopOn) {
     & $exe --game $game.FullName --package com.rustltd.h3vr2 --run-seconds $Seconds --log $Log *> "$Log.stdout.txt"
@@ -74,3 +87,15 @@ while (-not $p.HasExited) {
 }
 if (-not $seen) { Write-Host "'$StopOn' never appeared" }
 "exit $($p.ExitCode)"
+}
+finally {
+    for ($i = 0; $i -lt 20 -and (Get-Process venture-runtime -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+    if (Get-Process venture-runtime -ErrorAction SilentlyContinue) { Write-Host "SAVE NOT PUT BACK: the game is still running. The copy is $copy" }
+    else {
+        robocopy "$copy\SaveData" $save /MIR /NJH /NJS /NDL /NFL /NP | Out-Null
+        robocopy "$copy\shared_prefs" $prefs /MIR /NJH /NJS /NDL /NFL /NP | Out-Null
+        $same = -not (Compare-Object @(Get-Hashes $save) @(Get-Hashes "$copy\SaveData")) -and -not (Compare-Object @(Get-Hashes $prefs) @(Get-Hashes "$copy\shared_prefs"))
+        Write-Host "the player's save is as before: $same"
+        Get-ChildItem $copies -Directory | Sort-Object Name -Descending | Select-Object -Skip 10 | Remove-Item -Recurse -Force
+    }
+}

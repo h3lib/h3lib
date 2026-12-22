@@ -1,0 +1,4459 @@
+{
+ "Footlong.Player": {
+  "area": "Player",
+  "summary": "The player: health, body, hands, clothes and pockets. There is one per scene; get it with Player.I, or in GameLoop.WhenPlayerAppears. The start screen and the hub have different player objects, so listen to its events again each time a new one appears.",
+  "sure": "tested",
+  "use": "GameLoop.WhenPlayerAppears(player =>\n{\n    player.ListenOnTakeDamage(d => Log.Info($\"ouch, {d.amount}\"));\n    player.ListenOnDie(_ => GameMessage.Show(\"Oh no\", \"That was your last sausage.\"));\n});",
+  "members": {
+   "Update": {
+    "note": "Unity message, runs every frame while there is a player. H3Lib's GameLoop hooks this one; use GameLoop.EveryFrame instead of hooking it yourself.",
+    "sure": "tested"
+   },
+   "Start": {
+    "note": "Unity message: the new player object is starting. GameLoop.WhenPlayerAppears comes a little later and is easier.",
+    "sure": "guess"
+   },
+   "PlayerDamageScale": {
+    "note": "How much of the damage gets through, from the difficulty setting. Read only.",
+    "sure": "guess"
+   },
+   "IsResetting": {
+    "note": "True while the player is being put back to the start of the scene.",
+    "sure": "guess"
+   },
+   "AIEntity": {
+    "note": "What the Sosigs' senses know the player by.",
+    "sure": "guess"
+   },
+   "CarriedWeightGrams": {
+    "note": "Weight the player carries, in grams.",
+    "sure": "clear"
+   },
+   "CurrentWeightClass": {
+    "note": "The class that weight falls in, such as light or heavy, with its effects on throwing, recoil and so on. See CarryWeightsSO/WeightClass.",
+    "sure": "clear"
+   },
+   "Playspace": {
+    "note": "The object that everything of the player moves with: head and hands are measured from it.",
+    "sure": "clear"
+   },
+   "Head": {
+    "note": "The player's head, so where they look from and to. Used by GameItems.SpawnInFront.",
+    "sure": "tested"
+   },
+   "Mouth": {
+    "note": "A point at the mouth, probably for eating and drinking things.",
+    "sure": "guess"
+   },
+   "Torso": {
+    "note": "The body, which the game works out from the head: headsets don't track it.",
+    "sure": "clear"
+   },
+   "LeftHand": {
+    "note": "Where that hand is. For grabbing use LeftInteractionHand and RightInteractionHand.",
+    "sure": "clear"
+   },
+   "RightHand": {
+    "note": "Where that hand is. For grabbing use LeftInteractionHand and RightInteractionHand.",
+    "sure": "clear"
+   },
+   "CharacterController": {
+    "note": "The part that moves the player: speed, jumping, crouching, falling. See RaycastCharacterController.",
+    "sure": "clear"
+   },
+   "LocomotionController": {
+    "note": "The part that reads the sticks and settings: walking speed, turning, teleporting. See LocomotionController.",
+    "sure": "clear"
+   },
+   "UiInteractorsManager": {
+    "note": "Switches the pointers for menus on and off.",
+    "sure": "clear"
+   },
+   "RightInteractionHand": {
+    "note": "The right hand, the part that grabs: listen to ListenOnGrabbed and ListenOnDropped on it. Null-check it.",
+    "sure": "tested"
+   },
+   "LeftInteractionHand": {
+    "note": "The same for the left hand.",
+    "sure": "clear"
+   },
+   "MaxHealth": {
+    "note": "The most health the player can have. MaxHealth can only be read; _maxHealth is the number behind it.",
+    "sure": "clear"
+   },
+   "_maxHealth": {
+    "note": "The most health the player can have. MaxHealth can only be read; _maxHealth is the number behind it.",
+    "sure": "clear"
+   },
+   "CurrentHealth": {
+    "note": "Health now. Change it with SetHealth, Heal or Damage.",
+    "sure": "clear"
+   },
+   "IsDead": {
+    "note": "Whether the player is dead.",
+    "sure": "clear"
+   },
+   "IsAlive": {
+    "note": "Whether the player is dead.",
+    "sure": "clear"
+   },
+   "MaxMustard": {
+    "note": "Mustard is the blood of this game. The player has it because players and Sosigs share the same health interface; we don't know if it does anything for the player.",
+    "sure": "guess"
+   },
+   "CurrentMustard": {
+    "note": "Mustard is the blood of this game. The player has it because players and Sosigs share the same health interface; we don't know if it does anything for the player.",
+    "sure": "guess"
+   },
+   "StatusEffects": {
+    "note": "Power-ups and other effects on the player. The wrapper only gives a pointer; use _statusEffectCollection.",
+    "sure": "clear"
+   },
+   "_statusEffectCollection": {
+    "note": "Power-ups and other effects on the player, with everything to add and remove them. See StatusEffectCollection.",
+    "sure": "clear"
+   },
+   "KeepPlayerStateBetweenScenes": {
+    "note": "Whether what you carry comes along to the next scene.",
+    "sure": "guess"
+   },
+   "_keepPlayerStateBetweenScenes": {
+    "note": "Whether what you carry comes along to the next scene.",
+    "sure": "guess"
+   },
+   "_hitboxTorso": {
+    "note": "The parts of the body that can be hit. See PlayerHitbox.",
+    "sure": "clear"
+   },
+   "_hitboxHead": {
+    "note": "The parts of the body that can be hit. See PlayerHitbox.",
+    "sure": "clear"
+   },
+   "_hitboxHandLeft": {
+    "note": "The parts of the body that can be hit. See PlayerHitbox.",
+    "sure": "clear"
+   },
+   "_hitboxHandRight": {
+    "note": "The parts of the body that can be hit. See PlayerHitbox.",
+    "sure": "clear"
+   },
+   "_sfxHurt": {
+    "note": "The sounds for being hurt, hit on armour, hit through armour, and dying.",
+    "sure": "clear"
+   },
+   "_sfxHurt_ArmorBlocked": {
+    "note": "The sounds for being hurt, hit on armour, hit through armour, and dying.",
+    "sure": "clear"
+   },
+   "_sfxHurt_ArmorPenetrated": {
+    "note": "The sounds for being hurt, hit on armour, hit through armour, and dying.",
+    "sure": "clear"
+   },
+   "_sfxDeath": {
+    "note": "The sounds for being hurt, hit on armour, hit through armour, and dying.",
+    "sure": "clear"
+   },
+   "_deathHandling": {
+    "note": "What happens after dying in this scene: reload it, go back to the start point, or something of the scene's own.",
+    "sure": "clear"
+   },
+   "enableFallDamage": {
+    "note": "Whether falling hurts in this scene. Set it to false to switch that off.",
+    "sure": "clear"
+   },
+   "fallDamageHeightToDamageCurve": {
+    "note": "How much a fall from each height hurts.",
+    "sure": "clear"
+   },
+   "lenientFallDamage": {
+    "note": "A milder kind of fall damage, that takes at most a part of your health.",
+    "sure": "guess"
+   },
+   "lenientFallDamageMaxDamagePercentage": {
+    "note": "A milder kind of fall damage, that takes at most a part of your health.",
+    "sure": "guess"
+   },
+   "lenientFallDamageMaxHeight": {
+    "note": "A milder kind of fall damage, that takes at most a part of your health.",
+    "sure": "guess"
+   },
+   "lenientFallDamageCooldown": {
+    "note": "A milder kind of fall damage, that takes at most a part of your health.",
+    "sure": "guess"
+   },
+   "wearableSlots": {
+    "note": "Where clothes and gear go: head, face, chest, belt, backpack, ears, gloves, outfit. See Player/WearableSlots.",
+    "sure": "clear"
+   },
+   "pockets": {
+    "note": "Pockets the player always has. In this version only the rifle sling. See Player/InherentPockets.",
+    "sure": "clear"
+   },
+   "_defaultWearables": {
+    "note": "What a player wears who has nothing else.",
+    "sure": "guess"
+   },
+   "_basicWearables": {
+    "note": "What a player wears who has nothing else.",
+    "sure": "guess"
+   },
+   "_wearableMenu": {
+    "note": "The menu with your clothes and pockets on it.",
+    "sure": "clear"
+   },
+   "_vignette": {
+    "note": "The dark edge while moving, against motion sickness. See TunnelingVignette.",
+    "sure": "clear"
+   },
+   "_vignetteStrength": {
+    "note": "The dark edge while moving, against motion sickness. See TunnelingVignette.",
+    "sure": "clear"
+   },
+   "currentArea": {
+    "note": "The area of the map the player is in.",
+    "sure": "guess"
+   },
+   "PauseMenu": {
+    "note": "The pause menu of this player. See PauseMenu.",
+    "sure": "clear"
+   },
+   "invincible": {
+    "note": "While true, the player takes no damage. Set it again after a scene change: it is a new player object. Not tried in game yet.",
+    "sure": "guess"
+   },
+   "invincibleTimer": {
+    "note": "The same for a number of seconds.",
+    "sure": "guess"
+   },
+   "deathDamageSummary": {
+    "note": "What killed the player.",
+    "sure": "clear"
+   },
+   "OnProjectileHit": {
+    "note": "A bullet hit the player. Use ListenOnProjectileHit.",
+    "sure": "clear"
+   },
+   "OnMeleeHit": {
+    "note": "Something hit or stabbed the player. Use ListenOnMeleeHit.",
+    "sure": "clear"
+   },
+   "OnTakeDamage": {
+    "note": "The player was hurt; you get how much, where and by what. Use ListenOnTakeDamage. We tested listening, not yet a real hit.",
+    "sure": "clear"
+   },
+   "OnDie": {
+    "note": "The player died. Use ListenOnDie.",
+    "sure": "clear"
+   },
+   "OnDiePostFadeOut": {
+    "note": "A little later, once the view has gone dark.",
+    "sure": "clear"
+   },
+   "OnPlayerReset": {
+    "note": "The player was put back to the start point, such as after dying.",
+    "sure": "clear"
+   },
+   "OnTeleport": {
+    "note": "The player was moved at once, from the first place to the second. Use ListenOnTeleport.",
+    "sure": "clear"
+   },
+   "OnCarryWeightChanged": {
+    "note": "The weight the player carries changed.",
+    "sure": "clear"
+   },
+   "OnWearablesChange": {
+    "note": "The player put something on or took it off.",
+    "sure": "clear"
+   },
+   "GetHandTransform": {
+    "note": "Where the left or right hand is.",
+    "sure": "clear"
+   },
+   "GetInteractionHand": {
+    "note": "The hand that grabs, left or right.",
+    "sure": "tested"
+   },
+   "UpdateSettings": {
+    "note": "Reads the game's settings again, after they changed.",
+    "sure": "guess"
+   },
+   "Update_LookedAtObject": {
+    "note": "Finds out what the player looks at. Lessons and quests probably use it.",
+    "sure": "guess"
+   },
+   "SetResetPoint": {
+    "note": "Where the player goes back to after dying or falling out of the world.",
+    "sure": "clear"
+   },
+   "Unstuck": {
+    "note": "Frees a player who is stuck in a wall. The pause menu has a button for it.",
+    "sure": "clear"
+   },
+   "Heal": {
+    "note": "Gives health. Probably counted in the saved statistics.",
+    "sure": "clear"
+   },
+   "Damage": {
+    "note": "Hurts the player, through armour and difficulty. The longer form lets you leave out the sound, the red flash, the difficulty and the armour (\"resistance\"). Can kill. Probably counted in the saved statistics.",
+    "sure": "guess"
+   },
+   "SetHealth": {
+    "note": "Sets health to a number, without a sound.",
+    "sure": "clear"
+   },
+   "ProjectileHit": {
+    "note": "The game calls these when a part of the body is hit. To know about hits, listen to the events.",
+    "sure": "clear"
+   },
+   "MeleeHit": {
+    "note": "The game calls these when a part of the body is hit. To know about hits, listen to the events.",
+    "sure": "clear"
+   },
+   "Kill": {
+    "note": "Kills the player at once. Probably counts as a death in the saved statistics.",
+    "sure": "clear"
+   },
+   "Bleed": {
+    "note": "Takes mustard, the blood of this game, from the player.",
+    "sure": "guess"
+   },
+   "ResetPlayer": {
+    "note": "Puts the player back at the start point, with or without fading out and full health.",
+    "sure": "clear"
+   },
+   "Teleport": {
+    "note": "Moves the player, hands and all. Give the place for the feet and the way to face. A way to face must be a direction, not a point.",
+    "sure": "tested"
+   },
+   "UpdateWearableArmor": {
+    "note": "Works out again which armour the player's clothes give.",
+    "sure": "clear"
+   },
+   "UpdateCarriedWeight": {
+    "note": "Works out the carried weight again.",
+    "sure": "clear"
+   },
+   "UpdateWeightClass": {
+    "note": "Works out the carried weight again.",
+    "sure": "clear"
+   },
+   "SphereCastFromHead": {
+    "note": "Whether something is in the way between the head and a point.",
+    "sure": "guess"
+   },
+   "GetUnoccludedPosition": {
+    "note": "A point near the one you give that the player's head has a free line to. Keeps held things from going through walls.",
+    "sure": "guess"
+   },
+   "Died": {
+    "note": "Inside of dying. Listen to OnDie instead.",
+    "sure": "guess"
+   },
+   "ShowDeathScreen": {
+    "note": "Shows the screen you get when you die, or when you fell and were put back.",
+    "sure": "guess"
+   },
+   "ShowLenientRespawnScreen": {
+    "note": "Shows the screen you get when you die, or when you fell and were put back.",
+    "sure": "guess"
+   },
+   "GetSlotForWearable": {
+    "note": "The slot this piece of clothing goes in.",
+    "sure": "clear"
+   },
+   "Wear": {
+    "note": "Puts on a piece of clothing. Say whether it may replace what is there, and whether that is destroyed. What the player wears is saved with their game.",
+    "sure": "clear"
+   },
+   "ApplyFallDamage": {
+    "note": "Hurts the player as if they fell, by speed or by height.",
+    "sure": "clear"
+   },
+   "SaveState": {
+    "note": "Everything the player carries, wears and holds as one object, and putting it back. RestoreState replaces what they have now.",
+    "sure": "clear"
+   },
+   "RestoreState": {
+    "note": "Everything the player carries, wears and holds as one object, and putting it back. RestoreState replaces what they have now.",
+    "sure": "clear"
+   },
+   "ClearCurrentStatusEffects": {
+    "note": "Ends all power-ups and other effects.",
+    "sure": "clear"
+   },
+   "SaveCosmetics": {
+    "note": "Warning: writes what the player wears to their save.",
+    "sure": "clear"
+   },
+   "LoadCosmetics": {
+    "note": "Puts on what was saved.",
+    "sure": "clear"
+   },
+   "GetAllStorables": {
+    "note": "Everything the player carries. The wrapper only gives a pointer.",
+    "sure": "clear"
+   },
+   "GetAllStoredItems": {
+    "note": "Everything the player carries. The wrapper only gives a pointer.",
+    "sure": "clear"
+   },
+   "GiveKit": {
+    "note": "Gives a ready-made set of gear.",
+    "sure": "guess"
+   },
+   "GetEnglishUsername": {
+    "note": "Despite the name it returns yes or no, not a name. We don't know what it is for. Leave it alone.",
+    "sure": "guess"
+   },
+   "DetectionLoop": {
+    "note": "By the names, a check for debugging tools attached to the game. Not something for mods: leave it alone. Our mods run fine without touching it.",
+    "sure": "guess"
+   },
+   "ScanMemoryMapsForInstrumentation": {
+    "note": "By the names, a check for debugging tools attached to the game. Not something for mods: leave it alone. Our mods run fine without touching it.",
+    "sure": "guess"
+   },
+   "_detected": {
+    "note": "By the names, a check for debugging tools attached to the game. Not something for mods: leave it alone. Our mods run fine without touching it.",
+    "sure": "guess"
+   },
+   "_detectionThread": {
+    "note": "By the names, a check for debugging tools attached to the game. Not something for mods: leave it alone. Our mods run fine without touching it.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Player/WearableSlots": {
+  "area": "Player",
+  "summary": "The player's slots for clothes and gear, one field each. From Player.I.wearableSlots.",
+  "sure": "clear",
+  "use": "WearableSlot? head = Player.I?.wearableSlots?.head;\nif (head?.Worn != null) Log.Info($\"wearing {GameItems.Of(head.Worn.gameObject!)?.name}\");",
+  "members": {
+   "GetSlot": {
+    "note": "The slot of that kind; for gloves, say which hand.",
+    "sure": "clear"
+   },
+   "AllSlots": {
+    "note": "All slots, only the ones for looks, or only the ones for gear. The wrapper only gives a pointer; use the fields.",
+    "sure": "clear"
+   },
+   "CosmeticSlots": {
+    "note": "All slots, only the ones for looks, or only the ones for gear. The wrapper only gives a pointer; use the fields.",
+    "sure": "clear"
+   },
+   "NonCosmeticSlots": {
+    "note": "All slots, only the ones for looks, or only the ones for gear. The wrapper only gives a pointer; use the fields.",
+    "sure": "clear"
+   },
+   "head": {
+    "note": "That slot.",
+    "sure": "clear"
+   },
+   "face": {
+    "note": "That slot.",
+    "sure": "clear"
+   },
+   "chest": {
+    "note": "That slot.",
+    "sure": "clear"
+   },
+   "belt": {
+    "note": "That slot.",
+    "sure": "clear"
+   },
+   "backpack": {
+    "note": "That slot.",
+    "sure": "clear"
+   },
+   "ears": {
+    "note": "That slot.",
+    "sure": "clear"
+   },
+   "gloveLeft": {
+    "note": "That slot.",
+    "sure": "clear"
+   },
+   "gloveRight": {
+    "note": "That slot.",
+    "sure": "clear"
+   },
+   "outfit": {
+    "note": "That slot.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Player/InherentPockets": {
+  "area": "Player",
+  "summary": "Pockets the player has without wearing anything.",
+  "sure": "clear",
+  "members": {
+   "rifleSling": {
+    "note": "The slot on your shoulder for a long gun.",
+    "sure": "clear"
+   },
+   "GetPocket": {
+    "note": "Finds a pocket by its tag.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Player/DeathHandling": {
+  "area": "Player",
+  "summary": "What a scene does when the player dies.",
+  "sure": "clear",
+  "members": {
+   "ReloadScene": {
+    "note": "Loads the scene again.",
+    "sure": "clear"
+   },
+   "ResetPosition": {
+    "note": "Puts the player back at the start point.",
+    "sure": "clear"
+   },
+   "Custom": {
+    "note": "The scene has its own way.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Player/Handedness": {
+  "area": "Hands",
+  "summary": "Left, right, both or no hands. Used for vibration and for who may hold what.",
+  "sure": "clear"
+ },
+ "Footlong.Player/PlayerCosmeticsSaveData": {
+  "area": "Player",
+  "summary": "Warning, saved: which clothes the player wears.",
+  "sure": "clear"
+ },
+ "Footlong.PlayerHitbox": {
+  "area": "Player",
+  "summary": "A part of the player's body that can be hit: head, torso, or a hand. The player object has the four of them.",
+  "sure": "clear",
+  "use": "if (Player.I?._hitboxHead is { } head) head.DamageMultiplier = 0.5f;",
+  "members": {
+   "DamageMultiplier": {
+    "note": "Damage to this part is multiplied by this. Set it to 0.5 for half. Whether other code changes it back is not tried.",
+    "sure": "clear"
+   },
+   "Hand": {
+    "note": "The hand this belongs to, for the hands.",
+    "sure": "clear"
+   },
+   "OnHit": {
+    "note": "A bullet hit this part. Listen to Player.OnProjectileHit instead.",
+    "sure": "clear"
+   },
+   "MeleeHit": {
+    "note": "Something struck this part.",
+    "sure": "clear"
+   },
+   "GetSubHitbox": {
+    "note": "Which side was hit, such as the front or the back of the torso. That decides which armour counts.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.PlayerHitbox/SubHitbox": {
+  "area": "Player",
+  "summary": "One side of a body part, such as the back of the head, and how the game tells it by where the hit was.",
+  "sure": "clear"
+ },
+ "Footlong.Damage.DamageSummary": {
+  "area": "Player",
+  "summary": "One hit or other harm: how much, where, from what. You get it from Player's and Sosigs' damage events, and make one to hurt somebody.",
+  "sure": "clear",
+  "members": {
+   "amount": {
+    "note": "How much health it takes, before armour and difficulty.",
+    "sure": "clear"
+   },
+   "source": {
+    "note": "Who or what did it. See Content.DamageSource.",
+    "sure": "clear"
+   },
+   "collider": {
+    "note": "The body part or object that was hit.",
+    "sure": "clear"
+   },
+   "position": {
+    "note": "Where it hit, which way the surface faces there, and which way the hit went.",
+    "sure": "clear"
+   },
+   "normal": {
+    "note": "Where it hit, which way the surface faces there, and which way the hit went.",
+    "sure": "clear"
+   },
+   "direction": {
+    "note": "Where it hit, which way the surface faces there, and which way the hit went.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.PlayerArmorDef": {
+  "area": "Player",
+  "summary": "A kind of armour for the player. Changes to it count for everything that uses it, until the game restarts.",
+  "sure": "clear",
+  "members": {
+   "DamagePenetrationThreshold": {
+    "note": "Damage below this is stopped.",
+    "sure": "guess"
+   },
+   "DamageReductionAfterPenetration": {
+    "note": "How much weaker a hit gets that comes through.",
+    "sure": "guess"
+   },
+   "MinimumDamagePassthrough": {
+    "note": "The least that always gets through.",
+    "sure": "guess"
+   },
+   "WornPriority": {
+    "note": "Which armour counts when two cover the same place.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.CarryWeightsSO": {
+  "area": "Player",
+  "summary": "The table of weight classes, from Player.I.CarryWeightsSO.",
+  "sure": "clear"
+ },
+ "Footlong.CarryWeightsSO/WeightClass": {
+  "area": "Player",
+  "summary": "From this weight on, these effects count: how strong you throw and hit, how well you hold recoil, how loud you are.",
+  "sure": "clear",
+  "members": {
+   "WeightThreshold": {
+    "note": "From how much weight this class counts, probably in grams.",
+    "sure": "guess"
+   },
+   "PowerupDrainScale": {
+    "note": "How fast power-ups run out.",
+    "sure": "guess"
+   },
+   "ThrowStrengthScale": {
+    "note": "Times this for throwing, melee damage, and the noise you make.",
+    "sure": "clear"
+   },
+   "MeleeDamageScale": {
+    "note": "Times this for throwing, melee damage, and the noise you make.",
+    "sure": "clear"
+   },
+   "NoiseScale": {
+    "note": "Times this for throwing, melee damage, and the noise you make.",
+    "sure": "clear"
+   },
+   "RecoilRecoveryScale": {
+    "note": "How fast a gun comes back after recoil, and how much it wanders.",
+    "sure": "guess"
+   },
+   "RecoilDriftScale": {
+    "note": "How fast a gun comes back after recoil, and how much it wanders.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.PlayerMirror": {
+  "area": "Player",
+  "summary": "A mirror that shows the player as a Sosig, when you are near it.",
+  "sure": "clear"
+ },
+ "Footlong.PlayerMirrorBody": {
+  "area": "Player",
+  "summary": "The Sosig body in the mirror, dressed like the player.",
+  "sure": "clear"
+ },
+ "Footlong.PlayerHealthDisplay": {
+  "area": "Player",
+  "summary": "Text and bar that show the player's health.",
+  "sure": "clear"
+ },
+ "Footlong.PlayerCarryWeightDisplay": {
+  "area": "Player",
+  "summary": "Text that shows how much the player carries.",
+  "sure": "clear"
+ },
+ "Footlong.PlayerXPDisplay": {
+  "area": "Player",
+  "summary": "Text and bar with the player's experience and level.",
+  "sure": "clear"
+ },
+ "Footlong.PlayerWearableOccludable": {
+  "area": "Player",
+  "summary": "Hides a part of clothing while something else is worn over it.",
+  "sure": "guess"
+ },
+ "Footlong.PlayerRadiationReceiver": {
+  "area": "Player",
+  "summary": "Hurts the player near radiation and shows it on their view.",
+  "sure": "clear",
+  "members": {
+   "damagePerSecond": {
+    "note": "How much radiation hurts.",
+    "sure": "clear"
+   },
+   "minHealth": {
+    "note": "Radiation doesn't take you below this.",
+    "sure": "guess"
+   }
+  }
+ },
+ "PlayerHitVFXController": {
+  "area": "Player",
+  "summary": "The flash on your view when you are hit.",
+  "sure": "clear",
+  "members": {
+   "HandlePlayerHit": {
+    "note": "Shows the flash.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.HealthPickup": {
+  "area": "Player",
+  "summary": "A thing that heals the player who touches it.",
+  "sure": "clear",
+  "members": {
+   "health": {
+    "note": "How much it heals.",
+    "sure": "clear"
+   },
+   "lifetime": {
+    "note": "After how many seconds it disappears.",
+    "sure": "guess"
+   },
+   "Pickup": {
+    "note": "Gives the health to the player.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DeathPlane": {
+  "area": "Player",
+  "summary": "A height below which you have fallen out of the world. One per scene, DeathPlane.I.",
+  "sure": "clear",
+  "members": {
+   "passAction": {
+    "note": "What happens then: die, be put back, or only an event.",
+    "sure": "clear"
+   },
+   "PlayerPassDeathPlane": {
+    "note": "What runs when the player falls below it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DeathTrigger": {
+  "area": "Player",
+  "summary": "An area that kills whoever enters it. Can also remove Sosigs and items.",
+  "sure": "clear"
+ },
+ "Footlong.GiveDefaultCosmetics": {
+  "area": "Player",
+  "summary": "Gives the player the clothes everyone starts with.",
+  "sure": "guess"
+ },
+ "Footlong.InvulnerabilityToggle": {
+  "area": "Player",
+  "summary": "An item with a switch that makes whoever carries it invulnerable.",
+  "sure": "clear",
+  "members": {
+   "IsOnForPlayer": {
+    "note": "Whether it protects the player now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.NoclipGun": {
+  "area": "Player",
+  "summary": "A tool that lets you fly through walls. A good example of how the game does that.",
+  "sure": "clear",
+  "members": {
+   "ToggleNoclip": {
+    "note": "Turns flying on or off.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.IEntityHealth": {
+  "area": "Status effects",
+  "summary": "What the player and Sosigs have in common: health, mustard and status effects.",
+  "sure": "clear"
+ },
+ "Footlong.StatusEffectCollection": {
+  "area": "Status effects",
+  "summary": "The power-ups and other effects on somebody. For the player: Player.I._statusEffectCollection.",
+  "sure": "clear",
+  "use": "// Ten seconds of slow motion\nvar effects = Player.I?._statusEffectCollection;\neffects?.AddEffect(CommonStatusEffects.Slowmo, SlowmoStatusEffect.GameClass.TypeObject, 10, 1);",
+  "members": {
+   "AddEffect": {
+    "note": "Starts an effect: which one, the class that does the work, for how many seconds, how strong. See CommonStatusEffects and StatusEffect. Not tried in game yet.",
+    "sure": "guess"
+   },
+   "RemoveEffect": {
+    "note": "Ends one effect.",
+    "sure": "clear"
+   },
+   "HasEffect": {
+    "note": "Whether this effect is on, and which object it is.",
+    "sure": "clear"
+   },
+   "TryGetStatusEffect": {
+    "note": "Whether this effect is on, and which object it is.",
+    "sure": "clear"
+   },
+   "Clear": {
+    "note": "Ends all of them.",
+    "sure": "clear"
+   },
+   "DurationDrainScale": {
+    "note": "How fast the time runs out. The player's weight class changes it.",
+    "sure": "guess"
+   },
+   "Added": {
+    "note": "An effect started or ended. Use ListenAdded and ListenRemoved.",
+    "sure": "clear"
+   },
+   "Removed": {
+    "note": "An effect started or ended. Use ListenAdded and ListenRemoved.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StatusEffect": {
+  "area": "Status effects",
+  "summary": "One effect that is on somebody now. For effects without a class of their own, such as infinite ammo, we think this class itself is used and other code only checks if the effect is there.",
+  "sure": "clear",
+  "members": {
+   "Def": {
+    "note": "Which effect it is.",
+    "sure": "clear"
+   },
+   "Magnitude": {
+    "note": "How strong.",
+    "sure": "clear"
+   },
+   "InitialDuration": {
+    "note": "Seconds it lasts, and seconds left. Raise RemainingDuration to make it last longer.",
+    "sure": "clear"
+   },
+   "RemainingDuration": {
+    "note": "Seconds it lasts, and seconds left. Raise RemainingDuration to make it last longer.",
+    "sure": "clear"
+   },
+   "Added": {
+    "note": "Run when it starts, ends, every frame, and now and then. Each kind of effect has its own version, and a hook on this one doesn't catch those.",
+    "sure": "clear"
+   },
+   "Removed": {
+    "note": "Run when it starts, ends, every frame, and now and then. Each kind of effect has its own version, and a hook on this one doesn't catch those.",
+    "sure": "clear"
+   },
+   "Update": {
+    "note": "Run when it starts, ends, every frame, and now and then. Each kind of effect has its own version, and a hook on this one doesn't catch those.",
+    "sure": "clear"
+   },
+   "Tick": {
+    "note": "Run when it starts, ends, every frame, and now and then. Each kind of effect has its own version, and a hook on this one doesn't catch those.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HealingStatusEffect": {
+  "area": "Status effects",
+  "summary": "Heals bit by bit.",
+  "sure": "clear"
+ },
+ "Footlong.HurtingStatusEffect": {
+  "area": "Status effects",
+  "summary": "Hurts bit by bit.",
+  "sure": "clear"
+ },
+ "Footlong.BleedStatusEffect": {
+  "area": "Status effects",
+  "summary": "Bleeds bit by bit.",
+  "sure": "clear"
+ },
+ "Footlong.LowGravityStatusEffect": {
+  "area": "Status effects",
+  "summary": "Weaker gravity for the player.",
+  "sure": "clear"
+ },
+ "Footlong.SlowmoStatusEffect": {
+  "area": "Status effects",
+  "summary": "Slow motion.",
+  "sure": "clear"
+ },
+ "Footlong.NetworkStatusEffect": {
+  "area": "Status effects",
+  "summary": "We don't know: it has no code of its own that we can see.",
+  "sure": "guess"
+ },
+ "Footlong.IStatusEffectCollection": {
+  "area": "Status effects",
+  "summary": "The interface of StatusEffectCollection. Use that one.",
+  "sure": "clear"
+ },
+ "Footlong.Content.StatusEffectDef": {
+  "area": "Status effects",
+  "summary": "A kind of effect: its name, picture and whether it is a bad one. List them with GameContent.All<StatusEffectDef>().",
+  "sure": "clear",
+  "members": {
+   "DisplayName": {
+    "note": "Its name for the player.",
+    "sure": "clear"
+   },
+   "IsNegative": {
+    "note": "Whether it is a bad one.",
+    "sure": "clear"
+   },
+   "UsesUnscaledTime": {
+    "note": "Whether its time runs normally in slow motion.",
+    "sure": "clear"
+   },
+   "HandsVfx": {
+    "note": "What shows on your hands meanwhile.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.CommonStatusEffects": {
+  "area": "Status effects",
+  "summary": "The well-known effects by name, ready to use with StatusEffectCollection.AddEffect.",
+  "sure": "clear",
+  "members": {
+   "DamageResistance": {
+    "note": "Less damage.",
+    "sure": "clear"
+   },
+   "Ghost": {
+    "note": "Probably makes you invisible to Sosigs, as in H3VR.",
+    "sure": "guess"
+   },
+   "Healing": {
+    "note": "Heals.",
+    "sure": "clear"
+   },
+   "InfiniteAmmo": {
+    "note": "Guns don't run out.",
+    "sure": "clear"
+   },
+   "LowGravity": {
+    "note": "Weaker gravity.",
+    "sure": "clear"
+   },
+   "MuscleMeat": {
+    "note": "Stronger arms: throwing and hitting harder, as in H3VR.",
+    "sure": "guess"
+   },
+   "QuadDamage": {
+    "note": "Four times the damage.",
+    "sure": "clear"
+   },
+   "Slowmo": {
+    "note": "Slow motion.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PowerupCapsule": {
+  "area": "Status effects",
+  "summary": "A power-up you hold in your hand and crush, or perhaps eat.",
+  "sure": "clear",
+  "members": {
+   "statusEffect": {
+    "note": "Which effect it gives, how strong and for how long. Change these on a spawned one to make your own.",
+    "sure": "clear"
+   },
+   "statusEffectBehavior": {
+    "note": "Which effect it gives, how strong and for how long. Change these on a spawned one to make your own.",
+    "sure": "clear"
+   },
+   "statusEffectMagnitude": {
+    "note": "Which effect it gives, how strong and for how long. Change these on a spawned one to make your own.",
+    "sure": "clear"
+   },
+   "statusEffectDuration": {
+    "note": "Which effect it gives, how strong and for how long. Change these on a spawned one to make your own.",
+    "sure": "clear"
+   },
+   "Crush": {
+    "note": "Uses it up, for that hand.",
+    "sure": "clear"
+   },
+   "requiredInputs": {
+    "note": "Always 3: probably trigger, grip and thumb must be pressed together.",
+    "sure": "guess"
+   },
+   "isCleansePowerup": {
+    "note": "Takes effects away instead.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.TempScripts.StatusEffectGiver": {
+  "area": "Status effects",
+  "summary": "A test tool of the makers that gives an effect. Its Apply shows how little is needed.",
+  "sure": "clear",
+  "members": {
+   "StatusEffect": {
+    "note": "Which effect, how strong, how long.",
+    "sure": "clear"
+   },
+   "Magnitude": {
+    "note": "Which effect, how strong, how long.",
+    "sure": "clear"
+   },
+   "Duration": {
+    "note": "Which effect, how strong, how long.",
+    "sure": "clear"
+   },
+   "Apply": {
+    "note": "Gives the effect, probably to the player.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.RaycastCharacterController": {
+  "area": "Moving",
+  "summary": "Moves the player's body: walking, jumping, crouching, falling, teleporting. From Player.I.CharacterController. Its own object stands at the player's feet.",
+  "sure": "clear",
+  "use": "// Jump, if standing\nvar body = Player.I?.CharacterController;\nif (body is { IsGrounded: true }) body.Jump(5);",
+  "members": {
+   "Velocity": {
+    "note": "How fast and which way the player moves. Setting it should push them. Not tried.",
+    "sure": "guess"
+   },
+   "Acceleration": {
+    "note": "How the speed changes, and how fast the head moves.",
+    "sure": "clear"
+   },
+   "HeadVelocity": {
+    "note": "How the speed changes, and how fast the head moves.",
+    "sure": "clear"
+   },
+   "LocalHeadPos": {
+    "note": "The head's place, measured from the player's feet or play area.",
+    "sure": "clear"
+   },
+   "IsGrounded": {
+    "note": "What the player is doing.",
+    "sure": "clear"
+   },
+   "IsFalling": {
+    "note": "What the player is doing.",
+    "sure": "clear"
+   },
+   "IsJumping": {
+    "note": "What the player is doing.",
+    "sure": "clear"
+   },
+   "IsStill": {
+    "note": "What the player is doing.",
+    "sure": "clear"
+   },
+   "IsTeleporting": {
+    "note": "What the player is doing.",
+    "sure": "clear"
+   },
+   "GroundNormal": {
+    "note": "How the ground slopes and how high it is.",
+    "sure": "clear"
+   },
+   "GroundHeight": {
+    "note": "How the ground slopes and how high it is.",
+    "sure": "clear"
+   },
+   "RecentlyGrounded": {
+    "note": "Whether the player stood on the ground in the last so many seconds.",
+    "sure": "clear"
+   },
+   "VerticalGravity": {
+    "note": "The gravity on the player, up and down.",
+    "sure": "clear"
+   },
+   "noclip": {
+    "note": "True lets the player go through walls. The game's NoclipGun uses it.",
+    "sure": "guess"
+   },
+   "crouched": {
+    "note": "Crouching with a button: whether, how low, how fast.",
+    "sure": "clear"
+   },
+   "crouchHeight": {
+    "note": "Crouching with a button: whether, how low, how fast.",
+    "sure": "clear"
+   },
+   "crouchAnimDuration": {
+    "note": "Crouching with a button: whether, how low, how fast.",
+    "sure": "clear"
+   },
+   "seatedMode": {
+    "note": "For playing in a chair. From the settings.",
+    "sure": "clear"
+   },
+   "seatedHeight": {
+    "note": "For playing in a chair. From the settings.",
+    "sure": "clear"
+   },
+   "seatedCalibratedHeight": {
+    "note": "For playing in a chair. From the settings.",
+    "sure": "clear"
+   },
+   "groundedAcceleration": {
+    "note": "How fast you get up to speed on the ground and in the air. A high airAcceleration lets you steer in the air.",
+    "sure": "clear"
+   },
+   "airAcceleration": {
+    "note": "How fast you get up to speed on the ground and in the air. A high airAcceleration lets you steer in the air.",
+    "sure": "clear"
+   },
+   "slopeSliding": {
+    "note": "Whether you slide down steep slopes.",
+    "sure": "clear"
+   },
+   "teleportMode": {
+    "note": "Teleporting with a fade or a quick dash, and how long that takes.",
+    "sure": "clear"
+   },
+   "dashTeleportDuration": {
+    "note": "Teleporting with a fade or a quick dash, and how long that takes.",
+    "sure": "clear"
+   },
+   "teleportFadeDuration": {
+    "note": "Teleporting with a fade or a quick dash, and how long that takes.",
+    "sure": "clear"
+   },
+   "isClimbing": {
+    "note": "On while the player holds a ladder or other handle.",
+    "sure": "clear"
+   },
+   "DisableCollisions": {
+    "note": "Switches those off for a number of seconds. These are BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "DisableGrounding": {
+    "note": "Switches those off for a number of seconds. These are BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "DisableAllPhysics": {
+    "note": "Switches those off for a number of seconds. These are BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "DisableGravity": {
+    "note": "Switches those off for a number of seconds. These are BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "onInstantMove": {
+    "note": "The player was moved at once, is about to teleport, or did.",
+    "sure": "clear"
+   },
+   "beforeTeleport": {
+    "note": "The player was moved at once, is about to teleport, or did.",
+    "sure": "clear"
+   },
+   "onTeleport": {
+    "note": "The player was moved at once, is about to teleport, or did.",
+    "sure": "clear"
+   },
+   "OnBeforeUpdate": {
+    "note": "Before and after the body is moved.",
+    "sure": "clear"
+   },
+   "OnPostUpdate": {
+    "note": "Before and after the body is moved.",
+    "sure": "clear"
+   },
+   "OnHitGround": {
+    "note": "The player landed; you get the speed. Use ListenOnHitGround.",
+    "sure": "clear"
+   },
+   "OnTeleportFall": {
+    "note": "The player fell after teleporting over an edge.",
+    "sure": "guess"
+   },
+   "MovePosition": {
+    "note": "Moves the body. To put the player somewhere, use Player.Teleport.",
+    "sure": "clear"
+   },
+   "SetPosition": {
+    "note": "Moves the body. To put the player somewhere, use Player.Teleport.",
+    "sure": "clear"
+   },
+   "SetRotation": {
+    "note": "Turns the player. Turn takes degrees.",
+    "sure": "clear"
+   },
+   "RotateToFaceDirection": {
+    "note": "Turns the player. Turn takes degrees.",
+    "sure": "clear"
+   },
+   "Turn": {
+    "note": "Turns the player. Turn takes degrees.",
+    "sure": "clear"
+   },
+   "SetMoveVector": {
+    "note": "The speed the player wants to walk at. LocomotionController sets it, so yours is probably overwritten.",
+    "sure": "guess"
+   },
+   "Jump": {
+    "note": "Jumps, with this speed upwards in meters per second.",
+    "sure": "clear"
+   },
+   "StandingHeight": {
+    "note": "How tall the player stands.",
+    "sure": "clear"
+   },
+   "CanUncrouch": {
+    "note": "Whether there is room to stand up.",
+    "sure": "clear"
+   },
+   "Teleport": {
+    "note": "Teleports as the player's own teleporter does, with its fade or dash. For a mod, Player.Teleport is simpler.",
+    "sure": "clear"
+   },
+   "Motor": {
+    "note": "The bought code underneath that slides the body along walls. See KinematicCharacterMotor.",
+    "sure": "clear"
+   },
+   "UpdateVelocity": {
+    "note": "Works out the speed for the next step. Called through an interface, so a hook may not catch it.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.RaycastCharacterController/TeleportMode": {
+  "area": "Moving",
+  "summary": "Fade or dash.",
+  "sure": "clear"
+ },
+ "Footlong.LocomotionController": {
+  "area": "Moving",
+  "summary": "Turns sticks and settings into walking, turning, jumping and teleporting. From Player.I.LocomotionController.",
+  "sure": "clear",
+  "use": "if (Player.I?.LocomotionController is { } walk) walk.walkSpeed *= 1.5f;   // until the settings are read again",
+  "members": {
+   "UpdateSettings": {
+    "note": "Fills all this in from the game's settings. Your changes are gone after that, and in a new scene.",
+    "sure": "clear"
+   },
+   "walkSpeed": {
+    "note": "Speeds in meters per second.",
+    "sure": "clear"
+   },
+   "sprintSpeed": {
+    "note": "Speeds in meters per second.",
+    "sure": "clear"
+   },
+   "Sprinting": {
+    "note": "Whether the player runs.",
+    "sure": "clear"
+   },
+   "jumpSpeed": {
+    "note": "How hard you jump, and whether you can.",
+    "sure": "clear"
+   },
+   "enableJumping": {
+    "note": "How hard you jump, and whether you can.",
+    "sure": "clear"
+   },
+   "turnMode": {
+    "note": "Turning: how, by how many degrees, how fast.",
+    "sure": "clear"
+   },
+   "snapTurnIncrement": {
+    "note": "Turning: how, by how many degrees, how fast.",
+    "sure": "clear"
+   },
+   "smoothTurnSpeed": {
+    "note": "Turning: how, by how many degrees, how fast.",
+    "sure": "clear"
+   },
+   "smoothMoveEnabled": {
+    "note": "Walking with the stick or by swinging your arms.",
+    "sure": "clear"
+   },
+   "smoothMoveMode": {
+    "note": "Walking with the stick or by swinging your arms.",
+    "sure": "clear"
+   },
+   "moveHand": {
+    "note": "Which stick does what. For left-handed players these are swapped, so don't assume the left stick walks.",
+    "sure": "clear"
+   },
+   "turnJumpCrouchHand": {
+    "note": "Which stick does what. For left-handed players these are swapped, so don't assume the left stick walks.",
+    "sure": "clear"
+   },
+   "stickOrientation": {
+    "note": "Forward is where the hand or where the head points.",
+    "sure": "clear"
+   },
+   "ArmswingerBaseSpeedValues": {
+    "note": "The speeds for walking by arm swinging, shared by all.",
+    "sure": "clear"
+   },
+   "enableCrouching": {
+    "note": "Crouching with a button.",
+    "sure": "clear"
+   },
+   "crouchToggle": {
+    "note": "Crouching with a button.",
+    "sure": "clear"
+   },
+   "teleportEnabled": {
+    "note": "Teleporting: whether, with which button, and the arc. See TeleportArc.",
+    "sure": "clear"
+   },
+   "teleportButton": {
+    "note": "Teleporting: whether, with which button, and the arc. See TeleportArc.",
+    "sure": "clear"
+   },
+   "teleporter": {
+    "note": "Teleporting: whether, with which button, and the arc. See TeleportArc.",
+    "sure": "clear"
+   },
+   "disableAllMovement": {
+    "note": "Switches those off for a number of seconds. BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "disableTeleporting": {
+    "note": "Switches those off for a number of seconds. BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "disableJumping": {
+    "note": "Switches those off for a number of seconds. BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "disableCrouching": {
+    "note": "Switches those off for a number of seconds. BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "Update": {
+    "note": "Unity messages that do the moving. Hook these to change the numbers above only while they are used.",
+    "sure": "clear"
+   },
+   "FixedUpdate": {
+    "note": "Unity messages that do the moving. Hook these to change the numbers above only while they are used.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LocomotionController/TurnMode": {
+  "area": "Moving",
+  "summary": "No turning with the stick, in steps, or smoothly.",
+  "sure": "clear"
+ },
+ "Footlong.LocomotionController/SmoothMoveMode": {
+  "area": "Moving",
+  "summary": "Walk with the stick or by swinging your arms.",
+  "sure": "clear"
+ },
+ "Footlong.LocomotionController/StickOrientation": {
+  "area": "Moving",
+  "summary": "Forward is where the hand or the head points.",
+  "sure": "clear"
+ },
+ "Footlong.LocomotionController/ArmswingerBaseSpeed": {
+  "area": "Moving",
+  "summary": "The steps of the arm swinging speed setting.",
+  "sure": "clear"
+ },
+ "Footlong.LocomotionController/JoystickDPad": {
+  "area": "Moving",
+  "summary": "Reads a stick as four buttons.",
+  "sure": "clear"
+ },
+ "Footlong.TeleportArc": {
+  "area": "Moving",
+  "summary": "The arc you teleport with, and the check whether you may stand there.",
+  "sure": "clear",
+  "members": {
+   "maxArcLength": {
+    "note": "How far it goes. Longer means farther teleports.",
+    "sure": "clear"
+   },
+   "arcVelocity": {
+    "note": "How far it goes. Longer means farther teleports.",
+    "sure": "clear"
+   },
+   "maxSlopeAngle": {
+    "note": "The steepest ground you may land on.",
+    "sure": "clear"
+   },
+   "lockTime": {
+    "note": "The target sticks for a moment so that it doesn't shake.",
+    "sure": "guess"
+   },
+   "lockDistance": {
+    "note": "The target sticks for a moment so that it doesn't shake.",
+    "sure": "guess"
+   },
+   "hitPointer": {
+    "note": "Where it points, and whether you may go there.",
+    "sure": "clear"
+   },
+   "hitValid": {
+    "note": "Where it points, and whether you may go there.",
+    "sure": "clear"
+   },
+   "CheckClearance": {
+    "note": "Whether there is room to stand at a point.",
+    "sure": "clear"
+   },
+   "TeleportAntiCheat": {
+    "note": "Whether the way there is free, so that you can't teleport through walls or bars.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.MovingPlatform": {
+  "area": "Moving",
+  "summary": "Ground that moves with the player on it, such as a lift.",
+  "sure": "clear",
+  "members": {
+   "allowTeleport": {
+    "note": "Whether you may teleport onto it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.KeepPlayerCentered": {
+  "area": "Moving",
+  "summary": "Puts the player back in the middle when they walk away in their room, for menus.",
+  "sure": "clear"
+ },
+ "Footlong.Climbable": {
+  "area": "Moving",
+  "summary": "Makes a grabbable thing something to climb on: holding it moves you. Ladders have it.",
+  "sure": "clear",
+  "members": {
+   "IsBeingHeld": {
+    "note": "Whether the player hangs on it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ladder": {
+  "area": "Moving",
+  "summary": "A ladder: at the top it helps you onto the floor.",
+  "sure": "clear",
+  "members": {
+   "dismountPoints": {
+    "note": "Where it puts you.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.EventOnPlayerEnter": {
+  "area": "Moving",
+  "summary": "Runs something when the player walks into an area.",
+  "sure": "clear",
+  "members": {
+   "onPlayerEnter": {
+    "note": "Add your own with onPlayerEnter.AddListener(GameDelegate.UnityAction(it, () => ...)).",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TeleportHomeIfLeaveVolume": {
+  "area": "Moving",
+  "summary": "Puts a thing back in its place when it leaves an area.",
+  "sure": "clear",
+  "members": {
+   "TeleportHome": {
+    "note": "Puts it back now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TeleportPlayerTest": {
+  "area": "Moving",
+  "summary": "A test tool: teleports the player to this object.",
+  "sure": "clear"
+ },
+ "KinematicCharacterController.KinematicCharacterMotor": {
+  "area": "Moving",
+  "summary": "A bought Unity package, \"Kinematic Character Controller\", that slides the player's body along floors and walls. Rarely needed; RaycastCharacterController sits on top.",
+  "sure": "clear",
+  "members": {
+   "MaxStepHeight": {
+    "note": "The highest step and steepest slope you can walk up.",
+    "sure": "clear"
+   },
+   "MaxStableSlopeAngle": {
+    "note": "The highest step and steepest slope you can walk up.",
+    "sure": "clear"
+   },
+   "ForceUnground": {
+    "note": "Lets go of the ground for a moment, needed before pushing the player up.",
+    "sure": "clear"
+   },
+   "SetPosition": {
+    "note": "Puts the body somewhere at once. Use Player.Teleport.",
+    "sure": "clear"
+   }
+  }
+ },
+ "KinematicCharacterController.KinematicCharacterSystem": {
+  "area": "Moving",
+  "summary": "Moves all such bodies each physics step. Plumbing.",
+  "sure": "clear"
+ },
+ "KinematicCharacterController.ICharacterController": {
+  "area": "Moving",
+  "summary": "What the package asks the game, such as the speed and what to bump into. RaycastCharacterController answers.",
+  "sure": "clear"
+ },
+ "Footlong.VelocityEstimator": {
+  "area": "Hands",
+  "summary": "Measures how fast something moves, averaged over some frames. Each hand has one: hand.velocityEstimator.",
+  "sure": "clear",
+  "use": "Vector3 speed = Player.I?.RightInteractionHand?.velocityEstimator?.GetVelocityEstimate() ?? default;",
+  "members": {
+   "GetVelocityEstimate": {
+    "note": "Speed, in meters per second.",
+    "sure": "clear"
+   },
+   "GetAngularVelocityEstimate": {
+    "note": "Turning speed, and change of speed.",
+    "sure": "clear"
+   },
+   "GetAccelerationEstimate": {
+    "note": "Turning speed, and change of speed.",
+    "sure": "clear"
+   },
+   "GetMaxVelocityInDirection": {
+    "note": "The highest recent speed in one direction. Good for punches and slaps.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.InteractionHand": {
+  "area": "Hands",
+  "summary": "A hand that grabs things. Get it from Player.I.LeftInteractionHand or RightInteractionHand, or Player.I.GetInteractionHand. There are two per player object.",
+  "sure": "tested",
+  "use": "GameLoop.WhenPlayerAppears(player => player.RightInteractionHand!.ListenOnGrabbed((hand, thing, source) =>\n    Log.Info($\"right hand took {GameItems.Of(thing!.gameObject!)?.name ?? thing.name}\")));",
+  "members": {
+   "OnGrabbed": {
+    "note": "The hand took something: the hand, the thing, and whether the player or the game did it. Use ListenOnGrabbed.",
+    "sure": "tested"
+   },
+   "OnDropped": {
+    "note": "The same for letting go. Use ListenOnDropped.",
+    "sure": "tested"
+   },
+   "OnPreGrab": {
+    "note": "Just before that.",
+    "sure": "clear"
+   },
+   "OnPreDrop": {
+    "note": "Just before that.",
+    "sure": "clear"
+   },
+   "HoldingInteractable": {
+    "note": "What the hand holds, or null. GameItems.Held gives you the item. Only read it: use ForceGrab and ForceDrop to change it.",
+    "sure": "tested"
+   },
+   "HoldingStorable": {
+    "note": "The same, if it can go in a pocket.",
+    "sure": "clear"
+   },
+   "IsHoldingSomething": {
+    "note": "Whether the hand is full.",
+    "sure": "clear"
+   },
+   "HoveringInteractable": {
+    "note": "What the hand would take if you grabbed now.",
+    "sure": "clear"
+   },
+   "HoveringGrabPoint": {
+    "note": "What the hand would take if you grabbed now.",
+    "sure": "clear"
+   },
+   "hoveringStorage": {
+    "note": "The pocket or bag the held thing would go in, or one that it doesn't fit.",
+    "sure": "guess"
+   },
+   "hoveringInvalidStorage": {
+    "note": "The pocket or bag the held thing would go in, or one that it doesn't fit.",
+    "sure": "guess"
+   },
+   "handedness": {
+    "note": "Which hand this is.",
+    "sure": "clear"
+   },
+   "otherHand": {
+    "note": "The other one.",
+    "sure": "clear"
+   },
+   "HeldMassGrams": {
+    "note": "Weight of what it holds.",
+    "sure": "clear"
+   },
+   "TriggerInputRaw": {
+    "note": "How far trigger and grip are pressed. Controls.Trigger and Controls.Grip do the same.",
+    "sure": "guess"
+   },
+   "GripInput": {
+    "note": "How far trigger and grip are pressed. Controls.Trigger and Controls.Grip do the same.",
+    "sure": "guess"
+   },
+   "TimeSinceHolding": {
+    "note": "Seconds since it last held something.",
+    "sure": "clear"
+   },
+   "grabInfo": {
+    "note": "How the thing is held: when, with which button, where, at which grab point.",
+    "sure": "clear"
+   },
+   "velocityEstimator": {
+    "note": "How fast the hand moves. See VelocityEstimator.",
+    "sure": "clear"
+   },
+   "animator": {
+    "note": "The fingers, and the hand's solid part that pushes things. See HandAnimator and HandCollider.",
+    "sure": "clear"
+   },
+   "collider": {
+    "note": "The fingers, and the hand's solid part that pushes things. See HandAnimator and HandCollider.",
+    "sure": "clear"
+   },
+   "distanceGrabDistance": {
+    "note": "How far away you can pull things to you, and how exactly you must point. Raise the first for longer arms.",
+    "sure": "clear"
+   },
+   "distanceGrabRadius": {
+    "note": "How far away you can pull things to you, and how exactly you must point. Raise the first for longer arms.",
+    "sure": "clear"
+   },
+   "distanceGrabFinishRadius": {
+    "note": "How far away you can pull things to you, and how exactly you must point. Raise the first for longer arms.",
+    "sure": "clear"
+   },
+   "distanceGrabHovering": {
+    "note": "The far thing you would pull now.",
+    "sure": "clear"
+   },
+   "hoverRadius": {
+    "note": "How close a hand must be to take something.",
+    "sure": "clear"
+   },
+   "doNotDrop": {
+    "note": "Keeps the hand from dropping or grabbing for a number of seconds. BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "doNotGrab": {
+    "note": "Keeps the hand from dropping or grabbing for a number of seconds. BoolTimer structs: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   },
+   "suppressHaptics": {
+    "note": "No vibration from this hand for a while.",
+    "sure": "guess"
+   },
+   "BlockStorageWhileDropping": {
+    "note": "When true, letting go doesn't put the thing in a pocket.",
+    "sure": "guess"
+   },
+   "ForceGrab": {
+    "note": "Puts something in the hand, wherever it is. Give null for the grab point to let the game choose.",
+    "sure": "tested"
+   },
+   "ForceDrop": {
+    "note": "Lets go.",
+    "sure": "tested"
+   },
+   "Grab": {
+    "note": "The full form of grabbing, with who did it. ForceGrab is easier.",
+    "sure": "clear"
+   },
+   "Drop": {
+    "note": "Lets go, saying who did it. ForceDrop is easier.",
+    "sure": "clear"
+   },
+   "DistanceGrab": {
+    "note": "Pulls a far thing into the hand.",
+    "sure": "guess"
+   },
+   "TryStoreObject": {
+    "note": "Puts something in the pocket the hand is over. False if there is none.",
+    "sure": "guess"
+   },
+   "StartHover": {
+    "note": "The hand comes near a thing or leaves it. Listen on the thing instead.",
+    "sure": "clear"
+   },
+   "StopHover": {
+    "note": "The hand comes near a thing or leaves it. Listen on the thing instead.",
+    "sure": "clear"
+   },
+   "PlayHapticTaps": {
+    "note": "Vibrates this hand: some taps, or a buzz. Controls.Buzz does the same for either hand.",
+    "sure": "clear"
+   },
+   "PlayHapticBuzz": {
+    "note": "Vibrates this hand: some taps, or a buzz. Controls.Buzz does the same for either hand.",
+    "sure": "clear"
+   },
+   "TargetItemPosition": {
+    "note": "Where the held thing should be. The game's physics pulls it there.",
+    "sure": "clear"
+   },
+   "TargetItemRotation": {
+    "note": "Where the held thing should be. The game's physics pulls it there.",
+    "sure": "clear"
+   },
+   "GetBestInteractableAndGrabPoint": {
+    "note": "How the game chooses what to grab, and where.",
+    "sure": "clear"
+   },
+   "GetBestGrabPoint": {
+    "note": "How the game chooses what to grab, and where.",
+    "sure": "clear"
+   },
+   "ControllerRefTransform": {
+    "note": "The middle, tip or heel of the controller.",
+    "sure": "clear"
+   },
+   "HandednessIncludes": {
+    "note": "Whether \"left\", \"right\" or \"both\" includes this hand.",
+    "sure": "clear"
+   },
+   "Update": {
+    "note": "Unity messages. FixedUpdate runs with the physics.",
+    "sure": "clear"
+   },
+   "FixedUpdate": {
+    "note": "Unity messages. FixedUpdate runs with the physics.",
+    "sure": "clear"
+   },
+   "UpdateHovering": {
+    "note": "Looks for something to grab near the hand.",
+    "sure": "clear"
+   },
+   "CheckIfShouldDrop": {
+    "note": "Lets go when the button is released, for things you must keep holding.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.InteractionHand/GrabInput": {
+  "area": "Hands",
+  "summary": "Which button grabbed: grip, trigger, or no button in particular.",
+  "sure": "clear"
+ },
+ "Footlong.InteractionHand/InteractSource": {
+  "area": "Hands",
+  "summary": "Who did it: Player, or Game for grabs by code. ForceGrab counts as one of these; we didn't check which.",
+  "sure": "clear"
+ },
+ "Footlong.InteractionHand/ReferenceTransform": {
+  "area": "Hands",
+  "summary": "A place on the controller: middle, tip or heel.",
+  "sure": "clear"
+ },
+ "Footlong.InteractionHand/GrabInfo": {
+  "area": "Hands",
+  "summary": "How a thing was taken: when, with which button, and where hand and thing were.",
+  "sure": "clear"
+ },
+ "Footlong.InteractionHand/HoldingMemory": {
+  "area": "Hands",
+  "summary": "What the hand held, to put it back after the pause menu.",
+  "sure": "guess"
+ },
+ "Footlong.Interactable": {
+  "area": "Hands",
+  "summary": "Anything a hand can hold or touch: guns, levers, knobs, buttons, handles. It is a component; get it with GetComponent<Interactable>().",
+  "sure": "clear",
+  "use": "// Tell when anyone takes this gun (gun is a FirearmBase)\ngun.interactable!.ListenOnFirstGrab(hand => Log.Info($\"taken with the {hand!.handedness} hand\"));",
+  "members": {
+   "grabAllowed": {
+    "note": "Whether it can be grabbed. Set false to make something that stays put.",
+    "sure": "clear"
+   },
+   "twoHandGrabAllowed": {
+    "note": "Whether both hands may hold it.",
+    "sure": "clear"
+   },
+   "grabDistanceMul": {
+    "note": "Makes it easier or harder to choose over things next to it.",
+    "sure": "guess"
+   },
+   "grabRadius": {
+    "note": "How close a hand must be.",
+    "sure": "clear"
+   },
+   "IsBeingHeld": {
+    "note": "Whether it is held.",
+    "sure": "clear"
+   },
+   "IsBeingHeldByBothHands": {
+    "note": "Whether it is held.",
+    "sure": "clear"
+   },
+   "IsBeingHeldCompound": {
+    "note": "The same, counting everything attached to it, such as a gun's foregrip.",
+    "sure": "clear"
+   },
+   "IsBeingHeldByBothHandsCompound": {
+    "note": "The same, counting everything attached to it, such as a gun's foregrip.",
+    "sure": "clear"
+   },
+   "IsBeingHeldOrJointedBodyIsHeld": {
+    "note": "The same, counting things that hang on it.",
+    "sure": "guess"
+   },
+   "IsBeingHeldByHand": {
+    "note": "Whether that hand holds it.",
+    "sure": "clear"
+   },
+   "MainHoldingHand": {
+    "note": "The first and second hand on it, or null.",
+    "sure": "clear"
+   },
+   "SecondaryHoldingHand": {
+    "note": "The first and second hand on it, or null.",
+    "sure": "clear"
+   },
+   "GetHoldingHand": {
+    "note": "Which hand holds it, counting attached or hanging parts if you like.",
+    "sure": "clear"
+   },
+   "GetHoldingHandedness": {
+    "note": "Which hand holds it, counting attached or hanging parts if you like.",
+    "sure": "clear"
+   },
+   "holdingHands": {
+    "note": "All hands on it.",
+    "sure": "clear"
+   },
+   "IsHandHovering": {
+    "note": "Whether a hand is near enough to take it.",
+    "sure": "clear"
+   },
+   "GrabPoints": {
+    "note": "The places to hold it. See GrabPoint.",
+    "sure": "clear"
+   },
+   "grabPoints": {
+    "note": "The places to hold it. See GrabPoint.",
+    "sure": "clear"
+   },
+   "Rigidbody": {
+    "note": "What moves in the world: its own body, or that of what it is attached to. Use this one to push it.",
+    "sure": "clear"
+   },
+   "localRigidbody": {
+    "note": "Its own body; null while it is attached to something.",
+    "sure": "clear"
+   },
+   "throwable": {
+    "note": "The part that makes it something to carry, or null for a lever.",
+    "sure": "clear"
+   },
+   "Root": {
+    "note": "The top of what it is attached to.",
+    "sure": "clear"
+   },
+   "OnGrab": {
+    "note": "A hand took it or let go. Use ListenOnGrab and ListenOnDrop.",
+    "sure": "clear"
+   },
+   "OnDrop": {
+    "note": "A hand took it or let go. Use ListenOnGrab and ListenOnDrop.",
+    "sure": "clear"
+   },
+   "OnFirstGrab": {
+    "note": "It went from not held to held, or the last hand let go.",
+    "sure": "clear"
+   },
+   "OnLastDrop": {
+    "note": "It went from not held to held, or the last hand let go.",
+    "sure": "clear"
+   },
+   "OnHoverStart": {
+    "note": "A hand came near or went away.",
+    "sure": "clear"
+   },
+   "OnHoverEnd": {
+    "note": "A hand came near or went away.",
+    "sure": "clear"
+   },
+   "OnDistantGrab": {
+    "note": "It was pulled to a hand from afar.",
+    "sure": "clear"
+   },
+   "OnParentGrab": {
+    "note": "The same for what it is attached to: useful on a scope, to know that its gun was taken.",
+    "sure": "guess"
+   },
+   "OnParentDrop": {
+    "note": "The same for what it is attached to: useful on a scope, to know that its gun was taken.",
+    "sure": "guess"
+   },
+   "OnParentFirstGrab": {
+    "note": "The same for what it is attached to: useful on a scope, to know that its gun was taken.",
+    "sure": "guess"
+   },
+   "OnParentLastDrop": {
+    "note": "The same for what it is attached to: useful on a scope, to know that its gun was taken.",
+    "sure": "guess"
+   },
+   "OnParentHoverStart": {
+    "note": "The same for what it is attached to: useful on a scope, to know that its gun was taken.",
+    "sure": "guess"
+   },
+   "OnParentHoverEnd": {
+    "note": "The same for what it is attached to: useful on a scope, to know that its gun was taken.",
+    "sure": "guess"
+   },
+   "ForceDrop": {
+    "note": "Makes every hand let go of it.",
+    "sure": "clear"
+   },
+   "AddGrabPoint": {
+    "note": "Changes where it can be held.",
+    "sure": "clear"
+   },
+   "RemoveGrabPoint": {
+    "note": "Changes where it can be held.",
+    "sure": "clear"
+   },
+   "GetGrabPointsFromChildren": {
+    "note": "Changes where it can be held.",
+    "sure": "clear"
+   },
+   "Grabbed": {
+    "note": "The hand calls these. To know about it, use the events.",
+    "sure": "clear"
+   },
+   "Dropped": {
+    "note": "The hand calls these. To know about it, use the events.",
+    "sure": "clear"
+   },
+   "HoverStarted": {
+    "note": "The hand calls these. To know about it, use the events.",
+    "sure": "clear"
+   },
+   "HoverEnded": {
+    "note": "The hand calls these. To know about it, use the events.",
+    "sure": "clear"
+   },
+   "DistantGrabbed": {
+    "note": "The hand calls these. To know about it, use the events.",
+    "sure": "clear"
+   },
+   "disableHandlingAudio": {
+    "note": "No handling sounds for a while.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.GrabPoint": {
+  "area": "Hands",
+  "summary": "A place where a hand holds something: the shape, how the fingers go, which hands may. A gun has one per grip.",
+  "sure": "clear",
+  "members": {
+   "allowHandedness": {
+    "note": "Which hands may use it.",
+    "sure": "clear"
+   },
+   "twoHandGrabAllowed": {
+    "note": "Whether both hands may hold it there.",
+    "sure": "clear"
+   },
+   "shape": {
+    "note": "The form you can hold along: a point, a bar, an edge, a ball or the edges of a box.",
+    "sure": "clear"
+   },
+   "shapeLength": {
+    "note": "The form you can hold along: a point, a bar, an edge, a ball or the edges of a box.",
+    "sure": "clear"
+   },
+   "shapeBoxSize": {
+    "note": "The form you can hold along: a point, a bar, an edge, a ball or the edges of a box.",
+    "sure": "clear"
+   },
+   "shapeAllowSliding": {
+    "note": "Whether the hand can slide along it.",
+    "sure": "guess"
+   },
+   "mainPose": {
+    "note": "How the fingers go, and what they change to, such as a finger on the trigger.",
+    "sure": "clear"
+   },
+   "alternatePoses": {
+    "note": "How the fingers go, and what they change to, such as a finger on the trigger.",
+    "sure": "clear"
+   },
+   "parentInteractables": {
+    "note": "The things this place belongs to.",
+    "sure": "clear"
+   },
+   "holdPoseInfluence": {
+    "note": "How much the place of the hand decides where the thing is held.",
+    "sure": "guess"
+   },
+   "controllerOffsetLeft": {
+    "note": "How the thing sits in that hand. Change these to hold a gun differently.",
+    "sure": "clear"
+   },
+   "controllerOffsetRight": {
+    "note": "How the thing sits in that hand. Change these to hold a gun differently.",
+    "sure": "clear"
+   },
+   "CannotHoldObjectOnItsOwn": {
+    "note": "Only works while another hand holds the thing as well.",
+    "sure": "clear"
+   },
+   "isolateInteraction": {
+    "note": "Holding here moves only this part and not the whole thing.",
+    "sure": "guess"
+   },
+   "IsBeingHeld": {
+    "note": "Who holds it here.",
+    "sure": "clear"
+   },
+   "MainHoldingHand": {
+    "note": "Who holds it here.",
+    "sure": "clear"
+   },
+   "SecondaryHoldingHand": {
+    "note": "Who holds it here.",
+    "sure": "clear"
+   },
+   "IsHandHovering": {
+    "note": "Who holds it here.",
+    "sure": "clear"
+   },
+   "OnGrabbed": {
+    "note": "A hand took it here, let go, came near or left. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnDropped": {
+    "note": "A hand took it here, let go, came near or left. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnHoverStart": {
+    "note": "A hand took it here, let go, came near or left. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnHoverEnd": {
+    "note": "A hand took it here, let go, came near or left. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "SetPoseBlending": {
+    "note": "Moves the fingers between poses, by the pose's name, 0 to 1.",
+    "sure": "clear"
+   },
+   "TryGetPoseBlending": {
+    "note": "Moves the fingers between poses, by the pose's name, 0 to 1.",
+    "sure": "clear"
+   },
+   "GetNearestPointOnShape": {
+    "note": "The nearest place to hold it, and how far that is.",
+    "sure": "clear"
+   },
+   "GetNearestDistance": {
+    "note": "The nearest place to hold it, and how far that is.",
+    "sure": "clear"
+   },
+   "AddGrabEnabledModifier": {
+    "note": "A function that says whether it may be grabbed now. Needs a delegate of the game's.",
+    "sure": "guess"
+   },
+   "RemoveGrabEnabledModifier": {
+    "note": "A function that says whether it may be grabbed now. Needs a delegate of the game's.",
+    "sure": "guess"
+   },
+   "AddTargetPoseMod": {
+    "note": "Adds a function that moves the held thing, such as recoil. Needs a delegate of the game's.",
+    "sure": "guess"
+   },
+   "RemoveTargetPoseMod": {
+    "note": "Adds a function that moves the held thing, such as recoil. Needs a delegate of the game's.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.GrabPoint/Shapes": {
+  "area": "Hands",
+  "summary": "The form of a grab point.",
+  "sure": "clear"
+ },
+ "Footlong.GrabPoint/GrabVolumeFilter": {
+  "area": "Hands",
+  "summary": "How strictly the hand must be inside the grab area.",
+  "sure": "guess"
+ },
+ "Footlong.GrabPoint/PoseMatchingMode": {
+  "area": "Hands",
+  "summary": "Whether a hold is lined up by the wrist or by the controller.",
+  "sure": "guess"
+ },
+ "Footlong.GrabPoint/AlternatePose": {
+  "area": "Hands",
+  "summary": "A second way for the fingers, and when it is used.",
+  "sure": "clear"
+ },
+ "Footlong.GrabPoint/BlendBehaviour": {
+  "area": "Hands",
+  "summary": "Decides how far the fingers go to another pose: by code, a button, or the hand.",
+  "sure": "clear"
+ },
+ "Footlong.Throwable": {
+  "area": "Hands",
+  "summary": "A thing you can carry and throw, moved by physics while you hold it. Nearly every item has one, next to its Interactable.",
+  "sure": "clear",
+  "use": "// Throw twice as hard with whatever is in the right hand\nif (Player.I?.RightInteractionHand?.HoldingInteractable?.throwable is { } thing) thing.throwVelocityMultiplier = 2;",
+  "members": {
+   "throwVelocityMultiplier": {
+    "note": "How hard it flies when thrown. 1 is normal.",
+    "sure": "clear"
+   },
+   "responsiveness": {
+    "note": "How quickly it follows your hand: lower feels heavier.",
+    "sure": "guess"
+   },
+   "distantGrabbable": {
+    "note": "Whether you can pull it to you from afar.",
+    "sure": "clear"
+   },
+   "autoDropDistance": {
+    "note": "It falls out of your hand when it is stuck this far away from it.",
+    "sure": "clear"
+   },
+   "doNotThrowWhenDropped": {
+    "note": "It just falls when you let go.",
+    "sure": "clear"
+   },
+   "canBeMelee": {
+    "note": "Whether you can hit with it.",
+    "sure": "clear"
+   },
+   "massWhenHeld": {
+    "note": "Its weight in your hand, which can differ from its real one.",
+    "sure": "guess"
+   },
+   "clampHoldingForces": {
+    "note": "A limit to how hard your hand can pull it.",
+    "sure": "guess"
+   },
+   "maxHoldingForce": {
+    "note": "A limit to how hard your hand can pull it.",
+    "sure": "guess"
+   },
+   "maxHoldingTorque": {
+    "note": "A limit to how hard your hand can pull it.",
+    "sure": "guess"
+   },
+   "multiGrabProfile": {
+    "note": "How several of these fit in one hand. Null if they can't.",
+    "sure": "clear"
+   },
+   "IsMultiGrab": {
+    "note": "Whether this is a handful of things, or one out of a handful.",
+    "sure": "clear"
+   },
+   "parentMultiGrab": {
+    "note": "Whether this is a handful of things, or one out of a handful.",
+    "sure": "clear"
+   },
+   "IsMultiGrabChild": {
+    "note": "Whether this is a handful of things, or one out of a handful.",
+    "sure": "clear"
+   },
+   "IsBeingThrown": {
+    "note": "True while it is let go with speed.",
+    "sure": "guess"
+   },
+   "Storable": {
+    "note": "Its other parts: storing, physics, holding, being attached.",
+    "sure": "clear"
+   },
+   "Rigidbody": {
+    "note": "Its other parts: storing, physics, holding, being attached.",
+    "sure": "clear"
+   },
+   "interactable": {
+    "note": "Its other parts: storing, physics, holding, being attached.",
+    "sure": "clear"
+   },
+   "VirtualRigidbody": {
+    "note": "Its other parts: storing, physics, holding, being attached.",
+    "sure": "clear"
+   },
+   "CompoundRigidbody": {
+    "note": "Its other parts: storing, physics, holding, being attached.",
+    "sure": "clear"
+   },
+   "Throw": {
+    "note": "Sends it off with this speed and spin.",
+    "sure": "clear"
+   },
+   "GetFinalThrowVelocity": {
+    "note": "How fast it leaves the hand, from the last 8 measurements.",
+    "sure": "guess"
+   },
+   "GetPeakVelocity": {
+    "note": "How fast it leaves the hand, from the last 8 measurements.",
+    "sure": "guess"
+   },
+   "IsStationary": {
+    "note": "Whether it lies still.",
+    "sure": "clear"
+   },
+   "OnBeforeHoldUpdate": {
+    "note": "Before each physics step while it is held.",
+    "sure": "guess"
+   },
+   "ObjectImpacted": {
+    "note": "It hit something. Use ListenObjectImpacted.",
+    "sure": "clear"
+   },
+   "AddTargetPoseMod": {
+    "note": "Adds a function that changes where it is held, how it moves in the hand, or how it is thrown. Needs a delegate of the game's.",
+    "sure": "guess"
+   },
+   "AddHoldVelMod": {
+    "note": "Adds a function that changes where it is held, how it moves in the hand, or how it is thrown. Needs a delegate of the game's.",
+    "sure": "guess"
+   },
+   "AddThrowVelMod": {
+    "note": "Adds a function that changes where it is held, how it moves in the hand, or how it is thrown. Needs a delegate of the game's.",
+    "sure": "guess"
+   },
+   "TryMultiGrab": {
+    "note": "Takes more of the same things from nearby into the same hand.",
+    "sure": "clear"
+   },
+   "CanDistantGrab": {
+    "note": "Whether it can be pulled from afar, and doing it.",
+    "sure": "clear"
+   },
+   "TryDistantGrab": {
+    "note": "Whether it can be pulled from afar, and doing it.",
+    "sure": "clear"
+   },
+   "PlayHolsterSound": {
+    "note": "The sound of putting it away or taking it out.",
+    "sure": "clear"
+   },
+   "PlayUnholsterSound": {
+    "note": "The sound of putting it away or taking it out.",
+    "sure": "clear"
+   },
+   "OnUpdate": {
+    "note": "The game's own UpdateManager calls these, not Unity. A hook may not catch them.",
+    "sure": "guess"
+   },
+   "OnFixedUpdate": {
+    "note": "The game's own UpdateManager calls these, not Unity. A hook may not catch them.",
+    "sure": "guess"
+   },
+   "OnCollisionEnter": {
+    "note": "Unity message: it bumped into something. Can be hooked.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ThrowAligner": {
+  "area": "Hands",
+  "summary": "Turns a thrown thing with its point forward, for knives and axes.",
+  "sure": "clear",
+  "members": {
+   "alignmentSpeed": {
+    "note": "How quickly it turns.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.ThrowablePhysAdjust": {
+  "area": "Hands",
+  "summary": "Sliders of the makers to tune how held things feel.",
+  "sure": "clear"
+ },
+ "Footlong.IDistantGrabbable": {
+  "area": "Hands",
+  "summary": "Things that can be pulled from afar.",
+  "sure": "clear"
+ },
+ "Footlong.IInteractCustomHover": {
+  "area": "Hands",
+  "summary": "Things that say themselves whether a hand is near.",
+  "sure": "clear"
+ },
+ "Footlong.TwoHandableInteractable": {
+  "area": "Hands",
+  "summary": "Makes a thing follow your hands better when you use both.",
+  "sure": "clear"
+ },
+ "Footlong.OverlappingGrabPoint": {
+  "area": "Hands",
+  "summary": "A grab point in the same place as another, that steps aside while the other is used.",
+  "sure": "guess"
+ },
+ "Footlong.GrabSwapper": {
+  "area": "Hands",
+  "summary": "Changes how you hold something with a button, such as a knife point up or down.",
+  "sure": "clear"
+ },
+ "Footlong.GrabPointWiggleJointLimit": {
+  "area": "Hands",
+  "summary": "Limits how far a loose part swings while you hold it.",
+  "sure": "clear"
+ },
+ "Footlong.TransferGrabPoseBlending": {
+  "area": "Hands",
+  "summary": "Copies finger positions from one grab point to another.",
+  "sure": "clear"
+ },
+ "Footlong.OverrideMassWhenHeld": {
+  "area": "Hands",
+  "summary": "Another weight while it is held.",
+  "sure": "clear"
+ },
+ "Footlong.MultiGrabInstance": {
+  "area": "Hands",
+  "summary": "A handful of things held as one, such as loose rounds or shells.",
+  "sure": "clear",
+  "use": "if (Player.I?.LeftInteractionHand?.HoldingInteractable?.throwable is { IsMultiGrab: true } handful)\n    Log.Info($\"{handful.selfMultiGrab?.children?.Count} in the left hand\");",
+  "members": {
+   "children": {
+    "note": "The things in it.",
+    "sure": "clear"
+   },
+   "Create": {
+    "note": "Makes a handful out of loose things and puts it in a hand.",
+    "sure": "clear"
+   },
+   "AddChild": {
+    "note": "Adds one, or takes one out.",
+    "sure": "clear"
+   },
+   "RemoveChild": {
+    "note": "Adds one, or takes one out.",
+    "sure": "clear"
+   },
+   "TransferHands": {
+    "note": "Moves one to the other hand.",
+    "sure": "clear"
+   },
+   "CanTransferHands": {
+    "note": "Moves one to the other hand.",
+    "sure": "clear"
+   },
+   "Dissolve": {
+    "note": "Lets them all loose.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MultiGrabProfile": {
+  "area": "Hands",
+  "summary": "How a kind of thing is held by the handful: how many fit and where each goes.",
+  "sure": "clear",
+  "members": {
+   "maxItemCount": {
+    "note": "How many fit in a hand.",
+    "sure": "clear"
+   },
+   "_maxItemCount": {
+    "note": "How many fit in a hand.",
+    "sure": "clear"
+   },
+   "canShuffle": {
+    "note": "Whether you can go through them, or let one fall.",
+    "sure": "guess"
+   },
+   "canDropOne": {
+    "note": "Whether you can go through them, or let one fall.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.MultiGrabProfile/MultiGrabPose": {
+  "area": "Hands",
+  "summary": "Where each thing goes for one number of things.",
+  "sure": "clear"
+ },
+ "Footlong.HoverReaction": {
+  "area": "Hands",
+  "summary": "Lights up, grows or moves a thing when a hand or pointer is near.",
+  "sure": "clear"
+ },
+ "Footlong.HoverVFXController": {
+  "area": "Hands",
+  "summary": "The glitter around a thing you can use.",
+  "sure": "clear"
+ },
+ "Footlong.IllegalInteractable": {
+  "area": "Hands",
+  "summary": "Taking this makes guards angry.",
+  "sure": "clear",
+  "members": {
+   "oneTimeOnly": {
+    "note": "Only the first time.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HandAnimator": {
+  "area": "Hands",
+  "summary": "Moves the fingers of a hand model, from the controllers or from how a thing is held.",
+  "sure": "clear",
+  "members": {
+   "WearingGloves": {
+    "note": "The hand model the player wears.",
+    "sure": "clear"
+   },
+   "GrabbingPoint": {
+    "note": "The grab point the fingers follow now.",
+    "sure": "clear"
+   },
+   "FreePose": {
+    "note": "How the fingers are without holding anything, and as shown.",
+    "sure": "clear"
+   },
+   "PoseBuffer": {
+    "note": "How the fingers are without holding anything, and as shown.",
+    "sure": "clear"
+   },
+   "IndexFingerExtended": {
+    "note": "Whether the player points with the index finger. Nice for buttons.",
+    "sure": "clear"
+   },
+   "GetUnanimatedIndexTipPosition": {
+    "note": "The tip of the index finger, before animation.",
+    "sure": "clear"
+   },
+   "mimicPlayer": {
+    "note": "For hands in the mirror and on the menu: copies the player's.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.HandCollider": {
+  "area": "Hands",
+  "summary": "The solid part of a hand, that pushes things and punches.",
+  "sure": "clear",
+  "members": {
+   "punchDamageMultiplier": {
+    "note": "How hard a slap or a fist hits. Raise these for super punches.",
+    "sure": "clear"
+   },
+   "punchFistDamageMultiplier": {
+    "note": "How hard a slap or a fist hits. Raise these for super punches.",
+    "sure": "clear"
+   },
+   "TeleportTo": {
+    "note": "Puts it back at the hand when it is stuck.",
+    "sure": "clear"
+   },
+   "OnCollisionEnter": {
+    "note": "Unity message: the hand bumped into something.",
+    "sure": "clear"
+   },
+   "isTouchingAnything": {
+    "note": "On for a moment after touching something.",
+    "sure": "guess"
+   },
+   "isUsingWristMenu": {
+    "note": "While the hand is used for the wrist menu; probably it doesn't push things then.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.HandPose": {
+  "area": "Hands",
+  "summary": "Where all 26 bones of a hand are.",
+  "sure": "clear",
+  "members": {
+   "GetIndexTipPosition": {
+    "note": "Where the index fingertip and the palm are.",
+    "sure": "clear"
+   },
+   "GetPalmPosition": {
+    "note": "Where the index fingertip and the palm are.",
+    "sure": "clear"
+   },
+   "GetPalmRotation": {
+    "note": "Where the index fingertip and the palm are.",
+    "sure": "clear"
+   },
+   "Lerp": {
+    "note": "Goes part of the way from one pose to another, or with some fingers only.",
+    "sure": "clear"
+   },
+   "LerpMasked": {
+    "note": "Goes part of the way from one pose to another, or with some fingers only.",
+    "sure": "clear"
+   },
+   "Default": {
+    "note": "An open hand.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HandPose/BoneIndex": {
+  "area": "Hands",
+  "summary": "The bones of a hand by name.",
+  "sure": "clear"
+ },
+ "Footlong.HandPose/BoneIndices": {
+  "area": "Hands",
+  "summary": "The same as numbers.",
+  "sure": "clear"
+ },
+ "Footlong.HandPose/HandMask": {
+  "area": "Hands",
+  "summary": "Which fingers to change.",
+  "sure": "clear"
+ },
+ "Footlong.HandPoseAsset": {
+  "area": "Hands",
+  "summary": "A saved hand pose, for the left and the right hand.",
+  "sure": "clear"
+ },
+ "Footlong.HandTrackingDriver": {
+  "area": "Hands",
+  "summary": "Puts the hands where the controllers are, with some smoothing against shaking.",
+  "sure": "clear",
+  "members": {
+   "SetFilteringSetting": {
+    "note": "Chooses how much smoothing.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Gloves": {
+  "area": "Hands",
+  "summary": "A hand model: what your hands look like.",
+  "sure": "clear",
+  "members": {
+   "GetBone": {
+    "note": "The bones of one hand. Attach things to a finger here.",
+    "sure": "clear"
+   },
+   "GetBones": {
+    "note": "The bones of one hand. Attach things to a finger here.",
+    "sure": "clear"
+   },
+   "GetRoot": {
+    "note": "The model of one hand, and showing or hiding it.",
+    "sure": "clear"
+   },
+   "SetHandActive": {
+    "note": "The model of one hand, and showing or hiding it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GloveSwitcher": {
+  "area": "Hands",
+  "summary": "Puts on the glove model that belongs to what the player wears.",
+  "sure": "clear",
+  "members": {
+   "SetGlove": {
+    "note": "Changes the hands' look, for both or one.",
+    "sure": "clear"
+   },
+   "SetGlovePerHand": {
+    "note": "Changes the hands' look, for both or one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FollowHandBone": {
+  "area": "Hands",
+  "summary": "Keeps a thing at one bone of a hand.",
+  "sure": "clear"
+ },
+ "Footlong.GestureRecognition": {
+  "area": "Hands",
+  "summary": "Finds out whether the player waves or faces something.",
+  "sure": "clear",
+  "members": {
+   "Facing": {
+    "note": "Whether something points towards a target.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GestureRecognition/Wave": {
+  "area": "Hands",
+  "summary": "Waving with one hand. Feed it the hand's place every frame.",
+  "sure": "clear",
+  "members": {
+   "Waving": {
+    "note": "Whether the hand waves.",
+    "sure": "clear"
+   },
+   "onStartWaving": {
+    "note": "Waving starts.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GestureRecognition/WaveEitherHand": {
+  "area": "Hands",
+  "summary": "The same for both hands.",
+  "sure": "clear"
+ },
+ "Footlong.HandPanel": {
+  "area": "Hands",
+  "summary": "A panel you put your hand on for some seconds, which then does something.",
+  "sure": "clear",
+  "members": {
+   "timeToHold": {
+    "note": "How many seconds.",
+    "sure": "clear"
+   },
+   "eventToCall": {
+    "note": "What it does then.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ParticlesFlyToHands": {
+  "area": "Hands",
+  "summary": "Makes sparks and such fly to your hands.",
+  "sure": "clear"
+ },
+ "Footlong.LeverAphysical": {
+  "area": "Things to touch",
+  "summary": "A lever that does something when pulled all the way.",
+  "sure": "clear",
+  "use": "lever.OnPull!.AddListener(GameDelegate.UnityAction(lever, () => Log.Info(\"pulled\")));",
+  "members": {
+   "OnPull": {
+    "note": "What it does. Add your own with AddListener.",
+    "sure": "clear"
+   },
+   "activated": {
+    "note": "Whether it has been pulled.",
+    "sure": "clear"
+   },
+   "canActivate": {
+    "note": "Whether pulling does anything.",
+    "sure": "clear"
+   },
+   "lockWhenActivated": {
+    "note": "Stays down after pulling.",
+    "sure": "clear"
+   },
+   "Activate": {
+    "note": "Pulls it by code.",
+    "sure": "clear"
+   },
+   "Lock": {
+    "note": "Holds it still, or lets it move.",
+    "sure": "clear"
+   },
+   "Unlock": {
+    "note": "Holds it still, or lets it move.",
+    "sure": "clear"
+   },
+   "Motion": {
+    "note": "How far it is pulled, probably 0 to 1.",
+    "sure": "clear"
+   },
+   "motion": {
+    "note": "How far it is pulled, probably 0 to 1.",
+    "sure": "clear"
+   },
+   "OnUpdate": {
+    "note": "The game's own UpdateManager calls this, not Unity. A hook may not catch it.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.InteractionAphysical": {
+  "area": "Things to touch",
+  "summary": "The moving part under a lever, slider, wheel or knob: it follows your hand along one path, without real physics.",
+  "sure": "clear",
+  "members": {
+   "type": {
+    "note": "Slide, lever, wheel or knob.",
+    "sure": "clear"
+   },
+   "moveRange": {
+    "note": "How far it goes, and where it rests.",
+    "sure": "clear"
+   },
+   "restPos": {
+    "note": "How far it goes, and where it rests.",
+    "sure": "clear"
+   },
+   "position": {
+    "note": "Where it is now.",
+    "sure": "clear"
+   },
+   "springPower": {
+    "note": "The spring that pulls it back.",
+    "sure": "clear"
+   },
+   "springWhileHeld": {
+    "note": "The spring that pulls it back.",
+    "sure": "clear"
+   },
+   "Damping": {
+    "note": "The spring that pulls it back.",
+    "sure": "clear"
+   },
+   "haptics": {
+    "note": "Clicks you feel while moving it.",
+    "sure": "clear"
+   },
+   "hapticDist": {
+    "note": "Clicks you feel while moving it.",
+    "sure": "clear"
+   },
+   "hapticStrength": {
+    "note": "Clicks you feel while moving it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.InteractionAphysical/InteractionType": {
+  "area": "Things to touch",
+  "summary": "How it moves.",
+  "sure": "clear"
+ },
+ "Footlong.RetractableLever": {
+  "area": "Things to touch",
+  "summary": "A lever that slides in and out of a wall. The sandbox panel in the hub has one.",
+  "sure": "clear",
+  "members": {
+   "SetRetracted": {
+    "note": "In or out, moving or at once.",
+    "sure": "clear"
+   },
+   "SetRetractedImmediate": {
+    "note": "In or out, moving or at once.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RotaryKnobAphysical": {
+  "area": "Things to touch",
+  "summary": "A knob that turns in clicks.",
+  "sure": "clear",
+  "use": "knob.ListenOnIndexChanged(i => Log.Info($\"now at {i}\"));",
+  "members": {
+   "OnIndexChanged": {
+    "note": "Turned to another click; you get its number. Use ListenOnIndexChanged.",
+    "sure": "clear"
+   },
+   "OnIncrement": {
+    "note": "Turned one up or one down.",
+    "sure": "clear"
+   },
+   "OnDecrement": {
+    "note": "Turned one up or one down.",
+    "sure": "clear"
+   },
+   "Index": {
+    "note": "The click it is at.",
+    "sure": "clear"
+   },
+   "_indicesPerTurn": {
+    "note": "Clicks in a full turn.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RotaryNumberDisplay": {
+  "area": "Things to touch",
+  "summary": "Number wheels, as on a coin lock.",
+  "sure": "clear",
+  "members": {
+   "SetValue": {
+    "note": "Turns to this number.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PhysicsButton": {
+  "area": "Things to touch",
+  "summary": "A button you push in with your hand, or shoot.",
+  "sure": "clear",
+  "use": "button.OnPress!.AddListener(GameDelegate.UnityAction(button, () => Log.Info(\"pressed\")));",
+  "members": {
+   "OnPress": {
+    "note": "Pushed in, and let go. Add your own with AddListener.",
+    "sure": "clear"
+   },
+   "OnRelease": {
+    "note": "Pushed in, and let go. Add your own with AddListener.",
+    "sure": "clear"
+   },
+   "ForcePress": {
+    "note": "Presses it by code.",
+    "sure": "clear"
+   },
+   "IsPressed": {
+    "note": "Whether it is in.",
+    "sure": "clear"
+   },
+   "Shot": {
+    "note": "A bullet hit it, which presses it.",
+    "sure": "guess"
+   },
+   "pushThreshold": {
+    "note": "How far in counts as pressed, and as let go.",
+    "sure": "clear"
+   },
+   "releaseThreshold": {
+    "note": "How far in counts as pressed, and as let go.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AphysicalButton": {
+  "area": "Things to touch",
+  "summary": "A simple button that is pressed when a hand is close enough.",
+  "sure": "clear",
+  "members": {
+   "OnPressed": {
+    "note": "What it does.",
+    "sure": "clear"
+   },
+   "radius": {
+    "note": "How close.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TempScripts.TempPokeButton": {
+  "area": "Things to touch",
+  "summary": "A button of the makers for trying things out.",
+  "sure": "guess"
+ },
+ "Footlong.LongPressButton": {
+  "area": "Things to touch",
+  "summary": "A menu button you must hold for a while.",
+  "sure": "clear",
+  "members": {
+   "longPressDuration": {
+    "note": "How many seconds.",
+    "sure": "clear"
+   },
+   "onLongPress": {
+    "note": "What it does.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HoldControl": {
+  "area": "Things to touch",
+  "summary": "The controls of a Take and Hold room: start it here.",
+  "sure": "guess",
+  "members": {
+   "ActivateButtonPressed": {
+    "note": "Starts the hold.",
+    "sure": "guess"
+   }
+  }
+ },
+ "KeyPad": {
+  "area": "Things to touch",
+  "summary": "A panel with numbers and a right code.",
+  "sure": "clear",
+  "members": {
+   "correctCode": {
+    "note": "The right code. Read it, or change it.",
+    "sure": "clear"
+   },
+   "onCorrectCodeEntered": {
+    "note": "What happens with the right or the wrong code.",
+    "sure": "clear"
+   },
+   "onIncorrectCodeEntered": {
+    "note": "What happens with the right or the wrong code.",
+    "sure": "clear"
+   },
+   "EnterNumber": {
+    "note": "Presses a number, starts over, or checks the code.",
+    "sure": "clear"
+   },
+   "Clear": {
+    "note": "Presses a number, starts over, or checks the code.",
+    "sure": "clear"
+   },
+   "Validate": {
+    "note": "Presses a number, starts over, or checks the code.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ContainerHingedLid": {
+  "area": "Things to touch",
+  "summary": "A lid with a hinge, as on a crate, sometimes with latches.",
+  "sure": "clear",
+  "members": {
+   "IsOpen": {
+    "note": "How far it is open.",
+    "sure": "clear"
+   },
+   "IsFullyOpen": {
+    "note": "How far it is open.",
+    "sure": "clear"
+   },
+   "OpenProgress": {
+    "note": "How far it is open.",
+    "sure": "clear"
+   },
+   "onOpen": {
+    "note": "Opened or closed. Add your own with AddListener.",
+    "sure": "clear"
+   },
+   "onShut": {
+    "note": "Opened or closed. Add your own with AddListener.",
+    "sure": "clear"
+   },
+   "hasLatches": {
+    "note": "The latches to undo first.",
+    "sure": "clear"
+   },
+   "latches": {
+    "note": "The latches to undo first.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ContainerHingedLid/Latch": {
+  "area": "Things to touch",
+  "summary": "One latch, and whether it is open.",
+  "sure": "clear"
+ },
+ "Footlong.Spinnable": {
+  "area": "Things to touch",
+  "summary": "A thing you can spin around your finger, such as a revolver.",
+  "sure": "clear",
+  "members": {
+   "spinMultiplier": {
+    "note": "How fast it spins, and how soon it stops.",
+    "sure": "clear"
+   },
+   "spinDamping": {
+    "note": "How fast it spins, and how soon it stops.",
+    "sure": "clear"
+   },
+   "IsSpinning": {
+    "note": "Whether it spins now.",
+    "sure": "clear"
+   },
+   "inputMode": {
+    "note": "How you start it.",
+    "sure": "clear"
+   },
+   "spinButton": {
+    "note": "How you start it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Stickable": {
+  "area": "Things to touch",
+  "summary": "A thing whose tip sticks into what it hits.",
+  "sure": "guess",
+  "members": {
+   "isStuck": {
+    "note": "Whether it is stuck in something.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.KeyItem": {
+  "area": "Things to touch",
+  "summary": "A thing you must not lose: it comes back when it falls out of the world.",
+  "sure": "clear",
+  "members": {
+   "ResetPosition": {
+    "note": "Brings it back now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ThumbSwitchModule": {
+  "area": "Things to touch",
+  "summary": "A button on a thing in your hand that your thumb presses, as on a CHIP.",
+  "sure": "clear",
+  "members": {
+   "IsButtonHeld": {
+    "note": "Whether it is pressed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ActionLock": {
+  "area": "Things to touch",
+  "summary": "A part that locks a gun's bolt in place, with the grab points to undo it. See the gun notes.",
+  "sure": "guess"
+ },
+ "Footlong.ActionLockInteraction": {
+  "area": "Things to touch",
+  "summary": "The place where your hand works an ActionLock.",
+  "sure": "guess"
+ },
+ "Footlong.CoinSlot": {
+  "area": "Things to touch",
+  "summary": "Put a coin in, and it says which.",
+  "sure": "clear",
+  "members": {
+   "onDeposit": {
+    "note": "A coin went in.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CoinLock": {
+  "area": "Things to touch",
+  "summary": "A lock that opens when enough money is put in.",
+  "sure": "clear",
+  "members": {
+   "Cost": {
+    "note": "What it takes.",
+    "sure": "clear"
+   },
+   "Unlock": {
+    "note": "Opens it for free.",
+    "sure": "clear"
+   },
+   "onUnlock": {
+    "note": "It opened.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WiggleJoint": {
+  "area": "Things to touch",
+  "summary": "A loose part that dangles, without real physics.",
+  "sure": "guess"
+ },
+ "DetachablePlug": {
+  "area": "Things to touch",
+  "summary": "A plug that can be pulled out. Looks like an early test.",
+  "sure": "guess"
+ },
+ "DetachablePlugSocket": {
+  "area": "Things to touch",
+  "summary": "Where that plug goes.",
+  "sure": "guess"
+ },
+ "PhysicsInteractionObject": {
+  "area": "Things to touch",
+  "summary": "An early kind of lever or crank that reports how far it is. The makers' tests use it.",
+  "sure": "guess"
+ },
+ "DoorControl": {
+  "area": "Things to touch",
+  "summary": "An early door. The game's doors are Footlong.Door.",
+  "sure": "guess"
+ },
+ "Footlong.Door": {
+  "area": "Doors",
+  "summary": "A door, of any kind: swinging, sliding or animated. Get one with GetComponentInParent<Door>(), or all with GameObjects.All<Door>().",
+  "sure": "clear",
+  "use": "foreach (Door door in GameObjects.All<Door>())\n    if (!door.IsLocked) door.Open();",
+  "members": {
+   "Open": {
+    "note": "Opens or closes it, moving as usual. Whether that works on a locked door is not tried.",
+    "sure": "clear"
+   },
+   "Close": {
+    "note": "Opens or closes it, moving as usual. Whether that works on a locked door is not tried.",
+    "sure": "clear"
+   },
+   "ToggleOpen": {
+    "note": "Opens or closes it, moving as usual. Whether that works on a locked door is not tried.",
+    "sure": "clear"
+   },
+   "SetOpen": {
+    "note": "Opens or closes it, moving as usual. Whether that works on a locked door is not tried.",
+    "sure": "clear"
+   },
+   "SetOpenInstantly": {
+    "note": "At once, without moving. Each kind of door has its own version.",
+    "sure": "clear"
+   },
+   "Lock": {
+    "note": "Locking it.",
+    "sure": "clear"
+   },
+   "Unlock": {
+    "note": "Locking it.",
+    "sure": "clear"
+   },
+   "SetLocked": {
+    "note": "Locking it.",
+    "sure": "clear"
+   },
+   "IsLocked": {
+    "note": "Locking it.",
+    "sure": "clear"
+   },
+   "CanLock": {
+    "note": "Locking it.",
+    "sure": "clear"
+   },
+   "IsOpen": {
+    "note": "How it stands. IsOpen may already be true while it still moves.",
+    "sure": "clear"
+   },
+   "IsNotOpen": {
+    "note": "How it stands. IsOpen may already be true while it still moves.",
+    "sure": "clear"
+   },
+   "IsFullyOpen": {
+    "note": "How it stands. IsOpen may already be true while it still moves.",
+    "sure": "clear"
+   },
+   "IsFullyClosed": {
+    "note": "How it stands. IsOpen may already be true while it still moves.",
+    "sure": "clear"
+   },
+   "Animating": {
+    "note": "How it stands. IsOpen may already be true while it still moves.",
+    "sure": "clear"
+   },
+   "OnStateChanged": {
+    "note": "It opened or closed, or was told to. The wrapper only gives a pointer and there is no Listen method for it.",
+    "sure": "guess"
+   },
+   "OnDesiredStateChanged": {
+    "note": "It opened or closed, or was told to. The wrapper only gives a pointer and there is no Listen method for it.",
+    "sure": "guess"
+   },
+   "autoClose": {
+    "note": "Closes by itself after so many seconds.",
+    "sure": "clear"
+   },
+   "autoCloseTime": {
+    "note": "Closes by itself after so many seconds.",
+    "sure": "clear"
+   },
+   "blocksVisibility": {
+    "note": "Whether Sosigs can't see through it.",
+    "sure": "clear"
+   },
+   "secLocks": {
+    "note": "Locks for a key card or for coins.",
+    "sure": "clear"
+   },
+   "coinLock": {
+    "note": "Locks for a key card or for coins.",
+    "sure": "clear"
+   },
+   "SetSecLockDef": {
+    "note": "Gives it another lock, or another price. The wrappers may leave these out: they take a value that can be empty.",
+    "sure": "guess"
+   },
+   "SetCoinLockCost": {
+    "note": "Gives it another lock, or another price. The wrappers may leave these out: they take a value that can be empty.",
+    "sure": "guess"
+   },
+   "SetLaserGridEmitterActive": {
+    "note": "The laser grid in the door frame.",
+    "sure": "clear"
+   },
+   "SetLaserGridEmitterLaserType": {
+    "note": "The laser grid in the door frame.",
+    "sure": "clear"
+   },
+   "AgentOpen": {
+    "note": "A Sosig opens it.",
+    "sure": "guess"
+   },
+   "closedNavLink": {
+    "note": "Tells Sosigs whether they can walk through.",
+    "sure": "clear"
+   },
+   "closedNavObstacle": {
+    "note": "Tells Sosigs whether they can walk through.",
+    "sure": "clear"
+   },
+   "OnUpdate": {
+    "note": "The game's own UpdateManager calls this, not Unity. A hook may not catch it.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.DoorAnimated": {
+  "area": "Doors",
+  "summary": "A door that moves by an animation.",
+  "sure": "clear"
+ },
+ "Footlong.DoorSliding": {
+  "area": "Doors",
+  "summary": "A sliding door that can't be pushed.",
+  "sure": "clear",
+  "members": {
+   "openDuration": {
+    "note": "Seconds it takes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DoorSliding/Panel": {
+  "area": "Doors",
+  "summary": "One half of it.",
+  "sure": "clear"
+ },
+ "Footlong.DoorSlidingPhysical": {
+  "area": "Doors",
+  "summary": "A sliding door that is moved by physics, so things can get in the way.",
+  "sure": "clear"
+ },
+ "Footlong.DoorSlidingPhysical/Panel": {
+  "area": "Doors",
+  "summary": "One half of it.",
+  "sure": "clear"
+ },
+ "Footlong.DoorControlButton": {
+  "area": "Doors",
+  "summary": "The button next to a door. Can be touched, or shot.",
+  "sure": "clear",
+  "members": {
+   "Press": {
+    "note": "Presses it.",
+    "sure": "clear"
+   },
+   "Locked": {
+    "note": "Whether it works.",
+    "sure": "clear"
+   },
+   "action": {
+    "note": "Open, close, toggle, lock or unlock.",
+    "sure": "clear"
+   },
+   "canBeShot": {
+    "note": "Whether bullets press it, and whether only hands do.",
+    "sure": "clear"
+   },
+   "handOnly": {
+    "note": "Whether bullets press it, and whether only hands do.",
+    "sure": "clear"
+   },
+   "onPress": {
+    "note": "It was pressed. Add your own with AddListener.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DoorControlButton/DoorAction": {
+  "area": "Doors",
+  "summary": "What the button does.",
+  "sure": "clear"
+ },
+ "Footlong.DoorOneWayLocked": {
+  "area": "Doors",
+  "summary": "A door that opens from one side only.",
+  "sure": "clear",
+  "members": {
+   "PermanentlyUnlock": {
+    "note": "Opens it for both sides from now on.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DoorFrameLaserGridEmitter": {
+  "area": "Doors",
+  "summary": "The laser grid in a door frame: deadly, or an alarm.",
+  "sure": "clear",
+  "members": {
+   "SetActiveGrid": {
+    "note": "Chooses a grid, or none.",
+    "sure": "clear"
+   },
+   "TurnOffGrid": {
+    "note": "Chooses a grid, or none.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DoorSoundPlayer": {
+  "area": "Doors",
+  "summary": "The sounds of a door.",
+  "sure": "clear"
+ },
+ "Footlong.DoorRandomizer": {
+  "area": "Doors",
+  "summary": "Opens and closes a door at random times. A test tool.",
+  "sure": "clear"
+ },
+ "Footlong.CloseDoorsWhenPlayerEnters": {
+  "area": "Doors",
+  "summary": "Shuts doors behind the player.",
+  "sure": "clear"
+ },
+ "Footlong.Storable": {
+  "area": "Pockets and clothes",
+  "summary": "Makes a thing something you can put in a pocket, bag or slot.",
+  "sure": "clear",
+  "use": "if (GameItems.SpawnInFront(GameItems.Find(\"AK74\")!)?.GetComponentInChildren<Storable>() is { } gun)\n    Log.Info($\"takes {gun.GetPocketSize()}, in storage: {gun.IsInStorage}\");",
+  "members": {
+   "Def": {
+    "note": "Its settings: size and what is allowed.",
+    "sure": "clear"
+   },
+   "IsInStorage": {
+    "note": "Whether it is in something, and in what.",
+    "sure": "clear"
+   },
+   "inStorage": {
+    "note": "Whether it is in something, and in what.",
+    "sure": "clear"
+   },
+   "IsHarnessed": {
+    "note": "A harnessed thing goes back to its pocket by itself when you let go.",
+    "sure": "clear"
+   },
+   "HarnessedTo": {
+    "note": "A harnessed thing goes back to its pocket by itself when you let go.",
+    "sure": "clear"
+   },
+   "ClearHarnessed": {
+    "note": "A harnessed thing goes back to its pocket by itself when you let go.",
+    "sure": "clear"
+   },
+   "SetHarnessed": {
+    "note": "Harnesses it to a pocket or slot.",
+    "sure": "clear"
+   },
+   "GetPocketSize": {
+    "note": "How big it is in pockets and bags, and whether it goes in a pocket at all.",
+    "sure": "clear"
+   },
+   "GetGridSize": {
+    "note": "How big it is in pockets and bags, and whether it goes in a pocket at all.",
+    "sure": "clear"
+   },
+   "GetAllowPocket": {
+    "note": "How big it is in pockets and bags, and whether it goes in a pocket at all.",
+    "sure": "clear"
+   },
+   "CanSpawnLock": {
+    "note": "Whether it can be spawn-locked or harnessed.",
+    "sure": "clear"
+   },
+   "CanHarness": {
+    "note": "Whether it can be spawn-locked or harnessed.",
+    "sure": "clear"
+   },
+   "CanStore": {
+    "note": "Whether it can be put away now.",
+    "sure": "clear"
+   },
+   "OnBeforeStore": {
+    "note": "It is about to be stored, was, or was taken out. The Listen methods give you a pointer.",
+    "sure": "clear"
+   },
+   "OnAfterStore": {
+    "note": "It is about to be stored, was, or was taken out. The Listen methods give you a pointer.",
+    "sure": "clear"
+   },
+   "OnRemovedFromStorage": {
+    "note": "It is about to be stored, was, or was taken out. The Listen methods give you a pointer.",
+    "sure": "clear"
+   },
+   "childStorages": {
+    "note": "The pockets on it, for a vest or bag.",
+    "sure": "clear"
+   },
+   "bag": {
+    "note": "Set if it is a bag or can be worn.",
+    "sure": "clear"
+   },
+   "wearable": {
+    "note": "Set if it is a bag or can be worn.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Pocket": {
+  "area": "Pockets and clothes",
+  "summary": "A place for one thing: on a vest, a belt, a gun's rail. Its Storage is what is in it.",
+  "sure": "clear",
+  "use": "if (Player.I?.pockets?.rifleSling is { } sling)\n    sling.ListenOnContentsChanged(() => Log.Info(sling.Occupied ? \"slung\" : \"sling empty\"));",
+  "members": {
+   "Occupied": {
+    "note": "Whether something is in it.",
+    "sure": "clear"
+   },
+   "size": {
+    "note": "Up to which size it takes.",
+    "sure": "clear"
+   },
+   "SpawnLocked": {
+    "note": "With a spawn lock you take copies out and the thing stays, as in H3VR.",
+    "sure": "clear"
+   },
+   "SetSpawnLocked": {
+    "note": "Switching that on. overrideGameMode probably allows it where the game mode doesn't.",
+    "sure": "clear"
+   },
+   "ToggleSpawnLock": {
+    "note": "Switching that on. overrideGameMode probably allows it where the game mode doesn't.",
+    "sure": "clear"
+   },
+   "SpawnLockAllowed": {
+    "note": "Switching that on. overrideGameMode probably allows it where the game mode doesn't.",
+    "sure": "clear"
+   },
+   "allowSpawnLock": {
+    "note": "Whether this pocket can do those at all.",
+    "sure": "clear"
+   },
+   "allowHarness": {
+    "note": "Whether this pocket can do those at all.",
+    "sure": "clear"
+   },
+   "Harnessed": {
+    "note": "The thing that comes back to this pocket when dropped.",
+    "sure": "clear"
+   },
+   "GetHarnessed": {
+    "note": "The thing that comes back to this pocket when dropped.",
+    "sure": "clear"
+   },
+   "SetHarnessed": {
+    "note": "The thing that comes back to this pocket when dropped.",
+    "sure": "clear"
+   },
+   "CanHarness": {
+    "note": "The thing that comes back to this pocket when dropped.",
+    "sure": "clear"
+   },
+   "GetMainStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "GetStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "Store": {
+    "note": "Puts something in. The last value says whether the player did it.",
+    "sure": "clear"
+   },
+   "CanStore": {
+    "note": "Whether a thing fits.",
+    "sure": "clear"
+   },
+   "IsCompatible": {
+    "note": "Whether a thing fits.",
+    "sure": "clear"
+   },
+   "Remove": {
+    "note": "Takes it out.",
+    "sure": "clear"
+   },
+   "RemoveFromPocket": {
+    "note": "Takes it out.",
+    "sure": "clear"
+   },
+   "isPlayerPocket": {
+    "note": "Whether it is on the player.",
+    "sure": "clear"
+   },
+   "showContents": {
+    "note": "Whether you see what is in it.",
+    "sure": "clear"
+   },
+   "StoredMassGrams": {
+    "note": "Weight of what is in it.",
+    "sure": "clear"
+   },
+   "OnContentsChanged": {
+    "note": "Something changed. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnSpawnLockChanged": {
+    "note": "Something changed. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnHarnessChanged": {
+    "note": "Something changed. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "virtualPocket": {
+    "note": "A pocket on the clothes you see, that shows what is in the real one.",
+    "sure": "guess"
+   },
+   "virtualPocketSource": {
+    "note": "A pocket on the clothes you see, that shows what is in the real one.",
+    "sure": "guess"
+   },
+   "SaveState": {
+    "note": "What the game saves of it.",
+    "sure": "clear"
+   },
+   "RestoreState": {
+    "note": "What the game saves of it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WearableSlot": {
+  "area": "Pockets and clothes",
+  "summary": "A place on the player's body for a piece of clothing or gear. See Player/WearableSlots.",
+  "sure": "clear",
+  "members": {
+   "slot": {
+    "note": "Which place, and for gloves which hand.",
+    "sure": "clear"
+   },
+   "gloveHand": {
+    "note": "Which place, and for gloves which hand.",
+    "sure": "clear"
+   },
+   "Worn": {
+    "note": "What is worn there.",
+    "sure": "clear"
+   },
+   "GetWearable": {
+    "note": "What is worn there.",
+    "sure": "clear"
+   },
+   "Occupied": {
+    "note": "Whether something is.",
+    "sure": "clear"
+   },
+   "IsCosmetic": {
+    "note": "Whether it is only for looks.",
+    "sure": "clear"
+   },
+   "canPlace": {
+    "note": "Whether the player may put something there, or take it off.",
+    "sure": "clear"
+   },
+   "canGrab": {
+    "note": "Whether the player may put something there, or take it off.",
+    "sure": "clear"
+   },
+   "Store": {
+    "note": "Puts it on, or takes it off.",
+    "sure": "clear"
+   },
+   "Remove": {
+    "note": "Puts it on, or takes it off.",
+    "sure": "clear"
+   },
+   "RemoveFromSlot": {
+    "note": "Puts it on, or takes it off.",
+    "sure": "clear"
+   },
+   "OnStorageChanged": {
+    "note": "Something was put on or taken off. Use ListenOnStorageChanged.",
+    "sure": "clear"
+   },
+   "wornPockets": {
+    "note": "The pockets on what is worn there.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Wearable": {
+  "area": "Pockets and clothes",
+  "summary": "Makes a thing something you can wear.",
+  "sure": "clear",
+  "members": {
+   "Def": {
+    "note": "Where it goes and how it looks.",
+    "sure": "clear"
+   },
+   "pockets": {
+    "note": "Its pockets.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WearableMenu": {
+  "area": "Pockets and clothes",
+  "summary": "The menu in the air with your clothes and pockets.",
+  "sure": "clear",
+  "members": {
+   "GetHeldMass": {
+    "note": "Weight of all of it.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.WearableMenuSlot": {
+  "area": "Pockets and clothes",
+  "summary": "One piece of clothing in that menu.",
+  "sure": "clear"
+ },
+ "Footlong.WearableMenuPocket": {
+  "area": "Pockets and clothes",
+  "summary": "One pocket in that menu.",
+  "sure": "clear"
+ },
+ "Footlong.IWearableMenuSlot": {
+  "area": "Pockets and clothes",
+  "summary": "What the two have in common.",
+  "sure": "clear"
+ },
+ "Footlong.IStorage": {
+  "area": "Pockets and clothes",
+  "summary": "What pockets, slots and bags have in common. The wrappers give a pointer where the game uses this; find out what it is with Il2Cpp.ClassOf.",
+  "sure": "clear",
+  "members": {
+   "IsPlayerStorage": {
+    "note": "Whether it is on the player.",
+    "sure": "clear"
+   },
+   "GetStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "GetMainStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "FitIntoBox": {
+    "note": "How the game shrinks and turns a thing to fit.",
+    "sure": "clear"
+   },
+   "FitIntoRect": {
+    "note": "How the game shrinks and turns a thing to fit.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IStorage/ObjectStorage": {
+  "area": "Pockets and clothes",
+  "summary": "One stored thing, or handful.",
+  "sure": "clear"
+ },
+ "Footlong.INotStorable": {
+  "area": "Pockets and clothes",
+  "summary": "Marks things that can't be stored.",
+  "sure": "clear"
+ },
+ "Footlong.NotStorable": {
+  "area": "Pockets and clothes",
+  "summary": "Put this on a thing and it can't be stored.",
+  "sure": "clear"
+ },
+ "Footlong.GridStorage": {
+  "area": "Pockets and clothes",
+  "summary": "The grid of squares in a bag, where every thing takes some.",
+  "sure": "clear",
+  "members": {
+   "GridSize": {
+    "note": "How many squares, and changing that. Whether a changed size stays after loading is not tried.",
+    "sure": "clear"
+   },
+   "Resize": {
+    "note": "How many squares, and changing that. Whether a changed size stays after loading is not tried.",
+    "sure": "clear"
+   },
+   "Expand": {
+    "note": "How many squares, and changing that. Whether a changed size stays after loading is not tried.",
+    "sure": "clear"
+   },
+   "StoredCount": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "IsEmpty": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "GetStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "canPlayerAddItems": {
+    "note": "Whether the player may.",
+    "sure": "clear"
+   },
+   "canPlayerRemoveItems": {
+    "note": "Whether the player may.",
+    "sure": "clear"
+   },
+   "FitsInEmptyGrid": {
+    "note": "Whether a thing would fit if it were empty.",
+    "sure": "clear"
+   },
+   "Store": {
+    "note": "Puts a thing in. DumpStore probably finds a free place itself.",
+    "sure": "clear"
+   },
+   "DumpStore": {
+    "note": "Puts a thing in. DumpStore probably finds a free place itself.",
+    "sure": "clear"
+   },
+   "Remove": {
+    "note": "Takes one out, or removes everything. Careful: probably destroys what was in it.",
+    "sure": "clear"
+   },
+   "ClearAllStored": {
+    "note": "Takes one out, or removes everything. Careful: probably destroys what was in it.",
+    "sure": "clear"
+   },
+   "onStoreOrRemove": {
+    "note": "Something went in or out.",
+    "sure": "clear"
+   },
+   "onPlayerStoreOrRemove": {
+    "note": "Something went in or out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GridStorage/GridStored": {
+  "area": "Pockets and clothes",
+  "summary": "One thing in the grid, and which squares it takes.",
+  "sure": "clear"
+ },
+ "Footlong.Bag": {
+  "area": "Pockets and clothes",
+  "summary": "A backpack or other bag that opens and shows a grid.",
+  "sure": "clear",
+  "members": {
+   "Open": {
+    "note": "Whether it is open, and opening it.",
+    "sure": "clear"
+   },
+   "SetOpen": {
+    "note": "Whether it is open, and opening it.",
+    "sure": "clear"
+   },
+   "IsWorldLocked": {
+    "note": "Keeps it hanging in the air where it is.",
+    "sure": "clear"
+   },
+   "SetWorldLocked": {
+    "note": "Keeps it hanging in the air where it is.",
+    "sure": "clear"
+   },
+   "OnOpenOrClose": {
+    "note": "Opened or closed. Use ListenOnOpenOrClose.",
+    "sure": "clear"
+   },
+   "storageGrids": {
+    "note": "Its grids.",
+    "sure": "clear"
+   },
+   "TryDump": {
+    "note": "Puts a thing in without choosing a place.",
+    "sure": "guess"
+   },
+   "CanDump": {
+    "note": "Puts a thing in without choosing a place.",
+    "sure": "guess"
+   },
+   "NumberOfItemsStored": {
+    "note": "How many things are in it.",
+    "sure": "clear"
+   },
+   "autoCloseDistance": {
+    "note": "Closes when you are this far away.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BagExtraObjects": {
+  "area": "Pockets and clothes",
+  "summary": "Shows other parts while a bag is open.",
+  "sure": "guess"
+ },
+ "Footlong.BackpackCarryWeightDisplay": {
+  "area": "Pockets and clothes",
+  "summary": "Shows the weight on a backpack.",
+  "sure": "clear"
+ },
+ "Footlong.BackpackWorldLockedDisplay": {
+  "area": "Pockets and clothes",
+  "summary": "Shows whether the backpack hangs in the air.",
+  "sure": "clear"
+ },
+ "Footlong.VirtualRigidbody": {
+  "area": "Attached things",
+  "summary": "The game's own idea of a body: it may be alone or part of a bigger thing, such as a scope on a gun.",
+  "sure": "clear",
+  "members": {
+   "Rigidbody": {
+    "note": "What really moves: its own body or that of the whole.",
+    "sure": "clear"
+   },
+   "LocalRigidbody": {
+    "note": "Its own; null while it is attached.",
+    "sure": "clear"
+   },
+   "IsCompound": {
+    "note": "Whether it is part of something, and of what.",
+    "sure": "clear"
+   },
+   "parent": {
+    "note": "Whether it is part of something, and of what.",
+    "sure": "clear"
+   },
+   "IsKinematic": {
+    "note": "True keeps it still in the air.",
+    "sure": "clear"
+   },
+   "Affix": {
+    "note": "Joins two things, or takes them apart.",
+    "sure": "clear"
+   },
+   "Unaffix": {
+    "note": "Joins two things, or takes them apart.",
+    "sure": "clear"
+   },
+   "OnCompoundBodyChanged": {
+    "note": "It became part of something, or no longer is.",
+    "sure": "clear"
+   },
+   "OnAddedToCompoundRigidbody": {
+    "note": "It became part of something, or no longer is.",
+    "sure": "clear"
+   },
+   "OnRemovedCompoundRigidbody": {
+    "note": "It became part of something, or no longer is.",
+    "sure": "clear"
+   },
+   "OwnItemMassGrams": {
+    "note": "Weight of this part, and of the whole.",
+    "sure": "clear"
+   },
+   "CompoundItemMassGrams": {
+    "note": "Weight of this part, and of the whole.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CompoundRigidbody": {
+  "area": "Attached things",
+  "summary": "Several things joined into one, such as a gun with scope, magazine and stock.",
+  "sure": "clear",
+  "members": {
+   "childBodies": {
+    "note": "The parts.",
+    "sure": "clear"
+   },
+   "ChildCount": {
+    "note": "The parts.",
+    "sure": "clear"
+   },
+   "GetChild": {
+    "note": "The parts.",
+    "sure": "clear"
+   },
+   "root": {
+    "note": "The main part.",
+    "sure": "clear"
+   },
+   "Rigidbody": {
+    "note": "The body that moves.",
+    "sure": "clear"
+   },
+   "CompoundItemMassGrams": {
+    "note": "Weight of all of it.",
+    "sure": "clear"
+   },
+   "OnChildAdded": {
+    "note": "A part was put on or came off. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnChildRemoved": {
+    "note": "A part was put on or came off. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnCollisionEnterEvent": {
+    "note": "It bumped into something.",
+    "sure": "clear"
+   },
+   "Dissolve": {
+    "note": "Takes it all apart.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Input": {
+  "area": "Controllers",
+  "summary": "The buttons, triggers and sticks of both controllers, after the player's own button changes. Get it with Input.I. H3Lib's Controls is easier and enough for most.",
+  "sure": "tested",
+  "use": "if (Input.I?.GetButtonDown(Input_XRKeyCode.StickButton, Input_XRHand.Left) == true) Log.Info(\"left stick clicked\");",
+  "members": {
+   "GetButton": {
+    "note": "Whether a button is held, was just pressed, or just let go. Triggers, grips and stick directions count as buttons too. Tested with simulated presses.",
+    "sure": "tested"
+   },
+   "GetButtonDown": {
+    "note": "Whether a button is held, was just pressed, or just let go. Triggers, grips and stick directions count as buttons too. Tested with simulated presses.",
+    "sure": "tested"
+   },
+   "GetButtonUp": {
+    "note": "Whether a button is held, was just pressed, or just let go. Triggers, grips and stick directions count as buttons too. Tested with simulated presses.",
+    "sure": "tested"
+   },
+   "GetAxis1D": {
+    "note": "How far a trigger or grip is pressed, 0 to 1.",
+    "sure": "tested"
+   },
+   "GetAxis2D": {
+    "note": "Where a stick is, -1 to 1 each way.",
+    "sure": "tested"
+   },
+   "GetTouch": {
+    "note": "Whether a finger rests on a button without pressing.",
+    "sure": "clear"
+   },
+   "GetTouchDown": {
+    "note": "Whether a finger rests on a button without pressing.",
+    "sure": "clear"
+   },
+   "GetTouchUp": {
+    "note": "Whether a finger rests on a button without pressing.",
+    "sure": "clear"
+   },
+   "GetButtonRaw": {
+    "note": "The same without the player's button changes.",
+    "sure": "clear"
+   },
+   "GetButtonDownRaw": {
+    "note": "The same without the player's button changes.",
+    "sure": "clear"
+   },
+   "GetButtonUpRaw": {
+    "note": "The same without the player's button changes.",
+    "sure": "clear"
+   },
+   "GetTouchRaw": {
+    "note": "The same without the player's button changes.",
+    "sure": "clear"
+   },
+   "GetTouchDownRaw": {
+    "note": "The same without the player's button changes.",
+    "sure": "clear"
+   },
+   "GetTouchUpRaw": {
+    "note": "The same without the player's button changes.",
+    "sure": "clear"
+   },
+   "GetAxis1DRaw": {
+    "note": "The same without the player's button changes.",
+    "sure": "clear"
+   },
+   "GetAxis2DRaw": {
+    "note": "The same without the player's button changes.",
+    "sure": "clear"
+   },
+   "GetControllerTracking": {
+    "note": "Where a controller is.",
+    "sure": "clear"
+   },
+   "GetHandTracking": {
+    "note": "Where the bones of a tracked hand are.",
+    "sure": "clear"
+   },
+   "Update": {
+    "note": "Unity message: reads the controllers. To press buttons by code, hook it and set the fields after the original.",
+    "sure": "tested"
+   },
+   "leftPrimaryButton": {
+    "note": "This frame's state. Setting it after Update has run works as a real press.",
+    "sure": "tested"
+   },
+   "rightTrigger": {
+    "note": "This frame's state. Setting it after Update has run works as a real press.",
+    "sure": "tested"
+   },
+   "leftStick": {
+    "note": "This frame's state. Setting it after Update has run works as a real press.",
+    "sure": "tested"
+   },
+   "leftTrigger": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "leftGrip": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "rightGrip": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "rightStick": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "leftSecondaryButton": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "leftStickButton": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "rightPrimaryButton": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "rightSecondaryButton": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "rightStickButton": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "menuButton": {
+    "note": "The same for these.",
+    "sure": "clear"
+   },
+   "inputMappings": {
+    "note": "Which button does what.",
+    "sure": "clear"
+   },
+   "CreateDefaultInputMapping": {
+    "note": "Which button does what.",
+    "sure": "clear"
+   },
+   "triggerButtonDeadzone": {
+    "note": "How far a trigger or stick must go to count as a button.",
+    "sure": "clear"
+   },
+   "hatDeadzone": {
+    "note": "How far a trigger or stick must go to count as a button.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Input/XRHand": {
+  "area": "Controllers",
+  "summary": "Left or right.",
+  "sure": "tested"
+ },
+ "Footlong.Input/XRKeyCode": {
+  "area": "Controllers",
+  "summary": "The buttons. H3Lib's ControllerButton has the same numbers.",
+  "sure": "tested",
+  "members": {
+   "Primary": {
+    "note": "A or X.",
+    "sure": "tested"
+   },
+   "Secondary": {
+    "note": "B or Y.",
+    "sure": "tested"
+   },
+   "Stick": {
+    "note": "The stick as two numbers, for GetAxis2D.",
+    "sure": "tested"
+   },
+   "StickButton": {
+    "note": "Clicking the stick.",
+    "sure": "clear"
+   },
+   "StickHatUp": {
+    "note": "The stick pushed up, as a button.",
+    "sure": "tested"
+   },
+   "StickHatDown": {
+    "note": "The stick pushed that way, as a button.",
+    "sure": "clear"
+   },
+   "StickHatLeft": {
+    "note": "The stick pushed that way, as a button.",
+    "sure": "clear"
+   },
+   "StickHatRight": {
+    "note": "The stick pushed that way, as a button.",
+    "sure": "clear"
+   },
+   "Menu": {
+    "note": "The menu button. Where the right controller has none, only the left one works.",
+    "sure": "clear"
+   },
+   "Thumbrest": {
+    "note": "The place to rest your thumb, only for touching.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Input/XRKeyType": {
+  "area": "Controllers",
+  "summary": "Button, one number or two numbers.",
+  "sure": "clear"
+ },
+ "Footlong.Input/ConsumableInput": {
+  "area": "Controllers",
+  "summary": "Lets several things ask for the same button. The one with the highest priority that says yes gets it, so that one press doesn't do two things.",
+  "sure": "clear",
+  "members": {
+   "GetButton": {
+    "note": "The button, but only if it was given to this one.",
+    "sure": "clear"
+   },
+   "GetButtonDown": {
+    "note": "The button, but only if it was given to this one.",
+    "sure": "clear"
+   },
+   "GetButtonUp": {
+    "note": "The button, but only if it was given to this one.",
+    "sure": "clear"
+   },
+   "priority": {
+    "note": "Who goes first.",
+    "sure": "guess"
+   },
+   "consumeDelegate": {
+    "note": "Says whether it wants the button now.",
+    "sure": "clear"
+   },
+   "Subscribe": {
+    "note": "Starts and stops asking.",
+    "sure": "clear"
+   },
+   "Unsubscribe": {
+    "note": "Starts and stops asking.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.InputMapping": {
+  "area": "Controllers",
+  "summary": "One change of buttons: this one acts as that one.",
+  "sure": "clear"
+ },
+ "Footlong.Haptic": {
+  "area": "Controllers",
+  "summary": "Vibration of the controllers. Get it with Haptic.I; Controls.Buzz is easier.",
+  "sure": "tested",
+  "use": "Haptic.I?.PlayHaptic(0.7f, 0.2f, Player_Handedness.Both);",
+  "members": {
+   "PlayHaptic": {
+    "note": "By strength (0 to 1) and seconds, or a ready-made pattern. The first form was called in a test without problems, but nobody has felt it yet.",
+    "sure": "tested"
+   },
+   "StopHaptics": {
+    "note": "Stops it.",
+    "sure": "clear"
+   },
+   "supported": {
+    "note": "Whether this device can vibrate.",
+    "sure": "tested"
+   }
+  }
+ },
+ "Footlong.FootlongHapticClip": {
+  "area": "Controllers",
+  "summary": "A ready-made vibration.",
+  "sure": "clear"
+ },
+ "HapticsClipsSO": {
+  "area": "Controllers",
+  "summary": "The list of vibrations that can be played by name.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfile": {
+  "area": "Controllers",
+  "summary": "One vibration for a thing.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileGrip": {
+  "area": "Controllers",
+  "summary": "Vibrations for taking, moving along and letting go of a grip.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileObject": {
+  "area": "Controllers",
+  "summary": "Vibrations for a thing: putting it away, taking it out, rattling.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileChamber": {
+  "area": "Controllers",
+  "summary": "Vibrations for a round going in or out of a chamber.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileGunBreach": {
+  "area": "Controllers",
+  "summary": "Vibrations for opening and closing a gun.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileGunHammer": {
+  "area": "Controllers",
+  "summary": "Vibrations for a gun's hammer.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileGunHandle": {
+  "area": "Controllers",
+  "summary": "Vibrations for a charging handle.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileGunShot": {
+  "area": "Controllers",
+  "summary": "Vibrations for shots, also with a silencer or slow rounds.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileGunSwitch": {
+  "area": "Controllers",
+  "summary": "Vibrations for a gun's switches.",
+  "sure": "clear"
+ },
+ "Footlong.Content.HapticProfileGunTrigger": {
+  "area": "Controllers",
+  "summary": "Vibrations for a trigger going back.",
+  "sure": "clear"
+ },
+ "Footlong.Platforms.PlatformBase": {
+  "area": "Controllers",
+  "summary": "What differs between headsets: hands, sound and online service. One of its kinds runs.",
+  "sure": "clear",
+  "members": {
+   "GetHandTracking": {
+    "note": "Where the hands and controllers are.",
+    "sure": "clear"
+   },
+   "GetControllerTracking": {
+    "note": "Where the hands and controllers are.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Platforms.Meta.MetaPlatform": {
+  "area": "Controllers",
+  "summary": "The Quest: hands, sign-in and downloads. Some methods here (ThreadWorker, GetObjectOrItemDescription) look like checks of the makers. Leave this class alone.",
+  "sure": "guess"
+ },
+ "Footlong.Platforms.AndroidXRPlatform": {
+  "area": "Controllers",
+  "summary": "Android XR headsets.",
+  "sure": "clear"
+ },
+ "Footlong.Platforms.DeckardPlatform": {
+  "area": "Controllers",
+  "summary": "Probably Valve's headset, after its code name.",
+  "sure": "guess"
+ },
+ "Footlong.Platforms.DesktopPlatform": {
+  "area": "Controllers",
+  "summary": "A PC without a headset, for the makers.",
+  "sure": "clear"
+ },
+ "Footlong.Pause": {
+  "area": "Pause",
+  "summary": "Whether the game is paused. All static, so use Pause.PauseGame() and so on.",
+  "sure": "clear",
+  "use": "GameListener paused = Pause.ListenGamePaused(() => Log.Info(\"paused\"));",
+  "members": {
+   "GamePaused": {
+    "note": "Paused, or going on. Use Pause.ListenGamePaused and Pause.ListenGameUnpaused.",
+    "sure": "clear"
+   },
+   "GameUnpaused": {
+    "note": "Paused, or going on. Use Pause.ListenGamePaused and Pause.ListenGameUnpaused.",
+    "sure": "clear"
+   },
+   "IsPaused": {
+    "note": "Whether it is.",
+    "sure": "clear"
+   },
+   "PauseGame": {
+    "note": "Pauses and goes on. The game counts them, so every pause needs its own unpause.",
+    "sure": "clear"
+   },
+   "UnpauseGame": {
+    "note": "Pauses and goes on. The game counts them, so every pause needs its own unpause.",
+    "sure": "clear"
+   },
+   "ForceUnpauseGame": {
+    "note": "Goes on however many times it was paused.",
+    "sure": "clear"
+   },
+   "BlockPauseUnpause": {
+    "note": "While true, pausing and going on do nothing.",
+    "sure": "guess"
+   },
+   "OnApplicationFocus": {
+    "note": "Unity messages: the headset was taken off, or its own menu opened.",
+    "sure": "clear"
+   },
+   "OnApplicationPause": {
+    "note": "Unity messages: the headset was taken off, or its own menu opened.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PauseMenu": {
+  "area": "Pause",
+  "summary": "The menu with Resume and so on. Get it from Player.I.PauseMenu.",
+  "sure": "clear",
+  "members": {
+   "SetButton": {
+    "note": "Makes one of its buttons say and do something. Which numbers are free depends on the scene. Needs a delegate of the game's.",
+    "sure": "guess"
+   },
+   "DisableButton": {
+    "note": "Hides a button.",
+    "sure": "clear"
+   },
+   "OpenMenu": {
+    "note": "Opens and closes it.",
+    "sure": "clear"
+   },
+   "CloseMenu": {
+    "note": "Opens and closes it.",
+    "sure": "clear"
+   },
+   "TogglePause": {
+    "note": "Opens and closes it.",
+    "sure": "clear"
+   },
+   "ResumeGame": {
+    "note": "Opens and closes it.",
+    "sure": "clear"
+   },
+   "ButtonUnstuck": {
+    "note": "The button that frees a stuck player.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PauseMenuSceneOptions": {
+  "area": "Pause",
+  "summary": "What a scene puts in its pause menu, such as \"Return to hub\".",
+  "sure": "clear",
+  "members": {
+   "returnToScene": {
+    "note": "Where that button goes.",
+    "sure": "clear"
+   },
+   "keepPlayerState": {
+    "note": "Whether you keep what you carry, and your health.",
+    "sure": "clear"
+   },
+   "keepPlayerHealth": {
+    "note": "Whether you keep what you carry, and your health.",
+    "sure": "clear"
+   },
+   "LoadScene": {
+    "note": "Goes there.",
+    "sure": "clear"
+   }
+  }
+ },
+ "MenuActivator": {
+  "area": "Pause",
+  "summary": "Opens the pause menu when the menu button is pressed.",
+  "sure": "clear"
+ },
+ "ViewFade": {
+  "area": "View",
+  "summary": "Fades everything you see to a colour. Static.",
+  "sure": "clear",
+  "use": "ViewFade.FadeToColor(new Color(0, 0, 0, 1), 0.5f, true);\nGameLoop.After(1, () => ViewFade.FadeToColor(new Color(1, 1, 1, 1), 0.5f, true));",
+  "members": {
+   "FadeToColor": {
+    "note": "Fades to this colour in so many seconds; the last value also runs it while the game is paused. It works by tinting the picture, so we think white is normal and black is dark. Test this first: a wrong guess leaves the player blind.",
+    "sure": "guess"
+   }
+  }
+ },
+ "TunnelingVignette": {
+  "area": "View",
+  "summary": "The dark edge around your view while moving, against motion sickness.",
+  "sure": "clear",
+  "members": {
+   "strength": {
+    "note": "How strong.",
+    "sure": "clear"
+   },
+   "SetTargetAperture": {
+    "note": "How far open the view is.",
+    "sure": "guess"
+   },
+   "CurrentFOV": {
+    "note": "How wide the open part is now, and will be.",
+    "sure": "clear"
+   },
+   "TargetFOV": {
+    "note": "How wide the open part is now, and will be.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.OverlayRenderer": {
+  "area": "View",
+  "summary": "A flat picture in front of your eyes, on top of everything, made by its own camera. Loading screens use it.",
+  "sure": "clear",
+  "members": {
+   "Show": {
+    "note": "On and off.",
+    "sure": "clear"
+   },
+   "Hide": {
+    "note": "On and off.",
+    "sure": "clear"
+   },
+   "distance": {
+    "note": "How far away and how big.",
+    "sure": "clear"
+   },
+   "size": {
+    "note": "How far away and how big.",
+    "sure": "clear"
+   },
+   "RenderTexture": {
+    "note": "What it shows.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LightFlashTrigger": {
+  "area": "View",
+  "summary": "A short flash of light at a place.",
+  "sure": "clear",
+  "members": {
+   "Flash": {
+    "note": "Does it.",
+    "sure": "clear"
+   },
+   "color": {
+    "note": "How it looks.",
+    "sure": "clear"
+   },
+   "intensity": {
+    "note": "How it looks.",
+    "sure": "clear"
+   },
+   "radius": {
+    "note": "How it looks.",
+    "sure": "clear"
+   },
+   "duration": {
+    "note": "How it looks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "camjank": {
+  "area": "View",
+  "summary": "Shakes or moves a camera. Looks like a test.",
+  "sure": "guess"
+ },
+ "GraphicsSetter": {
+  "area": "View",
+  "summary": "Sets sharpness and refresh rate when a scene starts.",
+  "sure": "clear",
+  "members": {
+   "targetRefreshRate": {
+    "note": "Pictures per second, and how sharp.",
+    "sure": "clear"
+   },
+   "defaultRenderScale": {
+    "note": "Pictures per second, and how sharp.",
+    "sure": "clear"
+   }
+  }
+ }
+}

@@ -1,0 +1,3474 @@
+{
+ "Footlong.VendOS.VendOS": {
+  "area": "Vendo",
+  "summary": "The computer on a vendo: its apps, the home screen, going back and forth, and paying. Every vendo has its own. To add an app, use H3Lib's VendoApp; it takes care of everything here.",
+  "sure": "tested",
+  "use": "// Any vendo that is on: open its first app\nforeach (var os in GameObjects.All<VendOS>())\n    if (os._allApps?.FirstOrDefault(a => a!.Unlocked) is { } app) os.NavigateAppState(app, 0);",
+  "members": {
+   "Start": {
+    "note": "Unity message: the vendo starts. It only does when the player comes near, about 40 seconds into a test run. Hook it to change a vendo before the original (apps are collected in it) or after.",
+    "sure": "tested"
+   },
+   "Vendo": {
+    "note": "The machine it is on.",
+    "sure": "tested"
+   },
+   "InHubMode": {
+    "note": "The kind of vendo. In sandbox mode everything is free. Set them after Start has run: Sandbox Vendo does this.",
+    "sure": "tested"
+   },
+   "InSandboxMode": {
+    "note": "The kind of vendo. In sandbox mode everything is free. Set them after Start has run: Sandbox Vendo does this.",
+    "sure": "tested"
+   },
+   "InChallengeRangeMode": {
+    "note": "Other kinds.",
+    "sure": "clear"
+   },
+   "InFreeplayMode": {
+    "note": "Other kinds.",
+    "sure": "clear"
+   },
+   "UseResources": {
+    "note": "Whether things cost meat, mustard and metal here.",
+    "sure": "guess"
+   },
+   "AllApps": {
+    "note": "The apps it has. In C# use _allApps; AllApps only gives a pointer.",
+    "sure": "clear"
+   },
+   "_allApps": {
+    "note": "The apps it has. In C# use _allApps; AllApps only gives a pointer.",
+    "sure": "clear"
+   },
+   "_appContainer": {
+    "note": "The object all apps are under.",
+    "sure": "tested"
+   },
+   "CurrentApp": {
+    "note": "The app that is open.",
+    "sure": "tested"
+   },
+   "CurrentAppState": {
+    "note": "The open app and where in it.",
+    "sure": "clear"
+   },
+   "NavigateAppState": {
+    "note": "Opens an app. The second value says where in the app; 0 for the start.",
+    "sure": "tested"
+   },
+   "NavigateHome": {
+    "note": "To the home screen.",
+    "sure": "tested"
+   },
+   "NavigateBackward": {
+    "note": "The Back and Forward buttons.",
+    "sure": "tested"
+   },
+   "NavigateForward": {
+    "note": "The Back and Forward buttons.",
+    "sure": "tested"
+   },
+   "CanNavigateHome": {
+    "note": "Whether those work now.",
+    "sure": "clear"
+   },
+   "CanNavigateBackward": {
+    "note": "Whether those work now.",
+    "sure": "clear"
+   },
+   "CanNavigateForward": {
+    "note": "Whether those work now.",
+    "sure": "clear"
+   },
+   "Navigated": {
+    "note": "It went to another app or page. Use ListenNavigated.",
+    "sure": "tested"
+   },
+   "_historyBackward": {
+    "note": "Where Back goes to: a Stack, which the wrappers give as a pointer.",
+    "sure": "tested"
+   },
+   "_shootUIHandler": {
+    "note": "Turns bullet holes in the screen into clicks. See GetHitToUISpace.",
+    "sure": "tested"
+   },
+   "_homeApp": {
+    "note": "The home screen, which is an app too.",
+    "sure": "clear"
+   },
+   "_unlockedApps": {
+    "note": "The apps the player has.",
+    "sure": "clear"
+   },
+   "_notConnected": {
+    "note": "Pictures for a vendo without its parts, and for a warning.",
+    "sure": "clear"
+   },
+   "_connectedIcon": {
+    "note": "Pictures for a vendo without its parts, and for a warning.",
+    "sure": "clear"
+   },
+   "_warningScreen": {
+    "note": "Pictures for a vendo without its parts, and for a warning.",
+    "sure": "clear"
+   },
+   "_gameVersionText": {
+    "note": "The game version in the corner.",
+    "sure": "clear"
+   },
+   "ScrapeApps": {
+    "note": "Collects the apps under _appContainer. Runs at the start.",
+    "sure": "guess"
+   },
+   "InitUnlockedApps": {
+    "note": "Works out which apps the player has. Runs at the start.",
+    "sure": "guess"
+   },
+   "Initialize": {
+    "note": "Ties it to its machine.",
+    "sure": "guess"
+   },
+   "Exit": {
+    "note": "What the Exit button does.",
+    "sure": "guess"
+   },
+   "GetCurrency": {
+    "note": "What this vendo can spend.",
+    "sure": "clear"
+   },
+   "GetCurrencyCaps": {
+    "note": "The most it can hold.",
+    "sure": "clear"
+   },
+   "AddCurrency": {
+    "note": "Gives or takes meat, mustard, metal and money. Warning: in the hub these are the player's real ones, and saved. TrySubtractCurrency does nothing and returns false if there isn't enough.",
+    "sure": "clear"
+   },
+   "SubtractCurrency": {
+    "note": "Gives or takes meat, mustard, metal and money. Warning: in the hub these are the player's real ones, and saved. TrySubtractCurrency does nothing and returns false if there isn't enough.",
+    "sure": "clear"
+   },
+   "TrySubtractCurrency": {
+    "note": "Gives or takes meat, mustard, metal and money. Warning: in the hub these are the player's real ones, and saved. TrySubtractCurrency does nothing and returns false if there isn't enough.",
+    "sure": "clear"
+   },
+   "InternalCurrency": {
+    "note": "Meat and such kept in the vendo itself, shared by all vendos.",
+    "sure": "guess"
+   },
+   "_sharedInternalCurrency": {
+    "note": "Meat and such kept in the vendo itself, shared by all vendos.",
+    "sure": "guess"
+   },
+   "SaveData": {
+    "note": "Warning, saved: the items uploaded with CHIPs.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.VendOS.VendOS/AppState": {
+  "area": "Vendo",
+  "summary": "A place in the vendo's history: an app, and where in it.",
+  "sure": "tested",
+  "members": {
+   "App": {
+    "note": "The app, and its own idea of the place (often none).",
+    "sure": "tested"
+   },
+   "State": {
+    "note": "The app, and its own idea of the place (often none).",
+    "sure": "tested"
+   }
+  }
+ },
+ "Footlong.VendOS.VendOS/NavigateDelegate": {
+  "area": "Vendo",
+  "summary": "The kind of function Navigated wants: from where, to where. ListenNavigated makes it for you.",
+  "sure": "tested"
+ },
+ "Footlong.VendOS.VendOS/VendOsSaveData": {
+  "area": "Vendo",
+  "summary": "Warning, saved: which items have been uploaded.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.App": {
+  "area": "Vendo",
+  "summary": "One app on a vendo. All of the game's apps are kinds of this. For your own, use H3Lib's VendoApp.",
+  "sure": "tested",
+  "members": {
+   "_appName": {
+    "note": "Its name, colour and picture. Set them before the vendo starts. The icon must be made as VendoApps.MakeSprite does, or Unity crashes.",
+    "sure": "tested"
+   },
+   "_appColor": {
+    "note": "Its name, colour and picture. Set them before the vendo starts. The icon must be made as VendoApps.MakeSprite does, or Unity crashes.",
+    "sure": "tested"
+   },
+   "_appIcon": {
+    "note": "Its name, colour and picture. Set them before the vendo starts. The icon must be made as VendoApps.MakeSprite does, or Unity crashes.",
+    "sure": "tested"
+   },
+   "AppName": {
+    "note": "The same, for reading.",
+    "sure": "clear"
+   },
+   "AppColor": {
+    "note": "The same, for reading.",
+    "sure": "clear"
+   },
+   "AppIcon": {
+    "note": "The same, for reading.",
+    "sure": "clear"
+   },
+   "IsCurrentApp": {
+    "note": "Whether it is open.",
+    "sure": "tested"
+   },
+   "Unlocked": {
+    "note": "Whether the player has it.",
+    "sure": "clear"
+   },
+   "VendOS": {
+    "note": "The vendo it is on.",
+    "sure": "clear"
+   },
+   "_retainedView": {
+    "note": "What fades in and out when the app opens and closes.",
+    "sure": "tested"
+   },
+   "_raycasters": {
+    "note": "What pointers can click. The list must exist, even if it is empty.",
+    "sure": "tested"
+   },
+   "_unlockedGameModeDefinitions": {
+    "note": "In which game modes and scenes it is there. The lists must exist; empty is fine.",
+    "sure": "tested"
+   },
+   "_unlockedSceneDefinitions": {
+    "note": "In which game modes and scenes it is there. The lists must exist; empty is fine.",
+    "sure": "tested"
+   },
+   "_disabledByDefault": {
+    "note": "Not there until unlocked, for example by a CHIP.",
+    "sure": "guess"
+   },
+   "Opened": {
+    "note": "The app was opened or closed. Virtual, and hooks on them work.",
+    "sure": "tested"
+   },
+   "Closed": {
+    "note": "The app was opened or closed. Virtual, and hooks on them work.",
+    "sure": "tested"
+   },
+   "Initialize": {
+    "note": "Runs once when the vendo starts. Each app has its own version.",
+    "sure": "clear"
+   },
+   "ApplyState": {
+    "note": "Goes to a place in the app. Each app has its own version.",
+    "sure": "clear"
+   },
+   "Open": {
+    "note": "Inside of opening. Use VendOS.NavigateAppState, or the history gets confused.",
+    "sure": "guess"
+   },
+   "Close": {
+    "note": "Inside of opening. Use VendOS.NavigateAppState, or the history gets confused.",
+    "sure": "guess"
+   },
+   "SetVisible": {
+    "note": "Inside of opening. Use VendOS.NavigateAppState, or the history gets confused.",
+    "sure": "guess"
+   },
+   "OnInit": {
+    "note": "Runs when it has started.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.App/IAppState": {
+  "area": "Vendo",
+  "summary": "A place in an app. Must be one of the game's own classes; H3Lib borrows the wiki's WikiAppState for its pages.",
+  "sure": "clear"
+ },
+ "Footlong.Vendo": {
+  "area": "Vendo",
+  "summary": "The machine itself: shelf, chute and CHIP slots. Its screen is a VendOS. Copying it with Object.Instantiate works, if done before its VendOS has started.",
+  "sure": "tested",
+  "use": "foreach (Vendo vendo in GameObjects.All<Vendo>())\n    vendo.ListenOnChipsChanged(() => Log.Info(\"a CHIP went in or out\"));",
+  "members": {
+   "_vendOS": {
+    "note": "Its computer.",
+    "sure": "tested"
+   },
+   "_chipItem": {
+    "note": "The item for a CHIP, as a GameRef.",
+    "sure": "tested"
+   },
+   "soundCooldown": {
+    "note": "A BoolTimer: a struct, so copy, change and assign it back.",
+    "sure": "tested"
+   },
+   "SpawnPosition": {
+    "note": "Where bought things appear.",
+    "sure": "clear"
+   },
+   "SpawnShelfExtended": {
+    "note": "Whether the shelf is out.",
+    "sure": "clear"
+   },
+   "IsSpawnShelfFullyExtended": {
+    "note": "Whether the shelf is out.",
+    "sure": "clear"
+   },
+   "SpawnShelfSensor": {
+    "note": "What lies on the shelf or in the chute. See VendoObjectSensor.",
+    "sure": "clear"
+   },
+   "RecycleChuteSensor": {
+    "note": "What lies on the shelf or in the chute. See VendoObjectSensor.",
+    "sure": "clear"
+   },
+   "RecycleChuteOpened": {
+    "note": "Whether the chute is open.",
+    "sure": "clear"
+   },
+   "AttachedCHIPs": {
+    "note": "The CHIPs in it.",
+    "sure": "clear"
+   },
+   "OnChipsChanged": {
+    "note": "A CHIP or coil went in or out. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnSynthCoilChanged": {
+    "note": "A CHIP or coil went in or out. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "SynthCoilExists": {
+    "note": "The coil that a vendo needs in some places, and whether it works.",
+    "sure": "clear"
+   },
+   "SynthCoilBroken": {
+    "note": "The coil that a vendo needs in some places, and whether it works.",
+    "sure": "clear"
+   },
+   "HasFunctionalSynthCoil": {
+    "note": "The coil that a vendo needs in some places, and whether it works.",
+    "sure": "clear"
+   },
+   "SpawnChip": {
+    "note": "Makes a CHIP in one of its slots.",
+    "sure": "guess"
+   },
+   "Pooper": {
+    "note": "Gives out meat, mustard and metal as things.",
+    "sure": "guess"
+   },
+   "GiveResources": {
+    "note": "Test tools of the makers. Warning: may change what is saved.",
+    "sure": "guess"
+   },
+   "DebugCHIP": {
+    "note": "Test tools of the makers. Warning: may change what is saved.",
+    "sure": "guess"
+   },
+   "Update": {
+    "note": "Unity message.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendoObjectSensor": {
+  "area": "Vendo",
+  "summary": "Sees what lies on a shelf or in a chute.",
+  "sure": "clear",
+  "members": {
+   "SensedObjects": {
+    "note": "What it sees, as a list with one array per thing.",
+    "sure": "clear"
+   },
+   "SensedObjectsChanged": {
+    "note": "Something came or went.",
+    "sure": "clear"
+   },
+   "SenseStorageContents": {
+    "note": "Whether it looks inside bags too.",
+    "sure": "clear"
+   },
+   "SenseObjects": {
+    "note": "Looks now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOPoint": {
+  "area": "Vendo",
+  "summary": "A place in a scene where a vendo can stand.",
+  "sure": "clear",
+  "members": {
+   "All": {
+    "note": "All of them in this scene.",
+    "sure": "clear"
+   },
+   "SpawnVendo": {
+    "note": "Puts a vendo there, from its item.",
+    "sure": "guess"
+   },
+   "Occupied": {
+    "note": "Whether there is one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CHIP": {
+  "area": "Vendo",
+  "summary": "The stick you carry unlocked items and apps on, from a mission to the hub's vendo.",
+  "sure": "clear",
+  "members": {
+   "StoredItems": {
+    "note": "What is on it: items, and apps by name.",
+    "sure": "clear"
+   },
+   "StoredApps": {
+    "note": "What is on it: items, and apps by name.",
+    "sure": "clear"
+   },
+   "IsBroken": {
+    "note": "Whether it is broken.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CHIPSocket": {
+  "area": "Vendo",
+  "summary": "A slot for a CHIP.",
+  "sure": "clear",
+  "members": {
+   "CurrentChip": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "HasChip": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "HasLockedChip": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "OnCHIPInserted": {
+    "note": "A CHIP went in, out, or was locked. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnCHIPRemoved": {
+    "note": "A CHIP went in, out, or was locked. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnCHIPLocked": {
+    "note": "A CHIP went in, out, or was locked. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnCHIPUnlocked": {
+    "note": "A CHIP went in, out, or was locked. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "InsertChip": {
+    "note": "Puts one in or takes it out.",
+    "sure": "clear"
+   },
+   "RemoveChip": {
+    "note": "Puts one in or takes it out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.Extensions": {
+  "area": "Vendo",
+  "summary": "Small helpers for the vendo: item names for people, related items, facts about an item.",
+  "sure": "clear",
+  "members": {
+   "GetAllRelatedItems": {
+    "note": "Magazines, rounds and such that go with an item.",
+    "sure": "clear"
+   },
+   "BeautifiedEnumName": {
+    "note": "Turns a name from the code into one for people.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.HelpModal": {
+  "area": "Vendo",
+  "summary": "A help window on the vendo.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.Home.VendOSHome": {
+  "area": "Vendo",
+  "summary": "The home screen, with a button for every app. It scrolls by itself with more than about 15 apps.",
+  "sure": "tested",
+  "members": {
+   "LaunchApp": {
+    "note": "Opens an app.",
+    "sure": "clear"
+   },
+   "_launchers": {
+    "note": "The buttons, and what lays them out.",
+    "sure": "clear"
+   },
+   "_appGrid": {
+    "note": "The buttons, and what lays them out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.Home.AppLauncher": {
+  "area": "Vendo",
+  "summary": "One app's button on the home screen.",
+  "sure": "tested",
+  "members": {
+   "_app": {
+    "note": "The app it opens.",
+    "sure": "tested"
+   },
+   "AppLogo": {
+    "note": "Its picture and colour.",
+    "sure": "clear"
+   },
+   "Background": {
+    "note": "Its picture and colour.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.Header.HeaderBar": {
+  "area": "Vendo",
+  "summary": "The bar at the top, with the open app's picture and colour.",
+  "sure": "clear",
+  "members": {
+   "UpdateHeader": {
+    "note": "Shows the current app again.",
+    "sure": "clear"
+   },
+   "VendOSOnNavigated": {
+    "note": "Runs when the vendo goes somewhere.",
+    "sure": "tested"
+   }
+  }
+ },
+ "Footlong.VendOS.Header.HeaderButton": {
+  "area": "Vendo",
+  "summary": "Back, Forward, Exit or Home in that bar.",
+  "sure": "tested"
+ },
+ "Footlong.VendOS.Header.HeaderButton/HeaderButtonType": {
+  "area": "Vendo",
+  "summary": "Which of them it is.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.Header.HeaderResourceBar": {
+  "area": "Vendo",
+  "summary": "How much meat, mustard and metal there is.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.UI.VendOSToggle": {
+  "area": "Vendo controls",
+  "summary": "An on/off switch on the vendo. In your own app: page.Toggle.",
+  "sure": "tested",
+  "members": {
+   "OnChange": {
+    "note": "It was switched.",
+    "sure": "tested"
+   },
+   "_getValue": {
+    "note": "The function it asks for its value.",
+    "sure": "tested"
+   },
+   "IsOn": {
+    "note": "How it stands.",
+    "sure": "clear"
+   },
+   "SetValues": {
+    "note": "Fills it in, or asks for the value again.",
+    "sure": "clear"
+   },
+   "RefreshValue": {
+    "note": "Fills it in, or asks for the value again.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.UI.VendOSSlider": {
+  "area": "Vendo controls",
+  "summary": "What the two sliders have in common.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.UI.FreeVendOSSlider": {
+  "area": "Vendo controls",
+  "summary": "A slider for any number. In your own app: page.Slider.",
+  "sure": "tested",
+  "members": {
+   "OnChange": {
+    "note": "It was moved; the function it asks for its value.",
+    "sure": "tested"
+   },
+   "_getValue": {
+    "note": "It was moved; the function it asks for its value.",
+    "sure": "tested"
+   },
+   "RoundToInt": {
+    "note": "Whole numbers only.",
+    "sure": "clear"
+   },
+   "SetOptions": {
+    "note": "Fills in name, range and value.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.UI.FixedVendOSSlider": {
+  "area": "Vendo controls",
+  "summary": "A slider with a few named steps. In your own app: page.Choice.",
+  "sure": "tested",
+  "members": {
+   "OnChange": {
+    "note": "It was moved; the function it asks for its value.",
+    "sure": "tested"
+   },
+   "_getValue": {
+    "note": "It was moved; the function it asks for its value.",
+    "sure": "tested"
+   },
+   "SetOptions": {
+    "note": "Fills in the names.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.UI.AlphabeticalScrollbar": {
+  "area": "Vendo controls",
+  "summary": "A scrollbar for a list by letter.",
+  "sure": "guess"
+ },
+ "Footlong.VendOS.UI.OpenKeyboardOnSelectTextField": {
+  "area": "Vendo controls",
+  "summary": "Opens the headset's own keyboard for a text field. H3Lib's page.Input has its own keyboard; this one isn't tried under Venture.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.FivR.FivR": {
+  "area": "Vendo apps",
+  "summary": "FivR, the app that high-fives you. The simplest app, so it is the one to copy or learn from.",
+  "sure": "tested",
+  "members": {
+   "Update": {
+    "note": "Unity message: watches your hands. Skip it for a copy of the app, or slapping your page counts as a high-five.",
+    "sure": "tested"
+   },
+   "DoHighFive": {
+    "note": "Gives a high-five, with that hand.",
+    "sure": "tested"
+   },
+   "OnHighFive": {
+    "note": "You high-fived it. Use ListenOnHighFive.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.FivR.HighFiveCounter": {
+  "area": "Vendo apps",
+  "summary": "Writes the number of high-fives on FivR's page. It does that in its Start, over any text you put there before; disable it on a copy.",
+  "sure": "tested"
+ },
+ "Footlong.VendOS.ConfiguR.ConfiguR": {
+  "area": "Vendo apps",
+  "summary": "ConfiguR, the settings app. H3Lib copies its switches, sliders and buttons for your pages.",
+  "sure": "tested",
+  "members": {
+   "_vendOSToggle": {
+    "note": "The switch and sliders to copy.",
+    "sure": "tested"
+   },
+   "_freeVendOSSlider": {
+    "note": "The switch and sliders to copy.",
+    "sure": "tested"
+   },
+   "_fixedVendOSSlider": {
+    "note": "The switch and sliders to copy.",
+    "sure": "tested"
+   },
+   "_settingButton": {
+    "note": "The buttons to copy.",
+    "sure": "clear"
+   },
+   "_tabButton": {
+    "note": "The buttons to copy.",
+    "sure": "clear"
+   },
+   "CommitChange": {
+    "note": "A setting was changed. Warning: probably saves the settings.",
+    "sure": "clear"
+   },
+   "LoadTab": {
+    "note": "Shows one group of settings.",
+    "sure": "clear"
+   },
+   "CalibrateSeatedHeight": {
+    "note": "Measures how high you sit.",
+    "sure": "clear"
+   },
+   "_showHiddenCategories": {
+    "note": "Also shows the hidden settings.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.VendOS.ConfiguR.ConfiguR/InputData": {
+  "area": "Vendo apps",
+  "summary": "One setting on the page: name, kind, range, and what to do.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ConfiguR.ConfiguR/SettingsAppState": {
+  "area": "Vendo apps",
+  "summary": "A place in the settings app: which group.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ChipR.ChipR": {
+  "area": "Vendo apps",
+  "summary": "ChipR shows what is on the CHIP in the vendo, and uploads it in the hub. Can't be used by shooting the screen.",
+  "sure": "clear",
+  "members": {
+   "ItemsToUpload": {
+    "note": "New items on the CHIP.",
+    "sure": "clear"
+   },
+   "StartUpload": {
+    "note": "Warning: uploads them, which unlocks them in the player's save.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ChipR.UploadPanel": {
+  "area": "Vendo apps",
+  "summary": "The progress of an upload.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ChipR.ChipRLabel": {
+  "area": "Vendo apps",
+  "summary": "One line of text.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.RecyclR.RecyclR": {
+  "area": "Vendo apps",
+  "summary": "RecyclR turns what is in the chute into meat, mustard and metal. Can't be used by shooting the screen.",
+  "sure": "clear",
+  "members": {
+   "DoRecycle": {
+    "note": "Warning: destroys the things in the chute and saves what you get.",
+    "sure": "clear"
+   },
+   "GetResources": {
+    "note": "What a thing would give.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.RecyclR.RecyclrCapacityPanel": {
+  "area": "Vendo apps",
+  "summary": "How full the vendo's stores are.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.RecyclR.ResourceExtractionSection": {
+  "area": "Vendo apps",
+  "summary": "Takes meat, mustard and metal out as things you can carry.",
+  "sure": "clear",
+  "members": {
+   "PoopMeat": {
+    "note": "Takes that out. Warning: it leaves the player's saved store.",
+    "sure": "clear"
+   },
+   "PoopMustard": {
+    "note": "Takes that out. Warning: it leaves the player's saved store.",
+    "sure": "clear"
+   },
+   "PoopMetal": {
+    "note": "Takes that out. Warning: it leaves the player's saved store.",
+    "sure": "clear"
+   },
+   "PoopEverything": {
+    "note": "Takes that out. Warning: it leaves the player's saved store.",
+    "sure": "clear"
+   },
+   "MinimumResourceExtraction": {
+    "note": "At least 200 at a time.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.UpgradR.UpgradR": {
+  "area": "Vendo apps",
+  "summary": "UpgradR, where you buy upgrades for the base. Can't be used by shooting the screen.",
+  "sure": "clear",
+  "members": {
+   "Upgrades": {
+    "note": "All upgrades.",
+    "sure": "clear"
+   },
+   "LoadCategory": {
+    "note": "Shows one kind.",
+    "sure": "clear"
+   },
+   "UpgradeComplete": {
+    "note": "An upgrade was bought.",
+    "sure": "guess"
+   },
+   "ResetUpgrades": {
+    "note": "Warning: probably takes all upgrades away, in the player's save.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.VendOS.UpgradR.UpgradableItem": {
+  "area": "Vendo apps",
+  "summary": "One upgrade in the list.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.UpgradR.UpgradableCategory": {
+  "area": "Vendo apps",
+  "summary": "One kind of upgrades in the list.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.UpgradR.UpgradePanel": {
+  "area": "Vendo apps",
+  "summary": "Price and button of an upgrade.",
+  "sure": "clear",
+  "members": {
+   "Upgrade": {
+    "note": "Warning: buys it, or first asks whether you are sure. Buying is saved.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.VendOS.UpgradR.UpgradeModal": {
+  "area": "Vendo apps",
+  "summary": "\"Are you sure?\" for an upgrade.",
+  "sure": "clear",
+  "members": {
+   "DoUpgrade": {
+    "note": "Warning: buys it. Saved.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.UpgradR.CheatModal": {
+  "area": "Vendo apps",
+  "summary": "The warning before cheats are switched on.",
+  "sure": "clear",
+  "members": {
+   "EnableCheats": {
+    "note": "Warning: probably marks this save as one that used cheats, for good. See CheatManager.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.VendOS.UpgradR.UpgradeProgress": {
+  "area": "Vendo apps",
+  "summary": "How far an upgrade is, as a bar or as dots.",
+  "sure": "clear"
+ },
+ "Footlong.CheatManager": {
+  "area": "Vendo apps",
+  "summary": "Remembers whether cheats were ever used in this save.",
+  "sure": "clear",
+  "members": {
+   "IsAFilthyCheater": {
+    "note": "Warning, saved: true once they were. Setting it marks the player's save.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawner": {
+  "area": "Item spawner",
+  "summary": "The vendo's item spawner, and the vault with things you saved. To just spawn something, use GameItems.Spawn: it needs no vendo and costs nothing.",
+  "sure": "clear",
+  "use": "foreach (var spawner in GameObjects.All<ItemSpawner>())\n    spawner.GoToItem(GameItems.Find(\"AK74\"));",
+  "members": {
+   "SpawnItem": {
+    "note": "Makes one or more of an item on the shelf. Whether these also take the price is not known.",
+    "sure": "clear"
+   },
+   "SpawnItems": {
+    "note": "Makes one or more of an item on the shelf. Whether these also take the price is not known.",
+    "sure": "clear"
+   },
+   "GoToItem": {
+    "note": "Shows an item's page.",
+    "sure": "clear"
+   },
+   "ShowItem": {
+    "note": "Shows an item, a folder, or the start.",
+    "sure": "clear"
+   },
+   "ShowDirectory": {
+    "note": "Shows an item, a folder, or the start.",
+    "sure": "clear"
+   },
+   "ShowHomePage": {
+    "note": "Shows an item, a folder, or the start.",
+    "sure": "clear"
+   },
+   "ShowVaultContents": {
+    "note": "Shows what you saved.",
+    "sure": "clear"
+   },
+   "ShowVaultObject": {
+    "note": "Shows what you saved.",
+    "sure": "clear"
+   },
+   "ShowVaultLoadout": {
+    "note": "Shows what you saved.",
+    "sure": "clear"
+   },
+   "ShowVaultScene": {
+    "note": "Shows what you saved.",
+    "sure": "clear"
+   },
+   "ShouldItemBeVisible": {
+    "note": "Whether an item is listed, and whether the player has it. The place to hook to unlock everything here, but the game calls them directly, so a hook may not catch it.",
+    "sure": "guess"
+   },
+   "ShouldItemBeAccessible": {
+    "note": "Whether an item is listed, and whether the player has it. The place to hook to unlock everything here, but the game calls them directly, so a hook may not catch it.",
+    "sure": "guess"
+   },
+   "ShowHiddenItems": {
+    "note": "Also lists items that are hidden normally.",
+    "sure": "guess"
+   },
+   "TypeFilter": {
+    "note": "Which items are listed, and in which order: by type, set, country, era, letter or year.",
+    "sure": "clear"
+   },
+   "CurrentDirectoryMode": {
+    "note": "Which items are listed, and in which order: by type, set, country, era, letter or year.",
+    "sure": "clear"
+   },
+   "OnItemFilterChange": {
+    "note": "Those changed.",
+    "sure": "clear"
+   },
+   "OnDirectoryModeChange": {
+    "note": "Those changed.",
+    "sure": "clear"
+   },
+   "OnLoadingStateChange": {
+    "note": "Those changed.",
+    "sure": "clear"
+   },
+   "Refresh": {
+    "note": "Builds the list again.",
+    "sure": "clear"
+   },
+   "SpawnModal": {
+    "note": "The \"buy this?\" window, and the sound of spawning.",
+    "sure": "clear"
+   },
+   "_spawnFMODEvent": {
+    "note": "The \"buy this?\" window, and the sound of spawning.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawner/DirectoryMode": {
+  "area": "Item spawner",
+  "summary": "The order of the folders.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawner/VaultFileType": {
+  "area": "Item spawner",
+  "summary": "What the vault holds: a set of clothes and gear, an object, or a whole scene.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawner/ItemSpawnerState": {
+  "area": "Item spawner",
+  "summary": "Whether it shows the items or the vault.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawner/ArmoryAppState": {
+  "area": "Item spawner",
+  "summary": "A place in the items: a folder or an item.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawner/VaultAppState": {
+  "area": "Item spawner",
+  "summary": "A place in the vault.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemItemSpawnerPage": {
+  "area": "Item spawner",
+  "summary": "The page of one item, with facts, price and buttons.",
+  "sure": "clear",
+  "members": {
+   "Item": {
+    "note": "Which item.",
+    "sure": "clear"
+   },
+   "Spawn": {
+    "note": "The buttons for one and for eight.",
+    "sure": "clear"
+   },
+   "SpawnEight": {
+    "note": "The buttons for one and for eight.",
+    "sure": "clear"
+   },
+   "OpenFillWithModal": {
+    "note": "Fill what is on the shelf with this round, or empty it.",
+    "sure": "clear"
+   },
+   "OpenEmptyModal": {
+    "note": "Fill what is on the shelf with this round, or empty it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ItemSpawner.DirectoryItemSpawnerPage": {
+  "area": "Item spawner",
+  "summary": "The list of folders and items.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawnerItem": {
+  "area": "Item spawner",
+  "summary": "One button in that list.",
+  "sure": "clear",
+  "members": {
+   "OnClick": {
+    "note": "Presses it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawnerDataSource": {
+  "area": "Item spawner",
+  "summary": "Fills the list while you scroll, using the same few buttons again.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.IItemSpawnerDirectory": {
+  "area": "Item spawner",
+  "summary": "A folder: its name, what is in it, and what it is in.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.IItemSpawnerDirectoryProvider": {
+  "area": "Item spawner",
+  "summary": "Makes the folders.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawnerFolderProvider": {
+  "area": "Item spawner",
+  "summary": "Makes the folders by type, from the game's own list.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemRelatedItem": {
+  "area": "Item spawner",
+  "summary": "An item that goes with this one, such as its magazine.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemPrice": {
+  "area": "Item spawner",
+  "summary": "A price in meat, mustard and metal.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.PlayerResources": {
+  "area": "Item spawner",
+  "summary": "What the player has, next to a price.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.SpawnModal": {
+  "area": "Item spawner",
+  "summary": "The \"buy this?\" window.",
+  "sure": "clear",
+  "members": {
+   "DoSpawn": {
+    "note": "Yes. Warning: pays, which is saved in the hub.",
+    "sure": "clear"
+   },
+   "Cancel": {
+    "note": "No.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawnerFillWithModal": {
+  "area": "Item spawner",
+  "summary": "The window to fill magazines and guns on the shelf.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawnerFillableInfo": {
+  "area": "Item spawner",
+  "summary": "One magazine or gun in it.",
+  "sure": "clear",
+  "members": {
+   "DoLoad": {
+    "note": "Fills it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawnerEmptyItemModal": {
+  "area": "Item spawner",
+  "summary": "The window to empty them.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.ItemSpawnerEmptyableInfo": {
+  "area": "Item spawner",
+  "summary": "One magazine or gun in it.",
+  "sure": "clear",
+  "members": {
+   "DoUnLoad": {
+    "note": "Empties it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ItemSpawner.VaultListItemSpawnerPage": {
+  "area": "Item spawner",
+  "summary": "The vault's list, with saving, loading and deleting.",
+  "sure": "clear",
+  "members": {
+   "SaveObject": {
+    "note": "Warning: writes a file with what is on the shelf, what you wear, or the whole scene.",
+    "sure": "clear"
+   },
+   "SaveLoadout": {
+    "note": "Warning: writes a file with what is on the shelf, what you wear, or the whole scene.",
+    "sure": "clear"
+   },
+   "SaveScene": {
+    "note": "Warning: writes a file with what is on the shelf, what you wear, or the whole scene.",
+    "sure": "clear"
+   },
+   "LoadObject": {
+    "note": "Brings it back. LoadLoadout replaces what you wear.",
+    "sure": "clear"
+   },
+   "LoadLoadout": {
+    "note": "Brings it back. LoadLoadout replaces what you wear.",
+    "sure": "clear"
+   },
+   "LoadScene": {
+    "note": "Brings it back. LoadLoadout replaces what you wear.",
+    "sure": "clear"
+   },
+   "PromptDelete": {
+    "note": "Asks whether to delete one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ItemSpawner.VaultItemConfirmDeletePanel": {
+  "area": "Item spawner",
+  "summary": "\"Delete this?\"",
+  "sure": "clear",
+  "members": {
+   "Delete": {
+    "note": "Warning: deletes the player's file for good.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.ItemSpawner.VaultListItem": {
+  "area": "Item spawner",
+  "summary": "One saved thing in the list.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.VaultItemSavePanel": {
+  "area": "Item spawner",
+  "summary": "Saves what is on the shelf.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.VaultItemLoadPanel": {
+  "area": "Item spawner",
+  "summary": "Loads a saved object, for its price.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.VaultLoadoutSavePanel": {
+  "area": "Item spawner",
+  "summary": "Saves what you wear and carry.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.VaultLoadoutLoadPanel": {
+  "area": "Item spawner",
+  "summary": "Loads that.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.VaultSceneSavePanel": {
+  "area": "Item spawner",
+  "summary": "Saves the whole scene.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.ItemSpawner.VaultSceneLoadPanel": {
+  "area": "Item spawner",
+  "summary": "Loads that.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.WienRpedia.WienRpedia": {
+  "area": "Wiki",
+  "summary": "WienRpedia, the wiki app. You unlock pages by scanning things.",
+  "sure": "clear",
+  "members": {
+   "PageLookup": {
+    "note": "All pages by name, and those everybody has.",
+    "sure": "clear"
+   },
+   "DefaultPages": {
+    "note": "All pages by name, and those everybody has.",
+    "sure": "clear"
+   },
+   "TagLookup": {
+    "note": "Pages by tag.",
+    "sure": "clear"
+   },
+   "ApplyState": {
+    "note": "Goes to a page. Its place is a WikiAppState with the page's name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.WienRpedia.WienRpedia/WikiAppState": {
+  "area": "Wiki",
+  "summary": "A place in the wiki: just a text. H3Lib uses it for the pages of your own app, because it can hold any text.",
+  "sure": "tested",
+  "members": {
+   "Page": {
+    "note": "That text.",
+    "sure": "tested"
+   }
+  }
+ },
+ "Footlong.VendOS.WienRpedia.WikiPage": {
+  "area": "Wiki",
+  "summary": "A page of the wiki. List them with GameContent.All<WikiPage>().",
+  "sure": "clear",
+  "members": {
+   "Title": {
+    "note": "Its texts, in the player's language.",
+    "sure": "clear"
+   },
+   "Body": {
+    "note": "Its texts, in the player's language.",
+    "sure": "clear"
+   },
+   "Author": {
+    "note": "Its texts, in the player's language.",
+    "sure": "clear"
+   },
+   "Description": {
+    "note": "Its texts, in the player's language.",
+    "sure": "clear"
+   },
+   "Tags": {
+    "note": "Its tags.",
+    "sure": "clear"
+   },
+   "IsUnlocked": {
+    "note": "Whether the player can read it, and has scanned everything for it.",
+    "sure": "clear"
+   },
+   "IsUnlockedByDefault": {
+    "note": "Whether the player can read it, and has scanned everything for it.",
+    "sure": "clear"
+   },
+   "IsComplete": {
+    "note": "Whether the player can read it, and has scanned everything for it.",
+    "sure": "clear"
+   },
+   "GetScanProgress": {
+    "note": "How many things were scanned, out of how many.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.WienRpedia.WikiTag": {
+  "area": "Wiki",
+  "summary": "A tag for pages.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.WienRpedia.WikiDefinition": {
+  "area": "Wiki",
+  "summary": "A word explained at the side of a page.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.WienRpedia.WienRPediaDonationBanner": {
+  "area": "Wiki",
+  "summary": "The banner that asks for 5 monies, like another wiki does.",
+  "sure": "clear",
+  "members": {
+   "PayMonies": {
+    "note": "Warning: pays them from the player's saved money.",
+    "sure": "clear"
+   },
+   "ForceShowBanner": {
+    "note": "Shows it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.WienRpedia.WienRPediaTextGlitcher": {
+  "area": "Wiki",
+  "summary": "Garbles the text of pages you haven't fully unlocked.",
+  "sure": "clear",
+  "members": {
+   "Glitch": {
+    "note": "Garbles a page's text by so much.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.WienRpedia.WienRpediaHomeView": {
+  "area": "Wiki",
+  "summary": "The first page, with a page of the day.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.WienRpedia.WienRpediaPageView": {
+  "area": "Wiki",
+  "summary": "Shows a page.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.WienRpedia.WienRpediaTagView": {
+  "area": "Wiki",
+  "summary": "Shows the pages with a tag.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.WienRpedia.WienRpediaDefinitionList": {
+  "area": "Wiki",
+  "summary": "The words explained next to a page.",
+  "sure": "clear"
+ },
+ "Footlong.WikiManager": {
+  "area": "Wiki",
+  "summary": "Knows which pages belong to which scanned things. WikiManager.I.",
+  "sure": "clear",
+  "members": {
+   "onUnlockedPage": {
+    "note": "A page was unlocked, or everything for it was scanned.",
+    "sure": "clear"
+   },
+   "onFullyScannedPage": {
+    "note": "A page was unlocked, or everything for it was scanned.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuManager": {
+  "area": "Wrist menu",
+  "summary": "The menu on your wrist, which you have in every scene. You open it by turning your wrist to your face, and can leave it hanging in the air.",
+  "sure": "clear",
+  "use": "if (GameObjects.All<WristMenuManager>(true).FirstOrDefault() is { open: true } menu) menu.CloseWristMenu();",
+  "members": {
+   "open": {
+    "note": "Whether it is open.",
+    "sure": "clear"
+   },
+   "CloseWristMenu": {
+    "note": "Closes it.",
+    "sure": "clear"
+   },
+   "wristMenuOpen": {
+    "note": "The open menu and the closed one, as objects.",
+    "sure": "clear"
+   },
+   "wristMenuClosed": {
+    "note": "The open menu and the closed one, as objects.",
+    "sure": "clear"
+   },
+   "worldLocked": {
+    "note": "Whether it hangs in the air, and where.",
+    "sure": "clear"
+   },
+   "worldLockedPos": {
+    "note": "Whether it hangs in the air, and where.",
+    "sure": "clear"
+   },
+   "worldLockedRot": {
+    "note": "Whether it hangs in the air, and where.",
+    "sure": "clear"
+   },
+   "worldLockedMaxDistance": {
+    "note": "Closes when you are this far away from it.",
+    "sure": "clear"
+   },
+   "menuHand": {
+    "note": "The hand it is on, from the settings.",
+    "sure": "clear"
+   },
+   "confirmDuration": {
+    "note": "How long you must hold your wrist still to open it.",
+    "sure": "clear"
+   },
+   "alignThreshold": {
+    "note": "How exactly you must turn your wrist.",
+    "sure": "guess"
+   },
+   "rotationThreshold": {
+    "note": "How exactly you must turn your wrist.",
+    "sure": "guess"
+   },
+   "openSound": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   },
+   "closeSound": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   },
+   "UpdateSettings": {
+    "note": "Reads the settings again.",
+    "sure": "clear"
+   },
+   "Update": {
+    "note": "Unity message.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuStateHandler": {
+  "area": "Wrist menu",
+  "summary": "Which page of the wrist menu is on show.",
+  "sure": "clear",
+  "members": {
+   "CurrentState": {
+    "note": "The page. Set it to go to another.",
+    "sure": "clear"
+   },
+   "OnStateChange": {
+    "note": "Another page. Use ListenOnStateChange.",
+    "sure": "clear"
+   },
+   "_pages": {
+    "note": "The pages, each with its own number. You can add one with a number the game doesn't use.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuStateHandler/WristMenuState": {
+  "area": "Wrist menu",
+  "summary": "The game's pages: your clothes, work orders, the scene, and the linked object.",
+  "sure": "clear"
+ },
+ "Footlong.WristMenuPage": {
+  "area": "Wrist menu",
+  "summary": "One page.",
+  "sure": "clear",
+  "use": "foreach (var page in GameObjects.All<WristMenuPage>(true))\n    page.ListenOnToggle(shown => Log.Info($\"{page.name} {(shown ? \"opened\" : \"closed\")}\"));",
+  "members": {
+   "State": {
+    "note": "Its number.",
+    "sure": "clear"
+   },
+   "Show": {
+    "note": "Shows or hides it. Better set WristMenuStateHandler.CurrentState.",
+    "sure": "clear"
+   },
+   "Hide": {
+    "note": "Shows or hides it. Better set WristMenuStateHandler.CurrentState.",
+    "sure": "clear"
+   },
+   "OnToggle": {
+    "note": "It was shown or hidden; OnToggleEarly comes before the movement. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnToggleEarly": {
+    "note": "It was shown or hidden; OnToggleEarly comes before the movement. Use the Listen methods.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuScenePage": {
+  "area": "Wrist menu",
+  "summary": "The page with buttons for the scene you are in.",
+  "sure": "clear",
+  "members": {
+   "_buttons": {
+    "note": "Which buttons belong to which game mode.",
+    "sure": "clear"
+   },
+   "Btn_Sandbox_ClearEmptyMags": {
+    "note": "Removes empty or all magazines lying around. The methods work for any mod that wants to clean up, but are not tried outside sandbox.",
+    "sure": "clear"
+   },
+   "Btn_Sandbox_ClearAllMags": {
+    "note": "Removes empty or all magazines lying around. The methods work for any mod that wants to clean up, but are not tried outside sandbox.",
+    "sure": "clear"
+   },
+   "Btn_Sandbox_ClearWeapons": {
+    "note": "Removes guns, or everything. Warning: in the hub, what lies around is saved, so it may be gone for good.",
+    "sure": "clear"
+   },
+   "Btn_Sandbox_ClearEverything": {
+    "note": "Removes guns, or everything. Warning: in the hub, what lies around is saved, so it may be gone for good.",
+    "sure": "clear"
+   },
+   "Btn_Sandbox_ReturnToOrigin": {
+    "note": "Takes the player back to the start.",
+    "sure": "clear"
+   },
+   "Btn_Challenges_Restart": {
+    "note": "For challenges.",
+    "sure": "clear"
+   },
+   "Btn_Challenges_ReturnToMenu": {
+    "note": "For challenges.",
+    "sure": "clear"
+   },
+   "Btn_ReturnToHub": {
+    "note": "Loads the hub.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuScenePage/GameModeButtons": {
+  "area": "Wrist menu",
+  "summary": "The buttons for one game mode.",
+  "sure": "clear"
+ },
+ "Footlong.WristMenuButton": {
+  "area": "Wrist menu",
+  "summary": "The look of a button on the wrist menu: outline and filling light up.",
+  "sure": "clear",
+  "members": {
+   "DoClick": {
+    "note": "Pressed, pointed at, no longer pointed at.",
+    "sure": "clear"
+   },
+   "DoHover": {
+    "note": "Pressed, pointed at, no longer pointed at.",
+    "sure": "clear"
+   },
+   "DoExit": {
+    "note": "Pressed, pointed at, no longer pointed at.",
+    "sure": "clear"
+   },
+   "Outline": {
+    "note": "The parts that light up.",
+    "sure": "clear"
+   },
+   "Fill": {
+    "note": "The parts that light up.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuStateButton": {
+  "area": "Wrist menu",
+  "summary": "A button that opens a page.",
+  "sure": "clear",
+  "members": {
+   "_wristMenuState": {
+    "note": "Which page.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuHeldObjectDisplay": {
+  "area": "Wrist menu",
+  "summary": "Names what is in each hand.",
+  "sure": "clear",
+  "members": {
+   "TryGetName": {
+    "note": "The name of a thing for the player.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuGloveSwitcher": {
+  "area": "Wrist menu",
+  "summary": "The gloves shown on the menu.",
+  "sure": "clear"
+ },
+ "Footlong.WristMenuStatusEffects": {
+  "area": "Wrist menu",
+  "summary": "The power-ups that are on, as pictures.",
+  "sure": "clear"
+ },
+ "Footlong.WristMenuStatusEffectIcon": {
+  "area": "Wrist menu",
+  "summary": "One of them, with the time left.",
+  "sure": "clear"
+ },
+ "Footlong.WristMenuModal": {
+  "area": "Wrist menu",
+  "summary": "A window on top of the menu.",
+  "sure": "clear",
+  "members": {
+   "Show": {
+    "note": "Opens and closes it.",
+    "sure": "clear"
+   },
+   "Hide": {
+    "note": "Opens and closes it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuCountBubble": {
+  "area": "Wrist menu",
+  "summary": "The little number on a button.",
+  "sure": "clear",
+  "members": {
+   "UpdateCount": {
+    "note": "Shows this number.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuNotificationCountBubble": {
+  "area": "Wrist menu",
+  "summary": "The number of messages you haven't seen.",
+  "sure": "clear"
+ },
+ "Footlong.WristMenuNotificationButton": {
+  "area": "Wrist menu",
+  "summary": "Opens the messages.",
+  "sure": "clear"
+ },
+ "Footlong.WristMenuNotificationPanel": {
+  "area": "Wrist menu",
+  "summary": "The list of messages.",
+  "sure": "clear",
+  "members": {
+   "Show": {
+    "note": "Opens and closes it.",
+    "sure": "clear"
+   },
+   "Hide": {
+    "note": "Opens and closes it.",
+    "sure": "clear"
+   },
+   "ShowNotification": {
+    "note": "Shows one message in full.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WristMenuNotificationItem": {
+  "area": "Wrist menu",
+  "summary": "One message in the list.",
+  "sure": "clear"
+ },
+ "Footlong.WristMenuNotificationOverlay": {
+  "area": "Wrist menu",
+  "summary": "A message in full.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrders.WristMenuWorkOrderPage": {
+  "area": "Wrist menu",
+  "summary": "The page with your work orders.",
+  "sure": "clear",
+  "members": {
+   "ShowWorkOrder": {
+    "note": "Opens one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrders.WorkOrderModal": {
+  "area": "Wrist menu",
+  "summary": "One work order in full.",
+  "sure": "clear",
+  "members": {
+   "Abandon": {
+    "note": "Warning: gives it up. Saved.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WorkOrders.WorkOrderDataSource": {
+  "area": "Wrist menu",
+  "summary": "Fills the list of work orders.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrders.WorkOrderUIItem": {
+  "area": "Wrist menu",
+  "summary": "One of them in the list.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrders.WorkOrderObjectiveListItem": {
+  "area": "Wrist menu",
+  "summary": "One thing to do for a work order.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrders.WorkOrderStatusIcon": {
+  "area": "Wrist menu",
+  "summary": "The picture for done, busy or locked.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrderDisplay": {
+  "area": "Wrist menu",
+  "summary": "A screen with work orders. Looks older than the page on the wrist menu.",
+  "sure": "clear"
+ },
+ "Footlong.WorkOrderLocalizer": {
+  "area": "Text and language",
+  "summary": "Turns what a work order wants into a sentence in the player's language.",
+  "sure": "clear",
+  "members": {
+   "CurrentLanguage": {
+    "note": "The language the game runs in, by name.",
+    "sure": "clear"
+   },
+   "HumanizeObjective": {
+    "note": "The sentence for one thing to do.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MenuLinkedObjectController": {
+  "area": "Linked object",
+  "summary": "Ties the wrist menu to a thing you point at or hold, such as a scope, and shows its settings there.",
+  "sure": "clear",
+  "members": {
+   "LinkObject": {
+    "note": "Ties it to this thing.",
+    "sure": "clear"
+   },
+   "UnlinkObject": {
+    "note": "Lets go.",
+    "sure": "clear"
+   },
+   "_linkedObject": {
+    "note": "The thing it is tied to.",
+    "sure": "clear"
+   },
+   "_maxLinkedObjectDistance": {
+    "note": "How far away it may be.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IMenuLinkableObject": {
+  "area": "Linked object",
+  "summary": "A thing with settings on the wrist menu: a name, and a number of values. Sights and scopes have it. A C# mod can't add a new class with this to the game, but can change what existing ones give.",
+  "sure": "clear",
+  "members": {
+   "ObjectLabel": {
+    "note": "Its name on the menu.",
+    "sure": "clear"
+   },
+   "DataCount": {
+    "note": "How many settings, and each of them.",
+    "sure": "clear"
+   },
+   "GetData": {
+    "note": "How many settings, and each of them.",
+    "sure": "clear"
+   },
+   "OnDataUpdated": {
+    "note": "The player changed one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IMenuLinkableObject/Data": {
+  "area": "Linked object",
+  "summary": "One setting. The kinds below say what it is.",
+  "sure": "clear",
+  "members": {
+   "Name": {
+    "note": "Its name.",
+    "sure": "clear"
+   },
+   "OnValueChanged": {
+    "note": "It changed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IMenuLinkableObject/DataUnit": {
+  "area": "Linked object",
+  "summary": "The unit it is shown in, such as metres or MOA.",
+  "sure": "clear"
+ },
+ "Footlong.IMenuLinkableObject/FloatData": {
+  "area": "Linked object",
+  "summary": "A number with steps and maybe a range.",
+  "sure": "clear"
+ },
+ "Footlong.IMenuLinkableObject/IntData": {
+  "area": "Linked object",
+  "summary": "The same with whole numbers.",
+  "sure": "clear"
+ },
+ "Footlong.IMenuLinkableObject/FloatArrayData": {
+  "area": "Linked object",
+  "summary": "One out of a list of numbers.",
+  "sure": "clear"
+ },
+ "Footlong.IMenuLinkableObject/IntArrayData": {
+  "area": "Linked object",
+  "summary": "One out of a list of whole numbers.",
+  "sure": "clear"
+ },
+ "Footlong.IMenuLinkableObject/ColorArrayData": {
+  "area": "Linked object",
+  "summary": "One out of some colours, for a reticle.",
+  "sure": "clear"
+ },
+ "Footlong.IMenuLinkableObject/TextureArrayData": {
+  "area": "Linked object",
+  "summary": "One out of some pictures.",
+  "sure": "clear"
+ },
+ "Footlong.IMenuLinkableObject/ReflexReticleData": {
+  "area": "Linked object",
+  "summary": "The dot or ring in a red dot sight.",
+  "sure": "clear"
+ },
+ "Footlong.IMenuLinkableObject/ScopeReticleData": {
+  "area": "Linked object",
+  "summary": "The crosshair in a scope.",
+  "sure": "clear"
+ },
+ "Footlong.IMenuLinkableObject/BaseZeroData": {
+  "area": "Linked object",
+  "summary": "At what distance a sight is right, for a gun and a round.",
+  "sure": "clear"
+ },
+ "Footlong.MenuToggleableVisuals": {
+  "area": "Linked object",
+  "summary": "Parts of a thing that can be changed on the wrist menu, such as another position or colour.",
+  "sure": "clear",
+  "members": {
+   "SetPosition": {
+    "note": "Chooses one, moving or at once.",
+    "sure": "clear"
+   },
+   "ForceSetPosition": {
+    "note": "Chooses one, moving or at once.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LinkedObjectMenu_FixedSlider": {
+  "area": "Linked object",
+  "summary": "A strip you drag to choose one out of a list.",
+  "sure": "clear",
+  "members": {
+   "OnIndexChanged": {
+    "note": "Another one. Use ListenOnIndexChanged.",
+    "sure": "clear"
+   },
+   "SetIndex": {
+    "note": "Chooses one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LinkedObjectMenu_FreeSlider": {
+  "area": "Linked object",
+  "summary": "A strip you drag for any number.",
+  "sure": "clear",
+  "members": {
+   "OnValueChanged": {
+    "note": "It moved. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "OnIndexChanged": {
+    "note": "It moved. Use the Listen methods.",
+    "sure": "clear"
+   },
+   "SetValue": {
+    "note": "Sets it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LinkedObjectMenuField_FloatInt": {
+  "area": "Linked object",
+  "summary": "The line on the menu for a number.",
+  "sure": "clear"
+ },
+ "Footlong.LinkedObjectMenuField_FloatIntArray": {
+  "area": "Linked object",
+  "summary": "The line for a list of numbers.",
+  "sure": "clear"
+ },
+ "Footlong.LinkedObjectMenuField_ColorArray": {
+  "area": "Linked object",
+  "summary": "The line for colours.",
+  "sure": "clear"
+ },
+ "Footlong.LinkedObjectMenuField_TextureArray": {
+  "area": "Linked object",
+  "summary": "The line for pictures.",
+  "sure": "clear"
+ },
+ "Footlong.LinkedObjectMenuField_ReflexReticle": {
+  "area": "Linked object",
+  "summary": "The line for red dots.",
+  "sure": "clear"
+ },
+ "Footlong.LinkedObjectMenuField_ScopeReticle": {
+  "area": "Linked object",
+  "summary": "The line for crosshairs.",
+  "sure": "clear"
+ },
+ "Footlong.LinkedObjectMenuField_BaseZero": {
+  "area": "Linked object",
+  "summary": "The line for the zero distance.",
+  "sure": "clear"
+ },
+ "ActivityTracker": {
+  "area": "Messages",
+  "summary": "The game's messages to the player: pop-ups, rewards, and the list on the wrist menu. ActivityTracker.I. H3Lib's GameMessage.Show is the easy way.",
+  "sure": "tested",
+  "use": "GameMessage.Show(\"Low ammo\", \"Only 5 rounds left.\");",
+  "members": {
+   "ShowToast": {
+    "note": "Shows a pop-up, after the ones already waiting. Nothing is saved if you give it a blank SavedActivity, which is what GameMessage does. The last value adds the winning sound (not tried).",
+    "sure": "tested"
+   },
+   "toast": {
+    "note": "The pop-up itself.",
+    "sure": "tested"
+   },
+   "Activities": {
+    "note": "The saved list. The wrapper gives a pointer; it is a List<SavedActivity>.",
+    "sure": "tested"
+   },
+   "TemporaryActivities": {
+    "note": "Messages that aren't saved.",
+    "sure": "tested"
+   },
+   "OnActivitiesChanged": {
+    "note": "The list changed. Use ListenOnActivitiesChanged.",
+    "sure": "clear"
+   },
+   "AddActivity": {
+    "note": "Warning: puts a message in the player's save. For a mod, use GameMessage or AddTemporaryActivity.",
+    "sure": "clear"
+   },
+   "AddTemporaryActivity": {
+    "note": "Shows a message and puts it in the wrist menu's list until the game closes. Not tried.",
+    "sure": "guess"
+   },
+   "SetActivitySeen": {
+    "note": "Warning: marks one as seen, in the save.",
+    "sure": "clear"
+   },
+   "ShowWorkOrderReward": {
+    "note": "Shows the reward pop-up. We think it only shows it, and doesn't give the experience or money, but the items may be real ones.",
+    "sure": "guess"
+   },
+   "ShowLevelReward": {
+    "note": "Shows the reward pop-up. We think it only shows it, and doesn't give the experience or money, but the items may be real ones.",
+    "sure": "guess"
+   },
+   "ShowingAny": {
+    "note": "Whether a pop-up is on show.",
+    "sure": "clear"
+   },
+   "suppressPopups": {
+    "note": "No pop-ups for so many seconds. A BoolTimer struct: copy it, call Set, and assign it back.",
+    "sure": "guess"
+   }
+  }
+ },
+ "ActivityTracker/ActivitySaveData": {
+  "area": "Messages",
+  "summary": "Warning, saved: the list of messages.",
+  "sure": "clear"
+ },
+ "ActivityTracker/SavedActivityLocalization": {
+  "area": "Messages",
+  "summary": "The game's own texts for each kind of message.",
+  "sure": "clear"
+ },
+ "Toast": {
+  "area": "Messages",
+  "summary": "The pop-up near the player. It shows everything in capitals.",
+  "sure": "tested",
+  "members": {
+   "titleText": {
+    "note": "Its texts, and what fades it.",
+    "sure": "tested"
+   },
+   "descriptionText": {
+    "note": "Its texts, and what fades it.",
+    "sure": "tested"
+   },
+   "canvasGroup": {
+    "note": "Its texts, and what fades it.",
+    "sure": "tested"
+   },
+   "ShowToast": {
+    "note": "Shows it now, without waiting. Use ActivityTracker.ShowToast.",
+    "sure": "clear"
+   },
+   "DismissToast": {
+    "note": "Closes it.",
+    "sure": "clear"
+   },
+   "HideToast": {
+    "note": "Closes it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SavedActivity": {
+  "area": "Messages",
+  "summary": "One message in the list.",
+  "sure": "tested",
+  "members": {
+   "Title": {
+    "note": "Its texts.",
+    "sure": "tested"
+   },
+   "Description": {
+    "note": "Its texts.",
+    "sure": "tested"
+   },
+   "Type": {
+    "note": "What it is about.",
+    "sure": "clear"
+   },
+   "Seen": {
+    "note": "Whether the player saw or closed it.",
+    "sure": "clear"
+   },
+   "Dismissed": {
+    "note": "Whether the player saw or closed it.",
+    "sure": "clear"
+   },
+   "Timestamp": {
+    "note": "When it came.",
+    "sure": "clear"
+   },
+   "OnDismissed": {
+    "note": "The player closed it. Use ListenOnDismissed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SavedActivityType": {
+  "area": "Messages",
+  "summary": "What a message is about: a lesson, an unlock, a work order or a medal.",
+  "sure": "clear"
+ },
+ "Footlong.RewardPopup": {
+  "area": "Messages",
+  "summary": "The pop-up with experience, money and items you won.",
+  "sure": "clear",
+  "members": {
+   "Show": {
+    "note": "Shows it. The items lie in a small grid to take.",
+    "sure": "clear"
+   },
+   "autoHideTime": {
+    "note": "Closes by itself after so many seconds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "ActivityMenu": {
+  "area": "Messages",
+  "summary": "A list of messages. Looks older than the one on the wrist menu.",
+  "sure": "guess"
+ },
+ "Notification": {
+  "area": "Messages",
+  "summary": "One message in it.",
+  "sure": "guess"
+ },
+ "Footlong.TitleCard": {
+  "area": "Messages",
+  "summary": "The big text when you enter a place: its name and the weather.",
+  "sure": "clear",
+  "members": {
+   "ShowCoroutine": {
+    "note": "Shows it.",
+    "sure": "clear"
+   },
+   "showTime": {
+    "note": "How long.",
+    "sure": "clear"
+   },
+   "fadeTime": {
+    "note": "How long.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Subtitle": {
+  "area": "Messages",
+  "summary": "Subtitles. Empty in this version.",
+  "sure": "clear"
+ },
+ "Footlong.UI": {
+  "area": "Messages",
+  "summary": "Empty in this version.",
+  "sure": "clear"
+ },
+ "Footlong.NPCDialogBox": {
+  "area": "Messages",
+  "summary": "The answers you can choose when talking to a Sosig.",
+  "sure": "clear",
+  "members": {
+   "AddDialogButton": {
+    "note": "Adds an answer. Needs a delegate of the game's.",
+    "sure": "guess"
+   },
+   "Clear": {
+    "note": "Takes all away.",
+    "sure": "clear"
+   },
+   "Visible": {
+    "note": "Shows or hides it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SharedUI.ReactiveButton": {
+  "area": "Buttons and screens",
+  "summary": "The game's usual menu button, with sounds. Used on the vendo and the wrist menu.",
+  "sure": "clear",
+  "use": "button.OnClick!.AddListener(GameDelegate.UnityAction(button, () => Log.Info(\"clicked\")));",
+  "members": {
+   "OnClick": {
+    "note": "What it does. Add your own with AddListener.",
+    "sure": "clear"
+   },
+   "OnHover": {
+    "note": "A pointer comes onto it, or leaves.",
+    "sure": "clear"
+   },
+   "OnExit": {
+    "note": "A pointer comes onto it, or leaves.",
+    "sure": "clear"
+   },
+   "Enable": {
+    "note": "Whether it works.",
+    "sure": "clear"
+   },
+   "Disable": {
+    "note": "Whether it works.",
+    "sure": "clear"
+   },
+   "Disabled": {
+    "note": "Whether it works.",
+    "sure": "clear"
+   },
+   "DebugClick": {
+    "note": "Clicks it by code. A tool of the makers; whether it does everything a real click does is not tried.",
+    "sure": "guess"
+   },
+   "_clickEvent": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   },
+   "_hoverEvent": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   },
+   "_exitEvent": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SharedUI.ReactivePseudoButton": {
+  "area": "Buttons and screens",
+  "summary": "The same without Unity's button underneath.",
+  "sure": "clear"
+ },
+ "Footlong.SharedUI.GetHitToUISpace": {
+  "area": "Buttons and screens",
+  "summary": "Turns a bullet hitting a screen into a click there.",
+  "sure": "tested",
+  "members": {
+   "_canvases": {
+    "note": "The screens it knows. It reads this list in its Start, so add yours before that. The game leaves out RecyclR, ChipR and UpgradR.",
+    "sure": "tested"
+   },
+   "SendClick": {
+    "note": "Clicks at a place in the world. Only works on what the player can see at that moment.",
+    "sure": "tested"
+   },
+   "OnHit": {
+    "note": "A bullet hit the screen. Called through an interface.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SharedUI.UIProximitySensor": {
+  "area": "Buttons and screens",
+  "summary": "Switches a screen on when the player is near and looks at it. This may be what keeps far-away vendos off.",
+  "sure": "clear",
+  "members": {
+   "Nearby": {
+    "note": "Whether the player is.",
+    "sure": "clear"
+   },
+   "_minDistance": {
+    "note": "How near, and how well they must look at it.",
+    "sure": "clear"
+   },
+   "_maxViewAngle": {
+    "note": "How near, and how well they must look at it.",
+    "sure": "clear"
+   },
+   "AddEvents": {
+    "note": "Runs something when they come or go.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.SharedUI.CarouselScrollRect": {
+  "area": "Buttons and screens",
+  "summary": "A list you swipe, with one in the middle.",
+  "sure": "clear",
+  "members": {
+   "ScrollTo": {
+    "note": "Brings one to the middle.",
+    "sure": "clear"
+   },
+   "OnScrollStopped": {
+    "note": "It stopped at one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SharedUI.ProgressImage": {
+  "area": "Buttons and screens",
+  "summary": "A picture that fills up.",
+  "sure": "clear",
+  "members": {
+   "SetFillAmount": {
+    "note": "How far, 0 to 1.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SharedUI.UIPulser": {
+  "area": "Buttons and screens",
+  "summary": "Makes something fade in and out.",
+  "sure": "clear"
+ },
+ "Footlong.SharedUI.ChildListener": {
+  "area": "Buttons and screens",
+  "summary": "Tells when something is added under it.",
+  "sure": "clear"
+ },
+ "Footlong.SharedUI.CanvasRectMask2D": {
+  "area": "Buttons and screens",
+  "summary": "Cuts off what sticks out of a list.",
+  "sure": "clear"
+ },
+ "Footlong.SharedUI.LocalizedTitle": {
+  "area": "Text and language",
+  "summary": "Puts a translated text in a title when it starts.",
+  "sure": "clear"
+ },
+ "UiInteractorsManager": {
+  "area": "Buttons and screens",
+  "summary": "Switches the player's menu pointers on near menus. From Player.I.UiInteractorsManager.",
+  "sure": "clear",
+  "members": {
+   "AddUIHolderFar": {
+    "note": "Tells it that a menu is open for the long or the short pointer.",
+    "sure": "guess"
+   },
+   "AddUIHolderNear": {
+    "note": "Tells it that a menu is open for the long or the short pointer.",
+    "sure": "guess"
+   },
+   "ToggleUIObjectsFar": {
+    "note": "Shows or hides those pointers.",
+    "sure": "clear"
+   },
+   "ToggleUIObjectsNear": {
+    "note": "Shows or hides those pointers.",
+    "sure": "clear"
+   }
+  }
+ },
+ "UiInteractorsVisibility": {
+  "area": "Buttons and screens",
+  "summary": "Put on a menu, it tells the pointers that they are needed while it is there.",
+  "sure": "clear"
+ },
+ "Footlong.UIVolume": {
+  "area": "Buttons and screens",
+  "summary": "Shows a screen only while the player is in an area.",
+  "sure": "clear"
+ },
+ "Footlong.VolumetricUI": {
+  "area": "Buttons and screens",
+  "summary": "A menu with real things in the air that your hand reaches into, such as the one with your clothes.",
+  "sure": "clear",
+  "members": {
+   "IsPointInUI": {
+    "note": "Whether a point is inside.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VolumetricUIElement": {
+  "area": "Buttons and screens",
+  "summary": "One thing in it that you can click.",
+  "sure": "clear",
+  "members": {
+   "OnClick": {
+    "note": "Clicked, with which hand.",
+    "sure": "clear"
+   },
+   "Click": {
+    "note": "Clicks it by code.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.InputFieldOpenSystemKeyboard": {
+  "area": "Buttons and screens",
+  "summary": "Opens the headset's keyboard for a text field.",
+  "sure": "clear"
+ },
+ "Footlong.VirtualKeypad": {
+  "area": "Buttons and screens",
+  "summary": "A keypad on a screen.",
+  "sure": "clear",
+  "members": {
+   "OnValueChanged": {
+    "note": "The text changed; you get it. Use ListenOnValueChanged.",
+    "sure": "clear"
+   },
+   "Show": {
+    "note": "Opens it with this text.",
+    "sure": "clear"
+   },
+   "AddCharacter": {
+    "note": "Its keys.",
+    "sure": "clear"
+   },
+   "Backspace": {
+    "note": "Its keys.",
+    "sure": "clear"
+   },
+   "Clear": {
+    "note": "Its keys.",
+    "sure": "clear"
+   },
+   "Submit": {
+    "note": "Its keys.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TextField": {
+  "area": "Buttons and screens",
+  "summary": "A text you change with a VirtualKeypad.",
+  "sure": "clear",
+  "members": {
+   "Value": {
+    "note": "The text.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ToggleField": {
+  "area": "Buttons and screens",
+  "summary": "A box to tick.",
+  "sure": "clear",
+  "members": {
+   "SetChecked": {
+    "note": "Whether it is ticked, and changing it.",
+    "sure": "clear"
+   },
+   "Toggle": {
+    "note": "Whether it is ticked, and changing it.",
+    "sure": "clear"
+   },
+   "IsChecked": {
+    "note": "Whether it is ticked, and changing it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BackgroundZoomButton": {
+  "area": "Buttons and screens",
+  "summary": "A button whose picture grows when you point at it.",
+  "sure": "clear"
+ },
+ "Footlong.BackgroundFader": {
+  "area": "Buttons and screens",
+  "summary": "Fades between pictures behind a menu.",
+  "sure": "clear"
+ },
+ "Footlong.UIDragRaycastExtender": {
+  "area": "Buttons and screens",
+  "summary": "Lets you keep dragging outside of a list.",
+  "sure": "clear"
+ },
+ "Footlong.UILayoutExtensions": {
+  "area": "Buttons and screens",
+  "summary": "Helps lay out a screen again.",
+  "sure": "clear",
+  "members": {
+   "ForceRebuildNestedLayouts": {
+    "note": "Lays out everything under this now. Useful after changing texts.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VendOS.Easing.TweenRunner": {
+  "area": "Buttons and screens",
+  "summary": "Runs small movements on menus.",
+  "sure": "clear"
+ },
+ "Footlong.VendOS.Easing.EasingFunction": {
+  "area": "Buttons and screens",
+  "summary": "The kinds of movement: slow start, bounce and so on.",
+  "sure": "clear"
+ },
+ "Footlong.ComingSoonPanel": {
+  "area": "Buttons and screens",
+  "summary": "A panel that says something isn't there yet.",
+  "sure": "clear"
+ },
+ "TranslatedText": {
+  "area": "Text and language",
+  "summary": "Keeps a text in the player's language. If you change the text of something with this on it, it can put the old one back: remove or disable it first.",
+  "sure": "clear",
+  "members": {
+   "translationKey": {
+    "note": "Which text.",
+    "sure": "clear"
+   },
+   "UpdateText": {
+    "note": "Writes it again.",
+    "sure": "clear"
+   }
+  }
+ },
+ "LanguageSelectorButton": {
+  "area": "Text and language",
+  "summary": "A button that changes the language.",
+  "sure": "clear",
+  "members": {
+   "SetLanguage": {
+    "note": "Changes it, by name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SettingsSO/Setting/Language": {
+  "area": "Text and language",
+  "summary": "The languages of the game. Only English in this version.",
+  "sure": "clear"
+ },
+ "Footlong.UnitConversion": {
+  "area": "Text and language",
+  "summary": "Numbers to turn inches into millimetres, grains into grams and so on.",
+  "sure": "clear"
+ },
+ "Footlong.UnitConversion/UnitSystem": {
+  "area": "Text and language",
+  "summary": "Metric or imperial, from the settings.",
+  "sure": "clear"
+ },
+ "Footlong.Content.TextGlitchState": {
+  "area": "Text and language",
+  "summary": "Remembers a text that is shown garbled.",
+  "sure": "clear",
+  "members": {
+   "Revert": {
+    "note": "Puts the right text back.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.KioskGlitchTextSet": {
+  "area": "Text and language",
+  "summary": "The odd texts a broken kiosk shows.",
+  "sure": "clear"
+ },
+ "Footlong.Settings": {
+  "area": "Settings",
+  "summary": "All settings of the game, by key. Settings.I.",
+  "sure": "clear",
+  "use": "foreach (var pair in Settings.I!.settings!)\n    Log.Info($\"{pair.Key}: {pair.Value?.name}, {pair.Value?.settingType}\");",
+  "members": {
+   "settings": {
+    "note": "All of them by key. List them once to learn the keys, as above.",
+    "sure": "clear"
+   },
+   "GetSetting": {
+    "note": "One setting. Read the value that belongs to its kind, such as boolValue or floatValue.",
+    "sure": "clear"
+   },
+   "OnSettingsChanged": {
+    "note": "Something changed. Use ListenOnSettingsChanged. Many classes read their settings again then, and undo what your mod did to them.",
+    "sure": "clear"
+   },
+   "SaveSettings": {
+    "note": "Warning: writes the player's settings.",
+    "sure": "clear"
+   },
+   "ResetSettings": {
+    "note": "Warning: puts everything back to how the game came. Probably saved.",
+    "sure": "clear"
+   },
+   "LoadSettings": {
+    "note": "Reads them from the save.",
+    "sure": "clear"
+   },
+   "EnglishLocale": {
+    "note": "By the names, about language and the app itself. We don't know why they are here; leave them alone.",
+    "sure": "guess"
+   },
+   "SettingLocale": {
+    "note": "By the names, about language and the app itself. We don't know why they are here; leave them alone.",
+    "sure": "guess"
+   },
+   "GetAndroidPackageName": {
+    "note": "By the names, about language and the app itself. We don't know why they are here; leave them alone.",
+    "sure": "guess"
+   },
+   "ExitRequested": {
+    "note": "By the names, about language and the app itself. We don't know why they are here; leave them alone.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Settings/SettingsSaveData": {
+  "area": "Settings",
+  "summary": "Warning, saved: the player's settings.",
+  "sure": "clear"
+ },
+ "SettingsSO": {
+  "area": "Settings",
+  "summary": "The game's list of settings, in groups.",
+  "sure": "clear",
+  "members": {
+   "settingsCategories": {
+    "note": "The groups.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SettingsSO/SettingsCategory": {
+  "area": "Settings",
+  "summary": "A group of settings.",
+  "sure": "clear"
+ },
+ "SettingsSO/Setting": {
+  "area": "Settings",
+  "summary": "One setting: name, explanation, kind and value. Changing it here isn't saved until SaveSettings, but any other change in the game's menu saves it too.",
+  "sure": "clear",
+  "members": {
+   "key": {
+    "note": "Its key in the code, and its texts.",
+    "sure": "clear"
+   },
+   "name": {
+    "note": "Its key in the code, and its texts.",
+    "sure": "clear"
+   },
+   "description": {
+    "note": "Its key in the code, and its texts.",
+    "sure": "clear"
+   },
+   "settingType": {
+    "note": "Which of the values below counts.",
+    "sure": "clear"
+   },
+   "boolValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "floatValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "intValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "stringValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "enumIndex": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "turnValue": {
+    "note": "Its value, for how you move.",
+    "sure": "clear"
+   },
+   "teleportValue": {
+    "note": "Its value, for how you move.",
+    "sure": "clear"
+   },
+   "smoothMoveValue": {
+    "note": "Its value, for how you move.",
+    "sure": "clear"
+   },
+   "stickOrientationValue": {
+    "note": "Its value, for how you move.",
+    "sure": "clear"
+   },
+   "armswingerBaseSpeedValue": {
+    "note": "Its value, for how you move.",
+    "sure": "clear"
+   },
+   "handValue": {
+    "note": "Its value, for how you move.",
+    "sure": "clear"
+   },
+   "gravityValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "goreModeValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "playerDamageValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "npcDamageValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "powerUpDurationValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "unitSystemValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "resolutionValue": {
+    "note": "Its value, for those kinds.",
+    "sure": "clear"
+   },
+   "isHidden": {
+    "note": "Not shown in the menu.",
+    "sure": "clear"
+   },
+   "isDeveloperOnly": {
+    "note": "Not shown in the menu.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SettingsSO/Setting/SettingType": {
+  "area": "Settings",
+  "summary": "The kinds of settings.",
+  "sure": "clear"
+ },
+ "SettingsSO/Setting/ResolutionMode": {
+  "area": "Settings",
+  "summary": "How sharp the picture is: fixed at 1.0, 1.2 or 1.4, or changing by itself up to 1.6.",
+  "sure": "guess"
+ },
+ "SettingsMenuController": {
+  "area": "Settings",
+  "summary": "A settings menu with tabs. The game's own is ConfiguR on the vendo and the blade menu; this looks older.",
+  "sure": "guess"
+ },
+ "SettingsMenuItem": {
+  "area": "Settings",
+  "summary": "One line in such a menu.",
+  "sure": "clear"
+ },
+ "MenuToggleInput": {
+  "area": "Settings",
+  "summary": "A switch for a setting. Warning: changing it may save.",
+  "sure": "clear"
+ },
+ "MenuTextInput": {
+  "area": "Settings",
+  "summary": "A text or number for a setting.",
+  "sure": "clear"
+ },
+ "MenuDropdownInput": {
+  "area": "Settings",
+  "summary": "A choice for a setting.",
+  "sure": "clear"
+ },
+ "BladeMenuController": {
+  "area": "Settings",
+  "summary": "A menu of panels that slide next to each other.",
+  "sure": "guess",
+  "members": {
+   "SetBladeActive": {
+    "note": "Opens one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "MenuBlade": {
+  "area": "Settings",
+  "summary": "One panel of it.",
+  "sure": "guess"
+ },
+ "BladeMenu_OptionsCategory": {
+  "area": "Settings",
+  "summary": "A panel with one group of settings.",
+  "sure": "clear"
+ },
+ "BladeMenu_Scenes": {
+  "area": "Settings",
+  "summary": "A panel with scenes to load.",
+  "sure": "clear"
+ },
+ "BladeMenu_ItemSpawner": {
+  "area": "Settings",
+  "summary": "A panel to spawn items.",
+  "sure": "clear",
+  "members": {
+   "Spawn": {
+    "note": "Makes an item.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FLButton": {
+  "area": "Settings",
+  "summary": "A button in these menus.",
+  "sure": "clear",
+  "members": {
+   "SetData": {
+    "note": "Gives it a text, a picture and something to do.",
+    "sure": "clear"
+   }
+  }
+ },
+ "FLMenuPipe": {
+  "area": "Settings",
+  "summary": "What the buttons of these menus call.",
+  "sure": "clear",
+  "members": {
+   "LoadLevel": {
+    "note": "Loads a scene, or stops the game.",
+    "sure": "clear"
+   },
+   "QuitGame": {
+    "note": "Loads a scene, or stops the game.",
+    "sure": "clear"
+   },
+   "ResetProgress": {
+    "note": "Warning: by its name, wipes the player's progress. Never call it.",
+    "sure": "clear"
+   },
+   "ChangeProfile": {
+    "note": "Chooses another save.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.MainMenuController": {
+  "area": "Start screen",
+  "summary": "The start screen: choose a save, or delete one.",
+  "sure": "tested",
+  "members": {
+   "Update": {
+    "note": "Unity message. It stops once a save is chosen, because the menu is hidden then.",
+    "sure": "tested"
+   },
+   "LoadSlot": {
+    "note": "Chooses a save. Shows the options next.",
+    "sure": "clear"
+   },
+   "DeleteSlot": {
+    "note": "Warning: deletes the player's save, or all of them. Never call these.",
+    "sure": "clear"
+   },
+   "ConfirmDeleteEverything": {
+    "note": "Warning: deletes the player's save, or all of them. Never call these.",
+    "sure": "clear"
+   },
+   "BackToMainMenu": {
+    "note": "Back from the options.",
+    "sure": "clear"
+   },
+   "_versionLabel": {
+    "note": "The version text. A nice place to add a line about your mod.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SaveSlotButtonNew": {
+  "area": "Start screen",
+  "summary": "The button for one save.",
+  "sure": "tested",
+  "members": {
+   "LoadSlot": {
+    "note": "Presses it. This only opens the options; StartupOptions.Continue goes on.",
+    "sure": "tested"
+   },
+   "_slot": {
+    "note": "Which save, and whether it is still empty.",
+    "sure": "clear"
+   },
+   "_isNewGame": {
+    "note": "Which save, and whether it is still empty.",
+    "sure": "clear"
+   },
+   "Redraw": {
+    "note": "Shows it again.",
+    "sure": "clear"
+   },
+   "ConfirmDelete": {
+    "note": "Warning: deletes that save. Never call it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SaveSlotSelector": {
+  "area": "Start screen",
+  "summary": "An older way to choose a save.",
+  "sure": "guess"
+ },
+ "Footlong.StartupOptions": {
+  "area": "Start screen",
+  "summary": "The options after choosing a save: sitting or standing, how to move, how hard.",
+  "sure": "tested",
+  "members": {
+   "Continue": {
+    "note": "Presses Continue, which loads the hub. Works from about 3 seconds after the options appear.",
+    "sure": "tested"
+   },
+   "Update": {
+    "note": "Unity message, while the options are open.",
+    "sure": "tested"
+   },
+   "hubScene": {
+    "note": "The scenes it can go to.",
+    "sure": "clear"
+   },
+   "facilityScene": {
+    "note": "The scenes it can go to.",
+    "sure": "clear"
+   },
+   "isNewGame": {
+    "note": "Whether this is a new save.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StartupLoadingScreen": {
+  "area": "Start screen",
+  "summary": "The pictures while the game starts.",
+  "sure": "clear"
+ },
+ "Footlong.LoadingScreen": {
+  "area": "Start screen",
+  "summary": "The picture while a scene loads.",
+  "sure": "clear",
+  "members": {
+   "SetProgressBarActive": {
+    "note": "The bar, and how full it is.",
+    "sure": "clear"
+   },
+   "SetProgressBarFill": {
+    "note": "The bar, and how full it is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WarningScreenEnabler": {
+  "area": "Start screen",
+  "summary": "Shows a warning at the start.",
+  "sure": "guess"
+ },
+ "Footlong.ConfirmLocomotionStyle": {
+  "area": "Start screen",
+  "summary": "Part of the first quest: asks how you want to move.",
+  "sure": "clear",
+  "members": {
+   "SetTeleportation": {
+    "note": "The two answers. Warning: probably saves that setting.",
+    "sure": "clear"
+   },
+   "SetSmoothLocomotion": {
+    "note": "The two answers. Warning: probably saves that setting.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HubMenuController": {
+  "area": "Hub menus",
+  "summary": "The hub's menu for choosing where to go, with the grinder that takes you there.",
+  "sure": "clear",
+  "members": {
+   "SceneToLoad": {
+    "note": "Where you would go.",
+    "sure": "clear"
+   },
+   "LoadCurrentScene": {
+    "note": "Goes there.",
+    "sure": "clear"
+   },
+   "NextCard": {
+    "note": "Turns to another place.",
+    "sure": "clear"
+   },
+   "PrevCard": {
+    "note": "Turns to another place.",
+    "sure": "clear"
+   },
+   "ShowCard": {
+    "note": "Turns to another place.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HubPanel": {
+  "area": "Hub menus",
+  "summary": "A panel in the hub.",
+  "sure": "clear"
+ },
+ "Footlong.SandboxPanel": {
+  "area": "Hub menus",
+  "summary": "The hub's panel with sandbox scenes.",
+  "sure": "clear",
+  "members": {
+   "LoadSceneDefPage": {
+    "note": "Shows one scene.",
+    "sure": "clear"
+   },
+   "GoToDestination": {
+    "note": "Goes there.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SandboxPanelSceneDefPage": {
+  "area": "Hub menus",
+  "summary": "The page of one scene.",
+  "sure": "clear"
+ },
+ "Footlong.SandboxGridItem": {
+  "area": "Hub menus",
+  "summary": "One scene in the list.",
+  "sure": "clear"
+ },
+ "Footlong.HubMenu.InteractiveHubMenuPage": {
+  "area": "Hub menus",
+  "summary": "A page of the hub menu.",
+  "sure": "clear"
+ },
+ "Footlong.HubMenu.SandboxMenuPage": {
+  "area": "Hub menus",
+  "summary": "The page with sandbox scenes.",
+  "sure": "clear"
+ },
+ "Footlong.HubMenu.SandboxSceneTile": {
+  "area": "Hub menus",
+  "summary": "One scene on it.",
+  "sure": "clear"
+ },
+ "Footlong.HubMenu.FacilityMenuPage": {
+  "area": "Hub menus",
+  "summary": "The page for a normal or daily Facility run, with high scores.",
+  "sure": "clear"
+ },
+ "Footlong.HubMenu.CharacterOptionPanel": {
+  "area": "Hub menus",
+  "summary": "One set of gear to choose.",
+  "sure": "clear"
+ },
+ "Footlong.HubMenu.FacilityLoadoutSelector": {
+  "area": "Hub menus",
+  "summary": "Chooses the gear for a run.",
+  "sure": "clear",
+  "members": {
+   "ActiveLoadout": {
+    "note": "What is chosen.",
+    "sure": "clear"
+   },
+   "SetActiveLoadout": {
+    "note": "What is chosen.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HubMenu.FacilityCampaignSelector": {
+  "area": "Hub menus",
+  "summary": "Chooses a campaign.",
+  "sure": "clear",
+  "members": {
+   "ActiveCampaign": {
+    "note": "What is chosen.",
+    "sure": "clear"
+   },
+   "SetActiveCampaign": {
+    "note": "What is chosen.",
+    "sure": "clear"
+   },
+   "OnCampaignChanged": {
+    "note": "Another was chosen.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HubMenu.FacilityLoadouts": {
+  "area": "Hub menus",
+  "summary": "The list of sets of gear.",
+  "sure": "clear"
+ },
+ "Footlong.HubMenu.FacilityDailySeeds": {
+  "area": "Hub menus",
+  "summary": "Which level and gear belong to each day of the week.",
+  "sure": "clear"
+ },
+ "Footlong.HubPlayerStateSaver": {
+  "area": "Hub menus",
+  "summary": "Keeps what you carry in the hub.",
+  "sure": "clear",
+  "members": {
+   "SaveHubPlayerState": {
+    "note": "Warning: writes what the player has now to their save. If your mod gave them things, those are saved too.",
+    "sure": "clear"
+   },
+   "ClearHubPlayerState": {
+    "note": "Warning: wipes that.",
+    "sure": "clear"
+   },
+   "RestoreHubPlayerState": {
+    "note": "Gives it back.",
+    "sure": "clear"
+   },
+   "BeforeSceneExit": {
+    "note": "Probably when it saves by itself: leaving the hub, or taking the headset off.",
+    "sure": "guess"
+   },
+   "OnApplicationPause": {
+    "note": "Probably when it saves by itself: leaving the hub, or taking the headset off.",
+    "sure": "guess"
+   },
+   "OnApplicationFocus": {
+    "note": "Probably when it saves by itself: leaving the hub, or taking the headset off.",
+    "sure": "guess"
+   }
+  }
+ },
+ "SL_Manager": {
+  "area": "Lessons",
+  "summary": "Runs the shooting lessons (\"certifications\"): the list, the steps and the range. \"SL\" is structured learning.",
+  "sure": "clear",
+  "use": "if (GameObjects.All<SL_Manager>().FirstOrDefault() is { currentLesson: not null } school)\n    Log.Info($\"step {school.currentLesson.currentStepIndex + 1} of {school.currentLesson.steps?.Count}\");",
+  "members": {
+   "currentLesson": {
+    "note": "The lesson that is on, or null.",
+    "sure": "clear"
+   },
+   "lessonDefinitions": {
+    "note": "All lessons.",
+    "sure": "clear"
+   },
+   "lessons": {
+    "note": "The lessons as objects.",
+    "sure": "clear"
+   },
+   "StartLesson": {
+    "note": "Starts one, by name, number or definition.",
+    "sure": "clear"
+   },
+   "StartCurrentLesson": {
+    "note": "Starts one, by name, number or definition.",
+    "sure": "clear"
+   },
+   "NextLesson": {
+    "note": "Starts one, by name, number or definition.",
+    "sure": "clear"
+   },
+   "FinishLesson": {
+    "note": "Warning: ends it as done, and probably saves that.",
+    "sure": "clear"
+   },
+   "ExitLesson": {
+    "note": "Stops it.",
+    "sure": "clear"
+   },
+   "PlayPause": {
+    "note": "Pauses, or does a step again.",
+    "sure": "clear"
+   },
+   "StopCurrentStep": {
+    "note": "Pauses, or does a step again.",
+    "sure": "clear"
+   },
+   "RestartCurrentStep": {
+    "note": "Pauses, or does a step again.",
+    "sure": "clear"
+   },
+   "IsLessonComplete": {
+    "note": "Whether the player has done it.",
+    "sure": "clear"
+   },
+   "SaveLessonProgress": {
+    "note": "Warning: saves which lessons are done.",
+    "sure": "clear"
+   },
+   "ClearProgress": {
+    "note": "Warning: wipes that.",
+    "sure": "clear"
+   },
+   "Spawn": {
+    "note": "Puts an item or a target on the range.",
+    "sure": "clear"
+   },
+   "SpawnTarget": {
+    "note": "Puts an item or a target on the range.",
+    "sure": "clear"
+   },
+   "SpawnTargetInfinite": {
+    "note": "Puts an item or a target on the range.",
+    "sure": "clear"
+   },
+   "GetCurrentBay": {
+    "note": "The lane where the lesson is.",
+    "sure": "clear"
+   },
+   "ResetPlayer": {
+    "note": "Puts the player back at the range.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SL_Manager/LessonSaveData": {
+  "area": "Lessons",
+  "summary": "Warning, saved: the lessons that are done.",
+  "sure": "clear"
+ },
+ "SL_Lesson": {
+  "area": "Lessons",
+  "summary": "One lesson: steps that wait until you do something.",
+  "sure": "clear",
+  "members": {
+   "steps": {
+    "note": "The steps, and which one is on.",
+    "sure": "clear"
+   },
+   "currentStepIndex": {
+    "note": "The steps, and which one is on.",
+    "sure": "clear"
+   },
+   "StartLesson": {
+    "note": "Starts and stops it.",
+    "sure": "clear"
+   },
+   "ExitLesson": {
+    "note": "Starts and stops it.",
+    "sure": "clear"
+   },
+   "SetupLesson": {
+    "note": "What it does before and after. Each lesson can have its own version.",
+    "sure": "clear"
+   },
+   "Cleanup": {
+    "note": "What it does before and after. Each lesson can have its own version.",
+    "sure": "clear"
+   },
+   "LessonScript": {
+    "note": "Runs the steps.",
+    "sure": "clear"
+   },
+   "OnLessonFinished": {
+    "note": "All steps are done.",
+    "sure": "clear"
+   },
+   "LoadSceneStep": {
+    "note": "Goes back to how it was at a step, and remembers it.",
+    "sure": "clear"
+   },
+   "SaveSceneStep": {
+    "note": "Goes back to how it was at a step, and remembers it.",
+    "sure": "clear"
+   },
+   "OnEventTracked": {
+    "note": "Hears everything the player does, to see whether a step is done.",
+    "sure": "guess"
+   }
+  }
+ },
+ "SL_LessonStep": {
+  "area": "Lessons",
+  "summary": "One step: its text, and what must happen.",
+  "sure": "clear",
+  "members": {
+   "id": {
+    "note": "Its texts; the last two if there is no translation.",
+    "sure": "clear"
+   },
+   "fallback_title": {
+    "note": "Its texts; the last two if there is no translation.",
+    "sure": "clear"
+   },
+   "fallback_description": {
+    "note": "Its texts; the last two if there is no translation.",
+    "sure": "clear"
+   },
+   "startActions": {
+    "note": "What happens at the start, what it waits for, and what happens after.",
+    "sure": "clear"
+   },
+   "waitAction": {
+    "note": "What happens at the start, what it waits for, and what happens after.",
+    "sure": "clear"
+   },
+   "endActions": {
+    "note": "What happens at the start, what it waits for, and what happens after.",
+    "sure": "clear"
+   },
+   "completed": {
+    "note": "How it stands.",
+    "sure": "clear"
+   },
+   "inProgress": {
+    "note": "How it stands.",
+    "sure": "clear"
+   },
+   "spawnAmmoIfPlayerRunsOut": {
+    "note": "Gives more rounds if needed.",
+    "sure": "clear"
+   },
+   "StepStart": {
+    "note": "Begins and ends it.",
+    "sure": "clear"
+   },
+   "StepEnd": {
+    "note": "Begins and ends it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SL_LessonStep/StepAction": {
+  "area": "Lessons",
+  "summary": "One thing to do or wait for, with its item, target or place.",
+  "sure": "clear"
+ },
+ "SL_LessonStep/StartEndActions": {
+  "area": "Lessons",
+  "summary": "All the things a step can do or wait for, such as taking an item, loading the gun or hitting a target.",
+  "sure": "clear"
+ },
+ "SL_Lesson_BreakAction": {
+  "area": "Lessons",
+  "summary": "The lesson with a break-action shotgun.",
+  "sure": "clear"
+ },
+ "Footlong.SL_Lesson_Grenades": {
+  "area": "Lessons",
+  "summary": "The lesson with grenades.",
+  "sure": "clear"
+ },
+ "Footlong.SL_Lesson_Smooth": {
+  "area": "Lessons",
+  "summary": "The lesson about walking with the stick. Changes how you move meanwhile.",
+  "sure": "clear"
+ },
+ "Footlong.SL_Lesson_Teleport": {
+  "area": "Lessons",
+  "summary": "The lesson about teleporting. Changes how you move meanwhile.",
+  "sure": "clear"
+ },
+ "Footlong.Sl_Lesson_ControllersHands": {
+  "area": "Lessons",
+  "summary": "The first lesson: make a fist, wave, point.",
+  "sure": "clear",
+  "members": {
+   "CheckIfHandIsFist": {
+    "note": "How the game tells those. Good examples for gestures.",
+    "sure": "clear"
+   },
+   "CheckIfHandIsWaving": {
+    "note": "How the game tells those. Good examples for gestures.",
+    "sure": "clear"
+   },
+   "CheckIfHandIsPointingAtObject": {
+    "note": "How the game tells those. Good examples for gestures.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SL_Category": {
+  "area": "Lessons",
+  "summary": "A group of lessons in the older list.",
+  "sure": "clear"
+ },
+ "SL_LessonButton": {
+  "area": "Lessons",
+  "summary": "A lesson in that list.",
+  "sure": "clear"
+ },
+ "SL_StepButton": {
+  "area": "Lessons",
+  "summary": "A step in that list.",
+  "sure": "clear"
+ },
+ "Footlong.LessonSO": {
+  "area": "Lessons",
+  "summary": "The list of all lessons.",
+  "sure": "clear",
+  "members": {
+   "Lessons": {
+    "note": "All of them.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LessonSO/LessonDefinition": {
+  "area": "Lessons",
+  "summary": "What the game knows about a lesson before it starts.",
+  "sure": "clear",
+  "members": {
+   "id": {
+    "note": "Its name and group.",
+    "sure": "clear"
+   },
+   "categoryID": {
+    "note": "Its name and group.",
+    "sure": "clear"
+   },
+   "subCategoryID": {
+    "note": "Its name and group.",
+    "sure": "clear"
+   },
+   "prerequisiteLessonIds": {
+    "note": "What you must do first.",
+    "sure": "clear"
+   },
+   "nextLessonIDs": {
+    "note": "What comes next.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanel": {
+  "area": "Lessons",
+  "summary": "The panel with all lessons in groups.",
+  "sure": "clear",
+  "members": {
+   "LoadLesson": {
+    "note": "Shows one.",
+    "sure": "clear"
+   },
+   "StartLesson": {
+    "note": "Starts it.",
+    "sure": "clear"
+   },
+   "OnLessonChanged": {
+    "note": "Another one was chosen.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanelCategory": {
+  "area": "Lessons",
+  "summary": "A group that opens and closes.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.CategoryPanel.CertificationCategoryPanelLessonButton": {
+  "area": "Lessons",
+  "summary": "A lesson in it.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.CategoryPanel.CertificationStatusIcon": {
+  "area": "Lessons",
+  "summary": "Locked, busy or done.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.CategoryPanel.InfoPanel": {
+  "area": "Lessons",
+  "summary": "What the chosen lesson is about.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.CategoryPanel.InfoPanelLessonPanel": {
+  "area": "Lessons",
+  "summary": "Its text and Start button.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.LessonSteps.LessonStepsPanel": {
+  "area": "Lessons",
+  "summary": "The steps of the lesson that is on.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.LessonSteps.LessonStepButton": {
+  "area": "Lessons",
+  "summary": "A step in it. Press one to go back to it.",
+  "sure": "clear"
+ },
+ "Footlong.StructuredLearning.LessonSteps.LessonInfoStep": {
+  "area": "Lessons",
+  "summary": "A step that only explains something.",
+  "sure": "clear"
+ },
+ "Footlong.OnboardingQuest": {
+  "area": "Lessons",
+  "summary": "The very first quest, that gets you to look at your hands.",
+  "sure": "clear"
+ },
+ "Footlong.BoolTimer": {
+  "area": "Helpers",
+  "summary": "A switch that turns itself off: Set(3) makes it true for 3 seconds. The game uses it for \"not now\" and \"just happened\". It is a struct, so copy it, change it and assign it back.",
+  "sure": "clear",
+  "use": "if (Player.I?.LocomotionController is { } walk)\n{\n    BoolTimer still = walk.disableAllMovement;\n    still.Set(3);\n    walk.disableAllMovement = still;   // no walking for 3 seconds\n}",
+  "members": {
+   "Set": {
+    "note": "True for so many seconds. The second form says whether it may shorten a time that is still running.",
+    "sure": "guess"
+   },
+   "Value": {
+    "note": "Whether it is on.",
+    "sure": "clear"
+   },
+   "resetTime": {
+    "note": "When it goes off, in the game's time.",
+    "sure": "tested"
+   },
+   "unscaledtime": {
+    "note": "Whether it runs normally in slow motion.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LocalPoint": {
+  "area": "Helpers",
+  "summary": "A place, angle and size measured from another object.",
+  "sure": "clear",
+  "members": {
+   "WorldPosition": {
+    "note": "Where that is in the world.",
+    "sure": "clear"
+   },
+   "WorldRotation": {
+    "note": "Where that is in the world.",
+    "sure": "clear"
+   }
+  }
+ },
+ "DebugMenu": {
+  "area": "Helpers",
+  "summary": "A menu of the makers. We don't know if it can be opened in this version.",
+  "sure": "guess"
+ },
+ "InputTester": {
+  "area": "Helpers",
+  "summary": "A test of the makers for the controllers.",
+  "sure": "clear"
+ },
+ "InteractionTester": {
+  "area": "Helpers",
+  "summary": "A test of the makers for levers.",
+  "sure": "clear"
+ },
+ "Footlong.Content.KioskPanelGlitchController": {
+  "area": "Text and language",
+  "summary": "Garbles the texts of a broken kiosk.",
+  "sure": "guess"
+ }
+}

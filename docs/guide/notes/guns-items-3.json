@@ -1,0 +1,2208 @@
+{
+ "Footlong.Items": {
+  "area": "Items",
+  "summary": "Spawns the game's items and keeps a list of what it spawned. SpawnItem is what H3Lib's GameItems.Spawn and SpawnInFront call.",
+  "sure": "tested",
+  "use": "ItemDef? item = GameItems.Find(\"AK-74\");\nif (item != null) GameItems.SpawnInFront(item);",
+  "members": {
+   "SpawnItem": {
+    "note": "Makes an item at a place, at once. In the hub the game may save loose items, so a test item can end up in the player's save.",
+    "sure": "tested"
+   },
+   "SpawnItemAsync": {
+    "note": "The same without a hitch: it loads first. You get an Awaitable, a kind of task.",
+    "sure": "clear"
+   },
+   "_spawnedObjects": {
+    "note": "Everything it spawned, each with its item and object.",
+    "sure": "clear"
+   },
+   "ClearItemsFiltered": {
+    "note": "Removes the spawned items that a test picks. It needs a game Predicate.",
+    "sure": "clear"
+   },
+   "ClearUnequippedItems": {
+    "note": "Removes items nobody holds or wears. Whether it spares things lying in the hub is not tested; if not, the player loses them.",
+    "sure": "guess"
+   },
+   "ClearUnequippedWeaponry": {
+    "note": "The same for weapons only. The same warning counts.",
+    "sure": "guess"
+   },
+   "ClearUnequippedRoundContainers": {
+    "note": "The same for magazines and clips.",
+    "sure": "guess"
+   },
+   "ClearUnequippedEmptyRoundContainers": {
+    "note": "The same for empty magazines and clips.",
+    "sure": "guess"
+   },
+   "DespawnAllItems": {
+    "note": "Removes every spawned item, probably also what you hold. In the hub that could cost the player things.",
+    "sure": "guess"
+   },
+   "SetupSpawnedItem": {
+    "note": "Links a new object to its item. SpawnItem does this for you.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SpawnedItem": {
+  "area": "Items",
+  "summary": "One entry in the list of spawned items.",
+  "sure": "clear",
+  "members": {
+   "ItemDef": {
+    "note": "The item.",
+    "sure": "clear"
+   },
+   "Instance": {
+    "note": "The object in the world. It can be gone already.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SpawnedFromReference": {
+  "area": "Items",
+  "summary": "Keeps an object's loaded content in memory for as long as the object exists. You don't need to touch it.",
+  "sure": "clear"
+ },
+ "Footlong.Serialization.SerializableObjectRoot": {
+  "area": "Items",
+  "summary": "On the root of everything that can be saved. It knows which item an object is; GameItems.Of reads it.",
+  "sure": "tested",
+  "members": {
+   "ItemDef": {
+    "note": "A reference to the item. Use .Asset to get it.",
+    "sure": "tested"
+   },
+   "InstanceSeed": {
+    "note": "A number of this one object, for things that are random but stay the same.",
+    "sure": "guess"
+   },
+   "Components": {
+    "note": "The parts whose state is saved, each with an id.",
+    "sure": "clear"
+   },
+   "GetItemDefProperty": {
+    "note": "Gets a property of an object's item in one go.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemDb": {
+  "area": "Items",
+  "summary": "The list of every item, with quick answers such as \"which magazines take this calibre\". All static. GameItems.All, Find and With use it.",
+  "sure": "tested",
+  "use": "// All magazines and clips a gun's item takes. Not tested\nvar kinds = gunItem.GetProperty<ItemFirearmDef>()!.CompatibleContainers!.Select(k => k!.RefId).ToHashSet();\nforeach (ItemDef item in GameItems.With<ItemRoundContainerDef>())\n    if (kinds.Contains(item.GetProperty<ItemRoundContainerDef>()!.Type!.RefId)) Log.Info(GameItems.NameOf(item));",
+  "members": {
+   "AllItems": {
+    "note": "Every item. There were 944 in the version we tested.",
+    "sure": "tested"
+   },
+   "GetAllItems": {
+    "note": "The same, as a list to read only.",
+    "sure": "clear"
+   },
+   "GetItemsWithProperty": {
+    "note": "Items with a kind of property. It is generic; GameItems.With<ItemFirearmDef>() does the same and works.",
+    "sure": "clear"
+   },
+   "GetRoundTypeRounds": {
+    "note": "All rounds of a calibre: ball, hollow point, tracer.",
+    "sure": "clear"
+   },
+   "GetRoundTypeContainers": {
+    "note": "All magazines and clips for a calibre.",
+    "sure": "clear"
+   },
+   "GetRoundTypeFirearms": {
+    "note": "All guns in a calibre.",
+    "sure": "clear"
+   },
+   "GetRoundContainerTypeContainers": {
+    "note": "All magazines of a kind.",
+    "sure": "clear"
+   },
+   "GetContainerTypeFirearms": {
+    "note": "All guns that take a kind of magazine.",
+    "sure": "clear"
+   },
+   "GetMountTypeAttachments": {
+    "note": "All attachments for a kind of mount.",
+    "sure": "clear"
+   },
+   "GetMountTypeMounts": {
+    "note": "All items that have this kind of mount.",
+    "sure": "clear"
+   },
+   "GetItemSpawnerFolderChildItems": {
+    "note": "The items in a folder of the item spawner. The bool is for folders inside it too.",
+    "sure": "clear"
+   },
+   "GetItemSpawnerFolderChildFolders": {
+    "note": "The folders in a folder of the item spawner.",
+    "sure": "clear"
+   },
+   "GetItemItemSpawnerFolders": {
+    "note": "The folders an item is in.",
+    "sure": "clear"
+   },
+   "GetRoundTypeLargestContainerCapacity": {
+    "note": "The size of the biggest magazine for a calibre.",
+    "sure": "clear"
+   },
+   "RegenerateDb": {
+    "note": "Builds the lists again. You would need it after adding items yourself.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.ReferencableAsset": {
+  "area": "Items",
+  "summary": "The base of the game's content: items, calibres, materials, loot tables. Each has an id. GameContent.All<T>() lists them.",
+  "sure": "tested",
+  "members": {
+   "RefId": {
+    "note": "The id, such as extref://footlong.base/AK74. Use it to save which item you mean; names can change.",
+    "sure": "tested"
+   }
+  }
+ },
+ "Footlong.Content.ItemDef": {
+  "area": "Items",
+  "summary": "One kind of item: a gun, a magazine, a helmet. It describes the item and is not the object itself. Everything special sits in its properties, such as ItemFirearmDef.",
+  "sure": "tested",
+  "use": "ItemDef item = GameItems.Find(\"AK-74\")!;\nvar gun = item.GetProperty<ItemFirearmDef>();\nLog.Info($\"{GameItems.NameOf(item)}: {item.MassGrams} g, barrel {gun?.BarrelLengthMillimeters} mm\");",
+  "members": {
+   "GetProperty": {
+    "note": "A property by type, or null if the item doesn't have it.",
+    "sure": "tested"
+   },
+   "HasProperty": {
+    "note": "Whether it has a property. This is how you tell guns from hats.",
+    "sure": "tested"
+   },
+   "TryGetProperty": {
+    "note": "Both in one.",
+    "sure": "clear"
+   },
+   "GetAllProperties": {
+    "note": "All its properties.",
+    "sure": "clear"
+   },
+   "AddProperty": {
+    "note": "Gives it a new property while the game runs. ItemDb won't know until it is rebuilt.",
+    "sure": "guess"
+   },
+   "RemoveProperty": {
+    "note": "Takes one away, with the same limit.",
+    "sure": "guess"
+   },
+   "MassGrams": {
+    "note": "Its weight.",
+    "sure": "clear"
+   },
+   "MassKilograms": {
+    "note": "Its weight in kilograms.",
+    "sure": "clear"
+   },
+   "Bounds": {
+    "note": "Its size, as a box.",
+    "sure": "clear"
+   },
+   "Icon": {
+    "note": "Its picture, as a reference that has to be loaded first.",
+    "sure": "clear"
+   },
+   "Prefab": {
+    "note": "Its object, as a reference that has to be loaded first. GameItems.Spawn does that for you.",
+    "sure": "clear"
+   },
+   "GenerateLoot": {
+    "note": "Adds this item to loot that is being made.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemDefProperty": {
+  "area": "Items",
+  "summary": "The base of all item properties.",
+  "sure": "clear",
+  "members": {
+   "Item": {
+    "note": "The item it belongs to. This is the way back from an ItemFirearmDef to its ItemDef.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemFirearmDef": {
+  "area": "Items",
+  "summary": "What the game knows about a gun: calibre, magazines, type. It is for lists, shops and loot. Changing it should not change how the gun shoots; for that, change the spawned gun.",
+  "sure": "tested",
+  "use": "foreach (ItemDef item in GameItems.With<ItemFirearmDef>())\n    Log.Info(GameItems.NameOf(item));",
+  "members": {
+   "RoundTypes": {
+    "note": "The calibres it takes.",
+    "sure": "clear"
+   },
+   "CompatibleContainers": {
+    "note": "The kinds of magazine it takes.",
+    "sure": "clear"
+   },
+   "DefaultRounds": {
+    "note": "The usual rounds for it. Handy for filling it.",
+    "sure": "clear"
+   },
+   "Capacity": {
+    "note": "How much its own magazine holds.",
+    "sure": "clear"
+   },
+   "CapacityType": {
+    "note": "Whether Capacity counts rounds or is a length.",
+    "sure": "clear"
+   },
+   "Type": {
+    "note": "Rifle, handgun, shotgun and so on. One gun can have several.",
+    "sure": "clear"
+   },
+   "Action": {
+    "note": "How it reloads: gas piston, pump, lever, break action.",
+    "sure": "clear"
+   },
+   "FiringModes": {
+    "note": "Which modes it has.",
+    "sure": "clear"
+   },
+   "FeedOptions": {
+    "note": "How you load it: magazine, clip, tube.",
+    "sure": "clear"
+   },
+   "Security": {
+    "note": "LoSec or HiSec. Probably for where in the game it can be found.",
+    "sure": "guess"
+   },
+   "BarrelLengthMillimeters": {
+    "note": "Barrel length.",
+    "sure": "clear"
+   },
+   "InaccuracyMOA": {
+    "note": "How precise it is, in minutes of angle. Lower is better.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemRoundDef": {
+  "area": "Items",
+  "summary": "A kind of round: bullet, speed, powder. Guns read it when they fire, so changing it should change every shot with that round until the game is restarted.",
+  "sure": "clear",
+  "use": "// Every 12 gauge shell of this kind with 30 pellets. Not tested\nvar round = gun.GetBarrel(0)?.chamber?.LoadedRound()?.roundDef;\nif (round != null) round.NumProjectiles = 30;",
+  "members": {
+   "ParentType": {
+    "note": "The calibre.",
+    "sure": "clear"
+   },
+   "DisplayName": {
+    "note": "Its full name.",
+    "sure": "clear"
+   },
+   "ShortName": {
+    "note": "Its short name.",
+    "sure": "clear"
+   },
+   "BaseProjectileVelocity": {
+    "note": "Muzzle speed from a standard barrel. Probably in metres per second.",
+    "sure": "guess"
+   },
+   "NumProjectiles": {
+    "note": "How many bullets or pellets come out.",
+    "sure": "clear"
+   },
+   "BaseProjectileSpread": {
+    "note": "How far pellets spread.",
+    "sure": "clear"
+   },
+   "InaccuracyMOA": {
+    "note": "How much the round adds to the gun's spread.",
+    "sure": "clear"
+   },
+   "RecoilMultiplier": {
+    "note": "Multiplies its kick. 0 should mean no kick from this round.",
+    "sure": "guess"
+   },
+   "VelocityVariance": {
+    "note": "How much the speed differs from shot to shot.",
+    "sure": "clear"
+   },
+   "ProjectileDef": {
+    "note": "The bullet. Another round's bullet here should make this gun fire that.",
+    "sure": "guess"
+   },
+   "Properties": {
+    "note": "Tracer, expanding, armour-piercing and so on. These are labels; the bullet does the work.",
+    "sure": "clear"
+   },
+   "VelMultCurve": {
+    "note": "How barrel length changes the speed.",
+    "sure": "clear"
+   },
+   "BasePressurePSI": {
+    "note": "Chamber pressure. It drives gas guns.",
+    "sure": "clear"
+   },
+   "PropellantMassGrams": {
+    "note": "Weight of the powder. It counts for the kick.",
+    "sure": "clear"
+   },
+   "RecoilMomenta": {
+    "note": "Works out the kick and its parts.",
+    "sure": "clear"
+   },
+   "LoadedLength": {
+    "note": "Its length.",
+    "sure": "clear"
+   },
+   "BaseZeroData": {
+    "note": "The distances sights can be set to with it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.RoundTypeDef": {
+  "area": "Items",
+  "summary": "A calibre, such as 9x19 mm. What fits where is decided by this.",
+  "sure": "clear",
+  "use": "foreach (RoundTypeDef type in GameContent.All<RoundTypeDef>())\n    Log.Info($\"{type.DisplayName}, {type.PowerClass}\");",
+  "members": {
+   "DisplayName": {
+    "note": "Its name.",
+    "sure": "clear"
+   },
+   "PowerClass": {
+    "note": "How strong it is, from Toy to Rocket.",
+    "sure": "clear"
+   },
+   "Rounds": {
+    "note": "All rounds of this calibre.",
+    "sure": "clear"
+   },
+   "BulletDiameterMillimeters": {
+    "note": "Width of the bullet.",
+    "sure": "clear"
+   },
+   "CaseLength": {
+    "note": "Length of the case.",
+    "sure": "clear"
+   },
+   "MaxLength": {
+    "note": "The longest a round may be.",
+    "sure": "guess"
+   },
+   "StandardBarrelLengthMillimeters": {
+    "note": "The barrel length its speed is given for.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.RoundTypeDef/RoundPowerClass": {
+  "area": "Items",
+  "summary": "How strong a calibre is. The numbers are not in order of strength: VarmintRifle is 15.",
+  "sure": "clear"
+ },
+ "Footlong.Content.RoundTypeDef/RoundPowderType": {
+  "area": "Items",
+  "summary": "The kind of powder: pistol, rifle or shotgun. It counts for the kick.",
+  "sure": "clear"
+ },
+ "Footlong.Content.RoundInternalBallisticsData": {
+  "area": "Items",
+  "summary": "Curves for what happens in the barrel: pressure, burnt powder, time.",
+  "sure": "clear"
+ },
+ "Footlong.Content.RoundBarrelVelMultCurve": {
+  "area": "Items",
+  "summary": "A curve of how much speed a round has for each barrel length.",
+  "sure": "clear",
+  "members": {
+   "VelMultCurve": {
+    "note": "The curve.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemRoundContainerDef": {
+  "area": "Items",
+  "summary": "What the game knows about a magazine, clip or speedloader.",
+  "sure": "clear",
+  "members": {
+   "Type": {
+    "note": "Its kind. Guns list the kinds they take.",
+    "sure": "clear"
+   },
+   "CompatibleRoundTypes": {
+    "note": "The calibres it takes.",
+    "sure": "clear"
+   },
+   "Capacity": {
+    "note": "How much it holds. The spawned magazine has its own number, in Magazine.RoundContainers.",
+    "sure": "clear"
+   },
+   "CapacityType": {
+    "note": "Whether Capacity counts rounds or is a length.",
+    "sure": "clear"
+   },
+   "ContainerType": {
+    "note": "Magazine, clip, cylinder or speedloader.",
+    "sure": "clear"
+   },
+   "DefaultRound": {
+    "note": "The usual round for it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.RoundContainerTypeDef": {
+  "area": "Items",
+  "summary": "A kind of magazine, such as \"AK 5.45\". A magazine fits a gun when both name the same kind.",
+  "sure": "clear",
+  "members": {
+   "DisplayName": {
+    "note": "Its name.",
+    "sure": "clear"
+   },
+   "Type": {
+    "note": "Magazine, clip, cylinder or speedloader.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.RoundContainerTypeDef/ContainerType": {
+  "area": "Items",
+  "summary": "Magazine, stripper clip, en-bloc clip, cylinder or speedloader.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemAttachmentDef": {
+  "area": "Items",
+  "summary": "What the game knows about an attachment.",
+  "sure": "clear",
+  "members": {
+   "MountTypes": {
+    "note": "The mounts it fits.",
+    "sure": "clear"
+   },
+   "Features": {
+    "note": "What it can do.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemMountDef": {
+  "area": "Items",
+  "summary": "Says which mounts an item has for attachments.",
+  "sure": "clear",
+  "members": {
+   "MountsOnThis": {
+    "note": "The kinds of mount.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemMuzzleDeviceDef": {
+  "area": "Items",
+  "summary": "What the game knows about a muzzle device.",
+  "sure": "clear",
+  "members": {
+   "BoreDiameterMillimeters": {
+    "note": "The widest bullet it is for.",
+    "sure": "clear"
+   },
+   "IsLowPressure": {
+    "note": "Whether it is only for weak rounds.",
+    "sure": "clear"
+   },
+   "HasRecoilBooster": {
+    "note": "Whether it helps a pistol cycle.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemExplosiveDef": {
+  "area": "Items",
+  "summary": "What the game knows about a grenade or other explosive.",
+  "sure": "clear",
+  "members": {
+   "FuseType": {
+    "note": "Pin, button, impact and so on.",
+    "sure": "clear"
+   },
+   "Function": {
+    "note": "What it does: fragments, cryo, blinding. Can be several.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemMeleeWeaponDef": {
+  "area": "Items",
+  "summary": "What the game knows about a melee weapon.",
+  "sure": "clear",
+  "members": {
+   "Type": {
+    "note": "Sword, tool, kitchen and so on.",
+    "sure": "clear"
+   },
+   "DamageType": {
+    "note": "Bladed, blunt or piercing.",
+    "sure": "clear"
+   },
+   "Handedness": {
+    "note": "For one or two hands.",
+    "sure": "clear"
+   },
+   "IsThrown": {
+    "note": "Whether it is for throwing.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemStorableDef": {
+  "area": "Items",
+  "summary": "How an item fits in pockets and bags. Storable reads it, so a change should count for every item of this kind.",
+  "sure": "clear",
+  "members": {
+   "GridSize": {
+    "note": "How many squares it takes in a bag.",
+    "sure": "clear"
+   },
+   "AllowPocket": {
+    "note": "Whether it goes in a pocket.",
+    "sure": "clear"
+   },
+   "PocketSize": {
+    "note": "The smallest pocket it fits in.",
+    "sure": "clear"
+   },
+   "AllowSpawnLock": {
+    "note": "Whether a pocket with it can be spawn-locked, so that you get a new copy every time.",
+    "sure": "clear"
+   },
+   "AllowHarness": {
+    "note": "Whether it can return to its pocket when you let go.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.PocketSize": {
+  "area": "Items",
+  "summary": "Small, medium, large or extra large.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemVendableDef": {
+  "area": "Items",
+  "summary": "What an item is worth in the vendo's three materials: meat, mustard and metal. Most likely what you pay to print it and get for recycling it.",
+  "sure": "clear",
+  "members": {
+   "Meat": {
+    "note": "Meat.",
+    "sure": "clear"
+   },
+   "Mustard": {
+    "note": "Mustard.",
+    "sure": "clear"
+   },
+   "Metal": {
+    "note": "Metal.",
+    "sure": "clear"
+   },
+   "TotalMaterials": {
+    "note": "All three together.",
+    "sure": "clear"
+   },
+   "Currencies": {
+    "note": "All three as one value.",
+    "sure": "clear"
+   },
+   "IgnoresRecyclerEfficiency": {
+    "note": "Whether you get everything back when you recycle it.",
+    "sure": "clear"
+   },
+   "UseRandomMultiplier": {
+    "note": "Whether the amounts differ from one to the next.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemSellableDef": {
+  "area": "Items",
+  "summary": "What an item costs in the store.",
+  "sure": "clear",
+  "members": {
+   "Price": {
+    "note": "The price. Lower it for a sale; the money the player spends is still saved.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemSpawnerDef": {
+  "area": "Items",
+  "summary": "How an item shows up in the item spawner: its name, picture and folders. GameItems.NameOf reads the name here.",
+  "sure": "tested",
+  "members": {
+   "ItemName": {
+    "note": "The name players see, such as AK-74.",
+    "sure": "tested"
+   },
+   "Type": {
+    "note": "Gun, magazine, round, attachment and so on. The simplest way to sort items.",
+    "sure": "clear"
+   },
+   "Description": {
+    "note": "A text about it. Can be empty.",
+    "sure": "clear"
+   },
+   "Folders": {
+    "note": "The folders it is in.",
+    "sure": "clear"
+   },
+   "RelatedItems": {
+    "note": "What goes with it, such as a gun's magazines. Good for giving a whole set.",
+    "sure": "clear"
+   },
+   "Sprite": {
+    "note": "Its picture, as a reference that has to be loaded first.",
+    "sure": "clear"
+   },
+   "IsHidden": {
+    "note": "Whether the item spawner leaves it out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemSpawnerDef/ItemType": {
+  "area": "Items",
+  "summary": "The kinds of item in the item spawner. They are flags, so test with (type & ItemType.Firearm) != 0.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemSpawnerFolder": {
+  "area": "Items",
+  "summary": "A folder in the item spawner.",
+  "sure": "clear",
+  "members": {
+   "Name": {
+    "note": "Its name.",
+    "sure": "clear"
+   },
+   "Parent": {
+    "note": "The folder it is in, or null.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemClassificationDef": {
+  "area": "Items",
+  "summary": "History facts about an item.",
+  "sure": "clear",
+  "members": {
+   "Era": {
+    "note": "Such as WW2 or modern.",
+    "sure": "clear"
+   },
+   "OriginCountry": {
+    "note": "Where it is from.",
+    "sure": "clear"
+   },
+   "IntroductionYear": {
+    "note": "When it came out.",
+    "sure": "clear"
+   },
+   "Set": {
+    "note": "Real, fictional or a joke.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemFamilyDef": {
+  "area": "Items",
+  "summary": "Puts items in a family, such as all AKs.",
+  "sure": "clear",
+  "members": {
+   "Family": {
+    "note": "The family.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemFamilyTypeDef": {
+  "area": "Items",
+  "summary": "A family of items.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemLootDef": {
+  "area": "Items",
+  "summary": "How likely an item is as loot.",
+  "sure": "clear",
+  "members": {
+   "Incidence": {
+    "note": "How often it turns up compared to others. Its setter is missing; write _incidence.",
+    "sure": "clear"
+   },
+   "ItemLevel": {
+    "note": "How advanced it is. Loot can be limited to levels.",
+    "sure": "clear"
+   },
+   "Treasure": {
+    "note": "Whether it counts as treasure.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemLootContainerDef": {
+  "area": "Items",
+  "summary": "Marks an item as something that loot can be in.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemMoneyDef": {
+  "area": "Items",
+  "summary": "Marks an item as a coin (squoin).",
+  "sure": "clear",
+  "members": {
+   "Denomination": {
+    "note": "What the coin is worth.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemJunkDef": {
+  "area": "Items",
+  "summary": "Marks an item as junk, with the kind of room it belongs in.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemPowerupDef": {
+  "area": "Items",
+  "summary": "Marks an item as a powerup.",
+  "sure": "clear",
+  "members": {
+   "Category": {
+    "note": "Offensive, defensive, tech, strange or a joke.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemWearableDef": {
+  "area": "Items",
+  "summary": "How a player wears an item: where, how it looks and what it protects.",
+  "sure": "clear",
+  "members": {
+   "slot": {
+    "note": "Head, face, chest, belt, backpack, ears, gloves or outfit.",
+    "sure": "clear"
+   },
+   "PlayerArmorSlots": {
+    "note": "Which parts of the body it protects, and how well.",
+    "sure": "clear"
+   },
+   "RadiationProtection": {
+    "note": "How well it keeps radiation off.",
+    "sure": "clear"
+   },
+   "wearMode": {
+    "note": "Whether you see it when worn, or something else in its place.",
+    "sure": "clear"
+   },
+   "IsCosmetic": {
+    "note": "Whether a slot is only for looks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemWearableDef/Slot": {
+  "area": "Items",
+  "summary": "The places on the body where a player wears things.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemWearableDef/PlayerSubHitbox": {
+  "area": "Items",
+  "summary": "The parts of the player's body that armour can cover.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemWearableDef/PlayerArmorSlot": {
+  "area": "Items",
+  "summary": "One part of the body with the armour for it.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemWearableArmorDef": {
+  "area": "Items",
+  "summary": "An empty property. By its name it marks armour.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemSosigHoldableDef": {
+  "area": "Items",
+  "summary": "How a Sosig holds and uses an item.",
+  "sure": "clear",
+  "members": {
+   "type": {
+    "note": "Main gun, sidearm, melee, shield, grenade, ammunition or other.",
+    "sure": "clear"
+   },
+   "IsWeapon": {
+    "note": "Whether a Sosig can fight with it.",
+    "sure": "clear"
+   },
+   "IsFirearm": {
+    "note": "Whether it is a gun for Sosigs.",
+    "sure": "clear"
+   },
+   "optimalRange": {
+    "note": "The distances it is best at.",
+    "sure": "clear"
+   },
+   "usableRange": {
+    "note": "The distances it is used at.",
+    "sure": "clear"
+   },
+   "ammoType": {
+    "note": "Which ammunition it takes.",
+    "sure": "clear"
+   },
+   "playerMeleeDamage": {
+    "note": "How much it hurts the player as a melee weapon.",
+    "sure": "clear"
+   },
+   "meleeAttacks": {
+    "note": "The swings a Sosig can do with it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemSosigWearableDef": {
+  "area": "Items",
+  "summary": "How a Sosig wears an item.",
+  "sure": "clear",
+  "members": {
+   "slots": {
+    "note": "Where. Can be several places.",
+    "sure": "clear"
+   },
+   "canPlayerSteal": {
+    "note": "Whether you can pull it off a Sosig.",
+    "sure": "clear"
+   },
+   "fallOffOnDeath": {
+    "note": "Whether it falls off when the Sosig dies.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemWeenieDef": {
+  "area": "Items",
+  "summary": "Marks an item as a weenie, a small enemy, with its class and the points for a kill.",
+  "sure": "clear",
+  "members": {
+   "KillPoints": {
+    "note": "Points for a kill.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemWorkOrderMetadataDef": {
+  "area": "Items",
+  "summary": "The kind of item for work orders, the jobs that ask you to bring things.",
+  "sure": "clear",
+  "members": {
+   "Category": {
+    "note": "The kind. They are flags.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemPCGPropDef": {
+  "area": "Items",
+  "summary": "How the level generator may place an item as decoration.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemIconCameraDef": {
+  "area": "Items",
+  "summary": "Where the camera stands for the item's picture. Probably only used by the developers.",
+  "sure": "guess"
+ },
+ "Footlong.Content.ItemConfig": {
+  "area": "Items",
+  "summary": "An item with how it should be set up: which magazine, which rounds, safety on or off. The game's own way to describe a ready-to-fire gun.",
+  "sure": "clear",
+  "members": {
+   "item": {
+    "note": "The item.",
+    "sure": "clear"
+   },
+   "loadedMagItem": {
+    "note": "The magazine in it.",
+    "sure": "clear"
+   },
+   "loadedMagRoundItem": {
+    "note": "The rounds in that magazine.",
+    "sure": "clear"
+   },
+   "chamberRoundItem": {
+    "note": "The round in the chamber.",
+    "sure": "clear"
+   },
+   "internalMagRoundItem": {
+    "note": "The rounds in a fixed magazine.",
+    "sure": "clear"
+   },
+   "magRoundItem": {
+    "note": "The rounds in it, when the item is itself a magazine.",
+    "sure": "clear"
+   },
+   "firingMode": {
+    "note": "The firing mode.",
+    "sure": "clear"
+   },
+   "safetyOn": {
+    "note": "Whether the safety is on.",
+    "sure": "clear"
+   },
+   "hammerCocked": {
+    "note": "Whether it is cocked.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemConfigDef": {
+  "area": "Items",
+  "summary": "An ItemConfig saved as content.",
+  "sure": "clear"
+ },
+ "Footlong.ItemConfigSpawner": {
+  "area": "Items",
+  "summary": "Spawns a set-up item, so also a loaded gun. Worth copying: put one on your own object, fill itemData and call Spawn. Not tested.",
+  "sure": "clear",
+  "members": {
+   "Spawn": {
+    "note": "Spawns it.",
+    "sure": "clear"
+   },
+   "itemData": {
+    "note": "What to spawn, when source is Data.",
+    "sure": "clear"
+   },
+   "itemAsset": {
+    "note": "What to spawn, when source is Asset.",
+    "sure": "clear"
+   },
+   "spawnOnStart": {
+    "note": "Whether it does so by itself.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.KitDef": {
+  "area": "Items",
+  "summary": "A ready-made set of gear for a player, stored packed.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemFilter": {
+  "area": "Loot",
+  "summary": "A test that items pass or fail. The LootFilters classes each test one thing.",
+  "sure": "clear",
+  "members": {
+   "Filter": {
+    "note": "Whether an item passes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemFilterDef": {
+  "area": "Loot",
+  "summary": "A list of filters as content, such as \"all pistols of level 1\".",
+  "sure": "clear",
+  "members": {
+   "GetFilteredItems": {
+    "note": "The items that pass.",
+    "sure": "clear"
+   },
+   "DoFilter": {
+    "note": "Tests an item or goes through all of them.",
+    "sure": "clear"
+   },
+   "GetRandomItemWeighted": {
+    "note": "A random item that passes. Common items come up more often.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootFilters.FirearmFilter": {
+  "area": "Loot",
+  "summary": "Picks guns by type, action, calibre, size of magazine and more.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.AttachmentFilter": {
+  "area": "Loot",
+  "summary": "Picks attachments by what they do and where they fit.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.ClassificationFilter": {
+  "area": "Loot",
+  "summary": "Picks items by era, country, year and set.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.ExplosiveFilter": {
+  "area": "Loot",
+  "summary": "Picks explosives by fuze and effect.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.JunkFilter": {
+  "area": "Loot",
+  "summary": "Picks junk.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.MeleeWeaponFilter": {
+  "area": "Loot",
+  "summary": "Picks melee weapons by type and damage.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.MoneyFilter": {
+  "area": "Loot",
+  "summary": "Picks coins by value.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.MountFilter": {
+  "area": "Loot",
+  "summary": "Picks items by the mounts they have.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.PowerupFilter": {
+  "area": "Loot",
+  "summary": "Picks powerups by kind.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.ResourceContainerFilter": {
+  "area": "Loot",
+  "summary": "Picks containers with vendo materials.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.RoundContainerFilter": {
+  "area": "Loot",
+  "summary": "Picks magazines and clips by kind and size.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.SellableFilter": {
+  "area": "Loot",
+  "summary": "Picks items by price.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.StorableFilter": {
+  "area": "Loot",
+  "summary": "Picks items by how much room they take.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.VendableFilter": {
+  "area": "Loot",
+  "summary": "Picks items by their worth in materials.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootFilters.WearableFilter": {
+  "area": "Loot",
+  "summary": "Picks clothes and armour by where they are worn.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ILootAsset": {
+  "area": "Loot",
+  "summary": "Everything loot can come from: tables, groups, patterns, single items.",
+  "sure": "clear",
+  "members": {
+   "GetLoot": {
+    "note": "Makes loot and gives you the list.",
+    "sure": "clear"
+   },
+   "GenerateLoot": {
+    "note": "Adds loot to a LootGenerationContext.",
+    "sure": "clear"
+   },
+   "GetAllLoot": {
+    "note": "Everything that could come out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootTable": {
+  "area": "Loot",
+  "summary": "Picks one of several things by weight. The usual way the game chooses loot.",
+  "sure": "clear",
+  "members": {
+   "loot": {
+    "note": "The entries, each with a weight. Change weights to make things rarer or more common.",
+    "sure": "clear"
+   },
+   "GetWeightedRandomEntry": {
+    "note": "Picks one.",
+    "sure": "clear"
+   },
+   "GetRandomItemWeighted": {
+    "note": "Picks an item.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootTable/LootTableEntry": {
+  "area": "Loot",
+  "summary": "One entry of a loot table.",
+  "sure": "clear",
+  "members": {
+   "weight": {
+    "note": "How likely it is compared to the others.",
+    "sure": "clear"
+   },
+   "asset": {
+    "note": "What you get: an item or another table.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootGroup": {
+  "area": "Loot",
+  "summary": "Gives several things together, each with its own chance and number.",
+  "sure": "clear",
+  "members": {
+   "loot": {
+    "note": "The entries.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootGroup/LootGroupEntry": {
+  "area": "Loot",
+  "summary": "One entry of a loot group.",
+  "sure": "clear",
+  "members": {
+   "probability": {
+    "note": "How likely it is. Probably 0 to 1.",
+    "sure": "guess"
+   },
+   "minCount": {
+    "note": "The fewest you get.",
+    "sure": "clear"
+   },
+   "maxCount": {
+    "note": "The most you get.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootItemFilter": {
+  "area": "Loot",
+  "summary": "Gives random items that pass a filter.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootPatternDef": {
+  "area": "Loot",
+  "summary": "Gives a gun with what belongs to it: magazines, rounds, attachments.",
+  "sure": "clear",
+  "members": {
+   "_numMags": {
+    "note": "How many magazines.",
+    "sure": "clear"
+   },
+   "_numRounds": {
+    "note": "How many loose rounds.",
+    "sure": "clear"
+   },
+   "_pattern": {
+    "note": "The gun alone, with ammunition, or fitted out.",
+    "sure": "clear"
+   },
+   "_maxItemLevel": {
+    "note": "The highest item level.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootPattern": {
+  "area": "Loot",
+  "summary": "What comes with a gun as loot: nothing, the basics, tactical extras, or only its ammunition.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootMoney": {
+  "area": "Loot",
+  "summary": "Gives coins worth about what is left of the loot budget.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootItem": {
+  "area": "Loot",
+  "summary": "One thing that loot generation picked, with the round to fill it with.",
+  "sure": "clear",
+  "members": {
+   "ItemDef": {
+    "note": "The item.",
+    "sure": "clear"
+   },
+   "FillRound": {
+    "note": "The round to put in it.",
+    "sure": "clear"
+   },
+   "FillRoundCount": {
+    "note": "How many.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootGenerationContext": {
+  "area": "Loot",
+  "summary": "Keeps track while loot is made: the budget, the random numbers and the results.",
+  "sure": "clear",
+  "members": {
+   "GeneratedLoot": {
+    "note": "What came out so far.",
+    "sure": "clear"
+   },
+   "AddLootItem": {
+    "note": "Adds something.",
+    "sure": "clear"
+   },
+   "MaterialBudgetRemaining": {
+    "note": "What is left of the budget.",
+    "sure": "clear"
+   },
+   "RemoveTreasure": {
+    "note": "Whether to leave treasure out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.LootUtils": {
+  "area": "Loot",
+  "summary": "Helpers for picking at random by weight.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootClass": {
+  "area": "Loot",
+  "summary": "Kinds of loot, as flags, so a place can say what it wants.",
+  "sure": "clear"
+ },
+ "Footlong.Content.LootContainerTypeDef": {
+  "area": "Loot",
+  "summary": "A kind of container that loot can be in.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FacilityLootTableDef": {
+  "area": "Loot",
+  "summary": "The loot of a facility, the generated levels: how much there is and what.",
+  "sure": "clear",
+  "members": {
+   "TotalBudget": {
+    "note": "How much loot in all, by worth.",
+    "sure": "clear"
+   },
+   "LootDensity": {
+    "note": "How thickly it is spread.",
+    "sure": "clear"
+   },
+   "Entries": {
+    "note": "What can be found.",
+    "sure": "clear"
+   },
+   "GetLootEntry": {
+    "note": "Picks an entry.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProcGen.LootSpawning": {
+  "area": "Loot",
+  "summary": "Spawns generated loot and fills magazines.",
+  "sure": "clear",
+  "members": {
+   "SpawnLootItem": {
+    "note": "Spawns one LootItem.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProcGen.LootBudget": {
+  "area": "Loot",
+  "summary": "How much loot a level may still place.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LootPoint": {
+  "area": "Loot",
+  "summary": "A shelf, table or floor spot where loot appears in generated levels.",
+  "sure": "clear",
+  "members": {
+   "SpawnLoot": {
+    "note": "Puts its loot there.",
+    "sure": "clear"
+   },
+   "lootClass": {
+    "note": "What kind of loot belongs here.",
+    "sure": "clear"
+   },
+   "autoSpawnLoot": {
+    "note": "Whether it does so by itself.",
+    "sure": "clear"
+   },
+   "maximumSpawnedItems": {
+    "note": "The most it takes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.VisualEffectDef": {
+  "area": "Items",
+  "summary": "A visual effect as content.",
+  "sure": "clear",
+  "members": {
+   "Instantiate": {
+    "note": "Makes one. Load it first.",
+    "sure": "clear"
+   },
+   "BeginLoadingPrefab": {
+    "note": "Loads it. Every call needs a ReleasePrefab later.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleItemSpawner": {
+  "area": "Items",
+  "summary": "Puts an item in a place and a new one when you take it. The hub uses such things for free items, we think.",
+  "sure": "clear",
+  "members": {
+   "item": {
+    "note": "What it spawns.",
+    "sure": "clear"
+   },
+   "SpawnItem": {
+    "note": "Spawns one now.",
+    "sure": "clear"
+   },
+   "respawn": {
+    "note": "Whether a new one comes when you take it.",
+    "sure": "clear"
+   },
+   "distanceFromSpawnToRespawn": {
+    "note": "How far the old one has to be.",
+    "sure": "clear"
+   },
+   "maxSpawns": {
+    "note": "How many at most.",
+    "sure": "clear"
+   },
+   "addDoNotAutoStore": {
+    "note": "Whether its items stay out of the save until you take them.",
+    "sure": "clear"
+   },
+   "spawnedItems": {
+    "note": "What it spawned.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigGun": {
+  "area": "Guns",
+  "summary": "The guns Sosigs use. They are simpler than yours and not a FirearmBase. The player can use them too.",
+  "sure": "clear",
+  "members": {
+   "TryToFire": {
+    "note": "Fires if it can.",
+    "sure": "clear"
+   },
+   "ReadyToFire": {
+    "note": "Whether it can fire now.",
+    "sure": "clear"
+   },
+   "RoundsLeft": {
+    "note": "How many rounds are left. Set it to 0 to empty a Sosig's gun; not tested.",
+    "sure": "clear"
+   },
+   "Reload": {
+    "note": "Fills it up.",
+    "sure": "clear"
+   },
+   "fireMode": {
+    "note": "Semi or full auto.",
+    "sure": "clear"
+   },
+   "ProjectileDef": {
+    "note": "The bullet it fires.",
+    "sure": "clear"
+   },
+   "ProjectileCount": {
+    "note": "How many bullets per shot.",
+    "sure": "clear"
+   },
+   "MuzzleVelocity": {
+    "note": "How fast they are.",
+    "sure": "clear"
+   },
+   "Capacity": {
+    "note": "How many rounds it holds.",
+    "sure": "clear"
+   },
+   "fullAutoFireTime": {
+    "note": "The time between shots in full auto.",
+    "sure": "guess"
+   },
+   "Holdable": {
+    "note": "The part a Sosig holds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigGun/FireMode": {
+  "area": "Guns",
+  "summary": "Semi-automatic or automatic.",
+  "sure": "clear"
+ },
+ "Footlong.Storable": {
+  "area": "Storage",
+  "summary": "On everything that goes in pockets, bags or on the body. It has events for going in and out.",
+  "sure": "clear",
+  "use": "var storable = thing.GetComponent<Storable>();\nif (storable != null && !storable.IsInStorage) Log.Info($\"needs {storable.GetGridSize()} squares\");",
+  "members": {
+   "IsInStorage": {
+    "note": "Whether it is in something now.",
+    "sure": "clear"
+   },
+   "inStorage": {
+    "note": "What it is in, or null.",
+    "sure": "clear"
+   },
+   "OnBeforeStore": {
+    "note": "Called just before it goes in. ListenOnBeforeStore gives you the storage as a plain pointer.",
+    "sure": "clear"
+   },
+   "OnAfterStore": {
+    "note": "Called when it is in. Use ListenOnAfterStore.",
+    "sure": "clear"
+   },
+   "OnRemovedFromStorage": {
+    "note": "Called when it comes out. Use ListenOnRemovedFromStorage.",
+    "sure": "clear"
+   },
+   "BeforeStore": {
+    "note": "Runs just before it goes in.",
+    "sure": "clear"
+   },
+   "AfterStore": {
+    "note": "Runs when it is in.",
+    "sure": "clear"
+   },
+   "RemovedFromStorage": {
+    "note": "Runs when it comes out.",
+    "sure": "clear"
+   },
+   "CanStore": {
+    "note": "Whether it may be put away now.",
+    "sure": "guess"
+   },
+   "GetGridSize": {
+    "note": "How many squares it takes, with its attachments.",
+    "sure": "clear"
+   },
+   "GetPocketSize": {
+    "note": "Which pocket it needs.",
+    "sure": "clear"
+   },
+   "GetAllowPocket": {
+    "note": "Whether it goes in a pocket at all.",
+    "sure": "clear"
+   },
+   "CanSpawnLock": {
+    "note": "Whether a pocket can give endless copies of it.",
+    "sure": "clear"
+   },
+   "CanHarness": {
+    "note": "Whether it can return to its pocket.",
+    "sure": "clear"
+   },
+   "IsHarnessed": {
+    "note": "Whether it returns to a pocket when you let go.",
+    "sure": "clear"
+   },
+   "SetHarnessed": {
+    "note": "Ties it to a pocket.",
+    "sure": "clear"
+   },
+   "ClearHarnessed": {
+    "note": "Unties it.",
+    "sure": "clear"
+   },
+   "Def": {
+    "note": "The storage rules of its item.",
+    "sure": "clear"
+   },
+   "ReharnessTime": {
+    "note": "How long it waits before it returns, for all items.",
+    "sure": "guess"
+   },
+   "interactable": {
+    "note": "What a hand holds.",
+    "sure": "clear"
+   },
+   "bag": {
+    "note": "The Bag, when it is one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IStorage": {
+  "area": "Storage",
+  "summary": "Everything that can hold things: pockets, bag grids, places on the body. If you store something from code in the player's gear, it is saved with the player.",
+  "sure": "clear",
+  "members": {
+   "Store": {
+    "note": "Puts a thing in.",
+    "sure": "clear"
+   },
+   "Remove": {
+    "note": "Takes a thing out.",
+    "sure": "clear"
+   },
+   "CanStore": {
+    "note": "Whether it fits. The bool leaves out where it is now.",
+    "sure": "clear"
+   },
+   "GetStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "GetMainStored": {
+    "note": "The one thing in it, for pockets.",
+    "sure": "clear"
+   },
+   "IsPlayerStorage": {
+    "note": "Whether it belongs to the player.",
+    "sure": "clear"
+   },
+   "GetDefaultRemovePosition": {
+    "note": "Where things come out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IStorage/ObjectStorage": {
+  "area": "Storage",
+  "summary": "One stored thing, or a stack of them. The object is switched off while stored.",
+  "sure": "clear",
+  "members": {
+   "Occupied": {
+    "note": "Whether something is in it.",
+    "sure": "clear"
+   },
+   "storable": {
+    "note": "The thing.",
+    "sure": "clear"
+   },
+   "StoreObject": {
+    "note": "Puts a thing in. Use the Store of the pocket or grid instead.",
+    "sure": "clear"
+   },
+   "DestroyStored": {
+    "note": "Deletes what is in it for good. In the player's gear, that is a loss in the save.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GridStorage": {
+  "area": "Storage",
+  "summary": "The squares in a bag, box or the inventory. Get it from a bag, or with GetComponentInChildren.",
+  "sure": "clear",
+  "use": "// Puts a thing in the first free spot\nif (grid.CanFitAnywhereInGrid(storable)) grid.DumpStore(storable, false, 0, 0);",
+  "members": {
+   "DumpStore": {
+    "note": "Puts a thing in the first free spot, starting the search at a square. False if there is no room.",
+    "sure": "guess"
+   },
+   "CanFitAnywhereInGrid": {
+    "note": "Whether there is room.",
+    "sure": "clear"
+   },
+   "StoreInGrid": {
+    "note": "Puts a thing on exact squares.",
+    "sure": "clear"
+   },
+   "Remove": {
+    "note": "Takes a thing out.",
+    "sure": "clear"
+   },
+   "GetStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "allStored": {
+    "note": "The same, with where each thing lies.",
+    "sure": "clear"
+   },
+   "StoredCount": {
+    "note": "How many things.",
+    "sure": "clear"
+   },
+   "IsEmpty": {
+    "note": "Whether it is empty.",
+    "sure": "clear"
+   },
+   "GridSize": {
+    "note": "Its size in squares.",
+    "sure": "clear"
+   },
+   "Resize": {
+    "note": "Changes its size. Making a grid with things in it smaller is risky. If the bag is saved, the things in extra squares may not come back.",
+    "sure": "guess"
+   },
+   "Expand": {
+    "note": "Makes it bigger by so many squares.",
+    "sure": "clear"
+   },
+   "ClearAllStored": {
+    "note": "Deletes everything in it. In the inventory or the player's bag, that is a loss in the save.",
+    "sure": "clear"
+   },
+   "onStoreOrRemove": {
+    "note": "Called when something goes in or out.",
+    "sure": "clear"
+   },
+   "onPlayerStoreOrRemove": {
+    "note": "The same, only when a player does it.",
+    "sure": "clear"
+   },
+   "canPlayerAddItems": {
+    "note": "Whether players can put things in.",
+    "sure": "clear"
+   },
+   "canPlayerRemoveItems": {
+    "note": "Whether players can take things out.",
+    "sure": "clear"
+   },
+   "GetStoredAtCell": {
+    "note": "What lies on a square.",
+    "sure": "clear"
+   },
+   "storedMassGrams": {
+    "note": "The weight of everything in it.",
+    "sure": "clear"
+   },
+   "TryDistantGrab": {
+    "note": "Takes out the thing nearest to a place.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GridStorage/GridStored": {
+  "area": "Storage",
+  "summary": "One thing in a grid, with its squares.",
+  "sure": "clear",
+  "members": {
+   "min": {
+    "note": "Its first square.",
+    "sure": "clear"
+   },
+   "max": {
+    "note": "Its last square.",
+    "sure": "clear"
+   },
+   "storage": {
+    "note": "The thing itself.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GridStorage/Placing": {
+  "area": "Storage",
+  "summary": "The preview while you hold something over a grid.",
+  "sure": "clear"
+ },
+ "Footlong.GridStorage/SavedState": {
+  "area": "Storage",
+  "summary": "A grid as it is written to the save.",
+  "sure": "clear"
+ },
+ "Footlong.Bag": {
+  "area": "Storage",
+  "summary": "A backpack or case with one or more grids inside.",
+  "sure": "clear",
+  "use": "if (bag.TryDump(storable, false)) Log.Info(\"packed\");",
+  "members": {
+   "OnOpenOrClose": {
+    "note": "Called with true when it opens and false when it closes.",
+    "sure": "clear"
+   },
+   "Open": {
+    "note": "Whether it is open.",
+    "sure": "clear"
+   },
+   "SetOpen": {
+    "note": "Opens or closes it, with or without animation and sound.",
+    "sure": "clear"
+   },
+   "TryDump": {
+    "note": "Puts a thing in the first free spot. False if there is no room.",
+    "sure": "clear"
+   },
+   "CanDump": {
+    "note": "Whether there is room.",
+    "sure": "clear"
+   },
+   "storageGrids": {
+    "note": "Its grids.",
+    "sure": "clear"
+   },
+   "NumberOfItemsStored": {
+    "note": "How many things are in it.",
+    "sure": "clear"
+   },
+   "SetWorldLocked": {
+    "note": "Fixes it in the air, so you can use both hands.",
+    "sure": "clear"
+   },
+   "IsWorldLocked": {
+    "note": "Whether it is fixed now.",
+    "sure": "clear"
+   },
+   "autoCloseDistance": {
+    "note": "How far away you can be before it closes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Bag/BagGridStorage": {
+  "area": "Storage",
+  "summary": "One grid of a bag and how it folds out.",
+  "sure": "clear",
+  "members": {
+   "grid": {
+    "note": "The grid.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BagExtraObjects": {
+  "area": "Storage",
+  "summary": "Shows or hides objects when a bag opens.",
+  "sure": "clear"
+ },
+ "Footlong.BackpackCarryWeightDisplay": {
+  "area": "Storage",
+  "summary": "The weight shown on a backpack.",
+  "sure": "clear"
+ },
+ "Footlong.Pocket": {
+  "area": "Storage",
+  "summary": "Holds one thing, or a stack of small ones. Pockets are on the player, on clothes and on boxes.",
+  "sure": "clear",
+  "use": "foreach (Pocket pocket in GameObjects.All<Pocket>())\n    if (pocket.isPlayerPocket && pocket.GetMainStored() is { } thing) Log.Info(thing.name);",
+  "members": {
+   "Occupied": {
+    "note": "Whether something is in it.",
+    "sure": "clear"
+   },
+   "GetMainStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "Store": {
+    "note": "Puts a thing in. The bools: slide in, leave out where it is now, done by the player.",
+    "sure": "clear"
+   },
+   "Remove": {
+    "note": "Lets go of a thing in it.",
+    "sure": "clear"
+   },
+   "RemoveFromPocket": {
+    "note": "Takes the thing out into a hand.",
+    "sure": "clear"
+   },
+   "CanStore": {
+    "note": "Whether a thing fits.",
+    "sure": "clear"
+   },
+   "size": {
+    "note": "Its size. The setter is missing; write m_size.",
+    "sure": "clear"
+   },
+   "isPlayerPocket": {
+    "note": "Whether it is the player's own.",
+    "sure": "clear"
+   },
+   "SpawnLocked": {
+    "note": "Whether it gives a new copy each time you take the thing out.",
+    "sure": "clear"
+   },
+   "SetSpawnLocked": {
+    "note": "Turns that on or off. overrideGameMode should allow it where the game mode doesn't.",
+    "sure": "guess"
+   },
+   "SpawnLockAllowed": {
+    "note": "Whether the game mode allows it.",
+    "sure": "clear"
+   },
+   "OnContentsChanged": {
+    "note": "Called when something goes in or out. Use ListenOnContentsChanged.",
+    "sure": "clear"
+   },
+   "OnSpawnLockChanged": {
+    "note": "Called when spawn lock goes on or off.",
+    "sure": "clear"
+   },
+   "Harnessed": {
+    "note": "The thing that returns to this pocket.",
+    "sure": "clear"
+   },
+   "tag": {
+    "note": "The pocket's name in the save. Don't change it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WearableSlot": {
+  "area": "Storage",
+  "summary": "A place on the player's body for clothes, armour and backpacks.",
+  "sure": "clear",
+  "members": {
+   "slot": {
+    "note": "Which place it is.",
+    "sure": "clear"
+   },
+   "Worn": {
+    "note": "What is worn there, or null.",
+    "sure": "clear"
+   },
+   "Occupied": {
+    "note": "Whether something is worn there.",
+    "sure": "clear"
+   },
+   "Store": {
+    "note": "Puts something on. What the player wears is saved.",
+    "sure": "clear"
+   },
+   "RemoveFromSlot": {
+    "note": "Takes it off into a hand.",
+    "sure": "clear"
+   },
+   "OnStorageChanged": {
+    "note": "Called when something is put on or taken off.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Wearable": {
+  "area": "Storage",
+  "summary": "On everything a player can wear.",
+  "sure": "clear",
+  "members": {
+   "Def": {
+    "note": "How it is worn, from its item.",
+    "sure": "clear"
+   },
+   "pockets": {
+    "note": "The pockets on it.",
+    "sure": "clear"
+   },
+   "storable": {
+    "note": "Its Storable.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.InventoryManager": {
+  "area": "Storage",
+  "summary": "The player's inventory at home, with its pages. There is one: InventoryManager.I. Everything here is in the player's save, so copy the save before you try things.",
+  "sure": "clear",
+  "use": "InventoryManager.I?.ListenOnFinishDumping(() => Log.Info(\"everything is packed\"));",
+  "members": {
+   "DumpInInventory": {
+    "note": "Adds things to the inventory, in a queue over several frames. It writes to the player's save, perhaps not at once.",
+    "sure": "guess"
+   },
+   "Pages": {
+    "note": "The pages with what is on them, as saved data and not as objects. Changing them changes the save.",
+    "sure": "clear"
+   },
+   "Save": {
+    "note": "Writes the inventory to the player's save now.",
+    "sure": "clear"
+   },
+   "SetDirty": {
+    "note": "Marks it as changed, so that it gets saved.",
+    "sure": "clear"
+   },
+   "Clear": {
+    "note": "Empties the inventory. The player loses everything in it. Don't.",
+    "sure": "guess"
+   },
+   "isDumping": {
+    "note": "Whether it is still adding things.",
+    "sure": "clear"
+   },
+   "onStartDumping": {
+    "note": "Called when it starts adding things.",
+    "sure": "clear"
+   },
+   "onFinishDumping": {
+    "note": "Called when it is done.",
+    "sure": "clear"
+   },
+   "InventoryGridSize": {
+    "note": "The size of a page. A change could make saved pages unreadable.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AutoStoreLooseItems": {
+  "area": "Storage",
+  "summary": "Saves things that lie around in the hub, so nothing is lost when you quit. It writes the player's save by itself, so items your mod spawns in the hub can end up in it. Add DoNotAutoStore to those.",
+  "sure": "clear",
+  "members": {
+   "Autosave": {
+    "note": "Writes the loose items to the save now.",
+    "sure": "clear"
+   },
+   "ClearAutosave": {
+    "note": "Removes them from the save.",
+    "sure": "clear"
+   },
+   "RestoreAutosave": {
+    "note": "Gives the saved loose items back.",
+    "sure": "clear"
+   },
+   "StoreLooseItems": {
+    "note": "Puts loose items in the inventory, probably when you leave the hub. Changes the save.",
+    "sure": "guess"
+   },
+   "AppFocusChanged": {
+    "note": "Runs when the headset comes off or goes on. Probably autosaves then.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.DoNotAutoStore": {
+  "area": "Storage",
+  "summary": "Keeps a thing out of the hub's autosave until somebody grabs it. Use it for what your mod spawns in the hub.",
+  "sure": "clear",
+  "use": "GameObject made = GameItems.SpawnInFront(item)!;\nDoNotAutoStore.AddTo(made);   // not tested",
+  "members": {
+   "AddTo": {
+    "note": "Puts it on an object.",
+    "sure": "clear"
+   },
+   "DeleteOnGrab": {
+    "note": "By default grabbing the thing removes this component, and from then on it can be saved. This bool seems to choose that.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.NotStorable": {
+  "area": "Storage",
+  "summary": "An empty component. A thing with it can't be put in pockets or bags.",
+  "sure": "clear"
+ },
+ "Footlong.INotStorable": {
+  "area": "Storage",
+  "summary": "Marks components that keep a thing out of storage.",
+  "sure": "clear"
+ },
+ "Footlong.IStorableGridSizeModifier": {
+  "area": "Storage",
+  "summary": "Something that changes how many squares a thing takes, such as a folding stock.",
+  "sure": "clear"
+ },
+ "Footlong.VaultSystem": {
+  "area": "Storage",
+  "summary": "Saves guns, loadouts and scenes as files and loads them again, like the vault in the first game. All static.",
+  "sure": "clear",
+  "members": {
+   "GetSavedObjects": {
+    "note": "The names of saved objects.",
+    "sure": "clear"
+   },
+   "GetSavedLoadouts": {
+    "note": "The names of saved loadouts.",
+    "sure": "clear"
+   },
+   "GetSavedScenes": {
+    "note": "The names of saved scenes.",
+    "sure": "clear"
+   },
+   "GetSavedObject": {
+    "note": "Reads a saved object.",
+    "sure": "clear"
+   },
+   "SaveObject": {
+    "note": "Writes a file with the player's saves. The same name probably overwrites.",
+    "sure": "guess"
+   },
+   "SaveLoadout": {
+    "note": "The same for a loadout.",
+    "sure": "clear"
+   },
+   "SaveScene": {
+    "note": "The same for a scene.",
+    "sure": "clear"
+   },
+   "DeleteSavedObject": {
+    "note": "Deletes one of the player's saved objects for good.",
+    "sure": "clear"
+   },
+   "DeleteSavedLoadout": {
+    "note": "Deletes one of the player's loadouts for good.",
+    "sure": "clear"
+   },
+   "DeleteSavedScene": {
+    "note": "Deletes one of the player's scenes for good.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StoreBox": {
+  "area": "Storage",
+  "summary": "A box in the store. Pull the tag to buy it, then tear it open.",
+  "sure": "clear",
+  "members": {
+   "Purchase": {
+    "note": "Buys it. It spends the player's money, which is saved.",
+    "sure": "clear"
+   },
+   "Open": {
+    "note": "Opens it and gives what is inside.",
+    "sure": "clear"
+   },
+   "SetContents": {
+    "note": "Puts an item in it, and how many.",
+    "sure": "clear"
+   },
+   "Contents": {
+    "note": "What is inside.",
+    "sure": "clear"
+   },
+   "Price": {
+    "note": "What it costs.",
+    "sure": "clear"
+   },
+   "PriceWithDiscount": {
+    "note": "What it costs with a discount.",
+    "sure": "clear"
+   },
+   "Purchased": {
+    "note": "Whether it was bought.",
+    "sure": "clear"
+   },
+   "customPrice": {
+    "note": "A price of its own instead of the item's.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ContainerHingedLid": {
+  "area": "Storage",
+  "summary": "A crate or case with a lid you lift, with or without latches.",
+  "sure": "clear",
+  "members": {
+   "OpenProgress": {
+    "note": "How far it is open. Probably 0 to 1.",
+    "sure": "guess"
+   },
+   "IsOpen": {
+    "note": "Whether it is open.",
+    "sure": "clear"
+   },
+   "onOpen": {
+    "note": "A UnityEvent for when it opens.",
+    "sure": "clear"
+   },
+   "onShut": {
+    "note": "A UnityEvent for when it shuts.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PneumaticContainer": {
+  "area": "Storage",
+  "summary": "A capsule that opens with air pressure and holds items in grids or pockets. It takes item kinds, so it is an easy way to hand things over.",
+  "sure": "clear",
+  "use": "foreach (var box in GameObjects.All<PneumaticContainer>()) { box.AddItem(item, true); box.Open(); break; }   // not tested",
+  "members": {
+   "AddItem": {
+    "note": "Puts an item in, by its kind or as an object. \"expand\" makes room if there is none.",
+    "sure": "clear"
+   },
+   "AddItems": {
+    "note": "The same for several.",
+    "sure": "clear"
+   },
+   "AddItemAsync": {
+    "note": "The same without a hitch.",
+    "sure": "clear"
+   },
+   "Open": {
+    "note": "Opens it.",
+    "sure": "clear"
+   },
+   "Close": {
+    "note": "Closes it.",
+    "sure": "clear"
+   },
+   "IsOpen": {
+    "note": "Whether it is open.",
+    "sure": "clear"
+   },
+   "GetStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CoinLock": {
+  "area": "Storage",
+  "summary": "A lock that opens for coins.",
+  "sure": "clear",
+  "members": {
+   "Unlock": {
+    "note": "Opens it without paying.",
+    "sure": "clear"
+   },
+   "Cost": {
+    "note": "What it costs.",
+    "sure": "clear"
+   },
+   "Unlocked": {
+    "note": "Whether it is open.",
+    "sure": "clear"
+   },
+   "onUnlock": {
+    "note": "A UnityEvent for when it opens.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CoinSlot": {
+  "area": "Storage",
+  "summary": "A slot that takes coins you hold to it.",
+  "sure": "clear",
+  "members": {
+   "onDeposit": {
+    "note": "Called with the coin that went in.",
+    "sure": "clear"
+   },
+   "OnTriggerStay": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ItemDestroyerGate": {
+  "area": "Storage",
+  "summary": "A passage that destroys the items you bring in before it lets you through. Items destroyed here are gone.",
+  "sure": "clear",
+  "members": {
+   "DestroyItems": {
+    "note": "Destroys what is inside now.",
+    "sure": "clear"
+   },
+   "SetLocked": {
+    "note": "Locks or unlocks it.",
+    "sure": "clear"
+   },
+   "hasDestroyed": {
+    "note": "Whether it has done its work.",
+    "sure": "clear"
+   }
+  }
+ }
+}

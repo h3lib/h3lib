@@ -1,0 +1,2561 @@
+{
+ "Footlong.Attachment": {
+  "area": "Attachments",
+  "summary": "Something you can put on a gun: a scope, grip, suppressor, laser. Get one with GetComponentInChildren<Attachment>() on a spawned item.",
+  "sure": "clear",
+  "use": "var sight = GameItems.SpawnInFront(item)!.GetComponentInChildren<Attachment>()!;\nsight.ListenOnAttached((mount, index) => Log.Info($\"put on {mount?.name}\"));\nsight.ListenOnDetached((mount, index) => Log.Info(\"taken off\"));",
+  "members": {
+   "OnAttached": {
+    "note": "Called with the mount and the number of the slot when it is put on.",
+    "sure": "clear"
+   },
+   "OnDetached": {
+    "note": "Called when it comes off.",
+    "sure": "clear"
+   },
+   "OnHoverChanged": {
+    "note": "Called when it comes near or leaves a mount.",
+    "sure": "clear"
+   },
+   "Attached": {
+    "note": "Whether it is on something.",
+    "sure": "clear"
+   },
+   "AttachedMount": {
+    "note": "The mount it is on, or null.",
+    "sure": "clear"
+   },
+   "AttachedMountRoot": {
+    "note": "The first mount in the chain, when it sits on another attachment.",
+    "sure": "clear"
+   },
+   "TryAttach": {
+    "note": "Puts it on this mount where it would fit from where it is now. Bring it close first.",
+    "sure": "guess"
+   },
+   "DirectAttach": {
+    "note": "Puts it on an exact place: slot of the mount, own attach point, position on the rail, turned around or not, and turns screwed on. The surest way from code; not tested.",
+    "sure": "guess"
+   },
+   "Detach": {
+    "note": "Takes it off. The bool is for the sound.",
+    "sure": "clear"
+   },
+   "_attachmentType": {
+    "note": "Generic, grip, muzzle, sight, laser or light, or decorative.",
+    "sure": "clear"
+   },
+   "AttachPoints": {
+    "note": "Where on this thing it can be attached, and to which kinds of mount.",
+    "sure": "clear"
+   },
+   "SubMounts": {
+    "note": "Mounts on this attachment for further attachments.",
+    "sure": "clear"
+   },
+   "HasSubAttachments": {
+    "note": "Whether something is attached to it.",
+    "sure": "clear"
+   },
+   "AttachedRailPosition": {
+    "note": "Where on the rail it sits.",
+    "sure": "clear"
+   },
+   "ThreadedTurns": {
+    "note": "How far it is screwed on, in turns.",
+    "sure": "clear"
+   },
+   "SetThreaded": {
+    "note": "Screws it to a number of turns.",
+    "sure": "clear"
+   },
+   "HoverDistance": {
+    "note": "How near a mount it has to be to snap.",
+    "sure": "clear"
+   },
+   "StorageGridSizeIncrease": {
+    "note": "How many more squares the gun takes in a bag with this on.",
+    "sure": "clear"
+   },
+   "RegisterAttachmentModifier": {
+    "note": "Adds an object that can forbid attaching or removing. It must be a game object that implements IAttachmentModifier, so it is hard to use from C#.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Attachment/AttachmentType": {
+  "area": "Attachments",
+  "summary": "What kind of attachment it is.",
+  "sure": "clear"
+ },
+ "Footlong.Attachment/AttachPoint": {
+  "area": "Attachments",
+  "summary": "One place on an attachment that fits a mount.",
+  "sure": "clear",
+  "members": {
+   "CompatibleMounts": {
+    "note": "The kinds of mount it fits. Adding one should let it go on other guns.",
+    "sure": "guess"
+   },
+   "Shape": {
+    "note": "A point, a rail, a rail with fixed slots, or a thread.",
+    "sure": "clear"
+   },
+   "RailDimensions": {
+    "note": "How much of the rail it takes up, in front and behind.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Attachment/MountedState": {
+  "area": "Attachments",
+  "summary": "Where and how an attachment sits now.",
+  "sure": "clear"
+ },
+ "Footlong.AttachmentMount": {
+  "area": "Attachments",
+  "summary": "A place on a gun, or on an attachment, where attachments go. One component can have several slots.",
+  "sure": "clear",
+  "use": "var mount = gun.GetComponentInChildren<AttachmentMount>();   // the first one\nmount?.ListenOnAttachmentAdded(a => Log.Info($\"{a?.name} added\"));",
+  "members": {
+   "OnAttachmentAdded": {
+    "note": "Called with the attachment that was put on.",
+    "sure": "clear"
+   },
+   "OnAttachmentRemoved": {
+    "note": "Called with the attachment that was taken off.",
+    "sure": "clear"
+   },
+   "OnAnyAttachmentChanged": {
+    "note": "Called for any change. Probably also for attachments on attachments.",
+    "sure": "guess"
+   },
+   "OnSubmountChanged": {
+    "note": "Called when something changed on an attachment that sits on this mount.",
+    "sure": "clear"
+   },
+   "mounts": {
+    "note": "Its slots.",
+    "sure": "clear"
+   },
+   "MountedAttachments": {
+    "note": "What is on it.",
+    "sure": "clear"
+   },
+   "TryFit": {
+    "note": "Whether an attachment fits where it is now, and where it would go. The answers come back through ref parameters.",
+    "sure": "clear"
+   },
+   "CanFit": {
+    "note": "Whether an attachment fits at a certain place.",
+    "sure": "clear"
+   },
+   "AddAttachment": {
+    "note": "Notes that an attachment is on this mount. It is called while attaching; use Attachment.DirectAttach yourself.",
+    "sure": "guess"
+   },
+   "GetSumAttachedMassGrams": {
+    "note": "The weight of everything on it.",
+    "sure": "clear"
+   },
+   "CheckBlockedModifiers": {
+    "note": "Whether something forbids using it now, such as an open bolt.",
+    "sure": "clear"
+   },
+   "RootMount": {
+    "note": "The first mount in the chain.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AttachmentMount/Mount": {
+  "area": "Attachments",
+  "summary": "One slot: a point, a rail or a thread.",
+  "sure": "clear",
+  "members": {
+   "_mountType": {
+    "note": "Its kind. Attachments list the kinds they fit.",
+    "sure": "clear"
+   },
+   "MountType": {
+    "note": "The same, loaded.",
+    "sure": "clear"
+   },
+   "_semiPermanent": {
+    "note": "An attachment here probably stays on like a part of the gun.",
+    "sure": "guess"
+   },
+   "_railLength": {
+    "note": "How long the rail is.",
+    "sure": "clear"
+   },
+   "_railIncrement": {
+    "note": "The distance between places on the rail.",
+    "sure": "clear"
+   },
+   "_threadLength": {
+    "note": "How long the thread is.",
+    "sure": "clear"
+   },
+   "EnableOnAttach": {
+    "note": "Objects that appear when something is attached.",
+    "sure": "clear"
+   },
+   "DisableOnAttach": {
+    "note": "Objects that disappear when something is attached, such as a rail cover.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AttachmentShape": {
+  "area": "Attachments",
+  "summary": "The shape of a mount: a single point, a rail, a rail with fixed slots, or a screw thread.",
+  "sure": "clear"
+ },
+ "Footlong.AttachmentCollider": {
+  "area": "Attachments",
+  "summary": "Marks a collider as part of an attachment.",
+  "sure": "clear"
+ },
+ "Footlong.AttachmentAttachPointObjectToggle": {
+  "area": "Attachments",
+  "summary": "Changes how an attachment looks, depending on which side it is attached with.",
+  "sure": "clear"
+ },
+ "Footlong.AttachmentMountBasedMesh": {
+  "area": "Attachments",
+  "summary": "Changes an attachment's model to match the kind of mount it is on.",
+  "sure": "clear"
+ },
+ "Footlong.AttachmentMountedMeshSwap": {
+  "area": "Attachments",
+  "summary": "Changes the model of a gun's part when something is attached there.",
+  "sure": "clear"
+ },
+ "Footlong.IAttachmentModifier": {
+  "area": "Attachments",
+  "summary": "Something that can forbid attaching, removing or grabbing an attachment.",
+  "sure": "clear"
+ },
+ "Footlong.BayonetAttachment": {
+  "area": "Attachments",
+  "summary": "A bayonet: a knife in the hand, a part of the gun when attached.",
+  "sure": "clear"
+ },
+ "Footlong.Flagtachment": {
+  "area": "Attachments",
+  "summary": "A small flag you can put on a gun, with a choice of pictures.",
+  "sure": "clear",
+  "members": {
+   "SetTexture": {
+    "note": "Picks a flag, by number or by reference.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LaserAttachment": {
+  "area": "Attachments",
+  "summary": "A laser pointer on a gun.",
+  "sure": "clear",
+  "members": {
+   "laserEnabled": {
+    "note": "Whether it is on. Setting it should turn it on or off.",
+    "sure": "guess"
+   },
+   "laserRange": {
+    "note": "How far it reaches.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Laser": {
+  "area": "Attachments",
+  "summary": "A beam that stops at the first thing it hits, and can hurt. This is the one in traps, not the pointer on guns.",
+  "sure": "clear",
+  "members": {
+   "doDamage": {
+    "note": "Whether it hurts.",
+    "sure": "clear"
+   },
+   "damagePerSecond": {
+    "note": "How much.",
+    "sure": "clear"
+   },
+   "maxDist": {
+    "note": "How far it reaches.",
+    "sure": "clear"
+   },
+   "HitPlayer": {
+    "note": "Runs when it hits a player.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MuzzleDevice": {
+  "area": "Attachments",
+  "summary": "A suppressor, flash hider, brake or choke at the end of a barrel.",
+  "sure": "clear",
+  "use": "if (gun.GetBarrel(0)?.LastMuzzle is { } device)\n    device.ListenOnShot(barrel => Log.Info($\"shot through {device.name}\"));",
+  "members": {
+   "OnShot": {
+    "note": "Called with the barrel for every shot through it. A good way to notice shots, but only on guns that have a muzzle device.",
+    "sure": "clear"
+   },
+   "muzzleProperties": {
+    "note": "What it does to sound, flash, recoil and accuracy.",
+    "sure": "clear"
+   },
+   "boreDiameter": {
+    "note": "The widest bullet that should go through.",
+    "sure": "clear"
+   },
+   "unthreadFromHighPressure": {
+    "note": "Whether strong shots can unscrew it.",
+    "sure": "clear"
+   },
+   "FlyOff": {
+    "note": "Shoots it off the barrel.",
+    "sure": "clear"
+   },
+   "Shot": {
+    "note": "Runs for each shot. It returns a bool of unknown meaning.",
+    "sure": "clear"
+   },
+   "Attached": {
+    "note": "Whether it is on something.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MuzzleDeviceProperties": {
+  "area": "Attachments",
+  "summary": "What a muzzle does to a shot. Barrels have one for a bare muzzle, muzzle devices have their own.",
+  "sure": "clear",
+  "members": {
+   "isSuppressed": {
+    "note": "Whether it makes shots quiet.",
+    "sure": "clear"
+   },
+   "flashSuppression": {
+    "note": "How much of the flash it hides. Probably 0 to 1.",
+    "sure": "guess"
+   },
+   "smokeSuppression": {
+    "note": "How much of the smoke it hides. Probably 0 to 1.",
+    "sure": "guess"
+   },
+   "recoilVector": {
+    "note": "Which way the gas pushes the gun. A brake uses it to work against the kick.",
+    "sure": "clear"
+   },
+   "inaccuracyMOA": {
+    "note": "How much it spreads shots, in minutes of angle.",
+    "sure": "clear"
+   },
+   "pointOfImpactShiftMOA": {
+    "note": "How much it moves where shots land.",
+    "sure": "clear"
+   },
+   "chokeSpreadFactor": {
+    "note": "How much it narrows or widens shot from a shotgun.",
+    "sure": "clear"
+   },
+   "velocityFactorPastThisMuzzle": {
+    "note": "What it multiplies the bullet's speed by.",
+    "sure": "guess"
+   },
+   "muzzleBoosterMassScale": {
+    "note": "For devices that help a pistol cycle with a suppressor on.",
+    "sure": "guess"
+   },
+   "barrelLengthAddMuzzleVelocity": {
+    "note": "Barrel length it adds as far as bullet speed goes.",
+    "sure": "clear"
+   },
+   "propertiesOverridenBySubmount": {
+    "note": "Whether a device on top of it replaces its effect.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.QDMuzzleInteraction": {
+  "area": "Attachments",
+  "summary": "A quick-detach suppressor that is turned or latched onto its mount. Loose ones shoot less straight.",
+  "sure": "clear"
+ },
+ "Footlong.ReflexSight": {
+  "area": "Attachments",
+  "summary": "A red dot or holographic sight. The player changes it in a menu, and you can from code.",
+  "sure": "clear",
+  "use": "var dot = gun.GetComponentInChildren<ReflexSight>();\ndot?.SetReticleColor((dot.ColorIndex + 1) % dot._reticleColors!.Length);",
+  "members": {
+   "SetReticle": {
+    "note": "Picks a reticle by number, from _reticles.",
+    "sure": "clear"
+   },
+   "SetReticleDirect": {
+    "note": "Shows any reticle, also one the sight doesn't come with.",
+    "sure": "clear"
+   },
+   "SetReticleColor": {
+    "note": "Picks a colour by number, from _reticleColors.",
+    "sure": "clear"
+   },
+   "SetReticleIntensity": {
+    "note": "Picks a brightness by number, from _reticleIntensities.",
+    "sure": "clear"
+   },
+   "SetHolographic": {
+    "note": "Switches between red dot and holographic projection.",
+    "sure": "clear"
+   },
+   "_reticles": {
+    "note": "The reticles it offers.",
+    "sure": "clear"
+   },
+   "_reticleColors": {
+    "note": "The colours it offers.",
+    "sure": "clear"
+   },
+   "_projectionDistance": {
+    "note": "How far away the dot seems to be.",
+    "sure": "guess"
+   },
+   "_windageElevationDegrees": {
+    "note": "How far the player moved the dot sideways and up, in degrees.",
+    "sure": "clear"
+   },
+   "OnReticleChanged": {
+    "note": "Called with the new number.",
+    "sure": "clear"
+   },
+   "OnColorChanged": {
+    "note": "Called with the new number.",
+    "sure": "clear"
+   },
+   "OnIntensityChanged": {
+    "note": "Called with the new number.",
+    "sure": "clear"
+   },
+   "ReticleFOV": {
+    "note": "How big the reticle looks, as an angle.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Scope": {
+  "area": "Attachments",
+  "summary": "A scope with a real magnified picture.",
+  "sure": "clear",
+  "use": "var scope = gun.GetComponentInChildren<Scope>();\nscope?.SetMagnification(8);   // not tested past what its own ring allows",
+  "members": {
+   "SetMagnification": {
+    "note": "Sets the zoom.",
+    "sure": "clear"
+   },
+   "Magnification": {
+    "note": "The zoom now.",
+    "sure": "clear"
+   },
+   "OnMagnificationChanged": {
+    "note": "Called when the zoom changes.",
+    "sure": "clear"
+   },
+   "SetReticle": {
+    "note": "Picks a reticle by number, from _reticles.",
+    "sure": "clear"
+   },
+   "SetReticleDirect": {
+    "note": "Shows any reticle.",
+    "sure": "clear"
+   },
+   "SetReticleColor": {
+    "note": "Picks a colour by number.",
+    "sure": "clear"
+   },
+   "SetReticleIntensity": {
+    "note": "Picks a brightness by number.",
+    "sure": "clear"
+   },
+   "ManualWindageElevationDegrees": {
+    "note": "How far the player turned the knobs, sideways and up, in degrees.",
+    "sure": "clear"
+   },
+   "WindageElevationDegrees": {
+    "note": "The knobs and the base zero together.",
+    "sure": "clear"
+   },
+   "BaseZeroWindageElevationDegrees": {
+    "note": "The part that follows from the chosen zero distance.",
+    "sure": "clear"
+   },
+   "UpdateBaseZeroFirearms": {
+    "note": "Works out the zero again for the guns it is on.",
+    "sure": "guess"
+   },
+   "SetScopeEnabled": {
+    "note": "Turns the picture on or off.",
+    "sure": "clear"
+   },
+   "IsRendering": {
+    "note": "Whether its picture is being drawn. Only one is probably drawn at a time.",
+    "sure": "guess"
+   },
+   "GlobalExitPupilSetting": {
+    "note": "How exactly the eye has to be behind a scope, for all scopes: Realistic, Playful or Easy. Probably a game setting that is written here.",
+    "sure": "guess"
+   },
+   "scopes": {
+    "note": "All scopes there are now.",
+    "sure": "clear"
+   },
+   "objectiveDiameter": {
+    "note": "The size of the front lens.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Scope/ExitPupilDifficulty": {
+  "area": "Attachments",
+  "summary": "How exactly the eye has to be behind a scope.",
+  "sure": "clear"
+ },
+ "Footlong.Scope/ZeroType": {
+  "area": "Attachments",
+  "summary": "Whether turning the knobs moves the picture or the reticle.",
+  "sure": "guess"
+ },
+ "Footlong.Scope_ScopeCamera": {
+  "area": "Attachments",
+  "summary": "The one camera that draws the picture in scopes.",
+  "sure": "clear",
+  "members": {
+   "scopeToRender": {
+    "note": "The scope it draws now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Scope_MainCamera": {
+  "area": "Attachments",
+  "summary": "A helper on the player's camera for the scopes.",
+  "sure": "clear"
+ },
+ "Footlong.ScopeMagnificationWheel": {
+  "area": "Attachments",
+  "summary": "The ring that changes a scope's zoom.",
+  "sure": "clear",
+  "members": {
+   "magnificationCurve": {
+    "note": "The zoom for each position of the ring. Change it for more zoom.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ScopeRotatingPrismLever": {
+  "area": "Attachments",
+  "summary": "A lever that switches a scope between fixed magnifications.",
+  "sure": "clear",
+  "members": {
+   "magnifications": {
+    "note": "The zooms it switches between.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.OpticAnimatedComponent": {
+  "area": "Attachments",
+  "summary": "Moves a knob or switch on a sight to match its setting. Only for show.",
+  "sure": "clear"
+ },
+ "Footlong.FoldingSight": {
+  "area": "Attachments",
+  "summary": "Iron sights that flip up.",
+  "sure": "clear",
+  "members": {
+   "foldedPosNrm": {
+    "note": "Its position, 0 to 1. Which end is up is untested.",
+    "sure": "clear"
+   },
+   "targetFoldedPosNrm": {
+    "note": "Where it is moving to. Set this to flip it with the animation.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TangentSight": {
+  "area": "Attachments",
+  "summary": "A rear sight with a slider for distance, as on an AK.",
+  "sure": "clear",
+  "members": {
+   "zeroIndices": {
+    "note": "The distances it has.",
+    "sure": "clear"
+   },
+   "targetIndex": {
+    "note": "The distance it is moving to.",
+    "sure": "clear"
+   },
+   "curIndex": {
+    "note": "The distance it is set to.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MuzzleFlashManager": {
+  "area": "Attachments",
+  "summary": "Makes muzzle flashes and their light. There is one: MuzzleFlashManager.I.",
+  "sure": "clear",
+  "use": "// A flash anywhere, with the look of a gun's own\nMuzzleFlashManager.I?.CreateMuzzleFlash(gun.GetBarrel(0)!.MuzzleVFX, gun.transform, 1, 1);",
+  "members": {
+   "CreateMuzzleFlash": {
+    "note": "Shows a flash at a transform. The two numbers are how much smoke and how much flash.",
+    "sure": "clear"
+   },
+   "CreateLightFlash": {
+    "note": "A short flash of light at a place. Handy for your own effects.",
+    "sure": "clear"
+   },
+   "muzzleConfetti": {
+    "note": "While this timer runs, guns shoot confetti. It probably belongs to a powerup.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.MuzzleFlashSimpleProfile": {
+  "area": "Attachments",
+  "summary": "A simple muzzle flash: an effect and a light.",
+  "sure": "clear"
+ },
+ "Footlong.MuzzleFlashRenderer": {
+  "area": "Attachments",
+  "summary": "Plays the pictures of a muzzle flash.",
+  "sure": "clear"
+ },
+ "Footlong.MuzzleVFXEffect": {
+  "area": "Attachments",
+  "summary": "The base of an effect at the muzzle.",
+  "sure": "clear"
+ },
+ "Footlong.MuzzleSmokeController": {
+  "area": "Attachments",
+  "summary": "The smoke at the muzzle.",
+  "sure": "clear"
+ },
+ "Footlong.Content.MuzzleVFXProfile": {
+  "area": "Attachments",
+  "summary": "How a muzzle flash looks: effects for smoke and fire of different strength, and the light.",
+  "sure": "clear",
+  "members": {
+   "LightRadiusRange": {
+    "note": "How far its light reaches, from weak to strong.",
+    "sure": "clear"
+   },
+   "LightIntensityRange": {
+    "note": "How bright its light is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ScopeReticle": {
+  "area": "Attachments",
+  "summary": "A reticle for scopes.",
+  "sure": "clear",
+  "members": {
+   "FirstFocalPlane": {
+    "note": "Whether it grows with the zoom.",
+    "sure": "clear"
+   },
+   "Reticle1": {
+    "note": "The picture. It is only there once it has been loaded.",
+    "sure": "clear"
+   },
+   "BeginLoadingTextures": {
+    "note": "Loads the pictures. Every call needs a ReleaseTextures later.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ReflexSightReticle": {
+  "area": "Attachments",
+  "summary": "A reticle for red dots.",
+  "sure": "clear",
+  "members": {
+   "IsSDF": {
+    "note": "Whether the picture is a distance field, which stays sharp at any size.",
+    "sure": "clear"
+   },
+   "ReticleFOV": {
+    "note": "How big it looks, as an angle.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.FlagtachmentFlag": {
+  "area": "Attachments",
+  "summary": "A picture for the flag attachment.",
+  "sure": "clear"
+ },
+ "Footlong.Content.MountTypeDef": {
+  "area": "Attachments",
+  "summary": "A kind of mount, such as a Picatinny rail or a certain thread. An attachment fits when it lists the mount's kind.",
+  "sure": "clear",
+  "members": {
+   "DisplayName": {
+    "note": "Its name.",
+    "sure": "clear"
+   },
+   "AffixmentStyle": {
+    "note": "Placed, on a rail, or screwed on.",
+    "sure": "clear"
+   },
+   "IsBespoke": {
+    "note": "Whether it is made for one gun only.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.MountAffixmentStyle": {
+  "area": "Attachments",
+  "summary": "How things go on a mount: placed, on a rail, or screwed on.",
+  "sure": "clear"
+ },
+ "Footlong.Content.AttachmentFeatureDef": {
+  "area": "Attachments",
+  "summary": "Something an attachment can do, as a name for lists and filters.",
+  "sure": "clear"
+ },
+ "Footlong.Content.BaseZeroData": {
+  "area": "Attachments",
+  "summary": "The distances a sight can be zeroed for, with a kind of round.",
+  "sure": "clear",
+  "members": {
+   "Ranges": {
+    "note": "The distances, probably in metres.",
+    "sure": "guess"
+   },
+   "DefaultIndex": {
+    "note": "Which one is used at first.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.BaseZeroPreset": {
+  "area": "Attachments",
+  "summary": "Ready-made lists of zero distances for kinds of ammunition.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.Ballistics": {
+  "area": "Ballistics",
+  "summary": "Fires bullets. Bullets are not GameObjects but \"entities\", Unity's other kind of object, so you can't find them with GetComponent. This is where one is made.",
+  "sure": "clear",
+  "members": {
+   "Instance": {
+    "note": "The one there is.",
+    "sure": "clear"
+   },
+   "Spawn": {
+    "note": "Makes a bullet from a prefab entity with a velocity. It returns a builder where you set the position and who fired. Hard to use from C# for now; making a gun fire (FirearmBase.Fire) is easier.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Ballistics.Ballistics/ProjectileBuild": {
+  "area": "Ballistics",
+  "summary": "The builder that Spawn returns.",
+  "sure": "clear",
+  "members": {
+   "WithPosition": {
+    "note": "Where the bullet starts.",
+    "sure": "clear"
+   },
+   "WithSource": {
+    "note": "Who or what fired it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.HitSummary": {
+  "area": "Ballistics",
+  "summary": "What hits a thing in one go. Shotgun pellets that land together come as one summary.",
+  "sure": "clear",
+  "members": {
+   "AveragePoint": {
+    "note": "Where it was hit, on average.",
+    "sure": "clear"
+   },
+   "AverageNormal": {
+    "note": "Which way the surface faces there.",
+    "sure": "clear"
+   },
+   "AverageVelocity": {
+    "note": "How fast and in which direction.",
+    "sure": "clear"
+   },
+   "TotalEnergy": {
+    "note": "The energy of all hits together, probably in joules.",
+    "sure": "guess"
+   },
+   "TotalMass": {
+    "note": "The mass of all bullets together.",
+    "sure": "clear"
+   },
+   "Main": {
+    "note": "The most important of the hits.",
+    "sure": "clear"
+   },
+   "Source": {
+    "note": "Who fired.",
+    "sure": "clear"
+   },
+   "DamageSettings": {
+    "note": "The bullet's own damage multiplier and effects.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.IGetHit": {
+  "area": "Ballistics",
+  "summary": "Things that react to bullets: Sosigs, targets, breakable things. Hook OnHit of such a class to see what hits it.",
+  "sure": "clear",
+  "use": "// Counting hits on breakable things\nHook.Install(BreakableProp.Methods.OnHit, (delegate* unmanaged<nint, nint, nint, void>)&OnHitHook, o => original = (delegate* unmanaged<nint, nint, nint, void>)o);",
+  "members": {
+   "OnHit": {
+    "note": "A bullet hit it. The game calls it through this interface, so we expect hooks to catch it, but have not tested that.",
+    "sure": "guess"
+   },
+   "OnExit": {
+    "note": "A bullet came out of it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.HitImportanceSort": {
+  "area": "Ballistics",
+  "summary": "Sorts hits by importance.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.ProjectileCbHitSend": {
+  "area": "Ballistics",
+  "summary": "Collects a frame's bullet hits and calls OnHit and OnExit on what was hit.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.ProjectileCbImpact": {
+  "area": "Ballistics",
+  "summary": "Makes the effects of bullets that hit: sparks, holes, sound and the push.",
+  "sure": "clear",
+  "members": {
+   "ApplyHitForce": {
+    "note": "Pushes what was hit.",
+    "sure": "clear"
+   },
+   "SpawnEvent": {
+    "note": "Makes the effect for one hit.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Ballistics.BallisticsEventManager": {
+  "area": "Ballistics",
+  "summary": "Hands the bullet events of each frame to the rest of the game.",
+  "sure": "clear",
+  "members": {
+   "LayerMask": {
+    "note": "Which layers bullets can hit.",
+    "sure": "clear"
+   },
+   "HandleFrame": {
+    "note": "Runs with everything that happened to bullets in a frame. Its argument is a native array that H3Lib has no type for.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FootlongBallisticsManager": {
+  "area": "Ballistics",
+  "summary": "The game's own version of BallisticsEventManager.",
+  "sure": "clear",
+  "members": {
+   "HandleFrame": {
+    "note": "Virtual, so a hook on it may see every bullet event of the game. Reading them is hard: they are in native arrays.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Ballistics.ProjectileEvent": {
+  "area": "Ballistics",
+  "summary": "One thing that happened to a bullet: fired, moved, bounced, went in or came out.",
+  "sure": "clear",
+  "members": {
+   "Type": {
+    "note": "Which of these.",
+    "sure": "clear"
+   },
+   "Velocity": {
+    "note": "The speed before.",
+    "sure": "clear"
+   },
+   "VelocityAfter": {
+    "note": "The speed after.",
+    "sure": "clear"
+   },
+   "KineticEnergyImparted": {
+    "note": "The energy it gave to what it hit, probably in joules.",
+    "sure": "guess"
+   },
+   "HitCollider": {
+    "note": "What it hit.",
+    "sure": "clear"
+   },
+   "HitRigidbody": {
+    "note": "The physics body it hit.",
+    "sure": "clear"
+   },
+   "Position": {
+    "note": "Where.",
+    "sure": "clear"
+   },
+   "IsFirstHit": {
+    "note": "Whether it is the first thing this bullet hit.",
+    "sure": "clear"
+   },
+   "Mass": {
+    "note": "The bullet's mass before.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.ProjectileEventType": {
+  "area": "Ballistics",
+  "summary": "What can happen to a bullet: it starts, moves, ricochets, enters or exits something.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.ProjectileSource": {
+  "area": "Ballistics",
+  "summary": "Who fired a bullet.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.Velocity": {
+  "area": "Ballistics",
+  "summary": "A bullet's speed: at the start, now, and its spin.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.ProjectileShape": {
+  "area": "Ballistics",
+  "summary": "The size, weight and make of a bullet. It decides how it flies and what it goes through.",
+  "sure": "clear",
+  "members": {
+   "MassKg": {
+    "note": "Weight.",
+    "sure": "clear"
+   },
+   "ReferenceDiameter": {
+    "note": "Its width. Probably in millimetres.",
+    "sure": "guess"
+   },
+   "TotalLength": {
+    "note": "Its length. Probably in millimetres.",
+    "sure": "guess"
+   },
+   "IsExpanding": {
+    "note": "Whether it opens up in soft things, as a hollow point.",
+    "sure": "clear"
+   },
+   "MaxExpansion": {
+    "note": "How wide it can open.",
+    "sure": "clear"
+   },
+   "HasPenetrator": {
+    "note": "Whether it has a hard core.",
+    "sure": "clear"
+   },
+   "IsSpherical": {
+    "note": "Whether it is a ball, as shotgun pellets are.",
+    "sure": "clear"
+   },
+   "Tumble": {
+    "note": "How much it has turned sideways.",
+    "sure": "clear"
+   },
+   "Erosion": {
+    "note": "How much of it has worn away.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.ProjectileOverrides": {
+  "area": "Ballistics",
+  "summary": "Ways to make a bullet fly other than real ones do.",
+  "sure": "clear",
+  "members": {
+   "AirDragMultiplier": {
+    "note": "How much the air slows it. 0 should mean not at all.",
+    "sure": "guess"
+   },
+   "FlightVelocityMultiplier": {
+    "note": "How fast it moves compared to its real speed. Below 1 gives slow bullets that should still hit as hard.",
+    "sure": "guess"
+   },
+   "GravityOverride": {
+    "note": "Its own gravity. Four numbers: probably three for the direction and one for how much it counts.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Ballistics.ProjectileMaterial": {
+  "area": "Ballistics",
+  "summary": "What a bullet is made of, such as lead or steel.",
+  "sure": "clear",
+  "members": {
+   "Density": {
+    "note": "How heavy it is for its size.",
+    "sure": "clear"
+   },
+   "Hardness": {
+    "note": "How hard it is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.BallisticMaterial": {
+  "area": "Ballistics",
+  "summary": "How a surface treats bullets.",
+  "sure": "clear",
+  "members": {
+   "PenetrationEnergyPerCm3": {
+    "note": "The energy needed to go through. Lower it and bullets pass more easily.",
+    "sure": "clear"
+   },
+   "MinRicochetAngle": {
+    "note": "From which angle bullets bounce off.",
+    "sure": "clear"
+   },
+   "RicochetElasticity": {
+    "note": "How much speed is left after a bounce.",
+    "sure": "clear"
+   },
+   "Density": {
+    "note": "How heavy it is for its size.",
+    "sure": "clear"
+   },
+   "Hardness": {
+    "note": "How hard it is. Hard things break up soft bullets.",
+    "sure": "clear"
+   },
+   "Thickness": {
+    "note": "How thick it is, for things without a real inside.",
+    "sure": "clear"
+   },
+   "HasShell": {
+    "note": "Whether it has a harder outside, as an armoured thing.",
+    "sure": "clear"
+   },
+   "ShatterThresholdMPa": {
+    "note": "The pressure at which it shatters.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.ProjectileEnvironment": {
+  "area": "Ballistics",
+  "summary": "The air and gravity that bullets fly through.",
+  "sure": "clear",
+  "members": {
+   "Temperature": {
+    "note": "Changes how thick the air is.",
+    "sure": "clear"
+   },
+   "Pressure": {
+    "note": "Air pressure. Less means less drag.",
+    "sure": "clear"
+   },
+   "Gravity": {
+    "note": "The pull on bullets. It is apart from the player's gravity.",
+    "sure": "clear"
+   },
+   "Standard": {
+    "note": "Normal air.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.ProjectileFreezeSettings": {
+  "area": "Ballistics",
+  "summary": "When bullets stop being simulated and are removed.",
+  "sure": "clear",
+  "members": {
+   "Bounds": {
+    "note": "The space bullets may fly in.",
+    "sure": "clear"
+   },
+   "MaxTimeBeforeFreeze": {
+    "note": "The longest a bullet flies.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.McDrag": {
+  "area": "Ballistics",
+  "summary": "Works out the air drag of a bullet from its shape. McDRAG is a real program for that.",
+  "sure": "clear",
+  "members": {
+   "EvaluateDragCoefficient": {
+    "note": "The drag at a speed, in Mach.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.Dynamics": {
+  "area": "Ballistics",
+  "summary": "The sums for bullets that hit things: energy, bouncing, going through.",
+  "sure": "clear",
+  "members": {
+   "KineticEnergy": {
+    "note": "Energy from speed and mass.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.BulletTrailSettings": {
+  "area": "Ballistics",
+  "summary": "Lines that show where bullets flew. Looks like a developer tool, or the bullet trails you see in slow motion.",
+  "sure": "clear",
+  "members": {
+   "Instance": {
+    "note": "The one there is, if any.",
+    "sure": "clear"
+   },
+   "EnableTrails": {
+    "note": "Turns the lines on. A quick way to see your bullets; not tested.",
+    "sure": "clear"
+   },
+   "SegmentLifetime": {
+    "note": "How long the lines stay.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.ProjectileResolveSystem": {
+  "area": "Ballistics",
+  "summary": "The heart of the bullet simulation: moves bullets and finds what they hit. It runs in compiled jobs that hooks can't reach.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.Content.ProjectileDefinition": {
+  "area": "Ballistics",
+  "summary": "A kind of bullet, as content: its look, shape and damage. A round item points at one with ItemRoundDef.ProjectileDef. The game turns it into an entity once, so change it before it is first fired; later changes may do nothing.",
+  "sure": "clear",
+  "members": {
+   "Shape": {
+    "note": "Size, weight and make.",
+    "sure": "clear"
+   },
+   "DamageSettings": {
+    "note": "How much it hurts beyond its energy.",
+    "sure": "clear"
+   },
+   "ProjectileOverrides": {
+    "note": "Drag, speed and gravity that differ from real ones.",
+    "sure": "clear"
+   },
+   "TracerMaterial": {
+    "note": "The look of its tracer.",
+    "sure": "clear"
+   },
+   "Visual": {
+    "note": "The model of the bullet.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.Content.DamageSettings": {
+  "area": "Ballistics",
+  "summary": "What a bullet does beyond its energy.",
+  "sure": "clear",
+  "members": {
+   "DamageMultiplier": {
+    "note": "Multiplies the damage.",
+    "sure": "clear"
+   },
+   "IgnitionChance": {
+    "note": "How likely it sets things on fire.",
+    "sure": "clear"
+   },
+   "PlayerArmorPenetrationDamage": {
+    "note": "What it does against the player's armour.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.Content.ProjectileMaterialDefinition": {
+  "area": "Ballistics",
+  "summary": "What a bullet is made of, as content.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.Content.BallisticMaterialDef": {
+  "area": "Ballistics",
+  "summary": "How a surface treats bullets, as content.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.Content.BallisticVisualDefinition": {
+  "area": "Ballistics",
+  "summary": "The model of a bullet or of a bullet hole.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.Content.SetBallisticMaterial": {
+  "area": "Ballistics",
+  "summary": "Gives colliders a ballistic material. Put it on your own objects to decide what bullets do to them.",
+  "sure": "clear",
+  "members": {
+   "SourceMaterial": {
+    "note": "Which material.",
+    "sure": "clear"
+   },
+   "Targets": {
+    "note": "The colliders that get it.",
+    "sure": "clear"
+   },
+   "AddAllChildColliders": {
+    "note": "Adds all colliders below it to the list.",
+    "sure": "clear"
+   },
+   "LinkTargets": {
+    "note": "Makes the choice count. Call it after you change Targets.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Ballistics.Content.GlobalBallisticMaterial": {
+  "area": "Ballistics",
+  "summary": "The ballistic material of everything in a scene that has none of its own.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.Content.GlobalProjectileEnvironment": {
+  "area": "Ballistics",
+  "summary": "The air and gravity for bullets in a scene.",
+  "sure": "clear",
+  "use": "// Bullets without drop, in this scene. Not tested\nif (GameObjects.All<GlobalProjectileEnvironment>().FirstOrDefault() is { } air)\n{\n    var e = air._environment;\n    e.Gravity = Vector3.zero;\n    air._environment = e;\n    air.UpdateData();\n}",
+  "members": {
+   "_environment": {
+    "note": "The values. A struct: change a copy and assign it back.",
+    "sure": "clear"
+   },
+   "UpdateData": {
+    "note": "Makes your change count.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.Content.GlobalProjectileDelete": {
+  "area": "Ballistics",
+  "summary": "Where and for how long bullets may fly in a scene.",
+  "sure": "clear",
+  "members": {
+   "SetBounds": {
+    "note": "Sets the space they may fly in.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SurfaceMaterial": {
+  "area": "Ballistics",
+  "summary": "Says what a thing is made of: how it sounds, sparks and stops bullets and blades.",
+  "sure": "clear",
+  "members": {
+   "Def": {
+    "note": "The material. It can be set.",
+    "sure": "clear"
+   },
+   "SpawnProjectileHitEffect": {
+    "note": "Makes the effect of a bullet that hits it.",
+    "sure": "clear"
+   },
+   "disableProjectileImpactVFX": {
+    "note": "No sparks or dust from bullets.",
+    "sure": "clear"
+   },
+   "disableProjectileImpactAudio": {
+    "note": "No sound from bullets.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SurfaceMaterialDef": {
+  "area": "Ballistics",
+  "summary": "A material as content: its sounds, bullet effects, and how blades cut it.",
+  "sure": "clear",
+  "members": {
+   "BallisticMaterial": {
+    "note": "What it does to bullets.",
+    "sure": "clear"
+   },
+   "Cuttable": {
+    "note": "Whether blades can go in.",
+    "sure": "clear"
+   },
+   "CutResistancePierce": {
+    "note": "How hard it is to stab.",
+    "sure": "clear"
+   },
+   "CutResistanceSlice": {
+    "note": "How hard it is to cut.",
+    "sure": "clear"
+   },
+   "Ferromagnetism": {
+    "note": "How well magnets hold to it. Sticky shoes use magnets.",
+    "sure": "clear"
+   },
+   "SosigShellDamagePassthrough": {
+    "note": "How much damage goes through it to a Sosig that wears it.",
+    "sure": "clear"
+   },
+   "SosigStaggerStrength": {
+    "note": "How much hits on it make a Sosig stagger.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DamageCalculator": {
+  "area": "Ballistics",
+  "summary": "Works out how much a hit hurts. All static. Our hooks can't change it, as the game calls it directly; use it to ask \"how much would this hurt\".",
+  "sure": "clear",
+  "members": {
+   "CalculateBallisticDamage": {
+    "note": "Damage from a bullet's energy and momentum, or from a hit.",
+    "sure": "clear"
+   },
+   "CalculateBallisticPlayerDamage": {
+    "note": "What a bullet does to the player with this armour. The ref bool says whether the armour stopped it.",
+    "sure": "clear"
+   },
+   "CalculateBallisticSosigDamage": {
+    "note": "What a bullet does to a Sosig.",
+    "sure": "clear"
+   },
+   "CalculateBluntSosigDamage": {
+    "note": "What a blow does to a Sosig.",
+    "sure": "clear"
+   },
+   "CalculateShockwaveSosigDamage": {
+    "note": "What a blast does to a Sosig.",
+    "sure": "clear"
+   },
+   "DamagePerJoule": {
+    "note": "How much damage one joule does. A static field, so changing it should scale the damage of all bullets.",
+    "sure": "guess"
+   },
+   "SosigMeleeIntegrityDamageConst": {
+    "note": "The same kind of number for blows on Sosigs.",
+    "sure": "guess"
+   },
+   "HitToDamageSummary": {
+    "note": "Turns a hit into a DamageSummary.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DamageCalculator/SosigDamage": {
+  "area": "Ballistics",
+  "summary": "What a hit does to a Sosig, split up.",
+  "sure": "clear",
+  "members": {
+   "integrityDamage": {
+    "note": "Damage to the link that was hit.",
+    "sure": "clear"
+   },
+   "staggerDamage": {
+    "note": "How much it staggers.",
+    "sure": "clear"
+   },
+   "mustardLossInstant": {
+    "note": "Mustard (blood) lost at once.",
+    "sure": "clear"
+   },
+   "mustardBleed": {
+    "note": "Mustard lost over time.",
+    "sure": "clear"
+   },
+   "headTrauma": {
+    "note": "Damage from blows to the head.",
+    "sure": "clear"
+   },
+   "penetratedShell": {
+    "note": "Whether it went through what the Sosig wears.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DamageSourceUtility": {
+  "area": "Ballistics",
+  "summary": "Finds the name of a weapon for messages.",
+  "sure": "clear",
+  "members": {
+   "GetWeaponName": {
+    "note": "The name of an item or an object.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Damage.DamageSummary": {
+  "area": "Ballistics",
+  "summary": "One hit on somebody. player.ListenOnTakeDamage gives you one.",
+  "sure": "tested",
+  "use": "GameLoop.WhenPlayerAppears(player => player.ListenOnTakeDamage(d => Log.Info($\"ouch, {d.amount}\")));",
+  "members": {
+   "amount": {
+    "note": "How much it hurts.",
+    "sure": "clear"
+   },
+   "source": {
+    "note": "Who or what did it.",
+    "sure": "clear"
+   },
+   "position": {
+    "note": "Where.",
+    "sure": "clear"
+   },
+   "direction": {
+    "note": "From where to where it went.",
+    "sure": "clear"
+   },
+   "normal": {
+    "note": "Which way the surface faces.",
+    "sure": "clear"
+   },
+   "collider": {
+    "note": "The part that was hit.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.DamageSource": {
+  "area": "Ballistics",
+  "summary": "Who or what did damage: a name and the name of the weapon.",
+  "sure": "clear",
+  "members": {
+   "entity": {
+    "note": "The one who did it, as a Unity entity.",
+    "sure": "clear"
+   },
+   "name": {
+    "note": "Its name. A FixedString, not a normal string.",
+    "sure": "clear"
+   },
+   "weaponName": {
+    "note": "The weapon's name, of the same type.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.DamageSourceDef": {
+  "area": "Ballistics",
+  "summary": "A cause of damage that is no person, such as bleeding.",
+  "sure": "clear",
+  "members": {
+   "ID": {
+    "note": "Its name in code.",
+    "sure": "clear"
+   },
+   "LenientRespawn": {
+    "note": "Dying from it is probably punished less.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.CommonDamageSources": {
+  "area": "Ballistics",
+  "summary": "Two causes of damage that code can use: bleeding and unknown.",
+  "sure": "clear"
+ },
+ "Footlong.Damage.IDamageSourceProvider": {
+  "area": "Ballistics",
+  "summary": "Something that knows who did its damage.",
+  "sure": "clear"
+ },
+ "Footlong.Damage.IInheritDamageSource": {
+  "area": "Ballistics",
+  "summary": "Something that is told who did its damage, such as an explosion that belongs to a thrown grenade.",
+  "sure": "clear",
+  "members": {
+   "SetInChildren": {
+    "note": "Tells everything below an object.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.PlayerArmorDef": {
+  "area": "Ballistics",
+  "summary": "How well a piece of the player's armour protects.",
+  "sure": "clear",
+  "members": {
+   "DamagePenetrationThreshold": {
+    "note": "Hits weaker than this don't go through.",
+    "sure": "clear"
+   },
+   "DamageReductionAfterPenetration": {
+    "note": "How much it takes off hits that do go through.",
+    "sure": "clear"
+   },
+   "MinimumDamagePassthrough": {
+    "note": "What always gets through.",
+    "sure": "clear"
+   },
+   "WornPriority": {
+    "note": "Which one counts when several cover the same place.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.HandGrenade": {
+  "area": "Explosives",
+  "summary": "A grenade with a pin, a spoon, a cap or a fuze that goes off on impact.",
+  "sure": "clear",
+  "use": "var grenade = GameItems.SpawnInFront(item, 3)!.GetComponentInChildren<HandGrenade>();\ngrenade?.EngageFuze();   // as if the pin was pulled and the spoon let go; not tested",
+  "members": {
+   "EngageFuze": {
+    "note": "Starts the fuze.",
+    "sure": "clear"
+   },
+   "Detonate": {
+    "note": "Sets it off, with its bounce first if it has one.",
+    "sure": "clear"
+   },
+   "Explode": {
+    "note": "The explosion itself, without the bounce. It makes the payload and removes the grenade.",
+    "sure": "guess"
+   },
+   "PinPulled": {
+    "note": "Whether the pin is out.",
+    "sure": "clear"
+   },
+   "fuzeEngaged": {
+    "note": "Whether the fuze is running.",
+    "sure": "clear"
+   },
+   "detonated": {
+    "note": "Whether it has gone off.",
+    "sure": "clear"
+   },
+   "timerFuzeTimeRange": {
+    "note": "The shortest and longest fuze time, in seconds.",
+    "sure": "clear"
+   },
+   "timerFuzeTimer": {
+    "note": "The time on the fuze of this one.",
+    "sure": "guess"
+   },
+   "hasImpactFuze": {
+    "note": "Whether it goes off when it hits something.",
+    "sure": "clear"
+   },
+   "impactFuzeVelocityThreshold": {
+    "note": "How hard it has to hit.",
+    "sure": "clear"
+   },
+   "payloadPrefab": {
+    "note": "What appears when it explodes. Swap it for another grenade's to mix them; not tested.",
+    "sure": "clear"
+   },
+   "payloadRef": {
+    "note": "The same as a content reference. Which of the two is used is not known.",
+    "sure": "guess"
+   },
+   "SetDamageSource": {
+    "note": "Says whose grenade it is.",
+    "sure": "clear"
+   },
+   "PlayerThrow": {
+    "note": "Runs when a player throws it.",
+    "sure": "clear"
+   },
+   "SosigThrow": {
+    "note": "Runs when a Sosig throws it.",
+    "sure": "clear"
+   },
+   "OnCollisionEnter": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   },
+   "Update": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HandGrenade/Pin": {
+  "area": "Explosives",
+  "summary": "A pin of a grenade.",
+  "sure": "clear",
+  "members": {
+   "Pulled": {
+    "note": "Whether it is out.",
+    "sure": "clear"
+   },
+   "pullingPinEngagesFuze": {
+    "note": "Whether pulling it starts the fuze at once.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HandGrenade/ThreadedCap": {
+  "area": "Explosives",
+  "summary": "A cap that is screwed off before throwing, as on German stick grenades.",
+  "sure": "clear",
+  "members": {
+   "Detached": {
+    "note": "Whether it is off.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TechGrenade": {
+  "area": "Explosives",
+  "summary": "A grenade with a button and a countdown.",
+  "sure": "clear",
+  "members": {
+   "Activate": {
+    "note": "Starts the countdown.",
+    "sure": "clear"
+   },
+   "countdownDuration": {
+    "note": "How long it counts, in seconds.",
+    "sure": "clear"
+   },
+   "Explode": {
+    "note": "Sets it off now.",
+    "sure": "clear"
+   },
+   "explosionPrefab": {
+    "note": "What appears when it explodes.",
+    "sure": "clear"
+   },
+   "Activated": {
+    "note": "Whether it is counting.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.NaniteGrenade": {
+  "area": "Explosives",
+  "summary": "A grenade for the nanite cubes. It can also be set off by shooting it.",
+  "sure": "clear",
+  "members": {
+   "countdownDuration": {
+    "note": "How long it counts, in seconds.",
+    "sure": "clear"
+   },
+   "Explode": {
+    "note": "Sets it off now.",
+    "sure": "clear"
+   },
+   "OnHit": {
+    "note": "A bullet hit it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PulseMine": {
+  "area": "Explosives",
+  "summary": "A mine that looks for enemies and explodes when they come near. It has a weak point.",
+  "sure": "clear",
+  "members": {
+   "MakeExplode": {
+    "note": "Starts its explosion.",
+    "sure": "guess"
+   },
+   "Explode": {
+    "note": "Explodes now.",
+    "sure": "clear"
+   },
+   "WeakPointHit": {
+    "note": "Runs when its weak point is hit. It probably dies without exploding.",
+    "sure": "guess"
+   },
+   "team": {
+    "note": "Whose side it is on. Change it to turn it against Sosigs.",
+    "sure": "clear"
+   },
+   "DetonationRange": {
+    "note": "How near you have to be.",
+    "sure": "clear"
+   },
+   "PState": {
+    "note": "Scanning, angry, exploding or dead.",
+    "sure": "clear"
+   },
+   "HasMainThreat": {
+    "note": "Whether it has seen somebody.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PulseMine/PulseMineState": {
+  "area": "Explosives",
+  "summary": "What a pulse mine is doing.",
+  "sure": "clear"
+ },
+ "Footlong.PulseMineWeakPoint": {
+  "area": "Explosives",
+  "summary": "The part of a pulse mine that kills it when hit.",
+  "sure": "clear"
+ },
+ "Footlong.FragExplosion": {
+  "area": "Explosives",
+  "summary": "Throws fragments around, as real bullets and as \"virtual\" ones that are cheaper. A grenade's explosion can hold several such parts.",
+  "sure": "clear",
+  "members": {
+   "Explode": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "explodeOnStart": {
+    "note": "Whether it goes off as soon as it appears.",
+    "sure": "clear"
+   },
+   "projectile": {
+    "note": "The fragment.",
+    "sure": "clear"
+   },
+   "projectileCount": {
+    "note": "How many. High numbers will cost speed.",
+    "sure": "clear"
+   },
+   "projectileSpeed": {
+    "note": "How fast.",
+    "sure": "clear"
+   },
+   "virtualFragmentRadius": {
+    "note": "How far the virtual ones reach.",
+    "sure": "clear"
+   },
+   "SetDamageSource": {
+    "note": "Says who did it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ForceExplosion": {
+  "area": "Explosives",
+  "summary": "The push and pressure of a blast.",
+  "sure": "clear",
+  "members": {
+   "Explode": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "forceRadiusMinMax": {
+    "note": "Up to where it is strongest, and where it ends.",
+    "sure": "clear"
+   },
+   "forceAmountMinMax": {
+    "note": "How hard it pushes.",
+    "sure": "clear"
+   },
+   "DoesOverpressureDamage": {
+    "note": "Whether it hurts too.",
+    "sure": "clear"
+   },
+   "damageMinMax": {
+    "note": "How much it hurts.",
+    "sure": "clear"
+   },
+   "playerDamageScale": {
+    "note": "How much of that the player gets. 0 should make it harmless to you.",
+    "sure": "guess"
+   },
+   "raycastLineOfSight": {
+    "note": "Whether walls protect.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StunExplosion": {
+  "area": "Explosives",
+  "summary": "Stuns Sosigs nearby.",
+  "sure": "clear",
+  "members": {
+   "Explode": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "_radius": {
+    "note": "How far it reaches.",
+    "sure": "clear"
+   },
+   "_stunTime": {
+    "note": "How long, from least to most.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CryoExplosion": {
+  "area": "Explosives",
+  "summary": "Freezes Sosigs nearby.",
+  "sure": "clear",
+  "members": {
+   "Explode": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "_radius": {
+    "note": "How far it reaches.",
+    "sure": "clear"
+   },
+   "_cryoTime": {
+    "note": "How long, from least to most.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CryoExplosionStatModifier": {
+  "area": "Explosives",
+  "summary": "Sits on a frozen Sosig and slows it down.",
+  "sure": "clear",
+  "members": {
+   "SetDuration": {
+    "note": "How long it stays frozen.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VoltExplosion": {
+  "area": "Explosives",
+  "summary": "An electric blast that switches machines such as turrets off for a while.",
+  "sure": "clear",
+  "members": {
+   "Explode": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "_EMPTime": {
+    "note": "How long, from least to most.",
+    "sure": "clear"
+   },
+   "_radius": {
+    "note": "How far it reaches.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ChaffExplosion": {
+  "area": "Explosives",
+  "summary": "A cloud that blinds machines such as turrets.",
+  "sure": "clear",
+  "members": {
+   "Explode": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "_chaffTime": {
+    "note": "How long, from least to most.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CleanseExplosion": {
+  "area": "Explosives",
+  "summary": "Cleans infected machines around it for a while.",
+  "sure": "clear",
+  "members": {
+   "Explode": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "_duration": {
+    "note": "How long it works.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GravSinkExplosion": {
+  "area": "Explosives",
+  "summary": "Pushes everything away, then pulls it together.",
+  "sure": "clear",
+  "members": {
+   "Explode": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "_pullForce": {
+    "note": "How hard it pulls.",
+    "sure": "clear"
+   },
+   "_implosionDuration": {
+    "note": "How long it pulls.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GrenadeVFXController": {
+  "area": "Explosives",
+  "summary": "The base of the grenades' effects. Only for show.",
+  "sure": "clear",
+  "members": {
+   "PlayVFX": {
+    "note": "Plays the effect, at a place if you give one.",
+    "sure": "clear"
+   },
+   "blastRadius": {
+    "note": "How big it looks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FragGrenadeVFXController": {
+  "area": "Explosives",
+  "summary": "The effect of a frag grenade.",
+  "sure": "clear"
+ },
+ "Footlong.FlashGrenadeVFXController": {
+  "area": "Explosives",
+  "summary": "The effect of a flash grenade.",
+  "sure": "clear"
+ },
+ "Footlong.CryoGrenadeVFXController": {
+  "area": "Explosives",
+  "summary": "The effect of a cryo grenade.",
+  "sure": "clear"
+ },
+ "Footlong.VoltGrenadeVFXController": {
+  "area": "Explosives",
+  "summary": "The effect of a volt grenade.",
+  "sure": "clear"
+ },
+ "Footlong.ChaffGrenadeVFXController": {
+  "area": "Explosives",
+  "summary": "The effect of a chaff grenade.",
+  "sure": "clear"
+ },
+ "Footlong.CleanseGrenadeVFXController": {
+  "area": "Explosives",
+  "summary": "The effect of a cleanse grenade.",
+  "sure": "clear"
+ },
+ "Footlong.NaniteCube": {
+  "area": "Explosives",
+  "summary": "A cube that shatters when hit and can take its neighbours with it.",
+  "sure": "clear",
+  "members": {
+   "Shatter": {
+    "note": "Breaks it.",
+    "sure": "clear"
+   },
+   "ShatterAround": {
+    "note": "Breaks the ones near it.",
+    "sure": "clear"
+   },
+   "integrityDamage": {
+    "note": "The damage it has taken.",
+    "sure": "guess"
+   },
+   "onPop": {
+    "note": "A UnityEvent for when it breaks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StickyShoe": {
+  "area": "Explosives",
+  "summary": "A magnetic charge: press the button, and it pulls itself onto metal and stays.",
+  "sure": "clear",
+  "members": {
+   "OnPrimed": {
+    "note": "Called when it was switched on.",
+    "sure": "clear"
+   },
+   "OnStuck": {
+    "note": "Called when it sticks to something.",
+    "sure": "clear"
+   },
+   "Prime": {
+    "note": "Switches it on.",
+    "sure": "clear"
+   },
+   "MagnetizedTime": {
+    "note": "How long it looks for metal.",
+    "sure": "guess"
+   },
+   "MaxMagForce": {
+    "note": "How strongly it pulls.",
+    "sure": "clear"
+   },
+   "hasStuck": {
+    "note": "Whether it sticks to something.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StickyShoeTimerPayload": {
+  "area": "Explosives",
+  "summary": "The timer and bomb on a sticky shoe.",
+  "sure": "clear",
+  "members": {
+   "_timerRange": {
+    "note": "The shortest and longest time, in seconds.",
+    "sure": "clear"
+   },
+   "_payloadPrefab": {
+    "note": "What appears when it goes off.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Stickable": {
+  "area": "Explosives",
+  "summary": "A thing that sticks where its tip hits.",
+  "sure": "clear",
+  "members": {
+   "isStuck": {
+    "note": "Whether it does now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IgnoreExplosionForce": {
+  "area": "Explosives",
+  "summary": "Put this empty component on an object, and blasts should not push it.",
+  "sure": "clear"
+ },
+ "Footlong.IgnoreVirtualFragments": {
+  "area": "Explosives",
+  "summary": "Put this empty component on an object, and virtual fragments should not hurt it.",
+  "sure": "clear"
+ },
+ "Footlong.SimpleDestructible": {
+  "area": "Explosives",
+  "summary": "A thing with health that breaks into pieces.",
+  "sure": "clear",
+  "members": {
+   "health": {
+    "note": "What it has left.",
+    "sure": "clear"
+   },
+   "Destruct": {
+    "note": "Breaks it now, in a direction and with a strength.",
+    "sure": "clear"
+   },
+   "DamageMult_Projectile": {
+    "note": "How much bullets count.",
+    "sure": "clear"
+   },
+   "DamageMult_Blunt": {
+    "note": "How much blows count.",
+    "sure": "clear"
+   },
+   "OnHit": {
+    "note": "A bullet hit it.",
+    "sure": "clear"
+   },
+   "BluntHit": {
+    "note": "A blow hit it.",
+    "sure": "clear"
+   },
+   "SpawnOnDestroy_Objects": {
+    "note": "What appears when it breaks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleDestructibleShard": {
+  "area": "Explosives",
+  "summary": "A piece of a SimpleDestructible.",
+  "sure": "clear"
+ },
+ "Footlong.BreakableProp": {
+  "area": "Explosives",
+  "summary": "Scenery that breaks, such as bottles.",
+  "sure": "clear",
+  "members": {
+   "OnBreak": {
+    "note": "Called when it breaks.",
+    "sure": "clear"
+   },
+   "Break": {
+    "note": "Breaks it now.",
+    "sure": "clear"
+   },
+   "TakeDamage": {
+    "note": "Hurts it by this much.",
+    "sure": "clear"
+   },
+   "health": {
+    "note": "What it has left.",
+    "sure": "clear"
+   },
+   "maxHealth": {
+    "note": "What it starts with.",
+    "sure": "clear"
+   },
+   "Broken": {
+    "note": "Whether it is broken.",
+    "sure": "clear"
+   },
+   "breakMode": {
+    "note": "Whether it vanishes, changes its model, hides, or does nothing.",
+    "sure": "clear"
+   },
+   "OnHit": {
+    "note": "A bullet hit it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BreakableProp/BreakMode": {
+  "area": "Explosives",
+  "summary": "What a broken prop does: disappears, shows a broken model, hides, or stays.",
+  "sure": "clear"
+ },
+ "Footlong.MeleeWeapon": {
+  "area": "Melee",
+  "summary": "A knife, club, sword, or anything else that hurts when you swing it.",
+  "sure": "clear",
+  "use": "var knife = GameItems.SpawnInFront(item)!.GetComponentInChildren<MeleeWeapon>();\nif (knife != null) knife.bluntDamageMultiplier = 5;   // not tested",
+  "members": {
+   "bluntDamageMultiplier": {
+    "note": "How much its blows hurt.",
+    "sure": "clear"
+   },
+   "playerDamageMultiplier": {
+    "note": "How much it hurts a player.",
+    "sure": "clear"
+   },
+   "throwAutoAim": {
+    "note": "Whether throwing it helps you hit.",
+    "sure": "clear"
+   },
+   "blades": {
+    "note": "Its cutting edges.",
+    "sure": "clear"
+   },
+   "blunts": {
+    "note": "Its blunt parts.",
+    "sure": "clear"
+   },
+   "IsCutting": {
+    "note": "Whether it is stuck in or cutting something.",
+    "sure": "clear"
+   },
+   "StartedCut": {
+    "note": "Runs when a blade goes in.",
+    "sure": "clear"
+   },
+   "EndedCut": {
+    "note": "Runs when it comes out.",
+    "sure": "clear"
+   },
+   "IsBeingUsedByPlayer": {
+    "note": "Whether a player uses it.",
+    "sure": "clear"
+   },
+   "IsBeingUsedBySosig": {
+    "note": "Whether a Sosig uses it, and which.",
+    "sure": "clear"
+   },
+   "GetDamageSource": {
+    "note": "Who gets the blame for its damage.",
+    "sure": "clear"
+   },
+   "OnCollisionEnter": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MeleeWeapon/AutoAimParams": {
+  "area": "Melee",
+  "summary": "How far and how wide the help for throwing goes, for all weapons.",
+  "sure": "clear",
+  "members": {
+   "MaxDistance": {
+    "note": "The farthest target.",
+    "sure": "clear"
+   },
+   "MaxAngle": {
+    "note": "How far off you may throw. Probably in degrees.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.MeleeWeapon/BluntSoundClass": {
+  "area": "Melee",
+  "summary": "How heavy a blow sounds.",
+  "sure": "clear"
+ },
+ "Footlong.MeleeBlade": {
+  "area": "Melee",
+  "summary": "One cutting edge. It really goes into things and gets stuck.",
+  "sure": "clear",
+  "members": {
+   "onStartCut": {
+    "note": "Called when it goes into something.",
+    "sure": "clear"
+   },
+   "onEndCut": {
+    "note": "Called when it comes out.",
+    "sure": "clear"
+   },
+   "sharpness": {
+    "note": "How easily it cuts.",
+    "sure": "clear"
+   },
+   "bleedingMultiplier": {
+    "note": "How much a Sosig loses from its cuts.",
+    "sure": "clear"
+   },
+   "canSeverSosig": {
+    "note": "Whether it can cut a Sosig in two.",
+    "sure": "clear"
+   },
+   "hasPoint": {
+    "note": "Whether it can stab.",
+    "sure": "clear"
+   },
+   "edges": {
+    "note": "No edge, one, or two.",
+    "sure": "clear"
+   },
+   "staticFriction": {
+    "note": "How firmly it sticks.",
+    "sure": "clear"
+   },
+   "dynamicFriction": {
+    "note": "How hard it is to pull through.",
+    "sure": "clear"
+   },
+   "length": {
+    "note": "How long it is.",
+    "sure": "clear"
+   },
+   "EndCut": {
+    "note": "Frees it from a cut.",
+    "sure": "clear"
+   },
+   "SharpnessScale": {
+    "note": "Makes all blades sharper or blunter, as it is a static field.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.MeleeBlade/Edges": {
+  "area": "Melee",
+  "summary": "How many sharp edges a blade has.",
+  "sure": "clear"
+ },
+ "Footlong.MeleeBlade/Cut": {
+  "area": "Melee",
+  "summary": "A cut that is going on: which blade, in what, how deep.",
+  "sure": "clear",
+  "members": {
+   "enterDepth": {
+    "note": "How far along the blade it went in.",
+    "sure": "guess"
+   },
+   "exits": {
+    "note": "Whether the tip comes out on the other side.",
+    "sure": "clear"
+   },
+   "type": {
+    "note": "A stab or a slash.",
+    "sure": "clear"
+   },
+   "cuttingBody": {
+    "note": "What is being cut.",
+    "sure": "clear"
+   },
+   "material": {
+    "note": "What that is made of.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MeleeBlunt": {
+  "area": "Melee",
+  "summary": "A blunt part of a weapon, such as a hammer's head.",
+  "sure": "clear",
+  "members": {
+   "bluntDamageMultiplier": {
+    "note": "How much blows with this part hurt.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MeleeCollisionStay": {
+  "area": "Melee",
+  "summary": "Tells a melee weapon while it keeps touching something.",
+  "sure": "clear"
+ },
+ "Footlong.BluntHitSummary": {
+  "area": "Melee",
+  "summary": "One blow: with what, on what, how hard.",
+  "sure": "clear",
+  "members": {
+   "strength": {
+    "note": "How hard. Its unit is not known.",
+    "sure": "clear"
+   },
+   "relativeVelocity": {
+    "note": "How fast the two met.",
+    "sure": "clear"
+   },
+   "source": {
+    "note": "Who did it.",
+    "sure": "clear"
+   },
+   "hitCollider": {
+    "note": "What was hit.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IGetBluntHit": {
+  "area": "Melee",
+  "summary": "Things that react to blows.",
+  "sure": "clear",
+  "members": {
+   "BluntHit": {
+    "note": "Something hit it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ICuttable": {
+  "area": "Melee",
+  "summary": "Things that react to being cut.",
+  "sure": "clear",
+  "members": {
+   "StartCut": {
+    "note": "A blade went in.",
+    "sure": "clear"
+   },
+   "UpdateCut": {
+    "note": "Runs while the blade is in.",
+    "sure": "clear"
+   },
+   "EndCut": {
+    "note": "The blade came out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Throwable": {
+  "area": "Melee",
+  "summary": "Nearly everything you can hold and throw has this. It moves the thing with your hand and throws it when you let go.",
+  "sure": "clear",
+  "use": "// Throws twice as fast\ngun.GetComponent<Throwable>()!.throwVelocityMultiplier *= 2;",
+  "members": {
+   "throwVelocityMultiplier": {
+    "note": "How fast it leaves the hand compared to the hand's speed.",
+    "sure": "clear"
+   },
+   "responsiveness": {
+    "note": "How tightly it follows the hand. Heavy things have less.",
+    "sure": "clear"
+   },
+   "Throw": {
+    "note": "Throws it with a speed and a spin.",
+    "sure": "clear"
+   },
+   "GetFinalThrowVelocity": {
+    "note": "The speed and spin it would leave with now.",
+    "sure": "clear"
+   },
+   "distantGrabbable": {
+    "note": "Whether you can pull it to your hand from afar.",
+    "sure": "clear"
+   },
+   "autoDropDistance": {
+    "note": "How far the hand may get away before it lets go.",
+    "sure": "clear"
+   },
+   "doNotThrowWhenDropped": {
+    "note": "Whether it just falls when you let go.",
+    "sure": "clear"
+   },
+   "canBeMelee": {
+    "note": "Whether it hurts when you hit with it.",
+    "sure": "clear"
+   },
+   "massWhenHeld": {
+    "note": "The weight it has while held, when that differs.",
+    "sure": "clear"
+   },
+   "Grabbed": {
+    "note": "Runs when it is taken. InteractionHand.ListenOnGrabbed is easier.",
+    "sure": "clear"
+   },
+   "Dropped": {
+    "note": "Runs when it is let go.",
+    "sure": "clear"
+   },
+   "CanMultiGrab": {
+    "note": "Whether you can hold several in one hand, as with rounds.",
+    "sure": "clear"
+   },
+   "ObjectImpacted": {
+    "note": "An event for when it hits something.",
+    "sure": "clear"
+   },
+   "OnBeforeHoldUpdate": {
+    "note": "Called just before it is moved to the hand.",
+    "sure": "clear"
+   },
+   "IsBeingThrown": {
+    "note": "Whether it is flying after a throw.",
+    "sure": "clear"
+   },
+   "IsStationary": {
+    "note": "Whether it lies still.",
+    "sure": "clear"
+   },
+   "AddThrowVelMod": {
+    "note": "Adds a function that changes the speed of a throw. It needs a game delegate, which H3Lib doesn't make for this type.",
+    "sure": "clear"
+   },
+   "AddTargetPoseMod": {
+    "note": "Adds a function that changes where it is held. Recoil and aiming work with this.",
+    "sure": "clear"
+   },
+   "soundCooldownTime": {
+    "note": "The shortest time between two impact sounds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ThrowAligner": {
+  "area": "Melee",
+  "summary": "Turns a thrown thing so its point or edge flies first, as with throwing knives.",
+  "sure": "clear",
+  "members": {
+   "alignmentSpeed": {
+    "note": "How fast it turns.",
+    "sure": "clear"
+   },
+   "velocityThreshold": {
+    "note": "How fast you have to throw.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ThrowablePhysAdjust": {
+  "area": "Melee",
+  "summary": "A developer panel with sliders for how held things move.",
+  "sure": "clear"
+ },
+ "Footlong.TurretBase": {
+  "area": "Turrets",
+  "summary": "A turret that sees, aims and shoots by itself.",
+  "sure": "clear",
+  "use": "// Turrets that shoot at your enemies instead of you. Not tested\nforeach (TurretBase turret in GameObjects.All<TurretBase>()) turret.team = AIManager_Team.Friendly;",
+  "members": {
+   "team": {
+    "note": "Whose side it is on. It may only be read when the turret starts.",
+    "sure": "guess"
+   },
+   "fireRate": {
+    "note": "How often it shoots. Whether that is shots per second or seconds per shot is not known.",
+    "sure": "clear"
+   },
+   "fireDelay": {
+    "note": "How long it waits before the first shot.",
+    "sure": "clear"
+   },
+   "inaccuracyMOA": {
+    "note": "How badly it aims, in minutes of angle.",
+    "sure": "clear"
+   },
+   "aimRange": {
+    "note": "How far it can aim. Its unit may also be an angle.",
+    "sure": "guess"
+   },
+   "roundItem": {
+    "note": "The round it fires.",
+    "sure": "clear"
+   },
+   "Fire": {
+    "note": "Fires one shot. Probably called directly, where a hook won't see it.",
+    "sure": "guess"
+   },
+   "MainThreat": {
+    "note": "What it is after.",
+    "sure": "clear"
+   },
+   "HasMainThreat": {
+    "note": "Whether it has a target.",
+    "sure": "clear"
+   },
+   "IsBlind": {
+    "note": "Whether chaff blinds it.",
+    "sure": "clear"
+   },
+   "IsDisrupted": {
+    "note": "Whether it is switched off for a while.",
+    "sure": "clear"
+   },
+   "_EMPedTimer": {
+    "note": "How long it stays switched off. Set it to switch a turret off yourself; not tested.",
+    "sure": "clear"
+   },
+   "_chaffBlindTimer": {
+    "note": "How long it stays blind.",
+    "sure": "clear"
+   },
+   "ReadyToFire": {
+    "note": "Whether it may shoot now. Virtual, so a hook on it works; the ceiling turret has its own version that needs its own hook.",
+    "sure": "clear"
+   },
+   "ShouldSearchForTarget": {
+    "note": "Whether it looks for targets now. Virtual, as above.",
+    "sure": "clear"
+   },
+   "InfectedTeam": {
+    "note": "The side that infected turrets are on.",
+    "sure": "clear"
+   },
+   "Update": {
+    "note": "A Unity message, so a hook on it works. TurretFloorCeiling has its own.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TurretBase/Muzzle": {
+  "area": "Turrets",
+  "summary": "One barrel of a turret and where it aims.",
+  "sure": "clear"
+ },
+ "Footlong.TurretFloorCeiling": {
+  "area": "Turrets",
+  "summary": "A turret that comes out of the floor or ceiling.",
+  "sure": "clear",
+  "members": {
+   "raised": {
+    "note": "Whether it is out.",
+    "sure": "clear"
+   },
+   "onlyActiveDuringSecurityAlert": {
+    "note": "Whether it stays in until there is an alarm.",
+    "sure": "clear"
+   },
+   "maxTurnSpeed": {
+    "note": "How fast it turns. Lower it for an easier turret.",
+    "sure": "clear"
+   },
+   "hasTarget": {
+    "note": "Whether it sees somebody.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LaserTurret": {
+  "area": "Turrets",
+  "summary": "Laser beams that hurt what they touch.",
+  "sure": "clear",
+  "members": {
+   "damagePerSecond": {
+    "note": "How much.",
+    "sure": "clear"
+   },
+   "maxDist": {
+    "note": "How far they reach.",
+    "sure": "clear"
+   }
+  }
+ }
+}

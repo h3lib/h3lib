@@ -1,0 +1,3132 @@
+{
+ "Footlong.FirearmBase": {
+  "area": "Guns",
+  "summary": "The base of every real gun: pistols, rifles, shotguns, revolvers. Get one with GetComponentInChildren<FirearmBase>() on a spawned item, or from what a hand holds. It answers the same questions for every kind of gun, whatever its mechanism is.",
+  "sure": "tested",
+  "use": "// The gun in the right hand, if there is one\nFirearmBase? gun = Player.I?.RightInteractionHand?.HoldingInteractable?.GetComponentInParent<FirearmBase>(true);\nif (gun != null) Log.Info($\"loaded {gun.IsLoaded()}, safety on {gun.IsSafetyEngaged()}\");",
+  "members": {
+   "Fire": {
+    "note": "Fires the round in this chamber out of this barrel, with sound and recoil. It worked in our test on held and unheld guns with a live round in the chamber. The game calls it directly, so a hook on it does not see the player's shots: watch lastFireAudioFrame instead.",
+    "sure": "tested"
+   },
+   "lastFireAudioFrame": {
+    "note": "The frame number (Time.frameCount) of the gun's last shot. Check it every frame to notice shots; that is how our shot timer does it. Two barrels fired in one frame look like one shot.",
+    "sure": "tested"
+   },
+   "IsLoaded": {
+    "note": "Whether a round is ready to fire. It throws an Il2CppException on guns that aren't set up yet (switched-off prefabs), so catch that when you go through all guns.",
+    "sure": "tested"
+   },
+   "IsHeld": {
+    "note": "Whether a hand is holding the gun.",
+    "sure": "tested"
+   },
+   "IsCocked": {
+    "note": "Whether the hammer or striker is ready to drop.",
+    "sure": "clear"
+   },
+   "IsActionOpen": {
+    "note": "Whether the bolt, slide, cylinder or break action is open.",
+    "sure": "clear"
+   },
+   "IsSafetyEngaged": {
+    "note": "Whether the safety is on.",
+    "sure": "clear"
+   },
+   "SetSafetyEngaged": {
+    "note": "Puts the safety on or off. What it does on a gun without one is untested; probably nothing.",
+    "sure": "guess"
+   },
+   "GetFiringMode": {
+    "note": "Safe, Fire, SemiAuto, FullAuto or Burst. \"Fire\" is probably for guns without a selector.",
+    "sure": "guess"
+   },
+   "SetFiringMode": {
+    "note": "Switches to a firing mode. Probably only works for modes the gun's own selector has.",
+    "sure": "guess"
+   },
+   "IsSemiAuto": {
+    "note": "Whether it is set to one shot per trigger pull.",
+    "sure": "clear"
+   },
+   "IsFullAuto": {
+    "note": "Whether it is set to fire for as long as the trigger is held.",
+    "sure": "clear"
+   },
+   "SetHammerCocked": {
+    "note": "Cocks or decocks the gun without moving the bolt. Useful after you load a chamber from code.",
+    "sure": "guess"
+   },
+   "HasMagazineLocked": {
+    "note": "Whether a magazine is in and locked.",
+    "sure": "clear"
+   },
+   "HasRoundInMagazine": {
+    "note": "Whether the magazine in the gun has at least one round.",
+    "sure": "clear"
+   },
+   "GetBarrel": {
+    "note": "One barrel by number, from 0. Its chamber holds the round. Check for null.",
+    "sure": "tested"
+   },
+   "GetBarrels": {
+    "note": "All barrels. Most guns have one, a double-barrelled shotgun two.",
+    "sure": "clear"
+   },
+   "GetMagazineWell": {
+    "note": "One place for a detachable magazine, by number.",
+    "sure": "clear"
+   },
+   "GetMagazineWells": {
+    "note": "All places for detachable magazines. Empty or null for guns without one.",
+    "sure": "clear"
+   },
+   "GetInternalMagazine": {
+    "note": "One fixed magazine, such as a shotgun's tube, by number.",
+    "sure": "clear"
+   },
+   "GetInternalMagazines": {
+    "note": "All fixed magazines.",
+    "sure": "clear"
+   },
+   "GetCyclicBolt": {
+    "note": "One moving bolt or slide of a self-loading gun, by number.",
+    "sure": "clear"
+   },
+   "GetCyclicBolts": {
+    "note": "All moving bolts or slides. Only self-loading guns override this.",
+    "sure": "clear"
+   },
+   "GetBoltFromChamber": {
+    "note": "The bolt that serves a chamber.",
+    "sure": "clear"
+   },
+   "LoadAllChambers": {
+    "note": "Puts this round in every chamber. Only Revolver has its own version; test it on the kind of gun you need.",
+    "sure": "guess"
+   },
+   "LoadInternalMagazine": {
+    "note": "Loads the fixed magazine with this kind of round, probably until it is full.",
+    "sure": "guess"
+   },
+   "CanPullTrigger": {
+    "note": "Asks everyone who listens to CanPullTriggerCheck whether the trigger may be pulled.",
+    "sure": "clear"
+   },
+   "CanPullTriggerCheck": {
+    "note": "An event with a bool that listeners can change. Setting it to false should block the trigger: the gun's own parts use it while a thumb is busy on a lever.",
+    "sure": "guess"
+   },
+   "recoil": {
+    "note": "The gun's Recoil component. Change its recoilFactor to change the kick.",
+    "sure": "clear"
+   },
+   "aiming": {
+    "note": "The FirearmAiming component, which handles two hands and the shoulder.",
+    "sure": "clear"
+   },
+   "interactable": {
+    "note": "What a hand holds. Pass it to InteractionHand.ForceGrab to put the gun in a hand.",
+    "sure": "tested"
+   },
+   "virtualRigidbody": {
+    "note": "The gun's own physics body. With a magazine or scope on, several of these act as one Rigidbody.",
+    "sure": "clear"
+   },
+   "rigidbody": {
+    "note": "The Unity Rigidbody that moves the gun now.",
+    "sure": "clear"
+   },
+   "itemDef": {
+    "note": "Meant to be the item this gun is. The field behind it was empty on a gun we spawned, so use GameItems.Of(gun.gameObject) instead.",
+    "sure": "guess"
+   },
+   "_itemDef": {
+    "note": "Empty on a spawned AK-74. Use GameItems.Of(gun.gameObject) instead.",
+    "sure": "tested"
+   },
+   "mainGrip": {
+    "note": "The grab point for the firing hand.",
+    "sure": "clear"
+   },
+   "ProcessRecoilAndGas": {
+    "note": "Works out the kick and gas pressure of a shot. The numbers come back through the ref parameters. Bolts and gas systems need them to cycle the gun.",
+    "sure": "guess"
+   },
+   "IgnoreOwnColliders": {
+    "note": "Keeps a new bullet from hitting the gun that fired it.",
+    "sure": "clear"
+   },
+   "ConnectMagazine": {
+    "note": "Tells the bolt which magazine to feed from. The magazine well calls it; to insert a magazine use MagazineWell.TryInsertMagazine.",
+    "sure": "guess"
+   },
+   "DisconnectMagazine": {
+    "note": "The opposite of ConnectMagazine. To take a magazine out use MagazineWell.RemoveMagazine.",
+    "sure": "guess"
+   },
+   "audio_shot": {
+    "note": "Which gunshot sound it makes.",
+    "sure": "clear"
+   },
+   "haptic_shot": {
+    "note": "Which vibration a shot gives.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmBase/MultiBarrelFireType": {
+  "area": "Guns",
+  "summary": "What one trigger pull does on a gun with several barrels.",
+  "sure": "clear",
+  "members": {
+   "All": {
+    "note": "Every barrel at once.",
+    "sure": "clear"
+   },
+   "Alternating": {
+    "note": "One after the other.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmBase/TriggerInteraction": {
+  "area": "Guns",
+  "summary": "What an open action or the safety does to the trigger.",
+  "sure": "guess",
+  "members": {
+   "None": {
+    "note": "Nothing; the trigger works as always.",
+    "sure": "guess"
+   },
+   "Disconnect": {
+    "note": "The trigger moves but doesn't fire.",
+    "sure": "guess"
+   },
+   "Lock": {
+    "note": "The trigger can't be pulled.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.FirearmBase/MagazineType": {
+  "area": "Guns",
+  "summary": "Whether a gun has no magazine, a fixed one or a detachable one.",
+  "sure": "clear"
+ },
+ "Footlong.SelfLoadingFirearm": {
+  "area": "Guns",
+  "summary": "A gun that reloads itself from the energy of the shot: semi-automatic, burst and full-auto. The AK-74 is one. Its bolt, springs and trigger parts are simulated, so changing those changes how it runs.",
+  "sure": "tested",
+  "use": "var ak = GameItems.SpawnInFront(GameItems.Find(\"AK-74\")!)!.GetComponentInChildren<SelfLoadingFirearm>()!;\nak.timescale = 1.5f;   // a guess, not tested: the mechanism runs 1.5 times as fast",
+  "members": {
+   "timescale": {
+    "note": "Seems to be how fast time passes for the gun's own mechanism. A higher number should give a higher rate of fire. Not tested.",
+    "sure": "guess"
+   },
+   "fireControlGroup": {
+    "note": "The trigger, sear, hammer and selector together.",
+    "sure": "clear"
+   },
+   "FireControlGroup": {
+    "note": "The same as fireControlGroup.",
+    "sure": "clear"
+   },
+   "bolts": {
+    "note": "The moving bolts or slides. Most guns have one.",
+    "sure": "clear"
+   },
+   "barrels": {
+    "note": "The barrels with their chambers.",
+    "sure": "clear"
+   },
+   "magazineWells": {
+    "note": "Where detachable magazines go.",
+    "sure": "clear"
+   },
+   "internalMagazines": {
+    "note": "Fixed magazines, such as a tube.",
+    "sure": "clear"
+   },
+   "boltCatches": {
+    "note": "The parts that hold the bolt open after the last round.",
+    "sure": "clear"
+   },
+   "BoltCatches": {
+    "note": "The same as boltCatches.",
+    "sure": "clear"
+   },
+   "AfterUpdate": {
+    "note": "Called after each update of the gun. A field you can listen to with ListenAfterUpdate, probably every frame.",
+    "sure": "guess"
+   },
+   "Update": {
+    "note": "A Unity message, so a hook on it works. Runs every frame for every such gun, so keep the hook short.",
+    "sure": "clear"
+   },
+   "GetBreechFromBarrel": {
+    "note": "The front of the bolt that belongs to this barrel. It holds the round that is being fed.",
+    "sure": "clear"
+   },
+   "TryLoad": {
+    "note": "Loads one round by hand, as when the player pushes one in. The transform is where the round comes from.",
+    "sure": "guess"
+   },
+   "GetLoadedRounds": {
+    "note": "Every round loaded in the gun.",
+    "sure": "clear"
+   },
+   "LoadableRoundHolders": {
+    "note": "The places that take loose rounds, with their size and the calibres they accept.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SelfLoadingFirearm/BoltBreech": {
+  "area": "Guns",
+  "summary": "A pair of numbers that says which bolt and which breech belong to a barrel.",
+  "sure": "clear"
+ },
+ "Footlong.BoltActionFirearm": {
+  "area": "Guns",
+  "summary": "A gun whose bolt is worked by hand between shots. It may also be used for other hand-worked guns with a straight pull; we haven't checked which guns use it.",
+  "sure": "clear",
+  "members": {
+   "boltAction": {
+    "note": "The bolt: its position and what it does with rounds.",
+    "sure": "clear"
+   },
+   "hammers": {
+    "note": "The hammer or striker, or several of them.",
+    "sure": "clear"
+   },
+   "safety": {
+    "note": "The safety, when hasSafety is true.",
+    "sure": "clear"
+   },
+   "hasSafety": {
+    "note": "Whether it has a safety at all.",
+    "sure": "clear"
+   },
+   "trigger": {
+    "note": "The trigger.",
+    "sure": "clear"
+   },
+   "doubleActionTrigger": {
+    "note": "Whether pulling the trigger also cocks it.",
+    "sure": "clear"
+   },
+   "barrels": {
+    "note": "The barrels with their chambers.",
+    "sure": "clear"
+   },
+   "multiBarrelFireType": {
+    "note": "With several barrels: all at once or in turn.",
+    "sure": "clear"
+   },
+   "manualLoadType": {
+    "note": "Where a loose round goes when you put it in by hand: the breech, the chamber or nowhere.",
+    "sure": "clear"
+   },
+   "magazineType": {
+    "note": "None, fixed or detachable.",
+    "sure": "clear"
+   },
+   "triggerInteractionWhenOpen": {
+    "note": "What the trigger does while the bolt is open.",
+    "sure": "clear"
+   },
+   "triggerInteractionWhenSafe": {
+    "note": "What the trigger does with the safety on.",
+    "sure": "clear"
+   },
+   "ActiveHammerIndex": {
+    "note": "Which hammer drops next.",
+    "sure": "clear"
+   },
+   "HammerImpact": {
+    "note": "Called when a hammer reaches the end. If \"fire\" is true, it should fire that barrel.",
+    "sure": "guess"
+   },
+   "TryLoad": {
+    "note": "Loads one round by hand.",
+    "sure": "guess"
+   },
+   "GetLoadedRounds": {
+    "note": "Every round loaded in the gun.",
+    "sure": "clear"
+   },
+   "Update": {
+    "note": "A Unity message, so a hook on it works. Runs every frame.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BoltActionFirearm/ManualLoadType": {
+  "area": "Guns",
+  "summary": "Where a loose round goes when it is loaded by hand: nowhere, in front of the bolt (Breech) or straight into the chamber.",
+  "sure": "clear"
+ },
+ "Footlong.BreachLoadingFirearm": {
+  "area": "Guns",
+  "summary": "A gun you open to load each barrel by hand: break-action shotguns, derringers, falling block, rolling block and trapdoor rifles. The game spells it \"Breach\". Only the parts for its own type are used.",
+  "sure": "clear",
+  "members": {
+   "breachLoadingType": {
+    "note": "Which of these kinds it is. It decides which of the parts below matter.",
+    "sure": "clear"
+   },
+   "breakActionHinge": {
+    "note": "The hinge of a break-action gun.",
+    "sure": "clear"
+   },
+   "derringerLinearBarrel": {
+    "note": "For pistols whose barrel slides forward to load.",
+    "sure": "clear"
+   },
+   "fallingBlock": {
+    "note": "For rifles with a block that drops when you move the lever.",
+    "sure": "clear"
+   },
+   "rollingBlock": {
+    "note": "For rifles with a block that rolls back.",
+    "sure": "clear"
+   },
+   "trapdoor": {
+    "note": "For rifles with a lid on top of the chamber.",
+    "sure": "clear"
+   },
+   "barrels": {
+    "note": "The barrels with their chambers.",
+    "sure": "clear"
+   },
+   "multiBarrelFireType": {
+    "note": "Both barrels at once or in turn. Setting All on a double-barrelled shotgun is a fun thing to try; not tested.",
+    "sure": "clear"
+   },
+   "multiBarrelFireIndex": {
+    "note": "The barrel that fires next when they take turns.",
+    "sure": "guess"
+   },
+   "resetBarrelIndexOnOpenAction": {
+    "note": "Whether opening the gun starts again at the first barrel.",
+    "sure": "clear"
+   },
+   "breakActionCocksHammer": {
+    "note": "Whether opening the gun also cocks it.",
+    "sure": "clear"
+   },
+   "hammers": {
+    "note": "One hammer or several.",
+    "sure": "clear"
+   },
+   "canCockWithButton": {
+    "note": "Whether a controller button cocks the hammer.",
+    "sure": "clear"
+   },
+   "trigger": {
+    "note": "The trigger.",
+    "sure": "clear"
+   },
+   "doubleActionTrigger": {
+    "note": "Whether pulling the trigger also cocks it.",
+    "sure": "clear"
+   },
+   "hasSafety": {
+    "note": "Whether it has a safety.",
+    "sure": "clear"
+   },
+   "safety": {
+    "note": "The safety, when it has one.",
+    "sure": "clear"
+   },
+   "hammerLocksTrigger": {
+    "note": "Probably: the trigger can't move while the hammer is down.",
+    "sure": "guess"
+   },
+   "ActiveHammerIndex": {
+    "note": "Which hammer drops next.",
+    "sure": "clear"
+   },
+   "HammerImpact": {
+    "note": "Called when a hammer reaches the end. If \"fire\" is true, it should fire that barrel.",
+    "sure": "guess"
+   },
+   "TryLoad": {
+    "note": "Loads one round by hand.",
+    "sure": "guess"
+   },
+   "GetLoadedRounds": {
+    "note": "Every round loaded in the gun.",
+    "sure": "clear"
+   },
+   "BeforeStore": {
+    "note": "Runs just before the gun goes into a pocket or bag. Probably closes it.",
+    "sure": "guess"
+   },
+   "Update": {
+    "note": "A Unity message, so a hook on it works. Runs every frame.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BreachLoadingFirearm/BreachLoadingTypes": {
+  "area": "Guns",
+  "summary": "The kinds of gun that BreachLoadingFirearm covers.",
+  "sure": "clear"
+ },
+ "Footlong.Revolver": {
+  "area": "Guns",
+  "summary": "A revolver. The rounds sit in the cylinder's chambers, not in the barrel's own chamber, so look in revolver.cylinder.chambers.",
+  "sure": "clear",
+  "members": {
+   "cylinder": {
+    "note": "The turning part with all the chambers.",
+    "sure": "clear"
+   },
+   "Cylinder": {
+    "note": "The same as cylinder.",
+    "sure": "clear"
+   },
+   "barrel": {
+    "note": "The one barrel.",
+    "sure": "clear"
+   },
+   "hasSingleAction": {
+    "note": "Whether the hammer can be cocked by hand first.",
+    "sure": "clear"
+   },
+   "hasDoubleAction": {
+    "note": "Whether pulling the trigger also cocks the hammer.",
+    "sure": "clear"
+   },
+   "singleActionTriggerPullLength": {
+    "note": "How far you pull when it is already cocked.",
+    "sure": "clear"
+   },
+   "cylinderDrivenByTrigger": {
+    "note": "Whether pulling the trigger turns the cylinder.",
+    "sure": "clear"
+   },
+   "hammerPosNrm": {
+    "note": "Hammer position from 0 to 1. Which end is cocked is untested.",
+    "sure": "clear"
+   },
+   "triggerPosNrm": {
+    "note": "Trigger position from 0 to 1.",
+    "sure": "clear"
+   },
+   "LoadAllChambers": {
+    "note": "Puts this round in every chamber. The quick way to fill a revolver.",
+    "sure": "guess"
+   },
+   "SetCylinderPos": {
+    "note": "Turns the cylinder to a position. Its unit is not known.",
+    "sure": "guess"
+   },
+   "IsSpinning": {
+    "note": "Whether the whole gun is being spun around the finger. It uses the Spinnable component, so probably not the cylinder.",
+    "sure": "guess"
+   },
+   "spinnable": {
+    "note": "The part that lets you twirl the revolver.",
+    "sure": "guess"
+   },
+   "IsTriggerBlocked": {
+    "note": "Whether something, such as an open cylinder, stops the trigger.",
+    "sure": "clear"
+   },
+   "justLoadedRounds": {
+    "note": "How many rounds went in a moment ago.",
+    "sure": "guess"
+   },
+   "Update": {
+    "note": "A Unity message, so a hook on it works. Runs every frame.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Revolver/RevolverCylinder": {
+  "area": "Guns",
+  "summary": "The cylinder of a revolver, with its chambers, the crane it swings out on and the ejector rod. Get it from revolver.cylinder.",
+  "sure": "clear",
+  "use": "var revolver = gun.GetComponent<Revolver>();\nint left = revolver?.cylinder?.chambers?.Count(c => c?.LoadedRound() is { fired: false }) ?? 0;",
+  "members": {
+   "chambers": {
+    "note": "All chambers, usually five to eight. LoadedRound() on each gives what is in it.",
+    "sure": "clear"
+   },
+   "type": {
+    "note": "Swings out, breaks open, or loads one by one through a gate.",
+    "sure": "clear"
+   },
+   "ChamberIndex": {
+    "note": "The chamber that lines up with the barrel.",
+    "sure": "clear"
+   },
+   "IsLocked": {
+    "note": "Probably whether the cylinder is held still.",
+    "sure": "guess"
+   },
+   "IsOpenForLoading": {
+    "note": "Whether rounds can go in now.",
+    "sure": "clear"
+   },
+   "IsChamberClosed": {
+    "note": "Whether one chamber is covered, so nothing can go in or fall out.",
+    "sure": "clear"
+   },
+   "EjectRound": {
+    "note": "Takes the round out of one chamber and drops it as an object.",
+    "sure": "guess"
+   },
+   "canGravityEject": {
+    "note": "Whether rounds fall out when you tip the gun up.",
+    "sure": "clear"
+   },
+   "canInertialEject": {
+    "note": "Whether a flick of the hand throws rounds out.",
+    "sure": "clear"
+   },
+   "_compatibleTypes": {
+    "note": "Which speedloaders fit.",
+    "sure": "clear"
+   },
+   "hasEjector": {
+    "note": "Whether it has an ejector rod.",
+    "sure": "clear"
+   },
+   "ejectorPosNrm": {
+    "note": "Ejector rod position from 0 to 1.",
+    "sure": "clear"
+   },
+   "cranePosNrm": {
+    "note": "How far the cylinder has swung out, from 0 to 1. Which end is open is untested.",
+    "sure": "clear"
+   },
+   "cylinderVelRad": {
+    "note": "How fast the cylinder is turning, in radians per second.",
+    "sure": "clear"
+   },
+   "cylinderAudio": {
+    "note": "The sounds of the cylinder.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Revolver/RevolverCylinder/CylinderType": {
+  "area": "Guns",
+  "summary": "How a revolver opens: the cylinder swings out, the frame breaks open, or there is a loading gate.",
+  "sure": "clear"
+ },
+ "Footlong.Revolver/HammerGrabPoint": {
+  "area": "Guns",
+  "summary": "A place on the hammer where a thumb can cock it, with the hand poses and times for that.",
+  "sure": "clear"
+ },
+ "Footlong.RevolverEjectorTrigger": {
+  "area": "Guns",
+  "summary": "A trigger area on the ejector rod. Hitting it fast enough pushes the rod in, so you can slap the rounds out.",
+  "sure": "guess",
+  "members": {
+   "velocityThreshold": {
+    "note": "How fast the hit has to be, per direction.",
+    "sure": "guess"
+   },
+   "OnTriggerEnter": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FirearmModule": {
+  "area": "Guns",
+  "summary": "The base of most parts inside a gun: barrel, bolt, hammer, safety. They are plain objects and not Unity components, so GetComponent can't find them. Reach them through the gun's fields.",
+  "sure": "clear",
+  "members": {
+   "firearm": {
+    "note": "The gun this part belongs to.",
+    "sure": "clear"
+   },
+   "Init": {
+    "note": "Sets the part up. The gun does this itself when it wakes up.",
+    "sure": "clear"
+   },
+   "PlaySound": {
+    "note": "Plays an FMOD sound at a place.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.Barrel": {
+  "area": "Guns",
+  "summary": "One barrel: its length, accuracy, muzzle devices and the chamber behind it. Get it with gun.GetBarrel(0).",
+  "sure": "tested",
+  "use": "Barrel barrel = gun.GetBarrel(0)!;\nbarrel.inaccuracyMOA = 0;   // should stop the barrel spreading shots; the round still may. Not tested",
+  "members": {
+   "chamber": {
+    "note": "The chamber with the round. For revolvers look in the cylinder's chambers instead.",
+    "sure": "tested"
+   },
+   "barrelLengthMillimeter": {
+    "note": "Barrel length. A longer barrel should give faster bullets, through the round's velocity curve.",
+    "sure": "guess"
+   },
+   "inaccuracyMOA": {
+    "note": "How much the barrel spreads shots, in minutes of angle. 1 MOA is about 3 cm at 100 m. The round and muzzle device add their own.",
+    "sure": "clear"
+   },
+   "twistRate": {
+    "note": "The twist of the rifling. Its unit, and whether it does anything, are not known.",
+    "sure": "clear"
+   },
+   "muzzle": {
+    "note": "The point the bullet leaves from when nothing is attached.",
+    "sure": "clear"
+   },
+   "MuzzleTransform": {
+    "note": "The point the bullet leaves from now, with devices such as a suppressor counted in.",
+    "sure": "clear"
+   },
+   "canBeSuppressed": {
+    "note": "Whether a suppressor makes this barrel quieter. Think of revolvers, which leak gas.",
+    "sure": "clear"
+   },
+   "MuzzleProperties": {
+    "note": "The combined effect of what is on the muzzle: sound, flash, recoil, accuracy.",
+    "sure": "clear"
+   },
+   "defaultMuzzle": {
+    "note": "The muzzle effect when nothing is screwed on, if hasDefaultMuzzle is true.",
+    "sure": "clear"
+   },
+   "AttachedMuzzles": {
+    "note": "The muzzle devices on it, in order.",
+    "sure": "clear"
+   },
+   "LastMuzzle": {
+    "note": "The outermost muzzle device, or null.",
+    "sure": "clear"
+   },
+   "HasMuzzle": {
+    "note": "Whether a muzzle device is on.",
+    "sure": "clear"
+   },
+   "muzzleAttachmentMount": {
+    "note": "Where muzzle devices attach.",
+    "sure": "clear"
+   },
+   "BoreDiameterMillimeters": {
+    "note": "The inside width of the barrel.",
+    "sure": "clear"
+   },
+   "hasGasPort": {
+    "note": "Whether gas is tapped from the barrel to work the bolt.",
+    "sure": "clear"
+   },
+   "gasPortFactor": {
+    "note": "How much gas the bolt gets. More should make it cycle harder; adjustable gas systems change this.",
+    "sure": "guess"
+   },
+   "gasPortLocationMillimeter": {
+    "note": "How far along the barrel the gas port is.",
+    "sure": "clear"
+   },
+   "MuzzleVFX": {
+    "note": "The muzzle flash and smoke that this barrel uses.",
+    "sure": "clear"
+   },
+   "OnMuzzleAttachmentsUpdated": {
+    "note": "Called when a muzzle device was added or removed.",
+    "sure": "clear"
+   },
+   "UpdateMuzzles": {
+    "note": "Looks again at what is on the muzzle.",
+    "sure": "clear"
+   },
+   "Length": {
+    "note": "Barrel length, perhaps with muzzle devices. Its unit is not known.",
+    "sure": "guess"
+   },
+   "AttachedMassGrams": {
+    "note": "The weight hanging on the muzzle.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.BarrelCollection": {
+  "area": "Guns",
+  "summary": "The barrels of a gun: one, or several. Use gun.GetBarrels() for a plain array.",
+  "sure": "clear",
+  "members": {
+   "Count": {
+    "note": "How many barrels.",
+    "sure": "clear"
+   },
+   "Item": {
+    "note": "A barrel by number.",
+    "sure": "clear"
+   },
+   "hasMultipleBarrels": {
+    "note": "False: singleBarrel is used. True: multiBarrels.",
+    "sure": "clear"
+   },
+   "AnyLoaded": {
+    "note": "Whether any barrel has a round.",
+    "sure": "clear"
+   },
+   "GetLoadedRounds": {
+    "note": "The rounds in all barrels.",
+    "sure": "clear"
+   },
+   "SetChambersOpen": {
+    "note": "Marks all chambers open or closed, so rounds can go in or not.",
+    "sure": "clear"
+   },
+   "canMultiExtract": {
+    "note": "Whether one grab takes the rounds out of all barrels.",
+    "sure": "clear"
+   },
+   "canFlickExtract": {
+    "note": "Whether a flick of the gun throws the rounds out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.Chamber": {
+  "area": "Guns",
+  "summary": "Holds the one round that is about to be fired. Get it from a barrel, or from a revolver's cylinder.",
+  "sure": "tested",
+  "use": "RoundData? round = gun.GetBarrel(0)?.chamber?.LoadedRound();\nif (round != null) Log.Info($\"{round.def?.name}, {(round.fired ? \"empty case\" : \"live\")}\");",
+  "members": {
+   "LoadedRound": {
+    "note": "The round in it, or null. After a shot it can be an empty case: check its \"fired\".",
+    "sure": "tested"
+   },
+   "Loaded": {
+    "note": "Whether anything is in it. This probably counts an empty case too.",
+    "sure": "guess"
+   },
+   "LoadRound": {
+    "note": "Puts a round in. The bool leaves out the sound. It replaced a fired round fine in our test. It doesn't check the calibre as far as we know, so ask CanLoadRound first.",
+    "sure": "tested"
+   },
+   "CanLoadRound": {
+    "note": "Whether this round fits and there is room.",
+    "sure": "clear"
+   },
+   "Eject": {
+    "note": "Takes the round out and drops it as an object, which it returns.",
+    "sure": "guess"
+   },
+   "ExtractByHand": {
+    "note": "Gives the round to a hand, as when the player pulls it out.",
+    "sure": "guess"
+   },
+   "OnPreHandExtract": {
+    "note": "Called just before a hand takes the round out.",
+    "sure": "clear"
+   },
+   "open": {
+    "note": "Whether it is open, so that rounds can go in or out.",
+    "sure": "clear"
+   },
+   "compatibleRoundTypes": {
+    "note": "The calibres that fit, as content references. Whether changing it is enough to fit other rounds is untested.",
+    "sure": "clear"
+   },
+   "_compatibleRoundTypes": {
+    "note": "The same calibres, already loaded. If you change one, change both.",
+    "sure": "guess"
+   },
+   "roundHolder": {
+    "note": "The list that holds the round.",
+    "sure": "clear"
+   },
+   "OnContentsChanged": {
+    "note": "Updates the picture and weight of the round. Call it after you change the round yourself.",
+    "sure": "clear"
+   },
+   "GetInsertProgress": {
+    "note": "How far a round being pushed in has come.",
+    "sure": "clear"
+   },
+   "canFlickExtract": {
+    "note": "Whether a flick of the gun throws the round out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.ChamberCollection": {
+  "area": "Guns",
+  "summary": "One chamber or several, like BarrelCollection. We don't know which guns use it.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.CyclicBolt": {
+  "area": "Guns",
+  "summary": "The moving bolt or slide of a self-loading gun, simulated with weight, springs, gas and recoil. The rate of fire comes out of these numbers; there is no single \"rounds per minute\". Get it with gun.GetCyclicBolt(0).",
+  "sure": "clear",
+  "use": "CyclicBolt? bolt = gun.GetCyclicBolt(0);\nif (bolt != null) Log.Info($\"bolt at {bolt.PosNrm:0.00}, back far enough: {bolt.IsPastOpenThreshold}\");",
+  "members": {
+   "PosNrm": {
+    "note": "Bolt position from 0 to 1. 0 should be closed and 1 all the way back.",
+    "sure": "guess"
+   },
+   "PosMillimeter": {
+    "note": "Bolt position in millimetres.",
+    "sure": "clear"
+   },
+   "VelNrm": {
+    "note": "Bolt speed in whole strokes per second.",
+    "sure": "clear"
+   },
+   "VelMetersPerSecond": {
+    "note": "Bolt speed.",
+    "sure": "clear"
+   },
+   "IsPastOpenThreshold": {
+    "note": "Whether the bolt is far enough back to count as open.",
+    "sure": "clear"
+   },
+   "mass": {
+    "note": "Weight of the bolt, probably in grams. A lighter bolt should cycle faster.",
+    "sure": "guess"
+   },
+   "MassGrams": {
+    "note": "Weight of the bolt in grams, to read only.",
+    "sure": "clear"
+   },
+   "mainSpring": {
+    "note": "The spring that pushes the bolt forward. A stiffer one should close faster.",
+    "sure": "guess"
+   },
+   "bufferSpring": {
+    "note": "A second spring at the back of the stroke, when hasBufferSpring is true.",
+    "sure": "clear"
+   },
+   "recoilImpulseFactor": {
+    "note": "How much of the shot's recoil drives the bolt.",
+    "sure": "clear"
+   },
+   "gasImpulseFactor": {
+    "note": "How much of the shot's gas drives the bolt.",
+    "sure": "clear"
+   },
+   "cycleLength": {
+    "note": "How far the bolt travels.",
+    "sure": "clear"
+   },
+   "type": {
+    "note": "The kind of locking: simple blowback, rotating bolt, tilting bolt and so on.",
+    "sure": "clear"
+   },
+   "recoilType": {
+    "note": "How recoil works the action.",
+    "sure": "clear"
+   },
+   "gasType": {
+    "note": "How gas works the action.",
+    "sure": "clear"
+   },
+   "breeches": {
+    "note": "The front of the bolt, which picks up and holds rounds.",
+    "sure": "clear"
+   },
+   "AddImpulse": {
+    "note": "Pushes the bolt with an impulse. Which sign is backwards is untested.",
+    "sure": "clear"
+   },
+   "AddVelocity": {
+    "note": "Changes the bolt's speed. Which sign is backwards is untested.",
+    "sure": "clear"
+   },
+   "AddVelocityNormalized": {
+    "note": "The same, in strokes per second.",
+    "sure": "clear"
+   },
+   "MoveBoltTo": {
+    "note": "Moves the bolt to a position from 0 to 1. A way to rack a gun from code.",
+    "sure": "guess"
+   },
+   "RegisterCyclicEvent": {
+    "note": "Adds something that watches or blocks the bolt at a position. The game's bolt catches and open-bolt sears work this way. You can't easily make your own kind from C#.",
+    "sure": "clear"
+   },
+   "HasCartridgeInChamber": {
+    "note": "Whether a round is in the chamber.",
+    "sure": "clear"
+   },
+   "HasCartridgeInBreech": {
+    "note": "Whether the bolt itself is carrying a round.",
+    "sure": "clear"
+   },
+   "HasCartridgeInBreechOrChamber": {
+    "note": "Either of the two.",
+    "sure": "clear"
+   },
+   "boltHandles": {
+    "note": "The charging handles that can pull this bolt.",
+    "sure": "clear"
+   },
+   "UsesGas": {
+    "note": "Whether gas works this bolt.",
+    "sure": "clear"
+   },
+   "UsesRecoil": {
+    "note": "Whether recoil works this bolt.",
+    "sure": "clear"
+   },
+   "UsesMovingBarrel": {
+    "note": "Whether the barrel moves too, as in most pistols.",
+    "sure": "clear"
+   },
+   "boltFriction": {
+    "note": "How much friction slows the bolt.",
+    "sure": "clear"
+   },
+   "UpdateMuzzleAttachments": {
+    "note": "Works out again how much the weight on the barrel slows it.",
+    "sure": "guess"
+   },
+   "boltAudio": {
+    "note": "The sounds of the bolt.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.CyclicBolt/BoltType": {
+  "area": "Guns",
+  "summary": "How the bolt is held shut while the gun fires. The numbers are made of flags, such as \"can use gas\" or \"locks\".",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.CyclicBolt/GasOperationType": {
+  "area": "Guns",
+  "summary": "How gas from the barrel works the action: not at all, by a long or short piston, an internal piston, or straight into the bolt.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.CyclicBolt/RecoilOperationType": {
+  "area": "Guns",
+  "summary": "How recoil works the action: not at all, blowback, short recoil or long recoil.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.CyclicBolt/Spring": {
+  "area": "Guns",
+  "summary": "A spring in a gun. Force follows from how far it is pressed in.",
+  "sure": "clear",
+  "members": {
+   "springConstant": {
+    "note": "How stiff it is. Double it for twice the force.",
+    "sure": "clear"
+   },
+   "idleLength": {
+    "note": "Its length while it sits in the gun at rest.",
+    "sure": "clear"
+   },
+   "fullLength": {
+    "note": "Its length outside the gun.",
+    "sure": "clear"
+   },
+   "GetForce": {
+    "note": "The force at a compression.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.CyclicBolt/Breech": {
+  "area": "Guns",
+  "summary": "The face of the bolt. It strips a round from the magazine, pushes it into the chamber, pulls the case out and throws it away.",
+  "sure": "clear",
+  "members": {
+   "GetRoundInBreech": {
+    "note": "The round it carries now, or null.",
+    "sure": "clear"
+   },
+   "LoadRound": {
+    "note": "Gives it a round to carry. To chamber one, Chamber.LoadRound is simpler.",
+    "sure": "guess"
+   },
+   "ChamberRound": {
+    "note": "Moves its round into the chamber. False if that didn't work.",
+    "sure": "clear"
+   },
+   "ExtractRoundFromChamber": {
+    "note": "Takes the round out of the chamber.",
+    "sure": "clear"
+   },
+   "EjectRound": {
+    "note": "Throws its round out of the gun, and returns it as an object.",
+    "sure": "clear"
+   },
+   "ConnectedMagazine": {
+    "note": "The magazine it feeds from.",
+    "sure": "clear"
+   },
+   "fixedEjectionDirection": {
+    "note": "The direction empty cases fly.",
+    "sure": "clear"
+   },
+   "fixedEjectionMagnitude": {
+    "note": "How hard empty cases fly. Have fun.",
+    "sure": "clear"
+   },
+   "springEjectionVector": {
+    "note": "The same for guns with a spring ejector.",
+    "sure": "clear"
+   },
+   "ejectorType": {
+    "note": "Fixed: cases fly harder when you pull the bolt faster. Spring: always about the same.",
+    "sure": "clear"
+   },
+   "fixedFiringPin": {
+    "note": "Whether closing the bolt fires the round by itself, as in simple submachine guns.",
+    "sure": "clear"
+   },
+   "CanHoldRound": {
+    "note": "Whether it can take this round.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.CyclicBolt/BreechCollection": {
+  "area": "Guns",
+  "summary": "One breech or several on one bolt.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.CyclicBolt/CyclicEvent": {
+  "area": "Guns",
+  "summary": "The base for things that watch the bolt and can stop it: bolt catches, open-bolt sears, locks.",
+  "sure": "clear",
+  "members": {
+   "Check": {
+    "note": "Asked while the bolt moves. It may change the bolt's speed.",
+    "sure": "guess"
+   },
+   "BlockBolt": {
+    "note": "Whether to stop the bolt here.",
+    "sure": "clear"
+   },
+   "BoltPositionNrm": {
+    "note": "The bolt position it cares about, from 0 to 1.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.CyclicBoltCollection": {
+  "area": "Guns",
+  "summary": "One bolt or several. Use gun.GetCyclicBolts() for a plain array.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.CyclicBoltHandle": {
+  "area": "Guns",
+  "summary": "What the player pulls to rack a self-loading gun: a slide or a charging handle.",
+  "sure": "clear",
+  "members": {
+   "Bolt": {
+    "note": "The bolt it pulls.",
+    "sure": "clear"
+   },
+   "PosNrm": {
+    "note": "Handle position from 0 to 1.",
+    "sure": "clear"
+   },
+   "isHeld": {
+    "note": "Whether a hand is on it.",
+    "sure": "clear"
+   },
+   "handleType": {
+    "note": "Direct: fixed to the bolt, as a slide. Charging: a separate handle that only pulls it back.",
+    "sure": "clear"
+   },
+   "maxPullLength": {
+    "note": "How far it can be pulled.",
+    "sure": "clear"
+   },
+   "enableInertialCycling": {
+    "note": "Whether a hard flick of the gun can rack it.",
+    "sure": "clear"
+   },
+   "grabPoints": {
+    "note": "Where hands can hold it.",
+    "sure": "clear"
+   },
+   "lockingInteractions": {
+    "note": "Places where the handle can be hooked open, as on an MP5.",
+    "sure": "clear"
+   },
+   "LateUpdate": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.CyclicBoltHandle/BoltHandleGrabPoint": {
+  "area": "Guns",
+  "summary": "One place to hold a slide or handle.",
+  "sure": "clear",
+  "members": {
+   "canPressCheck": {
+    "note": "Whether you can open it just a little to see if a round is in.",
+    "sure": "clear"
+   },
+   "IsPressChecking": {
+    "note": "Whether the player is doing that now.",
+    "sure": "clear"
+   },
+   "grabForceScale": {
+    "note": "How strongly the hand pulls it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.CyclicBoltHandle/BoltHandleLocking": {
+  "area": "Guns",
+  "summary": "A notch where the handle stays open until it is moved or slapped out.",
+  "sure": "clear",
+  "members": {
+   "SlapInteraction": {
+    "note": "Tries to knock it in or out with a hit of this speed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CyclicBoltHandleSlapInteraction": {
+  "area": "Guns",
+  "summary": "A trigger area for slapping a locked handle forward, the \"HK slap\".",
+  "sure": "clear",
+  "members": {
+   "OnTriggerEnter": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.CyclicBoltHoldOpen": {
+  "area": "Guns",
+  "summary": "Decides whether the bolt is held open, for example after the last round.",
+  "sure": "clear",
+  "members": {
+   "Engaged": {
+    "note": "Whether it is holding or ready to hold the bolt.",
+    "sure": "clear"
+   },
+   "IsManuallyEngaged": {
+    "note": "Whether the player pushed the catch up.",
+    "sure": "clear"
+   },
+   "IsManuallyDisengaged": {
+    "note": "Whether the player pushed the catch down.",
+    "sure": "clear"
+   },
+   "CheckMagazineEngagement": {
+    "note": "Whether an empty magazine is pushing the catch up.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.BoltCatch": {
+  "area": "Guns",
+  "summary": "The part that holds the bolt or slide back after the last round, and the lever that lets it go.",
+  "sure": "clear",
+  "members": {
+   "BoltHoldOpen": {
+    "note": "The logic behind it.",
+    "sure": "clear"
+   },
+   "DisengageExternally": {
+    "note": "Lets the bolt go from code, as if the lever was pressed.",
+    "sure": "guess"
+   },
+   "AnimationPos": {
+    "note": "Lever position from 0 to 1.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BoltCatchInteraction": {
+  "area": "Guns",
+  "summary": "Lets the player's thumb or finger work the bolt catch, with the right hand poses.",
+  "sure": "clear",
+  "members": {
+   "WantsToEngage": {
+    "note": "The player is locking the bolt back.",
+    "sure": "clear"
+   },
+   "WantsToDisengage": {
+    "note": "The player is letting the bolt go.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BoltCatchReleaseTrigger": {
+  "area": "Guns",
+  "summary": "A trigger area for hitting the bolt catch with the hand.",
+  "sure": "clear",
+  "members": {
+   "OnTriggerEnter": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.BoltAction": {
+  "area": "Guns",
+  "summary": "The hand-worked bolt of a BoltActionFirearm: turn or unlock it, pull it back, push it forward.",
+  "sure": "clear",
+  "members": {
+   "boltPullNrm": {
+    "note": "How far the bolt is pulled back, 0 to 1.",
+    "sure": "clear"
+   },
+   "boltUnlockNrm": {
+    "note": "How far the handle is turned up, 0 to 1.",
+    "sure": "clear"
+   },
+   "Locked": {
+    "note": "Whether the bolt is fully closed and locked.",
+    "sure": "clear"
+   },
+   "Unlocked": {
+    "note": "Whether it is free to slide.",
+    "sure": "clear"
+   },
+   "FullyOpen": {
+    "note": "Whether it is all the way back.",
+    "sure": "clear"
+   },
+   "fullyOpenThreshold": {
+    "note": "How far back counts as fully open.",
+    "sure": "clear"
+   },
+   "cockingType": {
+    "note": "Whether it cocks when you open or when you close the bolt.",
+    "sure": "clear"
+   },
+   "breeches": {
+    "note": "The front of the bolt, which carries the round.",
+    "sure": "clear"
+   },
+   "boltGrabPoint": {
+    "note": "Where the hand holds the bolt.",
+    "sure": "clear"
+   },
+   "TryQuickbolt": {
+    "note": "Starts working the bolt with the trigger hand still near the grip, if allowed.",
+    "sure": "guess"
+   },
+   "quickBolting": {
+    "note": "Whether that is happening now.",
+    "sure": "clear"
+   },
+   "quickboltableForegrips": {
+    "note": "The front grips that allow it.",
+    "sure": "guess"
+   },
+   "HasRoundInBreechOrChamber": {
+    "note": "Whether it has a round anywhere in the action.",
+    "sure": "clear"
+   },
+   "maxBoltMoveSpeed": {
+    "note": "A limit on bolt speed, shared by all bolt-action guns.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.BoltAction/BoltActionBreech": {
+  "area": "Guns",
+  "summary": "The face of a hand-worked bolt. It does the same job as CyclicBolt/Breech.",
+  "sure": "clear",
+  "members": {
+   "GetRoundInBreech": {
+    "note": "The round it carries now, or null.",
+    "sure": "clear"
+   },
+   "ChamberRound": {
+    "note": "Moves its round into the chamber.",
+    "sure": "clear"
+   },
+   "ExtractRoundFromChamber": {
+    "note": "Takes the round out of the chamber.",
+    "sure": "clear"
+   },
+   "EjectRound": {
+    "note": "Throws its round out and returns it as an object.",
+    "sure": "clear"
+   },
+   "ejectVelocityLinear": {
+    "note": "How empty cases fly.",
+    "sure": "clear"
+   },
+   "ConnectedMagazine": {
+    "note": "The magazine it feeds from.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.BoltAction/CockingType": {
+  "area": "Guns",
+  "summary": "Whether opening or closing the bolt cocks the gun.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.BreakActionHingePhysical": {
+  "area": "Guns",
+  "summary": "The hinge of a break-action gun. The barrels swing with real physics.",
+  "sure": "clear",
+  "members": {
+   "Lock": {
+    "note": "Closes and locks the gun. It may only lock it where it is.",
+    "sure": "guess"
+   },
+   "Unlock": {
+    "note": "Lets the barrels drop open, as the release lever does.",
+    "sure": "clear"
+   },
+   "Locked": {
+    "note": "Whether it is closed.",
+    "sure": "clear"
+   },
+   "IsFullyOpen": {
+    "note": "Whether it is open all the way.",
+    "sure": "clear"
+   },
+   "HingePosNrm": {
+    "note": "How far open it is, 0 to 1.",
+    "sure": "clear"
+   },
+   "_ejectorType": {
+    "note": "Whether spent cases are only lifted (Extractor) or thrown out (Ejector).",
+    "sure": "clear"
+   },
+   "_ejectVel": {
+    "note": "How fast cases fly out.",
+    "sure": "clear"
+   },
+   "_maxAngle": {
+    "note": "How far it opens.",
+    "sure": "clear"
+   },
+   "_breakOpenTorque": {
+    "note": "How hard it springs open.",
+    "sure": "clear"
+   },
+   "OnCocked": {
+    "note": "Called when opening the gun cocks it.",
+    "sure": "clear"
+   },
+   "Eject": {
+    "note": "Throws out what is in a chamber.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.BreakActionHingePhysical/EjectorType": {
+  "area": "Guns",
+  "summary": "What happens to the cases when the gun opens: lifted, thrown out, or snapped out at one point.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.DerringerLinearBarrel": {
+  "area": "Guns",
+  "summary": "A barrel that slides forward to load, on some small pistols.",
+  "sure": "clear",
+  "members": {
+   "Unlock": {
+    "note": "Lets the barrel move.",
+    "sure": "clear"
+   },
+   "Lock": {
+    "note": "Locks the barrel.",
+    "sure": "clear"
+   },
+   "IsFullyOpen": {
+    "note": "Whether it is all the way forward.",
+    "sure": "clear"
+   },
+   "GetBarrelPositionNormalized": {
+    "note": "How far open it is, 0 to 1.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FallingBlock": {
+  "area": "Guns",
+  "summary": "A rifle action where a lever drops a block behind the barrel.",
+  "sure": "clear",
+  "members": {
+   "PositionNrm": {
+    "note": "How far open it is, 0 to 1. It can be set.",
+    "sure": "clear"
+   },
+   "IsOpen": {
+    "note": "Whether it is open.",
+    "sure": "clear"
+   },
+   "IsFullyOpen": {
+    "note": "Whether it is open all the way.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.RollingBlock": {
+  "area": "Guns",
+  "summary": "A rifle action with a block that you thumb back.",
+  "sure": "clear",
+  "members": {
+   "PositionNrm": {
+    "note": "How far open it is, 0 to 1. It can be set.",
+    "sure": "clear"
+   },
+   "IsOpen": {
+    "note": "Whether it is open.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.Trapdoor": {
+  "area": "Guns",
+  "summary": "A rifle action with a lid that flips up over the chamber.",
+  "sure": "clear",
+  "members": {
+   "IsOpen": {
+    "note": "Whether it is open.",
+    "sure": "clear"
+   },
+   "IsFullyOpen": {
+    "note": "Whether it is open all the way.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FireControlGroup": {
+  "area": "Guns",
+  "summary": "Everything between the trigger and the hammer in a self-loading gun. It decides whether one pull gives one shot or many. Get it from SelfLoadingFirearm.fireControlGroup.",
+  "sure": "clear",
+  "use": "var fcg = gun.GetComponent<SelfLoadingFirearm>()?.fireControlGroup;\nif (fcg?.selectors?.selectors is { } selectors)\n    foreach (var selector in selectors) Log.Info(string.Join(\", \", selector!.selectorPositions!.Select(p => p!.type)));   // Safe, SemiAuto, ...",
+  "members": {
+   "type": {
+    "note": "Which kind of trigger mechanism is simulated.",
+    "sure": "clear"
+   },
+   "Cocked": {
+    "note": "Whether it is ready to fire.",
+    "sure": "clear"
+   },
+   "selectors": {
+    "note": "The fire selectors. A safety counts as one.",
+    "sure": "clear"
+   },
+   "trigger": {
+    "note": "The trigger.",
+    "sure": "clear"
+   },
+   "hammer": {
+    "note": "The hammer or striker.",
+    "sure": "clear"
+   },
+   "sear": {
+    "note": "The part that holds the hammer until the trigger is pulled.",
+    "sure": "clear"
+   },
+   "disconnector": {
+    "note": "The part that stops a second shot until you let the trigger go.",
+    "sure": "clear"
+   },
+   "autoSear": {
+    "note": "The part that times shots in full auto.",
+    "sure": "clear"
+   },
+   "openBoltSear": {
+    "note": "Holds the bolt back on guns that fire from an open bolt.",
+    "sure": "clear"
+   },
+   "HasAutoSear": {
+    "note": "Whether it has an auto sear.",
+    "sure": "clear"
+   },
+   "HasOpenBoltSear": {
+    "note": "Whether it fires from an open bolt. Such a gun has no round in the chamber until it fires.",
+    "sure": "clear"
+   },
+   "isDoubleAction": {
+    "note": "Whether pulling the trigger also cocks the hammer.",
+    "sure": "clear"
+   },
+   "triggerEngagePosNrm": {
+    "note": "How far you pull before it fires, 0 to 1. Only for the simplified type, it seems.",
+    "sure": "guess"
+   },
+   "simpleLockTime": {
+    "note": "For the simplified type: the time between trigger and shot.",
+    "sure": "guess"
+   },
+   "UpdateCyclic": {
+    "note": "One step of the simulation, together with the bolt.",
+    "sure": "guess"
+   },
+   "triggerAudio": {
+    "note": "The trigger's sounds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGType": {
+  "area": "Guns",
+  "summary": "The trigger mechanisms the game simulates, from a simple one to hammer, striker and open bolt.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.FireControlGroup/SelectorPositionType": {
+  "area": "Guns",
+  "summary": "The firing modes: Safe, Fire, SemiAuto, FullAuto, Burst. gun.GetFiringMode() gives one of these.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGSelectorSet": {
+  "area": "Guns",
+  "summary": "All selectors of a gun. Several can exist, such as a thumb safety and a grip safety.",
+  "sure": "clear",
+  "members": {
+   "selectors": {
+    "note": "The selectors.",
+    "sure": "clear"
+   },
+   "Item": {
+    "note": "A selector by number.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGSelector": {
+  "area": "Guns",
+  "summary": "One fire selector or safety with its positions.",
+  "sure": "clear",
+  "members": {
+   "CurIndex": {
+    "note": "The number of the position it is in.",
+    "sure": "clear"
+   },
+   "CurPosition": {
+    "note": "The position it is in.",
+    "sure": "clear"
+   },
+   "selectorPositions": {
+    "note": "All its positions.",
+    "sure": "clear"
+   },
+   "IncrementPosition": {
+    "note": "One step on. The hand is the one that does it; forcePosition should skip the checks.",
+    "sure": "guess"
+   },
+   "DecrementPosition": {
+    "note": "One step back.",
+    "sure": "clear"
+   },
+   "SetTargetPosition": {
+    "note": "Moves to a position with the animation.",
+    "sure": "guess"
+   },
+   "SetPositionDirect": {
+    "note": "Jumps to a position without the animation.",
+    "sure": "guess"
+   },
+   "IsPositionValid": {
+    "note": "Whether it can go to that position now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FireControlGroup/SelectorPosition": {
+  "area": "Guns",
+  "summary": "One position of a selector and what it does to the other parts.",
+  "sure": "clear",
+  "members": {
+   "type": {
+    "note": "The firing mode. Changing only this probably changes what the game calls it and not how the gun fires, as selectorProperties do the work.",
+    "sure": "guess"
+   },
+   "burstShots": {
+    "note": "How many shots a burst has.",
+    "sure": "clear"
+   },
+   "selectorProperties": {
+    "note": "Which parts this position blocks, frees or holds. This is what makes full auto differ from semi.",
+    "sure": "clear"
+   },
+   "blockedFiringPinIndices": {
+    "note": "Which firing pins it blocks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FireControlGroup/SelectorProperty": {
+  "area": "Guns",
+  "summary": "One rule of a selector position: which part, and how it is limited.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.FireControlGroup/ComponentConditional": {
+  "area": "Guns",
+  "summary": "A condition on the position of a part, such as \"bolt further back than 0.5\".",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGTrigger": {
+  "area": "Guns",
+  "summary": "The trigger of a self-loading gun.",
+  "sure": "clear",
+  "members": {
+   "PosNrm": {
+    "note": "How far it is pulled, 0 to 1.",
+    "sure": "clear"
+   },
+   "SetPosition": {
+    "note": "Moves the trigger. The gun sets it again from the controller, so this alone won't pull it for long.",
+    "sure": "clear"
+   },
+   "triggerInputRemap": {
+    "note": "Which part of the controller's trigger range counts, as start and end.",
+    "sure": "guess"
+   },
+   "hasTriggerSafety": {
+    "note": "Whether it has the small safety blade of a Glock.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGHammer": {
+  "area": "Guns",
+  "summary": "The hammer or striker of a self-loading gun.",
+  "sure": "clear",
+  "members": {
+   "PosNrm": {
+    "note": "Its position, 0 to 1. Cocked is probably 1.",
+    "sure": "guess"
+   },
+   "SetPosition": {
+    "note": "Moves it. FirearmBase.SetHammerCocked is safer.",
+    "sure": "guess"
+   },
+   "dropTime": {
+    "note": "How long it takes to fall.",
+    "sure": "clear"
+   },
+   "chambersToFire": {
+    "note": "Which chambers it fires. Several numbers fire several barrels at once.",
+    "sure": "clear"
+   },
+   "_hammerRetarderTime": {
+    "note": "A delay that lowers the rate of fire, when _hasHammerRetarder is true.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGSear": {
+  "area": "Guns",
+  "summary": "Holds the hammer back until the trigger moves it.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGDisconnector": {
+  "area": "Guns",
+  "summary": "Catches the hammer after a shot while the trigger is still held, so a pull gives one shot.",
+  "sure": "clear",
+  "members": {
+   "_isDisconnectedByTriggerPull": {
+    "note": "Whether pulling the trigger further takes it out of play. That would be progressive fire: a full pull gives full auto.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGSearDisconnector": {
+  "area": "Guns",
+  "summary": "Does the disconnector's job by moving the sear instead.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGAutoSear": {
+  "area": "Guns",
+  "summary": "Holds the hammer in full auto until the bolt has closed.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.FireControlGroup/FCGOpenBoltSear": {
+  "area": "Guns",
+  "summary": "Holds the bolt back on guns that fire from an open bolt.",
+  "sure": "clear",
+  "members": {
+   "Engaged": {
+    "note": "Whether it is holding or ready to hold the bolt.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.FireControlGroup/AnimationTransform": {
+  "area": "Guns",
+  "summary": "Moves a piece of the model as a part goes from 0 to 1. Used all over the guns.",
+  "sure": "clear",
+  "members": {
+   "SetPos": {
+    "note": "Shows the piece at this position.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.Trigger": {
+  "area": "Guns",
+  "summary": "The trigger of bolt-action and break-action guns. Self-loading guns use FCGTrigger.",
+  "sure": "clear",
+  "members": {
+   "PosNrm": {
+    "note": "How far it is pulled, 0 to 1.",
+    "sure": "clear"
+   },
+   "_breakPos": {
+    "note": "Where it fires. Lower it for a hair trigger.",
+    "sure": "clear"
+   },
+   "_resetPos": {
+    "note": "How far you let it go before it can fire again.",
+    "sure": "clear"
+   },
+   "IsPulledPastBreak": {
+    "note": "Whether it is far enough to fire.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.Hammer": {
+  "area": "Guns",
+  "summary": "The hammer of bolt-action and break-action guns.",
+  "sure": "clear",
+  "members": {
+   "IsCocked": {
+    "note": "Whether it is ready to fall.",
+    "sure": "clear"
+   },
+   "IsHalfCocked": {
+    "note": "Whether it is in the half-cock notch.",
+    "sure": "clear"
+   },
+   "PosNrm": {
+    "note": "Its position, 0 to 1.",
+    "sure": "clear"
+   },
+   "SetPosition": {
+    "note": "Moves it there. FirearmBase.SetHammerCocked is safer.",
+    "sure": "guess"
+   },
+   "OnDropped": {
+    "note": "Called when it falls. The bool probably says whether it can fire.",
+    "sure": "guess"
+   },
+   "_dropTime": {
+    "note": "How long it takes to fall.",
+    "sure": "clear"
+   },
+   "_thresholdToFire": {
+    "note": "How far back it must start from to set the round off.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.FirearmModules.HammerCollection": {
+  "area": "Guns",
+  "summary": "One hammer or several.",
+  "sure": "clear",
+  "members": {
+   "AreAllCocked": {
+    "note": "Whether every hammer is ready.",
+    "sure": "clear"
+   },
+   "Count": {
+    "note": "How many hammers.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.RotatingHammer": {
+  "area": "Guns",
+  "summary": "A hammer that turns to strike one barrel after the other, as on a COP derringer.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.CockingIndicator": {
+  "area": "Guns",
+  "summary": "A small pin that shows whether the gun is cocked. Only for show.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.Safety": {
+  "area": "Guns",
+  "summary": "The safety of bolt-action and break-action guns. In self-loading guns the safety is a selector.",
+  "sure": "clear",
+  "members": {
+   "IsSafe": {
+    "note": "Whether it is on.",
+    "sure": "clear"
+   },
+   "TargetIsSafe": {
+    "note": "Whether it is on or moving there.",
+    "sure": "clear"
+   },
+   "SetPos": {
+    "note": "Moves it. FirearmBase.SetSafetyEngaged is simpler.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.FirearmModules.SelectorSwitch": {
+  "area": "Guns",
+  "summary": "A simpler fire selector. It looks like an older version of FireControlGroup's selectors, and we haven't seen a gun that uses it.",
+  "sure": "guess",
+  "members": {
+   "SetState": {
+    "note": "Goes to a mode at once.",
+    "sure": "clear"
+   },
+   "SwitchState": {
+    "note": "Goes to a mode with animation and sound.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FCGSelectorInteraction": {
+  "area": "Guns",
+  "summary": "Lets the thumb move a fire selector, with hand poses.",
+  "sure": "clear",
+  "members": {
+   "Selector": {
+    "note": "The selector it moves.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FCGLeverSelectorInteraction": {
+  "area": "Guns",
+  "summary": "A selector you grab and turn as a lever.",
+  "sure": "clear"
+ },
+ "Footlong.FCGGripSafety": {
+  "area": "Guns",
+  "summary": "A safety in the grip that is only off while the hand holds the gun.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmInteractionComponent": {
+  "area": "Guns",
+  "summary": "The base of the buttons and levers on a gun that share the controller's buttons.",
+  "sure": "clear",
+  "members": {
+   "InteractionPriority": {
+    "note": "Which one gets the button when several want it.",
+    "sure": "clear"
+   },
+   "IsPressing": {
+    "note": "Whether the finger is pressing it now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmInteractionManager": {
+  "area": "Guns",
+  "summary": "Decides which lever or button on a gun gets the controller's button press.",
+  "sure": "clear"
+ },
+ "Footlong.ActionLock": {
+  "area": "Guns",
+  "summary": "A lock that keeps a bolt from opening until a lever is pressed, such as a pump shotgun's slide release.",
+  "sure": "clear",
+  "members": {
+   "IsLocked": {
+    "note": "Whether it holds the bolt now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ActionLockInteraction": {
+  "area": "Guns",
+  "summary": "The lever that frees an ActionLock.",
+  "sure": "clear"
+ },
+ "Footlong.DustCover": {
+  "area": "Guns",
+  "summary": "The flap over the ejection port, as on an AR-15. The bolt can knock it open.",
+  "sure": "clear",
+  "members": {
+   "posNrm": {
+    "note": "Its position, 0 to 1. Which end is open is untested.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AdjustableGasSystem": {
+  "area": "Guns",
+  "summary": "A gas setting the player can change. It sets the barrel's gasPortFactor.",
+  "sure": "clear",
+  "members": {
+   "SetPosition": {
+    "note": "Moves to a setting by number, with its animation.",
+    "sure": "clear"
+   },
+   "ForceSetPosition": {
+    "note": "Jumps there.",
+    "sure": "clear"
+   },
+   "_settings": {
+    "note": "The settings, each with a name and a gas factor.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AdjustableStock": {
+  "area": "Guns",
+  "summary": "A stock that slides in and out.",
+  "sure": "clear",
+  "members": {
+   "_stockPos": {
+    "note": "How far it is out. Its range is not known.",
+    "sure": "clear"
+   },
+   "_useFixedSteps": {
+    "note": "Whether it stops only at fixed places.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FoldingStock": {
+  "area": "Guns",
+  "summary": "A stock that folds.",
+  "sure": "clear",
+  "members": {
+   "_stockSim": {
+    "note": "The simulated swing of the stock.",
+    "sure": "clear"
+   },
+   "_lockingPositions": {
+    "note": "Where it clicks into place.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmStock": {
+  "area": "Guns",
+  "summary": "Marks where the shoulder meets the stock. FirearmAiming uses it for the virtual stock.",
+  "sure": "clear",
+  "members": {
+   "WorldStockPoint": {
+    "note": "That point in the world.",
+    "sure": "clear"
+   },
+   "DefaultEyePosition": {
+    "note": "Where the eye normally sits behind it.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Grip": {
+  "area": "Guns",
+  "summary": "A place to hold a gun that counts for aiming.",
+  "sure": "clear",
+  "members": {
+   "type": {
+    "note": "The main grip, one that aims (Aimable), or one that only steadies.",
+    "sure": "clear"
+   },
+   "IsMainGrip": {
+    "note": "Whether it is for the firing hand.",
+    "sure": "clear"
+   },
+   "allowTwoHandGrip": {
+    "note": "Whether holding it helps two-handed aiming.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PistolGrip": {
+  "area": "Guns",
+  "summary": "The handle of a gun, with room for a second hand over the first.",
+  "sure": "clear",
+  "members": {
+   "offHandGripEnabled": {
+    "note": "Whether the second hand may hold it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Recoil": {
+  "area": "Guns",
+  "summary": "Kicks the gun in your hands. Each gun has one; attached things with their own Recoil pass it on to the gun. Get it from gun.recoil.",
+  "sure": "clear",
+  "use": "if (gun.recoil is { } recoil) recoil.recoilFactor = 0.5f;   // should be half the kick; not tested",
+  "members": {
+   "recoilFactor": {
+    "note": "A multiplier for this gun's kick. We expect 0 to mean none. Remember the old value: it need not be 1.",
+    "sure": "guess"
+   },
+   "TotalRecoilFactor": {
+    "note": "The same for all guns at once, as it is a static field.",
+    "sure": "guess"
+   },
+   "RecoilRotationScale": {
+    "note": "How much guns turn upwards, for all guns.",
+    "sure": "guess"
+   },
+   "profileOneHanded": {
+    "note": "How the gun springs back when held in one hand. For all guns.",
+    "sure": "clear"
+   },
+   "profileTwoHanded": {
+    "note": "The same with two hands.",
+    "sure": "clear"
+   },
+   "profileStocked": {
+    "note": "The same with the stock at the shoulder.",
+    "sure": "clear"
+   },
+   "AddRecoilImpulseAtPosition": {
+    "note": "Kicks the gun from a point in the world. Use it for your own effects.",
+    "sure": "clear"
+   },
+   "AddRecoilLinearImpulse": {
+    "note": "Pushes the gun without turning it.",
+    "sure": "clear"
+   },
+   "AddRecoilAngularImpulse": {
+    "note": "Turns the gun without pushing it.",
+    "sure": "clear"
+   },
+   "IsStocked": {
+    "note": "Whether the stock is at the shoulder.",
+    "sure": "clear"
+   },
+   "IsHeld": {
+    "note": "Whether it is held.",
+    "sure": "clear"
+   },
+   "GetMuscleMeatStrength": {
+    "note": "The effect of the \"muscle meat\" powerup on recoil.",
+    "sure": "guess"
+   },
+   "GetPostureStrength": {
+    "note": "Probably how your stance changes recoil.",
+    "sure": "guess"
+   },
+   "GetCarryWeightStrength": {
+    "note": "How the weight you carry changes recoil.",
+    "sure": "guess"
+   },
+   "GoToSleep": {
+    "note": "Stops working out recoil until the next shot.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Recoil/RecoilProfile": {
+  "area": "Guns",
+  "summary": "How strongly and how springily a gun comes back after the kick. A struct: change a copy and assign it back.",
+  "sure": "clear",
+  "members": {
+   "LinearForce": {
+    "note": "How hard it is pulled back into place.",
+    "sure": "guess"
+   },
+   "AngularForce": {
+    "note": "How hard it is turned back into place.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.FirearmAiming": {
+  "area": "Guns",
+  "summary": "Points the gun: smooths two-handed aiming and rests the stock on a virtual shoulder. Get it from gun.aiming.",
+  "sure": "clear",
+  "members": {
+   "VirtualStockActive": {
+    "note": "Whether the gun is at the shoulder.",
+    "sure": "clear"
+   },
+   "StockBlend": {
+    "note": "How strongly the shoulder holds it, 0 to 1.",
+    "sure": "clear"
+   },
+   "ActiveStock": {
+    "note": "The stock in use.",
+    "sure": "clear"
+   },
+   "IsHoldingForeGrip": {
+    "note": "Whether a hand is on the front grip.",
+    "sure": "clear"
+   },
+   "AttachedGrips": {
+    "note": "Grips from attachments.",
+    "sure": "clear"
+   },
+   "AttachedScopes": {
+    "note": "Scopes on the gun.",
+    "sure": "clear"
+   },
+   "ShoulderWidth": {
+    "note": "The assumed width of the shoulders, for everyone.",
+    "sure": "clear"
+   },
+   "ShoulderY": {
+    "note": "How far below the head the shoulder is.",
+    "sure": "guess"
+   },
+   "ShoulderZ": {
+    "note": "How far in front of or behind the head the shoulder is.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.OneHandedAimingFirearm": {
+  "area": "Guns",
+  "summary": "A simpler version of FirearmAiming that turns the gun a little in the hand. We don't know which guns use it.",
+  "sure": "guess"
+ },
+ "Footlong.SkorpionRateReducer": {
+  "area": "Guns",
+  "summary": "The weight in a Skorpion's grip that slows its rate of fire.",
+  "sure": "clear",
+  "members": {
+   "_rateReducerMass": {
+    "note": "Heavier should mean slower fire.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.SelfLoadingFirearmAnimatedSpring": {
+  "area": "Guns",
+  "summary": "Shows a spring being pressed as the bolt moves. Only for show.",
+  "sure": "clear"
+ },
+ "Footlong.SelfLoadingFirearmChamberIndicator": {
+  "area": "Guns",
+  "summary": "A small pin that shows whether a round is chambered. Only for show.",
+  "sure": "clear"
+ },
+ "Footlong.RetractableLever": {
+  "area": "Guns",
+  "summary": "A handle that folds out of the way. We don't know where the game uses it.",
+  "sure": "guess",
+  "members": {
+   "SetRetracted": {
+    "note": "Folds it in or out with the animation.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleGun": {
+  "area": "Guns",
+  "summary": "A simplified gun with a round counter and no magazine or bolt, for spots such as the hub. It is not a FirearmBase.",
+  "sure": "clear",
+  "members": {
+   "Fire": {
+    "note": "Fires it. The game's own shots are probably direct calls that a hook won't see.",
+    "sure": "guess"
+   },
+   "Reload": {
+    "note": "Fills it up.",
+    "sure": "clear"
+   },
+   "curRounds": {
+    "note": "How many rounds are left.",
+    "sure": "clear"
+   },
+   "rounds": {
+    "note": "How many it holds.",
+    "sure": "clear"
+   },
+   "roundItem": {
+    "note": "The round it fires.",
+    "sure": "clear"
+   },
+   "canReload": {
+    "note": "Whether it can be filled up again.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MenuGun": {
+  "area": "Guns",
+  "summary": "The toy gun with a laser that presses menu buttons.",
+  "sure": "clear",
+  "members": {
+   "OnTriggerClicked": {
+    "note": "Called with the ray it points along when the trigger is pulled.",
+    "sure": "clear"
+   },
+   "OnTriggerHeld": {
+    "note": "The same while the trigger is held.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.NoclipGun": {
+  "area": "Guns",
+  "summary": "A developer tool that flies you through walls while you hold it.",
+  "sure": "clear",
+  "members": {
+   "ToggleNoclip": {
+    "note": "Turns flying on or off.",
+    "sure": "clear"
+   },
+   "speeds": {
+    "note": "The speeds you can pick from.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProjectileTestingToolgun": {
+  "area": "Guns",
+  "summary": "A developer tool that fires any kind of round from a list. Most FirearmBase questions mean little for it.",
+  "sure": "clear",
+  "members": {
+   "ItemDefinitions": {
+    "note": "The rounds it can fire.",
+    "sure": "clear"
+   },
+   "FireTestProjectile": {
+    "note": "Fires the current one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ResetGunWhenNotHeld": {
+  "area": "Guns",
+  "summary": "Puts a gun back in its place when you let go of it.",
+  "sure": "clear"
+ },
+ "Footlong.RandomGunSpawner": {
+  "area": "Guns",
+  "summary": "Puts random guns with ammunition somewhere in a level.",
+  "sure": "clear",
+  "members": {
+   "guns": {
+    "note": "What it can pick, each with its ammunition and chance.",
+    "sure": "clear"
+   },
+   "Spawn": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "SetSeed": {
+    "note": "The same seed should give the same guns.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.SimpleGunSpawner_Hub": {
+  "area": "Guns",
+  "summary": "Hands out SimpleGuns in the hub, up to a limit.",
+  "sure": "clear"
+ },
+ "Footlong.AutoFire": {
+  "area": "Guns",
+  "summary": "Fires a SimpleGun or sets off a TechGrenade by itself after a delay. It looks like a test tool.",
+  "sure": "guess"
+ },
+ "Footlong.Magazine": {
+  "area": "Ammo",
+  "summary": "A magazine: detachable or fixed in the gun (isInternal). Get one from a spawned item, or from the gun's magazine well.",
+  "sure": "clear",
+  "use": "Magazine? magazine = gun.GetMagazineWell(0)?.CurrentMagazine;\nItemDef? kind = magazine?.RoundHolder?.GetRound(0)?.def;\nif (magazine != null && kind != null)\n{\n    Log.Info($\"{magazine.RoundCount()} rounds of {kind.name}\");\n    magazine.LoadWithRound(kind, 30);   // not tested: may add or replace\n}",
+  "members": {
+   "RoundCount": {
+    "note": "How many rounds are in it.",
+    "sure": "clear"
+   },
+   "LoadWithRound": {
+    "note": "Loads this many of a kind of round. Whether it adds to or replaces what is there is untested. False if it didn't work.",
+    "sure": "guess"
+   },
+   "LoadWithDefaultRound": {
+    "note": "Fills it with the usual round for this magazine or gun item.",
+    "sure": "guess"
+   },
+   "CanLoadRound": {
+    "note": "Whether one more round of this kind fits.",
+    "sure": "clear"
+   },
+   "TryLoad": {
+    "note": "Loads one round, as when the player pushes one in. The transform is where the round comes from.",
+    "sure": "clear"
+   },
+   "RemoveRound": {
+    "note": "Takes a round out of the magazine and returns its data. No object appears.",
+    "sure": "clear"
+   },
+   "GetRound": {
+    "note": "The round at a place, and where it sits. Place 0 is probably the next one to be fed.",
+    "sure": "guess"
+   },
+   "GetLoadedRounds": {
+    "note": "All rounds in it.",
+    "sure": "clear"
+   },
+   "ExtractRoundPhysically": {
+    "note": "Takes the top round out and drops it as an object.",
+    "sure": "clear"
+   },
+   "RoundHolder": {
+    "note": "The list of rounds. It has events for changes.",
+    "sure": "clear"
+   },
+   "RoundContainers": {
+    "note": "How rounds fit in it: calibres, capacity, layout. Some magazines take more than one calibre, one at a time.",
+    "sure": "clear"
+   },
+   "CurrentRoundContainerIndex": {
+    "note": "Which of those is in use.",
+    "sure": "clear"
+   },
+   "LastLoadedRoundType": {
+    "note": "The calibre that went in last.",
+    "sure": "clear"
+   },
+   "IsInserted": {
+    "note": "Whether it is in a gun.",
+    "sure": "clear"
+   },
+   "IsInsertedAndLocked": {
+    "note": "Whether it is in a gun and held by the catch.",
+    "sure": "clear"
+   },
+   "IsHeld": {
+    "note": "Whether a hand holds it.",
+    "sure": "clear"
+   },
+   "HoldingHand": {
+    "note": "The hand that holds it.",
+    "sure": "clear"
+   },
+   "ContainerType": {
+    "note": "Which kind of magazine it is. A magazine well takes certain kinds.",
+    "sure": "clear"
+   },
+   "isInternal": {
+    "note": "Whether it is fixed in the gun.",
+    "sure": "clear"
+   },
+   "CanDropFree": {
+    "note": "Whether it falls out by its own weight when released.",
+    "sure": "clear"
+   },
+   "ActivatesBoltHoldOpen": {
+    "note": "Whether it locks the bolt back when empty.",
+    "sure": "clear"
+   },
+   "BlocksBoltWhenEmpty": {
+    "note": "Whether the bolt can't close on it when empty.",
+    "sure": "clear"
+   },
+   "RecentlyRemoved": {
+    "note": "Whether it left a gun a moment ago.",
+    "sure": "clear"
+   },
+   "TotalMassGrams": {
+    "note": "Its weight with rounds.",
+    "sure": "clear"
+   },
+   "IsCompound": {
+    "note": "Whether it is clamped to another magazine.",
+    "sure": "clear"
+   },
+   "CompoundAffix": {
+    "note": "Clamps another magazine to it.",
+    "sure": "clear"
+   },
+   "BlockedFromLoading": {
+    "note": "Whether something stops you from loading it now.",
+    "sure": "clear"
+   },
+   "OnStored": {
+    "note": "Runs when it goes into a pocket or bag.",
+    "sure": "clear"
+   },
+   "grabAudioLoaded": {
+    "note": "The sound when you grab it with rounds in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Magazine/MagazineRoundContainer": {
+  "area": "Ammo",
+  "summary": "How a magazine holds rounds: which calibres, how many, and in what shape.",
+  "sure": "clear",
+  "members": {
+   "Capacity": {
+    "note": "How many rounds fit, unless it goes by length.",
+    "sure": "clear"
+   },
+   "UseLengthBasedCapacity": {
+    "note": "True for tubes, where short rounds fit in greater number.",
+    "sure": "clear"
+   },
+   "CapacityLength": {
+    "note": "The room there is, when it goes by length. Its unit is not known.",
+    "sure": "clear"
+   },
+   "CompatibleRoundTypes": {
+    "note": "The calibres that fit.",
+    "sure": "clear"
+   },
+   "MaxVisibleRounds": {
+    "note": "How many rounds are drawn. A bigger capacity doesn't need more.",
+    "sure": "clear"
+   },
+   "Arrangement": {
+    "note": "One column, two columns, or custom.",
+    "sure": "clear"
+   },
+   "IsRoundTypeCompatible": {
+    "note": "Whether a calibre fits.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Magazine/CartridgeArrangement": {
+  "area": "Ammo",
+  "summary": "How rounds are stacked: one column, two columns that feed one or two rounds wide, or a custom shape such as a drum.",
+  "sure": "clear"
+ },
+ "Footlong.Magazine/MagazineGrabPoint": {
+  "area": "Ammo",
+  "summary": "A place to hold a magazine.",
+  "sure": "clear",
+  "members": {
+   "canHoldGunOnItsOwn": {
+    "note": "Whether holding the magazine alone can hold up the gun.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Magazine/CompoundMagazineGroup": {
+  "area": "Ammo",
+  "summary": "Several magazines clamped together that move as one.",
+  "sure": "clear"
+ },
+ "Footlong.CompoundMagazine": {
+  "area": "Ammo",
+  "summary": "A component for magazines that are clamped together, \"jungle style\".",
+  "sure": "clear",
+  "members": {
+   "MagazineGroups": {
+    "note": "The groups on it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MagazineWell": {
+  "area": "Ammo",
+  "summary": "Where a detachable magazine goes into a gun. It has events for every step. Get it with gun.GetMagazineWell(0).",
+  "sure": "clear",
+  "use": "MagazineWell? well = gun.GetMagazineWell(0);\nwell?.ListenOnMagazineLock(m => Log.Info($\"magazine in, {m?.RoundCount()} rounds\"));\nwell?.ListenOnMagazineRemove(m => Log.Info(\"magazine out\"));",
+  "members": {
+   "OnMagazineInsert": {
+    "note": "A magazine started to go in.",
+    "sure": "clear"
+   },
+   "OnMagazineLock": {
+    "note": "The magazine clicked into place. This is the one for \"reloaded\".",
+    "sure": "clear"
+   },
+   "OnMagazineUnlock": {
+    "note": "The catch let go of it.",
+    "sure": "clear"
+   },
+   "OnMagazineRemove": {
+    "note": "The magazine is out.",
+    "sure": "clear"
+   },
+   "OnMagazinePulledPastLock": {
+    "note": "The magazine was pulled out past the catch by force.",
+    "sure": "clear"
+   },
+   "OnMagazineRoundContentChanged": {
+    "note": "A round went into or out of the magazine while in the gun, so probably also when the bolt takes one.",
+    "sure": "guess"
+   },
+   "CurrentMagazine": {
+    "note": "The magazine in it, or null.",
+    "sure": "clear"
+   },
+   "HasMagazine": {
+    "note": "Whether a magazine is in, locked or not.",
+    "sure": "clear"
+   },
+   "HasLockedMagazine": {
+    "note": "Whether it is locked in.",
+    "sure": "clear"
+   },
+   "TryInsertMagazine": {
+    "note": "Puts a magazine in. forceInsertPos is how far: 1 should be all the way. You may still need LockMagazine.",
+    "sure": "guess"
+   },
+   "LockMagazine": {
+    "note": "Locks the magazine that is in.",
+    "sure": "clear"
+   },
+   "UnlockMagazine": {
+    "note": "Lets it go, as the release button does. It then falls if it drops free.",
+    "sure": "clear"
+   },
+   "RemoveMagazine": {
+    "note": "Takes it out. The bools say whether it gets the gun's speed and whether it makes a sound.",
+    "sure": "clear"
+   },
+   "_compatibleContainerTypes": {
+    "note": "Which kinds of magazine fit. Adding one should let others in; the model may not line up.",
+    "sure": "guess"
+   },
+   "CompatibleType": {
+    "note": "Whether a kind of magazine fits.",
+    "sure": "clear"
+   },
+   "MagazineInsertionType": {
+    "note": "Snap: jumps in. Linear: slides in. Hinge: rocks in, as on an AK.",
+    "sure": "clear"
+   },
+   "MagazineInsertPosNrm": {
+    "note": "How far in it is, 0 to 1.",
+    "sure": "clear"
+   },
+   "_dropFree": {
+    "note": "Whether an unlocked magazine falls out by its own weight.",
+    "sure": "clear"
+   },
+   "IsMagazineReleasePressed": {
+    "note": "Whether the player is pressing the release.",
+    "sure": "clear"
+   },
+   "Firearm": {
+    "note": "The gun it belongs to.",
+    "sure": "clear"
+   },
+   "_magCatchForce": {
+    "note": "How firmly the catch holds.",
+    "sure": "guess"
+   },
+   "_failureSimulation": {
+    "note": "Looks like a switch for simulated malfunctions. Nothing else in the names says what it does.",
+    "sure": "guess"
+   },
+   "Update": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MagazineWell/InsertionType": {
+  "area": "Ammo",
+  "summary": "How a magazine goes in: it snaps, slides straight, or rocks in on a hinge.",
+  "sure": "clear"
+ },
+ "Footlong.MagazineWell/MagazineReleaseInteraction": {
+  "area": "Ammo",
+  "summary": "One way to release the magazine, linked by its id to a button or to the magazine itself.",
+  "sure": "clear"
+ },
+ "Footlong.MagazineWell/RotationCheck": {
+  "area": "Ammo",
+  "summary": "A limit on how far a magazine may be tilted when you put it in.",
+  "sure": "clear"
+ },
+ "Footlong.MagazineWellTrigger": {
+  "area": "Ammo",
+  "summary": "The area that notices a magazine near the well.",
+  "sure": "clear"
+ },
+ "Footlong.MagazineWellCollisionSensor": {
+  "area": "Ammo",
+  "summary": "Notices when something bumps the magazine or clip in a gun, so it can be knocked in.",
+  "sure": "clear"
+ },
+ "Footlong.FirearmModules.InternalMagazine": {
+  "area": "Ammo",
+  "summary": "A fixed magazine in a gun, such as a shotgun's tube. The rounds are in its Magazine.",
+  "sure": "clear",
+  "members": {
+   "magazine": {
+    "note": "The Magazine itself: count, load, remove.",
+    "sure": "clear"
+   },
+   "ChamberIndex": {
+    "note": "Which chamber it feeds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FirearmModules.MagazineCatch": {
+  "area": "Ammo",
+  "summary": "The moving part that holds the magazine.",
+  "sure": "clear"
+ },
+ "Footlong.MagazineRelease": {
+  "area": "Ammo",
+  "summary": "The button or lever that lets the magazine go, and how fingers reach it.",
+  "sure": "clear",
+  "members": {
+   "ReleasePressed": {
+    "note": "Whether it is pressed now.",
+    "sure": "clear"
+   },
+   "magazineWell": {
+    "note": "The well it belongs to.",
+    "sure": "clear"
+   },
+   "grabMagazineWhenRemoved": {
+    "note": "Whether the hand on the lever takes the magazine along.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MagazineReleaseTrigger": {
+  "area": "Ammo",
+  "summary": "A release that works when something touches it, probably so you can hit it with a fresh magazine.",
+  "sure": "guess"
+ },
+ "Footlong.MagazineGrabTransition": {
+  "area": "Ammo",
+  "summary": "Moves the hand from the gun to its magazine.",
+  "sure": "guess"
+ },
+ "Footlong.MagazineInteractionTransition": {
+  "area": "Ammo",
+  "summary": "Moves the hand between the magazine, the bolt catch and the release without letting go of the gun.",
+  "sure": "guess"
+ },
+ "Footlong.MagazinePalming": {
+  "area": "Ammo",
+  "summary": "Lets one hand hold two magazines: take the fresh one while you pull the empty one.",
+  "sure": "clear",
+  "members": {
+   "IsMagPalmed": {
+    "note": "Whether it is being held that way.",
+    "sure": "clear"
+   },
+   "StopMagPalming": {
+    "note": "Lets go of one of them.",
+    "sure": "clear"
+   },
+   "InitiateMagPalm": {
+    "note": "Starts holding two. It needs the numbers of the grab points, so it is hard to use from code.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.MagazinePalming/MagPalmInteraction": {
+  "area": "Ammo",
+  "summary": "One way to hold two magazines, with the positions for it.",
+  "sure": "clear"
+ },
+ "Footlong.MagazinePalmingRoot": {
+  "area": "Ammo",
+  "summary": "Keeps track of the magazines that are palmed together.",
+  "sure": "guess"
+ },
+ "Footlong.MagazineCarrierLifter": {
+  "area": "Ammo",
+  "summary": "The lifter that brings a round from the tube up to the chamber, as in pump-action and lever-action guns.",
+  "sure": "clear",
+  "members": {
+   "roundCarriers": {
+    "note": "The places for a round on it.",
+    "sure": "clear"
+   },
+   "TryLoad": {
+    "note": "Puts a round on it by hand.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MagazineCarrierLifter/RoundCarrier": {
+  "area": "Ammo",
+  "summary": "One place for a round on the lifter.",
+  "sure": "clear",
+  "members": {
+   "HasRound": {
+    "note": "Whether a round is on it.",
+    "sure": "clear"
+   },
+   "GetRound": {
+    "note": "That round.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Round": {
+  "area": "Ammo",
+  "summary": "A loose round in the world: live, or an empty case. Its data is in roundData.",
+  "sure": "clear",
+  "members": {
+   "roundData": {
+    "note": "What kind it is and whether it was fired.",
+    "sure": "clear"
+   },
+   "itemDef": {
+    "note": "The item it is.",
+    "sure": "clear"
+   },
+   "despawnTime": {
+    "note": "How long empty cases stay before they vanish. One value for all rounds, probably in seconds.",
+    "sure": "guess"
+   },
+   "despawnTimer": {
+    "note": "The time counted for this one.",
+    "sure": "guess"
+   },
+   "hasBeenLoaded": {
+    "note": "Whether it has been in a gun or magazine.",
+    "sure": "clear"
+   },
+   "interactable": {
+    "note": "What a hand holds.",
+    "sure": "clear"
+   },
+   "UpdateDisplay": {
+    "note": "Shows the live round or the empty case. Call it after you change roundData.fired.",
+    "sure": "clear"
+   },
+   "DisableCollision": {
+    "note": "Lets it pass through things for a moment.",
+    "sure": "clear"
+   },
+   "Update": {
+    "note": "A Unity message, so a hook on it works. There can be very many rounds, so keep the hook short.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RoundData": {
+  "area": "Ammo",
+  "summary": "What a round is, without an object: in chambers and magazines rounds only exist as this. One RoundData is one round, so don't put the same one in two places.",
+  "sure": "tested",
+  "use": "// A new round, made as the game does it\nstatic RoundData NewRound(ItemDef item)\n{\n    var round = new RoundData(RoundData.GameClass.New());\n    RoundData.GameClass.Method(\".ctor\", \"Footlong.Content.ItemDef\").Invoke(round, item);\n    return round;\n}",
+  "members": {
+   "def": {
+    "note": "The item of this round. GameItems.NameOf gives its name.",
+    "sure": "tested"
+   },
+   "fired": {
+    "note": "True for an empty case. Setting it to false should make it live again; call Chamber.OnContentsChanged after.",
+    "sure": "guess"
+   },
+   "roundDef": {
+    "note": "The round's own data: bullet, speed, pressure.",
+    "sure": "clear"
+   },
+   "GetMassGrams": {
+    "note": "Its weight. An empty case weighs less.",
+    "sure": "clear"
+   },
+   "GetLength": {
+    "note": "Its length. An empty case may be shorter.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.RoundHolder": {
+  "area": "Ammo",
+  "summary": "A list of rounds with events. Chambers, magazines, clips and speedloaders all have one.",
+  "sure": "clear",
+  "members": {
+   "RoundCount": {
+    "note": "How many rounds.",
+    "sure": "clear"
+   },
+   "GetRound": {
+    "note": "The round at a place. Place 0 is probably the next to be fed.",
+    "sure": "guess"
+   },
+   "LoadRound": {
+    "note": "Adds a round, at a place if you give one. Unlike TryLoadRound it doesn't seem to check anything.",
+    "sure": "guess"
+   },
+   "TryLoadRound": {
+    "note": "Adds a round if it is allowed. False if not.",
+    "sure": "clear"
+   },
+   "RemoveRound": {
+    "note": "Takes a round out and returns it.",
+    "sure": "clear"
+   },
+   "SetRounds": {
+    "note": "Replaces everything.",
+    "sure": "clear"
+   },
+   "IsRoundCompatible": {
+    "note": "Whether a round is of one of these calibres.",
+    "sure": "clear"
+   },
+   "InstantiateRound": {
+    "note": "Makes a loose round in the world from this data.",
+    "sure": "clear"
+   },
+   "OnContentsChanged": {
+    "note": "Called when rounds were added or removed.",
+    "sure": "clear"
+   },
+   "OnLoadedRound": {
+    "note": "Called with the round and its place when one was added.",
+    "sure": "clear"
+   },
+   "canHoldRound": {
+    "note": "The test that TryLoadRound asks.",
+    "sure": "clear"
+   },
+   "LoadedLength": {
+    "note": "The length of all rounds together, for tubes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RoundContainerUtil": {
+  "area": "Ammo",
+  "summary": "Fills any kind of ammunition holder: a magazine, a clip or a speedloader. The easiest way to fill one you just spawned.",
+  "sure": "clear",
+  "use": "GameObject made = GameItems.SpawnInFront(magazineItem)!;\nRoundContainerUtil.TryLoadRoundContainerWithDefaultRound(made, magazineItem);",
+  "members": {
+   "TryLoadRoundContainerWithDefaultRound": {
+    "note": "Fills it with the usual round. Give it the item of the magazine itself, or of the gun it is for.",
+    "sure": "guess"
+   },
+   "TryLoadRoundContainer": {
+    "note": "Loads this many of a round you choose.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.ILoadable": {
+  "area": "Ammo",
+  "summary": "Everything you can push a loose round into: guns, magazines, lifters, speedloaders.",
+  "sure": "clear",
+  "members": {
+   "TryLoad": {
+    "note": "Loads one round. The transform is where it comes from, the hand is who does it.",
+    "sure": "clear"
+   },
+   "GetLoadedRounds": {
+    "note": "What is in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ILoadable/LoadableRoundHolder": {
+  "area": "Ammo",
+  "summary": "A list of rounds with its size and the calibres that fit.",
+  "sure": "clear"
+ },
+ "Footlong.IFirearmBoltBreech": {
+  "area": "Ammo",
+  "summary": "What a magazine needs to know about the bolt above it.",
+  "sure": "clear",
+  "members": {
+   "MagazineBlockedFromLoading": {
+    "note": "Whether the bolt is in the way of loading.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RoundLoadTrigger": {
+  "area": "Ammo",
+  "summary": "The area where you push loose rounds into something.",
+  "sure": "clear",
+  "members": {
+   "OnTriggerEnter": {
+    "note": "A Unity message, so a hook on it works.",
+    "sure": "clear"
+   },
+   "canMultiLoad": {
+    "note": "Whether a handful goes in at once.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RoundInsertAnimator": {
+  "area": "Ammo",
+  "summary": "Moves a round from the hand into its place.",
+  "sure": "clear",
+  "members": {
+   "StartAnimation": {
+    "note": "Starts it.",
+    "sure": "clear"
+   },
+   "playing": {
+    "note": "Whether it is running.",
+    "sure": "clear"
+   },
+   "insertDuration": {
+    "note": "How long the push takes. Shorter means faster loading.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RoundDisplay": {
+  "area": "Ammo",
+  "summary": "Draws a round in a magazine or chamber. Only for show.",
+  "sure": "clear"
+ },
+ "Footlong.RoundModelCache": {
+  "area": "Ammo",
+  "summary": "Keeps the models of rounds in memory, so that magazines can draw them quickly.",
+  "sure": "clear"
+ },
+ "Footlong.RoundChamberingAnimation": {
+  "area": "Ammo",
+  "summary": "The path a round takes from the magazine into the chamber.",
+  "sure": "clear"
+ },
+ "Footlong.StripperClip": {
+  "area": "Ammo",
+  "summary": "A metal strip with rounds that you push into a fixed magazine.",
+  "sure": "clear",
+  "members": {
+   "LoadWithRound": {
+    "note": "Puts this many of a round on it.",
+    "sure": "guess"
+   },
+   "LoadWithDefaultRound": {
+    "note": "Fills it with the usual round.",
+    "sure": "guess"
+   },
+   "RoundCount": {
+    "note": "How many rounds are on it.",
+    "sure": "clear"
+   },
+   "CanLoadRound": {
+    "note": "Whether one more fits.",
+    "sure": "clear"
+   },
+   "RemoveRound": {
+    "note": "Takes a round off and returns its data.",
+    "sure": "clear"
+   },
+   "DropRound": {
+    "note": "Drops a round as an object.",
+    "sure": "clear"
+   },
+   "_capacity": {
+    "note": "How many rounds it holds.",
+    "sure": "clear"
+   },
+   "IsInserted": {
+    "note": "Whether it is on a gun.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StripperClipSocket": {
+  "area": "Ammo",
+  "summary": "Where a stripper clip goes on a gun.",
+  "sure": "clear",
+  "members": {
+   "TryInsertClip": {
+    "note": "Puts a clip in. The number is how far; 1 should be all the way.",
+    "sure": "guess"
+   },
+   "RemoveClip": {
+    "note": "Takes it out.",
+    "sure": "clear"
+   },
+   "InsertedClip": {
+    "note": "The clip in it, or null.",
+    "sure": "clear"
+   },
+   "IsLoading": {
+    "note": "Whether the player is pushing rounds down now.",
+    "sure": "clear"
+   },
+   "CurrentMagazine": {
+    "note": "The magazine it fills.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StripperClipSocketTrigger": {
+  "area": "Ammo",
+  "summary": "The area that notices a clip near its socket.",
+  "sure": "clear"
+ },
+ "Footlong.RevolverSpeedloader": {
+  "area": "Ammo",
+  "summary": "Holds rounds in a ring to fill a revolver in one go.",
+  "sure": "clear",
+  "members": {
+   "LoadWithRound": {
+    "note": "Puts this many of a round in it.",
+    "sure": "guess"
+   },
+   "LoadWithDefaultRound": {
+    "note": "Fills it with the usual round.",
+    "sure": "guess"
+   },
+   "RoundSlots": {
+    "note": "Its places for rounds.",
+    "sure": "clear"
+   },
+   "IsLocked": {
+    "note": "Whether its knob holds the rounds.",
+    "sure": "clear"
+   },
+   "IsInserted": {
+    "note": "Whether it is in a cylinder.",
+    "sure": "clear"
+   },
+   "_releaseType": {
+    "note": "Whether you push it or turn a knob to let the rounds go.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RevolverSpeedloader/RoundSlot": {
+  "area": "Ammo",
+  "summary": "One place for a round in a speedloader.",
+  "sure": "clear",
+  "members": {
+   "GetLoadedRound": {
+    "note": "The round in it, or null.",
+    "sure": "clear"
+   },
+   "LoadRound": {
+    "note": "Puts a round in.",
+    "sure": "clear"
+   },
+   "DropRound": {
+    "note": "Drops it as an object.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RevolverSpeedloaderSocket": {
+  "area": "Ammo",
+  "summary": "Where a speedloader goes on a revolver.",
+  "sure": "clear",
+  "members": {
+   "InsertedSpeedloader": {
+    "note": "The one in it, or null.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SmartAmmoSpawner": {
+  "area": "Ammo",
+  "summary": "Gives ammunition that fits the gun you have. Useful to copy for your own ammunition button.",
+  "sure": "clear",
+  "members": {
+   "GetAmmoDefForPlayer": {
+    "note": "The round for a gun the player has. It isn't known whether that means held or worn too.",
+    "sure": "guess"
+   },
+   "GetAmmoForGunGameObject": {
+    "note": "The round for this gun.",
+    "sure": "clear"
+   },
+   "GetAmmoForGunItemDef": {
+    "note": "The round for this kind of gun.",
+    "sure": "clear"
+   },
+   "Spawn": {
+    "note": "Drops one at its place, with a sound.",
+    "sure": "clear"
+   },
+   "fallbackAmmo": {
+    "note": "What it gives when it finds no gun.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RoundSpawnerMPOC": {
+  "area": "Ammo",
+  "summary": "Spawns rounds somewhere. \"MPOC\" looks like a multiplayer test, so it is probably not used.",
+  "sure": "guess"
+ }
+}

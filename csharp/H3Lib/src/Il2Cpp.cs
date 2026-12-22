@@ -69,6 +69,7 @@ public static unsafe class Il2Cpp
         public static delegate* unmanaged<nint, nint*, nint> class_get_nested_types;
         public static delegate* unmanaged<nint, nint> class_enum_basetype;
         public static delegate* unmanaged<nint, nint> class_from_type;
+        public static delegate* unmanaged<delegate* unmanaged<nint, nint, void>, nint, void> class_for_each;
         public static delegate* unmanaged<nint, byte*> field_get_name;
         public static delegate* unmanaged<nint, nint> field_get_type;
         public static delegate* unmanaged<nint, int> field_get_flags;
@@ -158,6 +159,7 @@ public static unsafe class Il2Cpp
         Api.class_get_nested_types = (delegate* unmanaged<nint, nint*, nint>)R("class_get_nested_types");
         Api.class_enum_basetype = (delegate* unmanaged<nint, nint>)R("class_enum_basetype");
         Api.class_from_type = (delegate* unmanaged<nint, nint>)R("class_from_type");
+        Api.class_for_each = (delegate* unmanaged<delegate* unmanaged<nint, nint, void>, nint, void>)R("class_for_each");
         Api.field_get_name = (delegate* unmanaged<nint, byte*>)R("field_get_name");
         Api.field_get_type = (delegate* unmanaged<nint, nint>)R("field_get_type");
         Api.field_get_flags = (delegate* unmanaged<nint, int>)R("field_get_flags");

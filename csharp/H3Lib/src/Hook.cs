@@ -1,10 +1,15 @@
 using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace H3Lib;
 
 // Hooks a game method by swapping its code pointer in the MethodInfo (methodPointer, and
 // virtualMethodPointer when it was the same). Calls the game makes through il2cpp (Unity messages
 // like Start and Update, runtime_invoke, virtual calls) then go to your function.
+//
+// Virtual calls are caught whenever you install the hook, for the class itself and for subclasses that
+// don't override the method; hook an override separately.
 //
 // It does NOT catch calls compiled code makes directly to the method (a non-virtual C# call inside
 // the game, e.g. MainMenu code calling SaveSlotButtonNew.Redraw): those jump straight to the
@@ -37,8 +42,69 @@ public static unsafe class Hook
         if (replacement == null) throw new ArgumentException("Hook.Install: null replacement");
         nint* mi = (nint*)method.Ptr;
         nint orig = mi[0];
-        if (mi[1] == orig) mi[1] = (nint)replacement;
+        bool same = mi[1] == orig;   // else it is a value type's method, which virtual calls reach through a stub
+        if (same) mi[1] = (nint)replacement;
         mi[0] = (nint)replacement;
+        if (same) PatchVirtual(method, (nint)replacement);
         return orig;
+    }
+
+    // --- virtual calls ---------------------------------------------------------------------------
+    //
+    // A virtual call doesn't look at the MethodInfo but at the object's class, which has a table of (code
+    // pointer, MethodInfo) filled in when the class is first used. Classes in use already have the old
+    // pointer; the others will copy ours.
+
+    const int FlagsOffset = 76, SlotOffset = 80;   // in il2cpp's MethodInfo in Unity 6
+    const uint Virtual = 0x40;
+
+    static readonly List<nint> loaded = [];
+    static int tableOffset;   // of the table in Il2CppClass
+
+    static void PatchVirtual(Il2CppMethod method, nint replacement)
+    {
+        uint implementation;
+        uint flags = Il2Cpp.Api.method_get_flags(method.Ptr, &implementation);
+        if ((flags & Virtual) == 0) return;
+        if (tableOffset == 0) tableOffset = FindTable();
+        if (tableOffset < 0 || *(ushort*)(method.Ptr + FlagsOffset) != (ushort)flags)
+        {
+            Log.Warn($"{method}: classes that are in use already won't see this hook");
+            return;
+        }
+
+        nint owner = Il2Cpp.Api.method_get_class(method.Ptr);
+        int slot = *(ushort*)(method.Ptr + SlotOffset), patched = 0;
+        lock (loaded)
+        {
+            loaded.Clear();
+            Il2Cpp.Api.class_for_each(&Collect, 0);
+            foreach (nint k in loaded)
+            {
+                nint up = k;
+                while (up != 0 && up != owner) up = Il2Cpp.Api.class_get_parent(up);
+                if (up == 0) continue;
+                // A subclass has all of its parent's slots. If it overrides this one, the method differs.
+                nint* entry = (nint*)(k + tableOffset) + slot * 2;
+                if (entry[1] != method.Ptr) continue;
+                entry[0] = replacement;
+                patched++;
+            }
+        }
+        Log.Info($"virtual hook: {patched} of {loaded.Count} loaded classes updated");
+    }
+
+    [UnmanagedCallersOnly]
+    static void Collect(nint k, nint context) => loaded.Add(k);
+
+    // System.Object's table holds its own virtual methods; look for them in the class. -1 if they aren't there.
+    static int FindTable()
+    {
+        Il2CppClass o = Il2CppClass.Find("System", "Object");
+        Il2CppMethod equals = o.Method("Equals", "System.Object"), hash = o.Method("GetHashCode");
+        int At(Il2CppMethod m) => *(ushort*)(m.Ptr + SlotOffset) * 16 + 8;
+        for (int offset = 0xC0; offset <= 0x180; offset += 8)
+            if (*(nint*)(o.Ptr + offset + At(equals)) == equals.Ptr && *(nint*)(o.Ptr + offset + At(hash)) == hash.Ptr) return offset;
+        return -1;
     }
 }

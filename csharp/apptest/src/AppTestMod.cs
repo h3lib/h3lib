@@ -82,6 +82,7 @@ public sealed unsafe class AppTestMod : Mod
     {
         // As if the player had changed one setting before.
         File.WriteAllText(ModData.Combine("testr.cfg"), "# keep me\ngravity = 0.5\nmotto = hello there\n");
+        VirtualHooks.InstallEarly();
         VendoApp.Register<DemoApp>();
         FillerApp.Count = Config.Load(ModData.Combine("apptest.cfg")).GetInt("apps", 0);
         for (int i = 0; i < FillerApp.Count; i++) VendoApp.Register<FillerApp>();
@@ -220,6 +221,8 @@ public sealed unsafe class AppTestMod : Mod
             case 2:
                 StartCamera(os);
                 StructHooks.Run(Check);
+                VirtualHooks.Run(os, d.App, Check);
+                d.MainShown = 0;
                 break;
             case 3:
                 Shot("home");

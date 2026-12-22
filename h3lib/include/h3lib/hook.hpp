@@ -1,7 +1,9 @@
 // Method hooks by swapping MethodInfo->methodPointer.
 //
 // Works for anything the game calls through the MethodInfo: Unity messages (Start, Update, ...),
-// virtual calls, runtime_invoke. It does NOT catch compiled C++ code calling the method directly.
+// runtime_invoke, and virtual calls if you hook before the class is first used (in load()): each class
+// copies the pointers of its virtual methods then. H3Lib's C# Hook.Install updates those copies.
+// It does NOT catch compiled C++ code calling the method directly.
 //
 // Chaining: each mod saves the pointer it found as its orig and calls it, so several mods can hook
 // the same method in any load order (Sandbox Vendo and MODR both hook VendOS.Start). Never unhook:

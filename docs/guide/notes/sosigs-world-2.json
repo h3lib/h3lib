@@ -2753,12 +2753,12 @@
     "sure": "tested"
    },
    "ToggleOpen": {
-    "note": "Opens or closes it. A locked one most likely stays shut.",
-    "sure": "guess"
+    "note": "Opens it if closed and closes it if open.",
+    "sure": "tested"
    },
    "SetOpen": {
-    "note": "Opens or closes it. A locked one most likely stays shut.",
-    "sure": "guess"
+    "note": "Opens or closes it, also when it is locked.",
+    "sure": "tested"
    },
    "SetOpenInstantly": {
     "note": "The same without the movement.",
@@ -2773,8 +2773,8 @@
     "sure": "tested"
    },
    "SetLocked": {
-    "note": "Its own lock. Card and coin locks are apart: secLocks and coinLock.",
-    "sure": "clear"
+    "note": "Locks or unlocks it. SetOpen still opens a locked one.",
+    "sure": "tested"
    },
    "IsLocked": {
     "note": "Whether any lock keeps it shut.",
@@ -3113,11 +3113,11 @@
   "area": "Machines",
   "summary": "A gun turret: sees, aims and shoots at the other side.",
   "sure": "clear",
-  "use": "foreach (TurretBase turret in GameObjects.All<TurretBase>()) turret.team = AIManager_Team.Friendly;   // not tested: AI may keep the old team",
+  "use": "// Brings out the turrets that wait for an alert. Their side can't be changed\nforeach (TurretFloorCeiling turret in GameObjects.All<TurretFloorCeiling>()) turret.onlyActiveDuringSecurityAlert = false;",
   "members": {
    "team": {
-    "note": "Whose side it is on.",
-    "sure": "clear"
+    "note": "Whose side it is on. Changing it later does nothing: it goes on shooting at the enemies of its first side, also after Write. No way to switch it is known.",
+    "sure": "tested"
    },
    "fireRate": {
     "note": "How fast it shoots, and how long it waits first.",
@@ -3183,8 +3183,8 @@
   "sure": "clear",
   "members": {
    "onlyActiveDuringSecurityAlert": {
-    "note": "Only comes out when the alarm is on.",
-    "sure": "clear"
+    "note": "True for the turrets of the Facility levels we looked at. Set it to false and the turret comes out at once.",
+    "sure": "tested"
    },
    "raised": {
     "note": "Whether it is out, and how long that takes.",

@@ -38,8 +38,8 @@
     "sure": "guess"
    },
    "stats": {
-    "note": "Its seven skills and its toughness. The object belongs to the profile, so changing its numbers probably changes every Sosig with the same profile. Use ListenModifyStats for just one.",
-    "sure": "guess"
+    "note": "Its seven skills and its toughness. All Sosigs with the same stats profile share the object, so changing a number changes them all. For one only, use ListenModifyStats.",
+    "sure": "tested"
    },
    "linkStats": {
     "note": "How much damage each of the four links takes. Shared in the same way as stats.",
@@ -86,8 +86,8 @@
     "sure": "tested"
    },
    "ModifyStats": {
-    "note": "Asked for each skill: you get which one (SosigStats) and its value, and may change the value. Made for buffs; the buff drone (WeenieModuleBuffing) has functions of exactly this shape.",
-    "sure": "guess"
+    "note": "Asked when a skill is needed: you get which one and may change the value, for this Sosig only.",
+    "sure": "tested"
    },
    "ModifyDamageResist": {
     "note": "Asked for each damage on this Sosig, before it counts. Set the numbers in the SosigDamage to 0 to make it invulnerable, or multiply them.",
@@ -110,8 +110,8 @@
     "sure": "clear"
    },
    "GetStat": {
-    "note": "One of its skills, most likely after ModifyStats has had its say.",
-    "sure": "guess"
+    "note": "One of its skills, after ModifyStats has had its say.",
+    "sure": "tested"
    },
    "GetNPCChatLine": {
     "note": "Its voice line for a chat moment, such as a greeting.",
@@ -188,7 +188,7 @@
   "area": "Sosigs",
   "summary": "The manager of all Sosigs in the scene: spawning, squads, speech and the sounds AI can hear. There is one: AIManager.I. H3Lib's GameSosigs wraps the most useful parts.",
   "sure": "tested",
-  "use": "// Lure every Sosig in earshot to a spot\nAIManager.I?.SoundEvent(position, AIAudio_SoundType.Gunshot, 1f, 50f, AIManager_Team.Friendly);",
+  "use": "// Lure every Sosig in earshot to a spot, with the sound of a shot\nif (AIManager.I is { } ai) ai.SoundEvent(ai.defaultSounds!.gunshotSupersonic.Asset, position, AIManager_Team.Friendly);",
   "members": {
    "sosigs": {
     "note": "The list of Sosigs in the scene, dead ones included. A spawned one joins it a frame later.",
@@ -227,8 +227,8 @@
     "sure": "clear"
    },
    "SoundEvent": {
-    "note": "Makes a sound that only AI hears, so Sosigs may come and look. The player hears nothing. The team is probably who made it; Sosigs of that team would not mind.",
-    "sure": "guess"
+    "note": "Makes a sound that only AI hears; the player hears nothing. A gun's shot has volume 200 and reaches 100 m (defaultSounds.gunshotSupersonic); an enemy Sosig then starts its Investigate Sound behavior and turns round. Volume 1 did nothing.",
+    "sure": "tested"
    },
    "IllegalEventVisual": {
     "note": "Lets Sosigs who see that spot notice a crime by someone, such as stealing. Neutral guards then get angry, by the badness.",
@@ -556,8 +556,8 @@
     "sure": "clear"
    },
    "UnExplodeLink": {
-    "note": "Put a link back. Perhaps for healing or testing.",
-    "sure": "guess"
+    "note": "Puts a burst link back, whole and joined. Throws on links[0].",
+    "sure": "tested"
    },
    "UnSeverLink": {
     "note": "Puts a link back. That does not bring it back to life: use Revive.",
@@ -853,12 +853,12 @@
     "sure": "clear"
    },
    "BreakJoint": {
-    "note": "Breaks the joint but leaves it hanging. For the back and the neck.",
-    "sure": "clear"
+    "note": "Breaks the joint to the link below. The Sosig stays alive and standing.",
+    "sure": "tested"
    },
    "RestoreJoint": {
-    "note": "Mends a broken joint.",
-    "sure": "guess"
+    "note": "Mends a joint broken with BreakJoint. Throws on links[0], which has no joint.",
+    "sure": "tested"
    },
    "PartiallySever": {
     "note": "Cuts part of the way through; severedness is how far.",
@@ -970,12 +970,12 @@
     "sure": "clear"
    },
    "Running": {
-    "note": "Run, or walk calmly. With neither it goes at normalSpeed, most likely.",
-    "sure": "guess"
+    "note": "Runs: up to 3.6 m/s for a guard, against 1.6 walking and 1.8 with neither.",
+    "sure": "tested"
    },
    "Walking": {
-    "note": "Run, or walk calmly. With neither it goes at normalSpeed, most likely.",
-    "sure": "guess"
+    "note": "Walks calmly: up to 1.6 m/s for a guard. With neither it goes at normalSpeed.",
+    "sure": "tested"
    },
    "Moving": {
     "note": "Whether it is on the move.",
@@ -1765,7 +1765,7 @@
     "sure": "clear"
    },
    "DamageResistance": {
-    "note": "Takes away part of every damage. Whether it is a share (0 to 1) needs a look at real values.",
+    "note": "0 for nearly all; 0.5 for the warehouse boss and 0.7 for the heavy Greydog, so probably the share of the damage that is taken away.",
     "sure": "guess"
    },
    "_damageResistance": {
@@ -1773,7 +1773,7 @@
     "sure": "guess"
    },
    "DamageThreshold": {
-    "note": "Damage below this does nothing.",
+    "note": "Damage below this probably does nothing. It is 0 for every profile we looked at.",
     "sure": "guess"
    },
    "_damageThreshold": {

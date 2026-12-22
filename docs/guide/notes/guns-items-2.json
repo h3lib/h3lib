@@ -2443,11 +2443,11 @@
   "area": "Turrets",
   "summary": "A turret that sees, aims and shoots by itself.",
   "sure": "clear",
-  "use": "// Turrets that shoot at your enemies instead of you. Not tested\nforeach (TurretBase turret in GameObjects.All<TurretBase>()) turret.team = AIManager_Team.Friendly;",
+  "use": "// Brings out the turrets that wait for an alert. Their side can't be changed\nforeach (TurretFloorCeiling turret in GameObjects.All<TurretFloorCeiling>()) turret.onlyActiveDuringSecurityAlert = false;",
   "members": {
    "team": {
-    "note": "Whose side it is on. It may only be read when the turret starts.",
-    "sure": "guess"
+    "note": "Whose side it is on. Changing it later does nothing: it goes on shooting at the enemies of its first side, also after Write. No way to switch it is known.",
+    "sure": "tested"
    },
    "fireRate": {
     "note": "How often it shoots. Whether that is shots per second or seconds per shot is not known.",
@@ -2530,8 +2530,8 @@
     "sure": "clear"
    },
    "onlyActiveDuringSecurityAlert": {
-    "note": "Whether it stays in until there is an alarm.",
-    "sure": "clear"
+    "note": "True for the turrets of the Facility levels we looked at. Set it to false and the turret comes out at once.",
+    "sure": "tested"
    },
    "maxTurnSpeed": {
     "note": "How fast it turns. Lower it for an easier turret.",

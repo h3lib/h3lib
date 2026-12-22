@@ -3069,12 +3069,12 @@
     "sure": "tested"
    },
    "ToggleOpen": {
-    "note": "Opens or closes it, moving as usual. Whether that works on a locked door is not tried.",
-    "sure": "clear"
+    "note": "Opens it if closed and closes it if open.",
+    "sure": "tested"
    },
    "SetOpen": {
-    "note": "Opens or closes it, moving as usual. Whether that works on a locked door is not tried.",
-    "sure": "clear"
+    "note": "Opens or closes it, also when it is locked.",
+    "sure": "tested"
    },
    "SetOpenInstantly": {
     "note": "At once, without moving. Each kind of door has its own version.",
@@ -3089,8 +3089,8 @@
     "sure": "tested"
    },
    "SetLocked": {
-    "note": "Locking it.",
-    "sure": "clear"
+    "note": "Locks or unlocks it. SetOpen still opens a locked one.",
+    "sure": "tested"
    },
    "IsLocked": {
     "note": "Locking it.",

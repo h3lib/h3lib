@@ -409,12 +409,12 @@
     "sure": "clear"
    },
    "ClearUnequippedItems": {
-    "note": "Removes all items the player doesn't carry. In the hub that may include things the player wanted to keep.",
-    "sure": "clear"
+    "note": "Removes items nobody holds or wears, also those lying in the hub: with our knife went ten or so other things. What it takes may then be missing from the save.",
+    "sure": "tested"
    },
    "ClearUnequippedEmptyRoundContainers": {
-    "note": "Removes empty magazines on the ground. Good against clutter.",
-    "sure": "clear"
+    "note": "Removes empty magazines and clips that nobody holds or wears.",
+    "sure": "tested"
    },
    "ClearUnequippedRoundContainers": {
     "note": "Removes all magazines the player doesn't carry.",
@@ -1624,8 +1624,8 @@
   "use": "var t = vendo.soundCooldown; t.Set(2); vendo.soundCooldown = t;   // on for 2 seconds",
   "members": {
    "Set": {
-    "note": "On for a number of seconds.",
-    "sure": "clear"
+    "note": "True for so many seconds, then false by itself. It is a struct: copy it, call Set, and put the copy back.",
+    "sure": "tested"
    },
    "Value": {
     "note": "Whether it is on.",

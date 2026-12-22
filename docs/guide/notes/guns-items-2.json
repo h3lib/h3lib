@@ -1339,8 +1339,8 @@
     "sure": "clear"
    },
    "DamagePerJoule": {
-    "note": "How much damage one joule does. A static field, so changing it should scale the damage of all bullets.",
-    "sure": "guess"
+    "note": "How much damage one joule does. A constant, built into the game's code, so it can't be changed.",
+    "sure": "tested"
    },
    "SosigMeleeIntegrityDamageConst": {
     "note": "The same kind of number for blows on Sosigs.",

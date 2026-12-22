@@ -444,6 +444,7 @@ public sealed unsafe class AppTestMod : Mod
             (6, () => PlayerTests.Run(Check)),
             (6, () => WorldTests.Run(Check)),
             (11, () => Guesses.Run(Check)),
+            (10, () => MoreGuesses.Run(Check)),
         ];
         float at = 0;
         foreach ((float takes, Action run) in tests)

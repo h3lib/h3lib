@@ -22,8 +22,8 @@
     "sure": "clear"
    },
    "ClearUnequippedItems": {
-    "note": "Removes items nobody holds or wears. Whether it spares things lying in the hub is not tested; if not, the player loses them.",
-    "sure": "guess"
+    "note": "Removes items nobody holds or wears, also those lying in the hub: with our knife went ten or so other things. What it takes may then be missing from the save.",
+    "sure": "tested"
    },
    "ClearUnequippedWeaponry": {
     "note": "The same for weapons only. The same warning counts.",
@@ -34,8 +34,8 @@
     "sure": "guess"
    },
    "ClearUnequippedEmptyRoundContainers": {
-    "note": "The same for empty magazines and clips.",
-    "sure": "guess"
+    "note": "Removes empty magazines and clips that nobody holds or wears.",
+    "sure": "tested"
    },
    "DespawnAllItems": {
     "note": "Removes every spawned item, probably also what you hold. In the hub that could cost the player things.",

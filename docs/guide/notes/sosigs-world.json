@@ -94,8 +94,8 @@
     "sure": "guess"
    },
    "ModifyDamageResistGlobal": {
-    "note": "The same for every Sosig. A good place for a \"Sosigs take double damage\" mod.",
-    "sure": "guess"
+    "note": "Asked for each hit on any Sosig, and may change it. Setting `summary.amount` to 0 and `ignored` to true stops the damage; setting only integrityDamage and the others to 0 does not.",
+    "sure": "tested"
    },
    "AddToSquad": {
     "note": "Puts it in a squad, as leader or follower. Make the squad with AIManager.CreateSquad.",
@@ -420,8 +420,8 @@
     "sure": "clear"
    },
    "GoBallistic": {
-    "note": "Knocks it off its feet for a number of seconds. \"Ballistic\" is the game's word for limp, like a ragdoll.",
-    "sure": "clear"
+    "note": "Knocks it over for so many seconds. It gets up by itself.",
+    "sure": "tested"
    },
    "RecoverFromBallistic": {
     "note": "Gets back up. The second one probably only when it can stand there.",
@@ -444,8 +444,8 @@
     "sure": "guess"
    },
    "Revive": {
-    "note": "Brings a dead Sosig back. Whether it also gets its blood and its AI back needs a test.",
-    "sure": "guess"
+    "note": "Brings a dead Sosig back. It lies down first, and stood up within 2 seconds with its behaviors. Tested on one with a broken neck, which had lost no blood.",
+    "sure": "tested"
    },
    "Dead": {
     "note": "Whether it is dead.",
@@ -528,8 +528,8 @@
     "sure": "guess"
    },
    "NeckBreak": {
-    "note": "Breaks the back, or the neck. A broken neck most likely kills.",
-    "sure": "guess"
+    "note": "Breaks the neck, which kills it at once.",
+    "sure": "tested"
    },
    "isHobbled": {
     "note": "Whether that has happened.",
@@ -636,8 +636,8 @@
     "sure": "clear"
    },
    "Teleport": {
-    "note": "Moves the whole body from one place to another without tearing it. The walking agent may also have to be moved.",
-    "sure": "guess"
+    "note": "Moves the whole body by the difference between the two places, at once. It stayed there with its AI on.",
+    "sure": "tested"
    },
    "VFX": {
     "note": "The blood and gore effects it uses. GoreManager swaps in confetti here, judging by the name.",
@@ -2290,8 +2290,8 @@
     "sure": "guess"
    },
    "RemoveAllBehaviors": {
-    "note": "Takes behaviors away. With none it should do nothing, handy for a dummy.",
-    "sure": "guess"
+    "note": "Takes all behaviors away, and they stay away: handy for a dummy.",
+    "sure": "tested"
    },
    "HasBehavior": {
     "note": "Look through them. The versions with a type in <> are generic, so use the one with a number and check the class.",
@@ -3775,8 +3775,8 @@
   "sure": "guess",
   "members": {
    "DamagePerJoule": {
-    "note": "How much damage a joule of bullet energy does. A constant; a mod can't change it.",
-    "sure": "clear"
+    "note": "How much damage one joule does. A constant, built into the game's code, so it can't be changed.",
+    "sure": "tested"
    },
    "CalculateBallisticDamage": {
     "note": "Damage of a bullet from its energy and momentum.",

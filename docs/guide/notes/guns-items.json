@@ -34,8 +34,8 @@
     "sure": "clear"
    },
    "SetSafetyEngaged": {
-    "note": "Puts the safety on or off. What it does on a gun without one is untested; probably nothing.",
-    "sure": "guess"
+    "note": "Puts the safety on or off. Tested on an AK, whose safety is its selector.",
+    "sure": "tested"
    },
    "GetFiringMode": {
     "note": "Safe, Fire, SemiAuto, FullAuto or Burst. \"Fire\" is probably for guns without a selector.",
@@ -54,8 +54,8 @@
     "sure": "clear"
    },
    "SetHammerCocked": {
-    "note": "Cocks or decocks the gun without moving the bolt. Useful after you load a chamber from code.",
-    "sure": "guess"
+    "note": "Cocks the gun without moving the bolt. IsCocked says so only a moment later, not at once. `GameGuns.Rack` works the bolt instead.",
+    "sure": "tested"
    },
    "HasMagazineLocked": {
     "note": "Whether a magazine is in and locked.",
@@ -745,8 +745,8 @@
     "sure": "clear"
    },
    "Length": {
-    "note": "Barrel length, perhaps with muzzle devices. Its unit is not known.",
-    "sure": "guess"
+    "note": "Barrel length in millimetres: 418 for an AK74 without anything on the muzzle. Whether muzzle devices count is not tested.",
+    "sure": "tested"
    },
    "AttachedMassGrams": {
     "note": "The weight hanging on the muzzle.",
@@ -817,7 +817,7 @@
    },
    "Eject": {
     "note": "Takes the round out and drops it as an object, which it returns.",
-    "sure": "guess"
+    "sure": "tested"
    },
    "ExtractByHand": {
     "note": "Gives the round to a hand, as when the player pulls it out.",
@@ -869,8 +869,8 @@
   "use": "CyclicBolt? bolt = gun.GetCyclicBolt(0);\nif (bolt != null) Log.Info($\"bolt at {bolt.PosNrm:0.00}, back far enough: {bolt.IsPastOpenThreshold}\");",
   "members": {
    "PosNrm": {
-    "note": "Bolt position from 0 to 1. 0 should be closed and 1 all the way back.",
-    "sure": "guess"
+    "note": "Bolt position from 0 to 1: 0 is closed and 1 all the way back.",
+    "sure": "tested"
    },
    "PosMillimeter": {
     "note": "Bolt position in millimetres.",
@@ -945,8 +945,8 @@
     "sure": "clear"
    },
    "MoveBoltTo": {
-    "note": "Moves the bolt to a position from 0 to 1. A way to rack a gun from code.",
-    "sure": "guess"
+    "note": "Moves the bolt to a position from 0 to 1. In small steps to 1, it racks the gun: the spring closes it, loads a round and cocks it. `GameGuns.Rack` does that.",
+    "sure": "tested"
    },
    "RegisterCyclicEvent": {
     "note": "Adds something that watches or blocks the bolt at a position. The game's bolt catches and open-bolt sears work this way. You can't easily make your own kind from C#.",
@@ -2325,8 +2325,8 @@
     "sure": "clear"
    },
    "LoadWithRound": {
-    "note": "Loads this many of a kind of round. Whether it adds to or replaces what is there is untested. False if it didn't work.",
-    "sure": "guess"
+    "note": "Empties it and loads this many of a kind of round: 3 and then 2 leaves 2. More than fit just fills it. Works on a magazine in a gun too.",
+    "sure": "tested"
    },
    "LoadWithDefaultRound": {
     "note": "Fills it with the usual round for this magazine or gun item.",

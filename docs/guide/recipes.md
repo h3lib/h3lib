@@ -424,6 +424,26 @@ Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>
 });
 ```
 
+### Protect Sosigs from damage
+
+**Tested.** This is asked for each hit on any Sosig. Stop the listener to end it.
+
+```csharp
+GameListener shield = Sosig.ListenModifyDamageResistGlobal(hit =>
+{
+    hit.Value.summary.amount = 0;
+    hit.Value.ignored = true;
+});
+```
+
+### Bring a dead Sosig back
+
+**Tested** on one with a broken neck. It gets up within 2 seconds.
+
+```csharp
+GameSosigs.WhenDies(sosig => GameLoop.After(3, () => { if (sosig.IsAlive()) sosig.body?.Revive(); }));
+```
+
 ### Keep a spawned thing out of the player's storage
 
 **Tested**: the game then leaves it out when it saves the loose things of the hub.

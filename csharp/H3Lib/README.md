@@ -216,6 +216,7 @@ foreach (Sosig here in GameSosigs.All) ...           // a new one joins in the n
 GameGuns.WhenFired((gun, held) => ...);              // every shot of any gun; from OnLoad too
 FirearmBase? gun = GameGuns.Held(ControllerHand.Right);
 GameGuns.AddMagazine(gun);  GameGuns.FillUp(gun);    // doesn't cock it: gun.SetHammerCocked(true)
+GameGuns.Rack(gun);         // works the bolt: loads a round and cocks it, a moment later
 GameGuns.SetInfiniteAmmo(gun, true);                 // refills after every shot
 GameGuns.SetFireRate(gun, 2);  GameGuns.SetRecoil(gun, 0.5f);  GameGuns.SetMode(gun, FireMode.FullAuto);
 GameGuns.Restore(gun);                               // as it was

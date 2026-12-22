@@ -4623,8 +4623,8 @@
   "sure": "clear",
   "members": {
    "Set": {
-    "note": "Starts it for a number of seconds.",
-    "sure": "clear"
+    "note": "True for so many seconds, then false by itself. It is a struct: copy it, call Set, and put the copy back.",
+    "sure": "tested"
    },
    "Value": {
     "note": "Whether it is still running.",

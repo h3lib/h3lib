@@ -788,12 +788,12 @@
     "sure": "clear"
    },
    "PauseGame": {
-    "note": "Pauses. The game counts pauses, so each one needs its own `UnpauseGame`. H3Lib's `GameLoop` timers stand still meanwhile.",
-    "sure": "clear"
+    "note": "Pauses. It counts: after two of these, UnpauseGame is needed twice. The events come once.",
+    "sure": "tested"
    },
    "UnpauseGame": {
-    "note": "Takes back one pause.",
-    "sure": "clear"
+    "note": "Undoes one PauseGame.",
+    "sure": "tested"
    },
    "ForceUnpauseGame": {
     "note": "Goes on however often it was paused. Can surprise the pause menu.",

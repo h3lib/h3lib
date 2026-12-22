@@ -4259,12 +4259,12 @@
     "sure": "clear"
    },
    "PauseGame": {
-    "note": "Pauses and goes on. The game counts them, so every pause needs its own unpause.",
-    "sure": "clear"
+    "note": "Pauses. It counts: after two of these, UnpauseGame is needed twice. The events come once.",
+    "sure": "tested"
    },
    "UnpauseGame": {
-    "note": "Pauses and goes on. The game counts them, so every pause needs its own unpause.",
-    "sure": "clear"
+    "note": "Undoes one PauseGame.",
+    "sure": "tested"
    },
    "ForceUnpauseGame": {
     "note": "Goes on however many times it was paused.",

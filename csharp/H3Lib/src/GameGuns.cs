@@ -172,6 +172,16 @@ public static unsafe class GameGuns
         return added;
     }
 
+    // Pulls the bolt all the way back, as a player does with the handle, and its spring closes it in the next
+    // moments: that throws out what is in the chamber, takes a round from the magazine and cocks the gun. False for
+    // guns without such a bolt.
+    public static bool Rack(FirearmBase gun)
+    {
+        if (gun.GetCyclicBolt(0) is not { } bolt) return false;
+        for (int i = 1; i <= 20; i++) bolt.MoveBoltTo(i / 20f, 0.01f);
+        return true;
+    }
+
     static int FillMagazines(FirearmBase gun, ItemDef? round)
     {
         int added = 0;

@@ -3427,8 +3427,8 @@
   "use": "if (Player.I?.LocomotionController is { } walk)\n{\n    BoolTimer still = walk.disableAllMovement;\n    still.Set(3);\n    walk.disableAllMovement = still;   // no walking for 3 seconds\n}",
   "members": {
    "Set": {
-    "note": "True for so many seconds. The second form says whether it may shorten a time that is still running.",
-    "sure": "guess"
+    "note": "True for so many seconds, then false by itself. It is a struct: copy it, call Set, and put the copy back.",
+    "sure": "tested"
    },
    "Value": {
     "note": "Whether it is on.",

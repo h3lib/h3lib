@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pages on the hub's right board, for debugging. Id and version are in mod.json; build with build.ps1. -->
+  <PropertyGroup>
+    <RootNamespace>HubBoard</RootNamespace>
+    <H3ModClass>HubBoard.HubBoardMod</H3ModClass>
+    <H3ModTag>HubBoard</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

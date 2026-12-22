@@ -448,6 +448,8 @@ public sealed unsafe class AppTestMod : Mod
             (11, () => Guesses.Run(Check)),
             (10, () => MoreGuesses.Run(Check)),
             (13, () => GunGuesses.Run(Check)),
+            (2, () => Boards.Look(Check)),
+            (14, () => SosigGuesses.Run(Check)),
         ];
         float at = 0;
         foreach ((float takes, Action run) in tests)

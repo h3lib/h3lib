@@ -18,7 +18,8 @@ static class LevelTests
 {
     static string[] levels = [];
     static string die = "";
-    static bool keep = true;
+    static bool keep = true, machines, boards;   // "boards=on": pictures of the hubboard mod's pages
+    static string facility = "";   // the FacilityLevel to run; "machines=on" tries its doors and turrets instead of the rest
     static string carry = "";   // "carry=on" or "off": swaps what is on the sling for a gun, with KeepPlayerStateFromHub so; "keep=no": LoadScene without keepItems
     static int next;
     static Action<string, bool> check = null!;
@@ -38,7 +39,11 @@ static class LevelTests
         die = config.Get("die", "");
         carry = config.Get("carry", "");
         keep = config.Get("keep", "") != "no";
+        boards = config.Get("boards", "") == "on";
+        machines = config.Get("machines", "") == "on";
+        facility = config.Get("facility", "FLevel_Bunker1_UpperReach");
         if (!On) return;
+        if (machines) SosigGuesses.FriendlyTurrets();
         GamePlayer.WhenHurt(d => heard.Add($"hurt {d.amount:0.#}"));
         GamePlayer.WhenDies(_ => heard.Add("died"));
         GameSosigs.WhenDies(s => heard.Add($"a {s.profile?.DisplayName} died"));
@@ -73,8 +78,9 @@ static class LevelTests
         if (scene.Name == "Start Screen") return;
         if (arrived)
         {
-            if (next == 0 && carry != "") After(12, "a gun on the sling", Sling);
-            if (next == 0) After(14, "leaving the hub", Leave)   /* the auto hub mod moves the player there for 9 s */;
+            if (boards) After(4, "the boards", () => Boards.Pictures(check, photo, finish));
+            else if (next == 0 && carry != "") After(12, "a gun on the sling", Sling);
+            if (next == 0 && !boards) After(14, "leaving the hub", Leave)   /* the auto hub mod moves the player there for 9 s */;
             else Log.Info("a scene we didn't ask for");
             return;
         }
@@ -142,7 +148,7 @@ static class LevelTests
             Log.Info($"mode {m.name} = {m.displayName}: loadouts {string.Join(", ", m.GetLoadouts()?.Select(l => l.RefId) ?? [])}; earns {m.earnXP}, keeps {m.keepExtractedLoot}, saves {m.canSaveAndQuit}");
         Log.Info($"levels {string.Join(", ", GameContent.All<FacilityLevel>().Select(l => l.name))}");
         Log.Info($"weather {string.Join(", ", GameContent.All<FacilityWeatherDef>().Select(l => l.name))}");
-        FacilityLevel level = GameContent.All<FacilityLevel>().Find(l => l.name == "FLevel_Bunker1_UpperReach")!;
+        FacilityLevel level = GameContent.All<FacilityLevel>().Find(l => l.name == facility)!;
         check("StartFacility", GameWorld.StartFacility(level, 1234));
     }
 
@@ -151,7 +157,11 @@ static class LevelTests
         if (Facility.I?.State == Facility_GameState.Playing || seconds == 0)
         {
             check($"the Facility is {Facility.I?.State}, {UnityEngine.Time.realtimeSinceStartup - asked:0.0} s after asking", seconds > 0);
-            After(2, "the Facility", () => Try("Facility"));
+            After(2, "the Facility", () =>
+            {
+                if (machines) SosigGuesses.Machines(check, Leave);
+                else Try("Facility");
+            });
             return;
         }
         if (seconds % 5 == 0)
@@ -194,7 +204,7 @@ static class LevelTests
                 After(i * 2, "watching it", () =>
                 {
                     if (!enemy.IsAlive() || enemy.body?.CoreLink == null) return;
-                    Log.Info($"enemy {(enemy.body.CoreLink.transform!.position - GamePlayer.Position).magnitude:0.0} m away, does {enemy.brain?.CurrentBehavior?.name}, dead {enemy.Dead}; health {GamePlayer.Health:0}; heard {Heard()}");
+                    Log.Info($"enemy {(enemy.body.CoreLink.transform!.position - GamePlayer.Position).magnitude:0.0} m away, does {SosigGuesses.Sees(enemy)}, dead {enemy.Dead}; health {GamePlayer.Health:0}; heard {Heard()}");
                 });
             After(10.5f, "blowing it up", () =>
             {

@@ -38,12 +38,12 @@
     "sure": "tested"
    },
    "GetFiringMode": {
-    "note": "Safe, Fire, SemiAuto, FullAuto or Burst. \"Fire\" is probably for guns without a selector.",
-    "sure": "guess"
+    "note": "Safe, Fire, SemiAuto, FullAuto or Burst.",
+    "sure": "tested"
    },
    "SetFiringMode": {
-    "note": "Switches to a firing mode. Probably only works for modes the gun's own selector has.",
-    "sure": "guess"
+    "note": "Switches to a firing mode of the gun's own selector. For one it doesn't have, it takes the nearest: on an AK, Burst gives FullAuto and Fire gives SemiAuto.",
+    "sure": "tested"
    },
    "IsSemiAuto": {
     "note": "Whether it is set to one shot per trigger pull.",
@@ -2330,7 +2330,7 @@
    },
    "LoadWithDefaultRound": {
     "note": "Fills it with the usual round for this magazine or gun item.",
-    "sure": "guess"
+    "sure": "tested"
    },
    "CanLoadRound": {
     "note": "Whether one more round of this kind fits.",
@@ -2532,8 +2532,8 @@
     "sure": "clear"
    },
    "OnMagazineRoundContentChanged": {
-    "note": "A round went into or out of the magazine while in the gun, so probably also when the bolt takes one.",
-    "sure": "guess"
+    "note": "Raised when the rounds of the magazine in the gun change. Once for a whole refill.",
+    "sure": "tested"
    },
    "CurrentMagazine": {
     "note": "The magazine in it, or null.",
@@ -2548,8 +2548,8 @@
     "sure": "clear"
    },
    "TryInsertMagazine": {
-    "note": "Puts a magazine in. forceInsertPos is how far: 1 should be all the way. You may still need LockMagazine.",
-    "sure": "guess"
+    "note": "Puts a magazine in; forceInsertPos 1 is all the way. Move the magazine to the well first. One that was just taken out goes in again half a second later, not at once. Then call LockMagazine if HasLockedMagazine is false.",
+    "sure": "tested"
    },
    "LockMagazine": {
     "note": "Locks the magazine that is in.",

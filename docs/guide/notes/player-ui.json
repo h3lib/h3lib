@@ -98,12 +98,12 @@
     "sure": "clear"
    },
    "MaxMustard": {
-    "note": "Mustard is the blood of this game. The player has it because players and Sosigs share the same health interface; we don't know if it does anything for the player.",
+    "note": "Not made by the game: reading it may throw NotImplementedException, as CurrentMustard does.",
     "sure": "guess"
    },
    "CurrentMustard": {
-    "note": "Mustard is the blood of this game. The player has it because players and Sosigs share the same health interface; we don't know if it does anything for the player.",
-    "sure": "guess"
+    "note": "Not made by the game: reading it throws NotImplementedException.",
+    "sure": "tested"
    },
    "StatusEffects": {
     "note": "Power-ups and other effects on the player. The wrapper only gives a pointer; use _statusEffectCollection.",
@@ -342,20 +342,20 @@
     "sure": "guess"
    },
    "GetUnoccludedPosition": {
-    "note": "A point near the one you give that the player's head has a free line to. Keeps held things from going through walls.",
-    "sure": "guess"
+    "note": "A point near the one you give that the player's head has a free line to: for one under the floor, a point on the floor.",
+    "sure": "tested"
    },
    "Died": {
     "note": "Inside of dying. Listen to OnDie instead.",
     "sure": "guess"
    },
    "ShowDeathScreen": {
-    "note": "Shows the screen you get when you die, or when you fell and were put back.",
-    "sure": "guess"
+    "note": "Shows \"YOU DIED\" for so many seconds.",
+    "sure": "clear"
    },
    "ShowLenientRespawnScreen": {
-    "note": "Shows the screen you get when you die, or when you fell and were put back.",
-    "sure": "guess"
+    "note": "Shows \"LAST CHANCE\" with a health bar for so many seconds: the screen after a lenient respawn.",
+    "sure": "clear"
    },
    "GetSlotForWearable": {
     "note": "The slot this piece of clothing goes in.",

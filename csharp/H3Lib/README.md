@@ -203,7 +203,7 @@ In the hub, `GameItems.KeepOutOfStorage(thing)` keeps what you spawned out of th
 GameSosigs.WhenAppears(sosig => ...);     // spawned or placed; these two from OnLoad too
 GameSosigs.WhenDies(sosig => ...);
 SosigProfile? who = GameSosigs.Find("Greydog");      // GameSosigs.Profiles has all 50
-Sosig? s = GameSosigs.Spawn(who!, position, AIManager_Team.Hostile);
+Sosig? s = GameSosigs.Spawn(who!, position, AIManager_Team.Hostile, facing: GamePlayer.Position - position);
 foreach (Sosig here in GameSosigs.All) ...           // a new one joins in the next frame
 ```
 
@@ -238,8 +238,12 @@ var hit = GameWorld.PointingAt(ControllerHand.Right);   // also LookingAt, Ray, 
 `QuadDamage`, `Healing`, `DamageResist` and `MuscleMeat`. They start and end as they should, but only low gravity was
 seen to do its work.
 
-`GiveMoney`, `TakeMoney`, `GiveExperience`, `Hurt` and dying change the player's **save**. Those, `Explode` and `LoadScene` are
-not tested in the game.
+`GiveMoney`, `TakeMoney`, `GiveExperience`, `Hurt` and dying change the player's **save**. Money and
+experience are not tested in the game.
+
+`GameWorld.LoadScene(GameWorld.FindScene("Indoor Range")!)` goes to another scene. From the hub, the game only lets the
+player's things come along into Facility runs. The Facility needs such a run, or it is empty:
+`GameWorld.StartFacility(level, seed)` starts one as free play does, and `Facility.I?.State` says when it is ready.
 
 ## The wrist menu
 

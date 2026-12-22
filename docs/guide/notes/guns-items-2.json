@@ -865,8 +865,8 @@
     "sure": "clear"
    },
    "HandleFrame": {
-    "note": "Runs with everything that happened to bullets in a frame. Its argument is a native array that H3Lib has no type for.",
-    "sure": "clear"
+    "note": "Gets the events of all bullets of a frame: start, move, enter, exit and ricochet, with the place, speed and what was hit. A hook on FootlongBallisticsManager's own version works; csharp/apptest/src/GunGuesses.cs has one.",
+    "sure": "tested"
    }
   }
  },

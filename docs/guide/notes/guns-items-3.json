@@ -311,12 +311,12 @@
     "sure": "clear"
    },
    "BaseProjectileVelocity": {
-    "note": "Muzzle speed from a standard barrel. Probably in metres per second.",
-    "sure": "guess"
+    "note": "Muzzle speed in metres per second. Changing it changes every such round at once: at a fifth, a bullet did a quarter of the damage or less.",
+    "sure": "tested"
    },
    "NumProjectiles": {
-    "note": "How many bullets or pellets come out.",
-    "sure": "clear"
+    "note": "How many bullets one shot fires, all along the same line for a rifle round. Five of them did about four times the damage of one.",
+    "sure": "tested"
    },
    "BaseProjectileSpread": {
     "note": "How far pellets spread.",

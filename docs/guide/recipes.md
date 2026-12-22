@@ -336,13 +336,24 @@ GameLoop.Run(() =>
 
 ### Go to another scene
 
-**Untested.** The two switches keep what the player carries, and the health. Leaving a facility like this probably
-loses the run. This changes what the game saves about the player, so try it from the sandbox.
+**Tested** with the hub, the Indoor Range and the Proving Grounds. From the hub, the game only lets the player's things
+come along into Facility runs. Leaving a Facility run like this probably loses it.
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>
+    GameWorld.LoadScene(GameWorld.FindScene("Indoor Range")!));
+```
+
+### Start a Facility run
+
+**Tested.** One level of free play, which earns nothing. The same seed makes the same rooms. Whether it replaces a saved
+campaign run isn't known, so try it on a save without one.
 
 ```csharp
 Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>
 {
-    if (!FLSceneManager.IsLoadingNewScene) FLSceneManager.SceneTransitionAsync(CommonSceneDefs.Hub, true, true);
+    FacilityLevel? offices = GameContent.All<FacilityLevel>().Find(l => l.name == "FLevel_Bunker2_Offices");
+    GameWorld.StartFacility(offices, seed: 1234);
 });
 ```
 

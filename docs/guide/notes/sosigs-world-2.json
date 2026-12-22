@@ -10,8 +10,8 @@
     "sure": "clear"
    },
    "State": {
-    "note": "Loading, Playing or Finished. Wait for Playing before you touch the level.",
-    "sure": "clear"
+    "note": "Loading, Playing or Finished. Wait for Playing before you touch the level: about 15 seconds after asking, in the simulator.",
+    "sure": "tested"
    },
    "levelGen": {
     "note": "The generator, with the finished level in levelGen.level.",
@@ -30,8 +30,8 @@
     "sure": "clear"
    },
    "StartRun": {
-    "note": "Starts a new run with your settings and loads the level. Saves it, most likely, and replaces a run you had going.",
-    "sure": "guess"
+    "note": "Sets up a new run with your settings. It does not load the scene: do that after it, or use `GameWorld.StartFacility`, which does both. Without a run the Facility scene is empty and the player falls for ever.",
+    "sure": "tested"
    },
    "ResumeRun": {
     "note": "Goes on with a saved run.",
@@ -50,8 +50,8 @@
     "sure": "clear"
    },
    "LenientRespawn": {
-    "note": "Puts you back in the level without ending the run, for unfair deaths.",
-    "sure": "guess"
+    "note": "Puts the player back at the start of the level with 1 health, without ending the run.",
+    "sure": "tested"
    },
    "ExtractLoot": {
     "note": "Sends items home. They probably land in your save.",
@@ -62,8 +62,8 @@
     "sure": "guess"
    },
    "PlayerDied": {
-    "note": "Ends the run. Writes your save.",
-    "sure": "guess"
+    "note": "Ends the run. About 5 seconds later the player is in the scene FacilityScoreboard, alive again, with the score and \"Try Again\", \"Exit to Hub\" and \"Quit to Menu\".",
+    "sure": "tested"
    },
    "PlayerEnteredGrinderToHub": {
     "note": "You leave, home or to the next level.",
@@ -977,8 +977,8 @@
   "sure": "clear",
   "members": {
    "SceneTransitionAsync": {
-    "note": "Goes to another scene. The switches say whether your things and health come along. Leaving a scene can write the save.",
-    "sure": "guess"
+    "note": "Goes to a scene, with the loading screen: `GameWorld.LoadScene`. The two switches are for the player's things and health, but from the hub the game only lets things into Facility runs, not into the sandbox, trials or certifications. The Facility needs a run first: `GameWorld.StartFacility`.",
+    "sure": "tested"
    },
    "FreezePlayer": {
     "note": "Holds you still for a moment.",
@@ -995,6 +995,10 @@
    "SavePlayerState": {
     "note": "Remembers your things for the next scene, not on disk as far as the name says.",
     "sure": "clear"
+   },
+   "loadingScreenPrefab": {
+    "note": "The loading screen between scenes, with \"Retubing...\" and a progress bar.",
+    "sure": "tested"
    }
   }
  },

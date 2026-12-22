@@ -524,8 +524,8 @@
     "sure": "clear"
    },
    "BreakBack": {
-    "note": "Breaks the back, or the neck. A broken neck most likely kills.",
-    "sure": "guess"
+    "note": "Breaks its back: it falls over and stays down, alive.",
+    "sure": "tested"
    },
    "NeckBreak": {
     "note": "Breaks the neck, which kills it at once.",
@@ -560,12 +560,12 @@
     "sure": "guess"
    },
    "UnSeverLink": {
-    "note": "Put a link back. Perhaps for healing or testing.",
-    "sure": "guess"
+    "note": "Puts a link back. That does not bring it back to life: use Revive.",
+    "sure": "tested"
    },
    "SeverLink": {
-    "note": "Cuts the body in two at that link's joint.",
-    "sure": "clear"
+    "note": "Cuts a link off. Cutting the last one in `links` killed it at once.",
+    "sure": "tested"
    },
    "AreLinksConnected": {
     "note": "Whether two links still hang together.",
@@ -817,8 +817,8 @@
     "sure": "guess"
    },
    "OnHit": {
-    "note": "Called for each bullet or fragment that hits it. The place to see hits before damage is worked out. The game probably calls it through an interface (IGetHit), so a hook on it should see the calls.",
-    "sure": "guess"
+    "note": "Called for bullets that hit it, but a hook on it hears nothing. Use `Sosig.ListenModifyDamageResistGlobal`, which is asked for each hit.",
+    "sure": "tested"
    },
    "BluntHit": {
     "note": "Called for a punch or a blow with something.",
@@ -2282,12 +2282,12 @@
     "sure": "clear"
    },
    "AddBehavior": {
-    "note": "Gives it a behavior. It returns one, most likely its own copy: change that one, not the original. There is no simple way to add a behavior of your own class; reuse the game's.",
-    "sure": "guess"
+    "note": "Gives it a behavior. It makes its own copy and returns that: change the copy, not the original.",
+    "sure": "tested"
    },
    "RemoveBehavior": {
-    "note": "Takes behaviors away. With none it should do nothing, handy for a dummy.",
-    "sure": "guess"
+    "note": "Takes one behavior away.",
+    "sure": "tested"
    },
    "RemoveAllBehaviors": {
     "note": "Takes all behaviors away, and they stay away: handy for a dummy.",

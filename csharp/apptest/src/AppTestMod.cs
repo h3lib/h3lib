@@ -108,6 +108,8 @@ public sealed unsafe class AppTestMod : Mod
         Wrist.Listen();
         Tasks.Listen();
         Guesses.Listen();
+        GunGuesses.Listen();
+        LevelTests.Listen(Check, name => PhotoHere(name), () => { done = true; Log.Info($"app test done, {failed} failed"); });
         Log.Info("hooked");
     }
 
@@ -117,7 +119,7 @@ public sealed unsafe class AppTestMod : Mod
     static void UpdateHook(nint self, nint method)
     {
         origUpdate(self, method);
-        if (done) return;
+        if (done || LevelTests.On) return;
         demo ??= vendo2 ? DemoApp.All.Where(a => a.Alive).Skip(1).LastOrDefault() : DemoApp.All.Find(a => a.Alive);
         if (demo == null) return;
         try
@@ -445,6 +447,7 @@ public sealed unsafe class AppTestMod : Mod
             (6, () => WorldTests.Run(Check)),
             (11, () => Guesses.Run(Check)),
             (10, () => MoreGuesses.Run(Check)),
+            (13, () => GunGuesses.Run(Check)),
         ];
         float at = 0;
         foreach ((float takes, Action run) in tests)
@@ -471,8 +474,17 @@ public sealed unsafe class AppTestMod : Mod
     static UnityEngine.RenderTexture? target;
     static UnityEngine.Transform? camera;
 
-    // A second camera straight in front of the vendo's screen, drawing into a texture.
+    // A second camera straight in front of the vendo's screen.
     static void StartCamera(VendOS os)
+    {
+        UnityEngine.Transform screen = os.transform!;
+        float height = 256 * screen.lossyScale.y;
+        NewCamera(Center(screen) - screen.forward * (height * 1.25f), screen.rotation);
+        Log.Info($"screen {F(height)} m high, camera at {camera!.position}");
+    }
+
+    // Draws into a texture.
+    static void NewCamera(Vector3 position, Quaternion rotation)
     {
         nint rt = GcHandle.KeepForever(UnityEngine.RenderTexture.GameClass.New());
         int w = 1024, h = 576, depth = 24;
@@ -484,15 +496,31 @@ public sealed unsafe class AppTestMod : Mod
         var go = new UnityEngine.GameObject(raw);
         camera = go.transform;
         var cam = new UnityEngine.Camera(go.AddComponent(UnityEngine.Camera.GameClass.TypeObject)!);
-        UnityEngine.Transform screen = os.transform!;
-        float height = 256 * screen.lossyScale.y;
-        go.transform!.position = Center(screen) - screen.forward * (height * 1.25f);
-        go.transform.rotation = screen.rotation;
+        go.transform!.position = position;
+        go.transform.rotation = rotation;
         cam.fieldOfView = 50;
         cam.nearClipPlane = 0.01f;
         cam.stereoTargetEye = UnityEngine.StereoTargetEyeMask.None;
         cam.targetTexture = target;
-        Log.Info($"screen {F(height)} m high, camera at {go.transform.position}");
+    }
+
+    // What the player sees now, wherever they are.
+    static void PhotoHere(string name)
+    {
+        (UnityEngine.RenderTexture? t, UnityEngine.Transform? c) = (target, camera);
+        UnityEngine.Transform head = GamePlayer.Head!;
+        NewCamera(head.position, head.rotation);
+        UnityEngine.GameObject made = camera!.gameObject!;
+        UnityEngine.RenderTexture into = target!;
+        (target, camera) = (t, c);
+        GameLoop.After(0.2f, () =>
+        {
+            UnityEngine.RenderTexture? before = target;
+            target = into;
+            Shot(name);
+            target = before;
+            UnityEngine.Object.Destroy(made);
+        });
     }
 
     static UnityEngine.RenderTexture? photoTarget;

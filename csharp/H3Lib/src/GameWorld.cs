@@ -183,13 +183,40 @@ public static class GameWorld
     }
 
     // Goes to another scene, as the game does it: with its loading screen, in the background. keepItems is for
-    // what the player wears and holds. False if the game is already loading one. GameLoop.WhenSceneChanges tells
+    // what the player wears and holds, but from the hub the game only lets that into Facility runs, not into the
+    // sandbox, trials or certifications. The Facility needs a run first: see StartFacility. False if the game is
+    // already loading one. GameLoop.WhenSceneChanges tells
     // when you are there.
     public static bool LoadScene(SceneDef scene, bool keepItems = true, bool keepHealth = false)
     {
+        ArgumentNullException.ThrowIfNull(scene);   // the game would do nothing, without a word
         if (FLSceneManager.IsLoadingNewScene) return false;
         FLSceneManager.SceneTransitionAsync(scene, keepItems, keepHealth);
         return true;
+    }
+
+    // Starts a Facility run as free play does: one level, which earns nothing and isn't saved. The scene alone would
+    // be empty. What you leave out is the game's choice: the level and weather by chance, the seed (the same one makes the same
+    // rooms) a new one, and the first loadout. GameContent.All<FacilityLevel>() and so on list what there is.
+    // Untested: whether a campaign run the player had going survives this. False if the game is already loading a scene.
+    // The rooms take a while: wait until Facility.I?.State is Facility_GameState.Playing.
+    public static bool StartFacility(FacilityLevel? level = null, int? seed = null, FacilityLoadout? loadout = null, FacilityWeatherDef? weather = null)
+    {
+        if (FLSceneManager.IsLoadingNewScene) return false;
+        FacilityGameMode mode = GameContent.All<FacilityGameMode>().Find(m => m.name == "FGM_FreePlay") ?? throw new MissingMemberException("the game has no free play");
+        var run = new FacilityRun_Config(FacilityRun_Config.GameClass.New());
+        FacilityRun_Config.GameClass.Method(".ctor").Invoke(run);
+        run.mode = GameRef<FacilityGameMode>.To(mode.RefId.RefId);
+        run.randomizeSeed = seed == null;
+        run.seed = seed ?? 0;
+        run.randomizeSingleLevel = level == null;
+        if (level != null) run.singleLevel = GameRef<FacilityLevel>.To(level.RefId.RefId);
+        if (loadout != null) run.loadout = GameRef<FacilityLoadout>.To(loadout.RefId.RefId);
+        else if (mode.GetLoadouts() is { Count: > 0 } usual) run.loadout = usual[0];
+        run.randomizeWeather = weather == null;
+        if (weather != null) run.weather = GameRef<FacilityWeatherDef>.To(weather.RefId.RefId);
+        Facility.StartRun(run);
+        return LoadScene(GameContent.Find<SceneDef>("extref://footlong.base/SceneDef_Facility")!);
     }
 
     // --- damage ------------------------------------------------------------------------------------

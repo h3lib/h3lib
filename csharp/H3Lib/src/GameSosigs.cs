@@ -29,9 +29,18 @@ public static class GameSosigs
         return all.Find(p => Is(p.name)) ?? all.Find(p => Is(p.DisplayName)) ?? all.Find(p => Is(p.RefId.RefId));
     }
 
-    // loot: whether it has things to take when it is dead. Null where the scene can't have Sosigs.
-    public static Sosig? Spawn(SosigProfile profile, Vector3 position, AIManager_Team team, bool loot = true) =>
-        AIManager.I?.SpawnSosigNonDeterminstic(profile, position, Quaternion.identity, team, !loot);
+    // loot: whether it has things to take when it is dead. facing: the way it looks, such as GamePlayer.Position -
+    // position; without it, along the world's z. Null where the scene can't have Sosigs.
+    public static Sosig? Spawn(SosigProfile profile, Vector3 position, AIManager_Team team, bool loot = true, Vector3? facing = null)
+    {
+        Quaternion turn = Quaternion.identity;
+        if (facing is { } way && (way.x != 0 || way.z != 0))
+        {
+            float half = MathF.Atan2(way.x, way.z) / 2;
+            turn = new Quaternion(0, MathF.Sin(half), 0, MathF.Cos(half));
+        }
+        return AIManager.I?.SpawnSosigNonDeterminstic(profile, position, turn, team, !loot);
+    }
 
     // --- events ------------------------------------------------------------------------------------
 

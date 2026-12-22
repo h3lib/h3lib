@@ -238,7 +238,11 @@ static class SosigGuesses
 
     // The AI only reads the side when a turret starts, so later is too late.
     public static void FriendlyTurrets() =>
-        friendly = Hook.Before(TurretBase.Methods.Start, (TurretBase turret) => turret.team = AIManager_Team.Friendly);
+        friendly = Hook.Before(TurretFloorCeiling.Methods.Start, (TurretFloorCeiling turret) =>   // TurretBase's own is never heard
+        {
+            turret.team = AIManager_Team.Friendly;
+            Log.Info($"{turret.name} made friendly before it starts");
+        });
 
     static string About(TurretBase t) => $"{t.name} team {t.team}, target {t.HasMainThreat}, blind {t.IsBlind}, raised {t.GetComponent<TurretFloorCeiling>()?.raised}, only in an alert {t.GetComponent<TurretFloorCeiling>()?.onlyActiveDuringSecurityAlert}";
 

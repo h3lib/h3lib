@@ -103,6 +103,9 @@ public sealed unsafe class AppTestMod : Mod
         Buttons.Listen();
         Sosigs.Listen();
         Fixes.Listen();
+        GunTests.Listen();
+        PlayerTests.Listen();
+        Wrist.Listen();
         Log.Info("hooked");
     }
 
@@ -249,6 +252,10 @@ public sealed unsafe class AppTestMod : Mod
                 Things.Run(Check);
                 Sosigs.Run(Check);
                 Fixes.Run(Check);
+                GunTests.Run(Check);
+                PlayerTests.Run(Check);
+                WorldTests.Run(Check);
+                Wrist.Run(Check);
                 Check($"every frame: {frames} times, a failing one {failing}, one after it {framesAfter}", frames > 100 && failing == 1 && framesAfter == frames);
                 d.MainShown = 0;
                 break;

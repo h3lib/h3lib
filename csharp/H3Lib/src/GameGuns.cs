@@ -1,0 +1,339 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using H3Game.Footlong;
+using H3Game.Footlong.Content;
+using H3Game.Footlong.FirearmModules;
+using H3Game.UnityEngine;
+using H3Lib.Unity;
+using GameMode = H3Game.Footlong.FirearmModules.FireControlGroup_SelectorPositionType;
+
+namespace H3Lib;
+
+// Fire is for guns without a choice, such as bolt actions.
+public enum FireMode { Safe, Fire, SemiAuto, FullAuto, Burst }
+
+// The game's guns.
+//
+//   GameGuns.WhenFired((gun, held) => ...);      // from anywhere, OnLoad included
+//   FirearmBase? gun = GameGuns.Held(ControllerHand.Right);
+//   GameGuns.FillUp(gun);   GameGuns.SetInfiniteAmmo(gun, true);
+//   GameGuns.SetFireRate(gun, 2);   GameGuns.SetRecoil(gun, 0.5f);   GameGuns.Restore(gun);
+//
+// The rest is for Unity's thread only. Changes are for that one gun and are gone when it is.
+public static unsafe class GameGuns
+{
+    // The gun in that hand, also when the hand is on a part of it, such as a grip.
+    public static FirearmBase? Held(ControllerHand hand) =>
+        Player.I?.GetInteractionHand((Input_XRHand)hand)?.HoldingInteractable?.GetComponentInParent<FirearmBase>(true);
+
+    // --- shots ---------------------------------------------------------------------------------------
+
+    // The game calls its Fire directly, where a hook can't see it, but each gun notes the frame of its last
+    // shot. So several shots of one gun in one frame, such as both barrels, count as one.
+
+    static readonly object adding = new();
+    static volatile Action<FirearmBase, bool>[] fired = [];
+    static bool watching;
+
+    static readonly Dictionary<nint, int> lastShot = [];
+    static GcHandle? guns;   // the game's array of the guns in the scene, which keeps them readable
+    static int searched = int.MaxValue, nextSearch;
+
+    // For each shot of any gun, with whether the player holds it. At most a frame after the shot; for a gun
+    // that has only just appeared, at most 40.
+    public static void WhenFired(Action<FirearmBase, bool> action)
+    {
+        lock (adding) fired = [.. fired, action];
+        Watch();
+    }
+
+    static void Watch()
+    {
+        lock (adding)
+        {
+            if (watching) return;
+            watching = true;
+        }
+        GameLoop.EveryFrame(Look);
+    }
+
+    static void Look()
+    {
+        int frame = Time.frameCount;
+        if (frame >= nextSearch) Search(frame);
+        nint all = guns!.Target;
+        for (int i = 0; i < Il2Cpp.ArrayLength(all); i++)
+        {
+            var gun = new FirearmBase(Il2Cpp.ArrayData<nint>(all)[i]);
+            int last = gun.lastFireAudioFrame;
+            if (last == lastShot[gun]) continue;
+            lastShot[gun] = last;
+            if (H3Game.UnityEngine.Object.IsNativeObjectAlive(gun)) Shot(gun);
+        }
+    }
+
+    static void Search(int frame)
+    {
+        nint found = H3Game.UnityEngine.Object.FindObjectsByType(FirearmBase.GameClass.TypeObject, FindObjectsSortMode.None);
+        var fresh = new GcHandle(found);
+        guns?.Dispose();
+        guns = fresh;
+        var there = new HashSet<nint>(new Span<nint>(Il2Cpp.ArrayData<nint>(found), (int)Il2Cpp.ArrayLength(found)).ToArray());
+        foreach (nint gone in lastShot.Keys.Where(g => !there.Contains(g)).ToArray()) lastShot.Remove(gone);
+        foreach (nint gun in there)
+        {
+            // One that has fired since the last search gets a number that differs, so that Look tells about it.
+            int last = new FirearmBase(gun).lastFireAudioFrame;
+            lastShot.TryAdd(gun, last > searched ? last - 1 : last);
+        }
+        searched = frame;
+        nextSearch = frame + 40;
+    }
+
+    static void Shot(FirearmBase gun)
+    {
+        bool held = false;
+        try
+        {
+            held = gun.IsHeld();
+            if (Known(gun) is { Infinite: true }) Refill(gun);
+        }
+        catch (Exception e)
+        {
+            Log.Error("after a shot", e);
+        }
+        foreach (Action<FirearmBase, bool> action in fired)
+        {
+            try
+            {
+                action(gun, held);
+            }
+            catch (Exception e)
+            {
+                Log.Error("when a gun fired", e);
+            }
+        }
+    }
+
+    // --- rounds --------------------------------------------------------------------------------------
+
+    static T[] Real<T>(IEnumerable<T?>? things) where T : Il2CppObject => things?.Where(t => t != null).Select(t => t!).ToArray() ?? [];
+
+    static Chamber[] Chambers(FirearmBase gun) => gun.GetComponent<Revolver>() is { } revolver
+        ? Real(revolver.cylinder?.chambers)
+        : Real(Real(gun.GetBarrels()).Select(b => b.chamber));
+
+    // The ones in the gun now, fixed ones included.
+    static Magazine[] Magazines(FirearmBase gun) => Real(
+        Real(gun.GetMagazineWells()).Select(w => w.CurrentMagazine).Concat(Real(gun.GetInternalMagazines()).Select(m => m.magazine)));
+
+    static bool UsesMagazines(FirearmBase gun) => gun.GetMagazineWells() is { Length: > 0 } || gun.GetInternalMagazines() is { Length: > 0 };
+
+    // Whether a round that can be fired is in the chamber (for a revolver, in any).
+    public static bool IsLoaded(FirearmBase gun) => Chambers(gun).Any(c => c.LoadedRound() is { fired: false });
+
+    // How many it can still fire: in the magazine and the chamber. While the bolt moves, the round that is
+    // on its way between them isn't counted.
+    public static int Rounds(FirearmBase gun) =>
+        Chambers(gun).Count(c => c.LoadedRound() is { fired: false }) + Magazines(gun).Sum(m => m.RoundCount());
+
+    // What it fires next: the round in the chamber, or else in the magazine. Null when it is empty.
+    // GameItems.NameOf gives its name.
+    public static ItemDef? Round(FirearmBase gun) =>
+        Chambers(gun).Select(c => c.LoadedRound()).FirstOrDefault(r => r is { fired: false })?.def
+        ?? Magazines(gun).Select(First).FirstOrDefault(r => r != null);
+
+    static ItemDef? First(Magazine magazine) => magazine.RoundCount() > 0 ? magazine.RoundHolder?.GetRound(0)?.def : null;
+
+    // Fills the magazine and the chamber, and gives how many rounds that took. round: which kind, else the
+    // kind that is in the gun or that the game gives it. Rounds that don't fit the gun aren't loaded, and
+    // those already in it stay. The chamber is left alone while the action is open. It doesn't cock the gun:
+    // gun.SetHammerCocked(true) does.
+    public static int FillUp(FirearmBase gun, ItemDef? round = null)
+    {
+        int added = FillMagazines(gun, round);
+        // One that fires from an open bolt has nothing in the chamber until then.
+        bool feeds = UsesMagazines(gun);
+        if (feeds && (gun.IsActionOpen() || gun.GetComponent<SelfLoadingFirearm>()?.fireControlGroup?.HasOpenBoltSear == true)) return added;
+        round ??= Usual(gun);
+        if (round == null) return added;
+        foreach (Chamber chamber in Chambers(gun))
+        {
+            RoundData? now = chamber.LoadedRound();
+            if (now is { fired: false }) continue;
+            RoundData made = NewRound(round);
+            if (!RoundHolder.IsRoundCompatible(made, chamber.compatibleRoundTypes)) continue;
+            while (chamber.roundHolder!.RoundCount() > 0) chamber.roundHolder.RemoveRound(0);
+            chamber.LoadRound(made, true);
+            added++;
+        }
+        return added;
+    }
+
+    static int FillMagazines(FirearmBase gun, ItemDef? round)
+    {
+        int added = 0;
+        foreach (Magazine magazine in Magazines(gun))
+        {
+            ItemDef? kind = round ?? First(magazine) ?? Usual(gun);
+            if (kind == null) continue;
+            for (int i = 0; i < 1000; i++)
+            {
+                RoundData made = NewRound(kind);
+                if (!magazine.CanLoadRound(made)) break;
+                // At the far end: the bolt may just be taking the first one.
+                magazine.RoundHolder!.LoadRound(made, magazine.RoundCount());
+                added++;
+            }
+        }
+        return added;
+    }
+
+    // The kind in the gun, spent ones too, or else what the game gives it.
+    static ItemDef? Usual(FirearmBase gun) =>
+        Round(gun) ?? Chambers(gun).Select(c => c.LoadedRound()?.def).FirstOrDefault(d => d != null)
+        ?? GameItems.Of(gun.gameObject!)?.GetProperty<ItemFirearmDef>()?.DefaultRounds?.FirstOrDefault(d => d != null);
+
+    static RoundData NewRound(ItemDef item)
+    {
+        var made = new RoundData(RoundData.GameClass.New());
+        RoundData.GameClass.Method(".ctor", "Footlong.Content.ItemDef").Invoke(made, item);
+        return made;
+    }
+
+    // Puts an empty magazine that fits into a gun that has none. Null if the game has no such magazine or it
+    // can't go in. FillUp fills it.
+    public static Magazine? AddMagazine(FirearmBase gun)
+    {
+        MagazineWell? well = Real(gun.GetMagazineWells()).FirstOrDefault(w => w.CurrentMagazine == null);
+        if (well == null) return null;
+        HashSet<string?> fits = [.. well._compatibleContainerTypes?.Select(t => t.RefId) ?? []];
+        float usual = GameItems.Of(gun.gameObject!)?.GetProperty<ItemFirearmDef>()?.Capacity ?? 0;
+        ItemDef? item = GameItems.With<ItemRoundContainerDef>()
+            .Select(i => (Item: i, Def: i.GetProperty<ItemRoundContainerDef>()!))
+            .Where(m => !m.Def._type.IsEmpty && fits.Contains(m.Def._type.RefId))
+            .OrderBy(m => MathF.Abs(m.Def.Capacity - usual)).FirstOrDefault().Item;
+        if (item == null) return null;
+        GameObject? made = GameItems.Spawn(item, well.transform!.position, well.transform.rotation);
+        Magazine? magazine = made?.GetComponentInChildren<Magazine>();
+        if (magazine != null && well.TryInsertMagazine(magazine, 1, true))
+        {
+            if (!well.HasLockedMagazine) well.LockMagazine(true);
+            return magazine;
+        }
+        if (made != null) H3Game.UnityEngine.Object.Destroy(made);
+        return null;
+    }
+
+    // --- changes -------------------------------------------------------------------------------------
+
+    // What a gun was like before we changed it; null for what we didn't.
+    sealed class Change
+    {
+        public required GcHandle Gun;   // weak: an address can be used again later
+        public float? FireRate, Recoil;
+        public FireMode? Mode;
+        public bool Infinite;
+    }
+
+    static readonly List<Change> changes = [];
+
+    static Change? Known(FirearmBase gun) => changes.Find(c => c.Gun.Target == gun.Ptr);
+
+    static Change ChangeOf(FirearmBase gun)
+    {
+        foreach (Change c in changes)
+            if (c.Gun.Target == 0) c.Gun.Dispose();
+        changes.RemoveAll(c => c.Gun.Target == 0);
+        Change? known = Known(gun);
+        if (known == null) changes.Add(known = new Change { Gun = GcHandle.Weak(gun) });
+        return known;
+    }
+
+    // Fills it now and after every shot, so the magazine never runs out. The gun still works as always: a
+    // bolt has to be worked, and a gun that takes magazines needs one in it. In guns without a magazine, such
+    // as revolvers, the spent case becomes a new round.
+    public static void SetInfiniteAmmo(FirearmBase gun, bool on)
+    {
+        Change change = ChangeOf(gun);
+        if (on == change.Infinite) return;
+        change.Infinite = on;
+        if (!on) return;
+        FillUp(gun);
+        nextSearch = 0;
+        Watch();
+    }
+
+    public static bool HasInfiniteAmmo(FirearmBase gun) => Known(gun) is { Infinite: true };
+
+    static void Refill(FirearmBase gun)
+    {
+        if (UsesMagazines(gun))
+        {
+            FillMagazines(gun, null);
+            return;
+        }
+        foreach (Chamber chamber in Chambers(gun))
+        {
+            if (chamber.LoadedRound() is not { fired: true } spent) continue;
+            spent.fired = false;
+            chamber.OnContentsChanged();   // shows it and weighs it again
+        }
+    }
+
+    // How fast the gun's own mechanism runs: 2 is twice as fast as it was, 1 as it was. False for guns that
+    // are worked by hand.
+    public static bool SetFireRate(FirearmBase gun, float times)
+    {
+        if (gun.GetComponent<SelfLoadingFirearm>() is not { } self) return false;
+        self.timescale = (ChangeOf(gun).FireRate ??= self.timescale) * times;
+        return true;
+    }
+
+    // How hard it kicks: 0 not at all, 1 as it was.
+    public static bool SetRecoil(FirearmBase gun, float times)
+    {
+        if (gun.recoil is not { } recoil) return false;
+        recoil.recoilFactor = (ChangeOf(gun).Recoil ??= recoil.recoilFactor) * times;
+        return true;
+    }
+
+    // Compared to how it was: 1 if nothing was changed.
+    public static float FireRate(FirearmBase gun) => Times(gun.GetComponent<SelfLoadingFirearm>()?.timescale, Known(gun)?.FireRate);
+    public static float Recoil(FirearmBase gun) => Times(gun.recoil?.recoilFactor, Known(gun)?.Recoil);
+
+    static float Times(float? now, float? before) => now is { } n && before is { } b && b != 0 ? n / b : 1;
+
+    // The positions of its selector: Safe, SemiAuto, Burst, FullAuto. Without one, only the mode it always has.
+    public static List<FireMode> Modes(FirearmBase gun)
+    {
+        List<FireMode> modes = [.. Real(gun.GetComponent<SelfLoadingFirearm>()?.fireControlGroup?.selectors?.selectors)
+            .SelectMany(s => Real(s.selectorPositions)).Select(p => (FireMode)p.type).Distinct()];
+        return modes.Count > 0 ? modes : [Mode(gun)];
+    }
+
+    public static FireMode Mode(FirearmBase gun) => (FireMode)gun.GetFiringMode();
+
+    // As the player does with the selector, so only to one of Modes; false for others.
+    public static bool SetMode(FirearmBase gun, FireMode mode)
+    {
+        if (!Modes(gun).Contains(mode)) return false;
+        FireMode now = Mode(gun);
+        if (now == mode) return true;
+        ChangeOf(gun).Mode ??= now;
+        gun.SetFiringMode((GameMode)mode);
+        return true;
+    }
+
+    // Undoes the four Set... functions above.
+    public static void Restore(FirearmBase gun)
+    {
+        if (Known(gun) is not { } change) return;
+        if (change.FireRate is { } rate) gun.GetComponent<SelfLoadingFirearm>()!.timescale = rate;
+        if (change.Recoil is { } kick && gun.recoil is { } recoil) recoil.recoilFactor = kick;
+        if (change.Mode is { } mode) gun.SetFiringMode((GameMode)mode);
+        change.Gun.Dispose();
+        changes.Remove(change);
+    }
+}

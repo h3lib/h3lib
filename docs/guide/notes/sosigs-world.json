@@ -1,0 +1,4811 @@
+{
+ "Footlong.Sosig": {
+  "area": "Sosigs",
+  "summary": "One Sosig: the sausage people of the game, friend or enemy. It ties together its brain, body, hands and legs (locomotor). Get one from GameSosigs.Spawn, GameSosigs.WhenAppears or GameSosigs.All.",
+  "sure": "tested",
+  "use": "GameSosigs.WhenAppears(sosig =>\n{\n    sosig.ListenModifySpeed(speed => speed.Value *= 0.5f);   // this one walks at half speed\n    Log.Info($\"{sosig.profile?.DisplayName}, team {sosig.team}\");\n});",
+  "members": {
+   "brain": {
+    "note": "Decides what it does, sees and says. See SosigBrain.",
+    "sure": "clear"
+   },
+   "body": {
+    "note": "Its four links, blood (\"mustard\"), wounds, stagger and death. See SosigBody. The game's death event is on here: body.ListenOnDie.",
+    "sure": "tested"
+   },
+   "hands": {
+    "note": "What it holds, aims, throws and reloads. See SosigHands.",
+    "sure": "clear"
+   },
+   "locomotor": {
+    "note": "Walking, running, turning and doors. See SosigLocomotor.",
+    "sure": "clear"
+   },
+   "scannable": {
+    "note": "The part the player's scanner reads.",
+    "sure": "clear"
+   },
+   "team": {
+    "note": "Friendly, Hostile or Infected. Set it by spawning with that team. Changing it later may not reach the AI, which keeps its own copy of the team.",
+    "sure": "clear"
+   },
+   "profile": {
+    "note": "The SosigProfile it was made from: name, stats, outfit, weapons.",
+    "sure": "tested"
+   },
+   "identity": {
+    "note": "Which named character it is, such as an NPC of the hub. Probably empty for ordinary Sosigs.",
+    "sure": "guess"
+   },
+   "stats": {
+    "note": "Its seven skills and its toughness. The object belongs to the profile, so changing its numbers probably changes every Sosig with the same profile. Use ListenModifyStats for just one.",
+    "sure": "guess"
+   },
+   "linkStats": {
+    "note": "How much damage each of the four links takes. Shared in the same way as stats.",
+    "sure": "clear"
+   },
+   "aiVisual": {
+    "note": "How visible it is to other AI.",
+    "sure": "clear"
+   },
+   "inGrinder": {
+    "note": "True while a SosigGrinder is pulling it in.",
+    "sure": "clear"
+   },
+   "Dead": {
+    "note": "Whether it is dead. A dead Sosig stays in the scene for a while.",
+    "sure": "tested"
+   },
+   "Alive": {
+    "note": "Whether it is dead. A dead Sosig stays in the scene for a while.",
+    "sure": "tested"
+   },
+   "Squad": {
+    "note": "The squad it is in and its place in it.",
+    "sure": "clear"
+   },
+   "IsInSquad": {
+    "note": "The squad it is in and its place in it.",
+    "sure": "clear"
+   },
+   "IsSquadLeader": {
+    "note": "The squad it is in and its place in it.",
+    "sure": "clear"
+   },
+   "IsSquadFollower": {
+    "note": "The squad it is in and its place in it.",
+    "sure": "clear"
+   },
+   "ModifySpeed": {
+    "note": "Asked each time it wants its speed, so a listener can change it. In H3Lib: sosig.ListenModifySpeed(v => v.Value *= 2). Stop the listener to undo it.",
+    "sure": "tested"
+   },
+   "ModifySpeedGlobal": {
+    "note": "The same for every Sosig at once: Footlong.Sosig.ListenModifySpeedGlobal. The Chill and Grill weathers slow Sosigs with a function of this shape.",
+    "sure": "tested"
+   },
+   "ModifyStats": {
+    "note": "Asked for each skill: you get which one (SosigStats) and its value, and may change the value. Made for buffs; the buff drone (WeenieModuleBuffing) has functions of exactly this shape.",
+    "sure": "guess"
+   },
+   "ModifyDamageResist": {
+    "note": "Asked for each damage on this Sosig, before it counts. Set the numbers in the SosigDamage to 0 to make it invulnerable, or multiply them.",
+    "sure": "guess"
+   },
+   "ModifyDamageResistGlobal": {
+    "note": "The same for every Sosig. A good place for a \"Sosigs take double damage\" mod.",
+    "sure": "guess"
+   },
+   "AddToSquad": {
+    "note": "Puts it in a squad, as leader or follower. Make the squad with AIManager.CreateSquad.",
+    "sure": "clear"
+   },
+   "RemoveFromSquad": {
+    "note": "Leaves the squad, or becomes its leader.",
+    "sure": "clear"
+   },
+   "PromoteToSquadLeader": {
+    "note": "Leaves the squad, or becomes its leader.",
+    "sure": "clear"
+   },
+   "GetStat": {
+    "note": "One of its skills, most likely after ModifyStats has had its say.",
+    "sure": "guess"
+   },
+   "GetNPCChatLine": {
+    "note": "Its voice line for a chat moment, such as a greeting.",
+    "sure": "clear"
+   },
+   "GetDamageSource": {
+    "note": "The name and weapon to put on damage it deals, as \"killed by\" shows.",
+    "sure": "clear"
+   },
+   "StartedScanning": {
+    "note": "Called when the player starts to scan it. It then says its \"scanned\" line, judging by scanTalkDelay.",
+    "sure": "guess"
+   },
+   "DestroySosig": {
+    "note": "Takes it out of the scene at once. The two switches say whether what it holds and what it wears goes too.",
+    "sure": "tested"
+   },
+   "ApplySpeedModifiers": {
+    "note": "Run all the Modify functions above, its own and the global ones. For the speed one this was seen in a test.",
+    "sure": "clear"
+   },
+   "ApplyDamageResistModifiers": {
+    "note": "Run all the Modify functions above, its own and the global ones. For the speed one this was seen in a test.",
+    "sure": "clear"
+   },
+   "BodyStateChange": {
+    "note": "Called when the body goes limp, gets up or dies.",
+    "sure": "guess"
+   },
+   "OnUpdate": {
+    "note": "Run each frame and each physics step, by the game's UpdateManager. They are not Unity messages.",
+    "sure": "clear"
+   },
+   "OnFixedUpdate": {
+    "note": "Run each frame and each physics step, by the game's UpdateManager. They are not Unity messages.",
+    "sure": "clear"
+   },
+   "Start": {
+    "note": "Unity message, once per Sosig. H3Lib's GameSosigs.WhenAppears is easier.",
+    "sure": "clear"
+   },
+   "Write": {
+    "note": "Copies its state to the AI system. Called by the game, not by you.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Sosig/SpeedModifier": {
+  "area": "Sosigs",
+  "summary": "The kind of function behind Sosig.ModifySpeed. With H3Lib you give a lambda to ListenModifySpeed instead.",
+  "sure": "tested"
+ },
+ "Footlong.Sosig/StatModifier": {
+  "area": "Sosigs",
+  "summary": "The kind of function behind Sosig.ModifyStats. With H3Lib: sosig.ListenModifyStats((stat, value) => ...).",
+  "sure": "clear"
+ },
+ "Footlong.Sosig/DamageResistModifier": {
+  "area": "Sosigs",
+  "summary": "The kind of function behind Sosig.ModifyDamageResist. With H3Lib: sosig.ListenModifyDamageResist(damage => ...).",
+  "sure": "clear"
+ },
+ "Footlong.Sosig/SoundState": {
+  "area": "Sosigs",
+  "summary": "When this Sosig last made each wound sound, so that they don't pile up.",
+  "sure": "clear"
+ },
+ "Footlong.Sosig/SosigComp": {
+  "area": "Sosig AI",
+  "summary": "The link from an AI entity back to its Sosig.",
+  "sure": "clear"
+ },
+ "Footlong.AIManager": {
+  "area": "Sosigs",
+  "summary": "The manager of all Sosigs in the scene: spawning, squads, speech and the sounds AI can hear. There is one: AIManager.I. H3Lib's GameSosigs wraps the most useful parts.",
+  "sure": "tested",
+  "use": "// Lure every Sosig in earshot to a spot\nAIManager.I?.SoundEvent(position, AIAudio_SoundType.Gunshot, 1f, 50f, AIManager_Team.Friendly);",
+  "members": {
+   "sosigs": {
+    "note": "The list of Sosigs in the scene, dead ones included. A spawned one joins it a frame later.",
+    "sure": "tested"
+   },
+   "squads": {
+    "note": "All squads.",
+    "sure": "clear"
+   },
+   "onSosigSpawned": {
+    "note": "Tells you about each spawned Sosig. The ones that stand in the hub from the start did not come through here in our tests; GameSosigs.WhenAppears finds those too.",
+    "sure": "tested"
+   },
+   "SpawnSosigNonDeterminstic": {
+    "note": "Makes a Sosig from a profile, right away. noLoot true means it has nothing to take when dead. The misspelling is the game's own.",
+    "sure": "tested"
+   },
+   "SpawnSosig": {
+    "note": "The same with a seed, so its random outfit and weapons come out the same each time for the same seed.",
+    "sure": "clear"
+   },
+   "SpawnSosigAsync": {
+    "note": "The same without making the game wait while the models load. It returns an Awaitable; onSpawned gets the Sosig.",
+    "sure": "clear"
+   },
+   "PreloadSosig": {
+    "note": "Loads what a profile needs beforehand, so that spawning it later doesn't hitch. Release it when done.",
+    "sure": "guess"
+   },
+   "DestroySosig": {
+    "note": "Removes a Sosig. What happens to its things isn't clear; Sosig.DestroySosig lets you choose.",
+    "sure": "clear"
+   },
+   "CreateSquad": {
+    "note": "A new empty squad. Then sosig.AddToSquad(squad, true) for the leader.",
+    "sure": "clear"
+   },
+   "SoundEvent": {
+    "note": "Makes a sound that only AI hears, so Sosigs may come and look. The player hears nothing. The team is probably who made it; Sosigs of that team would not mind.",
+    "sure": "guess"
+   },
+   "IllegalEventVisual": {
+    "note": "Lets Sosigs who see that spot notice a crime by someone, such as stealing. Neutral guards then get angry, by the badness.",
+    "sure": "guess"
+   },
+   "DemoralizingEventVisual": {
+    "note": "Something scary to see for one team, such as a friend being torn apart. Sosigs who lose their nerve flee.",
+    "sure": "guess"
+   },
+   "EnvironmentLineCast": {
+    "note": "Is there a wall between two points? It uses the layers in environmentLayerMask.",
+    "sure": "clear"
+   },
+   "GetPathLength": {
+    "note": "Length of a walking path.",
+    "sure": "clear"
+   },
+   "StatEffects": {
+    "note": "The table of what each skill level does. See SosigStatEffects.",
+    "sure": "clear"
+   },
+   "statEffects": {
+    "note": "The table of what each skill level does. See SosigStatEffects.",
+    "sure": "clear"
+   },
+   "defaultNeutralThreatAssessment": {
+    "note": "How fast a neutral Sosig loses patience, for profiles that don't say.",
+    "sure": "guess"
+   },
+   "friendlyFireLayerMask": {
+    "note": "What a Sosig checks for in its line of fire before it shoots.",
+    "sure": "guess"
+   },
+   "speechChannel_toPlayer": {
+    "note": "How many Sosigs may talk at once, for each kind of speech.",
+    "sure": "clear"
+   },
+   "speechChannel_idle": {
+    "note": "How many Sosigs may talk at once, for each kind of speech.",
+    "sure": "clear"
+   },
+   "speechChannel_pain": {
+    "note": "How many Sosigs may talk at once, for each kind of speech.",
+    "sure": "clear"
+   },
+   "CheckGlobalCooldown": {
+    "note": "Stop Sosigs from all saying the same line at once.",
+    "sure": "clear"
+   },
+   "SetGlobalCooldown": {
+    "note": "Stop Sosigs from all saying the same line at once.",
+    "sure": "clear"
+   },
+   "defaultSounds": {
+    "note": "How loud shots and explosions are to AI, with and without a silencer.",
+    "sure": "clear"
+   },
+   "defaultMeleeBluntSounds": {
+    "note": "Hit sounds for melee weapons without their own.",
+    "sure": "clear"
+   },
+   "defaultMeleeBladeSound": {
+    "note": "Hit sounds for melee weapons without their own.",
+    "sure": "clear"
+   },
+   "npcDialogBoxPrefab": {
+    "note": "The box with answers you see when talking to an NPC.",
+    "sure": "clear"
+   },
+   "npcNotificationPrefab": {
+    "note": "The mark above an NPC who has something to say.",
+    "sure": "guess"
+   },
+   "UpdateSquads": {
+    "note": "Looks after the squads. Called by the game.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AIManager/Team": {
+  "area": "Sosigs",
+  "summary": "Who fights whom. The player counts as Friendly, as far as we can tell from the names. Infected is a side of its own, used by nanite-infected machines.",
+  "sure": "guess",
+  "members": {
+   "Friendly": {
+    "note": "The player's side.",
+    "sure": "guess"
+   },
+   "Hostile": {
+    "note": "Enemies of the player.",
+    "sure": "guess"
+   },
+   "Infected": {
+    "note": "Probably attacks both others.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.AIManager/SosigSquad": {
+  "area": "Sosigs",
+  "summary": "A leader and the Sosigs who follow. Followers walk with the leader through SosigBehaviorSquad.",
+  "sure": "clear",
+  "members": {
+   "leader": {
+    "note": "Who is in it. Change it through the Sosig's own AddToSquad, RemoveFromSquad and PromoteToSquadLeader.",
+    "sure": "clear"
+   },
+   "followers": {
+    "note": "Who is in it. Change it through the Sosig's own AddToSquad, RemoveFromSquad and PromoteToSquadLeader.",
+    "sure": "clear"
+   },
+   "autoAssignNewLeader": {
+    "note": "When the leader dies, a follower takes over.",
+    "sure": "clear"
+   },
+   "autoDispose": {
+    "note": "The squad goes away by itself when it is empty.",
+    "sure": "guess"
+   },
+   "AreAllFollowersNearLeader": {
+    "note": "Whether they have kept up. MaxFollowerDistance is the limit.",
+    "sure": "clear"
+   },
+   "Dissolve": {
+    "note": "Ends the squad. Its Sosigs stay.",
+    "sure": "clear"
+   },
+   "HasLeader": {
+    "note": "Whether there is a leader.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AIManager/SpeechChannel": {
+  "area": "Sosigs",
+  "summary": "A number of voices that can speak at the same time for one kind of speech.",
+  "sure": "clear",
+  "members": {
+   "maxVoices": {
+    "note": "Raise it to let more Sosigs talk at once.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AIManager/SosigPreload": {
+  "area": "Sosigs",
+  "summary": "Holds the models that PreloadSosig loaded. Loaded tells when they are ready; call Release when you no longer need them.",
+  "sure": "guess"
+ },
+ "Footlong.AIManager/DefaultSounds": {
+  "area": "Sosigs",
+  "summary": "The AI loudness of gunshots, silenced or not and faster than sound or not, and of explosions.",
+  "sure": "clear",
+  "members": {
+   "GetGunshot": {
+    "note": "Picks the profile for a kind of shot.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBody": {
+  "area": "Sosigs",
+  "summary": "A Sosig's body: four links on joints, its blood (called mustard), stagger, posture and death. Get it with sosig.body.",
+  "sure": "tested",
+  "use": "sosig.body!.ListenOnTakeDamage(d => Log.Info($\"lost {d.mustardLossInstant} mustard, stagger {d.staggerDamage}\"));\nsosig.body!.ListenOnDie(() => Log.Info(\"dead\"));\nsosig.body!.GoBallistic(3f);   // knocks it over for about 3 seconds",
+  "members": {
+   "Die": {
+    "note": "Kills it. An empty damage (default) is fine: sosig.body.Die(default).",
+    "sure": "tested"
+   },
+   "OnDie": {
+    "note": "Raised when it dies: body.ListenOnDie. Tested for a kill by Die.",
+    "sure": "tested"
+   },
+   "onTakeDamage": {
+    "note": "Raised for each damage it takes, with the worked out numbers: body.ListenOnTakeDamage.",
+    "sure": "clear"
+   },
+   "OnGoBallistic": {
+    "note": "Raised when it goes limp and falls.",
+    "sure": "clear"
+   },
+   "onBodyStateChange": {
+    "note": "Raised when BodyState changes.",
+    "sure": "clear"
+   },
+   "OnLinkConnectionsChanged": {
+    "note": "Raised when it is cut or blown apart, or put together again.",
+    "sure": "clear"
+   },
+   "GoBallistic": {
+    "note": "Knocks it off its feet for a number of seconds. \"Ballistic\" is the game's word for limp, like a ragdoll.",
+    "sure": "clear"
+   },
+   "RecoverFromBallistic": {
+    "note": "Gets back up. The second one probably only when it can stand there.",
+    "sure": "guess"
+   },
+   "AttemptToRecoverFromBallistic": {
+    "note": "Gets back up. The second one probably only when it can stand there.",
+    "sure": "guess"
+   },
+   "BodyState": {
+    "note": "InControl, Ballistic (limp) or Dead.",
+    "sure": "clear"
+   },
+   "BodyPose": {
+    "note": "Standing, Crouching or Prone. Set it with SetBodyPose; its behavior may change it again soon after.",
+    "sure": "clear"
+   },
+   "SetBodyState": {
+    "note": "Forces a state. For killing and knocking over, Die and GoBallistic are safer.",
+    "sure": "guess"
+   },
+   "Revive": {
+    "note": "Brings a dead Sosig back. Whether it also gets its blood and its AI back needs a test.",
+    "sure": "guess"
+   },
+   "Dead": {
+    "note": "Whether it is dead.",
+    "sure": "tested"
+   },
+   "FullyInControl": {
+    "note": "On its feet and not still getting up.",
+    "sure": "clear"
+   },
+   "links": {
+    "note": "Its four links. 0 is the lower legs, 1 the upper legs, 2 the torso, 3 the head, judging by the names in SosigWearable's HardAttach.",
+    "sure": "guess"
+   },
+   "HeadLink": {
+    "note": "The head, and the link that holds the rest up.",
+    "sure": "clear"
+   },
+   "CoreLink": {
+    "note": "The head, and the link that holds the rest up.",
+    "sure": "clear"
+   },
+   "Mustard": {
+    "note": "Blood left. It dies when it runs out, most likely. The full amount is MustardVolume in its stats.",
+    "sure": "guess"
+   },
+   "mustard": {
+    "note": "Blood left. It dies when it runs out, most likely. The full amount is MustardVolume in its stats.",
+    "sure": "guess"
+   },
+   "SetMustard": {
+    "note": "Sets the blood.",
+    "sure": "clear"
+   },
+   "DepleteMustard": {
+    "note": "Takes blood. Left out of H3Lib's wrappers, as its damage is a Nullable; use SetMustard.",
+    "sure": "clear"
+   },
+   "HealMustard": {
+    "note": "Gives blood back, slows the bleeding, repairs the links. Together these heal it; the medic drones have the same three speeds.",
+    "sure": "clear"
+   },
+   "HealBleeding": {
+    "note": "Gives blood back, slows the bleeding, repairs the links. Together these heal it; the medic drones have the same three speeds.",
+    "sure": "clear"
+   },
+   "HealIntegrity": {
+    "note": "Gives blood back, slows the bleeding, repairs the links. Together these heal it; the medic drones have the same three speeds.",
+    "sure": "clear"
+   },
+   "AddBleeding": {
+    "note": "Makes it bleed from a place. H3Lib has the version with a position, a direction and a transform.",
+    "sure": "clear"
+   },
+   "bleedRate": {
+    "note": "How fast it bleeds now.",
+    "sure": "clear"
+   },
+   "hasMustard": {
+    "note": "Whether it has blood at all. False could be how unbleeding ones work.",
+    "sure": "clear"
+   },
+   "Concuss": {
+    "note": "Dazes it for a number of seconds.",
+    "sure": "clear"
+   },
+   "Concussed": {
+    "note": "Dazed or stunned right now.",
+    "sure": "clear"
+   },
+   "Stunned": {
+    "note": "Dazed or stunned right now.",
+    "sure": "clear"
+   },
+   "Hobble": {
+    "note": "Breaks its legs, so it can't walk well.",
+    "sure": "clear"
+   },
+   "BreakBack": {
+    "note": "Breaks the back, or the neck. A broken neck most likely kills.",
+    "sure": "guess"
+   },
+   "NeckBreak": {
+    "note": "Breaks the back, or the neck. A broken neck most likely kills.",
+    "sure": "guess"
+   },
+   "isHobbled": {
+    "note": "Whether that has happened.",
+    "sure": "clear"
+   },
+   "isBackBroken": {
+    "note": "Whether that has happened.",
+    "sure": "clear"
+   },
+   "PainShudder": {
+    "note": "Makes it flinch. Not in H3Lib's wrappers because of a Nullable.",
+    "sure": "clear"
+   },
+   "Stabbed": {
+    "note": "Called when a blade goes in or cuts along it; plays the voice lines.",
+    "sure": "guess"
+   },
+   "Sliced": {
+    "note": "Called when a blade goes in or cuts along it; plays the voice lines.",
+    "sure": "guess"
+   },
+   "ExplodeLink": {
+    "note": "Blows up one link, with gore.",
+    "sure": "clear"
+   },
+   "UnExplodeLink": {
+    "note": "Put a link back. Perhaps for healing or testing.",
+    "sure": "guess"
+   },
+   "UnSeverLink": {
+    "note": "Put a link back. Perhaps for healing or testing.",
+    "sure": "guess"
+   },
+   "SeverLink": {
+    "note": "Cuts the body in two at that link's joint.",
+    "sure": "clear"
+   },
+   "AreLinksConnected": {
+    "note": "Whether two links still hang together.",
+    "sure": "clear"
+   },
+   "staggerThreshold": {
+    "note": "How much it takes to make it stagger, daze or stun. Raise them for a Sosig that keeps walking through shots.",
+    "sure": "clear"
+   },
+   "concussionThreshold": {
+    "note": "How much it takes to make it stagger, daze or stun. Raise them for a Sosig that keeps walking through shots.",
+    "sure": "clear"
+   },
+   "stunThreshold": {
+    "note": "How much it takes to make it stagger, daze or stun. Raise them for a Sosig that keeps walking through shots.",
+    "sure": "clear"
+   },
+   "staggerAmount": {
+    "note": "How close it is to those now. They fade with time.",
+    "sure": "clear"
+   },
+   "headTraumaAmount": {
+    "note": "How close it is to those now. They fade with time.",
+    "sure": "clear"
+   },
+   "staggerRecoverySpeed": {
+    "note": "How fast and how soon they fade.",
+    "sure": "clear"
+   },
+   "staggerRecoveryDelay": {
+    "note": "How fast and how soon they fade.",
+    "sure": "clear"
+   },
+   "headTraumaRecoverySpeed": {
+    "note": "How fast and how soon they fade.",
+    "sure": "clear"
+   },
+   "headTraumaRecoveryDelay": {
+    "note": "How fast and how soon they fade.",
+    "sure": "clear"
+   },
+   "despawnAfterDeath": {
+    "note": "Whether the body disappears after a while. Set it to false to keep bodies; many of them cost frame rate.",
+    "sure": "clear"
+   },
+   "DespawnCoroutine": {
+    "note": "The disappearing after death.",
+    "sure": "clear"
+   },
+   "wearing": {
+    "note": "The clothes and armour it has on.",
+    "sure": "clear"
+   },
+   "CanWear": {
+    "note": "Whether something fits, putting it on, and taking it off.",
+    "sure": "clear"
+   },
+   "WearWearable": {
+    "note": "Whether something fits, putting it on, and taking it off.",
+    "sure": "clear"
+   },
+   "RemoveWearable": {
+    "note": "Whether something fits, putting it on, and taking it off.",
+    "sure": "clear"
+   },
+   "TookDamage": {
+    "note": "Called for damage on one of its links. Better listen to onTakeDamage.",
+    "sure": "clear"
+   },
+   "Teleport": {
+    "note": "Moves the whole body from one place to another without tearing it. The walking agent may also have to be moved.",
+    "sure": "guess"
+   },
+   "VFX": {
+    "note": "The blood and gore effects it uses. GoreManager swaps in confetti here, judging by the name.",
+    "sure": "guess"
+   },
+   "showStatusSymbols": {
+    "note": "Whether symbols such as \"suppressed\" float above it.",
+    "sure": "clear"
+   },
+   "standForceStrength": {
+    "note": "How hard it holds itself up, and making it weaker for a while.",
+    "sure": "clear"
+   },
+   "WeakenStandForce": {
+    "note": "How hard it holds itself up, and making it weaker for a while.",
+    "sure": "clear"
+   },
+   "LoosenJoints": {
+    "note": "Limp or firm joints.",
+    "sure": "clear"
+   },
+   "TightenJoints": {
+    "note": "Limp or firm joints.",
+    "sure": "clear"
+   },
+   "inControlPlayerHoldForce": {
+    "note": "How strongly you can drag it, and with the Muscle Meat power-up tear it apart.",
+    "sure": "guess"
+   },
+   "ballisticPlayerHoldForce": {
+    "note": "How strongly you can drag it, and with the Muscle Meat power-up tear it apart.",
+    "sure": "guess"
+   },
+   "muscleMeatPlayerHoldForce": {
+    "note": "How strongly you can drag it, and with the Muscle Meat power-up tear it apart.",
+    "sure": "guess"
+   },
+   "muscleMeatRipForce": {
+    "note": "How strongly you can drag it, and with the Muscle Meat power-up tear it apart.",
+    "sure": "guess"
+   },
+   "PlayerHasMuscleMeat": {
+    "note": "Whether the player has that power-up now.",
+    "sure": "clear"
+   },
+   "goreSettingOff": {
+    "note": "Whether gore is off in the settings.",
+    "sure": "clear"
+   },
+   "GetAllStored": {
+    "note": "What it carries in pockets and pouches, and those pockets. They return a sequence the wrappers give as a bare pointer.",
+    "sure": "clear"
+   },
+   "GetAllStorages": {
+    "note": "What it carries in pockets and pouches, and those pockets. They return a sequence the wrappers give as a bare pointer.",
+    "sure": "clear"
+   },
+   "TryStoreInInventory": {
+    "note": "Puts an item in its pockets if there is room.",
+    "sure": "clear"
+   },
+   "DropWearablesOnDeathCoroutine": {
+    "note": "Clothes that fall off.",
+    "sure": "clear"
+   },
+   "RemoveLinkClothingCoroutine": {
+    "note": "Clothes that fall off.",
+    "sure": "clear"
+   },
+   "LinkGrabbed": {
+    "note": "Called when the player grabs it.",
+    "sure": "clear"
+   },
+   "leaningStrength": {
+    "note": "How it leans and bobs while it walks and stands. Only looks.",
+    "sure": "clear"
+   },
+   "leaningMaxAngle": {
+    "note": "How it leans and bobs while it walks and stands. Only looks.",
+    "sure": "clear"
+   },
+   "bobSpeedMult": {
+    "note": "How it leans and bobs while it walks and stands. Only looks.",
+    "sure": "clear"
+   },
+   "slouchHeight": {
+    "note": "How it leans and bobs while it walks and stands. Only looks.",
+    "sure": "clear"
+   },
+   "casualLeanMaxAngle": {
+    "note": "How it leans and bobs while it walks and stands. Only looks.",
+    "sure": "clear"
+   },
+   "severSound": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   },
+   "explodeSound": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   },
+   "bleedSound": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   },
+   "footstepSound": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   },
+   "cutSound": {
+    "note": "Its sounds.",
+    "sure": "clear"
+   },
+   "Setup": {
+    "note": "Called by the Sosig when it starts and is removed.",
+    "sure": "clear"
+   },
+   "Cleanup": {
+    "note": "Called by the Sosig when it starts and is removed.",
+    "sure": "clear"
+   },
+   "OnUpdate": {
+    "note": "Each frame and physics step. Called by the Sosig, not by Unity.",
+    "sure": "clear"
+   },
+   "OnFixedUpdate": {
+    "note": "Each frame and physics step. Called by the Sosig, not by Unity.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBody/EBodyState": {
+  "area": "Sosigs",
+  "summary": "What the body is doing: InControl (on its feet), Ballistic (limp, falling or lying) or Dead.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBody/EBodyPose": {
+  "area": "Sosigs",
+  "summary": "Standing, Crouching or Prone (lying down).",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBody/StatusSymbol": {
+  "area": "Sosigs",
+  "summary": "The symbols above a Sosig's head: in combat, investigating, suppressed, blinded, concussed, unconscious or fleeing.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBody/StatusSymbolRenderer": {
+  "area": "Sosigs",
+  "summary": "Draws those symbols.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBody/DemoralizationConstants": {
+  "area": "Sosigs",
+  "summary": "How much it scares other Sosigs to see a death, a friend cut in half, or a link blown up.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigLink": {
+  "area": "Sosigs",
+  "summary": "One of the four sausage links of a Sosig. Bullets, blades and blunt hits arrive here and are then passed to the body.",
+  "sure": "clear",
+  "use": "foreach (SosigLink link in sosig.body!.links!) link.Integrity = link.startIntegrity;   // repaired",
+  "members": {
+   "body": {
+    "note": "The body it is part of.",
+    "sure": "clear"
+   },
+   "linkIndex": {
+    "note": "0 to 3, from the legs up to the head.",
+    "sure": "clear"
+   },
+   "Integrity": {
+    "note": "How whole the link is, now and at the start. At nothing it bursts, most likely.",
+    "sure": "guess"
+   },
+   "startIntegrity": {
+    "note": "How whole the link is, now and at the start. At nothing it bursts, most likely.",
+    "sure": "guess"
+   },
+   "OnHit": {
+    "note": "Called for each bullet or fragment that hits it. The place to see hits before damage is worked out. The game probably calls it through an interface (IGetHit), so a hook on it should see the calls.",
+    "sure": "guess"
+   },
+   "BluntHit": {
+    "note": "Called for a punch or a blow with something.",
+    "sure": "clear"
+   },
+   "ShockwaveHit": {
+    "note": "Called for the blast of an explosion.",
+    "sure": "clear"
+   },
+   "OnWearableHit": {
+    "note": "Called when armour or clothes on this link were hit; only a part of the damage passes on.",
+    "sure": "clear"
+   },
+   "TakeHitDamage": {
+    "note": "The common end of the above: works out the damage and does it.",
+    "sure": "clear"
+   },
+   "DamageIntegrity": {
+    "note": "Damages the link itself, without blood loss.",
+    "sure": "clear"
+   },
+   "Explode": {
+    "note": "Bursts the link.",
+    "sure": "clear"
+   },
+   "UnExplode": {
+    "note": "Makes a burst link whole.",
+    "sure": "guess"
+   },
+   "SeverJoint": {
+    "note": "Cuts it from the link below. SosigBody.SeverLink does the rest too, such as sounds.",
+    "sure": "clear"
+   },
+   "BreakJoint": {
+    "note": "Breaks the joint but leaves it hanging. For the back and the neck.",
+    "sure": "clear"
+   },
+   "RestoreJoint": {
+    "note": "Mends a broken joint.",
+    "sure": "guess"
+   },
+   "PartiallySever": {
+    "note": "Cuts part of the way through; severedness is how far.",
+    "sure": "clear"
+   },
+   "severedness": {
+    "note": "Cuts part of the way through; severedness is how far.",
+    "sure": "clear"
+   },
+   "IsExploded": {
+    "note": "What has happened to it.",
+    "sure": "clear"
+   },
+   "IsJointBroken": {
+    "note": "What has happened to it.",
+    "sure": "clear"
+   },
+   "IsJointSevered": {
+    "note": "What has happened to it.",
+    "sure": "clear"
+   },
+   "SetJointLimit": {
+    "note": "How far it bends and how stiff it is.",
+    "sure": "clear"
+   },
+   "SetJointStrength": {
+    "note": "How far it bends and how stiff it is.",
+    "sure": "clear"
+   },
+   "surfaceMaterial": {
+    "note": "What it is made of to bullets. Armour changes it.",
+    "sure": "clear"
+   },
+   "UpdateLinkMaterial": {
+    "note": "Sets that again after clothes went on or off.",
+    "sure": "clear"
+   },
+   "shellDamagePassthrough": {
+    "note": "What gets through its armour: when stopped, when pierced, and how much it staggers.",
+    "sure": "guess"
+   },
+   "shellDamagePassthroughOnPenetration": {
+    "note": "What gets through its armour: when stopped, when pierced, and how much it staggers.",
+    "sure": "guess"
+   },
+   "shellStaggerStrength": {
+    "note": "What gets through its armour: when stopped, when pierced, and how much it staggers.",
+    "sure": "guess"
+   },
+   "BluntMustardDamagePerSecondCap": {
+    "note": "The most that blunt hits can do per second, so that rattling a stick inside a Sosig isn't deadly. They are constants built into the code, so a mod can't change them.",
+    "sure": "clear"
+   },
+   "BluntIntegrityDamagePerSecondCap": {
+    "note": "The most that blunt hits can do per second, so that rattling a stick inside a Sosig isn't deadly. They are constants built into the code, so a mod can't change them.",
+    "sure": "clear"
+   },
+   "StartCut": {
+    "note": "A blade goes in, moves and comes out.",
+    "sure": "clear"
+   },
+   "UpdateCut": {
+    "note": "A blade goes in, moves and comes out.",
+    "sure": "clear"
+   },
+   "EndCut": {
+    "note": "A blade goes in, moves and comes out.",
+    "sure": "clear"
+   },
+   "Interactable": {
+    "note": "The part you can grab.",
+    "sure": "clear"
+   },
+   "rigidbody": {
+    "note": "Its physics body. Add force here to push the Sosig around; knock it over first.",
+    "sure": "clear"
+   },
+   "Stats": {
+    "note": "The stats of the whole Sosig.",
+    "sure": "clear"
+   },
+   "LinkStats": {
+    "note": "The stats of the whole Sosig.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigLink/CutState": {
+  "area": "Sosigs",
+  "summary": "How deep and how far along one blade has cut into this link.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigLocomotor": {
+  "area": "Sosigs",
+  "summary": "A Sosig's legs: walking over the navigation mesh, turning, ladders, doors and dodging. Get it with sosig.locomotor.",
+  "sure": "clear",
+  "use": "sosig.brain!.RemoveAllBehaviors();          // or its behavior sends it elsewhere\nsosig.locomotor!.Running = true;\nsosig.locomotor!.MoveTo(Player.I!.transform!.position);",
+  "members": {
+   "MoveTo": {
+    "note": "Walks to a place. Its behavior gives orders all the time, so yours only lasts if you take the behaviors away first.",
+    "sure": "clear"
+   },
+   "Destination": {
+    "note": "Where it is going, and whether it is there.",
+    "sure": "clear"
+   },
+   "AtDestination": {
+    "note": "Where it is going, and whether it is there.",
+    "sure": "clear"
+   },
+   "Running": {
+    "note": "Run, or walk calmly. With neither it goes at normalSpeed, most likely.",
+    "sure": "guess"
+   },
+   "Walking": {
+    "note": "Run, or walk calmly. With neither it goes at normalSpeed, most likely.",
+    "sure": "guess"
+   },
+   "Moving": {
+    "note": "Whether it is on the move.",
+    "sure": "clear"
+   },
+   "normalSpeed": {
+    "note": "Speeds in metres per second, before skills and Sosig.ModifySpeed.",
+    "sure": "clear"
+   },
+   "runSpeed": {
+    "note": "Speeds in metres per second, before skills and Sosig.ModifySpeed.",
+    "sure": "clear"
+   },
+   "walkSpeed": {
+    "note": "Speeds in metres per second, before skills and Sosig.ModifySpeed.",
+    "sure": "clear"
+   },
+   "crouchSpeed": {
+    "note": "Speeds in metres per second, before skills and Sosig.ModifySpeed.",
+    "sure": "clear"
+   },
+   "proneSpeed": {
+    "note": "Speeds in metres per second, before skills and Sosig.ModifySpeed.",
+    "sure": "clear"
+   },
+   "turnSpeedMax": {
+    "note": "How fast it turns.",
+    "sure": "clear"
+   },
+   "turnDamp": {
+    "note": "How fast it turns.",
+    "sure": "clear"
+   },
+   "dodgeSpeed": {
+    "note": "How it jumps aside, and how far.",
+    "sure": "clear"
+   },
+   "DodgeDist": {
+    "note": "How it jumps aside, and how far.",
+    "sure": "clear"
+   },
+   "Dodge": {
+    "note": "Jumps aside in a direction.",
+    "sure": "clear"
+   },
+   "FaceDirection": {
+    "note": "Look a certain way for a number of seconds, and stop that.",
+    "sure": "clear"
+   },
+   "ClearFacingDirection": {
+    "note": "Look a certain way for a number of seconds, and stop that.",
+    "sure": "clear"
+   },
+   "FaceAngleOffset": {
+    "note": "Turns it a bit away from where it would look. Used for looking around.",
+    "sure": "guess"
+   },
+   "ClearFaceAngleOffset": {
+    "note": "Turns it a bit away from where it would look. Used for looking around.",
+    "sure": "guess"
+   },
+   "nav": {
+    "note": "Unity's NavMeshAgent. To move a Sosig far, nav.Warp(position) is the usual Unity way, if the game build has it.",
+    "sure": "clear"
+   },
+   "Velocity": {
+    "note": "Its speed and direction now.",
+    "sure": "clear"
+   },
+   "IsOnNavMeshLink": {
+    "note": "Whether it is on a special piece of path: a ladder, a jump, a door.",
+    "sure": "clear"
+   },
+   "OnNavMeshLink": {
+    "note": "Whether it is on a special piece of path: a ladder, a jump, a door.",
+    "sure": "clear"
+   },
+   "OnNavMeshLinkExt": {
+    "note": "Whether it is on a special piece of path: a ladder, a jump, a door.",
+    "sure": "clear"
+   },
+   "ladderClimbSpeed": {
+    "note": "Speed on ladders.",
+    "sure": "clear"
+   },
+   "ladderDescendSpeed": {
+    "note": "Speed on ladders.",
+    "sure": "clear"
+   },
+   "UpdateNavMeshLinkTraversal": {
+    "note": "Moves it along such a piece.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigHands": {
+  "area": "Sosigs",
+  "summary": "Both hands of a Sosig: holding, aiming, throwing, catching and reloading. Get it with sosig.hands.",
+  "sure": "clear",
+  "use": "sosig.hands!.DropAll();     // disarm it",
+  "members": {
+   "DropAll": {
+    "note": "Drops what it holds.",
+    "sure": "clear"
+   },
+   "GetHand": {
+    "note": "The left or right hand, or the strong or weak one.",
+    "sure": "clear"
+   },
+   "DominantHand": {
+    "note": "Its strong and weak hand, and which side the strong one is.",
+    "sure": "clear"
+   },
+   "NonDominantHand": {
+    "note": "Its strong and weak hand, and which side the strong one is.",
+    "sure": "clear"
+   },
+   "dominantHandSide": {
+    "note": "Its strong and weak hand, and which side the strong one is.",
+    "sure": "clear"
+   },
+   "AimAt": {
+    "note": "Aims at a place for a number of seconds.",
+    "sure": "clear"
+   },
+   "GetAimTarget": {
+    "note": "Where it aims.",
+    "sure": "clear"
+   },
+   "aimTarget": {
+    "note": "Where it aims.",
+    "sure": "clear"
+   },
+   "aimQuality": {
+    "note": "How good its aim is right now; it gets better while aiming.",
+    "sure": "clear"
+   },
+   "WorsenAim": {
+    "note": "Spoils its aim by an amount. ChillWeather has a field for just this.",
+    "sure": "clear"
+   },
+   "aimSpeed": {
+    "note": "How fast it aims, how shaky, and how much moving targets and pain spoil it.",
+    "sure": "clear"
+   },
+   "aimNoiseFrequency": {
+    "note": "How fast it aims, how shaky, and how much moving targets and pain spoil it.",
+    "sure": "clear"
+   },
+   "aimReductionFromMovingTarget": {
+    "note": "How fast it aims, how shaky, and how much moving targets and pain spoil it.",
+    "sure": "clear"
+   },
+   "aimReductionFromDamage": {
+    "note": "How fast it aims, how shaky, and how much moving targets and pain spoil it.",
+    "sure": "clear"
+   },
+   "PrepareToCatch": {
+    "note": "Gets ready to catch something thrown at it.",
+    "sure": "guess"
+   },
+   "catchRadius": {
+    "note": "How close it must come, and how long it waits.",
+    "sure": "clear"
+   },
+   "catchWaitTime": {
+    "note": "How close it must come, and how long it waits.",
+    "sure": "clear"
+   },
+   "Reload": {
+    "note": "Reloads a gun with a piece of ammo; whether it is reloading now.",
+    "sure": "clear"
+   },
+   "Reloading": {
+    "note": "Reloads a gun with a piece of ammo; whether it is reloading now.",
+    "sure": "clear"
+   },
+   "onReload": {
+    "note": "Raised when it reloads.",
+    "sure": "clear"
+   },
+   "onPlayerGrabbedHeld": {
+    "note": "Raised when the player grabs what it is holding.",
+    "sure": "clear"
+   },
+   "gripStrength": {
+    "note": "How hard it is to pull things out of its hands.",
+    "sure": "clear"
+   },
+   "Stun": {
+    "note": "Stuns its hands for a while.",
+    "sure": "clear"
+   },
+   "stunned": {
+    "note": "Stuns its hands for a while.",
+    "sure": "clear"
+   },
+   "stunDuration": {
+    "note": "Stuns its hands for a while.",
+    "sure": "clear"
+   },
+   "CheckForWeapons": {
+    "note": "Whether it holds a melee weapon or a firearm.",
+    "sure": "clear"
+   },
+   "TeleportHeldItems": {
+    "note": "Takes what it holds along when it is moved at once.",
+    "sure": "clear"
+   },
+   "meleeHeightMinMax": {
+    "note": "How high it swings.",
+    "sure": "clear"
+   },
+   "meleeHeightRandomization": {
+    "note": "How high it swings.",
+    "sure": "clear"
+   },
+   "PlayerGrabbed": {
+    "note": "Called when the player takes hold of what it holds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigHands/Hand": {
+  "area": "Sosigs",
+  "summary": "One hand of a Sosig. Get it with sosig.hands.GetHand(...), or leftHand and rightHand.",
+  "sure": "clear",
+  "use": "SosigHoldable? held = sosig.hands!.DominantHand!.Holding;",
+  "members": {
+   "Holding": {
+    "note": "What is in this hand, or null.",
+    "sure": "clear"
+   },
+   "Available": {
+    "note": "Whether it is free.",
+    "sure": "clear"
+   },
+   "Grab": {
+    "note": "Takes something. The thing needs a SosigHoldable, so not every item works.",
+    "sure": "clear"
+   },
+   "Drop": {
+    "note": "Lets go.",
+    "sure": "clear"
+   },
+   "StoreOrDrop": {
+    "note": "Puts it in a pocket, or else drops it.",
+    "sure": "clear"
+   },
+   "TryStore": {
+    "note": "Puts it in a pocket, or else drops it.",
+    "sure": "clear"
+   },
+   "TakeOutOfInventory": {
+    "note": "Takes something from its pockets into this hand.",
+    "sure": "clear"
+   },
+   "Posture": {
+    "note": "How it holds the thing: at rest, from the hip, aimed, melee, shield, throwing, reloading or offering it to you.",
+    "sure": "clear"
+   },
+   "TryMeleeSwing": {
+    "note": "Swings if it can.",
+    "sure": "clear"
+   },
+   "TryThrow": {
+    "note": "Throws at a place, at a speed.",
+    "sure": "clear"
+   },
+   "ThrowRelease": {
+    "note": "The moment it lets go in a throw.",
+    "sure": "clear"
+   },
+   "KnockoutDamage": {
+    "note": "Hits on the weapon wear this down; at nothing the hand drops it.",
+    "sure": "clear"
+   },
+   "knockoutHealth": {
+    "note": "Hits on the weapon wear this down; at nothing the hand drops it.",
+    "sure": "clear"
+   },
+   "GetPlayerPullAmount": {
+    "note": "How hard you are pulling at it, against the Sosig's grip.",
+    "sure": "clear"
+   },
+   "CheckForPlayerGrab": {
+    "note": "How hard you are pulling at it, against the Sosig's grip.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigHands/Posture": {
+  "area": "Sosigs",
+  "summary": "The ways a hand can hold something. Offering is an NPC holding something out to you.",
+  "sure": "clear"
+ },
+ "Footlong.SosigHands/Side": {
+  "area": "Sosigs",
+  "summary": "Left or Right.",
+  "sure": "clear"
+ },
+ "Footlong.SosigHands/ReloadState": {
+  "area": "Sosigs",
+  "summary": "What a reload is doing: which gun and ammo, and what the hands held before.",
+  "sure": "clear"
+ },
+ "Footlong.SosigHands/PosturePoses": {
+  "area": "Sosigs",
+  "summary": "Where the hands are in each posture.",
+  "sure": "clear"
+ },
+ "Footlong.SosigHoldable": {
+  "area": "Sosigs",
+  "summary": "On anything a Sosig can hold: guns, melee weapons, shields, grenades, ammo. thing.GetComponent<SosigHoldable>() tells whether it is one.",
+  "sure": "clear",
+  "members": {
+   "Gun": {
+    "note": "The SosigGun if it is one.",
+    "sure": "clear"
+   },
+   "MeleeWeapon": {
+    "note": "The MeleeWeapon if it is one.",
+    "sure": "clear"
+   },
+   "Def": {
+    "note": "How a Sosig uses it. See ItemSosigHoldableDef.",
+    "sure": "clear"
+   },
+   "heldBy": {
+    "note": "The Sosig hand that holds it, and whether one does.",
+    "sure": "clear"
+   },
+   "IsBeingHeld": {
+    "note": "The Sosig hand that holds it, and whether one does.",
+    "sure": "clear"
+   },
+   "IsBeingHeldByPlayer": {
+    "note": "Whether you hold it.",
+    "sure": "clear"
+   },
+   "GetOwner": {
+    "note": "The Sosig who holds it.",
+    "sure": "clear"
+   },
+   "onGrab": {
+    "note": "Raised when a Sosig takes it or lets it go.",
+    "sure": "clear"
+   },
+   "onDrop": {
+    "note": "Raised when a Sosig takes it or lets it go.",
+    "sure": "clear"
+   },
+   "ForceDrop": {
+    "note": "Makes the Sosig let go of just this.",
+    "sure": "clear"
+   },
+   "PlayerGrabbed": {
+    "note": "Called when the player grabs it.",
+    "sure": "clear"
+   },
+   "aimSpeedMultiplier": {
+    "note": "How quickly it can be aimed; heavy guns are slow, presumably.",
+    "sure": "guess"
+   },
+   "PlayerInteractable": {
+    "note": "The parts that make it grabbable and storable for you.",
+    "sure": "clear"
+   },
+   "storable": {
+    "note": "The parts that make it grabbable and storable for you.",
+    "sure": "clear"
+   },
+   "OnHit": {
+    "note": "Called when a bullet hits it. That can knock it out of the hand.",
+    "sure": "clear"
+   },
+   "KnockoutStrength": {
+    "note": "Constants for knocking it away and for melee damage on the player. A mod can't change constants.",
+    "sure": "clear"
+   },
+   "PlayerMeleeDamageMul": {
+    "note": "Constants for knocking it away and for melee damage on the player. A mod can't change constants.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigGun": {
+  "area": "Sosigs",
+  "summary": "The simple gun that Sosigs shoot. It has no bolt or magazine like the player's guns: it counts rounds and fires bullets from the muzzle.",
+  "sure": "clear",
+  "use": "if (sosig.hands!.DominantHand!.Holding?.Gun is { } gun) gun.RoundsLeft = 0;   // out of ammo",
+  "members": {
+   "RoundsLeft": {
+    "note": "Rounds in it now, and how many it takes.",
+    "sure": "clear"
+   },
+   "Capacity": {
+    "note": "Rounds in it now, and how many it takes.",
+    "sure": "clear"
+   },
+   "TryToFire": {
+    "note": "Fires if it is ready.",
+    "sure": "clear"
+   },
+   "ReadyToFire": {
+    "note": "Whether enough time has passed and, probably, whether there are rounds.",
+    "sure": "guess"
+   },
+   "Reload": {
+    "note": "Fills it. The Sosig's reload movement is in SosigHands.Reload.",
+    "sure": "clear"
+   },
+   "fireMode": {
+    "note": "SemiAuto or Auto.",
+    "sure": "clear"
+   },
+   "semiAutoFireTimeRange": {
+    "note": "Seconds between shots.",
+    "sure": "clear"
+   },
+   "semiAutoMinFireTime": {
+    "note": "Seconds between shots.",
+    "sure": "clear"
+   },
+   "fullAutoFireTime": {
+    "note": "Seconds between shots.",
+    "sure": "clear"
+   },
+   "fullAutoBurstLengthRange": {
+    "note": "Rounds per burst, and the pause after it. Each is a range to pick from.",
+    "sure": "clear"
+   },
+   "fullAutoBurstSpacingRange": {
+    "note": "Rounds per burst, and the pause after it. Each is a range to pick from.",
+    "sure": "clear"
+   },
+   "ProjectileDef": {
+    "note": "What comes out: a bullet from a definition, or an object that flies.",
+    "sure": "clear"
+   },
+   "projectileType": {
+    "note": "What comes out: a bullet from a definition, or an object that flies.",
+    "sure": "clear"
+   },
+   "ProjectileCount": {
+    "note": "Pellets per shot, and spread.",
+    "sure": "clear"
+   },
+   "ProjectileSpreadDegrees": {
+    "note": "Pellets per shot, and spread.",
+    "sure": "clear"
+   },
+   "MuzzleVelocity": {
+    "note": "Speed of the bullet.",
+    "sure": "clear"
+   },
+   "velocityMultiplier": {
+    "note": "Speed of the bullet.",
+    "sure": "clear"
+   },
+   "rigidbodyProjectilePrefab": {
+    "note": "What it shoots when projectileType is Rigidbody, such as a grenade.",
+    "sure": "clear"
+   },
+   "reloadDuration": {
+    "note": "Seconds to reload.",
+    "sure": "clear"
+   },
+   "Recoil": {
+    "note": "The kick.",
+    "sure": "clear"
+   },
+   "recoilImpulse": {
+    "note": "The kick.",
+    "sure": "clear"
+   },
+   "Muzzle": {
+    "note": "Where the shot comes out, its flash and its sound.",
+    "sure": "clear"
+   },
+   "muzzleFlash": {
+    "note": "Where the shot comes out, its flash and its sound.",
+    "sure": "clear"
+   },
+   "ShotSound": {
+    "note": "Where the shot comes out, its flash and its sound.",
+    "sure": "clear"
+   },
+   "Holdable": {
+    "note": "The part that lets a Sosig hold it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigGun/FireMode": {
+  "area": "Sosigs",
+  "summary": "SemiAuto (one at a time) or Auto (bursts).",
+  "sure": "clear"
+ },
+ "Footlong.SosigGun/ProjectileType": {
+  "area": "Sosigs",
+  "summary": "Bullet, or Rigidbody for something that flies as a real object.",
+  "sure": "clear"
+ },
+ "Footlong.SosigMeleePlayerHitter": {
+  "area": "Sosigs",
+  "summary": "Checks whether a Sosig's melee weapon touches the player during a swing.",
+  "sure": "clear",
+  "members": {
+   "CheckForHit": {
+    "note": "True when it touches you.",
+    "sure": "clear"
+   },
+   "radius": {
+    "note": "The size of the area that hits.",
+    "sure": "clear"
+   },
+   "height": {
+    "note": "The size of the area that hits.",
+    "sure": "clear"
+   },
+   "center": {
+    "note": "The size of the area that hits.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigWearable": {
+  "area": "Sosigs",
+  "summary": "Clothes, a helmet or armour on a Sosig.",
+  "sure": "clear",
+  "members": {
+   "Def": {
+    "note": "Where it is worn and whether you can steal it.",
+    "sure": "clear"
+   },
+   "WornBy": {
+    "note": "Who wears it, and whether anyone does.",
+    "sure": "clear"
+   },
+   "Wearing": {
+    "note": "Who wears it, and whether anyone does.",
+    "sure": "clear"
+   },
+   "StartWearing": {
+    "note": "Puts it on or takes it off. SosigBody.WearWearable is the safer way.",
+    "sure": "clear"
+   },
+   "StopWearing": {
+    "note": "Puts it on or takes it off. SosigBody.WearWearable is the safer way.",
+    "sure": "clear"
+   },
+   "GrabbedWhileWorn": {
+    "note": "Called when the player pulls at it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigWearable/HardAttach": {
+  "area": "Sosigs",
+  "summary": "A hard part of a wearable, such as a helmet, fixed to one link.",
+  "sure": "clear"
+ },
+ "Footlong.SosigWearable/HardAttach/Link": {
+  "area": "Sosigs",
+  "summary": "Which link: lower legs 0, upper legs 1, torso 2, head 3.",
+  "sure": "clear"
+ },
+ "Footlong.SosigWearableDamageTransfer": {
+  "area": "Sosigs",
+  "summary": "Passes a hit on armour on to the link under it.",
+  "sure": "clear"
+ },
+ "Footlong.Content.SosigProfile": {
+  "area": "Sosigs",
+  "summary": "The recipe of a Sosig: name, body, stats, clothes, weapons, voice and what it does. The game has 50, among them \"Greydog\", \"SoSec Guard T1\" and \"Office Worker\". List them with GameSosigs.Profiles.",
+  "sure": "tested",
+  "use": "SosigProfile guard = GameSosigs.Find(\"SoSec Guard T1\")!;\nGameSosigs.Spawn(guard, position, AIManager_Team.Hostile);",
+  "members": {
+   "DisplayName": {
+    "note": "The name players see. Several profiles share one, so to be sure use the asset's own name, such as SProfile_Greydog_Fast.",
+    "sure": "tested"
+   },
+   "displayName": {
+    "note": "The name players see. Several profiles share one, so to be sure use the asset's own name, such as SProfile_Greydog_Fast.",
+    "sure": "tested"
+   },
+   "Stats": {
+    "note": "Its skills. Point it at another SosigStatsProfile for a stronger or weaker kind. This changes the profile for all that spawn after, until the game is closed.",
+    "sure": "clear"
+   },
+   "stats": {
+    "note": "Its skills. Point it at another SosigStatsProfile for a stronger or weaker kind. This changes the profile for all that spawn after, until the game is closed.",
+    "sure": "clear"
+   },
+   "LinkStats": {
+    "note": "Damage per link.",
+    "sure": "clear"
+   },
+   "linkStats": {
+    "note": "Damage per link.",
+    "sure": "clear"
+   },
+   "Outfit": {
+    "note": "What it may wear.",
+    "sure": "clear"
+   },
+   "outfit": {
+    "note": "What it may wear.",
+    "sure": "clear"
+   },
+   "Equipment": {
+    "note": "Its weapons and loot: a loot table or an item.",
+    "sure": "clear"
+   },
+   "equipment": {
+    "note": "Its weapons and loot: a loot table or an item.",
+    "sure": "clear"
+   },
+   "Behaviors": {
+    "note": "What it can do: fight, flee, search and so on. See SosigBehavior.",
+    "sure": "clear"
+   },
+   "behaviors": {
+    "note": "What it can do: fight, flee, search and so on. See SosigBehavior.",
+    "sure": "clear"
+   },
+   "Voice": {
+    "note": "Its lines.",
+    "sure": "clear"
+   },
+   "voice": {
+    "note": "Its lines.",
+    "sure": "clear"
+   },
+   "VFX": {
+    "note": "Its blood and gore.",
+    "sure": "clear"
+   },
+   "vfx": {
+    "note": "Its blood and gore.",
+    "sure": "clear"
+   },
+   "SosigBody": {
+    "note": "The item that is its body.",
+    "sure": "clear"
+   },
+   "sosigBody": {
+    "note": "The item that is its body.",
+    "sure": "clear"
+   },
+   "HoldInHandLeft": {
+    "note": "Whether it starts with a thing in that hand, and of which kind.",
+    "sure": "guess"
+   },
+   "HoldInHandRight": {
+    "note": "Whether it starts with a thing in that hand, and of which kind.",
+    "sure": "guess"
+   },
+   "HoldTypeLeft": {
+    "note": "Whether it starts with a thing in that hand, and of which kind.",
+    "sure": "guess"
+   },
+   "HoldTypeRight": {
+    "note": "Whether it starts with a thing in that hand, and of which kind.",
+    "sure": "guess"
+   },
+   "LeftHandedIncidence": {
+    "note": "The share of left-handed ones.",
+    "sure": "clear"
+   },
+   "IsCivilian": {
+    "note": "Whether killing it counts against you in the Facility score.",
+    "sure": "clear"
+   },
+   "isCivilian": {
+    "note": "Whether killing it counts against you in the Facility score.",
+    "sure": "clear"
+   },
+   "killPoints": {
+    "note": "Points for a kill in the Facility score.",
+    "sure": "clear"
+   },
+   "ShowInSosigSpawnGun": {
+    "note": "Whether the Sosig spawner gun lists it. The ones that are not made for tests, mostly.",
+    "sure": "tested"
+   },
+   "NeutralThreatAssessment": {
+    "note": "How quickly it gets angry when neutral.",
+    "sure": "clear"
+   },
+   "Role": {
+    "note": "Tags such as Guard or Boss, and SoSec or Greydog. Work orders use them.",
+    "sure": "clear"
+   },
+   "Family": {
+    "note": "Tags such as Guard or Boss, and SoSec or Greydog. Work orders use them.",
+    "sure": "clear"
+   },
+   "AIEntity": {
+    "note": "Whether other AI can see it. \"SoSecGuard_NoAi\" may have it off.",
+    "sure": "guess"
+   },
+   "aiEntity": {
+    "note": "Whether other AI can see it. \"SoSecGuard_NoAi\" may have it off.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.SosigProfile/TagSosigRole": {
+  "area": "Sosigs",
+  "summary": "What it is for: merchant, quest giver, worker, guard, alert response or boss.",
+  "sure": "clear"
+ },
+ "Footlong.Content.SosigProfile/TagSosigFamily": {
+  "area": "Sosigs",
+  "summary": "Who it belongs to: hub, science, engineering, office, SoSec (security), operator or Greydog.",
+  "sure": "clear"
+ },
+ "Footlong.Content.SosigStats": {
+  "area": "Sosigs",
+  "summary": "The seven skills of a Sosig. What each changes is in SosigStatEffects.",
+  "sure": "clear",
+  "members": {
+   "Alacrity": {
+    "note": "Quickness: moving, turning, dodging, jumping.",
+    "sure": "guess"
+   },
+   "Brawn": {
+    "note": "Strength: melee, recoil control, grip, throwing far.",
+    "sure": "guess"
+   },
+   "Perception": {
+    "note": "How far and wide it sees, how fast it notices, how well it hears.",
+    "sure": "guess"
+   },
+   "Reflex": {
+    "note": "Reaction, handling guns, swapping weapons, dodging.",
+    "sure": "guess"
+   },
+   "Coordination": {
+    "note": "Aiming and throwing accurately.",
+    "sure": "guess"
+   },
+   "Grit": {
+    "note": "Bearing pain, head hits, stagger and stuns; holding on to its weapon.",
+    "sure": "guess"
+   },
+   "Nerve": {
+    "note": "Courage: suppression, fear, fighting unarmed.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.SosigStatsProfile": {
+  "area": "Sosigs",
+  "summary": "The numbers behind a kind of Sosig: seven skills and its toughness. Shared by all with that profile.",
+  "sure": "clear",
+  "use": "// A tougher Greydog, for all that spawn from now on\nSosigStatsProfile stats = GameSosigs.Find(\"Greydog\")!.Stats.Asset!;\nstats._mustardVolume *= 2;",
+  "members": {
+   "Alacrity": {
+    "note": "The skills. SosigStatEffects has values for levels 1 to 10.",
+    "sure": "clear"
+   },
+   "Brawn": {
+    "note": "The skills. SosigStatEffects has values for levels 1 to 10.",
+    "sure": "clear"
+   },
+   "Perception": {
+    "note": "The skills. SosigStatEffects has values for levels 1 to 10.",
+    "sure": "clear"
+   },
+   "Reflex": {
+    "note": "The skills. SosigStatEffects has values for levels 1 to 10.",
+    "sure": "clear"
+   },
+   "Coordination": {
+    "note": "The skills. SosigStatEffects has values for levels 1 to 10.",
+    "sure": "clear"
+   },
+   "Grit": {
+    "note": "The skills. SosigStatEffects has values for levels 1 to 10.",
+    "sure": "clear"
+   },
+   "Nerve": {
+    "note": "The skills. SosigStatEffects has values for levels 1 to 10.",
+    "sure": "clear"
+   },
+   "DamageResistance": {
+    "note": "Takes away part of every damage. Whether it is a share (0 to 1) needs a look at real values.",
+    "sure": "guess"
+   },
+   "_damageResistance": {
+    "note": "Takes away part of every damage. Whether it is a share (0 to 1) needs a look at real values.",
+    "sure": "guess"
+   },
+   "DamageThreshold": {
+    "note": "Damage below this does nothing.",
+    "sure": "guess"
+   },
+   "_damageThreshold": {
+    "note": "Damage below this does nothing.",
+    "sure": "guess"
+   },
+   "HasMustard": {
+    "note": "Whether it bleeds.",
+    "sure": "clear"
+   },
+   "_hasMustard": {
+    "note": "Whether it bleeds.",
+    "sure": "clear"
+   },
+   "BleedingMultiplier": {
+    "note": "How fast it bleeds.",
+    "sure": "clear"
+   },
+   "_bleedingMultiplier": {
+    "note": "How fast it bleeds.",
+    "sure": "clear"
+   },
+   "MustardVolume": {
+    "note": "How much blood it has: its health.",
+    "sure": "clear"
+   },
+   "_mustardVolume": {
+    "note": "How much blood it has: its health.",
+    "sure": "clear"
+   },
+   "NaniteGrowthAmount": {
+    "note": "How many nanite lumps grow on it.",
+    "sure": "clear"
+   },
+   "_naniteGrowthAmount": {
+    "note": "How many nanite lumps grow on it.",
+    "sure": "clear"
+   },
+   "GetStat": {
+    "note": "One of the skills.",
+    "sure": "clear"
+   },
+   "Default": {
+    "note": "The stats for a Sosig without its own.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SosigLinkStatsProfile": {
+  "area": "Sosigs",
+  "summary": "How much damage each of the four links takes.",
+  "sure": "clear",
+  "members": {
+   "LinkStats": {
+    "note": "The numbers for link 0 to 3.",
+    "sure": "clear"
+   },
+   "_link0": {
+    "note": "Lower legs, upper legs, torso and head.",
+    "sure": "clear"
+   },
+   "_link1": {
+    "note": "Lower legs, upper legs, torso and head.",
+    "sure": "clear"
+   },
+   "_link2": {
+    "note": "Lower legs, upper legs, torso and head.",
+    "sure": "clear"
+   },
+   "_link3": {
+    "note": "Lower legs, upper legs, torso and head.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SosigLinkStatsProfile/SosigLinkStats": {
+  "area": "Sosigs",
+  "summary": "Multipliers for one link: damage to the link, stagger, head trauma, blood lost at once and bleeding; and what it is made of.",
+  "sure": "clear",
+  "members": {
+   "headTraumaDamageMultiplier": {
+    "note": "The one that makes hits to the head daze.",
+    "sure": "clear"
+   },
+   "linkMaterial": {
+    "note": "Its material for bullets.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigStatEffects": {
+  "area": "Sosigs",
+  "summary": "The table of what each skill does, from level 1 to 10: movement speed, sight, aim, courage and more. Get it with AIManager.I.StatEffects. Changing a curve changes all Sosigs.",
+  "sure": "clear",
+  "members": {
+   "movementSpeed": {
+    "note": "Moving.",
+    "sure": "clear"
+   },
+   "movementAcceleration": {
+    "note": "Moving.",
+    "sure": "clear"
+   },
+   "turningSpeed": {
+    "note": "Moving.",
+    "sure": "clear"
+   },
+   "dodgeDistance": {
+    "note": "Moving.",
+    "sure": "clear"
+   },
+   "sightDistance": {
+    "note": "Senses. Lower sightDistance for a stealth mod.",
+    "sure": "clear"
+   },
+   "sightFieldOfView": {
+    "note": "Senses. Lower sightDistance for a stealth mod.",
+    "sure": "clear"
+   },
+   "sightPerceptionTime": {
+    "note": "Senses. Lower sightDistance for a stealth mod.",
+    "sure": "clear"
+   },
+   "hearingDistance": {
+    "note": "Senses. Lower sightDistance for a stealth mod.",
+    "sure": "clear"
+   },
+   "recoil": {
+    "note": "Shooting. The precision ones are how good its aim is at worst and at best.",
+    "sure": "clear"
+   },
+   "aimImprovementSpeed": {
+    "note": "Shooting. The precision ones are how good its aim is at worst and at best.",
+    "sure": "clear"
+   },
+   "aimDeterioration": {
+    "note": "Shooting. The precision ones are how good its aim is at worst and at best.",
+    "sure": "clear"
+   },
+   "aimMinPrecision": {
+    "note": "Shooting. The precision ones are how good its aim is at worst and at best.",
+    "sure": "clear"
+   },
+   "aimMaxPrecision": {
+    "note": "Shooting. The precision ones are how good its aim is at worst and at best.",
+    "sure": "clear"
+   },
+   "gunHandlingSpeed": {
+    "note": "Handling weapons.",
+    "sure": "clear"
+   },
+   "weaponSwapSpeed": {
+    "note": "Handling weapons.",
+    "sure": "clear"
+   },
+   "meleeDamage": {
+    "note": "Melee.",
+    "sure": "clear"
+   },
+   "meleeSwingSpeed": {
+    "note": "Melee.",
+    "sure": "clear"
+   },
+   "meleeAggression": {
+    "note": "Melee.",
+    "sure": "clear"
+   },
+   "painSensitivity": {
+    "note": "Reactions to being hurt.",
+    "sure": "clear"
+   },
+   "headTraumaSensitivity": {
+    "note": "Reactions to being hurt.",
+    "sure": "clear"
+   },
+   "staggerSensitivity": {
+    "note": "Reactions to being hurt.",
+    "sure": "clear"
+   },
+   "staggerDuration": {
+    "note": "Reactions to being hurt.",
+    "sure": "clear"
+   },
+   "stunDuration": {
+    "note": "Reactions to being hurt.",
+    "sure": "clear"
+   },
+   "suppressionSensitivity": {
+    "note": "Courage.",
+    "sure": "clear"
+   },
+   "demoralizationSensitivity": {
+    "note": "Courage.",
+    "sure": "clear"
+   },
+   "unarmedBravery": {
+    "note": "Courage.",
+    "sure": "clear"
+   },
+   "paranoia": {
+    "note": "Courage.",
+    "sure": "clear"
+   },
+   "gripStrength": {
+    "note": "Holding on to its weapon, and resisting when you grab it.",
+    "sure": "clear"
+   },
+   "grabResistance": {
+    "note": "Holding on to its weapon, and resisting when you grab it.",
+    "sure": "clear"
+   },
+   "throwMaxDistance": {
+    "note": "Grenades.",
+    "sure": "clear"
+   },
+   "throwingInaccuracy": {
+    "note": "Grenades.",
+    "sure": "clear"
+   },
+   "GetReactionDelayCombined": {
+    "note": "These two depend on two skills each.",
+    "sure": "clear"
+   },
+   "GetJumpSpeedCombined": {
+    "note": "These two depend on two skills each.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigStatEffects/EffectCurve": {
+  "area": "Sosigs",
+  "summary": "One effect: which skill it depends on, and its value at levels 1 to 10 (v1 to v10).",
+  "sure": "clear",
+  "members": {
+   "Get": {
+    "note": "The value for a level or for a Sosig.",
+    "sure": "clear"
+   },
+   "minValue": {
+    "note": "The ends of the scale. v1 to v10 may be a share between them.",
+    "sure": "guess"
+   },
+   "maxValue": {
+    "note": "The ends of the scale. v1 to v10 may be a share between them.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.SosigOutfitProfile": {
+  "area": "Sosigs",
+  "summary": "What a kind of Sosig may wear, slot by slot.",
+  "sure": "clear",
+  "members": {
+   "GetOutfit": {
+    "note": "Picks clothes, by a seed or at random.",
+    "sure": "clear"
+   },
+   "GetOutfitNonDeterministic": {
+    "note": "Picks clothes, by a seed or at random.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SosigNeutralThreatAssessmentDef": {
+  "area": "Sosigs",
+  "summary": "How a neutral Sosig, such as a guard, gets angry: at which threat level, and how fast it calms down.",
+  "sure": "clear",
+  "members": {
+   "Threshold": {
+    "note": "Attacks above this.",
+    "sure": "clear"
+   },
+   "DecayRate": {
+    "note": "How fast it forgets.",
+    "sure": "clear"
+   },
+   "MaxValue": {
+    "note": "The most it can build up.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SosigSquadDef": {
+  "area": "Sosigs",
+  "summary": "A squad as content: a leader, followers and drones that go with them.",
+  "sure": "clear",
+  "members": {
+   "Leader": {
+    "note": "Who is in it.",
+    "sure": "clear"
+   },
+   "Followers": {
+    "note": "Who is in it.",
+    "sure": "clear"
+   },
+   "Bots": {
+    "note": "Who is in it.",
+    "sure": "clear"
+   },
+   "BotFollowTarget": {
+    "note": "Whom the drones follow and how closely.",
+    "sure": "clear"
+   },
+   "BotFollowDistance": {
+    "note": "Whom the drones follow and how closely.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SosigSquadDef/BotFollow": {
+  "area": "Sosigs",
+  "summary": "The drones follow the leader or a random member.",
+  "sure": "clear"
+ },
+ "Footlong.SosigProfilePool": {
+  "area": "Sosigs",
+  "summary": "A weighted list of Sosigs to pick from, as for alarm responders.",
+  "sure": "clear",
+  "members": {
+   "GetProfile": {
+    "note": "Picks one, by a seed or at random.",
+    "sure": "clear"
+   },
+   "GetProfileNonDeterministic": {
+    "note": "Picks one, by a seed or at random.",
+    "sure": "clear"
+   },
+   "ContainsProfile": {
+    "note": "Whether a kind is in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SosigHandAnim": {
+  "area": "Sosigs",
+  "summary": "A movement of the hands: a swing, a throw or a reload.",
+  "sure": "clear",
+  "members": {
+   "damageCurve": {
+    "note": "When in the swing it hurts.",
+    "sure": "guess"
+   },
+   "eventTime": {
+    "note": "When in it the thing is let go, for a throw.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.ItemSosigHoldableDef": {
+  "area": "Sosigs",
+  "summary": "The part of an item that says how Sosigs use it: gun, melee, shield, grenade or ammo, and at which range.",
+  "sure": "clear",
+  "members": {
+   "type": {
+    "note": "What kind of thing it is.",
+    "sure": "clear"
+   },
+   "optimalRange": {
+    "note": "At which distances it is best, and still used.",
+    "sure": "clear"
+   },
+   "usableRange": {
+    "note": "At which distances it is best, and still used.",
+    "sure": "clear"
+   },
+   "meleeStandoffDist": {
+    "note": "How far a Sosig keeps from you with it.",
+    "sure": "clear"
+   },
+   "playerMeleeDamage": {
+    "note": "Damage to the player per hit.",
+    "sure": "clear"
+   },
+   "meleeAttacks": {
+    "note": "Its swings.",
+    "sure": "clear"
+   },
+   "ammoType": {
+    "note": "Which ammo reloads it.",
+    "sure": "clear"
+   },
+   "visibleToAI": {
+    "note": "Whether Sosigs can see it lying around and pick it up.",
+    "sure": "guess"
+   },
+   "GetHoldPriority": {
+    "note": "Which of its weapons a Sosig takes first.",
+    "sure": "clear"
+   },
+   "IsWeapon": {
+    "note": "Quick checks.",
+    "sure": "clear"
+   },
+   "IsFirearm": {
+    "note": "Quick checks.",
+    "sure": "clear"
+   },
+   "IsMelee": {
+    "note": "Quick checks.",
+    "sure": "clear"
+   },
+   "IsShield": {
+    "note": "Quick checks.",
+    "sure": "clear"
+   },
+   "IsGrenade": {
+    "note": "Quick checks.",
+    "sure": "clear"
+   },
+   "IsAmmo": {
+    "note": "Quick checks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemSosigHoldableDef/Type": {
+  "area": "Sosigs",
+  "summary": "Primary firearm, sidearm, melee, shield, grenade, ammo or misc.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemSosigHoldableDef/AmmoType": {
+  "area": "Sosigs",
+  "summary": "The ammo kinds of Sosigs: pistol, shotgun, rifle, ordnance and energy.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemSosigHoldableDef/FirearmRange": {
+  "area": "Sosigs",
+  "summary": "Close to infinite. The distances are in FirearmRangeDistances.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemSosigHoldableDef/MeleeAttack": {
+  "area": "Sosigs",
+  "summary": "One kind of swing: movement, reach, damage and how often it is picked.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemSosigWearableDef": {
+  "area": "Sosigs",
+  "summary": "The part of an item that says how a Sosig wears it.",
+  "sure": "clear",
+  "members": {
+   "slots": {
+    "note": "Which places it takes up.",
+    "sure": "clear"
+   },
+   "canPlayerSteal": {
+    "note": "Whether you can pull it off.",
+    "sure": "clear"
+   },
+   "fallOffOnDeath": {
+    "note": "When it falls off.",
+    "sure": "clear"
+   },
+   "fallOffWhenLinkExplodes": {
+    "note": "When it falls off.",
+    "sure": "clear"
+   },
+   "materialOverrideHead": {
+    "note": "Armour: the link counts as this material to bullets.",
+    "sure": "clear"
+   },
+   "materialOverrideTorso": {
+    "note": "Armour: the link counts as this material to bullets.",
+    "sure": "clear"
+   },
+   "materialOverrideLegs": {
+    "note": "Armour: the link counts as this material to bullets.",
+    "sure": "clear"
+   },
+   "materialOverrideFeet": {
+    "note": "Armour: the link counts as this material to bullets.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemSosigWearableDef/Slot": {
+  "area": "Sosigs",
+  "summary": "The places on a Sosig: legs, torso, head, face, ears, belt, backpack and armour. They are flags, so one thing can take several.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemSosigBodyDef": {
+  "area": "Sosigs",
+  "summary": "Marks an item as a Sosig's body. It holds nothing itself.",
+  "sure": "clear"
+ },
+ "Footlong.ISosigStatProvider": {
+  "area": "Sosigs",
+  "summary": "Anything that can be asked for a skill, such as a Sosig.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBrain": {
+  "area": "Sosig AI",
+  "summary": "What a Sosig sees, hears, remembers and decides. It has a list of behaviors and runs the most urgent one. Get it with sosig.brain.",
+  "sure": "clear",
+  "use": "if (sosig.brain!.HasMainThreat) Log.Info(\"it has seen an enemy\");\nsosig.brain!.RemoveAllBehaviors();   // it stands still and does nothing\nsosig.brain!.Speak(SosigVoice_Line.Scanned);",
+  "members": {
+   "behaviors": {
+    "note": "What it can do now, and what it was given at the start.",
+    "sure": "clear"
+   },
+   "defaultBehaviors": {
+    "note": "What it can do now, and what it was given at the start.",
+    "sure": "clear"
+   },
+   "CurrentBehavior": {
+    "note": "What it is doing now. Its class tells: SosigBehaviorCombat, SosigBehaviorFlee and so on.",
+    "sure": "clear"
+   },
+   "AddBehavior": {
+    "note": "Gives it a behavior. It returns one, most likely its own copy: change that one, not the original. There is no simple way to add a behavior of your own class; reuse the game's.",
+    "sure": "guess"
+   },
+   "RemoveBehavior": {
+    "note": "Takes behaviors away. With none it should do nothing, handy for a dummy.",
+    "sure": "guess"
+   },
+   "RemoveAllBehaviors": {
+    "note": "Takes behaviors away. With none it should do nothing, handy for a dummy.",
+    "sure": "guess"
+   },
+   "HasBehavior": {
+    "note": "Look through them. The versions with a type in <> are generic, so use the one with a number and check the class.",
+    "sure": "clear"
+   },
+   "GetBehavior": {
+    "note": "Look through them. The versions with a type in <> are generic, so use the one with a number and check the class.",
+    "sure": "clear"
+   },
+   "TryGetBehavior": {
+    "note": "Look through them. The versions with a type in <> are generic, so use the one with a number and check the class. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "BehaviorCount": {
+    "note": "Look through them. The versions with a type in <> are generic, so use the one with a number and check the class.",
+    "sure": "clear"
+   },
+   "MainThreat": {
+    "note": "The enemy it cares about most, whether there is one, and how long it has seen it.",
+    "sure": "clear"
+   },
+   "HasMainThreat": {
+    "note": "The enemy it cares about most, whether there is one, and how long it has seen it.",
+    "sure": "clear"
+   },
+   "MainThreatSeeDuration": {
+    "note": "The enemy it cares about most, whether there is one, and how long it has seen it.",
+    "sure": "clear"
+   },
+   "Speak": {
+    "note": "Says a line, by kind (SosigVoice.Line) or a line asset. Returns whether it did: too many talkers or a cooldown stop it.",
+    "sure": "clear"
+   },
+   "StopSpeaking": {
+    "note": "Shuts it up; whether it talks now.",
+    "sure": "clear"
+   },
+   "Speaking": {
+    "note": "Shuts it up; whether it talks now.",
+    "sure": "clear"
+   },
+   "IsInRangeForSpeech": {
+    "note": "Only speaks when the player is within SpeakMaxDistance.",
+    "sure": "clear"
+   },
+   "Armed": {
+    "note": "Whether it has a usable weapon.",
+    "sure": "clear"
+   },
+   "GetMyWeapons": {
+    "note": "What it can fight with. A Sosig scans for it now and then, not all the time.",
+    "sure": "clear"
+   },
+   "GetAvailableHoldables": {
+    "note": "What it can fight with. A Sosig scans for it now and then, not all the time.",
+    "sure": "clear"
+   },
+   "IsWeaponUsable": {
+    "note": "Whether that weapon works, and whether it has ammo for it.",
+    "sure": "clear"
+   },
+   "HaveAmmoForGun": {
+    "note": "Whether that weapon works, and whether it has ammo for it.",
+    "sure": "clear"
+   },
+   "Suppression": {
+    "note": "Bullets passing close by build this up; above the threshold it takes cover.",
+    "sure": "clear"
+   },
+   "IsSuppressed": {
+    "note": "Bullets passing close by build this up; above the threshold it takes cover.",
+    "sure": "clear"
+   },
+   "SuppressionThreshold": {
+    "note": "Bullets passing close by build this up; above the threshold it takes cover.",
+    "sure": "clear"
+   },
+   "Demoralization": {
+    "note": "The same for fear; then it flees.",
+    "sure": "clear"
+   },
+   "IsDemoralized": {
+    "note": "The same for fear; then it flees.",
+    "sure": "clear"
+   },
+   "DemoralizeThreshold": {
+    "note": "The same for fear; then it flees.",
+    "sure": "clear"
+   },
+   "feelsFear": {
+    "note": "Whether it can be scared at all.",
+    "sure": "clear"
+   },
+   "visionSensor": {
+    "note": "Its eyes and ears: distance and angle. See AISensor.",
+    "sure": "clear"
+   },
+   "hearingSensor": {
+    "note": "Its eyes and ears: distance and angle. See AISensor.",
+    "sure": "clear"
+   },
+   "VisionSensor": {
+    "note": "Its eyes and ears: distance and angle. See AISensor.",
+    "sure": "clear"
+   },
+   "HearingSensor": {
+    "note": "Its eyes and ears: distance and angle. See AISensor.",
+    "sure": "clear"
+   },
+   "sightMemoryTime": {
+    "note": "How many seconds it remembers what it saw, heard and was after.",
+    "sure": "clear"
+   },
+   "soundMemoryTime": {
+    "note": "How many seconds it remembers what it saw, heard and was after.",
+    "sure": "clear"
+   },
+   "threatMemoryTime": {
+    "note": "How many seconds it remembers what it saw, heard and was after.",
+    "sure": "clear"
+   },
+   "hearingThreshold": {
+    "note": "Loud noise deafens it for a while; this is how loud something must be now to be heard.",
+    "sure": "guess"
+   },
+   "minimumHearingThreshold": {
+    "note": "Loud noise deafens it for a while; this is how loud something must be now to be heard.",
+    "sure": "guess"
+   },
+   "hearingRecoverySpeedMultiplier": {
+    "note": "Loud noise deafens it for a while; this is how loud something must be now to be heard.",
+    "sure": "guess"
+   },
+   "tickRate": {
+    "note": "How often it thinks. Slower thinking for far Sosigs could save frame rate.",
+    "sure": "guess"
+   },
+   "priorityTickRate": {
+    "note": "How often it thinks. Slower thinking for far Sosigs could save frame rate.",
+    "sure": "guess"
+   },
+   "entityThinkRate": {
+    "note": "How often it thinks. Slower thinking for far Sosigs could save frame rate.",
+    "sure": "guess"
+   },
+   "neutralSecurity": {
+    "note": "A neutral guard: only attacks after you do something wrong.",
+    "sure": "clear"
+   },
+   "neutralThreatAssessment": {
+    "note": "How soon a neutral one gets angry.",
+    "sure": "clear"
+   },
+   "memory": {
+    "note": "Last hit, last sound, and how annoyed it is with whom.",
+    "sure": "clear"
+   },
+   "TookDamage": {
+    "note": "Called when it is hurt, so it looks where that came from.",
+    "sure": "clear"
+   },
+   "PlayerGrabbedHeld": {
+    "note": "Called when you grab the weapon it is holding.",
+    "sure": "clear"
+   },
+   "MakeSensors": {
+    "note": "Creates its eyes and ears in the AI system. Changes to the sensors may need this again.",
+    "sure": "guess"
+   },
+   "SpawnPosition": {
+    "note": "Where it started. Wandering and guarding use it.",
+    "sure": "clear"
+   },
+   "SpawnDirection": {
+    "note": "Where it started. Wandering and guarding use it.",
+    "sure": "clear"
+   },
+   "ScavengeWeaponTarget": {
+    "note": "A weapon on the ground it wants.",
+    "sure": "clear"
+   },
+   "HasScavengeWeaponTarget": {
+    "note": "A weapon on the ground it wants.",
+    "sure": "clear"
+   },
+   "IsInDangerOfAggro": {
+    "note": "A neutral one close to attacking.",
+    "sure": "guess"
+   },
+   "OnThink": {
+    "note": "Called by the AI system with what the sensors found.",
+    "sure": "clear"
+   },
+   "ThreatPerception": {
+    "note": "The steps of that: enemies, sounds, near misses, scary things, crimes, and weapons lying around.",
+    "sure": "clear"
+   },
+   "HearingPerception": {
+    "note": "The steps of that: enemies, sounds, near misses, scary things, crimes, and weapons lying around.",
+    "sure": "clear"
+   },
+   "SuppressionPerception": {
+    "note": "The steps of that: enemies, sounds, near misses, scary things, crimes, and weapons lying around.",
+    "sure": "clear"
+   },
+   "DemoralizingPerception": {
+    "note": "The steps of that: enemies, sounds, near misses, scary things, crimes, and weapons lying around.",
+    "sure": "clear"
+   },
+   "IllegalEventPerception": {
+    "note": "The steps of that: enemies, sounds, near misses, scary things, crimes, and weapons lying around.",
+    "sure": "clear"
+   },
+   "WeaponSearchPerception": {
+    "note": "The steps of that: enemies, sounds, near misses, scary things, crimes, and weapons lying around.",
+    "sure": "clear"
+   },
+   "BehaviorTick": {
+    "note": "The steps of thinking: do the current behavior, choose the next, recover the ears.",
+    "sure": "clear"
+   },
+   "PriorityTick": {
+    "note": "The steps of thinking: do the current behavior, choose the next, recover the ears.",
+    "sure": "clear"
+   },
+   "HearingTick": {
+    "note": "The steps of thinking: do the current behavior, choose the next, recover the ears.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBrain/Memory": {
+  "area": "Sosig AI",
+  "summary": "What a Sosig remembers: the last hit, the last sound and how annoyed it is with each one.",
+  "sure": "clear",
+  "members": {
+   "AddNeutralThreatLevel": {
+    "note": "How annoyed a neutral Sosig is with somebody. Set to 0 to calm it down.",
+    "sure": "clear"
+   },
+   "SetNeutralThreatLevel": {
+    "note": "How annoyed a neutral Sosig is with somebody. Set to 0 to calm it down.",
+    "sure": "clear"
+   },
+   "GetNeutralThreatLevel": {
+    "note": "How annoyed a neutral Sosig is with somebody. Set to 0 to calm it down.",
+    "sure": "clear"
+   },
+   "RecordHit": {
+    "note": "Make it remember a hit or a sound, so that it goes and looks.",
+    "sure": "clear"
+   },
+   "RecordSound": {
+    "note": "Make it remember a hit or a sound, so that it goes and looks.",
+    "sure": "clear"
+   },
+   "TimeSinceHit": {
+    "note": "Seconds since then.",
+    "sure": "clear"
+   },
+   "TimeSinceHeardSound": {
+    "note": "Seconds since then.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBrain/Memory/HitMemory": {
+  "area": "Sosig AI",
+  "summary": "The last damage and when.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBrain/Memory/SoundMemory": {
+  "area": "Sosig AI",
+  "summary": "The last sound: how loud, what kind, where and when.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBrain/Memory/NeutralThreatLevel": {
+  "area": "Sosig AI",
+  "summary": "How annoyed it is with one other, and when that last grew.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBrain/ScavengableWeapon": {
+  "area": "Sosig AI",
+  "summary": "A weapon on the ground that a Sosig wants.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigSpawnParams": {
+  "area": "Sosig AI",
+  "summary": "Team and default job for a spawned Sosig: wander, guard, patrol, assault or shoot targets. Used by spawners.",
+  "sure": "clear",
+  "members": {
+   "InitializeSosig": {
+    "note": "Gives a Sosig this team and job.",
+    "sure": "clear"
+   },
+   "defaultBehaviourType": {
+    "note": "Which job. Fill in the fields that go with it, such as guardPoint for Guard.",
+    "sure": "clear"
+   },
+   "neutralSecurity": {
+    "note": "Makes it a neutral guard.",
+    "sure": "clear"
+   },
+   "noLoot": {
+    "note": "Nothing to take when it is dead.",
+    "sure": "clear"
+   },
+   "Copy": {
+    "note": "A copy, so you don't change the spawner's own.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigSpawnParams/DefaultBehaviorType": {
+  "area": "Sosig AI",
+  "summary": "None, Wander, Guard, Patrol, Assault or Plink (shoot at targets).",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehavior": {
+  "area": "Sosig AI",
+  "summary": "One thing a Sosig can do, such as fighting or wandering. They are assets; a Sosig's brain asks each how urgent it is and runs the winner. All the kinds below have the same functions.",
+  "sure": "clear",
+  "use": "if (sosig.brain!.CurrentBehavior is { } now && Il2Cpp.ClassOf(now.Ptr).Name == \"SosigBehaviorCombat\")\n    Log.Info(\"it is fighting\");",
+  "members": {
+   "PriorityTick": {
+    "note": "Returns how urgent this behavior is right now. The highest wins. LowPriority, MediumPriority and HighPriority are the usual values (constants). A hook here can switch a behavior off by returning a very low number.",
+    "sure": "guess"
+   },
+   "Tick": {
+    "note": "Does the work, while this is the current behavior.",
+    "sure": "clear"
+   },
+   "OnStart": {
+    "note": "Called when it becomes the current behavior and when it stops.",
+    "sure": "clear"
+   },
+   "OnStop": {
+    "note": "Called when it becomes the current behavior and when it stops.",
+    "sure": "clear"
+   },
+   "Init": {
+    "note": "Called once when the brain gets it.",
+    "sure": "clear"
+   },
+   "GetPerceptionMultiplier": {
+    "note": "How well the Sosig sees and hears during this. Alert ones see further than idle ones.",
+    "sure": "clear"
+   },
+   "GetStatusSymbol": {
+    "note": "Which symbol to show above its head meanwhile.",
+    "sure": "clear"
+   },
+   "UpdateThreatLevel": {
+    "note": "Lets the behavior decide how dangerous somebody is.",
+    "sure": "guess"
+   },
+   "TryFireGun": {
+    "note": "Shoots a gun at a place, with bursts and pauses, or right away.",
+    "sure": "clear"
+   },
+   "FireGun": {
+    "note": "Shoots a gun at a place, with bursts and pauses, or right away.",
+    "sure": "clear"
+   },
+   "onFireGun": {
+    "note": "Raised when it fires.",
+    "sure": "clear"
+   },
+   "FriendlyFireRaycast": {
+    "note": "Whether a friend is in the line of fire.",
+    "sure": "clear"
+   },
+   "AmHoldingWeapon": {
+    "note": "Whether it is armed, and drawing or putting away its weapons.",
+    "sure": "clear"
+   },
+   "HoldingGun": {
+    "note": "Whether it is armed, and drawing or putting away its weapons.",
+    "sure": "clear"
+   },
+   "BrandishWeapons": {
+    "note": "Whether it is armed, and drawing or putting away its weapons.",
+    "sure": "clear"
+   },
+   "NearbySosigCount": {
+    "note": "How many others are close.",
+    "sure": "clear"
+   },
+   "AmIAlone": {
+    "note": "How many others are close.",
+    "sure": "clear"
+   },
+   "HasBeenAttackedRecently": {
+    "note": "Whether it was hit in the last seconds.",
+    "sure": "clear"
+   },
+   "SampleNavMesh": {
+    "note": "Finds a place close by where it can walk.",
+    "sure": "clear"
+   },
+   "ExpirationTime": {
+    "note": "When this behavior removes itself, for short ones such as looking at something.",
+    "sure": "guess"
+   },
+   "active": {
+    "note": "Whether it is the current one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehavior/PerceptionMultiplier": {
+  "area": "Sosig AI",
+  "summary": "Multipliers for how far and wide a Sosig sees and how far it hears.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehavior/PerceptionMultiplierPresets": {
+  "area": "Sosig AI",
+  "summary": "The three usual ones: in combat, attentive and inattentive.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehavior/CombatContext": {
+  "area": "Sosig AI",
+  "summary": "Where the target is, how far and in which direction.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehavior/FireState": {
+  "area": "Sosig AI",
+  "summary": "When it last shot and shoots again, and where it is in a burst.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehavior/WeaponChooser": {
+  "area": "Sosig AI",
+  "summary": "Picks the best weapon for the distance to the target.",
+  "sure": "clear",
+  "members": {
+   "WeaponPriority": {
+    "note": "How good a weapon is now. Best one wins. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorCombat": {
+  "area": "Sosig AI",
+  "summary": "Fighting: shooting, dodging, crouching, taking cover, reloading and melee.",
+  "sure": "clear",
+  "members": {
+   "panicDistance": {
+    "note": "Too close: it backs off or shoots from the hip.",
+    "sure": "guess"
+   },
+   "randomMovementAmount": {
+    "note": "How much it moves about and dodges.",
+    "sure": "clear"
+   },
+   "evasionAmount": {
+    "note": "How much it moves about and dodges.",
+    "sure": "clear"
+   },
+   "randomCrouchAmount": {
+    "note": "How much it crouches, also to reload.",
+    "sure": "clear"
+   },
+   "reloadCrouchAmount": {
+    "note": "How much it crouches, also to reload.",
+    "sure": "clear"
+   },
+   "speakAmount": {
+    "note": "How much it talks.",
+    "sure": "clear"
+   },
+   "speakOnStartProbability": {
+    "note": "How much it talks.",
+    "sure": "clear"
+   },
+   "speakReloadProbability": {
+    "note": "How much it talks.",
+    "sure": "clear"
+   },
+   "walkSpeedADS": {
+    "note": "Speed while aiming.",
+    "sure": "clear"
+   },
+   "FirearmCombatTick": {
+    "note": "The two ways to fight.",
+    "sure": "clear"
+   },
+   "MeleeCombatTick": {
+    "note": "The two ways to fight.",
+    "sure": "clear"
+   },
+   "UpdateGunInHand": {
+    "note": "Aims and shoots one gun.",
+    "sure": "clear"
+   },
+   "GetFirearmCombatMovePosition": {
+    "note": "Where it wants to stand.",
+    "sure": "clear"
+   },
+   "GetMeleeCombatMovePosition": {
+    "note": "Where it wants to stand.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorCombat/MeleeState": {
+  "area": "Sosig AI",
+  "summary": "Whether it is coming closer, waiting or swinging.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehaviorAssault": {
+  "area": "Sosig AI",
+  "summary": "Goes to an area (an AssaultTarget) and moves about in it. The Hold Room sends its waves with this, judging by its fields.",
+  "sure": "guess",
+  "members": {
+   "assaultTarget": {
+    "note": "The area. Set it on the Sosig's own copy of the behavior.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorGuard": {
+  "area": "Sosig AI",
+  "summary": "Stands at a place and looks around. Hub NPCs and guards use it.",
+  "sure": "clear",
+  "members": {
+   "guardPointTransform": {
+    "note": "Where it stands and looks.",
+    "sure": "clear"
+   },
+   "guardPointPosition": {
+    "note": "Where it stands and looks.",
+    "sure": "clear"
+   },
+   "guardPointDirection": {
+    "note": "Where it stands and looks.",
+    "sure": "clear"
+   },
+   "lookAroundMaxAngle": {
+    "note": "How far and how often it looks about.",
+    "sure": "clear"
+   },
+   "lookAroundTime": {
+    "note": "How far and how often it looks about.",
+    "sure": "clear"
+   },
+   "attentive": {
+    "note": "Whether it is on its toes: sees better.",
+    "sure": "clear"
+   },
+   "customTalkLine": {
+    "note": "What it mutters and how often.",
+    "sure": "clear"
+   },
+   "talkAmount": {
+    "note": "What it mutters and how often.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorPatrol": {
+  "area": "Sosig AI",
+  "summary": "Walks along a PatrolRoute.",
+  "sure": "clear",
+  "members": {
+   "patrolRoute": {
+    "note": "The route.",
+    "sure": "clear"
+   },
+   "walk": {
+    "note": "Walks calmly instead of at normal speed.",
+    "sure": "clear"
+   },
+   "idle": {
+    "note": "Whether and how long it waits at each point.",
+    "sure": "clear"
+   },
+   "idleTimeMinMax": {
+    "note": "Whether and how long it waits at each point.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorWander": {
+  "area": "Sosig AI",
+  "summary": "Walks about, in a Volume or near where it started.",
+  "sure": "clear",
+  "members": {
+   "wanderVolume": {
+    "note": "The area. Without it, it uses simpleWanderMode.",
+    "sure": "clear"
+   },
+   "simpleWanderMode": {
+    "note": "Any way, or staying within a distance.",
+    "sure": "clear"
+   },
+   "simpleWanderRadius": {
+    "note": "Any way, or staying within a distance.",
+    "sure": "clear"
+   },
+   "idleTimeMinMax": {
+    "note": "How long it stands between walks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorWander/SimpleWander": {
+  "area": "Sosig AI",
+  "summary": "RandomWalk goes anywhere bit by bit; Constrained stays near one place.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehaviorFlee": {
+  "area": "Sosig AI",
+  "summary": "Runs away from danger. For civilians, the unarmed and the frightened.",
+  "sure": "clear",
+  "members": {
+   "fleeWhenUnarmed": {
+    "note": "When it flees, besides being scared.",
+    "sure": "clear"
+   },
+   "fleeDuringAlert": {
+    "note": "When it flees, besides being scared.",
+    "sure": "clear"
+   },
+   "fleeFromThreatDuration": {
+    "note": "How long it keeps running.",
+    "sure": "clear"
+   },
+   "fleeFromDamageDuration": {
+    "note": "How long it keeps running.",
+    "sure": "clear"
+   },
+   "GetFleePosition": {
+    "note": "Picks where to run.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorInvestigate": {
+  "area": "Sosig AI",
+  "summary": "Searches around a place in a growing circle. Alarm responders use it.",
+  "sure": "clear",
+  "members": {
+   "investigatePosition": {
+    "note": "Where to search.",
+    "sure": "clear"
+   },
+   "aggressive": {
+    "note": "With its weapon ready, judging by BrandishWeapons.",
+    "sure": "guess"
+   },
+   "searchRadiusMinMax": {
+    "note": "The circle grows between these in that time.",
+    "sure": "clear"
+   },
+   "searchRadiusIncreaseDuration": {
+    "note": "The circle grows between these in that time.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorInvestigateSound": {
+  "area": "Sosig AI",
+  "summary": "Looks at a sound or walks to it.",
+  "sure": "clear",
+  "members": {
+   "gunshotResponse": {
+    "note": "Only look, or go there, for each kind of sound.",
+    "sure": "clear"
+   },
+   "explosionResponse": {
+    "note": "Only look, or go there, for each kind of sound.",
+    "sure": "clear"
+   },
+   "bulletImpactResponse": {
+    "note": "Only look, or go there, for each kind of sound.",
+    "sure": "clear"
+   },
+   "miscResponse": {
+    "note": "Only look, or go there, for each kind of sound.",
+    "sure": "clear"
+   },
+   "maxInvestigateDuration": {
+    "note": "Gives up after this.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorInvestigateSound/Response": {
+  "area": "Sosig AI",
+  "summary": "LookAt or Investigate (walk there).",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehaviorExplode": {
+  "area": "Sosig AI",
+  "summary": "Runs at you and blows up, for the exploding Greydog.",
+  "sure": "clear",
+  "members": {
+   "explodeDistance": {
+    "note": "How close before it starts.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorScavengeWeapon": {
+  "area": "Sosig AI",
+  "summary": "Goes to pick up a weapon from the ground when it has none.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehaviorSquad": {
+  "area": "Sosig AI",
+  "summary": "Follows the leader of its squad.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehaviorTriggerAlarm": {
+  "area": "Sosig AI",
+  "summary": "Runs to an alarm button. One Sosig at a time does this.",
+  "sure": "clear",
+  "members": {
+   "maxDistance": {
+    "note": "How far away a button may be.",
+    "sure": "clear"
+   },
+   "cooldownAfterAlertEnds": {
+    "note": "How long after an alarm before anyone tries again.",
+    "sure": "clear"
+   },
+   "goingForAlarmSosig": {
+    "note": "Who is on the way now, for all Sosigs together.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.SosigBehaviorLookAtDistraction": {
+  "area": "Sosig AI",
+  "summary": "Goes and looks at something interesting. See SosigDistraction.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehaviorPlinking": {
+  "area": "Sosig AI",
+  "summary": "Stands and shoots at targets (SosigPlinkTarget), as on a range.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehaviorEnterGrinder": {
+  "area": "Sosig AI",
+  "summary": "Walks into the nearest free grinder, to leave the level.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigBehaviorTestRunInCircle": {
+  "area": "Sosig AI",
+  "summary": "A test of the developers: runs in circles.",
+  "sure": "clear"
+ },
+ "Footlong.SosigBehaviorReloadTest": {
+  "area": "Sosig AI",
+  "summary": "A test of the developers: reloads.",
+  "sure": "clear"
+ },
+ "Footlong.SosigBehaviorLookAtDamageSource": {
+  "area": "Sosig AI",
+  "summary": "Turns to where it was hit from, for lookDuration seconds.",
+  "sure": "clear"
+ },
+ "Footlong.SosigBehaviorTakeItemFromPlayer": {
+  "area": "NPCs",
+  "summary": "Takes an item you hold out to it, as for a fetch task.",
+  "sure": "clear",
+  "members": {
+   "shouldTakeItem": {
+    "note": "Decides which items it wants.",
+    "sure": "clear"
+   },
+   "onTakeItem": {
+    "note": "Raised with the item it took.",
+    "sure": "clear"
+   },
+   "actionAfterTake": {
+    "note": "Destroys, stores, holds or drops it.",
+    "sure": "clear"
+   },
+   "range": {
+    "note": "How close you must be.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigBehaviorTakeItemFromPlayer/ItemAction": {
+  "area": "NPCs",
+  "summary": "What it does with the item: destroy, store, hold or drop.",
+  "sure": "clear"
+ },
+ "Footlong.AssaultTarget": {
+  "area": "Sosig AI",
+  "summary": "An area for SosigBehaviorAssault to go to.",
+  "sure": "clear"
+ },
+ "Footlong.PatrolRoute": {
+  "area": "Sosig AI",
+  "summary": "A list of points to walk along.",
+  "sure": "clear",
+  "members": {
+   "points": {
+    "note": "The points, round and round or back and forth, and whether each starts in a random direction.",
+    "sure": "clear"
+   },
+   "loopMode": {
+    "note": "The points, round and round or back and forth, and whether each starts in a random direction.",
+    "sure": "clear"
+   },
+   "randomDirection": {
+    "note": "The points, round and round or back and forth, and whether each starts in a random direction.",
+    "sure": "clear"
+   },
+   "FindClosestPointIndex": {
+    "note": "Help for walking it.",
+    "sure": "clear"
+   },
+   "MoveToNextPoint": {
+    "note": "Help for walking it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PatrolRoute/LoopMode": {
+  "area": "Sosig AI",
+  "summary": "Loop or PingPong (back and forth).",
+  "sure": "clear"
+ },
+ "Footlong.SosigDistraction": {
+  "area": "Sosig AI",
+  "summary": "Something Sosigs stop to look at when they come near, such as a poster or a machine.",
+  "sure": "clear",
+  "members": {
+   "Distract": {
+    "note": "Makes a Sosig look at it now.",
+    "sure": "clear"
+   },
+   "radius": {
+    "note": "How near, how many, how likely and how often.",
+    "sure": "clear"
+   },
+   "maxSosigsAtOnce": {
+    "note": "How near, how many, how likely and how often.",
+    "sure": "clear"
+   },
+   "distractProbability": {
+    "note": "How near, how many, how likely and how often.",
+    "sure": "clear"
+   },
+   "repeatDistractTime": {
+    "note": "How near, how many, how likely and how often.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigPlinkTarget": {
+  "area": "Sosig AI",
+  "summary": "Put this on an object and Sosigs that shoot targets aim at it.",
+  "sure": "clear"
+ },
+ "Footlong.AI.NavMeshLinkExtension": {
+  "area": "Sosig AI",
+  "summary": "A special piece of path for Sosigs: a jump, ladder, drop, door, window or teleporter.",
+  "sure": "clear",
+  "members": {
+   "UpdateDoorCost": {
+    "note": "Makes paths through a locked door longer, so they go around.",
+    "sure": "guess"
+   },
+   "onStartTraverse": {
+    "note": "Raised when a Sosig starts on it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.NavMeshLinkExtension/NavMeshLinkType": {
+  "area": "Sosig AI",
+  "summary": "The kinds of such paths.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AISensor": {
+  "area": "Sosig AI",
+  "summary": "An eye or an ear: how far, how wide and how often it looks.",
+  "sure": "clear",
+  "use": "var eyes = sosig.brain!.visionSensor;\neyes.MaxRadius = 5;                      // near-sighted\nsosig.brain!.visionSensor = eyes;        // the AI system may keep its own copy; not tested",
+  "members": {
+   "MaxRadius": {
+    "note": "How far, in metres.",
+    "sure": "clear"
+   },
+   "HorizontalAngle": {
+    "note": "How wide, in degrees.",
+    "sure": "clear"
+   },
+   "VerticalAngle": {
+    "note": "How wide, in degrees.",
+    "sure": "clear"
+   },
+   "Interval": {
+    "note": "Seconds between looks.",
+    "sure": "clear"
+   },
+   "LayerMask": {
+    "note": "What blocks its view.",
+    "sure": "clear"
+   },
+   "MinFalloff": {
+    "note": "The weakest it still notices, for distance and for things half hidden.",
+    "sure": "guess"
+   },
+   "MinOcclusion": {
+    "note": "The weakest it still notices, for distance and for things half hidden.",
+    "sure": "guess"
+   },
+   "Spherical": {
+    "note": "A sensor that works all around, for ears.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.AIVisual": {
+  "area": "Sosig AI",
+  "summary": "How visible something is to AI. Lower is stealthier.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AIAudio": {
+  "area": "Sosig AI",
+  "summary": "How loud a sound is to AI and what kind it is.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AIAudio/SoundType": {
+  "area": "Sosig AI",
+  "summary": "Gunshot, explosion, bullet impact or something else. Sosigs react differently to each.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AITeam": {
+  "area": "Sosig AI",
+  "summary": "The team as the AI system keeps it, as a number.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AIEntity": {
+  "area": "Sosig AI",
+  "summary": "Marks something the AI system knows about.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AISuppression": {
+  "area": "Sosig AI",
+  "summary": "How much a near miss suppresses.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AIDemoralization": {
+  "area": "Sosig AI",
+  "summary": "How much something scares.",
+  "sure": "clear"
+ },
+ "Footlong.AI.IllegalEvent": {
+  "area": "Sosig AI",
+  "summary": "A crime somebody did and how bad it is.",
+  "sure": "clear"
+ },
+ "Footlong.AI.ArmedComp": {
+  "area": "Sosig AI",
+  "summary": "Whether somebody is armed and where they aim. Neutral guards probably watch this when you point a gun at them.",
+  "sure": "guess",
+  "members": {
+   "IsAimingFirearmAt": {
+    "note": "Whether they aim at a place.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.CombatTargetableComp": {
+  "area": "Sosig AI",
+  "summary": "Something that can be attacked, and whether it is out of the fight.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigHoldableComp": {
+  "area": "Sosig AI",
+  "summary": "A weapon on the ground as AI sees it.",
+  "sure": "clear"
+ },
+ "Footlong.AI.Threat": {
+  "area": "Sosig AI",
+  "summary": "An enemy as an AI remembers it: where it was last seen and when.",
+  "sure": "clear",
+  "members": {
+   "canSee": {
+    "note": "Whether it is in sight now.",
+    "sure": "clear"
+   },
+   "GetPosition": {
+    "note": "Where it is, and where the AI thinks it is.",
+    "sure": "clear"
+   },
+   "GetPerceivedPosition": {
+    "note": "Where it is, and where the AI thinks it is.",
+    "sure": "clear"
+   },
+   "TimeSinceSeen": {
+    "note": "Seconds since it was seen.",
+    "sure": "clear"
+   },
+   "IsAlive": {
+    "note": "Whether it is still a danger.",
+    "sure": "clear"
+   },
+   "neutralized": {
+    "note": "Whether it is still a danger.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AI.AISystem": {
+  "area": "Sosig AI",
+  "summary": "The heart of the AI, built on Unity's entities (ECS): keeps who can see and hear whom. Hard to use from a mod; AIManager.SoundEvent covers most needs.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AIBuild": {
+  "area": "Sosig AI",
+  "summary": "Used inside the game to make things AI can sense, step by step: with a team, a sound, a position. Most of its methods are fine for C#, but it lives in Unity's entity system.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SensorCortex": {
+  "area": "Sosig AI",
+  "summary": "What one sensor has noticed, and for how long.",
+  "sure": "clear"
+ },
+ "Footlong.AI.Observation": {
+  "area": "Sosig AI",
+  "summary": "One thing noticed: who, when, how far and how well hidden.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SoundUtility": {
+  "area": "Sosig AI",
+  "summary": "Works out how loud a sound is to an AI.",
+  "sure": "clear"
+ },
+ "Footlong.AI.IAIThink": {
+  "area": "Sosig AI",
+  "summary": "For things that get to think with what their sensors found: Sosigs, turrets, drones and mines.",
+  "sure": "clear"
+ },
+ "Footlong.AI.IAIWrite": {
+  "area": "Sosig AI",
+  "summary": "For things that tell the AI system about themselves.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AIDebug": {
+  "area": "Sosig AI",
+  "summary": "Counts the AI's sight checks, for the developers.",
+  "sure": "clear"
+ },
+ "Footlong.AI.AIGizmos": {
+  "area": "Sosig AI",
+  "summary": "Draws sensors in the developers' editor. Nothing to see in the game.",
+  "sure": "clear"
+ },
+ "Footlong.AI.SosigNaniteGrowths": {
+  "area": "Sosigs",
+  "summary": "The nanite lumps growing on infected Sosigs.",
+  "sure": "clear",
+  "members": {
+   "GrowthPop": {
+    "note": "Called when one bursts.",
+    "sure": "clear"
+   },
+   "growthAmount": {
+    "note": "How many there are.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.PerceivableSoundProfile": {
+  "area": "Sosig AI",
+  "summary": "How loud a thing is to AI. The player hears no difference.",
+  "sure": "clear",
+  "members": {
+   "BaseVolume": {
+    "note": "Loudness, how much speed adds, and the limits. Set MaxDistance low for a silent weapon.",
+    "sure": "clear"
+   },
+   "VelocityMultiplier": {
+    "note": "Loudness, how much speed adds, and the limits. Set MaxDistance low for a silent weapon.",
+    "sure": "clear"
+   },
+   "MaxVolume": {
+    "note": "Loudness, how much speed adds, and the limits. Set MaxDistance low for a silent weapon.",
+    "sure": "clear"
+   },
+   "MaxDistance": {
+    "note": "Loudness, how much speed adds, and the limits. Set MaxDistance low for a silent weapon.",
+    "sure": "clear"
+   },
+   "SoundType": {
+    "note": "The kind of sound.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigVoice": {
+  "area": "Sosigs",
+  "summary": "The voice of a kind of Sosig: one entry per occasion, such as pain, reloading or spotting you.",
+  "sure": "clear",
+  "members": {
+   "GetLine": {
+    "note": "The lines for an occasion.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigVoice/Line": {
+  "area": "Sosigs",
+  "summary": "The occasions. Use them with sosig.brain.Speak.",
+  "sure": "clear"
+ },
+ "Footlong.SosigVoiceLine": {
+  "area": "Sosigs",
+  "summary": "A set of recordings for one occasion, picked at random without repeating.",
+  "sure": "clear",
+  "members": {
+   "eventRef": {
+    "note": "The FMOD event and the names of the recordings.",
+    "sure": "clear"
+   },
+   "Keys": {
+    "note": "The FMOD event and the names of the recordings.",
+    "sure": "clear"
+   },
+   "highPriority": {
+    "note": "May interrupt other speech.",
+    "sure": "clear"
+   },
+   "globalCooldown": {
+    "note": "Seconds before any Sosig says it again.",
+    "sure": "clear"
+   },
+   "GetRandom": {
+    "note": "Picks one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigVoiceLine/Channel": {
+  "area": "Sosigs",
+  "summary": "Idle, Pain or ToPlayer: each has its own limit of voices at once.",
+  "sure": "clear"
+ },
+ "Footlong.SosigVoiceLine/Mode": {
+  "area": "Sosigs",
+  "summary": "Names of recordings by number (Prefix_Num) or written out (Custom).",
+  "sure": "clear"
+ },
+ "Footlong.NPCChatVoice": {
+  "area": "NPCs",
+  "summary": "An NPC's lines for talking with you: greeting, giving a task, saying goodbye and selling.",
+  "sure": "clear",
+  "members": {
+   "GetLine": {
+    "note": "The line for a moment.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.NPCChatVoice/Line": {
+  "area": "NPCs",
+  "summary": "Those moments. The store ones are for shopkeepers.",
+  "sure": "clear"
+ },
+ "Footlong.NPCIdentity": {
+  "area": "NPCs",
+  "summary": "A named character: name, picture and colour.",
+  "sure": "clear",
+  "members": {
+   "Name": {
+    "note": "What is shown with its messages.",
+    "sure": "clear"
+   },
+   "Color": {
+    "note": "What is shown with its messages.",
+    "sure": "clear"
+   },
+   "Sprite": {
+    "note": "What is shown with its messages.",
+    "sure": "clear"
+   },
+   "chatLineOverrides": {
+    "note": "Its own lines instead of the usual ones.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigNPCSpawner": {
+  "area": "NPCs",
+  "summary": "Puts a named NPC in its place and brings it back when it dies. The hub's NPCs, such as Fore Meat, most likely come from these.",
+  "sure": "guess",
+  "use": "foreach (SosigNPCSpawner npc in GameObjects.All<SosigNPCSpawner>())\n    Log.Info($\"{npc.identity.Asset?.Name}: {npc.Alive}\");",
+  "members": {
+   "Sosig": {
+    "note": "The NPC now, and whether it lives.",
+    "sure": "clear"
+   },
+   "Alive": {
+    "note": "The NPC now, and whether it lives.",
+    "sure": "clear"
+   },
+   "Spawn": {
+    "note": "Makes it, at once or out of the extruder.",
+    "sure": "clear"
+   },
+   "SpawnFromExtruder": {
+    "note": "Makes it, at once or out of the extruder.",
+    "sure": "clear"
+   },
+   "respawnOnDeath": {
+    "note": "Whether it comes back.",
+    "sure": "clear"
+   },
+   "onSpawn": {
+    "note": "Raised with each new Sosig.",
+    "sure": "clear"
+   },
+   "Speak": {
+    "note": "Makes it say a line.",
+    "sure": "clear"
+   },
+   "standPos": {
+    "note": "Where it stands.",
+    "sure": "clear"
+   },
+   "StandPos": {
+    "note": "Where it stands.",
+    "sure": "clear"
+   },
+   "All": {
+    "note": "Every NPC spawner in the scene.",
+    "sure": "clear"
+   },
+   "TryFind": {
+    "note": "Finds one by its identity.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigNPCConversation": {
+  "area": "NPCs",
+  "summary": "A written conversation as a set of steps: lines, answers to choose, gifts, waits and work orders.",
+  "sure": "clear",
+  "members": {
+   "nodes": {
+    "note": "The steps, and the questions you can start with.",
+    "sure": "clear"
+   },
+   "prompts": {
+    "note": "The steps, and the questions you can start with.",
+    "sure": "clear"
+   },
+   "GetFlag": {
+    "note": "Yes or no facts the conversation remembers.",
+    "sure": "clear"
+   },
+   "SetFlag": {
+    "note": "Yes or no facts the conversation remembers.",
+    "sure": "clear"
+   },
+   "ShouldShowNotification": {
+    "note": "Whether the NPC has something to say.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigNPCConversation/Node": {
+  "area": "NPCs",
+  "summary": "One step. Evaluate does it and gives the id of the next one.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/DialogNode": {
+  "area": "NPCs",
+  "summary": "The NPC says a line.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/PlayerPromptNode": {
+  "area": "NPCs",
+  "summary": "You choose an answer.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/Prompt": {
+  "area": "NPCs",
+  "summary": "An answer you can choose, and when it is offered.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/GiveItemNode": {
+  "area": "NPCs",
+  "summary": "The NPC gives you an item, or lets you choose from two.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/AssignWorkOrderNode": {
+  "area": "NPCs",
+  "summary": "The NPC gives you a work order. That goes into your save.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/SetFacilityFlagNode": {
+  "area": "NPCs",
+  "summary": "Sets a Facility flag. That goes into your save.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/FacilityFlagCheckNode": {
+  "area": "NPCs",
+  "summary": "Goes on one way or another by a Facility flag.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/FlagCheckNode": {
+  "area": "NPCs",
+  "summary": "Goes on one way or another by a flag of the conversation.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/SetFlagNode": {
+  "area": "NPCs",
+  "summary": "Sets a flag of the conversation.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversation/WaitNode": {
+  "area": "NPCs",
+  "summary": "Waits some seconds.",
+  "sure": "clear"
+ },
+ "Footlong.SosigNPCConversationRuntime": {
+  "area": "NPCs",
+  "summary": "Runs the conversations of one NPC: notices you come near or wave, shows the box with answers and hands out work orders.",
+  "sure": "clear",
+  "members": {
+   "StartInteracting": {
+    "note": "Begins and ends talking.",
+    "sure": "clear"
+   },
+   "EndInteraction": {
+    "note": "Begins and ends talking.",
+    "sure": "clear"
+   },
+   "onStartInteract": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "onEndInteract": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "onStartConversation": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "onEndConversation": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "interactRadius": {
+    "note": "How near you must be, and how far you can go.",
+    "sure": "clear"
+   },
+   "endInteractRadius": {
+    "note": "How near you must be, and how far you can go.",
+    "sure": "clear"
+   },
+   "canInteract": {
+    "note": "Switch talking off for this NPC.",
+    "sure": "clear"
+   },
+   "conversations": {
+    "note": "What it can talk about.",
+    "sure": "clear"
+   },
+   "RefreshConversations": {
+    "note": "Looks again at what it can say.",
+    "sure": "clear"
+   },
+   "CancelConversation": {
+    "note": "Stops at once.",
+    "sure": "clear"
+   },
+   "SetWorkOrders": {
+    "note": "The work orders it has to give. Work orders are saved once you accept them.",
+    "sure": "guess"
+   },
+   "canGiveWorkOrders": {
+    "note": "The work orders it has to give. Work orders are saved once you accept them.",
+    "sure": "guess"
+   },
+   "workOrders": {
+    "note": "The work orders it has to give. Work orders are saved once you accept them.",
+    "sure": "guess"
+   },
+   "waveDetector": {
+    "note": "You can start by waving.",
+    "sure": "clear"
+   },
+   "GetFlag": {
+    "note": "Facts it remembers about you. SaveState keeps them.",
+    "sure": "clear"
+   },
+   "SetFlag": {
+    "note": "Facts it remembers about you. SaveState keeps them.",
+    "sure": "clear"
+   },
+   "SaveState": {
+    "note": "Keep its flags in the save of the scene.",
+    "sure": "clear"
+   },
+   "RestoreState": {
+    "note": "Keep its flags in the save of the scene.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.NPCDialogBox": {
+  "area": "NPCs",
+  "summary": "The floating box with your answers.",
+  "sure": "clear",
+  "members": {
+   "AddDialogButton": {
+    "note": "Adds an answer and what it does. The action is a System.Action of the game's, so a C# function needs wrapping first; not tested.",
+    "sure": "clear"
+   },
+   "Clear": {
+    "note": "Removes all answers.",
+    "sure": "clear"
+   },
+   "Visible": {
+    "note": "Shows or hides it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TrappedNPC": {
+  "area": "NPCs",
+  "summary": "An NPC locked up somewhere in the Facility, whom you can set free and who then moves to the hub.",
+  "sure": "clear",
+  "members": {
+   "SetFree": {
+    "note": "Sets it free. It has a Facility flag for this, so it most likely writes to your save.",
+    "sure": "guess"
+   },
+   "LeaveThroughGrinder": {
+    "note": "Sends it out through a grinder.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Damage.DamageSummary": {
+  "area": "Damage",
+  "summary": "One piece of damage: how much, from whom, where and in which direction. You get it in Player.ListenOnTakeDamage and in death events.",
+  "sure": "tested",
+  "use": "GameLoop.WhenPlayerAppears(player => player.ListenOnTakeDamage(d => Log.Info($\"ouch, {d.amount}\")));",
+  "members": {
+   "amount": {
+    "note": "How much.",
+    "sure": "clear"
+   },
+   "source": {
+    "note": "Who and with what. See DamageSource.",
+    "sure": "clear"
+   },
+   "collider": {
+    "note": "Which part was hit. Can be null, for bleeding for example.",
+    "sure": "clear"
+   },
+   "position": {
+    "note": "Where, which way the surface faces, and which way the hit went.",
+    "sure": "clear"
+   },
+   "normal": {
+    "note": "Where, which way the surface faces, and which way the hit went.",
+    "sure": "clear"
+   },
+   "direction": {
+    "note": "Where, which way the surface faces, and which way the hit went.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DamageCalculator": {
+  "area": "Damage",
+  "summary": "Turns hits into damage: bullets, blows, blades and blasts, on Sosigs and on the player. All static. The game calls these directly, so hooks here most likely never run; use Sosig.ModifyDamageResistGlobal instead.",
+  "sure": "guess",
+  "members": {
+   "DamagePerJoule": {
+    "note": "How much damage a joule of bullet energy does. A constant; a mod can't change it.",
+    "sure": "clear"
+   },
+   "CalculateBallisticDamage": {
+    "note": "Damage of a bullet from its energy and momentum.",
+    "sure": "clear"
+   },
+   "CalculateBallisticPlayerDamage": {
+    "note": "The same on you, less your armour. Tells whether the armour stopped it.",
+    "sure": "clear"
+   },
+   "CalculateBallisticSosigDamage": {
+    "note": "The same on a Sosig, through armour and with its stats.",
+    "sure": "clear"
+   },
+   "CalculateBluntSosigDamage": {
+    "note": "A blow on a Sosig.",
+    "sure": "clear"
+   },
+   "CalculateShockwaveSosigDamage": {
+    "note": "A blast on a Sosig.",
+    "sure": "clear"
+   },
+   "CalculateMeleePlayerDamage": {
+    "note": "A blow on you, or on something simple.",
+    "sure": "clear"
+   },
+   "CalculateSimpleMeleeDamage": {
+    "note": "A blow on you, or on something simple.",
+    "sure": "clear"
+   },
+   "HitToDamageSummary": {
+    "note": "Makes a DamageSummary from a bullet hit.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DamageCalculator/SosigDamage": {
+  "area": "Damage",
+  "summary": "The worked out damage on a Sosig. In ModifyDamageResist you may change every number before it counts.",
+  "sure": "clear",
+  "use": "Sosig.ListenModifyDamageResistGlobal(d =>\n{\n    var damage = d.Value;\n    damage.mustardLossInstant *= 2;   // Sosigs lose twice the blood\n    damage.mustardBleed *= 2;\n    d.Value = damage;\n});",
+  "members": {
+   "summary": {
+    "note": "The hit behind it.",
+    "sure": "clear"
+   },
+   "ignored": {
+    "note": "True when it does nothing, such as under the damage threshold.",
+    "sure": "guess"
+   },
+   "mustardLossInstant": {
+    "note": "Blood lost at once, and bleeding.",
+    "sure": "clear"
+   },
+   "mustardBleed": {
+    "note": "Blood lost at once, and bleeding.",
+    "sure": "clear"
+   },
+   "integrityDamage": {
+    "note": "Damage to the link itself; enough of it bursts it.",
+    "sure": "clear"
+   },
+   "staggerDamage": {
+    "note": "Knocks it over, and dazes it.",
+    "sure": "clear"
+   },
+   "headTrauma": {
+    "note": "Knocks it over, and dazes it.",
+    "sure": "clear"
+   },
+   "exitWound": {
+    "note": "The bullet came out again; it went through the armour.",
+    "sure": "clear"
+   },
+   "penetratedShell": {
+    "note": "The bullet came out again; it went through the armour.",
+    "sure": "clear"
+   },
+   "visualDamageRadius": {
+    "note": "The mark on the skin.",
+    "sure": "clear"
+   },
+   "visualDamageStrength": {
+    "note": "The mark on the skin.",
+    "sure": "clear"
+   },
+   "hasVisualDamage": {
+    "note": "The mark on the skin.",
+    "sure": "clear"
+   },
+   "impactStrengthNormalized": {
+    "note": "How hard it was from 0 to 1, for sounds and such.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.DamageSource": {
+  "area": "Damage",
+  "summary": "Who did it, their name and their weapon's name. For \"killed by\".",
+  "sure": "clear",
+  "members": {
+   "name": {
+    "note": "Fixed-size texts of Unity's. Turn them into a string with ToString, if the wrapper has it.",
+    "sure": "clear"
+   },
+   "weaponName": {
+    "note": "Fixed-size texts of Unity's. Turn them into a string with ToString, if the wrapper has it.",
+    "sure": "clear"
+   },
+   "entity": {
+    "note": "The attacker in the AI system.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.DamageSourceDef": {
+  "area": "Damage",
+  "summary": "A kind of damage without an attacker, such as bleeding, lasers or falling.",
+  "sure": "clear",
+  "members": {
+   "LenientRespawn": {
+    "note": "Dying from this in the Facility only puts you back, instead of ending the run. For unfair deaths, such as falling out of the level.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.CommonDamageSources": {
+  "area": "Damage",
+  "summary": "Two ready ones: Bleeding and Unknown.",
+  "sure": "clear"
+ },
+ "Footlong.DamageSourceUtility": {
+  "area": "Damage",
+  "summary": "Finds the name of a weapon, for \"killed by\".",
+  "sure": "clear"
+ },
+ "Footlong.Damage.IDamageSourceProvider": {
+  "area": "Damage",
+  "summary": "Anything that can say who deals its damage.",
+  "sure": "clear"
+ },
+ "Footlong.Damage.IInheritDamageSource": {
+  "area": "Damage",
+  "summary": "Things that take over who made them, such as an explosion from the one who threw the grenade.",
+  "sure": "clear"
+ },
+ "Footlong.IEntityHealth": {
+  "area": "Damage",
+  "summary": "Anything with health, a player or perhaps others: health, blood and status effects.",
+  "sure": "guess",
+  "members": {
+   "CurrentHealth": {
+    "note": "Health and blood now, and at most.",
+    "sure": "clear"
+   },
+   "MaxHealth": {
+    "note": "Health and blood now, and at most.",
+    "sure": "clear"
+   },
+   "CurrentMustard": {
+    "note": "Health and blood now, and at most.",
+    "sure": "clear"
+   },
+   "MaxMustard": {
+    "note": "Health and blood now, and at most.",
+    "sure": "clear"
+   },
+   "Heal": {
+    "note": "What you can do to it.",
+    "sure": "clear"
+   },
+   "Damage": {
+    "note": "What you can do to it.",
+    "sure": "clear"
+   },
+   "Kill": {
+    "note": "What you can do to it.",
+    "sure": "clear"
+   },
+   "Bleed": {
+    "note": "What you can do to it.",
+    "sure": "clear"
+   },
+   "StatusEffects": {
+    "note": "Its status effects. See IStatusEffectCollection.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IGetBluntHit": {
+  "area": "Damage",
+  "summary": "Things that feel blows.",
+  "sure": "clear"
+ },
+ "Footlong.BluntHitSummary": {
+  "area": "Damage",
+  "summary": "A blow: who, with what, where, how fast and how hard.",
+  "sure": "clear",
+  "members": {
+   "strength": {
+    "note": "How hard and how fast.",
+    "sure": "clear"
+   },
+   "relativeVelocity": {
+    "note": "How hard and how fast.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ballistics.IGetHit": {
+  "area": "Damage",
+  "summary": "Things that feel bullets. OnHit is called for a hit, OnExit when the bullet leaves on the other side.",
+  "sure": "clear"
+ },
+ "Footlong.Ballistics.HitSummary": {
+  "area": "Damage",
+  "summary": "One or more bullets that hit the same thing at once, such as buckshot.",
+  "sure": "clear",
+  "members": {
+   "AveragePoint": {
+    "note": "Where, which way the surface faces, and how fast.",
+    "sure": "clear"
+   },
+   "AverageNormal": {
+    "note": "Where, which way the surface faces, and how fast.",
+    "sure": "clear"
+   },
+   "AverageVelocity": {
+    "note": "Where, which way the surface faces, and how fast.",
+    "sure": "clear"
+   },
+   "TotalEnergy": {
+    "note": "Energy and mass of all together, most likely in joules and kilograms.",
+    "sure": "guess"
+   },
+   "TotalMass": {
+    "note": "Energy and mass of all together, most likely in joules and kilograms.",
+    "sure": "guess"
+   },
+   "Hits": {
+    "note": "Each hit, and the main one. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "Main": {
+    "note": "Each hit, and the main one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IDamagableMachine": {
+  "area": "Damage",
+  "summary": "Machines that grenades can disturb: chaff blinds them and EMP switches them off for a time. Turrets, drones, laser grids and sensors.",
+  "sure": "clear",
+  "members": {
+   "ChaffHit": {
+    "note": "Blinds or stuns it for a number of seconds.",
+    "sure": "clear"
+   },
+   "EMPHit": {
+    "note": "Blinds or stuns it for a number of seconds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DamagableMachineRelay": {
+  "area": "Damage",
+  "summary": "Passes chaff and EMP on from a collider to its machine.",
+  "sure": "clear"
+ },
+ "Footlong.DifficultyManager": {
+  "area": "Damage",
+  "summary": "The difficulty now: how much damage you and enemies take and how long power-ups last.",
+  "sure": "clear",
+  "members": {
+   "GetCurrentDifficulty": {
+    "note": "From the settings, or fixed by the game mode, such as the daily run.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.DifficultyManager/Difficulty": {
+  "area": "Damage",
+  "summary": "One difficulty. Easy, Normal and Hard are ready made.",
+  "sure": "clear"
+ },
+ "Footlong.DifficultyManager/Damage": {
+  "area": "Damage",
+  "summary": "Reduced, normal or full damage.",
+  "sure": "clear"
+ },
+ "Footlong.StatusEffect": {
+  "area": "Status effects",
+  "summary": "Something that works on you for a time: healing, slow motion, low gravity and so on.",
+  "sure": "clear",
+  "members": {
+   "Def": {
+    "note": "Which one, how strong, how long in all and how long still.",
+    "sure": "clear"
+   },
+   "Magnitude": {
+    "note": "Which one, how strong, how long in all and how long still.",
+    "sure": "clear"
+   },
+   "InitialDuration": {
+    "note": "Which one, how strong, how long in all and how long still.",
+    "sure": "clear"
+   },
+   "RemainingDuration": {
+    "note": "Which one, how strong, how long in all and how long still.",
+    "sure": "clear"
+   },
+   "Added": {
+    "note": "Called when it starts and ends, and now and then in between.",
+    "sure": "clear"
+   },
+   "Removed": {
+    "note": "Called when it starts and ends, and now and then in between.",
+    "sure": "clear"
+   },
+   "Tick": {
+    "note": "Called when it starts and ends, and now and then in between.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.StatusEffectCollection": {
+  "area": "Status effects",
+  "summary": "All status effects of one player. Has events for effects that come and go. The player's own is player._statusEffectCollection.",
+  "sure": "clear",
+  "use": "Player.I!._statusEffectCollection!.AddEffect(CommonStatusEffects.Slowmo, SlowmoStatusEffect.GameClass.TypeObject, 5, 1);   // not tested",
+  "members": {
+   "AddEffect": {
+    "note": "Starts an effect. behaviorType is the class that does the work, such as SlowmoStatusEffect, as a System.Type object: SlowmoStatusEffect.GameClass.TypeObject. Which class goes with an effect that has no class of its own, such as infinite ammo, isn't known. Take the pair from a power-up in the game to be sure.",
+    "sure": "guess"
+   },
+   "RemoveEffect": {
+    "note": "Ends one, or all.",
+    "sure": "clear"
+   },
+   "Clear": {
+    "note": "Ends one, or all.",
+    "sure": "clear"
+   },
+   "HasEffect": {
+    "note": "Whether it is there.",
+    "sure": "clear"
+   },
+   "TryGetStatusEffect": {
+    "note": "Whether it is there.",
+    "sure": "clear"
+   },
+   "DurationDrainScale": {
+    "note": "How fast time runs out for all: 0.5 makes power-ups last twice as long.",
+    "sure": "clear"
+   },
+   "SaveState": {
+    "note": "Carry effects over to the next scene.",
+    "sure": "clear"
+   },
+   "RestoreState": {
+    "note": "Carry effects over to the next scene.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IStatusEffectCollection": {
+  "area": "Status effects",
+  "summary": "The same as StatusEffectCollection, as the player gives it to you. An interface, so H3Lib has no class for it: use player._statusEffectCollection.",
+  "sure": "clear",
+  "members": {
+   "AddEffect": {
+    "note": "See StatusEffectCollection.",
+    "sure": "clear"
+   },
+   "RemoveEffect": {
+    "note": "See StatusEffectCollection.",
+    "sure": "clear"
+   },
+   "HasEffect": {
+    "note": "See StatusEffectCollection.",
+    "sure": "clear"
+   },
+   "Clear": {
+    "note": "See StatusEffectCollection.",
+    "sure": "clear"
+   },
+   "DurationDrainScale": {
+    "note": "How fast effects run out.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.StatusEffectDef": {
+  "area": "Status effects",
+  "summary": "A kind of status effect: name, icon, glow on the hands and whether it is a bad one.",
+  "sure": "clear",
+  "members": {
+   "UsesUnscaledTime": {
+    "note": "Real seconds, so slow motion doesn't make it last longer.",
+    "sure": "clear"
+   },
+   "UnaffectedByDurationModifiers": {
+    "note": "Upgrades don't make it longer.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.CommonStatusEffects": {
+  "area": "Status effects",
+  "summary": "The usual ones, ready to use: damage resistance, ghost, healing, infinite ammo, low gravity, Muscle Meat, quad damage and slow motion.",
+  "sure": "clear",
+  "use": "StatusEffectDef? infinite = CommonStatusEffects.InfiniteAmmo;",
+  "members": {
+   "Ghost": {
+    "note": "Enemies don't see you.",
+    "sure": "guess"
+   },
+   "MuscleMeat": {
+    "note": "Very strong hands: tear Sosigs apart.",
+    "sure": "guess"
+   },
+   "QuadDamage": {
+    "note": "Your weapons do four times the damage.",
+    "sure": "guess"
+   },
+   "InfiniteAmmo": {
+    "note": "As the name says.",
+    "sure": "clear"
+   },
+   "LowGravity": {
+    "note": "As the name says.",
+    "sure": "clear"
+   },
+   "Slowmo": {
+    "note": "As the name says.",
+    "sure": "clear"
+   },
+   "Healing": {
+    "note": "As the name says.",
+    "sure": "clear"
+   },
+   "DamageResistance": {
+    "note": "As the name says.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BleedStatusEffect": {
+  "area": "Status effects",
+  "summary": "Makes you bleed for a time.",
+  "sure": "clear"
+ },
+ "Footlong.HealingStatusEffect": {
+  "area": "Status effects",
+  "summary": "Heals you bit by bit.",
+  "sure": "clear"
+ },
+ "Footlong.HurtingStatusEffect": {
+  "area": "Status effects",
+  "summary": "Hurts you bit by bit.",
+  "sure": "clear"
+ },
+ "Footlong.LowGravityStatusEffect": {
+  "area": "Status effects",
+  "summary": "Lowers your gravity through Gravity.ModifyPlayerGravity.",
+  "sure": "clear"
+ },
+ "Footlong.SlowmoStatusEffect": {
+  "area": "Status effects",
+  "summary": "Slow motion, through TimeManager.",
+  "sure": "clear"
+ },
+ "Footlong.NetworkStatusEffect": {
+  "area": "Status effects",
+  "summary": "Does nothing itself. The name points to effects that something else carries out.",
+  "sure": "guess"
+ },
+ "Footlong.GoreManager": {
+  "area": "Gore",
+  "summary": "The gore setting: off, low or on, and confetti instead of blood.",
+  "sure": "clear",
+  "members": {
+   "goreMode": {
+    "note": "The setting now. Whether changing it saves isn't known; UpdateSettings probably reads it again from the settings.",
+    "sure": "guess"
+   },
+   "UseConfettiVFX": {
+    "note": "Confetti instead of blood, for a time, and the effects for it. ConfettiWeather uses this.",
+    "sure": "clear"
+   },
+   "enableConfettiGore": {
+    "note": "Confetti instead of blood, for a time, and the effects for it. ConfettiWeather uses this.",
+    "sure": "clear"
+   },
+   "ConfettiSosigVFX": {
+    "note": "Confetti instead of blood, for a time, and the effects for it. ConfettiWeather uses this.",
+    "sure": "clear"
+   },
+   "EnableSkinDamage": {
+    "note": "Whether wounds show on the skin.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GoreManager/GoreMode": {
+  "area": "Gore",
+  "summary": "Off, Low or On.",
+  "sure": "clear"
+ },
+ "Footlong.SosigVFX": {
+  "area": "Gore",
+  "summary": "Blood and gore effects of a kind of Sosig: hit, burst, cut and bleeding.",
+  "sure": "clear"
+ },
+ "Footlong.SosigDamageRenderer": {
+  "area": "Gore",
+  "summary": "Draws wounds, dents and burns on a Sosig's skin.",
+  "sure": "clear",
+  "use": "sosig.body!.damageRenderer!.ResetDamage();   // clean skin again",
+  "members": {
+   "AddDamage": {
+    "note": "Draws a wound at a place, or along a line for a bullet that went through. The last three numbers are flesh, dent and burn.",
+    "sure": "clear"
+   },
+   "AddDamageLine": {
+    "note": "Draws a wound at a place, or along a line for a bullet that went through. The last three numbers are flesh, dent and burn.",
+    "sure": "clear"
+   },
+   "AddDamageTexture": {
+    "note": "Draws a whole picture of damage, as the Grill weather does with its grill marks.",
+    "sure": "clear"
+   },
+   "ResetDamage": {
+    "note": "Clean it, or fade it.",
+    "sure": "clear"
+   },
+   "HealDamage": {
+    "note": "Clean it, or fade it.",
+    "sure": "clear"
+   },
+   "HealDamageImmediate": {
+    "note": "Clean it, or fade it.",
+    "sure": "clear"
+   },
+   "bloodColor": {
+    "note": "Colour of the blood on the skin, and whether there is any.",
+    "sure": "clear"
+   },
+   "enableBlood": {
+    "note": "Colour of the blood on the skin, and whether there is any.",
+    "sure": "clear"
+   },
+   "damageMapResolution": {
+    "note": "Sharpness. Higher costs memory for each Sosig.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigSkeleton": {
+  "area": "Sosigs",
+  "summary": "The four bones that bend a Sosig's skin.",
+  "sure": "clear",
+  "members": {
+   "GetBone": {
+    "note": "A bone's Transform. Handy for sticking something on a Sosig.",
+    "sure": "clear"
+   },
+   "Bone0": {
+    "note": "A bone's Transform. Handy for sticking something on a Sosig.",
+    "sure": "clear"
+   },
+   "Bone1": {
+    "note": "A bone's Transform. Handy for sticking something on a Sosig.",
+    "sure": "clear"
+   },
+   "Bone2": {
+    "note": "A bone's Transform. Handy for sticking something on a Sosig.",
+    "sure": "clear"
+   },
+   "Bone3": {
+    "note": "A bone's Transform. Handy for sticking something on a Sosig.",
+    "sure": "clear"
+   },
+   "ClosestPointOnSosigSurface": {
+    "note": "The nearest place on its skin.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigSkinner": {
+  "area": "Sosigs",
+  "summary": "Bends clothes with the Sosig.",
+  "sure": "clear"
+ },
+ "Footlong.SosigSkinnedMesh": {
+  "area": "Sosigs",
+  "summary": "One piece of clothing as a model, with versions for a Sosig cut at each joint.",
+  "sure": "clear"
+ },
+ "GoreClickDemo": {
+  "area": "Gore",
+  "summary": "A developers' demo: click to shoot at a Sosig.",
+  "sure": "clear"
+ },
+ "Footlong.ExplodingSosig": {
+  "area": "Sosigs",
+  "summary": "Makes a Sosig explode when it comes near or dies, such as Greydog Exploding.",
+  "sure": "clear",
+  "members": {
+   "StartExploding": {
+    "note": "Lights the fuse.",
+    "sure": "clear"
+   },
+   "Explode": {
+    "note": "Blows up now.",
+    "sure": "clear"
+   },
+   "CancelExplode": {
+    "note": "Stops the fuse.",
+    "sure": "clear"
+   },
+   "chargeUpDuration": {
+    "note": "Length of the fuse.",
+    "sure": "clear"
+   },
+   "explodeOnDeath": {
+    "note": "Whether shooting it sets it off.",
+    "sure": "clear"
+   },
+   "explosionPrefab": {
+    "note": "The explosion.",
+    "sure": "clear"
+   },
+   "explodeLink": {
+    "note": "Which link holds the bomb. Shooting that one off may help.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigExtruder": {
+  "area": "Machines",
+  "summary": "The machine that squeezes new Sosigs out into the level, and you at the start of a level or after dying.",
+  "sure": "clear",
+  "use": "// The first extruder of the level (needs using System.Linq)\nSosigExtruder? extruder = SosigExtruder.All?.FirstOrDefault();\nextruder?.ExtrudeSosig(GameSosigs.Find(\"SoSec Guard T1\"), AIManager_Team.Hostile, false, null);",
+  "members": {
+   "ExtrudeSosig": {
+    "note": "Orders a Sosig; orders wait in line. The last argument is a function for the finished Sosig, null most likely being fine.",
+    "sure": "guess"
+   },
+   "ExtrudePlayer": {
+    "note": "Presses you out.",
+    "sure": "clear"
+   },
+   "Extruding": {
+    "note": "Whether it is busy, and with whom.",
+    "sure": "clear"
+   },
+   "ExtrudingSosig": {
+    "note": "Whether it is busy, and with whom.",
+    "sure": "clear"
+   },
+   "ExtrudingPlayer": {
+    "note": "Whether it is busy, and with whom.",
+    "sure": "clear"
+   },
+   "canSpawnEnemies": {
+    "note": "Whether enemies may come out of it. Switch it off for a safe room.",
+    "sure": "clear"
+   },
+   "sosigExtrudeDuration": {
+    "note": "How long it takes.",
+    "sure": "clear"
+   },
+   "playerExtrudeDuration": {
+    "note": "How long it takes.",
+    "sure": "clear"
+   },
+   "All": {
+    "note": "Every extruder in the scene.",
+    "sure": "clear"
+   },
+   "sosigQueue": {
+    "note": "The orders that wait.",
+    "sure": "clear"
+   },
+   "isDefaultExtruder": {
+    "note": "The one you come out of when nothing else is said.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.SosigExtruder/SosigOrder": {
+  "area": "Machines",
+  "summary": "An order: which Sosig, which team, loot or not.",
+  "sure": "clear"
+ },
+ "Footlong.SosigGrinder": {
+  "area": "Machines",
+  "summary": "The grinder that Sosigs and you go into: the way out of a level, and to other scenes.",
+  "sure": "clear",
+  "members": {
+   "TryGrindPlayer": {
+    "note": "Takes you in. This leads to another scene and can end a run, so it can write your save.",
+    "sure": "clear"
+   },
+   "GrindPlayer": {
+    "note": "Takes you in. This leads to another scene and can end a run, so it can write your save.",
+    "sure": "clear"
+   },
+   "GrindSosig": {
+    "note": "Grinds up a Sosig.",
+    "sure": "clear"
+   },
+   "Locked": {
+    "note": "Whether it is shut. With true the player can't go in.",
+    "sure": "clear"
+   },
+   "sceneToLoad": {
+    "note": "Where it takes you.",
+    "sure": "clear"
+   },
+   "keepPlayerStateOnSceneLoad": {
+    "note": "Whether your things and your health come along.",
+    "sure": "clear"
+   },
+   "keepPlayerHealthOnSceneLoad": {
+    "note": "Whether your things and your health come along.",
+    "sure": "clear"
+   },
+   "onFinishGrindingPlayer": {
+    "note": "Raised when you are through.",
+    "sure": "clear"
+   },
+   "Available": {
+    "note": "Free, or busy.",
+    "sure": "clear"
+   },
+   "Grinding": {
+    "note": "Free, or busy.",
+    "sure": "clear"
+   },
+   "All": {
+    "note": "Every grinder in the scene.",
+    "sure": "clear"
+   },
+   "bladeSpeed": {
+    "note": "Only looks, most likely.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.SosigSpawner": {
+  "area": "Spawners",
+  "summary": "A place where a level puts a Sosig, with its team and job. Level makers put them in rooms.",
+  "sure": "clear",
+  "use": "foreach (SosigSpawner spawner in GameObjects.All<SosigSpawner>()) spawner.Spawn();   // all once more",
+  "members": {
+   "Spawn": {
+    "note": "Makes its Sosig, or one of the profile you give, and returns it.",
+    "sure": "clear"
+   },
+   "SpawnAsync": {
+    "note": "The same without a hitch; returns nothing.",
+    "sure": "clear"
+   },
+   "sosigProfile": {
+    "note": "Which Sosig.",
+    "sure": "clear"
+   },
+   "spawnParams": {
+    "note": "Team and job.",
+    "sure": "clear"
+   },
+   "spawnOnStart": {
+    "note": "Whether it does so by itself.",
+    "sure": "clear"
+   },
+   "SetSeed": {
+    "note": "Makes the random parts the same each time.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigSquadSpawner": {
+  "area": "Spawners",
+  "summary": "Spawns a leader and followers and makes them a squad.",
+  "sure": "clear",
+  "members": {
+   "Spawn": {
+    "note": "Does it now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.EnemyEncounterSpawner": {
+  "area": "Spawners",
+  "summary": "Picks a random set of enemies for a place and spawns it.",
+  "sure": "clear",
+  "members": {
+   "Spawn": {
+    "note": "Does it now, once.",
+    "sure": "clear"
+   },
+   "encounters": {
+    "note": "The sets it picks from.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigSpawnerGun": {
+  "area": "Spawners",
+  "summary": "The sandbox tool that spawns Sosigs, with a panel for kind, team and skills.",
+  "sure": "clear",
+  "members": {
+   "SpawnSosig": {
+    "note": "Spawns the chosen Sosig at a place.",
+    "sure": "clear"
+   },
+   "ui": {
+    "note": "The panel.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SosigSpawnerGun/SelectorUI": {
+  "area": "Spawners",
+  "summary": "The panel on that tool.",
+  "sure": "clear",
+  "members": {
+   "SelectedSosigProfile": {
+    "note": "What it is set to.",
+    "sure": "clear"
+   },
+   "team": {
+    "note": "What it is set to.",
+    "sure": "clear"
+   },
+   "neutralSecurity": {
+    "note": "Its switches. A good example of what you can do to a Sosig.",
+    "sure": "clear"
+   },
+   "noAI": {
+    "note": "Its switches. A good example of what you can do to a Sosig.",
+    "sure": "clear"
+   },
+   "infiniteHealth": {
+    "note": "Its switches. A good example of what you can do to a Sosig.",
+    "sure": "clear"
+   },
+   "overrideStats": {
+    "note": "Its switches. A good example of what you can do to a Sosig.",
+    "sure": "clear"
+   },
+   "CreateOverrideStats": {
+    "note": "Copies the stats and puts the sliders' values in. That is the way to change stats for one Sosig only.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.SosigDespawnerGun": {
+  "area": "Spawners",
+  "summary": "The sandbox tool that removes Sosigs.",
+  "sure": "clear"
+ },
+ "Footlong.WeenieSpawner": {
+  "area": "Spawners",
+  "summary": "A place where a level puts a drone.",
+  "sure": "clear",
+  "members": {
+   "Spawn": {
+    "note": "Makes one and returns it. You may give the drone's item.",
+    "sure": "clear"
+   },
+   "weenie": {
+    "note": "Which kind and whose side.",
+    "sure": "clear"
+   },
+   "team": {
+    "note": "Which kind and whose side.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleItemSpawner": {
+  "area": "Spawners",
+  "summary": "Puts an item in a place, and a new one when you take it away.",
+  "sure": "clear",
+  "members": {
+   "SpawnItem": {
+    "note": "Makes one now.",
+    "sure": "clear"
+   },
+   "item": {
+    "note": "Which item.",
+    "sure": "clear"
+   },
+   "respawn": {
+    "note": "Whether, how often, and how far away the last must be.",
+    "sure": "clear"
+   },
+   "maxSpawns": {
+    "note": "Whether, how often, and how far away the last must be.",
+    "sure": "clear"
+   },
+   "distanceFromSpawnToRespawn": {
+    "note": "Whether, how often, and how far away the last must be.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ItemConfigSpawner": {
+  "area": "Spawners",
+  "summary": "Spawns an item set up in a certain way, such as a gun with attachments.",
+  "sure": "clear",
+  "members": {
+   "Spawn": {
+    "note": "The static ones take any ItemConfig and a place, and return the object.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RandomGunSpawner": {
+  "area": "Spawners",
+  "summary": "Spawns a random gun with its ammo.",
+  "sure": "clear"
+ },
+ "Footlong.SpawnObjectOnStart": {
+  "area": "Spawners",
+  "summary": "Spawns one item when the scene starts.",
+  "sure": "clear"
+ },
+ "Footlong.SpawnPropWithProbability": {
+  "area": "Spawners",
+  "summary": "Maybe spawns one of a few objects.",
+  "sure": "clear"
+ },
+ "Footlong.RandomPlacement": {
+  "area": "Spawners",
+  "summary": "Puts objects in random ones of a few places.",
+  "sure": "clear"
+ },
+ "Footlong.HealthPickup": {
+  "area": "Spawners",
+  "summary": "Health that heals you when you touch it and goes away after a while.",
+  "sure": "clear",
+  "members": {
+   "health": {
+    "note": "How much, and how long it stays.",
+    "sure": "clear"
+   },
+   "lifetime": {
+    "note": "How much, and how long it stays.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DestroyAfter": {
+  "area": "Spawners",
+  "summary": "Destroys its object after Timer seconds.",
+  "sure": "clear",
+  "use": "thing.AddComponent<DestroyAfter>()!.Timer = 10;"
+ },
+ "Footlong.DestroyAfterNotHeld": {
+  "area": "Spawners",
+  "summary": "Destroys its object when nobody has held it for a while.",
+  "sure": "clear"
+ },
+ "Footlong.SosigStatBuffTest": {
+  "area": "Sosigs",
+  "summary": "A developers' test that adds to every Sosig's skills. It shows how ModifyStats is meant to be used.",
+  "sure": "clear"
+ },
+ "Footlong.SosigDamageResistBuffTest": {
+  "area": "Sosigs",
+  "summary": "A developers' test that makes Sosigs tougher. It shows how ModifyDamageResist is meant to be used.",
+  "sure": "clear"
+ },
+ "Footlong.SosigHealTest": {
+  "area": "Sosigs",
+  "summary": "A developers' test that heals Sosigs: blood, bleeding, links and skin.",
+  "sure": "clear"
+ },
+ "Footlong.SosigAmmoBuffTest": {
+  "area": "Sosigs",
+  "summary": "A developers' test, with ammo.",
+  "sure": "clear"
+ },
+ "Footlong.SosigHoldTest": {
+  "area": "Sosigs",
+  "summary": "A developers' test for holding and catching.",
+  "sure": "clear"
+ },
+ "Footlong.SosigLocomotionTest": {
+  "area": "Sosigs",
+  "summary": "A developers' test for walking.",
+  "sure": "clear"
+ },
+ "Footlong.SosigExtrudeGrindTest": {
+  "area": "Sosigs",
+  "summary": "A developers' test: out of the extruder, into the grinder.",
+  "sure": "clear"
+ },
+ "Footlong.SosigVerticalSlice": {
+  "area": "Sosigs",
+  "summary": "An old Sosig from an early version (\"vertical slice\") of the game. Use Sosig instead.",
+  "sure": "guess"
+ },
+ "Footlong.SosigLinkManagerVerticalSlice": {
+  "area": "Sosigs",
+  "summary": "The body of that old Sosig. Use SosigBody.",
+  "sure": "guess"
+ },
+ "Footlong.SosigLinkVerticalSlice": {
+  "area": "Sosigs",
+  "summary": "A link of that old Sosig. Use SosigLink.",
+  "sure": "guess"
+ },
+ "Footlong.SosigGunVerticalSlice": {
+  "area": "Sosigs",
+  "summary": "The gun of that old Sosig. Use SosigGun.",
+  "sure": "guess"
+ },
+ "Footlong.AIEntityVerticalSlice": {
+  "area": "Sosig AI",
+  "summary": "From the same early version: something AI could see. Not used by today's Sosigs, as far as we know.",
+  "sure": "guess"
+ },
+ "Footlong.AIAwarenessVerticalSlice": {
+  "area": "Sosig AI",
+  "summary": "From the same early version: seeing and remembering.",
+  "sure": "guess"
+ }
+}

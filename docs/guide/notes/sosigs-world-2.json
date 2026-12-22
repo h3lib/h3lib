@@ -1,0 +1,4896 @@
+{
+ "Footlong.Facility": {
+  "area": "Facility",
+  "summary": "The game mode where you go through generated underground levels. This object runs one level: it starts the generator, puts you in, and handles getting out and dying. Facility.I is null outside the Facility.",
+  "sure": "clear",
+  "use": "if (Facility.I is { } facility)\n{\n    facility.ListenOnExtract(() => Log.Info(\"got out\"));\n    facility.exploration?.ExploreAll();     // the whole map at once; not tested\n}",
+  "members": {
+   "Run": {
+    "note": "The run you are in: its settings, seed and levels. See FacilityRun.",
+    "sure": "clear"
+   },
+   "State": {
+    "note": "Loading, Playing or Finished. Wait for Playing before you touch the level.",
+    "sure": "clear"
+   },
+   "levelGen": {
+    "note": "The generator, with the finished level in levelGen.level.",
+    "sure": "clear"
+   },
+   "exploration": {
+    "note": "What you have seen of the map.",
+    "sure": "clear"
+   },
+   "onExplore": {
+    "note": "Raised when you see a new part.",
+    "sure": "clear"
+   },
+   "onExtract": {
+    "note": "Raised when you get out.",
+    "sure": "clear"
+   },
+   "StartRun": {
+    "note": "Starts a new run with your settings and loads the level. Saves it, most likely, and replaces a run you had going.",
+    "sure": "guess"
+   },
+   "ResumeRun": {
+    "note": "Goes on with a saved run.",
+    "sure": "clear"
+   },
+   "testRunConfig": {
+    "note": "The run used when the scene is started directly in the developers' editor.",
+    "sure": "clear"
+   },
+   "testRunStartStage": {
+    "note": "The run used when the scene is started directly in the developers' editor.",
+    "sure": "clear"
+   },
+   "GetStartingEquipment": {
+    "note": "What you start with, by the run's loadout and a seed.",
+    "sure": "clear"
+   },
+   "LenientRespawn": {
+    "note": "Puts you back in the level without ending the run, for unfair deaths.",
+    "sure": "guess"
+   },
+   "ExtractLoot": {
+    "note": "Sends items home. They probably land in your save.",
+    "sure": "guess"
+   },
+   "Extracted": {
+    "note": "Ends the level as a success. Writes your save: score, money, experience.",
+    "sure": "guess"
+   },
+   "PlayerDied": {
+    "note": "Ends the run. Writes your save.",
+    "sure": "guess"
+   },
+   "PlayerEnteredGrinderToHub": {
+    "note": "You leave, home or to the next level.",
+    "sure": "clear"
+   },
+   "PlayerEnteredGrinderToLevel": {
+    "note": "You leave, home or to the next level.",
+    "sure": "clear"
+   },
+   "GetExplorationProgress": {
+    "note": "How much of the map you have seen, most likely 0 to 1.",
+    "sure": "guess"
+   },
+   "RepopulationCoroutine": {
+    "note": "Brings enemies back over time, by the level's repopulate settings.",
+    "sure": "guess"
+   },
+   "musicController": {
+    "note": "The music.",
+    "sure": "clear"
+   },
+   "extractedLoot": {
+    "note": "What you got out.",
+    "sure": "clear"
+   },
+   "SaveRunHistory": {
+    "note": "Writes your save. ClearRunHistory deletes the list of past runs.",
+    "sure": "clear"
+   },
+   "ClearRunHistory": {
+    "note": "Writes your save. ClearRunHistory deletes the list of past runs.",
+    "sure": "clear"
+   },
+   "SaveInProgressRun": {
+    "note": "Writes your save. ClearInProgressRun throws away the run you could go on with.",
+    "sure": "clear"
+   },
+   "ClearInProgressRun": {
+    "note": "Writes your save. ClearInProgressRun throws away the run you could go on with.",
+    "sure": "clear"
+   },
+   "LoadRunHistory": {
+    "note": "Only read.",
+    "sure": "clear"
+   },
+   "IsRunInProgress": {
+    "note": "Only read.",
+    "sure": "clear"
+   },
+   "OnEventTracked": {
+    "note": "Hears about everything the game tracks, for the score.",
+    "sure": "clear"
+   },
+   "Start": {
+    "note": "Unity message: a level is about to be made. Hook it to change levelGen or the run first; whether that is early enough needs a test.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Facility/GameState": {
+  "area": "Facility",
+  "summary": "Loading, Playing or Finished.",
+  "sure": "clear"
+ },
+ "Footlong.Facility/HistoricRun": {
+  "area": "Facility",
+  "summary": "One line in the history of your runs: date, how far, died or not and score.",
+  "sure": "clear"
+ },
+ "Footlong.Facility/Exploration": {
+  "area": "Facility",
+  "summary": "Which parts of the level you have seen. The map shows only those.",
+  "sure": "clear",
+  "members": {
+   "ExploreAll": {
+    "note": "Marks everything as seen. Counts for the exploration score too, most likely.",
+    "sure": "guess"
+   },
+   "ExploreCell": {
+    "note": "Marks one cell.",
+    "sure": "clear"
+   },
+   "IsPositionExplored": {
+    "note": "Whether you have been there.",
+    "sure": "clear"
+   },
+   "IsCellExplored": {
+    "note": "Whether you have been there.",
+    "sure": "clear"
+   },
+   "progress": {
+    "note": "How much is seen.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityRun": {
+  "area": "Facility",
+  "summary": "One run: its settings, seed, the levels and where you are in them.",
+  "sure": "clear",
+  "members": {
+   "config": {
+    "note": "The settings it was started with.",
+    "sure": "clear"
+   },
+   "seed": {
+    "note": "The number all the random choices come from. The same seed with the same settings should give the same levels.",
+    "sure": "clear"
+   },
+   "currentStage": {
+    "note": "Which biome and stage you are at.",
+    "sure": "clear"
+   },
+   "GetCurrentLevel": {
+    "note": "Which levels.",
+    "sure": "clear"
+   },
+   "GetNextLevel": {
+    "note": "Which levels.",
+    "sure": "clear"
+   },
+   "GetLevel": {
+    "note": "Which levels.",
+    "sure": "clear"
+   },
+   "GetCurrentLevelSeed": {
+    "note": "The seed of this level.",
+    "sure": "clear"
+   },
+   "GetCurrentStage": {
+    "note": "The stage as the campaign describes it.",
+    "sure": "clear"
+   },
+   "GetRandomWeather": {
+    "note": "Picks the weather of a level.",
+    "sure": "clear"
+   },
+   "GetTotalScore": {
+    "note": "The score of all levels so far.",
+    "sure": "clear"
+   },
+   "playerState": {
+    "note": "Your things, carried from level to level.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityRun/Config": {
+  "area": "Facility",
+  "summary": "What the menu sets for a run. You can fill in one yourself and give it to Facility.StartRun.",
+  "sure": "clear",
+  "members": {
+   "mode": {
+    "note": "Game mode. See FacilityGameMode.",
+    "sure": "clear"
+   },
+   "seed": {
+    "note": "A fixed seed, or a new one each time.",
+    "sure": "clear"
+   },
+   "randomizeSeed": {
+    "note": "A fixed seed, or a new one each time.",
+    "sure": "clear"
+   },
+   "isMultiLevelRun": {
+    "note": "A run through a campaign.",
+    "sure": "clear"
+   },
+   "campaign": {
+    "note": "A run through a campaign.",
+    "sure": "clear"
+   },
+   "singleLevel": {
+    "note": "Just one level, chosen or random.",
+    "sure": "clear"
+   },
+   "randomizeSingleLevel": {
+    "note": "Just one level, chosen or random.",
+    "sure": "clear"
+   },
+   "loadout": {
+    "note": "What you start with.",
+    "sure": "clear"
+   },
+   "weather": {
+    "note": "Fixed or random weather.",
+    "sure": "clear"
+   },
+   "randomizeWeather": {
+    "note": "Fixed or random weather.",
+    "sure": "clear"
+   },
+   "vendoAtStart": {
+    "note": "A vendo in the first room, and whether it is free as in the sandbox.",
+    "sure": "clear"
+   },
+   "vendoIsSandbox": {
+    "note": "A vendo in the first room, and whether it is free as in the sandbox.",
+    "sure": "clear"
+   },
+   "allowSpawnLocking": {
+    "note": "Whether spawn locking works: a locked thing in a pocket stays there and you grab copies of it.",
+    "sure": "guess"
+   },
+   "disableRepopulation": {
+    "note": "Enemies don't come back.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityRun/Level": {
+  "area": "Facility",
+  "summary": "One level of a run: which one, its seed and weather, and how it went.",
+  "sure": "clear"
+ },
+ "Footlong.FacilityRun/Level/Results": {
+  "area": "Facility",
+  "summary": "How a level ended: died or extracted, score and loot.",
+  "sure": "clear"
+ },
+ "Footlong.FacilityRun/Level/Results/End": {
+  "area": "Facility",
+  "summary": "Died or Extracted.",
+  "sure": "clear"
+ },
+ "Footlong.FacilityRun/StagePointer": {
+  "area": "Facility",
+  "summary": "A place in a campaign: which biome and which stage in it.",
+  "sure": "clear"
+ },
+ "Footlong.FacilityCampaign": {
+  "area": "Facility",
+  "summary": "A series of biomes to go through.",
+  "sure": "clear",
+  "members": {
+   "biomes": {
+    "note": "In order.",
+    "sure": "clear"
+   },
+   "GetRandomUnlockedLevel": {
+    "note": "Any level you have unlocked.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityBiome": {
+  "area": "Facility",
+  "summary": "One part of the Facility with its own look, made of stages.",
+  "sure": "clear",
+  "members": {
+   "stages": {
+    "note": "In order.",
+    "sure": "clear"
+   },
+   "area": {
+    "note": "Its place name for tasks.",
+    "sure": "clear"
+   },
+   "GetStageLevels": {
+    "note": "The level for each stage, by a seed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityBiome/Stage": {
+  "area": "Facility",
+  "summary": "One stage: its level, other levels it may be instead, and shortcuts to elsewhere (warps).",
+  "sure": "clear"
+ },
+ "Footlong.FacilityBiome/Stage/LevelVariation": {
+  "area": "Facility",
+  "summary": "Another level that may come instead, how likely, and what you must have done first.",
+  "sure": "clear"
+ },
+ "Footlong.FacilityLevel": {
+  "area": "Facility",
+  "summary": "The description of a kind of level: how to lay it out, loot, weather, fog, alarm guards and enemies that come back. List them with GameContent.All<FacilityLevel>().",
+  "sure": "clear",
+  "use": "foreach (FacilityLevel level in GameContent.All<FacilityLevel>())\n    Log.Info($\"{level.name}: {level.displayName}, unlocked {level.IsUnlocked()}\");",
+  "members": {
+   "displayName": {
+    "note": "The name you see.",
+    "sure": "clear"
+   },
+   "layout": {
+    "note": "The rules for rooms and halls. One of the LevelLayoutCreator classes.",
+    "sure": "clear"
+   },
+   "layoutMods": {
+    "note": "Extras added after, such as a trapped NPC.",
+    "sure": "clear"
+   },
+   "lootTable": {
+    "note": "How much and what loot.",
+    "sure": "clear"
+   },
+   "weather": {
+    "note": "Which weather it may have.",
+    "sure": "guess"
+   },
+   "fog": {
+    "note": "Fog, and dust in the air.",
+    "sure": "clear"
+   },
+   "ambientParticles": {
+    "note": "Fog, and dust in the air.",
+    "sure": "clear"
+   },
+   "music": {
+    "note": "Its music.",
+    "sure": "clear"
+   },
+   "parTime": {
+    "note": "Time to beat for the time bonus, in seconds presumably.",
+    "sure": "guess"
+   },
+   "mappable": {
+    "note": "Whether the map works here.",
+    "sure": "guess"
+   },
+   "alertResponseSosigs": {
+    "note": "Who comes at an alarm, how many at first and at most, and for which side.",
+    "sure": "clear"
+   },
+   "firstAlertResponderCount": {
+    "note": "Who comes at an alarm, how many at first and at most, and for which side.",
+    "sure": "clear"
+   },
+   "maxAlertResponderCount": {
+    "note": "Who comes at an alarm, how many at first and at most, and for which side.",
+    "sure": "clear"
+   },
+   "alertResponseTeam": {
+    "note": "Who comes at an alarm, how many at first and at most, and for which side.",
+    "sure": "clear"
+   },
+   "repopulate": {
+    "note": "Whether enemies come back.",
+    "sure": "clear"
+   },
+   "repopulateStartTime": {
+    "note": "When that starts, how often, and how long until it is at its fastest.",
+    "sure": "guess"
+   },
+   "repopulateStartPeriod": {
+    "note": "When that starts, how often, and how long until it is at its fastest.",
+    "sure": "guess"
+   },
+   "repopulateSpeedupDuration": {
+    "note": "When that starts, how often, and how long until it is at its fastest.",
+    "sure": "guess"
+   },
+   "repopulateReplacePool": {
+    "note": "Who comes in place of those you killed.",
+    "sure": "clear"
+   },
+   "repopulateReplaceTeam": {
+    "note": "Who comes in place of those you killed.",
+    "sure": "clear"
+   },
+   "unlockFlag": {
+    "note": "The flag that opens it. IsUnlocked checks it.",
+    "sure": "clear"
+   },
+   "availableInLevelSelect": {
+    "note": "Whether you can pick it in free play.",
+    "sure": "clear"
+   },
+   "enableHallInserts": {
+    "note": "Small rooms put into the halls.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityLevelPool": {
+  "area": "Facility",
+  "summary": "A list of levels to pick from by chance.",
+  "sure": "clear"
+ },
+ "Footlong.FacilityLevelExit": {
+  "area": "Facility",
+  "summary": "An exit with a grinder: to the hub or to another level, with a sign and the weather to come.",
+  "sure": "clear",
+  "members": {
+   "SetDestinationHub": {
+    "note": "Where it goes, or nowhere.",
+    "sure": "clear"
+   },
+   "SetDestinationLevel": {
+    "note": "Where it goes, or nowhere.",
+    "sure": "clear"
+   },
+   "SetUnused": {
+    "note": "Where it goes, or nowhere.",
+    "sure": "clear"
+   },
+   "SetSignText": {
+    "note": "The text on the sign.",
+    "sure": "clear"
+   },
+   "PlayerEntered": {
+    "note": "You went in. Ends the level, so it leads to a save.",
+    "sure": "guess"
+   },
+   "SetLock": {
+    "note": "A card lock, or a price to open it. Not in H3Lib's wrappers, because of a Nullable.",
+    "sure": "clear"
+   },
+   "SetCoinLock": {
+    "note": "A card lock, or a price to open it. Not in H3Lib's wrappers, because of a Nullable.",
+    "sure": "clear"
+   },
+   "grinder": {
+    "note": "Its parts.",
+    "sure": "clear"
+   },
+   "door": {
+    "note": "Its parts.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityLevelExit/Destination": {
+  "area": "Facility",
+  "summary": "Hub or OtherLevel.",
+  "sure": "clear"
+ },
+ "Footlong.FacilityExtractRoom": {
+  "area": "Facility",
+  "summary": "The room at the end of a level, with exits home, onward and to shortcuts.",
+  "sure": "clear",
+  "members": {
+   "hubExit": {
+    "note": "The exits.",
+    "sure": "clear"
+   },
+   "nextLevelExit": {
+    "note": "The exits.",
+    "sure": "clear"
+   },
+   "warpExits": {
+    "note": "The exits.",
+    "sure": "clear"
+   },
+   "lockHubExitWhenNextLevelAvailable": {
+    "note": "Whether you can only go on, not home.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityExtractRoom/RoomType": {
+  "area": "Facility",
+  "summary": "The main one, or a special one.",
+  "sure": "clear"
+ },
+ "Footlong.FacilitySpawnRoom": {
+  "area": "Facility",
+  "summary": "The room where you start: the extruder that presses you out, a tube with your equipment, and maybe a vendo.",
+  "sure": "clear",
+  "members": {
+   "SpawnPlayer": {
+    "note": "Brings you in, or in again.",
+    "sure": "clear"
+   },
+   "RespawnPlayer": {
+    "note": "Brings you in, or in again.",
+    "sure": "clear"
+   },
+   "extruder": {
+    "note": "Its machines.",
+    "sure": "clear"
+   },
+   "pneumaticStation": {
+    "note": "Its machines.",
+    "sure": "clear"
+   },
+   "equipmentDelay": {
+    "note": "Seconds until your equipment comes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityGameMode": {
+  "area": "Facility",
+  "summary": "The rules of a kind of run: what you may bring, whether you keep loot and get experience, loadouts and saving.",
+  "sure": "clear",
+  "members": {
+   "canBringEquipment": {
+    "note": "Your own things may come along.",
+    "sure": "clear"
+   },
+   "keepExtractedLoot": {
+    "note": "Loot you get out is yours.",
+    "sure": "clear"
+   },
+   "earnXP": {
+    "note": "Experience.",
+    "sure": "clear"
+   },
+   "xpMultiplier": {
+    "note": "Experience.",
+    "sure": "clear"
+   },
+   "canRetry": {
+    "note": "Try again after dying.",
+    "sure": "clear"
+   },
+   "canSaveAndQuit": {
+    "note": "Stop and go on later.",
+    "sure": "clear"
+   },
+   "campaignProgress": {
+    "note": "Counts for unlocking things.",
+    "sure": "clear"
+   },
+   "payForLoadouts": {
+    "note": "Loadouts cost money.",
+    "sure": "clear"
+   },
+   "timeBonus": {
+    "note": "Points for being fast.",
+    "sure": "clear"
+   },
+   "loadoutAssets": {
+    "note": "The loadouts to choose from.",
+    "sure": "clear"
+   },
+   "GetLoadouts": {
+    "note": "The loadouts to choose from.",
+    "sure": "clear"
+   },
+   "GetRandomLoadout": {
+    "note": "The loadouts to choose from.",
+    "sure": "clear"
+   },
+   "extension": {
+    "note": "Extra rules as code, such as for the daily run.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityGameModeExtension": {
+  "area": "Facility",
+  "summary": "Extra code for a game mode. The functions run at the start of a run, after a level and at the end.",
+  "sure": "clear",
+  "members": {
+   "OverrideDifficulty": {
+    "note": "Sets a fixed difficulty.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityLoadout": {
+  "area": "Facility",
+  "summary": "A set of equipment to start with, fixed or random, maybe for a price.",
+  "sure": "clear",
+  "members": {
+   "loot": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "source": {
+    "note": "A fixed list, or made up for the level.",
+    "sure": "clear"
+   },
+   "paid": {
+    "note": "Whether and what it costs.",
+    "sure": "clear"
+   },
+   "cost": {
+    "note": "Whether and what it costs.",
+    "sure": "clear"
+   },
+   "IsUnlocked": {
+    "note": "Whether you can take it.",
+    "sure": "clear"
+   },
+   "IsForGameMode": {
+    "note": "Whether you can take it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityScore": {
+  "area": "Facility",
+  "summary": "The counts for the score of one level: kills, loot, damage, time and so on, and the points for each.",
+  "sure": "clear",
+  "members": {
+   "kills": {
+    "note": "Enemies and civilians killed.",
+    "sure": "clear"
+   },
+   "killPoints": {
+    "note": "Enemies and civilians killed.",
+    "sure": "clear"
+   },
+   "civilianKills": {
+    "note": "Enemies and civilians killed.",
+    "sure": "clear"
+   },
+   "lootValue": {
+    "note": "What you got out.",
+    "sure": "clear"
+   },
+   "lootCount": {
+    "note": "What you got out.",
+    "sure": "clear"
+   },
+   "securityAlert": {
+    "note": "Whether the alarm went off. If not, you get the stealth bonus.",
+    "sure": "clear"
+   },
+   "fullyExplored": {
+    "note": "Whether you saw it all.",
+    "sure": "clear"
+   },
+   "GetTotalScore": {
+    "note": "With and without the bonus for weather and such.",
+    "sure": "clear"
+   },
+   "GetBaseScore": {
+    "note": "With and without the bonus for weather and such.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityScoreDef": {
+  "area": "Facility",
+  "summary": "Points for each thing. Some may be below 0, such as for dying and civilians.",
+  "sure": "clear",
+  "members": {
+   "XPMultiplier": {
+    "note": "Experience per point.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.FacilityScoreTracker": {
+  "area": "Facility",
+  "summary": "Counts for the score while you play.",
+  "sure": "clear",
+  "members": {
+   "Score": {
+    "note": "The counts so far.",
+    "sure": "clear"
+   },
+   "FinalizeScore": {
+    "note": "Adds it all up at the end.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityWorkOrder": {
+  "area": "Facility",
+  "summary": "Completes a work order in the Facility. That is saved.",
+  "sure": "clear",
+  "members": {
+   "CompleteWorOrder": {
+    "note": "Completes it. Writes your save. The misspelling is the game's own.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DailyRun": {
+  "area": "Facility",
+  "summary": "The run of the day, the same for everybody, with an online leaderboard. Don't use mods that make it easier here: the scores are shared with others.",
+  "sure": "clear",
+  "members": {
+   "GetDailyRunInfo": {
+    "note": "Asks the game's server for today's run and the scores.",
+    "sure": "clear"
+   },
+   "GetDailyRunResults": {
+    "note": "Asks the game's server for today's run and the scores.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DailyRun/DailyRunExtension": {
+  "area": "Facility",
+  "summary": "The rules of the daily run. OnRunFinished most likely sends your score.",
+  "sure": "guess"
+ },
+ "Footlong.FacilityMap3D": {
+  "area": "Facility",
+  "summary": "The three-dimensional map, of the hand-held kind.",
+  "sure": "clear",
+  "members": {
+   "Zoom": {
+    "note": "Where the map looks and how near.",
+    "sure": "clear"
+   },
+   "Position": {
+    "note": "Where the map looks and how near.",
+    "sure": "clear"
+   },
+   "Ping": {
+    "note": "Shows a mark at a place in the level.",
+    "sure": "clear"
+   },
+   "UpdateExploration": {
+    "note": "Shows what is newly explored.",
+    "sure": "clear"
+   },
+   "MapAvailable": {
+    "note": "Whether this place has a map.",
+    "sure": "clear"
+   },
+   "playerIcon": {
+    "note": "The mark that is you.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FacilityMapIcon": {
+  "area": "Facility",
+  "summary": "Put this on an object and it shows on the map with an icon.",
+  "sure": "clear",
+  "members": {
+   "IconDef": {
+    "note": "Which icon.",
+    "sure": "clear"
+   },
+   "All": {
+    "note": "Every icon in the scene.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LevelMapDisplay": {
+  "area": "Facility",
+  "summary": "A flat map on the wall, with \"you are here\".",
+  "sure": "clear",
+  "members": {
+   "SetMap": {
+    "note": "Gives it a level and a picture.",
+    "sure": "clear"
+   },
+   "AddRoomLabel": {
+    "note": "Writes on it.",
+    "sure": "clear"
+   },
+   "WorldToMap": {
+    "note": "From a place in the level to a place on the map.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HoldRoom": {
+  "area": "Facility",
+  "summary": "A room where you hold out against waves of Sosigs while the doors are blocked. From a Take and Hold style mode.",
+  "sure": "clear",
+  "members": {
+   "StartHold": {
+    "note": "Starts it, and puts it back.",
+    "sure": "clear"
+   },
+   "ResetHold": {
+    "note": "Starts it, and puts it back.",
+    "sure": "clear"
+   },
+   "waves": {
+    "note": "How many Sosigs in each wave.",
+    "sure": "clear"
+   },
+   "waveDelay": {
+    "note": "Seconds between waves, and between Sosigs.",
+    "sure": "clear"
+   },
+   "spawnDelay": {
+    "note": "Seconds between waves, and between Sosigs.",
+    "sure": "clear"
+   },
+   "assaultSosigProfile": {
+    "note": "Which Sosig comes.",
+    "sure": "clear"
+   },
+   "OnHoldStarted": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "OnWin": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "OnHoldReset": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "Holding": {
+    "note": "Whether it is going on.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TakeAndHoldLevel": {
+  "area": "Facility",
+  "summary": "A level with security rooms to unlock before a hold room opens. Whether players can reach it in this version isn't known.",
+  "sure": "guess",
+  "members": {
+   "AllSecurityUnlocked": {
+    "note": "Whether you can go to the hold room.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecurityRoom": {
+  "area": "Facility",
+  "summary": "A room to unlock in such a level.",
+  "sure": "clear",
+  "members": {
+   "Unlock": {
+    "note": "Unlocks it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProcGenLoadingUI": {
+  "area": "Facility",
+  "summary": "The loading bar while a level is made. It can also draw the layout, for the developers.",
+  "sure": "clear",
+  "members": {
+   "visualize": {
+    "note": "Turn it on to watch the level being laid out.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Area": {
+  "area": "World",
+  "summary": "A place with a name in a scene, for tasks such as \"kill 3 Sosigs in the warehouse\".",
+  "sure": "clear",
+  "members": {
+   "Contains": {
+    "note": "Whether a point is in it.",
+    "sure": "clear"
+   },
+   "Priority": {
+    "note": "Which wins where two overlap.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AreaController": {
+  "area": "World",
+  "summary": "Tells in which area a point is.",
+  "sure": "clear",
+  "use": "AreaDef? here = AreaController.GetAreaDef(Player.I!.transform!.position);\nLog.Info($\"you are in {here?.DisplayName}\");",
+  "members": {
+   "GetAreaDef": {
+    "note": "The area at a point.",
+    "sure": "clear"
+   },
+   "TryGetArea": {
+    "note": "The area at a point.",
+    "sure": "clear"
+   },
+   "TryGetFacilityAreaDef": {
+    "note": "The area at a point.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.AreaDef": {
+  "area": "World",
+  "summary": "An area as content: its name and the bigger area it is part of.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FacilityFlagDef": {
+  "area": "Facility",
+  "summary": "A saved number about your progress, such as an unlocked level or a freed NPC, with a least and a highest value.",
+  "sure": "clear"
+ },
+ "Footlong.FlagManager": {
+  "area": "Facility",
+  "summary": "Keeps the Facility flags: what you have unlocked. They are in your save.",
+  "sure": "clear",
+  "members": {
+   "HasFlag": {
+    "note": "Only read; safe.",
+    "sure": "clear"
+   },
+   "GetFlagValue": {
+    "note": "Only read; safe.",
+    "sure": "clear"
+   },
+   "SetFlagValue": {
+    "note": "Sets one. Writes your save, so an unlock stays after your mod is gone. allowDecrement lets it go down.",
+    "sure": "clear"
+   },
+   "FlagUpdated": {
+    "note": "Raised when one changes: FlagManager.ListenFlagUpdated.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HubManager": {
+  "area": "World",
+  "summary": "Sets up the hub: which doors are open and which NPCs are there, by your progress.",
+  "sure": "clear",
+  "members": {
+   "mainExtruder": {
+    "note": "Where you arrive.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FLSceneManager": {
+  "area": "World",
+  "summary": "Changes scenes, with the fading and the loading screen.",
+  "sure": "clear",
+  "members": {
+   "SceneTransitionAsync": {
+    "note": "Goes to another scene. The switches say whether your things and health come along. Leaving a scene can write the save.",
+    "sure": "guess"
+   },
+   "FreezePlayer": {
+    "note": "Holds you still for a moment.",
+    "sure": "clear"
+   },
+   "BeforeSceneExit": {
+    "note": "Raised just before leaving a scene. Clean up your things here.",
+    "sure": "clear"
+   },
+   "IsLoadingNewScene": {
+    "note": "Whether it is busy.",
+    "sure": "clear"
+   },
+   "SavePlayerState": {
+    "note": "Remembers your things for the next scene, not on disk as far as the name says.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SceneSettings": {
+  "area": "World",
+  "summary": "In every scene: which SceneDef it is.",
+  "sure": "clear",
+  "members": {
+   "Current": {
+    "note": "The one of this scene.",
+    "sure": "clear"
+   },
+   "SceneDef": {
+    "note": "Which scene. H3Lib's GameLoop.WhenSceneChanges gives you this.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SceneDef": {
+  "area": "World",
+  "summary": "A scene as content: name, picture and game mode. GameContent.All<SceneDef>() lists them.",
+  "sure": "tested",
+  "members": {
+   "Name": {
+    "note": "The name, such as \"Hub\" or \"Start Screen\".",
+    "sure": "tested"
+   },
+   "ShowInMainMenu": {
+    "note": "Whether the menus list it.",
+    "sure": "clear"
+   },
+   "GameMode": {
+    "note": "Hub, sandbox or Facility.",
+    "sure": "clear"
+   },
+   "Guid": {
+    "note": "Unity's own name for the scene.",
+    "sure": "tested"
+   }
+  }
+ },
+ "Footlong.Content.FacilityWeatherDef": {
+  "area": "Weather",
+  "summary": "A kind of weather in the Facility: name, icon, bonus points and loot, and the object that does the work.",
+  "sure": "clear",
+  "use": "foreach (FacilityWeatherDef weather in GameContent.All<FacilityWeatherDef>()) Log.Info($\"{weather.DisplayName}: {weather.ScoreBonusPercent}%\");",
+  "members": {
+   "Prefab": {
+    "note": "The object with the weather's own class, such as GravityStormWeather.",
+    "sure": "clear"
+   },
+   "ScoreBonusPercent": {
+    "note": "Extra points for playing in it.",
+    "sure": "clear"
+   },
+   "UseScoreBonus": {
+    "note": "Extra points for playing in it.",
+    "sure": "clear"
+   },
+   "InjectLoot": {
+    "note": "Extra loot in it.",
+    "sure": "clear"
+   },
+   "InjectLootTable": {
+    "note": "Extra loot in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.FacilityWeatherTableDef": {
+  "area": "Weather",
+  "summary": "How likely each weather is in a level.",
+  "sure": "clear",
+  "members": {
+   "NoWeatherWeight": {
+    "note": "How likely none is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.FacilityWeatherTableDef/WeatherChance": {
+  "area": "Weather",
+  "summary": "One weather, how likely, and how often you must have played first.",
+  "sure": "clear"
+ },
+ "Footlong.ChaffWeather": {
+  "area": "Weather",
+  "summary": "Bits of foil in the air. Machines see badly and screens flicker, judging by the classes that ask for it.",
+  "sure": "guess",
+  "members": {
+   "Present": {
+    "note": "Whether it is on now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ChillWeather": {
+  "area": "Weather",
+  "summary": "Cold: Sosigs are slow, shiver and aim badly.",
+  "sure": "clear",
+  "members": {
+   "sosigSpeedMultiplier": {
+    "note": "How much.",
+    "sure": "clear"
+   },
+   "sosigShiverAmount": {
+    "note": "How much.",
+    "sure": "clear"
+   },
+   "sosigWorsenAimAmount": {
+    "note": "How much.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.GrillWeather": {
+  "area": "Weather",
+  "summary": "Heat: Sosigs get grill marks, another speed and other health.",
+  "sure": "clear",
+  "members": {
+   "sosigSpeedMultiplier": {
+    "note": "How much.",
+    "sure": "clear"
+   },
+   "sosigHealthMultiplier": {
+    "note": "How much.",
+    "sure": "clear"
+   },
+   "grillDamageTex": {
+    "note": "The grill marks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ConfettiWeather": {
+  "area": "Weather",
+  "summary": "Confetti instead of blood.",
+  "sure": "clear"
+ },
+ "Footlong.GravityStormWeather": {
+  "area": "Weather",
+  "summary": "Gravity goes up and down now and then. A good example for a gravity mod.",
+  "sure": "clear",
+  "members": {
+   "minGravityMul": {
+    "note": "The weakest and the strongest.",
+    "sure": "clear"
+   },
+   "maxGravityMul": {
+    "note": "The weakest and the strongest.",
+    "sure": "clear"
+   },
+   "increaseProbability": {
+    "note": "How often it gets heavier rather than lighter.",
+    "sure": "clear"
+   },
+   "averageDuration": {
+    "note": "How long, and how long between.",
+    "sure": "clear"
+   },
+   "averageSpacing": {
+    "note": "How long, and how long between.",
+    "sure": "clear"
+   },
+   "ModifyGravity": {
+    "note": "The function it adds to Gravity.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TimeStormWeather": {
+  "area": "Weather",
+  "summary": "Time goes slower or faster now and then.",
+  "sure": "clear",
+  "members": {
+   "maxSlowdown": {
+    "note": "How much and how often.",
+    "sure": "clear"
+   },
+   "maxSpeedup": {
+    "note": "How much and how often.",
+    "sure": "clear"
+   },
+   "slowdownProbability": {
+    "note": "How much and how often.",
+    "sure": "clear"
+   },
+   "affectLocomotion": {
+    "note": "Whether your walking slows down too.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RadiationWeather": {
+  "area": "Weather",
+  "summary": "Radiation in parts of the level. It hurts you, and enemies have other health.",
+  "sure": "clear",
+  "members": {
+   "GetIntensity": {
+    "note": "How strong it is somewhere. Some rooms shield you.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IRadiationSource": {
+  "area": "Weather",
+  "summary": "Anything that radiates.",
+  "sure": "clear"
+ },
+ "Footlong.PlayerRadiationReceiver": {
+  "area": "Weather",
+  "summary": "Feels radiation for the player: damage and the look of the screen.",
+  "sure": "clear",
+  "members": {
+   "damagePerSecond": {
+    "note": "How much it hurts, and the health at which it stops.",
+    "sure": "clear"
+   },
+   "minHealth": {
+    "note": "How much it hurts, and the health at which it stops.",
+    "sure": "clear"
+   },
+   "radiationIntensity": {
+    "note": "How strong it is where you are.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CanvasFlickerInChaffWeather": {
+  "area": "Weather",
+  "summary": "Makes a screen flicker in chaff.",
+  "sure": "clear"
+ },
+ "Footlong.WeatherDropdown": {
+  "area": "Weather",
+  "summary": "The list of weather in the menu.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.GridLevelGenerator": {
+  "area": "Level generation",
+  "summary": "Builds a Facility level: lays out rooms and halls on a grid, loads them, lights them, makes the walking mesh and then adds enemies and loot. Get it with Facility.I.levelGen.",
+  "sure": "clear",
+  "use": "GridLevelGenerator gen = Facility.I!.levelGen!;\nif (gen.DoneGenerating) Log.Info($\"{gen.level?.layout?.rooms?.Count} rooms, seed {gen.seed}\");",
+  "members": {
+   "status": {
+    "note": "What it is doing, in words, and how far it is.",
+    "sure": "clear"
+   },
+   "statusText": {
+    "note": "What it is doing, in words, and how far it is.",
+    "sure": "clear"
+   },
+   "Progress": {
+    "note": "What it is doing, in words, and how far it is.",
+    "sure": "clear"
+   },
+   "DoneGenerating": {
+    "note": "Whether the level is ready. Wait for this before you place things.",
+    "sure": "clear"
+   },
+   "Generating": {
+    "note": "Whether the level is ready. Wait for this before you place things.",
+    "sure": "clear"
+   },
+   "level": {
+    "note": "The finished level. See GeneratedLevel.",
+    "sure": "clear"
+   },
+   "layout": {
+    "note": "The plan of rooms and halls.",
+    "sure": "clear"
+   },
+   "levelDef": {
+    "note": "The FacilityLevel it is making.",
+    "sure": "clear"
+   },
+   "seed": {
+    "note": "The number the random choices come from.",
+    "sure": "clear"
+   },
+   "Generate": {
+    "note": "Makes a level. Called by Facility.",
+    "sure": "clear"
+   },
+   "GenerateSafe": {
+    "note": "The work itself, over many frames. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "GenerateAsync": {
+    "note": "The work itself, over many frames. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "GetRandomPointInHallway": {
+    "note": "Somewhere in a hall. Good for spawning things.",
+    "sure": "clear"
+   },
+   "UpdateRuntimeLighting": {
+    "note": "Lights change when doors open and lamps break.",
+    "sure": "clear"
+   },
+   "runtimeLightingChanges": {
+    "note": "Lights change when doors open and lamps break.",
+    "sure": "clear"
+   },
+   "enableNavMesh": {
+    "note": "Whether Sosigs can walk. Leave it on.",
+    "sure": "clear"
+   },
+   "lightmappingEnabled": {
+    "note": "Quality of the light. Lower may load faster.",
+    "sure": "clear"
+   },
+   "bakeReflectionProbes": {
+    "note": "Quality of the light. Lower may load faster.",
+    "sure": "clear"
+   },
+   "reflectionProbeResolution": {
+    "note": "Quality of the light. Lower may load faster.",
+    "sure": "clear"
+   },
+   "lightmapTexelsPerCell": {
+    "note": "Quality of the light. Lower may load faster.",
+    "sure": "clear"
+   },
+   "enableOcclusionInBuild": {
+    "note": "Hides rooms you can't see. Off costs a lot of frame rate.",
+    "sure": "guess"
+   },
+   "PlaceHallInsertRooms": {
+    "note": "Steps of the building.",
+    "sure": "clear"
+   },
+   "CreateHallChunks": {
+    "note": "Steps of the building.",
+    "sure": "clear"
+   },
+   "PopulateHallTiles": {
+    "note": "Steps of the building.",
+    "sure": "clear"
+   },
+   "RealizeHallChunks": {
+    "note": "Steps of the building. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "CreateLightProbes": {
+    "note": "Steps of the building. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.GridLevelGenerator/Status": {
+  "area": "Level generation",
+  "summary": "Idle, laying out, building, finishing or done.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.GeneratedLevel": {
+  "area": "Level generation",
+  "summary": "The finished level: its layers, rooms and Sosigs. Get it with Facility.I.levelGen.level.",
+  "sure": "clear",
+  "use": "RoomInstance? room = null;\nif (Facility.I?.levelGen?.level?.TryGetRoom(position, ref room) == true) Log.Info($\"in room {room!.Profile?.name}\");",
+  "members": {
+   "layout": {
+    "note": "The plan, with the list of rooms.",
+    "sure": "clear"
+   },
+   "sosigs": {
+    "note": "Every Sosig the level has a place for, alive, dead or not spawned yet. See FacilitySosig.",
+    "sure": "clear"
+   },
+   "layers": {
+    "note": "The floors.",
+    "sure": "clear"
+   },
+   "TryGetRoom": {
+    "note": "Which room a point is in, if any.",
+    "sure": "clear"
+   },
+   "TryGetAreaDef": {
+    "note": "Which area a point is in.",
+    "sure": "clear"
+   },
+   "WorldToCellPos": {
+    "note": "From a place to a cell of the grid.",
+    "sure": "clear"
+   },
+   "GetPropPoints": {
+    "note": "Places for props on walls and floors.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.GeneratedLevel/Layer": {
+  "area": "Level generation",
+  "summary": "One floor of the level: its grid, pieces of hall and their light.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LevelLayout": {
+  "area": "Level generation",
+  "summary": "The plan of a level before it is built: rooms and halls on grids.",
+  "sure": "clear",
+  "members": {
+   "rooms": {
+    "note": "The planned rooms. See RoomPlan.",
+    "sure": "clear"
+   },
+   "layers": {
+    "note": "A grid for each floor.",
+    "sure": "clear"
+   },
+   "cellSize": {
+    "note": "Metres per cell.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.LevelLayout/Layer": {
+  "area": "Level generation",
+  "summary": "One floor of the plan.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.RoomPlan": {
+  "area": "Level generation",
+  "summary": "One room of the plan: which room, where, turned how, and which doorways are open.",
+  "sure": "clear",
+  "members": {
+   "profile": {
+    "note": "Which room.",
+    "sure": "clear"
+   },
+   "instance": {
+    "note": "The room itself, once it is built.",
+    "sure": "clear"
+   },
+   "position": {
+    "note": "Where on the grid, on which floor and turned how.",
+    "sure": "clear"
+   },
+   "verticalPosition": {
+    "note": "Where on the grid, on which floor and turned how.",
+    "sure": "clear"
+   },
+   "rotation": {
+    "note": "Where on the grid, on which floor and turned how.",
+    "sure": "clear"
+   },
+   "entranceDoors": {
+    "note": "Its doors.",
+    "sure": "clear"
+   },
+   "SetEntranceOpen": {
+    "note": "Doorways that lead somewhere.",
+    "sure": "clear"
+   },
+   "IsEntranceOpen": {
+    "note": "Doorways that lead somewhere.",
+    "sure": "clear"
+   },
+   "GetNearestEntrance": {
+    "note": "The closest doorway.",
+    "sure": "clear"
+   },
+   "GetNearestEntranceWorldSpace": {
+    "note": "The closest doorway.",
+    "sure": "clear"
+   },
+   "ContainsCoord3D": {
+    "note": "Whether a cell is in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.RoomInstance": {
+  "area": "Level generation",
+  "summary": "A built room in the scene.",
+  "sure": "clear",
+  "members": {
+   "Profile": {
+    "note": "Which room it is.",
+    "sure": "clear"
+   },
+   "IsPointInRoom": {
+    "note": "Whether a point is inside.",
+    "sure": "clear"
+   },
+   "plan": {
+    "note": "Its plan.",
+    "sure": "clear"
+   },
+   "roomMeshes": {
+    "note": "Its walls and such.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.RoomProfile": {
+  "area": "Level generation",
+  "summary": "The description of a room made by hand: the prefab, its size on the grid, doorways, loot, sound and light. A room of your own would need one of these, with its prefab in an asset bundle.",
+  "sure": "clear",
+  "members": {
+   "prefab": {
+    "note": "The room itself.",
+    "sure": "clear"
+   },
+   "gridSize": {
+    "note": "Its size in cells.",
+    "sure": "clear"
+   },
+   "gridOffset": {
+    "note": "Its size in cells.",
+    "sure": "clear"
+   },
+   "entrances": {
+    "note": "Where halls can connect.",
+    "sure": "clear"
+   },
+   "supportRotation": {
+    "note": "Whether it may be turned.",
+    "sure": "clear"
+   },
+   "lootClass": {
+    "note": "What kind of loot and how much of it.",
+    "sure": "clear"
+   },
+   "lootBudgetWeight": {
+    "note": "What kind of loot and how much of it.",
+    "sure": "clear"
+   },
+   "allowedJunk": {
+    "note": "Junk that lies about.",
+    "sure": "clear"
+   },
+   "junkSpawns": {
+    "note": "Junk that lies about.",
+    "sure": "clear"
+   },
+   "enemyEncounterFudge": {
+    "note": "Moves how many or how strong the enemies in it are.",
+    "sure": "guess"
+   },
+   "radiationShielding": {
+    "note": "Whether it protects from radiation.",
+    "sure": "clear"
+   },
+   "radiationShieldingAmount": {
+    "note": "Whether it protects from radiation.",
+    "sure": "clear"
+   },
+   "repopulate": {
+    "note": "Whether enemies come back here.",
+    "sure": "clear"
+   },
+   "defaultDoor": {
+    "note": "The door it gets, and its card lock.",
+    "sure": "clear"
+   },
+   "defaultDoorLock": {
+    "note": "The door it gets, and its card lock.",
+    "sure": "clear"
+   },
+   "area": {
+    "note": "Its place name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.RoomProfile/Entrance": {
+  "area": "Level generation",
+  "summary": "A doorway of a room: where, which way and what shape.",
+  "sure": "clear",
+  "members": {
+   "forceOpen": {
+    "note": "Always open.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.RoomPool": {
+  "area": "Level generation",
+  "summary": "A list of rooms to pick from. Add a room to a pool and levels can have it.",
+  "sure": "clear",
+  "members": {
+   "rooms": {
+    "note": "The rooms.",
+    "sure": "clear"
+   },
+   "GetRoom": {
+    "note": "Picks one; the last tries not to repeat rooms already there.",
+    "sure": "clear"
+   },
+   "GetRoomNonDeterministic": {
+    "note": "Picks one; the last tries not to repeat rooms already there.",
+    "sure": "clear"
+   },
+   "GetRoomLessRepetition": {
+    "note": "Picks one; the last tries not to repeat rooms already there.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HallwayContents": {
+  "area": "Level generation",
+  "summary": "What stands in the halls: props, wandering enemies and lights.",
+  "sure": "clear",
+  "members": {
+   "props": {
+    "note": "What it may put there.",
+    "sure": "clear"
+   },
+   "ambientEnemies": {
+    "note": "What it may put there.",
+    "sure": "clear"
+   },
+   "SpawnAll": {
+    "note": "Fills a level's halls.",
+    "sure": "clear"
+   },
+   "SpawnProps": {
+    "note": "Fills a level's halls.",
+    "sure": "clear"
+   },
+   "SpawnAmbientEnemies": {
+    "note": "Fills a level's halls.",
+    "sure": "clear"
+   },
+   "SpawnStatic": {
+    "note": "Fills a level's halls.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.HallwayTileset": {
+  "area": "Level generation",
+  "summary": "The look of a kind of hall: a model for each shape of crossing, its light, fog and sound.",
+  "sure": "clear",
+  "members": {
+   "fog": {
+    "note": "Fog and dust.",
+    "sure": "clear"
+   },
+   "ambientParticles": {
+    "note": "Fog and dust.",
+    "sure": "clear"
+   },
+   "hallRooms": {
+    "note": "Little rooms in the hall, and how many.",
+    "sure": "clear"
+   },
+   "hallRoomAbundanceMultiplier": {
+    "note": "Little rooms in the hall, and how many.",
+    "sure": "clear"
+   },
+   "audioAmbianceClass": {
+    "note": "How it sounds.",
+    "sure": "clear"
+   },
+   "audioReverbClass": {
+    "note": "How it sounds.",
+    "sure": "clear"
+   },
+   "audioTailClass": {
+    "note": "How it sounds.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.HallwayTileset/Tile": {
+  "area": "Level generation",
+  "summary": "One piece of hall, with variants.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.HallChunk": {
+  "area": "Level generation",
+  "summary": "Some hall cells joined into one model, for speed.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.HallTile": {
+  "area": "Level generation",
+  "summary": "The model of one hall cell.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.HallLight": {
+  "area": "Level generation",
+  "summary": "A lamp in a hall that lights it.",
+  "sure": "clear",
+  "members": {
+   "All": {
+    "note": "Every hall lamp.",
+    "sure": "clear"
+   },
+   "color": {
+    "note": "The light. Changes show only when the light is worked out again.",
+    "sure": "clear"
+   },
+   "intensity": {
+    "note": "The light. Changes show only when the light is worked out again.",
+    "sure": "clear"
+   },
+   "softness": {
+    "note": "The light. Changes show only when the light is worked out again.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.HallwayHoleCutter": {
+  "area": "Level generation",
+  "summary": "Cuts a hole in a hall's wall, for a doorway or such.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.Cell": {
+  "area": "Level generation",
+  "summary": "One cell of the grid: empty, hall or room, and where it connects.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.GridValue": {
+  "area": "Level generation",
+  "summary": "Empty, Hallway, Room or RoomBorder.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.GridBounds": {
+  "area": "Level generation",
+  "summary": "A rectangle of cells.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.Graph": {
+  "area": "Level generation",
+  "summary": "Rooms as dots and halls as lines, while the plan is made.",
+  "sure": "clear",
+  "members": {
+   "Triangulate": {
+    "note": "Connects all, then takes out most of the loops.",
+    "sure": "clear"
+   },
+   "ReduceLoops": {
+    "note": "Connects all, then takes out most of the loops.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.Orientations": {
+  "area": "Level generation",
+  "summary": "The six directions as numbers, with help for turning.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LevelProfile": {
+  "area": "Level generation",
+  "summary": "Only the size of a cell, in metres. Rooms and halls of one level must agree on it.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.GridLightmap": {
+  "area": "Level generation",
+  "summary": "Works out the light of the halls on the graphics chip while the level loads.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.RoomLightingData": {
+  "area": "Level generation",
+  "summary": "The light of a room, worked out beforehand.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.RoomMesh": {
+  "area": "Level generation",
+  "summary": "A wall or floor of a room that gets holes for the open doorways.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.IPCGRoomMeshBake": {
+  "area": "Level generation",
+  "summary": "For things that shine, while the light of a room is worked out.",
+  "sure": "clear"
+ },
+ "Footlong.HallTileLightProbes": {
+  "area": "Level generation",
+  "summary": "Points in a hall where light is measured for things that move.",
+  "sure": "clear"
+ },
+ "Footlong.FloorArrow": {
+  "area": "Level generation",
+  "summary": "An arrow on the floor.",
+  "sure": "clear"
+ },
+ "Footlong.RoomEntranceLabel": {
+  "area": "Level generation",
+  "summary": "Writes a room's name at its door.",
+  "sure": "guess"
+ },
+ "Footlong.PCG.LevelLayoutCreator": {
+  "area": "Level generation",
+  "summary": "The base of all rules for laying out a level. Each kind of level uses one of the classes below. Their fields are what a mod could change before a level is made.",
+  "sure": "clear",
+  "members": {
+   "CreateLevelLayout": {
+    "note": "Makes the plan from a seed.",
+    "sure": "clear"
+   },
+   "PostGenerateLevel": {
+    "note": "Adds doors, enemies, loot and vendos when the level is built. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "PreBakeHallLighting": {
+    "note": "Puts in the lamps before the light is worked out. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "Cleanup": {
+    "note": "Throws away what it kept.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.LevelLayoutCreatorBigRandom": {
+  "area": "Level generation",
+  "summary": "Many rooms spread at random with two kinds of hall between them: transit and service halls.",
+  "sure": "clear",
+  "members": {
+   "roomCount": {
+    "note": "How many rooms. A bigger level needs more memory and loading time.",
+    "sure": "clear"
+   },
+   "supplyRoomCount": {
+    "note": "How many rooms. A bigger level needs more memory and loading time.",
+    "sure": "clear"
+   },
+   "loopAmount": {
+    "note": "How many ways around there are.",
+    "sure": "clear"
+   },
+   "mainRoomPool": {
+    "note": "Where the rooms come from.",
+    "sure": "clear"
+   },
+   "startRoomPool": {
+    "note": "Where the rooms come from.",
+    "sure": "clear"
+   },
+   "endRoomPool": {
+    "note": "Where the rooms come from.",
+    "sure": "clear"
+   },
+   "supplyRoomPool": {
+    "note": "Where the rooms come from.",
+    "sure": "clear"
+   },
+   "roomEnemies": {
+    "note": "Who is there.",
+    "sure": "clear"
+   },
+   "hallEnemies": {
+    "note": "Who is there.",
+    "sure": "clear"
+   },
+   "vendo": {
+    "note": "Vendos, loot and doors.",
+    "sure": "clear"
+   },
+   "genericLoot": {
+    "note": "Vendos, loot and doors.",
+    "sure": "clear"
+   },
+   "doors": {
+    "note": "Vendos, loot and doors.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.LevelLayoutCreatorLinear2Layer": {
+  "area": "Level generation",
+  "summary": "A line of rooms on two floors.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LevelLayoutCreatorSimpleLinear": {
+  "area": "Level generation",
+  "summary": "Rooms in a line.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LevelLayoutCreatorSimpleBranch": {
+  "area": "Level generation",
+  "summary": "A line of rooms with side branches.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LevelLayoutCreatorLoop": {
+  "area": "Level generation",
+  "summary": "Rooms around a loop.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LevelLayoutCreatorHabs": {
+  "area": "Level generation",
+  "summary": "The living quarters: two floors, a central room, dwellings and bathrooms.",
+  "sure": "clear",
+  "members": {
+   "habRoomPool": {
+    "note": "Dwellings, the central room and the rooms that join the floors.",
+    "sure": "clear"
+   },
+   "hubRoomPool": {
+    "note": "Dwellings, the central room and the rooms that join the floors.",
+    "sure": "clear"
+   },
+   "verticalRoomPool": {
+    "note": "Dwellings, the central room and the rooms that join the floors.",
+    "sure": "clear"
+   },
+   "bathroomGenerator": {
+    "note": "Adds bathrooms.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.LevelLayoutCreatorStilts": {
+  "area": "Level generation",
+  "summary": "From the name, a level on stilts, with open space below.",
+  "sure": "guess"
+ },
+ "Footlong.PCG.LevelLayoutCreatorBunkerFinale": {
+  "area": "Level generation",
+  "summary": "A short last level: start, lounge and end room.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LevelLayoutCreatorBitmap": {
+  "area": "Level generation",
+  "summary": "Reads the halls from a picture. Good for tests, or for drawing your own level.",
+  "sure": "clear",
+  "members": {
+   "bitmapRef": {
+    "note": "The picture.",
+    "sure": "clear"
+   },
+   "sosigDensity": {
+    "note": "How many Sosigs.",
+    "sure": "clear"
+   },
+   "enableSosigs": {
+    "note": "How many Sosigs.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.LevelLayoutCreatorRotationTest": {
+  "area": "Level generation",
+  "summary": "A developers' test for turned rooms.",
+  "sure": "clear"
+ },
+ "Footlong.LevelLayoutCreatorHallX": {
+  "area": "Level generation",
+  "summary": "Just halls in the shape of an X, for tests.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LevelLayoutModifier": {
+  "area": "Level generation",
+  "summary": "The base of extras that change a level after the plan, or after building.",
+  "sure": "clear",
+  "members": {
+   "ModifyLayout": {
+    "note": "Changes the plan.",
+    "sure": "clear"
+   },
+   "ModifyLevelEarly": {
+    "note": "Changes the built level, before and after the filling.",
+    "sure": "clear"
+   },
+   "ModifyLevelLate": {
+    "note": "Changes the built level, before and after the filling.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LevelLayoutModifierBonusExtract": {
+  "area": "Level generation",
+  "summary": "Maybe adds a room behind a coin lock with a tube to send loot home.",
+  "sure": "clear",
+  "members": {
+   "probability": {
+    "note": "How likely, and what it costs.",
+    "sure": "clear"
+   },
+   "coinLockCost": {
+    "note": "How likely, and what it costs.",
+    "sure": "clear"
+   },
+   "storageGridSizes": {
+    "note": "How much fits in.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LevelLayoutModifierTrappedNPC": {
+  "area": "Level generation",
+  "summary": "Maybe adds a locked room with an NPC to free.",
+  "sure": "clear",
+  "members": {
+   "probability": {
+    "note": "How likely, while the NPC isn't free yet, by its flag.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LevelLayoutUtils": {
+  "area": "Level generation",
+  "summary": "The toolbox of level making: placing rooms, digging halls, doors, and turning cells into places.",
+  "sure": "clear",
+  "members": {
+   "GridCoordToWorldPos": {
+    "note": "Between cells and metres.",
+    "sure": "clear"
+   },
+   "WorldPosToGridCoord": {
+    "note": "Between cells and metres.",
+    "sure": "clear"
+   },
+   "InjectRoom": {
+    "note": "Adds one more room to a finished plan. The two extras use it, most likely.",
+    "sure": "guess"
+   },
+   "TryPlaceSideRoom": {
+    "note": "Puts a room against a hall.",
+    "sure": "clear"
+   },
+   "CreateHallway": {
+    "note": "Digs a hall between two cells or rooms.",
+    "sure": "clear"
+   },
+   "SpawnDoorInRoomEntrance": {
+    "note": "Puts a door in a doorway.",
+    "sure": "clear"
+   },
+   "RenderMap": {
+    "note": "Draws the level as a picture.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LevelLayoutUtils/VendoSpawner": {
+  "area": "Level generation",
+  "summary": "Puts vendos in a level.",
+  "sure": "clear",
+  "members": {
+   "vendoCountMinMax": {
+    "note": "How many.",
+    "sure": "clear"
+   },
+   "SpawnAt": {
+    "note": "Puts one at a vendo place.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LevelLayoutUtils/GenericLootSpawner": {
+  "area": "Level generation",
+  "summary": "Spreads the loot over the rooms by their weights and the level's budget.",
+  "sure": "clear"
+ },
+ "Footlong.LevelLayoutUtils/EnemyEncounterGroup": {
+  "area": "Level generation",
+  "summary": "Sets of enemies with weights, and how likely there is one at all.",
+  "sure": "clear",
+  "members": {
+   "spawnChance": {
+    "note": "How likely a room has enemies.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LevelLayoutUtils/HallEnemies": {
+  "area": "Level generation",
+  "summary": "Patrols in the halls: how many and how they walk.",
+  "sure": "clear",
+  "members": {
+   "density": {
+    "note": "How many.",
+    "sure": "clear"
+   },
+   "minPerHall": {
+    "note": "How many.",
+    "sure": "clear"
+   },
+   "maxPerHall": {
+    "note": "How many.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LevelLayoutUtils/CivilianSpawner": {
+  "area": "Level generation",
+  "summary": "Workers who stand or walk about.",
+  "sure": "clear",
+  "members": {
+   "maxNumber": {
+    "note": "How many, in groups and alone.",
+    "sure": "clear"
+   },
+   "groupAmount": {
+    "note": "How many, in groups and alone.",
+    "sure": "clear"
+   },
+   "wandererAmount": {
+    "note": "How many, in groups and alone.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LevelLayoutUtils/DoorSpawner": {
+  "area": "Level generation",
+  "summary": "Puts doors in the doorways.",
+  "sure": "clear"
+ },
+ "Footlong.LevelLayoutUtils/SecurityButtonSpawner": {
+  "area": "Level generation",
+  "summary": "Puts alarm buttons in the halls.",
+  "sure": "clear"
+ },
+ "Footlong.LevelLayoutUtils/MapSpawner": {
+  "area": "Level generation",
+  "summary": "Hangs maps on the walls.",
+  "sure": "clear"
+ },
+ "Footlong.LevelLayoutUtils/BathroomGenerator": {
+  "area": "Level generation",
+  "summary": "Adds bathrooms along the halls.",
+  "sure": "clear"
+ },
+ "Footlong.LevelLayoutUtils/HallShaping": {
+  "area": "Level generation",
+  "summary": "How straight halls are and how much they share the way. \"condensatino\" is the game's own misspelling.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.EnemyEncounter": {
+  "area": "Level generation",
+  "summary": "A set of enemies for a room: which Sosigs and drones, and how likely each is.",
+  "sure": "clear",
+  "members": {
+   "enemies": {
+    "note": "Who may be in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.EnemyEncounter/Enemy": {
+  "area": "Level generation",
+  "summary": "One of them: a Sosig or a drone, its team, and whether it is neutral.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.EnemyEncounter/Enemy/Type": {
+  "area": "Level generation",
+  "summary": "Sosig or Weenie (drone).",
+  "sure": "clear"
+ },
+ "Footlong.PCG.EnemyEncounter/PotentialEnemy": {
+  "area": "Level generation",
+  "summary": "An enemy who may come, or one picked out of several.",
+  "sure": "clear"
+ },
+ "Footlong.ProcGen.FacilitySosig": {
+  "area": "Level generation",
+  "summary": "A place for a Sosig in the level. The Sosig itself is made later, when needed, and a dead one can be replaced by a new one from an extruder.",
+  "sure": "clear",
+  "use": "foreach (FacilitySosig? spot in Facility.I!.levelGen!.level!.sosigs!)\n    if (spot!.Alive) Log.Info($\"{spot.profile?.DisplayName} at {spot.position}\");",
+  "members": {
+   "activeSosig": {
+    "note": "The Sosig, if it is there, and whether it lives.",
+    "sure": "clear"
+   },
+   "Alive": {
+    "note": "The Sosig, if it is there, and whether it lives.",
+    "sure": "clear"
+   },
+   "Spawn": {
+    "note": "Makes it now.",
+    "sure": "clear"
+   },
+   "Override": {
+    "note": "Changes who comes there. Not in H3Lib's wrappers, because of the Nullables; set profile and spawnParams instead.",
+    "sure": "clear"
+   },
+   "ReExtrude": {
+    "note": "Brings a new one from an extruder, or sends this one away for another.",
+    "sure": "clear"
+   },
+   "GrindAndReplace": {
+    "note": "Brings a new one from an extruder, or sends this one away for another.",
+    "sure": "clear"
+   },
+   "GetClosestExtruder": {
+    "note": "The nearest extruder.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ProcGen.FacilitySosig/Mode": {
+  "area": "Level generation",
+  "summary": "From a spawner in the room, or from numbers alone.",
+  "sure": "clear"
+ },
+ "Footlong.ProcGen.LootBudget": {
+  "area": "Loot in levels",
+  "summary": "How much loot value is left to hand out in this level.",
+  "sure": "clear"
+ },
+ "Footlong.ProcGen.LootSpawning": {
+  "area": "Loot in levels",
+  "summary": "Turns an entry of a loot table into an item in the level.",
+  "sure": "clear",
+  "members": {
+   "SpawnLootItem": {
+    "note": "Makes one and returns it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.FacilityLootTableDef": {
+  "area": "Loot in levels",
+  "summary": "The loot of a level: how much in all, and which kinds how often.",
+  "sure": "clear",
+  "members": {
+   "TotalBudget": {
+    "note": "How much. Raise them for a richer level; they change the asset until the game is closed.",
+    "sure": "clear"
+   },
+   "LootDensity": {
+    "note": "How much. Raise them for a richer level; they change the asset until the game is closed.",
+    "sure": "clear"
+   },
+   "Entries": {
+    "note": "The kinds.",
+    "sure": "clear"
+   },
+   "_entries": {
+    "note": "The kinds.",
+    "sure": "clear"
+   },
+   "Merge": {
+    "note": "Puts tables together, as when the weather adds loot.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.FacilityLootTableDef/LootTableEntry": {
+  "area": "Loot in levels",
+  "summary": "One kind of loot: class, table, how often and at what part of the budget.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FacilityLootTableDef/BudgetMerge": {
+  "area": "Loot in levels",
+  "summary": "Add the budgets, take the middle, or keep the first.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.LootPoint": {
+  "area": "Loot in levels",
+  "summary": "A spot in a room where loot can lie, such as a shelf.",
+  "sure": "clear",
+  "members": {
+   "SpawnLoot": {
+    "note": "Puts loot there now, once.",
+    "sure": "clear"
+   },
+   "TryAddLootItem": {
+    "note": "Adds an item or a box if there is room.",
+    "sure": "clear"
+   },
+   "TryAddLootContainer": {
+    "note": "Adds an item or a box if there is room.",
+    "sure": "clear"
+   },
+   "lootClass": {
+    "note": "What may lie there: loot of some class, or junk.",
+    "sure": "clear"
+   },
+   "junkFamily": {
+    "note": "What may lie there: loot of some class, or junk.",
+    "sure": "clear"
+   },
+   "Type": {
+    "note": "What may lie there: loot of some class, or junk.",
+    "sure": "clear"
+   },
+   "maximumSpawnedItems": {
+    "note": "How many things at most.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.LootPointType": {
+  "area": "Loot in levels",
+  "summary": "Loot or Junk.",
+  "sure": "clear"
+ },
+ "Footlong.PCG.PropPoint": {
+  "area": "Level generation",
+  "summary": "A spot on a wall, floor or ceiling where the game may put a prop.",
+  "sure": "clear",
+  "members": {
+   "Fits": {
+    "note": "Whether an item fits, and putting it there.",
+    "sure": "clear"
+   },
+   "TryPlace": {
+    "note": "Whether an item fits, and putting it there.",
+    "sure": "clear"
+   },
+   "Occupied": {
+    "note": "Whether something is there.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PCG.PropPoint/Surface": {
+  "area": "Level generation",
+  "summary": "Wall, floor or ceiling.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemPCGPropDef": {
+  "area": "Level generation",
+  "summary": "The part of an item that says how it is put on walls and floors as a prop.",
+  "sure": "clear"
+ },
+ "Footlong.DeterministicRandom": {
+  "area": "Level generation",
+  "summary": "Random numbers from a seed: the same seed gives the same row. Level making uses this everywhere.",
+  "sure": "clear",
+  "members": {
+   "Range": {
+    "note": "The usual random things.",
+    "sure": "clear"
+   },
+   "Value": {
+    "note": "The usual random things.",
+    "sure": "clear"
+   },
+   "Bool": {
+    "note": "The usual random things.",
+    "sure": "clear"
+   },
+   "FromList": {
+    "note": "The usual random things. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "Shuffle": {
+    "note": "The usual random things. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "SetSeed": {
+    "note": "From a seed, or really random.",
+    "sure": "clear"
+   },
+   "NonDeterministic": {
+    "note": "From a seed, or really random.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.IDeterministicRandom": {
+  "area": "Level generation",
+  "summary": "Things that take a seed from the level, so that a level comes out the same.",
+  "sure": "clear",
+  "members": {
+   "SeedChildren": {
+    "note": "Gives a seed to everything in an object.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.InstanceRandomSeed": {
+  "area": "Level generation",
+  "summary": "Gives a material a random number, so that copies look a bit different.",
+  "sure": "clear"
+ },
+ "Footlong.SecuritySystem": {
+  "area": "Security",
+  "summary": "The alarm of a level. When it goes off, guards come from the extruders, some turrets come out and the look of the screen changes. SecuritySystem.I is null where there is none.",
+  "sure": "clear",
+  "use": "SecuritySystem.ListenOnAlertChange(() => Log.Info($\"alarm: {SecuritySystem.AlertActive}\"));\nSecuritySystem.I?.CancelAlert();   // quiet, please",
+  "members": {
+   "Alert": {
+    "note": "Sets off the alarm, at a place if you know it. Not in H3Lib's wrappers, because of a Nullable; SecurityAlertTrigger.Trigger or SecurityAlarmButton.TriggerImmediately do it too.",
+    "sure": "clear"
+   },
+   "CancelAlert": {
+    "note": "Ends it.",
+    "sure": "clear"
+   },
+   "AlertActive": {
+    "note": "Whether it is on. Static: ask SecuritySystem.AlertActive.",
+    "sure": "clear"
+   },
+   "AlertTimer": {
+    "note": "Seconds left, or since it began.",
+    "sure": "guess"
+   },
+   "AlertCount": {
+    "note": "How often it went off.",
+    "sure": "clear"
+   },
+   "TimeSinceAlertActive": {
+    "note": "Seconds since it ended, most likely.",
+    "sure": "guess"
+   },
+   "alertDuration": {
+    "note": "How long it lasts.",
+    "sure": "clear"
+   },
+   "OnAlertChange": {
+    "note": "Raised when it starts and stops. Static: it needs no object, but tells nothing more.",
+    "sure": "clear"
+   },
+   "dispatchSosigsOnAlert": {
+    "note": "Whether guards come. Set it to false for an alarm without them.",
+    "sure": "clear"
+   },
+   "responseSosigs": {
+    "note": "Who comes, how many at first and at most, for which side. The level sets these, by the names in FacilityLevel.",
+    "sure": "clear"
+   },
+   "firstResponderCount": {
+    "note": "Who comes, how many at first and at most, for which side. The level sets these, by the names in FacilityLevel.",
+    "sure": "clear"
+   },
+   "maxResponderCount": {
+    "note": "Who comes, how many at first and at most, for which side. The level sets these, by the names in FacilityLevel.",
+    "sure": "clear"
+   },
+   "sosigTeam": {
+    "note": "Who comes, how many at first and at most, for which side. The level sets these, by the names in FacilityLevel.",
+    "sure": "clear"
+   },
+   "SpawnAlertSosigs": {
+    "note": "Sends guards now.",
+    "sure": "clear"
+   },
+   "RecallSosigs": {
+    "note": "Sends them away again.",
+    "sure": "clear"
+   },
+   "responders": {
+    "note": "The guard of each extruder.",
+    "sure": "clear"
+   },
+   "Exists": {
+    "note": "Whether this scene has one.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecuritySystem/RespondingSosig": {
+  "area": "Security",
+  "summary": "A guard who came for the alarm, and what it was told to do.",
+  "sure": "clear"
+ },
+ "Footlong.SecurityAlarmButton": {
+  "area": "Security",
+  "summary": "The button on the wall that Sosigs run to for the alarm. You can press it too.",
+  "sure": "clear",
+  "members": {
+   "TriggerImmediately": {
+    "note": "Sets off the alarm.",
+    "sure": "clear"
+   },
+   "pressTime": {
+    "note": "Seconds it must be held. More gives you more time to stop them.",
+    "sure": "clear"
+   },
+   "Powered": {
+    "note": "Whether it works. Pull the fuse and it doesn't.",
+    "sure": "clear"
+   },
+   "All": {
+    "note": "Every button in the scene.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecurityAlertTrigger": {
+  "area": "Security",
+  "summary": "Sets off the alarm when told to, as from a trap.",
+  "sure": "clear",
+  "members": {
+   "Trigger": {
+    "note": "Does it.",
+    "sure": "clear"
+   },
+   "usePosition": {
+    "note": "Whether the guards learn where.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecurityAlertLight": {
+  "area": "Security",
+  "summary": "The turning alarm light. It can be broken.",
+  "sure": "clear"
+ },
+ "Footlong.SecurityDisplay": {
+  "area": "Security",
+  "summary": "A screen that shows the alarm and its time.",
+  "sure": "clear"
+ },
+ "Footlong.SecurityNodeBase": {
+  "area": "Security",
+  "summary": "Power for security: a machine works when it and what it hangs on have power.",
+  "sure": "clear",
+  "members": {
+   "Powered": {
+    "note": "Whether it has power.",
+    "sure": "clear"
+   },
+   "LocalPowered": {
+    "note": "Its own switch. Set it to false to turn off everything below it.",
+    "sure": "clear"
+   },
+   "Parent": {
+    "note": "What it hangs on.",
+    "sure": "clear"
+   },
+   "onStateChange": {
+    "note": "Raised when power changes.",
+    "sure": "clear"
+   },
+   "TriggerAlert": {
+    "note": "Sets off the alarm. Not in H3Lib's wrappers, because of a Nullable.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecurityNode": {
+  "area": "Security",
+  "summary": "A fuse box. Pull or shoot the fuse and its machines go off.",
+  "sure": "clear",
+  "members": {
+   "RemoveFuse": {
+    "note": "Called when that happens. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "fuseItem": {
+    "note": "The fuse.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecurityNodeGroup": {
+  "area": "Security",
+  "summary": "Some fuse boxes together.",
+  "sure": "clear",
+  "members": {
+   "poweredWhen": {
+    "note": "Whether one is enough or all are needed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecurityNodeGroup/PoweredWhen": {
+  "area": "Security",
+  "summary": "AnyPowered or AllPowered.",
+  "sure": "clear"
+ },
+ "Footlong.SecurityHardware": {
+  "area": "Security",
+  "summary": "The power part of a machine: camera, turret, laser grid or button.",
+  "sure": "clear"
+ },
+ "Footlong.SecuritySoundSensor": {
+  "area": "Security",
+  "summary": "A microphone that sets off the alarm when it hears something loud.",
+  "sure": "clear",
+  "members": {
+   "volumeThreshold": {
+    "note": "How loud.",
+    "sure": "clear"
+   },
+   "onlyInSameRoom": {
+    "note": "Only hears its own room.",
+    "sure": "clear"
+   },
+   "IsChaffed": {
+    "note": "Whether a grenade has disturbed it.",
+    "sure": "clear"
+   },
+   "IsEMPed": {
+    "note": "Whether a grenade has disturbed it.",
+    "sure": "clear"
+   },
+   "TriggerAlert": {
+    "note": "Sets off the alarm.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecurityLock": {
+  "area": "Security",
+  "summary": "A panel that unlocks a security room, with a captcha to solve.",
+  "sure": "clear",
+  "members": {
+   "UnlockButtonPressed": {
+    "note": "Starts it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecurityMonitor": {
+  "area": "Security",
+  "summary": "A screen that shows which security rooms are open.",
+  "sure": "clear"
+ },
+ "Footlong.SecCard": {
+  "area": "Security",
+  "summary": "An access card.",
+  "sure": "clear",
+  "members": {
+   "id": {
+    "note": "What it opens: a level number or a special name.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecCardSlot": {
+  "area": "Security",
+  "summary": "The slot you push a card into.",
+  "sure": "clear",
+  "members": {
+   "CanUnlockWith": {
+    "note": "Whether a card fits.",
+    "sure": "clear"
+   },
+   "AcceptCard": {
+    "note": "Opens it, as if a good card went in.",
+    "sure": "guess"
+   },
+   "onAcceptCard": {
+    "note": "Raised when it does.",
+    "sure": "clear"
+   },
+   "Unlocked": {
+    "note": "Whether it is open.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SecLockGroup": {
+  "area": "Security",
+  "summary": "One or more card slots that lock the same door.",
+  "sure": "clear",
+  "members": {
+   "onUnlock": {
+    "note": "Raised when it opens, and whether it is.",
+    "sure": "clear"
+   },
+   "Unlocked": {
+    "note": "Raised when it opens, and whether it is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SecLockDef": {
+  "area": "Security",
+  "summary": "A kind of card lock, with its number and the picture on it.",
+  "sure": "clear"
+ },
+ "Footlong.Content.SecID": {
+  "area": "Security",
+  "summary": "What a card or lock is: a number, or a special name.",
+  "sure": "clear",
+  "members": {
+   "CanUnlock": {
+    "note": "Whether it fits. A higher number probably opens the lower ones too.",
+    "sure": "guess"
+   },
+   "CanBeUnlockedBy": {
+    "note": "Whether it fits. A higher number probably opens the lower ones too.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.Content.SecID/Type": {
+  "area": "Security",
+  "summary": "Numbered or Special.",
+  "sure": "clear"
+ },
+ "Footlong.CoinLock": {
+  "area": "Security",
+  "summary": "A lock that opens for money.",
+  "sure": "clear",
+  "members": {
+   "Cost": {
+    "note": "The price. Set it to 0 for a cheap one; it may still wait for a coin.",
+    "sure": "clear"
+   },
+   "Unlock": {
+    "note": "Opens it for free.",
+    "sure": "clear"
+   },
+   "Deposit": {
+    "note": "Puts in a coin.",
+    "sure": "clear"
+   },
+   "onUnlock": {
+    "note": "Raised when it opens, and whether it is.",
+    "sure": "clear"
+   },
+   "Unlocked": {
+    "note": "Raised when it opens, and whether it is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CoinSlot": {
+  "area": "Security",
+  "summary": "The slot for the coins.",
+  "sure": "clear",
+  "members": {
+   "onDeposit": {
+    "note": "Raised with each coin.",
+    "sure": "clear"
+   }
+  }
+ },
+ "KeyPad": {
+  "area": "Security",
+  "summary": "A keypad with a code.",
+  "sure": "clear",
+  "members": {
+   "correctCode": {
+    "note": "The code. Read it to know it, or set your own.",
+    "sure": "clear"
+   },
+   "EnterNumber": {
+    "note": "Presses its keys.",
+    "sure": "clear"
+   },
+   "Clear": {
+    "note": "Presses its keys.",
+    "sure": "clear"
+   },
+   "Validate": {
+    "note": "Presses its keys.",
+    "sure": "clear"
+   },
+   "onCorrectCodeEntered": {
+    "note": "Raised for a right or a wrong code.",
+    "sure": "clear"
+   },
+   "onIncorrectCodeEntered": {
+    "note": "Raised for a right or a wrong code.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Door": {
+  "area": "Doors",
+  "summary": "Any door that opens by itself. The kinds below only move differently. Find it with GetComponentInParent<Door>() on something of it.",
+  "sure": "clear",
+  "use": "foreach (Door door in GameObjects.All<Door>()) { door.Unlock(); door.Open(); }",
+  "members": {
+   "Open": {
+    "note": "Opens or closes it. A locked one most likely stays shut.",
+    "sure": "guess"
+   },
+   "Close": {
+    "note": "Opens or closes it. A locked one most likely stays shut.",
+    "sure": "guess"
+   },
+   "ToggleOpen": {
+    "note": "Opens or closes it. A locked one most likely stays shut.",
+    "sure": "guess"
+   },
+   "SetOpen": {
+    "note": "Opens or closes it. A locked one most likely stays shut.",
+    "sure": "guess"
+   },
+   "SetOpenInstantly": {
+    "note": "The same without the movement.",
+    "sure": "clear"
+   },
+   "Lock": {
+    "note": "Its own lock. Card and coin locks are apart: secLocks and coinLock.",
+    "sure": "clear"
+   },
+   "Unlock": {
+    "note": "Its own lock. Card and coin locks are apart: secLocks and coinLock.",
+    "sure": "clear"
+   },
+   "SetLocked": {
+    "note": "Its own lock. Card and coin locks are apart: secLocks and coinLock.",
+    "sure": "clear"
+   },
+   "IsLocked": {
+    "note": "Whether any lock keeps it shut.",
+    "sure": "clear"
+   },
+   "IsOpen": {
+    "note": "How it stands.",
+    "sure": "clear"
+   },
+   "IsFullyOpen": {
+    "note": "How it stands.",
+    "sure": "clear"
+   },
+   "IsFullyClosed": {
+    "note": "How it stands.",
+    "sure": "clear"
+   },
+   "Animating": {
+    "note": "How it stands.",
+    "sure": "clear"
+   },
+   "autoClose": {
+    "note": "Closes by itself after that many seconds.",
+    "sure": "clear"
+   },
+   "autoCloseTime": {
+    "note": "Closes by itself after that many seconds.",
+    "sure": "clear"
+   },
+   "OnStateChanged": {
+    "note": "Raised when it opens or closes, or is told to. They are properties holding an Action, so H3Lib has no Listen for them.",
+    "sure": "clear"
+   },
+   "OnDesiredStateChanged": {
+    "note": "Raised when it opens or closes, or is told to. They are properties holding an Action, so H3Lib has no Listen for them.",
+    "sure": "clear"
+   },
+   "AgentOpen": {
+    "note": "A Sosig opens it.",
+    "sure": "clear"
+   },
+   "CanAgentUseControlButton": {
+    "note": "A Sosig opens it.",
+    "sure": "clear"
+   },
+   "SetSecLockDef": {
+    "note": "Gives it a card or a coin lock. Not in H3Lib's wrappers, because of a Nullable.",
+    "sure": "clear"
+   },
+   "SetCoinLockCost": {
+    "note": "Gives it a card or a coin lock. Not in H3Lib's wrappers, because of a Nullable.",
+    "sure": "clear"
+   },
+   "SetLaserGridEmitterActive": {
+    "note": "Lasers in the doorway, and which kind.",
+    "sure": "clear"
+   },
+   "SetLaserGridEmitterLaserType": {
+    "note": "Lasers in the doorway, and which kind.",
+    "sure": "clear"
+   },
+   "blocksVisibility": {
+    "note": "Whether the game stops drawing what is behind it when shut.",
+    "sure": "clear"
+   },
+   "UpdateNavElements": {
+    "note": "Tells the Sosigs' paths whether it is open.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DoorSliding": {
+  "area": "Doors",
+  "summary": "A sliding door.",
+  "sure": "clear",
+  "members": {
+   "openDuration": {
+    "note": "Seconds to open.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DoorSlidingPhysical": {
+  "area": "Doors",
+  "summary": "A sliding door that can push things and stops when something is in the way.",
+  "sure": "clear"
+ },
+ "Footlong.DoorAnimated": {
+  "area": "Doors",
+  "summary": "A door that moves by an animation.",
+  "sure": "clear"
+ },
+ "DoorControl": {
+  "area": "Doors",
+  "summary": "A simple door that only opens.",
+  "sure": "clear"
+ },
+ "Footlong.DoorControlButton": {
+  "area": "Doors",
+  "summary": "The button by a door. You can touch or shoot it.",
+  "sure": "clear",
+  "members": {
+   "Press": {
+    "note": "Presses it.",
+    "sure": "clear"
+   },
+   "Locked": {
+    "note": "Whether it works.",
+    "sure": "clear"
+   },
+   "action": {
+    "note": "What it does: open, close, toggle, lock or unlock.",
+    "sure": "clear"
+   },
+   "canBeShot": {
+    "note": "Whether a bullet presses it.",
+    "sure": "clear"
+   },
+   "onPress": {
+    "note": "Raised when pressed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DoorControlButton/DoorAction": {
+  "area": "Doors",
+  "summary": "Open, Close, Toggle, Lock or Unlock.",
+  "sure": "clear"
+ },
+ "Footlong.DoorOneWayLocked": {
+  "area": "Doors",
+  "summary": "A door that opens from one side only.",
+  "sure": "clear",
+  "members": {
+   "PermanentlyUnlock": {
+    "note": "Opens it for both sides.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DoorRandomizer": {
+  "area": "Doors",
+  "summary": "Opens and shuts a door at random moments.",
+  "sure": "clear"
+ },
+ "Footlong.DoorSoundPlayer": {
+  "area": "Doors",
+  "summary": "A door's sounds.",
+  "sure": "clear"
+ },
+ "Footlong.CloseDoorsWhenPlayerEnters": {
+  "area": "Doors",
+  "summary": "Shuts the doors behind you, for one task.",
+  "sure": "clear"
+ },
+ "Footlong.ItemDestroyerGate": {
+  "area": "Doors",
+  "summary": "The gate that destroys what you carry before you leave.",
+  "sure": "clear",
+  "members": {
+   "DestroyItems": {
+    "note": "Destroys everything in it. Your things are gone for good.",
+    "sure": "clear"
+   },
+   "SetLocked": {
+    "note": "Shuts it.",
+    "sure": "clear"
+   },
+   "clearStatusEffects": {
+    "note": "Also ends your status effects.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DoorFrameLaserGridEmitter": {
+  "area": "Security",
+  "summary": "The lasers in a doorway: deadly, alarm, alarm for heavy weapons, or a barrier.",
+  "sure": "clear",
+  "members": {
+   "SetActiveGrid": {
+    "note": "Which kind is on.",
+    "sure": "clear"
+   },
+   "TurnOffGrid": {
+    "note": "Off.",
+    "sure": "clear"
+   },
+   "ActiveType": {
+    "note": "Which kind it is now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LaserGrid": {
+  "area": "Security",
+  "summary": "A set of laser beams that hurt you or set off the alarm.",
+  "sure": "clear",
+  "members": {
+   "type": {
+    "note": "What it does. See the kinds.",
+    "sure": "clear"
+   },
+   "EMPHit": {
+    "note": "Off for some seconds.",
+    "sure": "clear"
+   },
+   "Detect": {
+    "note": "Called when something is in a beam.",
+    "sure": "clear"
+   },
+   "TriggerAlert": {
+    "note": "Sets off the alarm.",
+    "sure": "clear"
+   },
+   "CatchPlayerTeleport": {
+    "note": "Called when you teleport through it. That counts too.",
+    "sure": "clear"
+   },
+   "IsHeavyWeapon": {
+    "note": "What the heavy weapon alarm looks for.",
+    "sure": "clear"
+   },
+   "DoesPlayerHaveHeavyWeapon": {
+    "note": "What the heavy weapon alarm looks for.",
+    "sure": "clear"
+   },
+   "powered": {
+    "note": "Whether it has power.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LaserGrid/Type": {
+  "area": "Security",
+  "summary": "None, Alarm, HeavyWeaponAlarm, Lethal or Barrier.",
+  "sure": "clear"
+ },
+ "Footlong.LaserGridRandomizer": {
+  "area": "Security",
+  "summary": "Picks at random which lasers a doorway has.",
+  "sure": "clear",
+  "members": {
+   "offProbability": {
+    "note": "How likely each is.",
+    "sure": "clear"
+   },
+   "alarmProbability": {
+    "note": "How likely each is.",
+    "sure": "clear"
+   },
+   "heavyWeaponAlarmProbability": {
+    "note": "How likely each is.",
+    "sure": "clear"
+   },
+   "lethalProbability": {
+    "note": "How likely each is.",
+    "sure": "clear"
+   },
+   "barrierProbability": {
+    "note": "How likely each is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LaserGridStandalone": {
+  "area": "Security",
+  "summary": "A laser grid that a card lock turns off.",
+  "sure": "clear"
+ },
+ "Footlong.LaserBarrierEmitter": {
+  "area": "Security",
+  "summary": "A barrier you turn off by breaking its controls.",
+  "sure": "clear",
+  "members": {
+   "Break": {
+    "note": "Breaks it, or switches it.",
+    "sure": "clear"
+   },
+   "SetOn": {
+    "note": "Breaks it, or switches it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LaserEmitterRandomLinear": {
+  "area": "Security",
+  "summary": "Beams that move back and forth.",
+  "sure": "clear"
+ },
+ "Footlong.Laser": {
+  "area": "Security",
+  "summary": "One laser beam.",
+  "sure": "clear",
+  "members": {
+   "doDamage": {
+    "note": "Whether and how much it hurts.",
+    "sure": "clear"
+   },
+   "damagePerSecond": {
+    "note": "Whether and how much it hurts.",
+    "sure": "clear"
+   },
+   "maxDist": {
+    "note": "How far it goes, and goes now.",
+    "sure": "clear"
+   },
+   "currentDistance": {
+    "note": "How far it goes, and goes now.",
+    "sure": "clear"
+   },
+   "HitPlayer": {
+    "note": "Called when it hits you. Not in H3Lib's wrappers.",
+    "sure": "clear"
+   },
+   "catchPlayerTeleports": {
+    "note": "Notices you teleporting through it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LaserRaycasts": {
+  "area": "Security",
+  "summary": "Works out all beams together, for speed.",
+  "sure": "clear"
+ },
+ "Footlong.LaserTurret": {
+  "area": "Security",
+  "summary": "Beams that hurt whatever they touch.",
+  "sure": "clear"
+ },
+ "Footlong.TurretBase": {
+  "area": "Machines",
+  "summary": "A gun turret: sees, aims and shoots at the other side.",
+  "sure": "clear",
+  "use": "foreach (TurretBase turret in GameObjects.All<TurretBase>()) turret.team = AIManager_Team.Friendly;   // not tested: AI may keep the old team",
+  "members": {
+   "team": {
+    "note": "Whose side it is on.",
+    "sure": "clear"
+   },
+   "fireRate": {
+    "note": "How fast it shoots, and how long it waits first.",
+    "sure": "clear"
+   },
+   "fireRateRandom": {
+    "note": "How fast it shoots, and how long it waits first.",
+    "sure": "clear"
+   },
+   "fireDelay": {
+    "note": "How fast it shoots, and how long it waits first.",
+    "sure": "clear"
+   },
+   "inaccuracyMOA": {
+    "note": "How badly it aims, in minutes of angle. Higher is worse.",
+    "sure": "clear"
+   },
+   "roundItem": {
+    "note": "Its ammo.",
+    "sure": "clear"
+   },
+   "aimRange": {
+    "note": "How far it shoots, or how near the aim must be; the name doesn't say.",
+    "sure": "clear"
+   },
+   "MainThreat": {
+    "note": "What it aims at.",
+    "sure": "clear"
+   },
+   "HasMainThreat": {
+    "note": "What it aims at.",
+    "sure": "clear"
+   },
+   "IsBlind": {
+    "note": "Whether chaff or EMP has got it.",
+    "sure": "clear"
+   },
+   "IsDisrupted": {
+    "note": "Whether chaff or EMP has got it.",
+    "sure": "clear"
+   },
+   "Fire": {
+    "note": "Shoots once.",
+    "sure": "clear"
+   },
+   "visionOmniSensor": {
+    "note": "Its eyes.",
+    "sure": "clear"
+   },
+   "infectedHardware": {
+    "note": "Nanites have taken it over; shooting them off frees it.",
+    "sure": "clear"
+   },
+   "InfectionCleansed": {
+    "note": "Nanites have taken it over; shooting them off frees it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TurretFloorCeiling": {
+  "area": "Machines",
+  "summary": "A turret that comes out of the floor or ceiling.",
+  "sure": "clear",
+  "members": {
+   "onlyActiveDuringSecurityAlert": {
+    "note": "Only comes out when the alarm is on.",
+    "sure": "clear"
+   },
+   "raised": {
+    "note": "Whether it is out, and how long that takes.",
+    "sure": "clear"
+   },
+   "raiseTime": {
+    "note": "Whether it is out, and how long that takes.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TurretBase/Muzzle": {
+  "area": "Machines",
+  "summary": "One barrel, with its own aim.",
+  "sure": "clear"
+ },
+ "Footlong.PulseMine": {
+  "area": "Machines",
+  "summary": "A mine that wakes when an enemy comes near and then blows up. It has a weak point.",
+  "sure": "clear",
+  "members": {
+   "DetonationRange": {
+    "note": "How near, and how long the fuse is.",
+    "sure": "clear"
+   },
+   "ExplodeTime": {
+    "note": "How near, and how long the fuse is.",
+    "sure": "clear"
+   },
+   "PState": {
+    "note": "Scanning, awake, about to explode, or dead.",
+    "sure": "clear"
+   },
+   "MakeExplode": {
+    "note": "Sets it off, with or without the fuse.",
+    "sure": "clear"
+   },
+   "Explode": {
+    "note": "Sets it off, with or without the fuse.",
+    "sure": "clear"
+   },
+   "WeakPointHit": {
+    "note": "Called when its weak point is hit: it dies without exploding, most likely.",
+    "sure": "guess"
+   },
+   "team": {
+    "note": "Whose side it is on.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PulseMine/PulseMineState": {
+  "area": "Machines",
+  "summary": "What the mine is doing.",
+  "sure": "clear"
+ },
+ "Footlong.PulseMineWeakPoint": {
+  "area": "Machines",
+  "summary": "The spot to shoot.",
+  "sure": "clear"
+ },
+ "Footlong.NaniteCube": {
+  "area": "Machines",
+  "summary": "A lump of nanites on infected machines. Shoot it to pieces.",
+  "sure": "clear",
+  "members": {
+   "Shatter": {
+    "note": "Breaks it.",
+    "sure": "clear"
+   },
+   "shatterCubesAroundIt": {
+    "note": "Whether others near it break too.",
+    "sure": "clear"
+   },
+   "shatterRadius": {
+    "note": "Whether others near it break too.",
+    "sure": "clear"
+   },
+   "onPop": {
+    "note": "Raised when it breaks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.InfectedHardware": {
+  "area": "Machines",
+  "summary": "A machine taken over by nanites. It is free when all cubes are gone.",
+  "sure": "clear",
+  "members": {
+   "onCleanse": {
+    "note": "Raised when it is free, and whether it is.",
+    "sure": "clear"
+   },
+   "Cleansed": {
+    "note": "Raised when it is free, and whether it is.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Weenie": {
+  "area": "Drones",
+  "summary": "A flying drone. It can wander, guard a place or protect a Sosig, and follow, ram or avoid you. What it does to you is in its modules.",
+  "sure": "clear",
+  "use": "foreach (Weenie drone in GameObjects.All<Weenie>()) drone.Destruct();",
+  "members": {
+   "Destruct": {
+    "note": "Destroys it.",
+    "sure": "clear"
+   },
+   "DestroyVision": {
+    "note": "Blinds it, or brings it down.",
+    "sure": "clear"
+   },
+   "DestroyFlight": {
+    "note": "Blinds it, or brings it down.",
+    "sure": "clear"
+   },
+   "Disrupt": {
+    "note": "Confuses it, or knocks it out of balance, for a while.",
+    "sure": "clear"
+   },
+   "Destabilize": {
+    "note": "Confuses it, or knocks it out of balance, for a while.",
+    "sure": "clear"
+   },
+   "SetGuardPoint": {
+    "note": "Guards a place.",
+    "sure": "clear"
+   },
+   "SetProtectSosig": {
+    "note": "Protects a Sosig.",
+    "sure": "clear"
+   },
+   "LookAtTarget": {
+    "note": "Turns it.",
+    "sure": "clear"
+   },
+   "LookInDirection": {
+    "note": "Turns it.",
+    "sure": "clear"
+   },
+   "team": {
+    "note": "Whose side it is on.",
+    "sure": "clear"
+   },
+   "_health": {
+    "note": "How much it can take.",
+    "sure": "clear"
+   },
+   "_defaultBehavior": {
+    "note": "What it does when all is quiet, and with an enemy.",
+    "sure": "clear"
+   },
+   "_threatResponse": {
+    "note": "What it does when all is quiet, and with an enemy.",
+    "sure": "clear"
+   },
+   "_defaultSpeed": {
+    "note": "How fast it is.",
+    "sure": "clear"
+   },
+   "_maxSpeed": {
+    "note": "How fast it is.",
+    "sure": "clear"
+   },
+   "_turnSpeed": {
+    "note": "How fast it is.",
+    "sure": "clear"
+   },
+   "_ramSpeed": {
+    "note": "How fast it is.",
+    "sure": "clear"
+   },
+   "IsAggro": {
+    "note": "Whether it is after somebody.",
+    "sure": "clear"
+   },
+   "HasMainThreat": {
+    "note": "Whether it is after somebody.",
+    "sure": "clear"
+   },
+   "MainThreat": {
+    "note": "Whether it is after somebody.",
+    "sure": "clear"
+   },
+   "IsBlind": {
+    "note": "Its state.",
+    "sure": "clear"
+   },
+   "IsVisionDestroyed": {
+    "note": "Its state.",
+    "sure": "clear"
+   },
+   "IsDestroyed": {
+    "note": "Its state.",
+    "sure": "clear"
+   },
+   "IsDisrupted": {
+    "note": "Its state.",
+    "sure": "clear"
+   },
+   "ProcessDamage": {
+    "note": "Called for damage.",
+    "sure": "clear"
+   },
+   "_spawnSmallExplosionOnDeath": {
+    "note": "Whether it goes with a bang.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Weenie/WeenieBehavior": {
+  "area": "Drones",
+  "summary": "Wander, GuardPoint or ProtectSosigs.",
+  "sure": "clear"
+ },
+ "Footlong.Weenie/WeenieThreatResponse": {
+  "area": "Drones",
+  "summary": "Ignore, Follow, Ram or Evade.",
+  "sure": "clear"
+ },
+ "Footlong.WeenieModule": {
+  "area": "Drones",
+  "summary": "The base of what a drone carries: a bomb, a siren, a door locker or a healing beam.",
+  "sure": "clear",
+  "members": {
+   "Engage": {
+    "note": "Turns it on and off.",
+    "sure": "clear"
+   },
+   "DisEngage": {
+    "note": "Turns it on and off.",
+    "sure": "clear"
+   },
+   "IsEngaged": {
+    "note": "Turns it on and off.",
+    "sure": "clear"
+   },
+   "Disrupt": {
+    "note": "Off for a while.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WeenieModuleExploding": {
+  "area": "Drones",
+  "summary": "A bomb: comes near and blows up.",
+  "sure": "clear",
+  "members": {
+   "_triggerDistance": {
+    "note": "How near, and how long the fuse is.",
+    "sure": "clear"
+   },
+   "_fuzeTime": {
+    "note": "How near, and how long the fuse is.",
+    "sure": "clear"
+   },
+   "Trigger": {
+    "note": "Lights the fuse, or blows up now.",
+    "sure": "clear"
+   },
+   "Detonate": {
+    "note": "Lights the fuse, or blows up now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WeenieModuleBuffing": {
+  "area": "Drones",
+  "summary": "A beam that heals Sosigs near it or makes them stronger. A good example for changing Sosigs: skills go up by 4.",
+  "sure": "clear",
+  "members": {
+   "Buff": {
+    "note": "What it gives.",
+    "sure": "clear"
+   },
+   "BuffRange": {
+    "note": "How far.",
+    "sure": "clear"
+   },
+   "buffedSosigs": {
+    "note": "Who has it now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WeenieModuleBuffing/BuffType": {
+  "area": "Drones",
+  "summary": "Healing, damage resistance, reloading, or skills for fighting, speed, mind or all.",
+  "sure": "clear"
+ },
+ "Footlong.WeenieModuleSec": {
+  "area": "Drones",
+  "summary": "Locks the doors of the room you are in.",
+  "sure": "clear",
+  "members": {
+   "LockRoom": {
+    "note": "Does it, and undoes it.",
+    "sure": "clear"
+   },
+   "UnlockRoom": {
+    "note": "Does it, and undoes it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WeenieModuleShrieker": {
+  "area": "Drones",
+  "summary": "A siren that Sosigs hear.",
+  "sure": "clear"
+ },
+ "Footlong.WeenieComponent": {
+  "area": "Drones",
+  "summary": "A part of a drone you can shoot off, such as its eye.",
+  "sure": "clear"
+ },
+ "Footlong.WeenieMeathack": {
+  "area": "Drones",
+  "summary": "A blade under a drone that cuts you.",
+  "sure": "clear",
+  "members": {
+   "_damage": {
+    "note": "How much it hurts.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.WeenieShard": {
+  "area": "Drones",
+  "summary": "A piece of a destroyed drone.",
+  "sure": "clear"
+ },
+ "Footlong.WeenieSource": {
+  "area": "Drones",
+  "summary": "Which drone to spawn: one kind, or any of a class.",
+  "sure": "clear",
+  "members": {
+   "GetWeenie": {
+    "note": "Picks one by a seed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ItemWeenieDef": {
+  "area": "Drones",
+  "summary": "The part of an item that makes it a drone: class, tier and points.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemWeenieDef/WeenieClass": {
+  "area": "Drones",
+  "summary": "Self-destruct, sensor, offensive, buffing or tech.",
+  "sure": "clear"
+ },
+ "Footlong.Content.ItemWeenieDef/WeenieTier": {
+  "area": "Drones",
+  "summary": "Standard or Armored.",
+  "sure": "clear"
+ },
+ "Footlong.IBotSosigProtector": {
+  "area": "Drones",
+  "summary": "Machines that can protect a Sosig.",
+  "sure": "clear"
+ },
+ "Footlong.SimpleFlyingRobit": {
+  "area": "Drones",
+  "summary": "A simpler flying robot, perhaps the first version of the drones.",
+  "sure": "guess"
+ },
+ "Footlong.LilSmokie": {
+  "area": "Machines",
+  "summary": "A small robot with legs that wakes up, moves to a place, opens and shoots.",
+  "sure": "clear",
+  "members": {
+   "SetState": {
+    "note": "Puts it in a state.",
+    "sure": "clear"
+   },
+   "_lState": {
+    "note": "What it is doing.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LilSmokie/State": {
+  "area": "Machines",
+  "summary": "Dormant, mobile, trying to deploy, deployed or destroyed.",
+  "sure": "clear"
+ },
+ "Footlong.LilSmokieLeg": {
+  "area": "Machines",
+  "summary": "One of its legs.",
+  "sure": "clear"
+ },
+ "Footlong.RelayBox": {
+  "area": "Machines",
+  "summary": "A box with sockets. When every socket has a good relay, its machine works.",
+  "sure": "clear",
+  "members": {
+   "OnReady": {
+    "note": "Raised when that changes, and whether it is so.",
+    "sure": "clear"
+   },
+   "OnNotReady": {
+    "note": "Raised when that changes, and whether it is so.",
+    "sure": "clear"
+   },
+   "IsReady": {
+    "note": "Raised when that changes, and whether it is so.",
+    "sure": "clear"
+   },
+   "PopulateRelays": {
+    "note": "Puts in the relays it starts with.",
+    "sure": "clear"
+   }
+  }
+ },
+ "DetachablePlug": {
+  "area": "Machines",
+  "summary": "A plug or relay that you pull out and put in a socket.",
+  "sure": "clear",
+  "members": {
+   "isPluggedIn": {
+    "note": "Whether it is in, and whether it is broken.",
+    "sure": "clear"
+   },
+   "isBroken": {
+    "note": "Whether it is in, and whether it is broken.",
+    "sure": "clear"
+   }
+  }
+ },
+ "DetachablePlugSocket": {
+  "area": "Machines",
+  "summary": "The socket for it.",
+  "sure": "clear",
+  "members": {
+   "OnPluggedIn": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "OnUnplugged": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "OnReady": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "OnPlugBroken": {
+    "note": "Raised at those moments.",
+    "sure": "clear"
+   },
+   "Plug": {
+    "note": "What is in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Port_SynthCoil": {
+  "area": "Machines",
+  "summary": "A socket behind little doors, for a coil.",
+  "sure": "clear",
+  "members": {
+   "ToggleDoors": {
+    "note": "Opens or shuts them.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PneumaticStation": {
+  "area": "Machines",
+  "summary": "The tube that brings your equipment and sends loot home.",
+  "sure": "clear",
+  "members": {
+   "SummonContainer": {
+    "note": "Calls a container.",
+    "sure": "clear"
+   },
+   "ContainerLeave": {
+    "note": "Sends it off. With loot in it, that can go into your save.",
+    "sure": "clear"
+   },
+   "LeaveLeverPulled": {
+    "note": "Sends it off. With loot in it, that can go into your save.",
+    "sure": "clear"
+   },
+   "AddLoot": {
+    "note": "Puts items in.",
+    "sure": "clear"
+   },
+   "canExtractLoot": {
+    "note": "Whether it sends loot home.",
+    "sure": "clear"
+   },
+   "Container": {
+    "note": "The container, and whether it is there.",
+    "sure": "clear"
+   },
+   "ContainerPresent": {
+    "note": "The container, and whether it is there.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PneumaticContainer": {
+  "area": "Machines",
+  "summary": "The container with its storage grids.",
+  "sure": "clear",
+  "members": {
+   "Open": {
+    "note": "Its doors.",
+    "sure": "clear"
+   },
+   "Close": {
+    "note": "Its doors.",
+    "sure": "clear"
+   },
+   "ToggleOpen": {
+    "note": "Its doors.",
+    "sure": "clear"
+   },
+   "AddItem": {
+    "note": "Puts things in; expand makes room when it is full, most likely.",
+    "sure": "guess"
+   },
+   "AddItems": {
+    "note": "Puts things in; expand makes room when it is full, most likely.",
+    "sure": "guess"
+   },
+   "GetStored": {
+    "note": "What is in it.",
+    "sure": "clear"
+   },
+   "SetGrids": {
+    "note": "How big it is inside.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Gravity": {
+  "area": "World",
+  "summary": "Gravity, for the player and for things, by the setting (reduced or realistic). Gravity.I is the one. Change it with a listener, so the setting stays as it is and other mods can join in.",
+  "sure": "tested",
+  "use": "GameListener moon = Gravity.I!.ListenModifyPlayerGravity(g => g.Value *= 0.17f);\nmoon.Stop();      // back to normal",
+  "members": {
+   "ModifyPlayerGravity": {
+    "note": "Asked each time for your own gravity. Tested: halving works, and stopping the listener puts it back.",
+    "sure": "tested"
+   },
+   "ModifyPhysicsGravity": {
+    "note": "The same for things: guns, Sosigs, shells.",
+    "sure": "clear"
+   },
+   "ModifyAllGravity": {
+    "note": "The same for both at once.",
+    "sure": "clear"
+   },
+   "GetPlayerGravity": {
+    "note": "Your gravity now, with all changes. A vector pointing down.",
+    "sure": "tested"
+   },
+   "GetPhysicsGravity": {
+    "note": "The gravity of things now.",
+    "sure": "clear"
+   },
+   "defaultPlayerGravity": {
+    "note": "The values it starts from.",
+    "sure": "clear"
+   },
+   "defaultPhysicsGravity": {
+    "note": "The values it starts from.",
+    "sure": "clear"
+   },
+   "reducedPhysicsGravity": {
+    "note": "The values it starts from.",
+    "sure": "clear"
+   },
+   "realisticPhysicsGravity": {
+    "note": "The values it starts from.",
+    "sure": "clear"
+   },
+   "UpdateSettings": {
+    "note": "Reads the setting again.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Gravity/GravityMode": {
+  "area": "World",
+  "summary": "The setting: Reduced or Realistic.",
+  "sure": "clear"
+ },
+ "Footlong.Gravity/GravityMod": {
+  "area": "World",
+  "summary": "The kind of function behind the Modify events. H3Lib lets you give a lambda instead.",
+  "sure": "tested"
+ },
+ "Footlong.TimeManager": {
+  "area": "World",
+  "summary": "Slow motion and pausing. Several slowdowns can run at once. TimeManager.I is the one.",
+  "sure": "clear",
+  "use": "TimeManager.I!.StartSlowdown(0.3f, 5, 0.5f, 0.5f, false, \"mymod\");   // 5 seconds at 30 percent speed; not tested",
+  "members": {
+   "StartSlowdown": {
+    "note": "Starts slow motion: speed, seconds, seconds to ease in and out, whether your walking slows too, and a name. Slowdowns with the same name count as one, by the field names.",
+    "sure": "clear"
+   },
+   "StopAllSlowdowns": {
+    "note": "Ends all, the game's own too.",
+    "sure": "clear"
+   },
+   "GameTimeScale": {
+    "note": "The speed now; 1 is normal. Use StartSlowdown rather than setting Unity's timeScale, which this would overwrite.",
+    "sure": "clear"
+   },
+   "Paused": {
+    "note": "Whether the game is paused.",
+    "sure": "clear"
+   },
+   "Pause": {
+    "note": "Stops time. The Pause class does the rest, such as the menu.",
+    "sure": "guess"
+   },
+   "Unpause": {
+    "note": "Stops time. The Pause class does the rest, such as the menu.",
+    "sure": "guess"
+   },
+   "UnscaledTimeWithPausing": {
+    "note": "Real time that stops while paused. For things that should not slow down.",
+    "sure": "clear"
+   },
+   "UnscaledDeltaTimeWithPausing": {
+    "note": "Real time that stops while paused. For things that should not slow down.",
+    "sure": "clear"
+   },
+   "LocomotionTimeScale": {
+    "note": "The speed of your walking and of your hands.",
+    "sure": "clear"
+   },
+   "InteractionTimeScale": {
+    "note": "The speed of your walking and of your hands.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TimeManager/Slowdown": {
+  "area": "World",
+  "summary": "One slow motion: speed, start and length.",
+  "sure": "clear"
+ },
+ "Footlong.TimeManager/MergedSlowdown": {
+  "area": "World",
+  "summary": "Slowdowns with the same name, taken together.",
+  "sure": "clear"
+ },
+ "Footlong.ForceSlowmo": {
+  "area": "World",
+  "summary": "Starts slow motion when its object is switched on.",
+  "sure": "clear"
+ },
+ "Footlong.DeathPlane": {
+  "area": "World",
+  "summary": "A height below which you die or are put back, for falling out of the world.",
+  "sure": "clear",
+  "members": {
+   "passAction": {
+    "note": "What happens to you. See PassAction.",
+    "sure": "clear"
+   },
+   "onPass": {
+    "note": "Raised when you fall below it.",
+    "sure": "clear"
+   },
+   "IsPointPastPlane": {
+    "note": "Whether a point is below it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.DeathPlane/PassAction": {
+  "area": "World",
+  "summary": "Kill, put back, only tell (EventOnly), or put back in the Facility without ending the run.",
+  "sure": "clear"
+ },
+ "Footlong.DeathTrigger": {
+  "area": "World",
+  "summary": "A space that kills whoever enters: a pit or a shredder. It can also clear away Sosigs and items.",
+  "sure": "clear",
+  "members": {
+   "despawnSosigs": {
+    "note": "Whether Sosigs and items vanish.",
+    "sure": "clear"
+   },
+   "despawnItems": {
+    "note": "Whether Sosigs and items vanish.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.TeleportHomeIfLeaveVolume": {
+  "area": "World",
+  "summary": "Brings an object back when it leaves its area, so that you can't lose it.",
+  "sure": "clear",
+  "members": {
+   "TeleportHome": {
+    "note": "Does it now.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Volume": {
+  "area": "World",
+  "summary": "A space with a shape: box, ball, capsule, cylinder, or several together. Used for wander areas, fog and more.",
+  "sure": "clear",
+  "use": "Volume? area = thing.GetComponent<Volume>();\nif (area?.ContainsPoint(Player.I!.transform!.position) == true) Log.Info(\"inside\");",
+  "members": {
+   "ContainsPoint": {
+    "note": "Whether a point is inside.",
+    "sure": "clear"
+   },
+   "GetRandomPoint": {
+    "note": "A random place inside.",
+    "sure": "clear"
+   },
+   "ClosestPoint": {
+    "note": "The nearest place inside, and how far.",
+    "sure": "clear"
+   },
+   "DistanceToPoint": {
+    "note": "The nearest place inside, and how far.",
+    "sure": "clear"
+   },
+   "shape": {
+    "note": "Which shape.",
+    "sure": "clear"
+   },
+   "CalculateVolume": {
+    "note": "Its size.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Volume/Shape": {
+  "area": "World",
+  "summary": "Box, Sphere, Capsule, Cylinder or Compound.",
+  "sure": "clear"
+ },
+ "Footlong.UIVolume": {
+  "area": "World",
+  "summary": "Shows a screen only while you are in an area.",
+  "sure": "clear"
+ },
+ "Footlong.EventOnPlayerEnter": {
+  "area": "World",
+  "summary": "Tells when the player comes in.",
+  "sure": "clear",
+  "members": {
+   "onPlayerEnter": {
+    "note": "Raised then.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CallEventWhenHit": {
+  "area": "World",
+  "summary": "Tells when it is hit, with a sound.",
+  "sure": "clear",
+  "members": {
+   "OnHitEvent": {
+    "note": "Raised then.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MessageOnHit": {
+  "area": "World",
+  "summary": "Tells when a bullet hits it, with the hit.",
+  "sure": "clear"
+ },
+ "Footlong.EventTracker": {
+  "area": "World",
+  "summary": "Hears about almost everything that happens, for tasks and score: kills, shots, jumps, scans, money and more. EventTracker.I is the one.",
+  "sure": "clear",
+  "members": {
+   "OnEventTracked": {
+    "note": "Raised for each. Its array of objects keeps H3Lib from making a Listen for it.",
+    "sure": "clear"
+   },
+   "Track": {
+    "note": "Tells the tracker something happened. Calling it yourself can move tasks along, and that goes into your save. The game calls it directly, so a hook on it most likely misses those calls.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.EventTracker/EventType": {
+  "area": "World",
+  "summary": "What it hears about. A good list of what the game notices.",
+  "sure": "clear"
+ },
+ "Footlong.EventFilter": {
+  "area": "World",
+  "summary": "Which events a task counts: where, with what item, on which Sosig and so on.",
+  "sure": "clear"
+ },
+ "Footlong.FogManager": {
+  "area": "Fog and light",
+  "summary": "Works out the fog where you are, from all fog areas. FogManager.I is the one.",
+  "sure": "clear",
+  "use": "float metres = FogManager.I!.GetMaxVisibility(Player.I!.transform!.position);",
+  "members": {
+   "GetFogAtPosition": {
+    "note": "Colour and density of the fog at a place.",
+    "sure": "clear"
+   },
+   "GetMaxVisibility": {
+    "note": "How far one can see there. Machines use it, so fog hides you.",
+    "sure": "clear"
+   },
+   "Volumes": {
+    "note": "All fog areas.",
+    "sure": "clear"
+   },
+   "BeginRendering": {
+    "note": "Puts the fog on for each camera just before it draws. That is why setting Unity's fog yourself has no lasting effect.",
+    "sure": "guess"
+   },
+   "EndOfVisibility": {
+    "note": "How little must be left to count as hidden. A constant.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FogManager/FogState": {
+  "area": "Fog and light",
+  "summary": "A colour and a density of fog.",
+  "sure": "clear",
+  "members": {
+   "Lerp": {
+    "note": "Mix two fogs.",
+    "sure": "clear"
+   },
+   "ComplexMix": {
+    "note": "Mix two fogs.",
+    "sure": "clear"
+   },
+   "GetGlobal": {
+    "note": "Take the fog from Unity's settings, or put it there.",
+    "sure": "clear"
+   },
+   "ApplyToScene": {
+    "note": "Take the fog from Unity's settings, or put it there.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FogVolume": {
+  "area": "Fog and light",
+  "summary": "An area with its own fog.",
+  "sure": "clear",
+  "use": "foreach (FogVolume fog in GameObjects.All<FogVolume>()) fog.strength = 0;   // no fog; not tested",
+  "members": {
+   "source": {
+    "note": "Fog from content, or your own: set source to Custom first.",
+    "sure": "clear"
+   },
+   "customDensity": {
+    "note": "Fog from content, or your own: set source to Custom first.",
+    "sure": "clear"
+   },
+   "customColor": {
+    "note": "Fog from content, or your own: set source to Custom first.",
+    "sure": "clear"
+   },
+   "strength": {
+    "note": "How much it counts.",
+    "sure": "clear"
+   },
+   "priority": {
+    "note": "Which wins where they overlap.",
+    "sure": "clear"
+   },
+   "Priority": {
+    "note": "Which wins where they overlap.",
+    "sure": "clear"
+   },
+   "blendDistance": {
+    "note": "How softly it begins.",
+    "sure": "clear"
+   },
+   "falloff": {
+    "note": "How softly it begins.",
+    "sure": "clear"
+   },
+   "densityBlend": {
+    "note": "In place of the other fog, or on top of it.",
+    "sure": "clear"
+   },
+   "Volume": {
+    "note": "Its shape.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.FogVolume/Source": {
+  "area": "Fog and light",
+  "summary": "From a FogDef (Asset), or its own numbers (Custom).",
+  "sure": "clear"
+ },
+ "Footlong.FogVolume/BlendFalloff": {
+  "area": "Fog and light",
+  "summary": "How it fades at the edge.",
+  "sure": "clear"
+ },
+ "Footlong.FogVolume/DensityBlend": {
+  "area": "Fog and light",
+  "summary": "Replace or Add.",
+  "sure": "clear"
+ },
+ "Footlong.Content.FogDef": {
+  "area": "Fog and light",
+  "summary": "A fog as content: colour and density.",
+  "sure": "clear"
+ },
+ "Footlong.AmbientParticleManager": {
+  "area": "Fog and light",
+  "summary": "Draws dust and such in the air near you.",
+  "sure": "clear"
+ },
+ "Footlong.AmbientParticleVolume": {
+  "area": "Fog and light",
+  "summary": "An area with something in the air.",
+  "sure": "clear",
+  "members": {
+   "ParticleDef": {
+    "note": "What, and how much.",
+    "sure": "clear"
+   },
+   "Density": {
+    "note": "What, and how much.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.AmbientParticlesDef": {
+  "area": "Fog and light",
+  "summary": "Something in the air as content: the effect, how far it shows and how dense.",
+  "sure": "clear"
+ },
+ "Footlong.LightMesh": {
+  "area": "Fog and light",
+  "summary": "A lamp's glowing part. It looks bright but lights nothing while you play.",
+  "sure": "clear",
+  "members": {
+   "intensity": {
+    "note": "How it glows. Call UpdateLightMat after a change.",
+    "sure": "clear"
+   },
+   "color": {
+    "note": "How it glows. Call UpdateLightMat after a change.",
+    "sure": "clear"
+   },
+   "customColor": {
+    "note": "How it glows. Call UpdateLightMat after a change.",
+    "sure": "clear"
+   }
+  }
+ },
+ "SpecularProbeLight": {
+  "area": "Fog and light",
+  "summary": "Makes a lamp show as a shine on glossy things.",
+  "sure": "clear"
+ },
+ "Footlong.ReflectionProbeLookup": {
+  "area": "Fog and light",
+  "summary": "Finds the reflections that belong to a place.",
+  "sure": "clear"
+ },
+ "Footlong.FakeSky": {
+  "area": "Fog and light",
+  "summary": "A screen that looks like the sky. Bullets make a ripple in it.",
+  "sure": "clear"
+ },
+ "Footlong.LightFlashTrigger": {
+  "area": "Effects",
+  "summary": "A short flash of light.",
+  "sure": "clear",
+  "members": {
+   "Flash": {
+    "note": "Does it now.",
+    "sure": "clear"
+   },
+   "color": {
+    "note": "How it looks.",
+    "sure": "clear"
+   },
+   "intensity": {
+    "note": "How it looks.",
+    "sure": "clear"
+   },
+   "radius": {
+    "note": "How it looks.",
+    "sure": "clear"
+   },
+   "duration": {
+    "note": "How it looks.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.HitRippleQuad": {
+  "area": "Effects",
+  "summary": "A ripple where a bullet hits.",
+  "sure": "clear"
+ },
+ "Footlong.VfxManager": {
+  "area": "Effects",
+  "summary": "Makes the puffs and sparks where bullets hit, using the same ones again and again.",
+  "sure": "clear",
+  "members": {
+   "SpawnProjectileImpactEffect": {
+    "note": "Makes one for a hit.",
+    "sure": "clear"
+   },
+   "SpawnProjectileImpactEffects": {
+    "note": "Makes one for a hit.",
+    "sure": "clear"
+   },
+   "DefaultImpactEffectDef": {
+    "note": "The one for things without their own.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.VisualEffectDef": {
+  "area": "Effects",
+  "summary": "An effect as content, such as a small explosion.",
+  "sure": "clear",
+  "use": "// effect: from GameContent.All<VisualEffectDef>(). Load it some time before you need it.\neffect.BeginLoadingPrefab();\nGameLoop.After(1, () => effect.Instantiate(position, Quaternion.identity));   // not tested",
+  "members": {
+   "Instantiate": {
+    "note": "Shows it at a place. It must be loaded first.",
+    "sure": "clear"
+   },
+   "BeginLoadingPrefab": {
+    "note": "Loads it, and lets it go. Call both equally often.",
+    "sure": "clear"
+   },
+   "ReleasePrefab": {
+    "note": "Loads it, and lets it go. Call both equally often.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.ProjectileImpactEffectDef": {
+  "area": "Effects",
+  "summary": "What a material looks like when shot, in six sizes, straight on and grazing.",
+  "sure": "clear"
+ },
+ "Footlong.ProjectileImpactEffect": {
+  "area": "Effects",
+  "summary": "One such effect while it plays.",
+  "sure": "clear"
+ },
+ "Footlong.ImpactController": {
+  "area": "Effects",
+  "summary": "An impact effect you can place yourself.",
+  "sure": "clear",
+  "members": {
+   "PlayAt": {
+    "note": "Plays it at a place.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ImpactSparksController": {
+  "area": "Effects",
+  "summary": "Sparks.",
+  "sure": "clear"
+ },
+ "Footlong.ParticleSystemLOD": {
+  "area": "Effects",
+  "summary": "Makes an effect simpler when it is far away.",
+  "sure": "clear"
+ },
+ "PlayerHitVFXController": {
+  "area": "Effects",
+  "summary": "The edge around your view (vignette) when you are hurt.",
+  "sure": "clear"
+ },
+ "Footlong.SurfaceMaterial": {
+  "area": "World",
+  "summary": "What a thing is made of: the sound and look when shot, and whether bullets go through.",
+  "sure": "clear",
+  "members": {
+   "Def": {
+    "note": "The material. Give it another one to change how it takes bullets; that works for new hits only if the game reads it each time.",
+    "sure": "clear"
+   },
+   "disableProjectileImpactAudio": {
+    "note": "No sound or no puff.",
+    "sure": "clear"
+   },
+   "disableProjectileImpactVFX": {
+    "note": "No sound or no puff.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Content.SurfaceMaterialDef": {
+  "area": "World",
+  "summary": "A material: how bullets, blades and blows act on it.",
+  "sure": "clear",
+  "members": {
+   "BallisticMaterial": {
+    "note": "How hard it is for bullets.",
+    "sure": "clear"
+   },
+   "Cuttable": {
+    "note": "Whether and how easily a blade goes in.",
+    "sure": "clear"
+   },
+   "CutResistancePierce": {
+    "note": "Whether and how easily a blade goes in.",
+    "sure": "clear"
+   },
+   "CutResistanceSlice": {
+    "note": "Whether and how easily a blade goes in.",
+    "sure": "clear"
+   },
+   "CutFriction": {
+    "note": "Whether and how easily a blade goes in.",
+    "sure": "clear"
+   },
+   "SosigShellDamagePassthrough": {
+    "note": "For armour: how much gets through to the Sosig.",
+    "sure": "clear"
+   },
+   "SosigShellDamagePassthroughOnPenetration": {
+    "note": "For armour: how much gets through to the Sosig.",
+    "sure": "clear"
+   },
+   "SosigStaggerStrength": {
+    "note": "For armour: how much gets through to the Sosig.",
+    "sure": "clear"
+   },
+   "Ferromagnetism": {
+    "note": "How much magnets pull it, for a gravity or magnet grenade.",
+    "sure": "guess"
+   }
+  }
+ },
+ "Footlong.ObjectImpacts": {
+  "area": "World",
+  "summary": "Plays the sounds of things that fall and bump, without doubles.",
+  "sure": "clear",
+  "members": {
+   "IgnoreImpactsFromCollider": {
+    "note": "Keeps something quiet for a while.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.BreakableProp": {
+  "area": "World",
+  "summary": "Something you can break: a lamp, a camera, a control box.",
+  "sure": "clear",
+  "use": "foreach (BreakableProp prop in GameObjects.All<BreakableProp>()) if (!prop.Broken) prop.Break();",
+  "members": {
+   "Break": {
+    "note": "Breaks it.",
+    "sure": "clear"
+   },
+   "TakeDamage": {
+    "note": "Damages it.",
+    "sure": "clear"
+   },
+   "health": {
+    "note": "How much it takes.",
+    "sure": "clear"
+   },
+   "maxHealth": {
+    "note": "How much it takes.",
+    "sure": "clear"
+   },
+   "OnBreak": {
+    "note": "Raised when it breaks.",
+    "sure": "clear"
+   },
+   "Broken": {
+    "note": "Whether it is broken.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleDestructible": {
+  "area": "World",
+  "summary": "Something that breaks into pieces when shot or thrown.",
+  "sure": "clear",
+  "members": {
+   "Destruct": {
+    "note": "Breaks it, in a direction and with a force.",
+    "sure": "clear"
+   },
+   "health": {
+    "note": "How much it takes.",
+    "sure": "clear"
+   },
+   "SpawnOnDestroy_Objects": {
+    "note": "What comes out of it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SimpleDestructibleShard": {
+  "area": "World",
+  "summary": "One of the pieces.",
+  "sure": "clear"
+ },
+ "Footlong.KnockOutBar": {
+  "area": "World",
+  "summary": "A bar that you can shoot or hit until it gives way.",
+  "sure": "clear",
+  "members": {
+   "TakeDamage": {
+    "note": "Damages it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VirtualRigidbody": {
+  "area": "Physics",
+  "summary": "The game's own layer over Unity's Rigidbody. A gun with its magazine and scope is one Rigidbody made of several of these. For anything you can hold, use this rather than its Rigidbody.",
+  "sure": "clear",
+  "use": "VirtualRigidbody? body = thing.GetComponentInParent<VirtualRigidbody>();\nbody?.Rigidbody?.AddForce(new Vector3(0, 5, 0));",
+  "members": {
+   "Rigidbody": {
+    "note": "The real Rigidbody: its own, or that of the whole it is part of. It can change when parts are joined, so ask each time.",
+    "sure": "clear"
+   },
+   "Affix": {
+    "note": "Joins it to another, or takes it off.",
+    "sure": "clear"
+   },
+   "Unaffix": {
+    "note": "Joins it to another, or takes it off.",
+    "sure": "clear"
+   },
+   "IsCompound": {
+    "note": "Whether it is part of a whole, and which.",
+    "sure": "clear"
+   },
+   "parent": {
+    "note": "Whether it is part of a whole, and which.",
+    "sure": "clear"
+   },
+   "IsKinematic": {
+    "note": "Whether it stays put.",
+    "sure": "clear"
+   },
+   "Mass": {
+    "note": "Its weight for physics.",
+    "sure": "clear"
+   },
+   "OnCompoundBodyChanged": {
+    "note": "Raised when it joins or leaves a whole.",
+    "sure": "clear"
+   },
+   "OwnItemMassGrams": {
+    "note": "Its real weight, alone and all together.",
+    "sure": "clear"
+   },
+   "CompoundItemMassGrams": {
+    "note": "Its real weight, alone and all together.",
+    "sure": "clear"
+   },
+   "affixedBodies": {
+    "note": "What is joined to it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.CompoundRigidbody": {
+  "area": "Physics",
+  "summary": "The whole of several VirtualRigidbodies, with the one real Rigidbody.",
+  "sure": "clear",
+  "members": {
+   "childBodies": {
+    "note": "Its parts.",
+    "sure": "clear"
+   },
+   "ChildCount": {
+    "note": "Its parts.",
+    "sure": "clear"
+   },
+   "GetChild": {
+    "note": "Its parts.",
+    "sure": "clear"
+   },
+   "OnChildAdded": {
+    "note": "Raised when a part joins or leaves.",
+    "sure": "clear"
+   },
+   "OnChildRemoved": {
+    "note": "Raised when a part joins or leaves.",
+    "sure": "clear"
+   },
+   "OnCollisionEnterEvent": {
+    "note": "Raised when any part bumps into something.",
+    "sure": "clear"
+   },
+   "Dissolve": {
+    "note": "Takes it all apart.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.VirtualJoint": {
+  "area": "Physics",
+  "summary": "A joint between two VirtualRigidbodies that keeps working when they are joined with others.",
+  "sure": "clear",
+  "members": {
+   "CreateAtRuntime": {
+    "note": "Makes one from a Unity joint.",
+    "sure": "clear"
+   },
+   "Joint": {
+    "note": "The Unity joint now. Can be null for a moment.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PhysicsLockableProp": {
+  "area": "Physics",
+  "summary": "A prop with a switch that fixes it in place, for the sandbox.",
+  "sure": "clear"
+ },
+ "Footlong.PhysicsLockablePropHingeLock": {
+  "area": "Physics",
+  "summary": "The same for a hinge.",
+  "sure": "clear"
+ },
+ "Footlong.PhysicsUtility": {
+  "area": "Physics",
+  "summary": "Works out the centre of mass and how hard something is to turn.",
+  "sure": "clear"
+ },
+ "Footlong.RigidbodyNaNCatcher": {
+  "area": "Physics",
+  "summary": "Puts a thing back when physics goes wrong and its place is no number any more.",
+  "sure": "clear",
+  "members": {
+   "Add": {
+    "note": "Protects an object.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.AerodynamicSimple": {
+  "area": "Physics",
+  "summary": "Air drag at one point, so that a thing flies nose first.",
+  "sure": "clear"
+ },
+ "Footlong.IgnoreCollisionsGroup": {
+  "area": "Physics",
+  "summary": "Things that don't bump into each other.",
+  "sure": "clear"
+ },
+ "Footlong.HingeJointFriction": {
+  "area": "Physics",
+  "summary": "Makes a hinge stop by itself.",
+  "sure": "clear"
+ },
+ "Footlong.CollisionEventRelay": {
+  "area": "Physics",
+  "summary": "Passes bumps and touches of an object on as events. Handy to hear them from a mod, which can't have a MonoBehaviour of its own.",
+  "sure": "clear",
+  "members": {
+   "GetOrAdd": {
+    "note": "Puts one on an object.",
+    "sure": "clear"
+   },
+   "collisionEnter": {
+    "note": "Raised for a bump, for something coming in and for it going out. UnityEvents with a value; H3Lib's GameDelegate.UnityAction is only for ones without.",
+    "sure": "clear"
+   },
+   "triggerEnter": {
+    "note": "Raised for a bump, for something coming in and for it going out. UnityEvents with a value; H3Lib's GameDelegate.UnityAction is only for ones without.",
+    "sure": "clear"
+   },
+   "triggerExit": {
+    "note": "Raised for a bump, for something coming in and for it going out. UnityEvents with a value; H3Lib's GameDelegate.UnityAction is only for ones without.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.ColliderBoundsCache": {
+  "area": "Physics",
+  "summary": "The size of a thing as a box.",
+  "sure": "clear",
+  "members": {
+   "GetOrAdd": {
+    "note": "Gets it, in its own space or the world's.",
+    "sure": "clear"
+   },
+   "LocalBounds": {
+    "note": "Gets it, in its own space or the world's.",
+    "sure": "clear"
+   },
+   "WorldBounds": {
+    "note": "Gets it, in its own space or the world's.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.OverrideMassWhenHeld": {
+  "area": "Physics",
+  "summary": "Gives a thing another weight while you hold it.",
+  "sure": "clear"
+ },
+ "Footlong.VelocityEstimator": {
+  "area": "Physics",
+  "summary": "Measures how fast something moves, from its last places. For throwing.",
+  "sure": "clear",
+  "members": {
+   "GetVelocityEstimate": {
+    "note": "The speed.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.SpringDamp3": {
+  "area": "Physics",
+  "summary": "A value that swings softly to where it should be.",
+  "sure": "clear"
+ },
+ "Footlong.BoolTimer": {
+  "area": "World",
+  "summary": "A small timer: true for some seconds after Set, then false. The game has it everywhere for cooldowns.",
+  "sure": "clear",
+  "members": {
+   "Set": {
+    "note": "Starts it for a number of seconds.",
+    "sure": "clear"
+   },
+   "Value": {
+    "note": "Whether it is still running.",
+    "sure": "clear"
+   },
+   "unscaledtime": {
+    "note": "Counts real time, not slow motion time.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LocalPoint": {
+  "area": "World",
+  "summary": "A place and direction on an object, as numbers instead of an extra object.",
+  "sure": "clear",
+  "members": {
+   "WorldPosition": {
+    "note": "Where that is in the world.",
+    "sure": "clear"
+   },
+   "WorldRotation": {
+    "note": "Where that is in the world.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.UpdateManager": {
+  "area": "World",
+  "summary": "Runs OnUpdate and OnFixedUpdate for many game objects together, faster than Unity's own Update. A class that uses it has no Update to hook; whether hooks on OnUpdate get these calls isn't tested, but it goes through an interface, so they should.",
+  "sure": "clear"
+ },
+ "Footlong.IOnUpdate": {
+  "area": "World",
+  "summary": "Things that UpdateManager runs.",
+  "sure": "clear"
+ },
+ "Footlong.UpdateType": {
+  "area": "World",
+  "summary": "Each frame, or each physics step.",
+  "sure": "clear"
+ },
+ "Footlong.Climbable": {
+  "area": "World",
+  "summary": "Something you can hold to climb.",
+  "sure": "clear",
+  "members": {
+   "IsBeingHeld": {
+    "note": "Whether you hang on it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Ladder": {
+  "area": "World",
+  "summary": "A ladder. Let go near the end and you step off.",
+  "sure": "clear",
+  "members": {
+   "dismountPoints": {
+    "note": "Where you step off.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MovingPlatform": {
+  "area": "World",
+  "summary": "A floor that moves and takes you along.",
+  "sure": "clear",
+  "members": {
+   "allowTeleport": {
+    "note": "Whether you can teleport onto it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.Spinnable": {
+  "area": "World",
+  "summary": "A thing you can spin around a finger, such as a revolver.",
+  "sure": "clear",
+  "members": {
+   "IsSpinning": {
+    "note": "Whether it spins.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PhysicsButton": {
+  "area": "World",
+  "summary": "A button that you push in with your hand or shoot.",
+  "sure": "clear",
+  "members": {
+   "ForcePress": {
+    "note": "Presses it.",
+    "sure": "clear"
+   },
+   "OnPress": {
+    "note": "Raised then.",
+    "sure": "clear"
+   },
+   "OnRelease": {
+    "note": "Raised then.",
+    "sure": "clear"
+   },
+   "IsPressed": {
+    "note": "Whether it is in.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.LeverAphysical": {
+  "area": "World",
+  "summary": "A lever.",
+  "sure": "clear",
+  "members": {
+   "Activate": {
+    "note": "Pulls it.",
+    "sure": "clear"
+   },
+   "OnPull": {
+    "note": "Raised when it is pulled.",
+    "sure": "clear"
+   },
+   "Lock": {
+    "note": "Whether it moves.",
+    "sure": "clear"
+   },
+   "Unlock": {
+    "note": "Whether it moves.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MeatmasTree": {
+  "area": "World",
+  "summary": "The Meatmas tree that you hang ornaments on. It keeps them in its own save.",
+  "sure": "clear",
+  "members": {
+   "AttachOrnament": {
+    "note": "Hangs one on, or takes it off. Leads to a save.",
+    "sure": "clear"
+   },
+   "DetachOrnament": {
+    "note": "Hangs one on, or takes it off. Leads to a save.",
+    "sure": "clear"
+   },
+   "SaveState": {
+    "note": "Writes your save.",
+    "sure": "clear"
+   },
+   "LoadState": {
+    "note": "Hangs up what was saved.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.MeatmasTreeOrnament": {
+  "area": "World",
+  "summary": "An ornament for it.",
+  "sure": "clear"
+ },
+ "Footlong.PROcclusion.PROcclusion": {
+  "area": "Drawing rooms",
+  "summary": "Draws only the rooms you can see, through the doorways. If things you add to the Facility vanish or never vanish, look here.",
+  "sure": "clear",
+  "members": {
+   "Exists": {
+    "note": "Whether this scene uses it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PROcclusion.PROccludable": {
+  "area": "Drawing rooms",
+  "summary": "Put on things that should not be drawn when their room is out of sight.",
+  "sure": "clear",
+  "use": "var occludable = thing.AddComponent<PROccludable>()!;\noccludable.dynamic = true;          // it moves\noccludable.GetRenderersFromChildrenIncludeInactive();",
+  "members": {
+   "dynamic": {
+    "note": "It moves from room to room.",
+    "sure": "clear"
+   },
+   "RecentlyVisible": {
+    "note": "Whether you have just seen it, and whether it is far out of sight.",
+    "sure": "clear"
+   },
+   "SuperOccluded": {
+    "note": "Whether you have just seen it, and whether it is far out of sight.",
+    "sure": "clear"
+   },
+   "OnVisibilityChanged": {
+    "note": "Raised when it comes into or out of sight.",
+    "sure": "clear"
+   },
+   "AddRenderer": {
+    "note": "Which models it hides. Tell it about parts you add to a thing, or they stay in sight.",
+    "sure": "clear"
+   },
+   "AddRenderers": {
+    "note": "Which models it hides. Tell it about parts you add to a thing, or they stay in sight.",
+    "sure": "clear"
+   },
+   "RemoveRenderer": {
+    "note": "Which models it hides. Tell it about parts you add to a thing, or they stay in sight.",
+    "sure": "clear"
+   },
+   "RemoveRenderers": {
+    "note": "Which models it hides. Tell it about parts you add to a thing, or they stay in sight.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PROcclusion.PROcclusionRoom": {
+  "area": "Drawing rooms",
+  "summary": "A room, as a box.",
+  "sure": "clear",
+  "members": {
+   "visible": {
+    "note": "Whether you can see into it.",
+    "sure": "clear"
+   },
+   "IsPointInRoom": {
+    "note": "Whether a point is in it.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PROcclusion.PROcclusionPortal": {
+  "area": "Drawing rooms",
+  "summary": "An opening between two rooms.",
+  "sure": "clear",
+  "members": {
+   "closed": {
+    "note": "A shut door: you can't see through.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PROcclusion.PROcclusionCamera": {
+  "area": "Drawing rooms",
+  "summary": "On the camera: decides what is drawn. A camera of your own without it may show too little.",
+  "sure": "clear",
+  "members": {
+   "currentRoom": {
+    "note": "The room it is in.",
+    "sure": "clear"
+   }
+  }
+ },
+ "Footlong.PROcclusion.PROcclusionWorld": {
+  "area": "Drawing rooms",
+  "summary": "Works out which rooms can be seen.",
+  "sure": "clear"
+ },
+ "MeshCutter": {
+  "area": "World",
+  "summary": "Cuts a box-shaped hole in a model.",
+  "sure": "clear",
+  "members": {
+   "CutMesh": {
+    "note": "Gives a new model with the hole.",
+    "sure": "clear"
+   }
+  }
+ },
+ "MeshCombiner": {
+  "area": "World",
+  "summary": "Joins several models into one, for speed.",
+  "sure": "clear"
+ },
+ "SosigDamageDebug": {
+  "area": "Gore",
+  "summary": "For the developers: shows a Sosig's wounds as a picture.",
+  "sure": "clear"
+ }
+}

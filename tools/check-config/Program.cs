@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using H3Lib;
+using Timr;
 using Tweakr;
 
 int failed = 0;
@@ -64,6 +65,27 @@ File.WriteAllText(shared, "# new\na = 6\nb=3\n");
 one.Set("b", 4);
 Thread.Sleep(900);
 Check("saving keeps what others wrote", File.ReadAllText(shared) == "# new\na = 6\nb=4\n" && told == 2);
+
+// --- TIMR ---
+var timer = new ShotTimer();
+bool Near(double? a, double b) => a is { } v && Math.Abs(v - b) < 1e-9;
+timer.Start(100, 2, 3, 0);
+Check("waits for the beep", timer.Tick(101.9) == Signal.None && timer.State == State.Waiting && timer.Tick(102.01) == Signal.Start && timer.Tick(102.02) == Signal.None);
+timer.Shot(103.01); timer.Shot(103.21); timer.Shot(103.61);
+Check("times and splits", Near(timer.Shots[0], 1) && Near(timer.Split(1), 0.2) && Near(timer.BestSplit, 0.2) && Near(timer.AverageSplit, 0.3) && Near(timer.Clock(104.01), 2));
+Check("par beep, once", timer.Tick(105.0) == Signal.None && timer.Tick(105.02) == Signal.Par && timer.Tick(105.03) == Signal.None);
+timer.Stop(106);
+timer.Shot(107);
+Check("stopped", timer.State == State.Done && timer.Shots.Count == 3 && Near(timer.Clock(110), 1.6));
+timer.Start(200, 0, 0, 2);
+timer.Tick(200); timer.Shot(200.5);
+Check("one shot has no split", timer.BestSplit == null && timer.State == State.Running);
+timer.Shot(200.9); timer.Shot(201);
+Check("stops after 2 shots", timer.State == State.Done && timer.Shots.Count == 2);
+timer.Start(300, 5, 0, 0); timer.Shot(301);
+Check("too early", timer.State == State.TooEarly && timer.Tick(306) == Signal.None && timer.Shots.Count == 0);
+timer.Start(400, 5, 0, 0); timer.Stop(401);
+Check("stopped before the beep", timer.State == State.Ready);
 
 // --- real files ---
 foreach (string path in args)

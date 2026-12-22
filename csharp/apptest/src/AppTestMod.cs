@@ -96,7 +96,8 @@ public sealed unsafe class AppTestMod : Mod
 
     // apptest.cfg "press=APP|step|step...": instead of the usual test, opens that app (any mod's) and does
     // the steps, logging and photographing the app after each. A step is a text, to press the button in
-    // the same row, or text>number, to move the slider with that label.
+    // the same row, or text>number, to move the slider with that label. !grab puts a loaded gun in the
+    // right hand, !shoot fires it and "!shoot other" fires one that isn't held.
     // vendo=2 does it on the second vendo (Sandbox Vendo's copy) instead of the first.
     static string press = "";
     static bool vendo2;
@@ -138,6 +139,14 @@ public sealed unsafe class AppTestMod : Mod
 
     static void DoStep(VendOS os, UnityEngine.Transform app, string step)
     {
+        if (step[0] == '!')
+        {
+            if (step == "!grab") Guns.Grab();
+            else if (step == "!shoot") Guns.Shoot(held: true);
+            else if (step == "!shoot other") Guns.Shoot(held: false);
+            else throw new ArgumentException($"unknown step {step}");
+            return;
+        }
         string[] slide = step.Split('>');
         UnityEngine.Transform at = Texts(app).First(t => t.text!.Contains(slide[0])).transform!;
         if (slide.Length == 1)

@@ -59,6 +59,9 @@ public class VendoGroup : VendoItem
         tmp.alignment = TextAlignmentOptions.TopLeft;
         tmp.textWrappingMode = TextWrappingModes.Normal;
         tmp.raycastTarget = false;
+        // On a page it gets the whole width, so alignment and <pos> tags work; in a row, what it needs.
+        if (this is VendoPage)
+            new GameUI.LayoutElement(tmp.gameObject!.AddComponent(GameUI.LayoutElement.GameClass.TypeObject)!).flexibleWidth = 1;
         return new VendoText(tmp) { Text = text };
     }
 

@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.IntegratedSubsystem (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class IntegratedSubsystem : global::H3Lib.Il2CppObject
+    public unsafe partial class IntegratedSubsystem : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<IntegratedSubsystem>
     {
         public IntegratedSubsystem(nint ptr) : base(ptr) { }
         public static IntegratedSubsystem? From(nint p) => p == 0 ? null : new IntegratedSubsystem(p);
@@ -121,7 +121,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.IntegratedSubsystem/BindingsMarshaller (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class IntegratedSubsystem_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class IntegratedSubsystem_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<IntegratedSubsystem_BindingsMarshaller>
     {
         public IntegratedSubsystem_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static IntegratedSubsystem_BindingsMarshaller? From(nint p) => p == 0 ? null : new IntegratedSubsystem_BindingsMarshaller(p);
@@ -144,7 +144,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.IntegratedSubsystemDescriptor (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class IntegratedSubsystemDescriptor : global::H3Lib.Il2CppObject
+    public unsafe partial class IntegratedSubsystemDescriptor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<IntegratedSubsystemDescriptor>
     {
         public IntegratedSubsystemDescriptor(nint ptr) : base(ptr) { }
         public static IntegratedSubsystemDescriptor? From(nint p) => p == 0 ? null : new IntegratedSubsystemDescriptor(p);
@@ -178,7 +178,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Internal_SubsystemDescriptors (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class Internal_SubsystemDescriptors : global::H3Lib.Il2CppObject
+    public unsafe partial class Internal_SubsystemDescriptors : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Internal_SubsystemDescriptors>
     {
         public Internal_SubsystemDescriptors(nint ptr) : base(ptr) { }
         public static Internal_SubsystemDescriptors? From(nint p) => p == 0 ? null : new Internal_SubsystemDescriptors(p);
@@ -200,7 +200,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Subsystem (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class Subsystem : global::H3Lib.Il2CppObject
+    public unsafe partial class Subsystem : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Subsystem>
     {
         public Subsystem(nint ptr) : base(ptr) { }
         public static Subsystem? From(nint p) => p == 0 ? null : new Subsystem(p);
@@ -241,7 +241,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.SubsystemBindings (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class SubsystemBindings : global::H3Lib.Il2CppObject
+    public unsafe partial class SubsystemBindings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SubsystemBindings>
     {
         public SubsystemBindings(nint ptr) : base(ptr) { }
         public static SubsystemBindings? From(nint p) => p == 0 ? null : new SubsystemBindings(p);
@@ -263,7 +263,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.SubsystemDescriptor (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class SubsystemDescriptor : global::H3Lib.Il2CppObject
+    public unsafe partial class SubsystemDescriptor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SubsystemDescriptor>
     {
         public SubsystemDescriptor(nint ptr) : base(ptr) { }
         public static SubsystemDescriptor? From(nint p) => p == 0 ? null : new SubsystemDescriptor(p);
@@ -294,7 +294,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.SubsystemDescriptorBindings (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class SubsystemDescriptorBindings : global::H3Lib.Il2CppObject
+    public unsafe partial class SubsystemDescriptorBindings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SubsystemDescriptorBindings>
     {
         public SubsystemDescriptorBindings(nint ptr) : base(ptr) { }
         public static SubsystemDescriptorBindings? From(nint p) => p == 0 ? null : new SubsystemDescriptorBindings(p);
@@ -340,7 +340,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.SubsystemManager (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class SubsystemManager : global::H3Lib.Il2CppObject
+    public unsafe partial class SubsystemManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SubsystemManager>
     {
         public SubsystemManager(nint ptr) : base(ptr) { }
         public static SubsystemManager? From(nint p) => p == 0 ? null : new SubsystemManager(p);
@@ -474,7 +474,7 @@ namespace H3Game.UnityEngine
 namespace H3Game.UnityEngine.SubsystemsImplementation
 {
     // UnityEngine.SubsystemsImplementation.SubsystemDescriptorStore (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class SubsystemDescriptorStore : global::H3Lib.Il2CppObject
+    public unsafe partial class SubsystemDescriptorStore : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SubsystemDescriptorStore>
     {
         public SubsystemDescriptorStore(nint ptr) : base(ptr) { }
         public static SubsystemDescriptorStore? From(nint p) => p == 0 ? null : new SubsystemDescriptorStore(p);
@@ -552,7 +552,7 @@ namespace H3Game.UnityEngine.SubsystemsImplementation
     }
 
     // UnityEngine.SubsystemsImplementation.SubsystemDescriptorWithProvider (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class SubsystemDescriptorWithProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class SubsystemDescriptorWithProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SubsystemDescriptorWithProvider>
     {
         public SubsystemDescriptorWithProvider(nint ptr) : base(ptr) { }
         public static SubsystemDescriptorWithProvider? From(nint p) => p == 0 ? null : new SubsystemDescriptorWithProvider(p);
@@ -634,7 +634,7 @@ namespace H3Game.UnityEngine.SubsystemsImplementation
     }
 
     // UnityEngine.SubsystemsImplementation.SubsystemProvider (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class SubsystemProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class SubsystemProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SubsystemProvider>
     {
         public SubsystemProvider(nint ptr) : base(ptr) { }
         public static SubsystemProvider? From(nint p) => p == 0 ? null : new SubsystemProvider(p);
@@ -646,7 +646,7 @@ namespace H3Game.UnityEngine.SubsystemsImplementation
     }
 
     // UnityEngine.SubsystemsImplementation.SubsystemWithProvider (UnityEngine.SubsystemsModule.dll)
-    public unsafe partial class SubsystemWithProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class SubsystemWithProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SubsystemWithProvider>
     {
         public SubsystemWithProvider(nint ptr) : base(ptr) { }
         public static SubsystemWithProvider? From(nint p) => p == 0 ? null : new SubsystemWithProvider(p);

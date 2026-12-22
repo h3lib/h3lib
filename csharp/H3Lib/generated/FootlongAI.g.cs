@@ -6,7 +6,7 @@
 namespace H3Game
 {
     // __JobReflectionRegistrationOutput__5276872386244464375 (FootlongAI.dll)
-    public unsafe partial class __JobReflectionRegistrationOutput__5276872386244464375 : global::H3Lib.Il2CppObject
+    public unsafe partial class __JobReflectionRegistrationOutput__5276872386244464375 : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<__JobReflectionRegistrationOutput__5276872386244464375>
     {
         public __JobReflectionRegistrationOutput__5276872386244464375(nint ptr) : base(ptr) { }
         public static __JobReflectionRegistrationOutput__5276872386244464375? From(nint p) => p == 0 ? null : new __JobReflectionRegistrationOutput__5276872386244464375(p);
@@ -33,7 +33,7 @@ namespace H3Game
     }
 
     // __UnmanagedPostProcessorOutput__5276872386244464375 (FootlongAI.dll)
-    public unsafe partial class __UnmanagedPostProcessorOutput__5276872386244464375 : global::H3Lib.Il2CppObject
+    public unsafe partial class __UnmanagedPostProcessorOutput__5276872386244464375 : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<__UnmanagedPostProcessorOutput__5276872386244464375>
     {
         public __UnmanagedPostProcessorOutput__5276872386244464375(nint ptr) : base(ptr) { }
         public static __UnmanagedPostProcessorOutput__5276872386244464375? From(nint p) => p == 0 ? null : new __UnmanagedPostProcessorOutput__5276872386244464375(p);
@@ -295,7 +295,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.AIDebug (FootlongAI.dll)
-    public unsafe partial class AIDebug : global::H3Lib.Il2CppObject
+    public unsafe partial class AIDebug : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AIDebug>
     {
         public AIDebug(nint ptr) : base(ptr) { }
         public static AIDebug? From(nint p) => p == 0 ? null : new AIDebug(p);
@@ -367,7 +367,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.AIGizmos (FootlongAI.dll)
-    public unsafe partial class AIGizmos : global::H3Lib.Il2CppObject
+    public unsafe partial class AIGizmos : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AIGizmos>
     {
         public AIGizmos(nint ptr) : base(ptr) { }
         public static AIGizmos? From(nint p) => p == 0 ? null : new AIGizmos(p);
@@ -444,7 +444,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.AIReadSystemGroup (FootlongAI.dll)
-    public unsafe partial class AIReadSystemGroup : global::H3Lib.Il2CppObject
+    public unsafe partial class AIReadSystemGroup : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AIReadSystemGroup>
     {
         public AIReadSystemGroup(nint ptr) : base(ptr) { }
         public static AIReadSystemGroup? From(nint p) => p == 0 ? null : new AIReadSystemGroup(p);
@@ -651,7 +651,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.AISystem (FootlongAI.dll)
-    public unsafe partial class AISystem : global::H3Lib.Il2CppObject
+    public unsafe partial class AISystem : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AISystem>
     {
         public AISystem(nint ptr) : base(ptr) { }
         public static AISystem? From(nint p) => p == 0 ? null : new AISystem(p);
@@ -734,7 +734,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.AIThinkCallback (FootlongAI.dll)
-    public unsafe partial class AIThinkCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class AIThinkCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AIThinkCallback>
     {
         public AIThinkCallback(nint ptr) : base(ptr) { }
         public static AIThinkCallback? From(nint p) => p == 0 ? null : new AIThinkCallback(p);
@@ -763,7 +763,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.AIThinkSystemGroup (FootlongAI.dll)
-    public unsafe partial class AIThinkSystemGroup : global::H3Lib.Il2CppObject
+    public unsafe partial class AIThinkSystemGroup : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AIThinkSystemGroup>
     {
         public AIThinkSystemGroup(nint ptr) : base(ptr) { }
         public static AIThinkSystemGroup? From(nint p) => p == 0 ? null : new AIThinkSystemGroup(p);
@@ -791,7 +791,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.AIWriteCallback (FootlongAI.dll)
-    public unsafe partial class AIWriteCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class AIWriteCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AIWriteCallback>
     {
         public AIWriteCallback(nint ptr) : base(ptr) { }
         public static AIWriteCallback? From(nint p) => p == 0 ? null : new AIWriteCallback(p);
@@ -820,7 +820,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.AIWriteSystemGroup (FootlongAI.dll)
-    public unsafe partial class AIWriteSystemGroup : global::H3Lib.Il2CppObject
+    public unsafe partial class AIWriteSystemGroup : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AIWriteSystemGroup>
     {
         public AIWriteSystemGroup(nint ptr) : base(ptr) { }
         public static AIWriteSystemGroup? From(nint p) => p == 0 ? null : new AIWriteSystemGroup(p);
@@ -1039,7 +1039,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.DeleteDeadAIEntities/__codegen__OnUpdate_0000000C$BurstDirectCall (FootlongAI.dll)
-    public unsafe partial class DeleteDeadAIEntities___codegen__OnUpdate_0000000C_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class DeleteDeadAIEntities___codegen__OnUpdate_0000000C_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DeleteDeadAIEntities___codegen__OnUpdate_0000000C_BurstDirectCall>
     {
         public DeleteDeadAIEntities___codegen__OnUpdate_0000000C_BurstDirectCall(nint ptr) : base(ptr) { }
         public static DeleteDeadAIEntities___codegen__OnUpdate_0000000C_BurstDirectCall? From(nint p) => p == 0 ? null : new DeleteDeadAIEntities___codegen__OnUpdate_0000000C_BurstDirectCall(p);
@@ -1085,7 +1085,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.DeleteDeadAIEntities/__codegen__OnUpdate_0000000C$PostfixBurstDelegate (FootlongAI.dll)
-    public unsafe partial class DeleteDeadAIEntities___codegen__OnUpdate_0000000C_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class DeleteDeadAIEntities___codegen__OnUpdate_0000000C_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DeleteDeadAIEntities___codegen__OnUpdate_0000000C_PostfixBurstDelegate>
     {
         public DeleteDeadAIEntities___codegen__OnUpdate_0000000C_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static DeleteDeadAIEntities___codegen__OnUpdate_0000000C_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new DeleteDeadAIEntities___codegen__OnUpdate_0000000C_PostfixBurstDelegate(p);
@@ -1565,7 +1565,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.EndUpdates/__codegen__OnUpdate_000000C7$BurstDirectCall (FootlongAI.dll)
-    public unsafe partial class EndUpdates___codegen__OnUpdate_000000C7_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class EndUpdates___codegen__OnUpdate_000000C7_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EndUpdates___codegen__OnUpdate_000000C7_BurstDirectCall>
     {
         public EndUpdates___codegen__OnUpdate_000000C7_BurstDirectCall(nint ptr) : base(ptr) { }
         public static EndUpdates___codegen__OnUpdate_000000C7_BurstDirectCall? From(nint p) => p == 0 ? null : new EndUpdates___codegen__OnUpdate_000000C7_BurstDirectCall(p);
@@ -1611,7 +1611,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.EndUpdates/__codegen__OnUpdate_000000C7$PostfixBurstDelegate (FootlongAI.dll)
-    public unsafe partial class EndUpdates___codegen__OnUpdate_000000C7_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class EndUpdates___codegen__OnUpdate_000000C7_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EndUpdates___codegen__OnUpdate_000000C7_PostfixBurstDelegate>
     {
         public EndUpdates___codegen__OnUpdate_000000C7_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static EndUpdates___codegen__OnUpdate_000000C7_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new EndUpdates___codegen__OnUpdate_000000C7_PostfixBurstDelegate(p);
@@ -1864,7 +1864,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.MarkEventsDead/__codegen__OnUpdate_00000022$BurstDirectCall (FootlongAI.dll)
-    public unsafe partial class MarkEventsDead___codegen__OnUpdate_00000022_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class MarkEventsDead___codegen__OnUpdate_00000022_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MarkEventsDead___codegen__OnUpdate_00000022_BurstDirectCall>
     {
         public MarkEventsDead___codegen__OnUpdate_00000022_BurstDirectCall(nint ptr) : base(ptr) { }
         public static MarkEventsDead___codegen__OnUpdate_00000022_BurstDirectCall? From(nint p) => p == 0 ? null : new MarkEventsDead___codegen__OnUpdate_00000022_BurstDirectCall(p);
@@ -1910,7 +1910,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.MarkEventsDead/__codegen__OnUpdate_00000022$PostfixBurstDelegate (FootlongAI.dll)
-    public unsafe partial class MarkEventsDead___codegen__OnUpdate_00000022_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class MarkEventsDead___codegen__OnUpdate_00000022_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MarkEventsDead___codegen__OnUpdate_00000022_PostfixBurstDelegate>
     {
         public MarkEventsDead___codegen__OnUpdate_00000022_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static MarkEventsDead___codegen__OnUpdate_00000022_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new MarkEventsDead___codegen__OnUpdate_00000022_PostfixBurstDelegate(p);
@@ -2657,7 +2657,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.SelectUpdatesSystem/__codegen__OnUpdate_00000074$BurstDirectCall (FootlongAI.dll)
-    public unsafe partial class SelectUpdatesSystem___codegen__OnUpdate_00000074_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class SelectUpdatesSystem___codegen__OnUpdate_00000074_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SelectUpdatesSystem___codegen__OnUpdate_00000074_BurstDirectCall>
     {
         public SelectUpdatesSystem___codegen__OnUpdate_00000074_BurstDirectCall(nint ptr) : base(ptr) { }
         public static SelectUpdatesSystem___codegen__OnUpdate_00000074_BurstDirectCall? From(nint p) => p == 0 ? null : new SelectUpdatesSystem___codegen__OnUpdate_00000074_BurstDirectCall(p);
@@ -2703,7 +2703,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.SelectUpdatesSystem/__codegen__OnUpdate_00000074$PostfixBurstDelegate (FootlongAI.dll)
-    public unsafe partial class SelectUpdatesSystem___codegen__OnUpdate_00000074_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class SelectUpdatesSystem___codegen__OnUpdate_00000074_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SelectUpdatesSystem___codegen__OnUpdate_00000074_PostfixBurstDelegate>
     {
         public SelectUpdatesSystem___codegen__OnUpdate_00000074_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static SelectUpdatesSystem___codegen__OnUpdate_00000074_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new SelectUpdatesSystem___codegen__OnUpdate_00000074_PostfixBurstDelegate(p);
@@ -2930,7 +2930,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.ShapeSampling (FootlongAI.dll)
-    public unsafe partial class ShapeSampling : global::H3Lib.Il2CppObject
+    public unsafe partial class ShapeSampling : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ShapeSampling>
     {
         public ShapeSampling(nint ptr) : base(ptr) { }
         public static ShapeSampling? From(nint p) => p == 0 ? null : new ShapeSampling(p);
@@ -5133,7 +5133,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.UpdateSensorsSystem/__codegen__OnUpdate_00000104$BurstDirectCall (FootlongAI.dll)
-    public unsafe partial class UpdateSensorsSystem___codegen__OnUpdate_00000104_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class UpdateSensorsSystem___codegen__OnUpdate_00000104_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UpdateSensorsSystem___codegen__OnUpdate_00000104_BurstDirectCall>
     {
         public UpdateSensorsSystem___codegen__OnUpdate_00000104_BurstDirectCall(nint ptr) : base(ptr) { }
         public static UpdateSensorsSystem___codegen__OnUpdate_00000104_BurstDirectCall? From(nint p) => p == 0 ? null : new UpdateSensorsSystem___codegen__OnUpdate_00000104_BurstDirectCall(p);
@@ -5179,7 +5179,7 @@ namespace H3Game.Footlong.AI
     }
 
     // Footlong.AI.UpdateSensorsSystem/__codegen__OnUpdate_00000104$PostfixBurstDelegate (FootlongAI.dll)
-    public unsafe partial class UpdateSensorsSystem___codegen__OnUpdate_00000104_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class UpdateSensorsSystem___codegen__OnUpdate_00000104_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UpdateSensorsSystem___codegen__OnUpdate_00000104_PostfixBurstDelegate>
     {
         public UpdateSensorsSystem___codegen__OnUpdate_00000104_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static UpdateSensorsSystem___codegen__OnUpdate_00000104_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new UpdateSensorsSystem___codegen__OnUpdate_00000104_PostfixBurstDelegate(p);
@@ -5649,7 +5649,7 @@ namespace H3Game.Footlong.AI.CortexQuery
     }
 
     // Footlong.AI.CortexQuery.EntityFilterOperationExtensions (FootlongAI.dll)
-    public unsafe partial class EntityFilterOperationExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class EntityFilterOperationExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EntityFilterOperationExtensions>
     {
         public EntityFilterOperationExtensions(nint ptr) : base(ptr) { }
         public static EntityFilterOperationExtensions? From(nint p) => p == 0 ? null : new EntityFilterOperationExtensions(p);
@@ -5684,7 +5684,7 @@ namespace H3Game.Footlong.AI.CortexQuery
     }
 
     // Footlong.AI.CortexQuery.IntegrateFunc (FootlongAI.dll)
-    public unsafe partial class IntegrateFunc : global::H3Lib.Il2CppObject
+    public unsafe partial class IntegrateFunc : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<IntegrateFunc>
     {
         public IntegrateFunc(nint ptr) : base(ptr) { }
         public static IntegrateFunc? From(nint p) => p == 0 ? null : new IntegrateFunc(p);
@@ -5715,7 +5715,7 @@ namespace H3Game.Footlong.AI.CortexQuery
     }
 
     // Footlong.AI.CortexQuery.ObservationFilterOperationExtensions (FootlongAI.dll)
-    public unsafe partial class ObservationFilterOperationExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class ObservationFilterOperationExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ObservationFilterOperationExtensions>
     {
         public ObservationFilterOperationExtensions(nint ptr) : base(ptr) { }
         public static ObservationFilterOperationExtensions? From(nint p) => p == 0 ? null : new ObservationFilterOperationExtensions(p);
@@ -5750,7 +5750,7 @@ namespace H3Game.Footlong.AI.CortexQuery
     }
 
     // Footlong.AI.CortexQuery.ResultFilterOperationExtensions (FootlongAI.dll)
-    public unsafe partial class ResultFilterOperationExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class ResultFilterOperationExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ResultFilterOperationExtensions>
     {
         public ResultFilterOperationExtensions(nint ptr) : base(ptr) { }
         public static ResultFilterOperationExtensions? From(nint p) => p == 0 ? null : new ResultFilterOperationExtensions(p);

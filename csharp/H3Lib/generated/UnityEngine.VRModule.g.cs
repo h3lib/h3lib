@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.XR
 {
     // UnityEngine.XR.XRDevice (UnityEngine.VRModule.dll)
-    public unsafe partial class XRDevice : global::H3Lib.Il2CppObject
+    public unsafe partial class XRDevice : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<XRDevice>
     {
         public XRDevice(nint ptr) : base(ptr) { }
         public static XRDevice? From(nint p) => p == 0 ? null : new XRDevice(p);
@@ -31,7 +31,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.XRSettings (UnityEngine.VRModule.dll)
-    public unsafe partial class XRSettings : global::H3Lib.Il2CppObject
+    public unsafe partial class XRSettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<XRSettings>
     {
         public XRSettings(nint ptr) : base(ptr) { }
         public static XRSettings? From(nint p) => p == 0 ? null : new XRSettings(p);

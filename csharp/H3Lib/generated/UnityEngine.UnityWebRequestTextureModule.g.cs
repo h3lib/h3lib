@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.Networking
 {
     // UnityEngine.Networking.DownloadHandlerTexture (UnityEngine.UnityWebRequestTextureModule.dll)
-    public unsafe partial class DownloadHandlerTexture : global::H3Game.UnityEngine.Networking.DownloadHandler
+    public unsafe partial class DownloadHandlerTexture : global::H3Game.UnityEngine.Networking.DownloadHandler, global::H3Lib.IWrapper<DownloadHandlerTexture>
     {
         public DownloadHandlerTexture(nint ptr) : base(ptr) { }
         public static new DownloadHandlerTexture? From(nint p) => p == 0 ? null : new DownloadHandlerTexture(p);
@@ -88,7 +88,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.DownloadHandlerTexture/BindingsMarshaller (UnityEngine.UnityWebRequestTextureModule.dll)
-    public unsafe partial class DownloadHandlerTexture_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class DownloadHandlerTexture_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DownloadHandlerTexture_BindingsMarshaller>
     {
         public DownloadHandlerTexture_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static DownloadHandlerTexture_BindingsMarshaller? From(nint p) => p == 0 ? null : new DownloadHandlerTexture_BindingsMarshaller(p);
@@ -170,7 +170,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.UnityWebRequestTexture (UnityEngine.UnityWebRequestTextureModule.dll)
-    public unsafe partial class UnityWebRequestTexture : global::H3Lib.Il2CppObject
+    public unsafe partial class UnityWebRequestTexture : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UnityWebRequestTexture>
     {
         public UnityWebRequestTexture(nint ptr) : base(ptr) { }
         public static UnityWebRequestTexture? From(nint p) => p == 0 ? null : new UnityWebRequestTexture(p);

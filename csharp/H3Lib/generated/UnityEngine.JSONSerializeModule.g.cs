@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.JsonUtility (UnityEngine.JSONSerializeModule.dll)
-    public unsafe partial class JsonUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class JsonUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<JsonUtility>
     {
         public JsonUtility(nint ptr) : base(ptr) { }
         public static JsonUtility? From(nint p) => p == 0 ? null : new JsonUtility(p);

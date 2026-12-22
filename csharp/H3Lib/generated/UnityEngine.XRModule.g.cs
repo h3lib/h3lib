@@ -53,7 +53,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.CommonUsages (UnityEngine.XRModule.dll)
-    public unsafe partial class CommonUsages : global::H3Lib.Il2CppObject
+    public unsafe partial class CommonUsages : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CommonUsages>
     {
         public CommonUsages(nint ptr) : base(ptr) { }
         public static CommonUsages? From(nint p) => p == 0 ? null : new CommonUsages(p);
@@ -233,7 +233,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.HashCodeHelper (UnityEngine.XRModule.dll)
-    public unsafe partial class HashCodeHelper : global::H3Lib.Il2CppObject
+    public unsafe partial class HashCodeHelper : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HashCodeHelper>
     {
         public HashCodeHelper(nint ptr) : base(ptr) { }
         public static HashCodeHelper? From(nint p) => p == 0 ? null : new HashCodeHelper(p);
@@ -469,7 +469,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.InputDevices (UnityEngine.XRModule.dll)
-    public unsafe partial class InputDevices : global::H3Lib.Il2CppObject
+    public unsafe partial class InputDevices : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputDevices>
     {
         public InputDevices(nint ptr) : base(ptr) { }
         public static InputDevices? From(nint p) => p == 0 ? null : new InputDevices(p);
@@ -926,7 +926,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.InputTracking (UnityEngine.XRModule.dll)
-    public unsafe partial class InputTracking : global::H3Lib.Il2CppObject
+    public unsafe partial class InputTracking : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputTracking>
     {
         public InputTracking(nint ptr) : base(ptr) { }
         public static InputTracking? From(nint p) => p == 0 ? null : new InputTracking(p);
@@ -1227,7 +1227,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.XRDisplaySubsystem (UnityEngine.XRModule.dll)
-    public unsafe partial class XRDisplaySubsystem : global::H3Game.UnityEngine.IntegratedSubsystem
+    public unsafe partial class XRDisplaySubsystem : global::H3Game.UnityEngine.IntegratedSubsystem, global::H3Lib.IWrapper<XRDisplaySubsystem>
     {
         public XRDisplaySubsystem(nint ptr) : base(ptr) { }
         public static new XRDisplaySubsystem? From(nint p) => p == 0 ? null : new XRDisplaySubsystem(p);
@@ -1819,7 +1819,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.XRDisplaySubsystem/BindingsMarshaller (UnityEngine.XRModule.dll)
-    public unsafe partial class XRDisplaySubsystem_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class XRDisplaySubsystem_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<XRDisplaySubsystem_BindingsMarshaller>
     {
         public XRDisplaySubsystem_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static XRDisplaySubsystem_BindingsMarshaller? From(nint p) => p == 0 ? null : new XRDisplaySubsystem_BindingsMarshaller(p);
@@ -1988,7 +1988,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.XRDisplaySubsystemDescriptor (UnityEngine.XRModule.dll)
-    public unsafe partial class XRDisplaySubsystemDescriptor : global::H3Game.UnityEngine.IntegratedSubsystemDescriptor
+    public unsafe partial class XRDisplaySubsystemDescriptor : global::H3Game.UnityEngine.IntegratedSubsystemDescriptor, global::H3Lib.IWrapper<XRDisplaySubsystemDescriptor>
     {
         public XRDisplaySubsystemDescriptor(nint ptr) : base(ptr) { }
         public static new XRDisplaySubsystemDescriptor? From(nint p) => p == 0 ? null : new XRDisplaySubsystemDescriptor(p);
@@ -1997,7 +1997,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.XRInputSubsystem (UnityEngine.XRModule.dll)
-    public unsafe partial class XRInputSubsystem : global::H3Game.UnityEngine.IntegratedSubsystem
+    public unsafe partial class XRInputSubsystem : global::H3Game.UnityEngine.IntegratedSubsystem, global::H3Lib.IWrapper<XRInputSubsystem>
     {
         public XRInputSubsystem(nint ptr) : base(ptr) { }
         public static new XRInputSubsystem? From(nint p) => p == 0 ? null : new XRInputSubsystem(p);
@@ -2130,7 +2130,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.XRInputSubsystem/BindingsMarshaller (UnityEngine.XRModule.dll)
-    public unsafe partial class XRInputSubsystem_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class XRInputSubsystem_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<XRInputSubsystem_BindingsMarshaller>
     {
         public XRInputSubsystem_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static XRInputSubsystem_BindingsMarshaller? From(nint p) => p == 0 ? null : new XRInputSubsystem_BindingsMarshaller(p);
@@ -2153,7 +2153,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.XRInputSubsystemDescriptor (UnityEngine.XRModule.dll)
-    public unsafe partial class XRInputSubsystemDescriptor : global::H3Game.UnityEngine.IntegratedSubsystemDescriptor
+    public unsafe partial class XRInputSubsystemDescriptor : global::H3Game.UnityEngine.IntegratedSubsystemDescriptor, global::H3Lib.IWrapper<XRInputSubsystemDescriptor>
     {
         public XRInputSubsystemDescriptor(nint ptr) : base(ptr) { }
         public static new XRInputSubsystemDescriptor? From(nint p) => p == 0 ? null : new XRInputSubsystemDescriptor(p);
@@ -2162,7 +2162,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.XRMeshSubsystem (UnityEngine.XRModule.dll)
-    public unsafe partial class XRMeshSubsystem : global::H3Game.UnityEngine.IntegratedSubsystem
+    public unsafe partial class XRMeshSubsystem : global::H3Game.UnityEngine.IntegratedSubsystem, global::H3Lib.IWrapper<XRMeshSubsystem>
     {
         public XRMeshSubsystem(nint ptr) : base(ptr) { }
         public static new XRMeshSubsystem? From(nint p) => p == 0 ? null : new XRMeshSubsystem(p);
@@ -2207,7 +2207,7 @@ namespace H3Game.UnityEngine.XR
     }
 
     // UnityEngine.XR.XRMeshSubsystemDescriptor (UnityEngine.XRModule.dll)
-    public unsafe partial class XRMeshSubsystemDescriptor : global::H3Game.UnityEngine.IntegratedSubsystemDescriptor
+    public unsafe partial class XRMeshSubsystemDescriptor : global::H3Game.UnityEngine.IntegratedSubsystemDescriptor, global::H3Lib.IWrapper<XRMeshSubsystemDescriptor>
     {
         public XRMeshSubsystemDescriptor(nint ptr) : base(ptr) { }
         public static new XRMeshSubsystemDescriptor? From(nint p) => p == 0 ? null : new XRMeshSubsystemDescriptor(p);

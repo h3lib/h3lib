@@ -39,7 +39,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TextEditingUtilities (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextEditingUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TextEditingUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextEditingUtilities>
     {
         public TextEditingUtilities(nint ptr) : base(ptr) { }
         public static TextEditingUtilities? From(nint p) => p == 0 ? null : new TextEditingUtilities(p);
@@ -484,7 +484,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TextSelectingUtilities (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextSelectingUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TextSelectingUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextSelectingUtilities>
     {
         public TextSelectingUtilities(nint ptr) : base(ptr) { }
         public static TextSelectingUtilities? From(nint p) => p == 0 ? null : new TextSelectingUtilities(p);
@@ -1278,7 +1278,7 @@ namespace H3Game.UnityEngine.TextCore
     }
 
     // UnityEngine.TextCore.RichTextTagParser (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class RichTextTagParser : global::H3Lib.Il2CppObject
+    public unsafe partial class RichTextTagParser : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RichTextTagParser>
     {
         public RichTextTagParser(nint ptr) : base(ptr) { }
         public static RichTextTagParser? From(nint p) => p == 0 ? null : new RichTextTagParser(p);
@@ -1479,7 +1479,7 @@ namespace H3Game.UnityEngine.TextCore
     }
 
     // UnityEngine.TextCore.RichTextTagParser/ParseError (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class RichTextTagParser_ParseError : global::H3Lib.Il2CppObject
+    public unsafe partial class RichTextTagParser_ParseError : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RichTextTagParser_ParseError>
     {
         public RichTextTagParser_ParseError(nint ptr) : base(ptr) { }
         public static RichTextTagParser_ParseError? From(nint p) => p == 0 ? null : new RichTextTagParser_ParseError(p);
@@ -1626,7 +1626,7 @@ namespace H3Game.UnityEngine.TextCore
     }
 
     // UnityEngine.TextCore.RichTextTagParser/TagTypeInfo (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class RichTextTagParser_TagTypeInfo : global::H3Lib.Il2CppObject
+    public unsafe partial class RichTextTagParser_TagTypeInfo : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RichTextTagParser_TagTypeInfo>
     {
         public RichTextTagParser_TagTypeInfo(nint ptr) : base(ptr) { }
         public static RichTextTagParser_TagTypeInfo? From(nint p) => p == 0 ? null : new RichTextTagParser_TagTypeInfo(p);
@@ -1715,7 +1715,7 @@ namespace H3Game.UnityEngine.TextCore
     }
 
     // UnityEngine.TextCore.RichTextTagParser/TagValue (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class RichTextTagParser_TagValue : global::H3Lib.Il2CppObject
+    public unsafe partial class RichTextTagParser_TagValue : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RichTextTagParser_TagValue>
     {
         public RichTextTagParser_TagValue(nint ptr) : base(ptr) { }
         public static RichTextTagParser_TagValue? From(nint p) => p == 0 ? null : new RichTextTagParser_TagValue(p);
@@ -1896,7 +1896,7 @@ namespace H3Game.UnityEngine.TextCore
     }
 
     // UnityEngine.TextCore.TextPreprocessor (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextPreprocessor : global::H3Lib.Il2CppObject
+    public unsafe partial class TextPreprocessor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextPreprocessor>
     {
         public TextPreprocessor(nint ptr) : base(ptr) { }
         public static TextPreprocessor? From(nint p) => p == 0 ? null : new TextPreprocessor(p);
@@ -1981,7 +1981,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.Character (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class Character : global::H3Game.UnityEngine.TextCore.Text.TextElement
+    public unsafe partial class Character : global::H3Game.UnityEngine.TextCore.Text.TextElement, global::H3Lib.IWrapper<Character>
     {
         public Character(nint ptr) : base(ptr) { }
         public static new Character? From(nint p) => p == 0 ? null : new Character(p);
@@ -2008,7 +2008,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.ColorUtilities (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class ColorUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class ColorUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ColorUtilities>
     {
         public ColorUtilities(nint ptr) : base(ptr) { }
         public static ColorUtilities? From(nint p) => p == 0 ? null : new ColorUtilities(p);
@@ -2053,7 +2053,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.FastAction (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class FastAction : global::H3Lib.Il2CppObject
+    public unsafe partial class FastAction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FastAction>
     {
         public FastAction(nint ptr) : base(ptr) { }
         public static FastAction? From(nint p) => p == 0 ? null : new FastAction(p);
@@ -2068,7 +2068,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.FontAsset (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class FontAsset : global::H3Game.UnityEngine.TextCore.Text.TextAsset
+    public unsafe partial class FontAsset : global::H3Game.UnityEngine.TextCore.Text.TextAsset, global::H3Lib.IWrapper<FontAsset>
     {
         public FontAsset(nint ptr) : base(ptr) { }
         public static new FontAsset? From(nint p) => p == 0 ? null : new FontAsset(p);
@@ -4004,7 +4004,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.FontAssetFactory (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class FontAssetFactory : global::H3Lib.Il2CppObject
+    public unsafe partial class FontAssetFactory : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FontAssetFactory>
     {
         public FontAssetFactory(nint ptr) : base(ptr) { }
         public static FontAssetFactory? From(nint p) => p == 0 ? null : new FontAssetFactory(p);
@@ -4048,7 +4048,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.FontAssetUtilities (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class FontAssetUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class FontAssetUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FontAssetUtilities>
     {
         public FontAssetUtilities(nint ptr) : base(ptr) { }
         public static FontAssetUtilities? From(nint p) => p == 0 ? null : new FontAssetUtilities(p);
@@ -4214,7 +4214,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.FontFeatureTable (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class FontFeatureTable : global::H3Lib.Il2CppObject
+    public unsafe partial class FontFeatureTable : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FontFeatureTable>
     {
         public FontFeatureTable(nint ptr) : base(ptr) { }
         public static FontFeatureTable? From(nint p) => p == 0 ? null : new FontFeatureTable(p);
@@ -4651,7 +4651,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.MaterialManager (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class MaterialManager : global::H3Lib.Il2CppObject
+    public unsafe partial class MaterialManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MaterialManager>
     {
         public MaterialManager(nint ptr) : base(ptr) { }
         public static MaterialManager? From(nint p) => p == 0 ? null : new MaterialManager(p);
@@ -4754,7 +4754,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.MaterialReferenceManager (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class MaterialReferenceManager : global::H3Lib.Il2CppObject
+    public unsafe partial class MaterialReferenceManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MaterialReferenceManager>
     {
         public MaterialReferenceManager(nint ptr) : base(ptr) { }
         public static MaterialReferenceManager? From(nint p) => p == 0 ? null : new MaterialReferenceManager(p);
@@ -5262,7 +5262,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.SpriteAsset (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class SpriteAsset : global::H3Game.UnityEngine.TextCore.Text.TextAsset
+    public unsafe partial class SpriteAsset : global::H3Game.UnityEngine.TextCore.Text.TextAsset, global::H3Lib.IWrapper<SpriteAsset>
     {
         public SpriteAsset(nint ptr) : base(ptr) { }
         public static new SpriteAsset? From(nint p) => p == 0 ? null : new SpriteAsset(p);
@@ -5597,7 +5597,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.SpriteCharacter (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class SpriteCharacter : global::H3Game.UnityEngine.TextCore.Text.TextElement
+    public unsafe partial class SpriteCharacter : global::H3Game.UnityEngine.TextCore.Text.TextElement, global::H3Lib.IWrapper<SpriteCharacter>
     {
         public SpriteCharacter(nint ptr) : base(ptr) { }
         public static new SpriteCharacter? From(nint p) => p == 0 ? null : new SpriteCharacter(p);
@@ -5619,7 +5619,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.SpriteGlyph (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class SpriteGlyph : global::H3Game.UnityEngine.TextCore.Glyph
+    public unsafe partial class SpriteGlyph : global::H3Game.UnityEngine.TextCore.Glyph, global::H3Lib.IWrapper<SpriteGlyph>
     {
         public SpriteGlyph(nint ptr) : base(ptr) { }
         public static new SpriteGlyph? From(nint p) => p == 0 ? null : new SpriteGlyph(p);
@@ -5686,7 +5686,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextAsset (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextAsset : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TextAsset : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TextAsset>
     {
         public TextAsset(nint ptr) : base(ptr) { }
         public static new TextAsset? From(nint p) => p == 0 ? null : new TextAsset(p);
@@ -5926,7 +5926,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextCacheEntryNodeExtensions (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextCacheEntryNodeExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class TextCacheEntryNodeExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextCacheEntryNodeExtensions>
     {
         public TextCacheEntryNodeExtensions(nint ptr) : base(ptr) { }
         public static TextCacheEntryNodeExtensions? From(nint p) => p == 0 ? null : new TextCacheEntryNodeExtensions(p);
@@ -5959,7 +5959,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextColorGradient (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextColorGradient : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TextColorGradient : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TextColorGradient>
     {
         public TextColorGradient(nint ptr) : base(ptr) { }
         public static new TextColorGradient? From(nint p) => p == 0 ? null : new TextColorGradient(p);
@@ -5998,7 +5998,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextElement (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextElement : global::H3Lib.Il2CppObject
+    public unsafe partial class TextElement : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextElement>
     {
         public TextElement(nint ptr) : base(ptr) { }
         public static TextElement? From(nint p) => p == 0 ? null : new TextElement(p);
@@ -6185,7 +6185,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextEventManager (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextEventManager : global::H3Lib.Il2CppObject
+    public unsafe partial class TextEventManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextEventManager>
     {
         public TextEventManager(nint ptr) : base(ptr) { }
         public static TextEventManager? From(nint p) => p == 0 ? null : new TextEventManager(p);
@@ -6257,7 +6257,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextGenerationInfo (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextGenerationInfo : global::H3Lib.Il2CppObject
+    public unsafe partial class TextGenerationInfo : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextGenerationInfo>
     {
         public TextGenerationInfo(nint ptr) : base(ptr) { }
         public static TextGenerationInfo? From(nint p) => p == 0 ? null : new TextGenerationInfo(p);
@@ -6321,7 +6321,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextGenerationSettings (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextGenerationSettings : global::H3Lib.Il2CppObject
+    public unsafe partial class TextGenerationSettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextGenerationSettings>
     {
         public TextGenerationSettings(nint ptr) : base(ptr) { }
         public static TextGenerationSettings? From(nint p) => p == 0 ? null : new TextGenerationSettings(p);
@@ -6487,7 +6487,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextGenerator (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextGenerator : global::H3Lib.Il2CppObject
+    public unsafe partial class TextGenerator : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextGenerator>
     {
         public TextGenerator(nint ptr) : base(ptr) { }
         public static TextGenerator? From(nint p) => p == 0 ? null : new TextGenerator(p);
@@ -7321,7 +7321,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextGenerator/MissingCharacterEventCallback (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextGenerator_MissingCharacterEventCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class TextGenerator_MissingCharacterEventCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextGenerator_MissingCharacterEventCallback>
     {
         public TextGenerator_MissingCharacterEventCallback(nint ptr) : base(ptr) { }
         public static TextGenerator_MissingCharacterEventCallback? From(nint p) => p == 0 ? null : new TextGenerator_MissingCharacterEventCallback(p);
@@ -7361,7 +7361,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextGeneratorUtilities (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextGeneratorUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TextGeneratorUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextGeneratorUtilities>
     {
         public TextGeneratorUtilities(nint ptr) : base(ptr) { }
         public static TextGeneratorUtilities? From(nint p) => p == 0 ? null : new TextGeneratorUtilities(p);
@@ -8006,7 +8006,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextHandle (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextHandle : global::H3Lib.Il2CppObject
+    public unsafe partial class TextHandle : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextHandle>
     {
         public TextHandle(nint ptr) : base(ptr) { }
         public static TextHandle? From(nint p) => p == 0 ? null : new TextHandle(p);
@@ -8780,7 +8780,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextHandlePermanentCache (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextHandlePermanentCache : global::H3Lib.Il2CppObject
+    public unsafe partial class TextHandlePermanentCache : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextHandlePermanentCache>
     {
         public TextHandlePermanentCache(nint ptr) : base(ptr) { }
         public static TextHandlePermanentCache? From(nint p) => p == 0 ? null : new TextHandlePermanentCache(p);
@@ -8826,7 +8826,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextHandleTemporaryCache (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextHandleTemporaryCache : global::H3Lib.Il2CppObject
+    public unsafe partial class TextHandleTemporaryCache : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextHandleTemporaryCache>
     {
         public TextHandleTemporaryCache(nint ptr) : base(ptr) { }
         public static TextHandleTemporaryCache? From(nint p) => p == 0 ? null : new TextHandleTemporaryCache(p);
@@ -8908,7 +8908,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextInfo (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextInfo : global::H3Lib.Il2CppObject
+    public unsafe partial class TextInfo : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextInfo>
     {
         public TextInfo(nint ptr) : base(ptr) { }
         public static TextInfo? From(nint p) => p == 0 ? null : new TextInfo(p);
@@ -9201,7 +9201,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextLib (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextLib : global::H3Lib.Il2CppObject
+    public unsafe partial class TextLib : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextLib>
     {
         public TextLib(nint ptr) : base(ptr) { }
         public static TextLib? From(nint p) => p == 0 ? null : new TextLib(p);
@@ -9407,7 +9407,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextLib/BindingsMarshaller (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextLib_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class TextLib_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextLib_BindingsMarshaller>
     {
         public TextLib_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static TextLib_BindingsMarshaller? From(nint p) => p == 0 ? null : new TextLib_BindingsMarshaller(p);
@@ -9459,7 +9459,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextResourceManager (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextResourceManager : global::H3Lib.Il2CppObject
+    public unsafe partial class TextResourceManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextResourceManager>
     {
         public TextResourceManager(nint ptr) : base(ptr) { }
         public static TextResourceManager? From(nint p) => p == 0 ? null : new TextResourceManager(p);
@@ -9510,7 +9510,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextSelectionService (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextSelectionService : global::H3Lib.Il2CppObject
+    public unsafe partial class TextSelectionService : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextSelectionService>
     {
         public TextSelectionService(nint ptr) : base(ptr) { }
         public static TextSelectionService? From(nint p) => p == 0 ? null : new TextSelectionService(p);
@@ -9831,7 +9831,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextSettings (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextSettings : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TextSettings : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TextSettings>
     {
         public TextSettings(nint ptr) : base(ptr) { }
         public static new TextSettings? From(nint p) => p == 0 ? null : new TextSettings(p);
@@ -10431,7 +10431,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextShaderUtilities (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextShaderUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TextShaderUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextShaderUtilities>
     {
         public TextShaderUtilities(nint ptr) : base(ptr) { }
         public static TextShaderUtilities? From(nint p) => p == 0 ? null : new TextShaderUtilities(p);
@@ -10715,7 +10715,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextStyle (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextStyle : global::H3Lib.Il2CppObject
+    public unsafe partial class TextStyle : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextStyle>
     {
         public TextStyle(nint ptr) : base(ptr) { }
         public static TextStyle? From(nint p) => p == 0 ? null : new TextStyle(p);
@@ -10792,7 +10792,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextStyleSheet (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextStyleSheet : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TextStyleSheet : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TextStyleSheet>
     {
         public TextStyleSheet(nint ptr) : base(ptr) { }
         public static new TextStyleSheet? From(nint p) => p == 0 ? null : new TextStyleSheet(p);
@@ -10865,7 +10865,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.TextUtilities (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class TextUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TextUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextUtilities>
     {
         public TextUtilities(nint ptr) : base(ptr) { }
         public static TextUtilities? From(nint p) => p == 0 ? null : new TextUtilities(p);
@@ -10928,7 +10928,7 @@ namespace H3Game.UnityEngine.TextCore.Text
     }
 
     // UnityEngine.TextCore.Text.UnicodeLineBreakingRules (UnityEngine.TextCoreTextEngineModule.dll)
-    public unsafe partial class UnicodeLineBreakingRules : global::H3Lib.Il2CppObject
+    public unsafe partial class UnicodeLineBreakingRules : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UnicodeLineBreakingRules>
     {
         public UnicodeLineBreakingRules(nint ptr) : base(ptr) { }
         public static UnicodeLineBreakingRules? From(nint p) => p == 0 ? null : new UnicodeLineBreakingRules(p);

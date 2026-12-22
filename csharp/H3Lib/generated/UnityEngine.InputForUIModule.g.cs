@@ -354,7 +354,7 @@ namespace H3Game.UnityEngine.InputForUI
     }
 
     // UnityEngine.InputForUI.EventConsumer (UnityEngine.InputForUIModule.dll)
-    public unsafe partial class EventConsumer : global::H3Lib.Il2CppObject
+    public unsafe partial class EventConsumer : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EventConsumer>
     {
         public EventConsumer(nint ptr) : base(ptr) { }
         public static EventConsumer? From(nint p) => p == 0 ? null : new EventConsumer(p);
@@ -552,7 +552,7 @@ namespace H3Game.UnityEngine.InputForUI
     }
 
     // UnityEngine.InputForUI.EventProvider (UnityEngine.InputForUIModule.dll)
-    public unsafe partial class EventProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class EventProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EventProvider>
     {
         public EventProvider(nint ptr) : base(ptr) { }
         public static EventProvider? From(nint p) => p == 0 ? null : new EventProvider(p);
@@ -813,7 +813,7 @@ namespace H3Game.UnityEngine.InputForUI
     }
 
     // UnityEngine.InputForUI.InputEventPartialProvider (UnityEngine.InputForUIModule.dll)
-    public unsafe partial class InputEventPartialProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class InputEventPartialProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputEventPartialProvider>
     {
         public InputEventPartialProvider(nint ptr) : base(ptr) { }
         public static InputEventPartialProvider? From(nint p) => p == 0 ? null : new InputEventPartialProvider(p);
@@ -954,7 +954,7 @@ namespace H3Game.UnityEngine.InputForUI
     }
 
     // UnityEngine.InputForUI.InputManagerProvider (UnityEngine.InputForUIModule.dll)
-    public unsafe partial class InputManagerProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class InputManagerProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputManagerProvider>
     {
         public InputManagerProvider(nint ptr) : base(ptr) { }
         public static InputManagerProvider? From(nint p) => p == 0 ? null : new InputManagerProvider(p);
@@ -1343,7 +1343,7 @@ namespace H3Game.UnityEngine.InputForUI
     }
 
     // UnityEngine.InputForUI.InputManagerProvider/Input (UnityEngine.InputForUIModule.dll)
-    public unsafe partial class InputManagerProvider_Input : global::H3Lib.Il2CppObject
+    public unsafe partial class InputManagerProvider_Input : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputManagerProvider_Input>
     {
         public InputManagerProvider_Input(nint ptr) : base(ptr) { }
         public static InputManagerProvider_Input? From(nint p) => p == 0 ? null : new InputManagerProvider_Input(p);
@@ -1494,7 +1494,7 @@ namespace H3Game.UnityEngine.InputForUI
     }
 
     // UnityEngine.InputForUI.InputManagerProvider/Time (UnityEngine.InputForUIModule.dll)
-    public unsafe partial class InputManagerProvider_Time : global::H3Lib.Il2CppObject
+    public unsafe partial class InputManagerProvider_Time : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputManagerProvider_Time>
     {
         public InputManagerProvider_Time(nint ptr) : base(ptr) { }
         public static InputManagerProvider_Time? From(nint p) => p == 0 ? null : new InputManagerProvider_Time(p);
@@ -1798,7 +1798,7 @@ namespace H3Game.UnityEngine.InputForUI
     }
 
     // UnityEngine.InputForUI.NavigationEventRepeatHelper (UnityEngine.InputForUIModule.dll)
-    public unsafe partial class NavigationEventRepeatHelper : global::H3Lib.Il2CppObject
+    public unsafe partial class NavigationEventRepeatHelper : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NavigationEventRepeatHelper>
     {
         public NavigationEventRepeatHelper(nint ptr) : base(ptr) { }
         public static NavigationEventRepeatHelper? From(nint p) => p == 0 ? null : new NavigationEventRepeatHelper(p);

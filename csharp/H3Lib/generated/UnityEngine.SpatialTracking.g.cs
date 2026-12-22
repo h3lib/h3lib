@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.Experimental.XR.Interaction
 {
     // UnityEngine.Experimental.XR.Interaction.BasePoseProvider (UnityEngine.SpatialTracking.dll)
-    public unsafe partial class BasePoseProvider : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class BasePoseProvider : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<BasePoseProvider>
     {
         public BasePoseProvider(nint ptr) : base(ptr) { }
         public static new BasePoseProvider? From(nint p) => p == 0 ? null : new BasePoseProvider(p);
@@ -56,7 +56,7 @@ namespace H3Game.UnityEngine.SpatialTracking
     }
 
     // UnityEngine.SpatialTracking.PoseDataSource (UnityEngine.SpatialTracking.dll)
-    public unsafe partial class PoseDataSource : global::H3Lib.Il2CppObject
+    public unsafe partial class PoseDataSource : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PoseDataSource>
     {
         public PoseDataSource(nint ptr) : base(ptr) { }
         public static PoseDataSource? From(nint p) => p == 0 ? null : new PoseDataSource(p);
@@ -114,7 +114,7 @@ namespace H3Game.UnityEngine.SpatialTracking
     }
 
     // UnityEngine.SpatialTracking.TrackedPoseDriver (UnityEngine.SpatialTracking.dll)
-    public unsafe partial class TrackedPoseDriver : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class TrackedPoseDriver : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<TrackedPoseDriver>
     {
         public TrackedPoseDriver(nint ptr) : base(ptr) { }
         public static new TrackedPoseDriver? From(nint p) => p == 0 ? null : new TrackedPoseDriver(p);
@@ -435,7 +435,7 @@ namespace H3Game.UnityEngine.SpatialTracking
     }
 
     // UnityEngine.SpatialTracking.TrackedPoseDriverDataDescription (UnityEngine.SpatialTracking.dll)
-    public unsafe partial class TrackedPoseDriverDataDescription : global::H3Lib.Il2CppObject
+    public unsafe partial class TrackedPoseDriverDataDescription : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TrackedPoseDriverDataDescription>
     {
         public TrackedPoseDriverDataDescription(nint ptr) : base(ptr) { }
         public static TrackedPoseDriverDataDescription? From(nint p) => p == 0 ? null : new TrackedPoseDriverDataDescription(p);

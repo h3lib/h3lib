@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.WWWForm (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class WWWForm : global::H3Lib.Il2CppObject
+    public unsafe partial class WWWForm : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<WWWForm>
     {
         public WWWForm(nint ptr) : base(ptr) { }
         public static WWWForm? From(nint p) => p == 0 ? null : new WWWForm(p);
@@ -145,7 +145,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.WWWTranscoder (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class WWWTranscoder : global::H3Lib.Il2CppObject
+    public unsafe partial class WWWTranscoder : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<WWWTranscoder>
     {
         public WWWTranscoder(nint ptr) : base(ptr) { }
         public static WWWTranscoder? From(nint p) => p == 0 ? null : new WWWTranscoder(p);
@@ -328,7 +328,7 @@ namespace H3Game.UnityEngine
 namespace H3Game.UnityEngine.Networking
 {
     // UnityEngine.Networking.CertificateHandler (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class CertificateHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class CertificateHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CertificateHandler>
     {
         public CertificateHandler(nint ptr) : base(ptr) { }
         public static CertificateHandler? From(nint p) => p == 0 ? null : new CertificateHandler(p);
@@ -404,7 +404,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.CertificateHandler/BindingsMarshaller (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class CertificateHandler_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class CertificateHandler_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CertificateHandler_BindingsMarshaller>
     {
         public CertificateHandler_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static CertificateHandler_BindingsMarshaller? From(nint p) => p == 0 ? null : new CertificateHandler_BindingsMarshaller(p);
@@ -427,7 +427,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.DownloadHandler (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class DownloadHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class DownloadHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DownloadHandler>
     {
         public DownloadHandler(nint ptr) : base(ptr) { }
         public static DownloadHandler? From(nint p) => p == 0 ? null : new DownloadHandler(p);
@@ -620,7 +620,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.DownloadHandler/BindingsMarshaller (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class DownloadHandler_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class DownloadHandler_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DownloadHandler_BindingsMarshaller>
     {
         public DownloadHandler_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static DownloadHandler_BindingsMarshaller? From(nint p) => p == 0 ? null : new DownloadHandler_BindingsMarshaller(p);
@@ -643,7 +643,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.DownloadHandlerBuffer (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class DownloadHandlerBuffer : global::H3Game.UnityEngine.Networking.DownloadHandler
+    public unsafe partial class DownloadHandlerBuffer : global::H3Game.UnityEngine.Networking.DownloadHandler, global::H3Lib.IWrapper<DownloadHandlerBuffer>
     {
         public DownloadHandlerBuffer(nint ptr) : base(ptr) { }
         public static new DownloadHandlerBuffer? From(nint p) => p == 0 ? null : new DownloadHandlerBuffer(p);
@@ -680,7 +680,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.DownloadHandlerFile (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class DownloadHandlerFile : global::H3Game.UnityEngine.Networking.DownloadHandler
+    public unsafe partial class DownloadHandlerFile : global::H3Game.UnityEngine.Networking.DownloadHandler, global::H3Lib.IWrapper<DownloadHandlerFile>
     {
         public DownloadHandlerFile(nint ptr) : base(ptr) { }
         public static new DownloadHandlerFile? From(nint p) => p == 0 ? null : new DownloadHandlerFile(p);
@@ -767,7 +767,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.DownloadHandlerFile/BindingsMarshaller (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class DownloadHandlerFile_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class DownloadHandlerFile_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DownloadHandlerFile_BindingsMarshaller>
     {
         public DownloadHandlerFile_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static DownloadHandlerFile_BindingsMarshaller? From(nint p) => p == 0 ? null : new DownloadHandlerFile_BindingsMarshaller(p);
@@ -790,7 +790,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.UnityWebRequest (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class UnityWebRequest : global::H3Lib.Il2CppObject
+    public unsafe partial class UnityWebRequest : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UnityWebRequest>
     {
         public UnityWebRequest(nint ptr) : base(ptr) { }
         public static UnityWebRequest? From(nint p) => p == 0 ? null : new UnityWebRequest(p);
@@ -1520,7 +1520,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.UnityWebRequest/BindingsMarshaller (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class UnityWebRequest_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class UnityWebRequest_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UnityWebRequest_BindingsMarshaller>
     {
         public UnityWebRequest_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static UnityWebRequest_BindingsMarshaller? From(nint p) => p == 0 ? null : new UnityWebRequest_BindingsMarshaller(p);
@@ -1606,7 +1606,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.UnityWebRequestAsyncOperation (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class UnityWebRequestAsyncOperation : global::H3Game.UnityEngine.AsyncOperation
+    public unsafe partial class UnityWebRequestAsyncOperation : global::H3Game.UnityEngine.AsyncOperation, global::H3Lib.IWrapper<UnityWebRequestAsyncOperation>
     {
         public UnityWebRequestAsyncOperation(nint ptr) : base(ptr) { }
         public static new UnityWebRequestAsyncOperation? From(nint p) => p == 0 ? null : new UnityWebRequestAsyncOperation(p);
@@ -1633,7 +1633,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.UnityWebRequestAsyncOperation/BindingsMarshaller (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class UnityWebRequestAsyncOperation_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class UnityWebRequestAsyncOperation_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UnityWebRequestAsyncOperation_BindingsMarshaller>
     {
         public UnityWebRequestAsyncOperation_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static UnityWebRequestAsyncOperation_BindingsMarshaller? From(nint p) => p == 0 ? null : new UnityWebRequestAsyncOperation_BindingsMarshaller(p);
@@ -1656,7 +1656,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.UploadHandler (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class UploadHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class UploadHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UploadHandler>
     {
         public UploadHandler(nint ptr) : base(ptr) { }
         public static UploadHandler? From(nint p) => p == 0 ? null : new UploadHandler(p);
@@ -1744,7 +1744,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.UploadHandler/BindingsMarshaller (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class UploadHandler_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class UploadHandler_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UploadHandler_BindingsMarshaller>
     {
         public UploadHandler_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static UploadHandler_BindingsMarshaller? From(nint p) => p == 0 ? null : new UploadHandler_BindingsMarshaller(p);
@@ -1767,7 +1767,7 @@ namespace H3Game.UnityEngine.Networking
     }
 
     // UnityEngine.Networking.UploadHandlerRaw (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class UploadHandlerRaw : global::H3Game.UnityEngine.Networking.UploadHandler
+    public unsafe partial class UploadHandlerRaw : global::H3Game.UnityEngine.Networking.UploadHandler, global::H3Lib.IWrapper<UploadHandlerRaw>
     {
         public UploadHandlerRaw(nint ptr) : base(ptr) { }
         public static new UploadHandlerRaw? From(nint p) => p == 0 ? null : new UploadHandlerRaw(p);
@@ -1791,7 +1791,7 @@ namespace H3Game.UnityEngine.Networking
 namespace H3Game.UnityEngineInternal
 {
     // UnityEngineInternal.WebRequestUtils (UnityEngine.UnityWebRequestModule.dll)
-    public unsafe partial class WebRequestUtils : global::H3Lib.Il2CppObject
+    public unsafe partial class WebRequestUtils : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<WebRequestUtils>
     {
         public WebRequestUtils(nint ptr) : base(ptr) { }
         public static WebRequestUtils? From(nint p) => p == 0 ? null : new WebRequestUtils(p);

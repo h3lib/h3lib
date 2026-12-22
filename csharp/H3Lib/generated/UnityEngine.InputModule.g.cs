@@ -39,7 +39,7 @@ namespace H3Game.UnityEngineInternal.Input
     }
 
     // UnityEngineInternal.Input.NativeInputSystem (UnityEngine.InputModule.dll)
-    public unsafe partial class NativeInputSystem : global::H3Lib.Il2CppObject
+    public unsafe partial class NativeInputSystem : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NativeInputSystem>
     {
         public NativeInputSystem(nint ptr) : base(ptr) { }
         public static NativeInputSystem? From(nint p) => p == 0 ? null : new NativeInputSystem(p);
@@ -246,7 +246,7 @@ namespace H3Game.UnityEngineInternal.Input
     }
 
     // UnityEngineInternal.Input.NativeUpdateCallback (UnityEngine.InputModule.dll)
-    public unsafe partial class NativeUpdateCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class NativeUpdateCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NativeUpdateCallback>
     {
         public NativeUpdateCallback(nint ptr) : base(ptr) { }
         public static NativeUpdateCallback? From(nint p) => p == 0 ? null : new NativeUpdateCallback(p);

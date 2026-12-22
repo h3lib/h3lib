@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.Event (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class Event : global::H3Lib.Il2CppObject
+    public unsafe partial class Event : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Event>
     {
         public Event(nint ptr) : base(ptr) { }
         public static Event? From(nint p) => p == 0 ? null : new Event(p);
@@ -777,7 +777,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Event/BindingsMarshaller (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class Event_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class Event_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Event_BindingsMarshaller>
     {
         public Event_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static Event_BindingsMarshaller? From(nint p) => p == 0 ? null : new Event_BindingsMarshaller(p);
@@ -944,7 +944,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.ExitGUIException (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class ExitGUIException : global::H3Lib.Il2CppObject
+    public unsafe partial class ExitGUIException : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ExitGUIException>
     {
         public ExitGUIException(nint ptr) : base(ptr) { }
         public static ExitGUIException? From(nint p) => p == 0 ? null : new ExitGUIException(p);
@@ -960,7 +960,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUI (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUI : global::H3Lib.Il2CppObject
+    public unsafe partial class GUI : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUI>
     {
         public GUI(nint ptr) : base(ptr) { }
         public static GUI? From(nint p) => p == 0 ? null : new GUI(p);
@@ -1787,7 +1787,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUI/WindowFunction (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUI_WindowFunction : global::H3Lib.Il2CppObject
+    public unsafe partial class GUI_WindowFunction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUI_WindowFunction>
     {
         public GUI_WindowFunction(nint ptr) : base(ptr) { }
         public static GUI_WindowFunction? From(nint p) => p == 0 ? null : new GUI_WindowFunction(p);
@@ -1809,7 +1809,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIClip (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIClip : global::H3Lib.Il2CppObject
+    public unsafe partial class GUIClip : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUIClip>
     {
         public GUIClip(nint ptr) : base(ptr) { }
         public static GUIClip? From(nint p) => p == 0 ? null : new GUIClip(p);
@@ -1987,7 +1987,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIContent (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIContent : global::H3Lib.Il2CppObject
+    public unsafe partial class GUIContent : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUIContent>
     {
         public GUIContent(nint ptr) : base(ptr) { }
         public static GUIContent? From(nint p) => p == 0 ? null : new GUIContent(p);
@@ -2147,7 +2147,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUILayout (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUILayout : global::H3Lib.Il2CppObject
+    public unsafe partial class GUILayout : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUILayout>
     {
         public GUILayout(nint ptr) : base(ptr) { }
         public static GUILayout? From(nint p) => p == 0 ? null : new GUILayout(p);
@@ -2396,7 +2396,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUILayoutEntry (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUILayoutEntry : global::H3Lib.Il2CppObject
+    public unsafe partial class GUILayoutEntry : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUILayoutEntry>
     {
         public GUILayoutEntry(nint ptr) : base(ptr) { }
         public static GUILayoutEntry? From(nint p) => p == 0 ? null : new GUILayoutEntry(p);
@@ -2580,7 +2580,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUILayoutGroup (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUILayoutGroup : global::H3Game.UnityEngine.GUILayoutEntry
+    public unsafe partial class GUILayoutGroup : global::H3Game.UnityEngine.GUILayoutEntry, global::H3Lib.IWrapper<GUILayoutGroup>
     {
         public GUILayoutGroup(nint ptr) : base(ptr) { }
         public static new GUILayoutGroup? From(nint p) => p == 0 ? null : new GUILayoutGroup(p);
@@ -2788,7 +2788,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUILayoutOption (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUILayoutOption : global::H3Lib.Il2CppObject
+    public unsafe partial class GUILayoutOption : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUILayoutOption>
     {
         public GUILayoutOption(nint ptr) : base(ptr) { }
         public static GUILayoutOption? From(nint p) => p == 0 ? null : new GUILayoutOption(p);
@@ -2821,7 +2821,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUILayoutUtility (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUILayoutUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class GUILayoutUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUILayoutUtility>
     {
         public GUILayoutUtility(nint ptr) : base(ptr) { }
         public static GUILayoutUtility? From(nint p) => p == 0 ? null : new GUILayoutUtility(p);
@@ -3115,7 +3115,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUILayoutUtility/LayoutCache (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUILayoutUtility_LayoutCache : global::H3Lib.Il2CppObject
+    public unsafe partial class GUILayoutUtility_LayoutCache : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUILayoutUtility_LayoutCache>
     {
         public GUILayoutUtility_LayoutCache(nint ptr) : base(ptr) { }
         public static GUILayoutUtility_LayoutCache? From(nint p) => p == 0 ? null : new GUILayoutUtility_LayoutCache(p);
@@ -3155,7 +3155,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIScrollGroup (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIScrollGroup : global::H3Game.UnityEngine.GUILayoutGroup
+    public unsafe partial class GUIScrollGroup : global::H3Game.UnityEngine.GUILayoutGroup, global::H3Lib.IWrapper<GUIScrollGroup>
     {
         public GUIScrollGroup(nint ptr) : base(ptr) { }
         public static new GUIScrollGroup? From(nint p) => p == 0 ? null : new GUIScrollGroup(p);
@@ -3238,7 +3238,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUISettings (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUISettings : global::H3Lib.Il2CppObject
+    public unsafe partial class GUISettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUISettings>
     {
         public GUISettings(nint ptr) : base(ptr) { }
         public static GUISettings? From(nint p) => p == 0 ? null : new GUISettings(p);
@@ -3324,7 +3324,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUISkin (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUISkin : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class GUISkin : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<GUISkin>
     {
         public GUISkin(nint ptr) : base(ptr) { }
         public static new GUISkin? From(nint p) => p == 0 ? null : new GUISkin(p);
@@ -3960,7 +3960,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUISkin/SkinChangedDelegate (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUISkin_SkinChangedDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class GUISkin_SkinChangedDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUISkin_SkinChangedDelegate>
     {
         public GUISkin_SkinChangedDelegate(nint ptr) : base(ptr) { }
         public static GUISkin_SkinChangedDelegate? From(nint p) => p == 0 ? null : new GUISkin_SkinChangedDelegate(p);
@@ -3980,7 +3980,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIStateObjects (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIStateObjects : global::H3Lib.Il2CppObject
+    public unsafe partial class GUIStateObjects : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUIStateObjects>
     {
         public GUIStateObjects(nint ptr) : base(ptr) { }
         public static GUIStateObjects? From(nint p) => p == 0 ? null : new GUIStateObjects(p);
@@ -4007,7 +4007,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIStyle (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIStyle : global::H3Lib.Il2CppObject
+    public unsafe partial class GUIStyle : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUIStyle>
     {
         public GUIStyle(nint ptr) : base(ptr) { }
         public static GUIStyle? From(nint p) => p == 0 ? null : new GUIStyle(p);
@@ -5335,7 +5335,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIStyle/BindingsMarshaller (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIStyle_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class GUIStyle_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUIStyle_BindingsMarshaller>
     {
         public GUIStyle_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static GUIStyle_BindingsMarshaller? From(nint p) => p == 0 ? null : new GUIStyle_BindingsMarshaller(p);
@@ -5358,7 +5358,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIStyleState (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIStyleState : global::H3Lib.Il2CppObject
+    public unsafe partial class GUIStyleState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUIStyleState>
     {
         public GUIStyleState(nint ptr) : base(ptr) { }
         public static GUIStyleState? From(nint p) => p == 0 ? null : new GUIStyleState(p);
@@ -5443,7 +5443,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIStyleState/BindingsMarshaller (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIStyleState_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class GUIStyleState_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUIStyleState_BindingsMarshaller>
     {
         public GUIStyleState_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static GUIStyleState_BindingsMarshaller? From(nint p) => p == 0 ? null : new GUIStyleState_BindingsMarshaller(p);
@@ -5466,7 +5466,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUITargetAttribute (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUITargetAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class GUITargetAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUITargetAttribute>
     {
         public GUITargetAttribute(nint ptr) : base(ptr) { }
         public static GUITargetAttribute? From(nint p) => p == 0 ? null : new GUITargetAttribute(p);
@@ -5493,7 +5493,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIUtility (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class GUIUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GUIUtility>
     {
         public GUIUtility(nint ptr) : base(ptr) { }
         public static GUIUtility? From(nint p) => p == 0 ? null : new GUIUtility(p);
@@ -6238,7 +6238,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GUIWordWrapSizer (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class GUIWordWrapSizer : global::H3Game.UnityEngine.GUILayoutEntry
+    public unsafe partial class GUIWordWrapSizer : global::H3Game.UnityEngine.GUILayoutEntry, global::H3Lib.IWrapper<GUIWordWrapSizer>
     {
         public GUIWordWrapSizer(nint ptr) : base(ptr) { }
         public static new GUIWordWrapSizer? From(nint p) => p == 0 ? null : new GUIWordWrapSizer(p);
@@ -6274,7 +6274,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.IMGUITextHandle (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class IMGUITextHandle : global::H3Game.UnityEngine.TextCore.Text.TextHandle
+    public unsafe partial class IMGUITextHandle : global::H3Game.UnityEngine.TextCore.Text.TextHandle, global::H3Lib.IWrapper<IMGUITextHandle>
     {
         public IMGUITextHandle(nint ptr) : base(ptr) { }
         public static new IMGUITextHandle? From(nint p) => p == 0 ? null : new IMGUITextHandle(p);
@@ -6425,7 +6425,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.IMGUITextHandle/TextHandleTuple (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class IMGUITextHandle_TextHandleTuple : global::H3Lib.Il2CppObject
+    public unsafe partial class IMGUITextHandle_TextHandleTuple : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<IMGUITextHandle_TextHandleTuple>
     {
         public IMGUITextHandle_TextHandleTuple(nint ptr) : base(ptr) { }
         public static IMGUITextHandle_TextHandleTuple? From(nint p) => p == 0 ? null : new IMGUITextHandle_TextHandleTuple(p);
@@ -6448,7 +6448,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.ObjectGUIState (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class ObjectGUIState : global::H3Lib.Il2CppObject
+    public unsafe partial class ObjectGUIState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ObjectGUIState>
     {
         public ObjectGUIState(nint ptr) : base(ptr) { }
         public static ObjectGUIState? From(nint p) => p == 0 ? null : new ObjectGUIState(p);
@@ -6502,7 +6502,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.ObjectGUIState/BindingsMarshaller (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class ObjectGUIState_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class ObjectGUIState_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ObjectGUIState_BindingsMarshaller>
     {
         public ObjectGUIState_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static ObjectGUIState_BindingsMarshaller? From(nint p) => p == 0 ? null : new ObjectGUIState_BindingsMarshaller(p);
@@ -6532,7 +6532,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.RuntimeTextSettings (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class RuntimeTextSettings : global::H3Game.UnityEngine.TextCore.Text.TextSettings
+    public unsafe partial class RuntimeTextSettings : global::H3Game.UnityEngine.TextCore.Text.TextSettings, global::H3Lib.IWrapper<RuntimeTextSettings>
     {
         public RuntimeTextSettings(nint ptr) : base(ptr) { }
         public static new RuntimeTextSettings? From(nint p) => p == 0 ? null : new RuntimeTextSettings(p);
@@ -6585,7 +6585,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.ScrollViewState (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class ScrollViewState : global::H3Lib.Il2CppObject
+    public unsafe partial class ScrollViewState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ScrollViewState>
     {
         public ScrollViewState(nint ptr) : base(ptr) { }
         public static ScrollViewState? From(nint p) => p == 0 ? null : new ScrollViewState(p);
@@ -6594,7 +6594,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.SliderState (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class SliderState : global::H3Lib.Il2CppObject
+    public unsafe partial class SliderState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SliderState>
     {
         public SliderState(nint ptr) : base(ptr) { }
         public static SliderState? From(nint p) => p == 0 ? null : new SliderState(p);
@@ -6610,7 +6610,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TextEditor (UnityEngine.IMGUIModule.dll)
-    public unsafe partial class TextEditor : global::H3Lib.Il2CppObject
+    public unsafe partial class TextEditor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextEditor>
     {
         public TextEditor(nint ptr) : base(ptr) { }
         public static TextEditor? From(nint p) => p == 0 ? null : new TextEditor(p);

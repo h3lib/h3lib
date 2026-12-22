@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.AdaptivePerformance
 {
     // UnityEngine.AdaptivePerformance.APLog (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class APLog : global::H3Lib.Il2CppObject
+    public unsafe partial class APLog : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<APLog>
     {
         public APLog(nint ptr) : base(ptr) { }
         public static APLog? From(nint p) => p == 0 ? null : new APLog(p);
@@ -32,7 +32,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveBatching (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveBatching : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveBatching : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveBatching>
     {
         public AdaptiveBatching(nint ptr) : base(ptr) { }
         public static new AdaptiveBatching? From(nint p) => p == 0 ? null : new AdaptiveBatching(p);
@@ -76,7 +76,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveDecals (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveDecals : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveDecals : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveDecals>
     {
         public AdaptiveDecals(nint ptr) : base(ptr) { }
         public static new AdaptiveDecals? From(nint p) => p == 0 ? null : new AdaptiveDecals(p);
@@ -120,7 +120,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveFramerate (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveFramerate : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveFramerate : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveFramerate>
     {
         public AdaptiveFramerate(nint ptr) : base(ptr) { }
         public static new AdaptiveFramerate? From(nint p) => p == 0 ? null : new AdaptiveFramerate(p);
@@ -174,7 +174,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveLOD (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveLOD : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveLOD : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveLOD>
     {
         public AdaptiveLOD(nint ptr) : base(ptr) { }
         public static new AdaptiveLOD? From(nint p) => p == 0 ? null : new AdaptiveLOD(p);
@@ -218,7 +218,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveLayerCulling (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveLayerCulling : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveLayerCulling : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveLayerCulling>
     {
         public AdaptiveLayerCulling(nint ptr) : base(ptr) { }
         public static new AdaptiveLayerCulling? From(nint p) => p == 0 ? null : new AdaptiveLayerCulling(p);
@@ -278,7 +278,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveLut (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveLut : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveLut : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveLut>
     {
         public AdaptiveLut(nint ptr) : base(ptr) { }
         public static new AdaptiveLut? From(nint p) => p == 0 ? null : new AdaptiveLut(p);
@@ -322,7 +322,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveMSAA (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveMSAA : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveMSAA : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveMSAA>
     {
         public AdaptiveMSAA(nint ptr) : base(ptr) { }
         public static new AdaptiveMSAA? From(nint p) => p == 0 ? null : new AdaptiveMSAA(p);
@@ -366,7 +366,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceGeneralSettings (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceGeneralSettings : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class AdaptivePerformanceGeneralSettings : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<AdaptivePerformanceGeneralSettings>
     {
         public AdaptivePerformanceGeneralSettings(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceGeneralSettings? From(nint p) => p == 0 ? null : new AdaptivePerformanceGeneralSettings(p);
@@ -558,7 +558,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceIndexer : global::H3Lib.Il2CppObject
+    public unsafe partial class AdaptivePerformanceIndexer : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AdaptivePerformanceIndexer>
     {
         public AdaptivePerformanceIndexer(nint ptr) : base(ptr) { }
         public static AdaptivePerformanceIndexer? From(nint p) => p == 0 ? null : new AdaptivePerformanceIndexer(p);
@@ -776,7 +776,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexerSettings (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceIndexerSettings : global::H3Lib.Il2CppObject
+    public unsafe partial class AdaptivePerformanceIndexerSettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AdaptivePerformanceIndexerSettings>
     {
         public AdaptivePerformanceIndexerSettings(nint ptr) : base(ptr) { }
         public static AdaptivePerformanceIndexerSettings? From(nint p) => p == 0 ? null : new AdaptivePerformanceIndexerSettings(p);
@@ -824,7 +824,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceInitializer (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceInitializer : global::H3Lib.Il2CppObject
+    public unsafe partial class AdaptivePerformanceInitializer : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AdaptivePerformanceInitializer>
     {
         public AdaptivePerformanceInitializer(nint ptr) : base(ptr) { }
         public static AdaptivePerformanceInitializer? From(nint p) => p == 0 ? null : new AdaptivePerformanceInitializer(p);
@@ -856,7 +856,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceLoader (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceLoader : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class AdaptivePerformanceLoader : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<AdaptivePerformanceLoader>
     {
         public AdaptivePerformanceLoader(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceLoader? From(nint p) => p == 0 ? null : new AdaptivePerformanceLoader(p);
@@ -937,7 +937,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceManager (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceManager : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class AdaptivePerformanceManager : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<AdaptivePerformanceManager>
     {
         public AdaptivePerformanceManager(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceManager? From(nint p) => p == 0 ? null : new AdaptivePerformanceManager(p);
@@ -1640,7 +1640,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceManagerSettings (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceManagerSettings : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class AdaptivePerformanceManagerSettings : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<AdaptivePerformanceManagerSettings>
     {
         public AdaptivePerformanceManagerSettings(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceManagerSettings? From(nint p) => p == 0 ? null : new AdaptivePerformanceManagerSettings(p);
@@ -1800,7 +1800,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceManagerSpawner (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceManagerSpawner : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class AdaptivePerformanceManagerSpawner : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<AdaptivePerformanceManagerSpawner>
     {
         public AdaptivePerformanceManagerSpawner(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceManagerSpawner? From(nint p) => p == 0 ? null : new AdaptivePerformanceManagerSpawner(p);
@@ -1856,7 +1856,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceProfilerStats (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceProfilerStats : global::H3Lib.Il2CppObject
+    public unsafe partial class AdaptivePerformanceProfilerStats : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AdaptivePerformanceProfilerStats>
     {
         public AdaptivePerformanceProfilerStats(nint ptr) : base(ptr) { }
         public static AdaptivePerformanceProfilerStats? From(nint p) => p == 0 ? null : new AdaptivePerformanceProfilerStats(p);
@@ -1899,7 +1899,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceRenderSettings (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceRenderSettings : global::H3Lib.Il2CppObject
+    public unsafe partial class AdaptivePerformanceRenderSettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AdaptivePerformanceRenderSettings>
     {
         public AdaptivePerformanceRenderSettings(nint ptr) : base(ptr) { }
         public static AdaptivePerformanceRenderSettings? From(nint p) => p == 0 ? null : new AdaptivePerformanceRenderSettings(p);
@@ -2118,7 +2118,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceScaler : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class AdaptivePerformanceScaler : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<AdaptivePerformanceScaler>
     {
         public AdaptivePerformanceScaler(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceScaler? From(nint p) => p == 0 ? null : new AdaptivePerformanceScaler(p);
@@ -2488,7 +2488,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerEfficiencyTracker (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceScalerEfficiencyTracker : global::H3Lib.Il2CppObject
+    public unsafe partial class AdaptivePerformanceScalerEfficiencyTracker : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AdaptivePerformanceScalerEfficiencyTracker>
     {
         public AdaptivePerformanceScalerEfficiencyTracker(nint ptr) : base(ptr) { }
         public static AdaptivePerformanceScalerEfficiencyTracker? From(nint p) => p == 0 ? null : new AdaptivePerformanceScalerEfficiencyTracker(p);
@@ -2540,7 +2540,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerProfile (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceScalerProfile : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerSettings
+    public unsafe partial class AdaptivePerformanceScalerProfile : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerSettings, global::H3Lib.IWrapper<AdaptivePerformanceScalerProfile>
     {
         public AdaptivePerformanceScalerProfile(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceScalerProfile? From(nint p) => p == 0 ? null : new AdaptivePerformanceScalerProfile(p);
@@ -2562,7 +2562,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerSettings (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceScalerSettings : global::H3Lib.Il2CppObject
+    public unsafe partial class AdaptivePerformanceScalerSettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AdaptivePerformanceScalerSettings>
     {
         public AdaptivePerformanceScalerSettings(nint ptr) : base(ptr) { }
         public static AdaptivePerformanceScalerSettings? From(nint p) => p == 0 ? null : new AdaptivePerformanceScalerSettings(p);
@@ -2940,7 +2940,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePerformanceScalerSettingsBase (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceScalerSettingsBase : global::H3Lib.Il2CppObject
+    public unsafe partial class AdaptivePerformanceScalerSettingsBase : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AdaptivePerformanceScalerSettingsBase>
     {
         public AdaptivePerformanceScalerSettingsBase(nint ptr) : base(ptr) { }
         public static AdaptivePerformanceScalerSettingsBase? From(nint p) => p == 0 ? null : new AdaptivePerformanceScalerSettingsBase(p);
@@ -3117,7 +3117,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptivePhysics (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePhysics : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptivePhysics : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptivePhysics>
     {
         public AdaptivePhysics(nint ptr) : base(ptr) { }
         public static new AdaptivePhysics? From(nint p) => p == 0 ? null : new AdaptivePhysics(p);
@@ -3161,7 +3161,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveResolution (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveResolution : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveResolution : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveResolution>
     {
         public AdaptiveResolution(nint ptr) : base(ptr) { }
         public static new AdaptiveResolution? From(nint p) => p == 0 ? null : new AdaptiveResolution(p);
@@ -3234,7 +3234,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveShadowCascade (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveShadowCascade : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveShadowCascade : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveShadowCascade>
     {
         public AdaptiveShadowCascade(nint ptr) : base(ptr) { }
         public static new AdaptiveShadowCascade? From(nint p) => p == 0 ? null : new AdaptiveShadowCascade(p);
@@ -3278,7 +3278,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveShadowDistance (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveShadowDistance : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveShadowDistance : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveShadowDistance>
     {
         public AdaptiveShadowDistance(nint ptr) : base(ptr) { }
         public static new AdaptiveShadowDistance? From(nint p) => p == 0 ? null : new AdaptiveShadowDistance(p);
@@ -3322,7 +3322,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveShadowQuality (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveShadowQuality : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveShadowQuality : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveShadowQuality>
     {
         public AdaptiveShadowQuality(nint ptr) : base(ptr) { }
         public static new AdaptiveShadowQuality? From(nint p) => p == 0 ? null : new AdaptiveShadowQuality(p);
@@ -3366,7 +3366,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveShadowmapResolution (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveShadowmapResolution : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveShadowmapResolution : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveShadowmapResolution>
     {
         public AdaptiveShadowmapResolution(nint ptr) : base(ptr) { }
         public static new AdaptiveShadowmapResolution? From(nint p) => p == 0 ? null : new AdaptiveShadowmapResolution(p);
@@ -3410,7 +3410,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveSorting (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveSorting : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveSorting : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveSorting>
     {
         public AdaptiveSorting(nint ptr) : base(ptr) { }
         public static new AdaptiveSorting? From(nint p) => p == 0 ? null : new AdaptiveSorting(p);
@@ -3454,7 +3454,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveTransparency (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveTransparency : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveTransparency : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveTransparency>
     {
         public AdaptiveTransparency(nint ptr) : base(ptr) { }
         public static new AdaptiveTransparency? From(nint p) => p == 0 ? null : new AdaptiveTransparency(p);
@@ -3495,7 +3495,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AdaptiveViewDistance (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptiveViewDistance : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler
+    public unsafe partial class AdaptiveViewDistance : global::H3Game.UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler, global::H3Lib.IWrapper<AdaptiveViewDistance>
     {
         public AdaptiveViewDistance(nint ptr) : base(ptr) { }
         public static new AdaptiveViewDistance? From(nint p) => p == 0 ? null : new AdaptiveViewDistance(p);
@@ -3539,7 +3539,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AutoPerformanceLevelController (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AutoPerformanceLevelController : global::H3Lib.Il2CppObject
+    public unsafe partial class AutoPerformanceLevelController : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AutoPerformanceLevelController>
     {
         public AutoPerformanceLevelController(nint ptr) : base(ptr) { }
         public static AutoPerformanceLevelController? From(nint p) => p == 0 ? null : new AutoPerformanceLevelController(p);
@@ -3862,7 +3862,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.AutoPerformanceModeController (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AutoPerformanceModeController : global::H3Lib.Il2CppObject
+    public unsafe partial class AutoPerformanceModeController : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AutoPerformanceModeController>
     {
         public AutoPerformanceModeController(nint ptr) : base(ptr) { }
         public static AutoPerformanceModeController? From(nint p) => p == 0 ? null : new AutoPerformanceModeController(p);
@@ -3887,7 +3887,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.BottleneckUtil (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class BottleneckUtil : global::H3Lib.Il2CppObject
+    public unsafe partial class BottleneckUtil : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BottleneckUtil>
     {
         public BottleneckUtil(nint ptr) : base(ptr) { }
         public static BottleneckUtil? From(nint p) => p == 0 ? null : new BottleneckUtil(p);
@@ -3976,7 +3976,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.CpuTimeProvider (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class CpuTimeProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class CpuTimeProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CpuTimeProvider>
     {
         public CpuTimeProvider(nint ptr) : base(ptr) { }
         public static CpuTimeProvider? From(nint p) => p == 0 ? null : new CpuTimeProvider(p);
@@ -4017,7 +4017,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.DevicePerformanceControlImpl (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class DevicePerformanceControlImpl : global::H3Lib.Il2CppObject
+    public unsafe partial class DevicePerformanceControlImpl : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DevicePerformanceControlImpl>
     {
         public DevicePerformanceControlImpl(nint ptr) : base(ptr) { }
         public static DevicePerformanceControlImpl? From(nint p) => p == 0 ? null : new DevicePerformanceControlImpl(p);
@@ -4361,7 +4361,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.GpuTimeProvider (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class GpuTimeProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class GpuTimeProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GpuTimeProvider>
     {
         public GpuTimeProvider(nint ptr) : base(ptr) { }
         public static GpuTimeProvider? From(nint p) => p == 0 ? null : new GpuTimeProvider(p);
@@ -4402,7 +4402,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.Holder (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class Holder : global::H3Lib.Il2CppObject
+    public unsafe partial class Holder : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Holder>
     {
         public Holder(nint ptr) : base(ptr) { }
         public static Holder? From(nint p) => p == 0 ? null : new Holder(p);
@@ -4435,7 +4435,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.IAdaptivePerformanceSettings (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class IAdaptivePerformanceSettings : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class IAdaptivePerformanceSettings : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<IAdaptivePerformanceSettings>
     {
         public IAdaptivePerformanceSettings(nint ptr) : base(ptr) { }
         public static new IAdaptivePerformanceSettings? From(nint p) => p == 0 ? null : new IAdaptivePerformanceSettings(p);
@@ -4660,7 +4660,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.LifecycleEventHandler (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class LifecycleEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class LifecycleEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<LifecycleEventHandler>
     {
         public LifecycleEventHandler(nint ptr) : base(ptr) { }
         public static LifecycleEventHandler? From(nint p) => p == 0 ? null : new LifecycleEventHandler(p);
@@ -4741,7 +4741,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.PerformanceBoostChangeHandler (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class PerformanceBoostChangeHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class PerformanceBoostChangeHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PerformanceBoostChangeHandler>
     {
         public PerformanceBoostChangeHandler(nint ptr) : base(ptr) { }
         public static PerformanceBoostChangeHandler? From(nint p) => p == 0 ? null : new PerformanceBoostChangeHandler(p);
@@ -4804,7 +4804,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.PerformanceBottleneckChangeHandler (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class PerformanceBottleneckChangeHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class PerformanceBottleneckChangeHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PerformanceBottleneckChangeHandler>
     {
         public PerformanceBottleneckChangeHandler(nint ptr) : base(ptr) { }
         public static PerformanceBottleneckChangeHandler? From(nint p) => p == 0 ? null : new PerformanceBottleneckChangeHandler(p);
@@ -4991,7 +4991,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.PerformanceLevelChangeHandler (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class PerformanceLevelChangeHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class PerformanceLevelChangeHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PerformanceLevelChangeHandler>
     {
         public PerformanceLevelChangeHandler(nint ptr) : base(ptr) { }
         public static PerformanceLevelChangeHandler? From(nint p) => p == 0 ? null : new PerformanceLevelChangeHandler(p);
@@ -5181,7 +5181,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.PerformanceModeEventHandler (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class PerformanceModeEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class PerformanceModeEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PerformanceModeEventHandler>
     {
         public PerformanceModeEventHandler(nint ptr) : base(ptr) { }
         public static PerformanceModeEventHandler? From(nint p) => p == 0 ? null : new PerformanceModeEventHandler(p);
@@ -5203,7 +5203,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.PerformanceStateTracker (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class PerformanceStateTracker : global::H3Lib.Il2CppObject
+    public unsafe partial class PerformanceStateTracker : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PerformanceStateTracker>
     {
         public PerformanceStateTracker(nint ptr) : base(ptr) { }
         public static PerformanceStateTracker? From(nint p) => p == 0 ? null : new PerformanceStateTracker(p);
@@ -5256,7 +5256,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.RunningAverage (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class RunningAverage : global::H3Lib.Il2CppObject
+    public unsafe partial class RunningAverage : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RunningAverage>
     {
         public RunningAverage(nint ptr) : base(ptr) { }
         public static RunningAverage? From(nint p) => p == 0 ? null : new RunningAverage(p);
@@ -5355,7 +5355,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.TemperatureTrend (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class TemperatureTrend : global::H3Lib.Il2CppObject
+    public unsafe partial class TemperatureTrend : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TemperatureTrend>
     {
         public TemperatureTrend(nint ptr) : base(ptr) { }
         public static TemperatureTrend? From(nint p) => p == 0 ? null : new TemperatureTrend(p);
@@ -5459,7 +5459,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.ThermalEventHandler (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class ThermalEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class ThermalEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ThermalEventHandler>
     {
         public ThermalEventHandler(nint ptr) : base(ptr) { }
         public static ThermalEventHandler? From(nint p) => p == 0 ? null : new ThermalEventHandler(p);
@@ -5564,7 +5564,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
     }
 
     // UnityEngine.AdaptivePerformance.ThermalStateTracker (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class ThermalStateTracker : global::H3Lib.Il2CppObject
+    public unsafe partial class ThermalStateTracker : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ThermalStateTracker>
     {
         public ThermalStateTracker(nint ptr) : base(ptr) { }
         public static ThermalStateTracker? From(nint p) => p == 0 ? null : new ThermalStateTracker(p);
@@ -5602,7 +5602,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance
 namespace H3Game.UnityEngine.AdaptivePerformance.Basic
 {
     // UnityEngine.AdaptivePerformance.Basic.BasicAdaptivePerformanceSubsystem (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class BasicAdaptivePerformanceSubsystem : global::H3Game.UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystem
+    public unsafe partial class BasicAdaptivePerformanceSubsystem : global::H3Game.UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystem, global::H3Lib.IWrapper<BasicAdaptivePerformanceSubsystem>
     {
         public BasicAdaptivePerformanceSubsystem(nint ptr) : base(ptr) { }
         public static new BasicAdaptivePerformanceSubsystem? From(nint p) => p == 0 ? null : new BasicAdaptivePerformanceSubsystem(p);
@@ -5611,7 +5611,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance.Basic
     }
 
     // UnityEngine.AdaptivePerformance.Basic.BasicAdaptivePerformanceSubsystem/BasicProvider (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class BasicAdaptivePerformanceSubsystem_BasicProvider : global::H3Game.UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystem_APProvider
+    public unsafe partial class BasicAdaptivePerformanceSubsystem_BasicProvider : global::H3Game.UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystem_APProvider, global::H3Lib.IWrapper<BasicAdaptivePerformanceSubsystem_BasicProvider>
     {
         public BasicAdaptivePerformanceSubsystem_BasicProvider(nint ptr) : base(ptr) { }
         public static new BasicAdaptivePerformanceSubsystem_BasicProvider? From(nint p) => p == 0 ? null : new BasicAdaptivePerformanceSubsystem_BasicProvider(p);
@@ -5805,7 +5805,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance.Basic
     }
 
     // UnityEngine.AdaptivePerformance.Basic.BasicProviderDescriptorRegistration (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class BasicProviderDescriptorRegistration : global::H3Lib.Il2CppObject
+    public unsafe partial class BasicProviderDescriptorRegistration : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BasicProviderDescriptorRegistration>
     {
         public BasicProviderDescriptorRegistration(nint ptr) : base(ptr) { }
         public static BasicProviderDescriptorRegistration? From(nint p) => p == 0 ? null : new BasicProviderDescriptorRegistration(p);
@@ -5830,7 +5830,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance.Basic
 namespace H3Game.UnityEngine.AdaptivePerformance.Provider
 {
     // UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystem (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceSubsystem : global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemWithProvider
+    public unsafe partial class AdaptivePerformanceSubsystem : global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemWithProvider, global::H3Lib.IWrapper<AdaptivePerformanceSubsystem>
     {
         public AdaptivePerformanceSubsystem(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceSubsystem? From(nint p) => p == 0 ? null : new AdaptivePerformanceSubsystem(p);
@@ -5911,7 +5911,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance.Provider
     }
 
     // UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystem/APProvider (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceSubsystem_APProvider : global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemProvider
+    public unsafe partial class AdaptivePerformanceSubsystem_APProvider : global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemProvider, global::H3Lib.IWrapper<AdaptivePerformanceSubsystem_APProvider>
     {
         public AdaptivePerformanceSubsystem_APProvider(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceSubsystem_APProvider? From(nint p) => p == 0 ? null : new AdaptivePerformanceSubsystem_APProvider(p);
@@ -6011,7 +6011,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance.Provider
     }
 
     // UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystemDescriptor (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceSubsystemDescriptor : global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemDescriptorWithProvider
+    public unsafe partial class AdaptivePerformanceSubsystemDescriptor : global::H3Game.UnityEngine.SubsystemsImplementation.SubsystemDescriptorWithProvider, global::H3Lib.IWrapper<AdaptivePerformanceSubsystemDescriptor>
     {
         public AdaptivePerformanceSubsystemDescriptor(nint ptr) : base(ptr) { }
         public static new AdaptivePerformanceSubsystemDescriptor? From(nint p) => p == 0 ? null : new AdaptivePerformanceSubsystemDescriptor(p);
@@ -6119,7 +6119,7 @@ namespace H3Game.UnityEngine.AdaptivePerformance.Provider
     }
 
     // UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystemRegistry (UnityEngine.AdaptivePerformanceModule.dll)
-    public unsafe partial class AdaptivePerformanceSubsystemRegistry : global::H3Lib.Il2CppObject
+    public unsafe partial class AdaptivePerformanceSubsystemRegistry : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AdaptivePerformanceSubsystemRegistry>
     {
         public AdaptivePerformanceSubsystemRegistry(nint ptr) : base(ptr) { }
         public static AdaptivePerformanceSubsystemRegistry? From(nint p) => p == 0 ? null : new AdaptivePerformanceSubsystemRegistry(p);

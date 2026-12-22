@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.Tilemaps
 {
     // UnityEngine.Tilemaps.ITilemap (UnityEngine.TilemapModule.dll)
-    public unsafe partial class ITilemap : global::H3Lib.Il2CppObject
+    public unsafe partial class ITilemap : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ITilemap>
     {
         public ITilemap(nint ptr) : base(ptr) { }
         public static ITilemap? From(nint p) => p == 0 ? null : new ITilemap(p);
@@ -74,7 +74,7 @@ namespace H3Game.UnityEngine.Tilemaps
     }
 
     // UnityEngine.Tilemaps.Tile (UnityEngine.TilemapModule.dll)
-    public unsafe partial class Tile : global::H3Game.UnityEngine.Tilemaps.TileBase
+    public unsafe partial class Tile : global::H3Game.UnityEngine.Tilemaps.TileBase, global::H3Lib.IWrapper<Tile>
     {
         public Tile(nint ptr) : base(ptr) { }
         public static new Tile? From(nint p) => p == 0 ? null : new Tile(p);
@@ -257,7 +257,7 @@ namespace H3Game.UnityEngine.Tilemaps
     }
 
     // UnityEngine.Tilemaps.TileBase (UnityEngine.TilemapModule.dll)
-    public unsafe partial class TileBase : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TileBase : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TileBase>
     {
         public TileBase(nint ptr) : base(ptr) { }
         public static new TileBase? From(nint p) => p == 0 ? null : new TileBase(p);
@@ -524,7 +524,7 @@ namespace H3Game.UnityEngine.Tilemaps
     }
 
     // UnityEngine.Tilemaps.Tilemap (UnityEngine.TilemapModule.dll)
-    public unsafe partial class Tilemap : global::H3Game.UnityEngine.GridLayout
+    public unsafe partial class Tilemap : global::H3Game.UnityEngine.GridLayout, global::H3Lib.IWrapper<Tilemap>
     {
         public Tilemap(nint ptr) : base(ptr) { }
         public static new Tilemap? From(nint p) => p == 0 ? null : new Tilemap(p);
@@ -719,7 +719,7 @@ namespace H3Game.UnityEngine.Tilemaps
     }
 
     // UnityEngine.Tilemaps.TilemapRenderer (UnityEngine.TilemapModule.dll)
-    public unsafe partial class TilemapRenderer : global::H3Game.UnityEngine.Renderer
+    public unsafe partial class TilemapRenderer : global::H3Game.UnityEngine.Renderer, global::H3Lib.IWrapper<TilemapRenderer>
     {
         public TilemapRenderer(nint ptr) : base(ptr) { }
         public static new TilemapRenderer? From(nint p) => p == 0 ? null : new TilemapRenderer(p);

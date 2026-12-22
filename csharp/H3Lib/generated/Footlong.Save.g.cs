@@ -6,7 +6,7 @@
 namespace H3Game.Footlong.Save
 {
     // Footlong.Save.CompressionUtils (Footlong.Save.dll)
-    public unsafe partial class CompressionUtils : global::H3Lib.Il2CppObject
+    public unsafe partial class CompressionUtils : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CompressionUtils>
     {
         public CompressionUtils(nint ptr) : base(ptr) { }
         public static CompressionUtils? From(nint p) => p == 0 ? null : new CompressionUtils(p);
@@ -97,7 +97,7 @@ namespace H3Game.Footlong.Save
     }
 
     // Footlong.Save.SaveComponentNotFoundException (Footlong.Save.dll)
-    public unsafe partial class SaveComponentNotFoundException : global::H3Lib.Il2CppObject
+    public unsafe partial class SaveComponentNotFoundException : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SaveComponentNotFoundException>
     {
         public SaveComponentNotFoundException(nint ptr) : base(ptr) { }
         public static SaveComponentNotFoundException? From(nint p) => p == 0 ? null : new SaveComponentNotFoundException(p);
@@ -106,7 +106,7 @@ namespace H3Game.Footlong.Save
     }
 
     // Footlong.Save.SaveDataScope (Footlong.Save.dll)
-    public unsafe partial class SaveDataScope : global::H3Lib.Il2CppObject
+    public unsafe partial class SaveDataScope : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SaveDataScope>
     {
         public SaveDataScope(nint ptr) : base(ptr) { }
         public static SaveDataScope? From(nint p) => p == 0 ? null : new SaveDataScope(p);
@@ -238,7 +238,7 @@ namespace H3Game.Footlong.Save
     }
 
     // Footlong.Save.VersionedJsonSaveComponent (Footlong.Save.dll)
-    public unsafe partial class VersionedJsonSaveComponent : global::H3Lib.Il2CppObject
+    public unsafe partial class VersionedJsonSaveComponent : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VersionedJsonSaveComponent>
     {
         public VersionedJsonSaveComponent(nint ptr) : base(ptr) { }
         public static VersionedJsonSaveComponent? From(nint p) => p == 0 ? null : new VersionedJsonSaveComponent(p);
@@ -361,7 +361,7 @@ namespace H3Game.Footlong.Save
     }
 
     // Footlong.Save.VersionedJsonSaveComponent/MigrateDelegate (Footlong.Save.dll)
-    public unsafe partial class VersionedJsonSaveComponent_MigrateDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class VersionedJsonSaveComponent_MigrateDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VersionedJsonSaveComponent_MigrateDelegate>
     {
         public VersionedJsonSaveComponent_MigrateDelegate(nint ptr) : base(ptr) { }
         public static VersionedJsonSaveComponent_MigrateDelegate? From(nint p) => p == 0 ? null : new VersionedJsonSaveComponent_MigrateDelegate(p);
@@ -443,7 +443,7 @@ namespace H3Game.Footlong.Save
     }
 
     // Footlong.Save.VersionedJsonSaveComponent/VersionedData (Footlong.Save.dll)
-    public unsafe partial class VersionedJsonSaveComponent_VersionedData : global::H3Lib.Il2CppObject
+    public unsafe partial class VersionedJsonSaveComponent_VersionedData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VersionedJsonSaveComponent_VersionedData>
     {
         public VersionedJsonSaveComponent_VersionedData(nint ptr) : base(ptr) { }
         public static VersionedJsonSaveComponent_VersionedData? From(nint p) => p == 0 ? null : new VersionedJsonSaveComponent_VersionedData(p);

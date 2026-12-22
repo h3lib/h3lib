@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.U2D
 {
     // UnityEngine.U2D.SpriteShapeRenderer (UnityEngine.SpriteShapeModule.dll)
-    public unsafe partial class SpriteShapeRenderer : global::H3Game.UnityEngine.Renderer
+    public unsafe partial class SpriteShapeRenderer : global::H3Game.UnityEngine.Renderer, global::H3Lib.IWrapper<SpriteShapeRenderer>
     {
         public SpriteShapeRenderer(nint ptr) : base(ptr) { }
         public static new SpriteShapeRenderer? From(nint p) => p == 0 ? null : new SpriteShapeRenderer(p);

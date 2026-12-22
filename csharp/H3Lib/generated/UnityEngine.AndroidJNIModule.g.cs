@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.AndroidJNI (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJNI : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidJNI : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidJNI>
     {
         public AndroidJNI(nint ptr) : base(ptr) { }
         public static AndroidJNI? From(nint p) => p == 0 ? null : new AndroidJNI(p);
@@ -2260,7 +2260,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidJNIHelper (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJNIHelper : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidJNIHelper : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidJNIHelper>
     {
         public AndroidJNIHelper(nint ptr) : base(ptr) { }
         public static AndroidJNIHelper? From(nint p) => p == 0 ? null : new AndroidJNIHelper(p);
@@ -2686,7 +2686,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidJNISafe (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJNISafe : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidJNISafe : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidJNISafe>
     {
         public AndroidJNISafe(nint ptr) : base(ptr) { }
         public static AndroidJNISafe? From(nint p) => p == 0 ? null : new AndroidJNISafe(p);
@@ -3528,7 +3528,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidJavaClass (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJavaClass : global::H3Game.UnityEngine.AndroidJavaObject
+    public unsafe partial class AndroidJavaClass : global::H3Game.UnityEngine.AndroidJavaObject, global::H3Lib.IWrapper<AndroidJavaClass>
     {
         public AndroidJavaClass(nint ptr) : base(ptr) { }
         public static new AndroidJavaClass? From(nint p) => p == 0 ? null : new AndroidJavaClass(p);
@@ -3550,7 +3550,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidJavaException (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJavaException : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidJavaException : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidJavaException>
     {
         public AndroidJavaException(nint ptr) : base(ptr) { }
         public static AndroidJavaException? From(nint p) => p == 0 ? null : new AndroidJavaException(p);
@@ -3572,7 +3572,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidJavaObject (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJavaObject : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidJavaObject : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidJavaObject>
     {
         public AndroidJavaObject(nint ptr) : base(ptr) { }
         public static AndroidJavaObject? From(nint p) => p == 0 ? null : new AndroidJavaObject(p);
@@ -3798,7 +3798,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidJavaObjectUnityOwned (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJavaObjectUnityOwned : global::H3Game.UnityEngine.AndroidJavaObject
+    public unsafe partial class AndroidJavaObjectUnityOwned : global::H3Game.UnityEngine.AndroidJavaObject, global::H3Lib.IWrapper<AndroidJavaObjectUnityOwned>
     {
         public AndroidJavaObjectUnityOwned(nint ptr) : base(ptr) { }
         public static new AndroidJavaObjectUnityOwned? From(nint p) => p == 0 ? null : new AndroidJavaObjectUnityOwned(p);
@@ -3820,7 +3820,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidJavaProxy (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJavaProxy : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidJavaProxy : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidJavaProxy>
     {
         public AndroidJavaProxy(nint ptr) : base(ptr) { }
         public static AndroidJavaProxy? From(nint p) => p == 0 ? null : new AndroidJavaProxy(p);
@@ -3927,7 +3927,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidJavaRunnable (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJavaRunnable : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidJavaRunnable : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidJavaRunnable>
     {
         public AndroidJavaRunnable(nint ptr) : base(ptr) { }
         public static AndroidJavaRunnable? From(nint p) => p == 0 ? null : new AndroidJavaRunnable(p);
@@ -3947,7 +3947,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidJavaRunnableProxy (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidJavaRunnableProxy : global::H3Game.UnityEngine.AndroidJavaProxy
+    public unsafe partial class AndroidJavaRunnableProxy : global::H3Game.UnityEngine.AndroidJavaProxy, global::H3Lib.IWrapper<AndroidJavaRunnableProxy>
     {
         public AndroidJavaRunnableProxy(nint ptr) : base(ptr) { }
         public static new AndroidJavaRunnableProxy? From(nint p) => p == 0 ? null : new AndroidJavaRunnableProxy(p);
@@ -3981,7 +3981,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AndroidReflection (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidReflection : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidReflection : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidReflection>
     {
         public AndroidReflection(nint ptr) : base(ptr) { }
         public static AndroidReflection? From(nint p) => p == 0 ? null : new AndroidReflection(p);
@@ -4143,7 +4143,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GlobalJavaObjectRef (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class GlobalJavaObjectRef : global::H3Lib.Il2CppObject
+    public unsafe partial class GlobalJavaObjectRef : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GlobalJavaObjectRef>
     {
         public GlobalJavaObjectRef(nint ptr) : base(ptr) { }
         public static GlobalJavaObjectRef? From(nint p) => p == 0 ? null : new GlobalJavaObjectRef(p);
@@ -4189,7 +4189,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine._AndroidJNIHelper (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class _AndroidJNIHelper : global::H3Lib.Il2CppObject
+    public unsafe partial class _AndroidJNIHelper : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<_AndroidJNIHelper>
     {
         public _AndroidJNIHelper(nint ptr) : base(ptr) { }
         public static _AndroidJNIHelper? From(nint p) => p == 0 ? null : new _AndroidJNIHelper(p);
@@ -4394,7 +4394,7 @@ namespace H3Game.UnityEngine
 namespace H3Game.UnityEngine.Android
 {
     // UnityEngine.Android.AndroidApplication (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidApplication : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidApplication : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidApplication>
     {
         public AndroidApplication(nint ptr) : base(ptr) { }
         public static AndroidApplication? From(nint p) => p == 0 ? null : new AndroidApplication(p);
@@ -4552,7 +4552,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidAssetPackInfo (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidAssetPackInfo : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidAssetPackInfo : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidAssetPackInfo>
     {
         public AndroidAssetPackInfo(nint ptr) : base(ptr) { }
         public static AndroidAssetPackInfo? From(nint p) => p == 0 ? null : new AndroidAssetPackInfo(p);
@@ -4575,7 +4575,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidAssetPackState (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidAssetPackState : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidAssetPackState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidAssetPackState>
     {
         public AndroidAssetPackState(nint ptr) : base(ptr) { }
         public static AndroidAssetPackState? From(nint p) => p == 0 ? null : new AndroidAssetPackState(p);
@@ -4597,7 +4597,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidAssetPackUseMobileDataRequestResult (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidAssetPackUseMobileDataRequestResult : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidAssetPackUseMobileDataRequestResult : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidAssetPackUseMobileDataRequestResult>
     {
         public AndroidAssetPackUseMobileDataRequestResult(nint ptr) : base(ptr) { }
         public static AndroidAssetPackUseMobileDataRequestResult? From(nint p) => p == 0 ? null : new AndroidAssetPackUseMobileDataRequestResult(p);
@@ -4606,7 +4606,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidAssetPacks (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidAssetPacks : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidAssetPacks : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidAssetPacks>
     {
         public AndroidAssetPacks(nint ptr) : base(ptr) { }
         public static AndroidAssetPacks? From(nint p) => p == 0 ? null : new AndroidAssetPacks(p);
@@ -4633,7 +4633,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidAssetPacks/AssetPackManagerDownloadStatusCallback (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidAssetPacks_AssetPackManagerDownloadStatusCallback : global::H3Game.UnityEngine.AndroidJavaProxy
+    public unsafe partial class AndroidAssetPacks_AssetPackManagerDownloadStatusCallback : global::H3Game.UnityEngine.AndroidJavaProxy, global::H3Lib.IWrapper<AndroidAssetPacks_AssetPackManagerDownloadStatusCallback>
     {
         public AndroidAssetPacks_AssetPackManagerDownloadStatusCallback(nint ptr) : base(ptr) { }
         public static new AndroidAssetPacks_AssetPackManagerDownloadStatusCallback? From(nint p) => p == 0 ? null : new AndroidAssetPacks_AssetPackManagerDownloadStatusCallback(p);
@@ -4666,7 +4666,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidAssetPacks/AssetPackManagerMobileDataConfirmationCallback (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidAssetPacks_AssetPackManagerMobileDataConfirmationCallback : global::H3Game.UnityEngine.AndroidJavaProxy
+    public unsafe partial class AndroidAssetPacks_AssetPackManagerMobileDataConfirmationCallback : global::H3Game.UnityEngine.AndroidJavaProxy, global::H3Lib.IWrapper<AndroidAssetPacks_AssetPackManagerMobileDataConfirmationCallback>
     {
         public AndroidAssetPacks_AssetPackManagerMobileDataConfirmationCallback(nint ptr) : base(ptr) { }
         public static new AndroidAssetPacks_AssetPackManagerMobileDataConfirmationCallback? From(nint p) => p == 0 ? null : new AndroidAssetPacks_AssetPackManagerMobileDataConfirmationCallback(p);
@@ -4691,7 +4691,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidAssetPacks/AssetPackManagerStatusQueryCallback (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidAssetPacks_AssetPackManagerStatusQueryCallback : global::H3Game.UnityEngine.AndroidJavaProxy
+    public unsafe partial class AndroidAssetPacks_AssetPackManagerStatusQueryCallback : global::H3Game.UnityEngine.AndroidJavaProxy, global::H3Lib.IWrapper<AndroidAssetPacks_AssetPackManagerStatusQueryCallback>
     {
         public AndroidAssetPacks_AssetPackManagerStatusQueryCallback(nint ptr) : base(ptr) { }
         public static new AndroidAssetPacks_AssetPackManagerStatusQueryCallback? From(nint p) => p == 0 ? null : new AndroidAssetPacks_AssetPackManagerStatusQueryCallback(p);
@@ -4742,7 +4742,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidConfiguration (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidConfiguration : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidConfiguration : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidConfiguration>
     {
         public AndroidConfiguration(nint ptr) : base(ptr) { }
         public static AndroidConfiguration? From(nint p) => p == 0 ? null : new AndroidConfiguration(p);
@@ -5053,7 +5053,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidGame (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidGame : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidGame : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidGame>
     {
         public AndroidGame(nint ptr) : base(ptr) { }
         public static AndroidGame? From(nint p) => p == 0 ? null : new AndroidGame(p);
@@ -5082,7 +5082,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidInsets (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidInsets : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidInsets : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidInsets>
     {
         public AndroidInsets(nint ptr) : base(ptr) { }
         public static AndroidInsets? From(nint p) => p == 0 ? null : new AndroidInsets(p);
@@ -5122,7 +5122,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.AndroidLocale (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class AndroidLocale : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidLocale : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidLocale>
     {
         public AndroidLocale(nint ptr) : base(ptr) { }
         public static AndroidLocale? From(nint p) => p == 0 ? null : new AndroidLocale(p);
@@ -5282,7 +5282,7 @@ namespace H3Game.UnityEngine.Android
     }
 
     // UnityEngine.Android.PermissionCallbacks (UnityEngine.AndroidJNIModule.dll)
-    public unsafe partial class PermissionCallbacks : global::H3Game.UnityEngine.AndroidJavaProxy
+    public unsafe partial class PermissionCallbacks : global::H3Game.UnityEngine.AndroidJavaProxy, global::H3Lib.IWrapper<PermissionCallbacks>
     {
         public PermissionCallbacks(nint ptr) : base(ptr) { }
         public static new PermissionCallbacks? From(nint p) => p == 0 ? null : new PermissionCallbacks(p);

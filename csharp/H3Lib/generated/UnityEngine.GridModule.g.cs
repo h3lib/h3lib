@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.GridLayout (UnityEngine.GridModule.dll)
-    public unsafe partial class GridLayout : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class GridLayout : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<GridLayout>
     {
         public GridLayout(nint ptr) : base(ptr) { }
         public static new GridLayout? From(nint p) => p == 0 ? null : new GridLayout(p);

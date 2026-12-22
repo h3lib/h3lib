@@ -21,7 +21,7 @@ by-ref returns) are left out; the counts are printed.
 
 Types: primitives and enums as themselves, string as string, Vector3 & co as H3Lib.Unity structs,
 wrapped classes as their wrapper, arrays, List, Dictionary and HashSet as H3Lib.GameArray, GameList,
-GameDictionary and GameSet, any other object as nint.
+GameDictionary and GameSet, ExternalReference<T> as H3Lib.GameRef<T>, any other object as nint.
 """
 
 import json
@@ -55,6 +55,8 @@ STRUCTS = {
     "UnityEngine.Rect": "global::H3Lib.Unity.Rect",
 }
 # Generic types that are structs; the dump leaves out the .NET base library, so name them here.
+# Structs with the same fields as the plain ExternalReference: H3Lib.GameRef<T>, or the plain one if T has no wrapper.
+REFERENCE = "Footlong.Content.ExternalReference<"
 COLLECTIONS = {"System.Collections.Generic.List<": "GameList", "System.Collections.Generic.HashSet<": "GameSet",
                "System.Collections.Generic.Dictionary<": "GameDictionary"}
 VALUETYPE_GENERICS = re.compile(r"^(System\.(Nullable|ValueTuple|Span|ReadOnlySpan|Memory|ReadOnlyMemory|ArraySegment)`|"
@@ -235,6 +237,9 @@ class Gen:
         if self.items_of(name) is not None:
             tt = self.collection(name)
             return tt and (tt, f"Object(__p => {self.from_expr(tt, '__p')})")
+        if name.startswith(REFERENCE):
+            tt = self.reference(name)
+            return tt and (tt, f"Struct<{tt}>()")
         k = self.by_dotted.get(name)
         c = self.classes.get(k) if k else None
         if c is None:
@@ -248,6 +253,13 @@ class Gen:
         if how == "ptr":
             return tt, "Pointer"
         return tt, f"{'Struct' if self.has_objects(k) else 'Value'}<{tt}>()"
+
+    def reference(self, name):
+        plain = self.structs.get(REFERENCE[:-1])
+        if plain is None or not name.endswith(">"):
+            return None
+        wrapper = self.wrap.get(self.by_dotted.get(name[len(REFERENCE):-1]))
+        return f"global::H3Lib.GameRef<{wrapper}>" if wrapper else plain
 
     def has_objects(self, k):
         """Whether a struct has objects in it, or something we don't know."""
@@ -283,6 +295,9 @@ class Gen:
         if k == 29 or (k == 21 and t["name"].startswith(tuple(COLLECTIONS))):
             tt = self.collection(t["name"])
             return (tt, "wrap") if tt else ("nint", "ptr")
+        if k == 21 and t["name"].startswith(REFERENCE):
+            tt = self.reference(t["name"])
+            return (tt, "struct") if tt else None
         if k == 17:
             if cls in self.enums:
                 return self.enums[cls], "enum"
@@ -443,7 +458,7 @@ class Gen:
             out.append(f"[global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = {c['size']})]")
             out.append(f"public unsafe partial struct {simple}\n{{")
         else:
-            out.append(f"public unsafe partial class {simple} : {base}\n{{")
+            out.append(f"public unsafe partial class {simple} : {base}, global::H3Lib.IWrapper<{simple}>\n{{")
             out.append(f"    public {simple}(nint ptr) : base(ptr) {{ }}")
             out.append(f"    public static {is_new}{simple}? From(nint p) => p == 0 ? null : new {simple}(p);")
         out.append(f"    static class M {{ public static readonly global::H3Lib.Il2CppClass Class = {self.lookup_expr(c)}; }}")

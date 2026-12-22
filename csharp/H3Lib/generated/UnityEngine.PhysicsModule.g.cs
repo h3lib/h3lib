@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.BoxCollider (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class BoxCollider : global::H3Game.UnityEngine.Collider
+    public unsafe partial class BoxCollider : global::H3Game.UnityEngine.Collider, global::H3Lib.IWrapper<BoxCollider>
     {
         public BoxCollider(nint ptr) : base(ptr) { }
         public static new BoxCollider? From(nint p) => p == 0 ? null : new BoxCollider(p);
@@ -107,7 +107,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.CapsuleCollider (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class CapsuleCollider : global::H3Game.UnityEngine.Collider
+    public unsafe partial class CapsuleCollider : global::H3Game.UnityEngine.Collider, global::H3Lib.IWrapper<CapsuleCollider>
     {
         public CapsuleCollider(nint ptr) : base(ptr) { }
         public static new CapsuleCollider? From(nint p) => p == 0 ? null : new CapsuleCollider(p);
@@ -278,7 +278,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.CharacterController (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class CharacterController : global::H3Game.UnityEngine.Collider
+    public unsafe partial class CharacterController : global::H3Game.UnityEngine.Collider, global::H3Lib.IWrapper<CharacterController>
     {
         public CharacterController(nint ptr) : base(ptr) { }
         public static new CharacterController? From(nint p) => p == 0 ? null : new CharacterController(p);
@@ -497,7 +497,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.CharacterJoint (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class CharacterJoint : global::H3Game.UnityEngine.Joint
+    public unsafe partial class CharacterJoint : global::H3Game.UnityEngine.Joint, global::H3Lib.IWrapper<CharacterJoint>
     {
         public CharacterJoint(nint ptr) : base(ptr) { }
         public static new CharacterJoint? From(nint p) => p == 0 ? null : new CharacterJoint(p);
@@ -812,7 +812,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Collider (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class Collider : global::H3Game.UnityEngine.Component
+    public unsafe partial class Collider : global::H3Game.UnityEngine.Component, global::H3Lib.IWrapper<Collider>
     {
         public Collider(nint ptr) : base(ptr) { }
         public static new Collider? From(nint p) => p == 0 ? null : new Collider(p);
@@ -1101,7 +1101,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Collision (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class Collision : global::H3Lib.Il2CppObject
+    public unsafe partial class Collision : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Collision>
     {
         public Collision(nint ptr) : base(ptr) { }
         public static Collision? From(nint p) => p == 0 ? null : new Collision(p);
@@ -1298,7 +1298,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.ConfigurableJoint (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class ConfigurableJoint : global::H3Game.UnityEngine.Joint
+    public unsafe partial class ConfigurableJoint : global::H3Game.UnityEngine.Joint, global::H3Lib.IWrapper<ConfigurableJoint>
     {
         public ConfigurableJoint(nint ptr) : base(ptr) { }
         public static new ConfigurableJoint? From(nint p) => p == 0 ? null : new ConfigurableJoint(p);
@@ -2971,7 +2971,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.ControllerColliderHit (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class ControllerColliderHit : global::H3Lib.Il2CppObject
+    public unsafe partial class ControllerColliderHit : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ControllerColliderHit>
     {
         public ControllerColliderHit(nint ptr) : base(ptr) { }
         public static ControllerColliderHit? From(nint p) => p == 0 ? null : new ControllerColliderHit(p);
@@ -3001,7 +3001,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.FixedJoint (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class FixedJoint : global::H3Game.UnityEngine.Joint
+    public unsafe partial class FixedJoint : global::H3Game.UnityEngine.Joint, global::H3Lib.IWrapper<FixedJoint>
     {
         public FixedJoint(nint ptr) : base(ptr) { }
         public static new FixedJoint? From(nint p) => p == 0 ? null : new FixedJoint(p);
@@ -3018,7 +3018,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.HingeJoint (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class HingeJoint : global::H3Game.UnityEngine.Joint
+    public unsafe partial class HingeJoint : global::H3Game.UnityEngine.Joint, global::H3Lib.IWrapper<HingeJoint>
     {
         public HingeJoint(nint ptr) : base(ptr) { }
         public static new HingeJoint? From(nint p) => p == 0 ? null : new HingeJoint(p);
@@ -3373,7 +3373,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Joint (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class Joint : global::H3Game.UnityEngine.Component
+    public unsafe partial class Joint : global::H3Game.UnityEngine.Component, global::H3Lib.IWrapper<Joint>
     {
         public Joint(nint ptr) : base(ptr) { }
         public static new Joint? From(nint p) => p == 0 ? null : new Joint(p);
@@ -4034,7 +4034,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.MeshCollider (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class MeshCollider : global::H3Game.UnityEngine.Collider
+    public unsafe partial class MeshCollider : global::H3Game.UnityEngine.Collider, global::H3Lib.IWrapper<MeshCollider>
     {
         public MeshCollider(nint ptr) : base(ptr) { }
         public static new MeshCollider? From(nint p) => p == 0 ? null : new MeshCollider(p);
@@ -4189,7 +4189,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Physics (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class Physics : global::H3Lib.Il2CppObject
+    public unsafe partial class Physics : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Physics>
     {
         public Physics(nint ptr) : base(ptr) { }
         public static Physics? From(nint p) => p == 0 ? null : new Physics(p);
@@ -5701,7 +5701,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Physics/ContactEventDelegate (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class Physics_ContactEventDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class Physics_ContactEventDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Physics_ContactEventDelegate>
     {
         public Physics_ContactEventDelegate(nint ptr) : base(ptr) { }
         public static Physics_ContactEventDelegate? From(nint p) => p == 0 ? null : new Physics_ContactEventDelegate(p);
@@ -5710,7 +5710,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.PhysicsMaterial (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class PhysicsMaterial : global::H3Game.UnityEngine.Object
+    public unsafe partial class PhysicsMaterial : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<PhysicsMaterial>
     {
         public PhysicsMaterial(nint ptr) : base(ptr) { }
         public static new PhysicsMaterial? From(nint p) => p == 0 ? null : new PhysicsMaterial(p);
@@ -6529,7 +6529,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.PhysicsSceneExtensions (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class PhysicsSceneExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class PhysicsSceneExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PhysicsSceneExtensions>
     {
         public PhysicsSceneExtensions(nint ptr) : base(ptr) { }
         public static PhysicsSceneExtensions? From(nint p) => p == 0 ? null : new PhysicsSceneExtensions(p);
@@ -6832,7 +6832,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Rigidbody (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class Rigidbody : global::H3Game.UnityEngine.Component
+    public unsafe partial class Rigidbody : global::H3Game.UnityEngine.Component, global::H3Lib.IWrapper<Rigidbody>
     {
         public Rigidbody(nint ptr) : base(ptr) { }
         public static new Rigidbody? From(nint p) => p == 0 ? null : new Rigidbody(p);
@@ -8087,7 +8087,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.SphereCollider (UnityEngine.PhysicsModule.dll)
-    public unsafe partial class SphereCollider : global::H3Game.UnityEngine.Collider
+    public unsafe partial class SphereCollider : global::H3Game.UnityEngine.Collider, global::H3Lib.IWrapper<SphereCollider>
     {
         public SphereCollider(nint ptr) : base(ptr) { }
         public static new SphereCollider? From(nint p) => p == 0 ? null : new SphereCollider(p);

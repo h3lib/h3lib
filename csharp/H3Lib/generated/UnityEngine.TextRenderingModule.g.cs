@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.Font (UnityEngine.TextRenderingModule.dll)
-    public unsafe partial class Font : global::H3Game.UnityEngine.Object
+    public unsafe partial class Font : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<Font>
     {
         public Font(nint ptr) : base(ptr) { }
         public static new Font? From(nint p) => p == 0 ? null : new Font(p);
@@ -217,7 +217,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Font/FontTextureRebuildCallback (UnityEngine.TextRenderingModule.dll)
-    public unsafe partial class Font_FontTextureRebuildCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class Font_FontTextureRebuildCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Font_FontTextureRebuildCallback>
     {
         public Font_FontTextureRebuildCallback(nint ptr) : base(ptr) { }
         public static Font_FontTextureRebuildCallback? From(nint p) => p == 0 ? null : new Font_FontTextureRebuildCallback(p);
@@ -351,7 +351,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TextGenerator (UnityEngine.TextRenderingModule.dll)
-    public unsafe partial class TextGenerator : global::H3Lib.Il2CppObject
+    public unsafe partial class TextGenerator : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextGenerator>
     {
         public TextGenerator(nint ptr) : base(ptr) { }
         public static TextGenerator? From(nint p) => p == 0 ? null : new TextGenerator(p);
@@ -795,7 +795,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TextGenerator/BindingsMarshaller (UnityEngine.TextRenderingModule.dll)
-    public unsafe partial class TextGenerator_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class TextGenerator_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TextGenerator_BindingsMarshaller>
     {
         public TextGenerator_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static TextGenerator_BindingsMarshaller? From(nint p) => p == 0 ? null : new TextGenerator_BindingsMarshaller(p);
@@ -824,7 +824,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TextMesh (UnityEngine.TextRenderingModule.dll)
-    public unsafe partial class TextMesh : global::H3Game.UnityEngine.Component
+    public unsafe partial class TextMesh : global::H3Game.UnityEngine.Component, global::H3Lib.IWrapper<TextMesh>
     {
         public TextMesh(nint ptr) : base(ptr) { }
         public static new TextMesh? From(nint p) => p == 0 ? null : new TextMesh(p);

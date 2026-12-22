@@ -16,7 +16,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.ConcreteTypeVisitor (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ConcreteTypeVisitor : global::H3Lib.Il2CppObject
+    public unsafe partial class ConcreteTypeVisitor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ConcreteTypeVisitor>
     {
         public ConcreteTypeVisitor(nint ptr) : base(ptr) { }
         public static ConcreteTypeVisitor? From(nint p) => p == 0 ? null : new ConcreteTypeVisitor(p);
@@ -103,7 +103,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.ConversionRegistry/ConverterKeyComparer (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ConversionRegistry_ConverterKeyComparer : global::H3Lib.Il2CppObject
+    public unsafe partial class ConversionRegistry_ConverterKeyComparer : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ConversionRegistry_ConverterKeyComparer>
     {
         public ConversionRegistry_ConverterKeyComparer(nint ptr) : base(ptr) { }
         public static ConversionRegistry_ConverterKeyComparer? From(nint p) => p == 0 ? null : new ConversionRegistry_ConverterKeyComparer(p);
@@ -137,7 +137,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.CreatePropertyAttribute (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class CreatePropertyAttribute : global::H3Game.UnityEngine.Scripting.RequiredMemberAttribute
+    public unsafe partial class CreatePropertyAttribute : global::H3Game.UnityEngine.Scripting.RequiredMemberAttribute, global::H3Lib.IWrapper<CreatePropertyAttribute>
     {
         public CreatePropertyAttribute(nint ptr) : base(ptr) { }
         public static new CreatePropertyAttribute? From(nint p) => p == 0 ? null : new CreatePropertyAttribute(p);
@@ -164,7 +164,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.DontCreatePropertyAttribute (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class DontCreatePropertyAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class DontCreatePropertyAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DontCreatePropertyAttribute>
     {
         public DontCreatePropertyAttribute(nint ptr) : base(ptr) { }
         public static DontCreatePropertyAttribute? From(nint p) => p == 0 ? null : new DontCreatePropertyAttribute(p);
@@ -184,7 +184,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.GeneratePropertyBagsForTypesQualifiedWithAttribute (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class GeneratePropertyBagsForTypesQualifiedWithAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class GeneratePropertyBagsForTypesQualifiedWithAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GeneratePropertyBagsForTypesQualifiedWithAttribute>
     {
         public GeneratePropertyBagsForTypesQualifiedWithAttribute(nint ptr) : base(ptr) { }
         public static GeneratePropertyBagsForTypesQualifiedWithAttribute? From(nint p) => p == 0 ? null : new GeneratePropertyBagsForTypesQualifiedWithAttribute(p);
@@ -210,7 +210,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.InvalidContainerTypeException (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class InvalidContainerTypeException : global::H3Lib.Il2CppObject
+    public unsafe partial class InvalidContainerTypeException : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InvalidContainerTypeException>
     {
         public InvalidContainerTypeException(nint ptr) : base(ptr) { }
         public static InvalidContainerTypeException? From(nint p) => p == 0 ? null : new InvalidContainerTypeException(p);
@@ -233,7 +233,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.MissingPropertyBagException (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class MissingPropertyBagException : global::H3Lib.Il2CppObject
+    public unsafe partial class MissingPropertyBagException : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MissingPropertyBagException>
     {
         public MissingPropertyBagException(nint ptr) : base(ptr) { }
         public static MissingPropertyBagException? From(nint p) => p == 0 ? null : new MissingPropertyBagException(p);
@@ -256,7 +256,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.PathVisitor (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class PathVisitor : global::H3Lib.Il2CppObject
+    public unsafe partial class PathVisitor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PathVisitor>
     {
         public PathVisitor(nint ptr) : base(ptr) { }
         public static PathVisitor? From(nint p) => p == 0 ? null : new PathVisitor(p);
@@ -362,7 +362,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.PropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class PropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class PropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PropertyBag>
     {
         public PropertyBag(nint ptr) : base(ptr) { }
         public static PropertyBag? From(nint p) => p == 0 ? null : new PropertyBag(p);
@@ -385,7 +385,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.PropertyContainer (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class PropertyContainer : global::H3Lib.Il2CppObject
+    public unsafe partial class PropertyContainer : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PropertyContainer>
     {
         public PropertyContainer(nint ptr) : base(ptr) { }
         public static PropertyContainer? From(nint p) => p == 0 ? null : new PropertyContainer(p);
@@ -394,7 +394,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.PropertyContainer/GetPropertyVisitor (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class PropertyContainer_GetPropertyVisitor : global::H3Game.Unity.Properties.PathVisitor
+    public unsafe partial class PropertyContainer_GetPropertyVisitor : global::H3Game.Unity.Properties.PathVisitor, global::H3Lib.IWrapper<PropertyContainer_GetPropertyVisitor>
     {
         public PropertyContainer_GetPropertyVisitor(nint ptr) : base(ptr) { }
         public static new PropertyContainer_GetPropertyVisitor? From(nint p) => p == 0 ? null : new PropertyContainer_GetPropertyVisitor(p);
@@ -735,7 +735,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.PropertyVisitor (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class PropertyVisitor : global::H3Lib.Il2CppObject
+    public unsafe partial class PropertyVisitor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PropertyVisitor>
     {
         public PropertyVisitor(nint ptr) : base(ptr) { }
         public static PropertyVisitor? From(nint p) => p == 0 ? null : new PropertyVisitor(p);
@@ -760,7 +760,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.TypeConversion (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class TypeConversion : global::H3Lib.Il2CppObject
+    public unsafe partial class TypeConversion : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TypeConversion>
     {
         public TypeConversion(nint ptr) : base(ptr) { }
         public static TypeConversion? From(nint p) => p == 0 ? null : new TypeConversion(p);
@@ -786,7 +786,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.TypeConversion/PrimitiveConverters (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class TypeConversion_PrimitiveConverters : global::H3Lib.Il2CppObject
+    public unsafe partial class TypeConversion_PrimitiveConverters : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TypeConversion_PrimitiveConverters>
     {
         public TypeConversion_PrimitiveConverters(nint ptr) : base(ptr) { }
         public static TypeConversion_PrimitiveConverters? From(nint p) => p == 0 ? null : new TypeConversion_PrimitiveConverters(p);
@@ -912,7 +912,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.TypeTraits (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class TypeTraits : global::H3Lib.Il2CppObject
+    public unsafe partial class TypeTraits : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TypeTraits>
     {
         public TypeTraits(nint ptr) : base(ptr) { }
         public static TypeTraits? From(nint p) => p == 0 ? null : new TypeTraits(p);
@@ -935,7 +935,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.TypeUtility (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class TypeUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class TypeUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TypeUtility>
     {
         public TypeUtility(nint ptr) : base(ptr) { }
         public static TypeUtility? From(nint p) => p == 0 ? null : new TypeUtility(p);
@@ -1048,7 +1048,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.TypeUtility/NonConstructable (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class TypeUtility_NonConstructable : global::H3Lib.Il2CppObject
+    public unsafe partial class TypeUtility_NonConstructable : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TypeUtility_NonConstructable>
     {
         public TypeUtility_NonConstructable(nint ptr) : base(ptr) { }
         public static TypeUtility_NonConstructable? From(nint p) => p == 0 ? null : new TypeUtility_NonConstructable(p);
@@ -1079,7 +1079,7 @@ namespace H3Game.Unity.Properties
     }
 
     // Unity.Properties.TypeUtility/TypeConstructorVisitor (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class TypeUtility_TypeConstructorVisitor : global::H3Lib.Il2CppObject
+    public unsafe partial class TypeUtility_TypeConstructorVisitor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TypeUtility_TypeConstructorVisitor>
     {
         public TypeUtility_TypeConstructorVisitor(nint ptr) : base(ptr) { }
         public static TypeUtility_TypeConstructorVisitor? From(nint p) => p == 0 ? null : new TypeUtility_TypeConstructorVisitor(p);
@@ -1136,7 +1136,7 @@ namespace H3Game.Unity.Properties
 namespace H3Game.Unity.Properties.Internal
 {
     // Unity.Properties.Internal.BoundsIntPropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class BoundsIntPropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class BoundsIntPropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BoundsIntPropertyBag>
     {
         public BoundsIntPropertyBag(nint ptr) : base(ptr) { }
         public static BoundsIntPropertyBag? From(nint p) => p == 0 ? null : new BoundsIntPropertyBag(p);
@@ -1145,7 +1145,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.BoundsIntPropertyBag/PositionProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class BoundsIntPropertyBag_PositionProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class BoundsIntPropertyBag_PositionProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BoundsIntPropertyBag_PositionProperty>
     {
         public BoundsIntPropertyBag_PositionProperty(nint ptr) : base(ptr) { }
         public static BoundsIntPropertyBag_PositionProperty? From(nint p) => p == 0 ? null : new BoundsIntPropertyBag_PositionProperty(p);
@@ -1204,7 +1204,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.BoundsIntPropertyBag/SizeProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class BoundsIntPropertyBag_SizeProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class BoundsIntPropertyBag_SizeProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BoundsIntPropertyBag_SizeProperty>
     {
         public BoundsIntPropertyBag_SizeProperty(nint ptr) : base(ptr) { }
         public static BoundsIntPropertyBag_SizeProperty? From(nint p) => p == 0 ? null : new BoundsIntPropertyBag_SizeProperty(p);
@@ -1263,7 +1263,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.BoundsPropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class BoundsPropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class BoundsPropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BoundsPropertyBag>
     {
         public BoundsPropertyBag(nint ptr) : base(ptr) { }
         public static BoundsPropertyBag? From(nint p) => p == 0 ? null : new BoundsPropertyBag(p);
@@ -1272,7 +1272,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.BoundsPropertyBag/CenterProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class BoundsPropertyBag_CenterProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class BoundsPropertyBag_CenterProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BoundsPropertyBag_CenterProperty>
     {
         public BoundsPropertyBag_CenterProperty(nint ptr) : base(ptr) { }
         public static BoundsPropertyBag_CenterProperty? From(nint p) => p == 0 ? null : new BoundsPropertyBag_CenterProperty(p);
@@ -1331,7 +1331,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.BoundsPropertyBag/ExtentsProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class BoundsPropertyBag_ExtentsProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class BoundsPropertyBag_ExtentsProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BoundsPropertyBag_ExtentsProperty>
     {
         public BoundsPropertyBag_ExtentsProperty(nint ptr) : base(ptr) { }
         public static BoundsPropertyBag_ExtentsProperty? From(nint p) => p == 0 ? null : new BoundsPropertyBag_ExtentsProperty(p);
@@ -1390,7 +1390,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.ColorPropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ColorPropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class ColorPropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ColorPropertyBag>
     {
         public ColorPropertyBag(nint ptr) : base(ptr) { }
         public static ColorPropertyBag? From(nint p) => p == 0 ? null : new ColorPropertyBag(p);
@@ -1399,7 +1399,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.ColorPropertyBag/AProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ColorPropertyBag_AProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class ColorPropertyBag_AProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ColorPropertyBag_AProperty>
     {
         public ColorPropertyBag_AProperty(nint ptr) : base(ptr) { }
         public static ColorPropertyBag_AProperty? From(nint p) => p == 0 ? null : new ColorPropertyBag_AProperty(p);
@@ -1458,7 +1458,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.ColorPropertyBag/BProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ColorPropertyBag_BProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class ColorPropertyBag_BProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ColorPropertyBag_BProperty>
     {
         public ColorPropertyBag_BProperty(nint ptr) : base(ptr) { }
         public static ColorPropertyBag_BProperty? From(nint p) => p == 0 ? null : new ColorPropertyBag_BProperty(p);
@@ -1517,7 +1517,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.ColorPropertyBag/GProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ColorPropertyBag_GProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class ColorPropertyBag_GProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ColorPropertyBag_GProperty>
     {
         public ColorPropertyBag_GProperty(nint ptr) : base(ptr) { }
         public static ColorPropertyBag_GProperty? From(nint p) => p == 0 ? null : new ColorPropertyBag_GProperty(p);
@@ -1576,7 +1576,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.ColorPropertyBag/RProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ColorPropertyBag_RProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class ColorPropertyBag_RProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ColorPropertyBag_RProperty>
     {
         public ColorPropertyBag_RProperty(nint ptr) : base(ptr) { }
         public static ColorPropertyBag_RProperty? From(nint p) => p == 0 ? null : new ColorPropertyBag_RProperty(p);
@@ -1635,7 +1635,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.PropertiesInitialization (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class PropertiesInitialization : global::H3Lib.Il2CppObject
+    public unsafe partial class PropertiesInitialization : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PropertiesInitialization>
     {
         public PropertiesInitialization(nint ptr) : base(ptr) { }
         public static PropertiesInitialization? From(nint p) => p == 0 ? null : new PropertiesInitialization(p);
@@ -1655,7 +1655,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.PropertyBagStore (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class PropertyBagStore : global::H3Lib.Il2CppObject
+    public unsafe partial class PropertyBagStore : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PropertyBagStore>
     {
         public PropertyBagStore(nint ptr) : base(ptr) { }
         public static PropertyBagStore? From(nint p) => p == 0 ? null : new PropertyBagStore(p);
@@ -1780,7 +1780,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectIntPropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectIntPropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class RectIntPropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectIntPropertyBag>
     {
         public RectIntPropertyBag(nint ptr) : base(ptr) { }
         public static RectIntPropertyBag? From(nint p) => p == 0 ? null : new RectIntPropertyBag(p);
@@ -1789,7 +1789,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectIntPropertyBag/HeightProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectIntPropertyBag_HeightProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class RectIntPropertyBag_HeightProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectIntPropertyBag_HeightProperty>
     {
         public RectIntPropertyBag_HeightProperty(nint ptr) : base(ptr) { }
         public static RectIntPropertyBag_HeightProperty? From(nint p) => p == 0 ? null : new RectIntPropertyBag_HeightProperty(p);
@@ -1848,7 +1848,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectIntPropertyBag/WidthProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectIntPropertyBag_WidthProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class RectIntPropertyBag_WidthProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectIntPropertyBag_WidthProperty>
     {
         public RectIntPropertyBag_WidthProperty(nint ptr) : base(ptr) { }
         public static RectIntPropertyBag_WidthProperty? From(nint p) => p == 0 ? null : new RectIntPropertyBag_WidthProperty(p);
@@ -1907,7 +1907,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectIntPropertyBag/XProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectIntPropertyBag_XProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class RectIntPropertyBag_XProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectIntPropertyBag_XProperty>
     {
         public RectIntPropertyBag_XProperty(nint ptr) : base(ptr) { }
         public static RectIntPropertyBag_XProperty? From(nint p) => p == 0 ? null : new RectIntPropertyBag_XProperty(p);
@@ -1966,7 +1966,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectIntPropertyBag/YProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectIntPropertyBag_YProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class RectIntPropertyBag_YProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectIntPropertyBag_YProperty>
     {
         public RectIntPropertyBag_YProperty(nint ptr) : base(ptr) { }
         public static RectIntPropertyBag_YProperty? From(nint p) => p == 0 ? null : new RectIntPropertyBag_YProperty(p);
@@ -2025,7 +2025,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectPropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectPropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class RectPropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectPropertyBag>
     {
         public RectPropertyBag(nint ptr) : base(ptr) { }
         public static RectPropertyBag? From(nint p) => p == 0 ? null : new RectPropertyBag(p);
@@ -2034,7 +2034,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectPropertyBag/HeightProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectPropertyBag_HeightProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class RectPropertyBag_HeightProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectPropertyBag_HeightProperty>
     {
         public RectPropertyBag_HeightProperty(nint ptr) : base(ptr) { }
         public static RectPropertyBag_HeightProperty? From(nint p) => p == 0 ? null : new RectPropertyBag_HeightProperty(p);
@@ -2093,7 +2093,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectPropertyBag/WidthProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectPropertyBag_WidthProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class RectPropertyBag_WidthProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectPropertyBag_WidthProperty>
     {
         public RectPropertyBag_WidthProperty(nint ptr) : base(ptr) { }
         public static RectPropertyBag_WidthProperty? From(nint p) => p == 0 ? null : new RectPropertyBag_WidthProperty(p);
@@ -2152,7 +2152,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectPropertyBag/XProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectPropertyBag_XProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class RectPropertyBag_XProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectPropertyBag_XProperty>
     {
         public RectPropertyBag_XProperty(nint ptr) : base(ptr) { }
         public static RectPropertyBag_XProperty? From(nint p) => p == 0 ? null : new RectPropertyBag_XProperty(p);
@@ -2211,7 +2211,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.RectPropertyBag/YProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class RectPropertyBag_YProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class RectPropertyBag_YProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectPropertyBag_YProperty>
     {
         public RectPropertyBag_YProperty(nint ptr) : base(ptr) { }
         public static RectPropertyBag_YProperty? From(nint p) => p == 0 ? null : new RectPropertyBag_YProperty(p);
@@ -2270,7 +2270,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.ReflectedPropertyBagAttribute (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ReflectedPropertyBagAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectedPropertyBagAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectedPropertyBagAttribute>
     {
         public ReflectedPropertyBagAttribute(nint ptr) : base(ptr) { }
         public static ReflectedPropertyBagAttribute? From(nint p) => p == 0 ? null : new ReflectedPropertyBagAttribute(p);
@@ -2279,7 +2279,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.ReflectedPropertyBagProvider (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ReflectedPropertyBagProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectedPropertyBagProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectedPropertyBagProvider>
     {
         public ReflectedPropertyBagProvider(nint ptr) : base(ptr) { }
         public static ReflectedPropertyBagProvider? From(nint p) => p == 0 ? null : new ReflectedPropertyBagProvider(p);
@@ -2362,7 +2362,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.ReflectionUtilities (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class ReflectionUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectionUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectionUtilities>
     {
         public ReflectionUtilities(nint ptr) : base(ptr) { }
         public static ReflectionUtilities? From(nint p) => p == 0 ? null : new ReflectionUtilities(p);
@@ -2385,7 +2385,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.SystemVersionPropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class SystemVersionPropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class SystemVersionPropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SystemVersionPropertyBag>
     {
         public SystemVersionPropertyBag(nint ptr) : base(ptr) { }
         public static SystemVersionPropertyBag? From(nint p) => p == 0 ? null : new SystemVersionPropertyBag(p);
@@ -2394,7 +2394,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.SystemVersionPropertyBag/BuildProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class SystemVersionPropertyBag_BuildProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class SystemVersionPropertyBag_BuildProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SystemVersionPropertyBag_BuildProperty>
     {
         public SystemVersionPropertyBag_BuildProperty(nint ptr) : base(ptr) { }
         public static SystemVersionPropertyBag_BuildProperty? From(nint p) => p == 0 ? null : new SystemVersionPropertyBag_BuildProperty(p);
@@ -2453,7 +2453,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.SystemVersionPropertyBag/MajorProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class SystemVersionPropertyBag_MajorProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class SystemVersionPropertyBag_MajorProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SystemVersionPropertyBag_MajorProperty>
     {
         public SystemVersionPropertyBag_MajorProperty(nint ptr) : base(ptr) { }
         public static SystemVersionPropertyBag_MajorProperty? From(nint p) => p == 0 ? null : new SystemVersionPropertyBag_MajorProperty(p);
@@ -2512,7 +2512,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.SystemVersionPropertyBag/MinorProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class SystemVersionPropertyBag_MinorProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class SystemVersionPropertyBag_MinorProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SystemVersionPropertyBag_MinorProperty>
     {
         public SystemVersionPropertyBag_MinorProperty(nint ptr) : base(ptr) { }
         public static SystemVersionPropertyBag_MinorProperty? From(nint p) => p == 0 ? null : new SystemVersionPropertyBag_MinorProperty(p);
@@ -2571,7 +2571,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.SystemVersionPropertyBag/RevisionProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class SystemVersionPropertyBag_RevisionProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class SystemVersionPropertyBag_RevisionProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SystemVersionPropertyBag_RevisionProperty>
     {
         public SystemVersionPropertyBag_RevisionProperty(nint ptr) : base(ptr) { }
         public static SystemVersionPropertyBag_RevisionProperty? From(nint p) => p == 0 ? null : new SystemVersionPropertyBag_RevisionProperty(p);
@@ -2630,7 +2630,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector2IntPropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector2IntPropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector2IntPropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector2IntPropertyBag>
     {
         public Vector2IntPropertyBag(nint ptr) : base(ptr) { }
         public static Vector2IntPropertyBag? From(nint p) => p == 0 ? null : new Vector2IntPropertyBag(p);
@@ -2639,7 +2639,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector2IntPropertyBag/XProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector2IntPropertyBag_XProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector2IntPropertyBag_XProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector2IntPropertyBag_XProperty>
     {
         public Vector2IntPropertyBag_XProperty(nint ptr) : base(ptr) { }
         public static Vector2IntPropertyBag_XProperty? From(nint p) => p == 0 ? null : new Vector2IntPropertyBag_XProperty(p);
@@ -2698,7 +2698,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector2IntPropertyBag/YProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector2IntPropertyBag_YProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector2IntPropertyBag_YProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector2IntPropertyBag_YProperty>
     {
         public Vector2IntPropertyBag_YProperty(nint ptr) : base(ptr) { }
         public static Vector2IntPropertyBag_YProperty? From(nint p) => p == 0 ? null : new Vector2IntPropertyBag_YProperty(p);
@@ -2757,7 +2757,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector2PropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector2PropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector2PropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector2PropertyBag>
     {
         public Vector2PropertyBag(nint ptr) : base(ptr) { }
         public static Vector2PropertyBag? From(nint p) => p == 0 ? null : new Vector2PropertyBag(p);
@@ -2766,7 +2766,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector2PropertyBag/XProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector2PropertyBag_XProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector2PropertyBag_XProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector2PropertyBag_XProperty>
     {
         public Vector2PropertyBag_XProperty(nint ptr) : base(ptr) { }
         public static Vector2PropertyBag_XProperty? From(nint p) => p == 0 ? null : new Vector2PropertyBag_XProperty(p);
@@ -2825,7 +2825,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector2PropertyBag/YProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector2PropertyBag_YProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector2PropertyBag_YProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector2PropertyBag_YProperty>
     {
         public Vector2PropertyBag_YProperty(nint ptr) : base(ptr) { }
         public static Vector2PropertyBag_YProperty? From(nint p) => p == 0 ? null : new Vector2PropertyBag_YProperty(p);
@@ -2884,7 +2884,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector3IntPropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector3IntPropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector3IntPropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector3IntPropertyBag>
     {
         public Vector3IntPropertyBag(nint ptr) : base(ptr) { }
         public static Vector3IntPropertyBag? From(nint p) => p == 0 ? null : new Vector3IntPropertyBag(p);
@@ -2893,7 +2893,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector3IntPropertyBag/XProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector3IntPropertyBag_XProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector3IntPropertyBag_XProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector3IntPropertyBag_XProperty>
     {
         public Vector3IntPropertyBag_XProperty(nint ptr) : base(ptr) { }
         public static Vector3IntPropertyBag_XProperty? From(nint p) => p == 0 ? null : new Vector3IntPropertyBag_XProperty(p);
@@ -2952,7 +2952,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector3IntPropertyBag/YProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector3IntPropertyBag_YProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector3IntPropertyBag_YProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector3IntPropertyBag_YProperty>
     {
         public Vector3IntPropertyBag_YProperty(nint ptr) : base(ptr) { }
         public static Vector3IntPropertyBag_YProperty? From(nint p) => p == 0 ? null : new Vector3IntPropertyBag_YProperty(p);
@@ -3011,7 +3011,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector3IntPropertyBag/ZProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector3IntPropertyBag_ZProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector3IntPropertyBag_ZProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector3IntPropertyBag_ZProperty>
     {
         public Vector3IntPropertyBag_ZProperty(nint ptr) : base(ptr) { }
         public static Vector3IntPropertyBag_ZProperty? From(nint p) => p == 0 ? null : new Vector3IntPropertyBag_ZProperty(p);
@@ -3070,7 +3070,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector3PropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector3PropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector3PropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector3PropertyBag>
     {
         public Vector3PropertyBag(nint ptr) : base(ptr) { }
         public static Vector3PropertyBag? From(nint p) => p == 0 ? null : new Vector3PropertyBag(p);
@@ -3079,7 +3079,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector3PropertyBag/XProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector3PropertyBag_XProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector3PropertyBag_XProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector3PropertyBag_XProperty>
     {
         public Vector3PropertyBag_XProperty(nint ptr) : base(ptr) { }
         public static Vector3PropertyBag_XProperty? From(nint p) => p == 0 ? null : new Vector3PropertyBag_XProperty(p);
@@ -3138,7 +3138,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector3PropertyBag/YProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector3PropertyBag_YProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector3PropertyBag_YProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector3PropertyBag_YProperty>
     {
         public Vector3PropertyBag_YProperty(nint ptr) : base(ptr) { }
         public static Vector3PropertyBag_YProperty? From(nint p) => p == 0 ? null : new Vector3PropertyBag_YProperty(p);
@@ -3197,7 +3197,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector3PropertyBag/ZProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector3PropertyBag_ZProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector3PropertyBag_ZProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector3PropertyBag_ZProperty>
     {
         public Vector3PropertyBag_ZProperty(nint ptr) : base(ptr) { }
         public static Vector3PropertyBag_ZProperty? From(nint p) => p == 0 ? null : new Vector3PropertyBag_ZProperty(p);
@@ -3256,7 +3256,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector4PropertyBag (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector4PropertyBag : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector4PropertyBag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector4PropertyBag>
     {
         public Vector4PropertyBag(nint ptr) : base(ptr) { }
         public static Vector4PropertyBag? From(nint p) => p == 0 ? null : new Vector4PropertyBag(p);
@@ -3265,7 +3265,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector4PropertyBag/WProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector4PropertyBag_WProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector4PropertyBag_WProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector4PropertyBag_WProperty>
     {
         public Vector4PropertyBag_WProperty(nint ptr) : base(ptr) { }
         public static Vector4PropertyBag_WProperty? From(nint p) => p == 0 ? null : new Vector4PropertyBag_WProperty(p);
@@ -3324,7 +3324,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector4PropertyBag/XProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector4PropertyBag_XProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector4PropertyBag_XProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector4PropertyBag_XProperty>
     {
         public Vector4PropertyBag_XProperty(nint ptr) : base(ptr) { }
         public static Vector4PropertyBag_XProperty? From(nint p) => p == 0 ? null : new Vector4PropertyBag_XProperty(p);
@@ -3383,7 +3383,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector4PropertyBag/YProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector4PropertyBag_YProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector4PropertyBag_YProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector4PropertyBag_YProperty>
     {
         public Vector4PropertyBag_YProperty(nint ptr) : base(ptr) { }
         public static Vector4PropertyBag_YProperty? From(nint p) => p == 0 ? null : new Vector4PropertyBag_YProperty(p);
@@ -3442,7 +3442,7 @@ namespace H3Game.Unity.Properties.Internal
     }
 
     // Unity.Properties.Internal.Vector4PropertyBag/ZProperty (UnityEngine.PropertiesModule.dll)
-    public unsafe partial class Vector4PropertyBag_ZProperty : global::H3Lib.Il2CppObject
+    public unsafe partial class Vector4PropertyBag_ZProperty : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Vector4PropertyBag_ZProperty>
     {
         public Vector4PropertyBag_ZProperty(nint ptr) : base(ptr) { }
         public static Vector4PropertyBag_ZProperty? From(nint p) => p == 0 ? null : new Vector4PropertyBag_ZProperty(p);

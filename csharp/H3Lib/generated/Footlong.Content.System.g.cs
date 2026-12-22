@@ -6,7 +6,7 @@
 namespace H3Game.Footlong.Content
 {
     // Footlong.Content.AsyncExtensions (Footlong.Content.System.dll)
-    public unsafe partial class AsyncExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class AsyncExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AsyncExtensions>
     {
         public AsyncExtensions(nint ptr) : base(ptr) { }
         public static AsyncExtensions? From(nint p) => p == 0 ? null : new AsyncExtensions(p);
@@ -81,7 +81,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ContentAssetOrganization (Footlong.Content.System.dll)
-    public unsafe partial class ContentAssetOrganization : global::H3Lib.Il2CppObject
+    public unsafe partial class ContentAssetOrganization : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ContentAssetOrganization>
     {
         public ContentAssetOrganization(nint ptr) : base(ptr) { }
         public static ContentAssetOrganization? From(nint p) => p == 0 ? null : new ContentAssetOrganization(p);
@@ -110,7 +110,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ContentLoadManager (Footlong.Content.System.dll)
-    public unsafe partial class ContentLoadManager : global::H3Lib.Il2CppObject
+    public unsafe partial class ContentLoadManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ContentLoadManager>
     {
         public ContentLoadManager(nint ptr) : base(ptr) { }
         public static ContentLoadManager? From(nint p) => p == 0 ? null : new ContentLoadManager(p);
@@ -396,7 +396,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ContentLoadManager/AssetLoadData (Footlong.Content.System.dll)
-    public unsafe partial class ContentLoadManager_AssetLoadData : global::H3Lib.Il2CppObject
+    public unsafe partial class ContentLoadManager_AssetLoadData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ContentLoadManager_AssetLoadData>
     {
         public ContentLoadManager_AssetLoadData(nint ptr) : base(ptr) { }
         public static ContentLoadManager_AssetLoadData? From(nint p) => p == 0 ? null : new ContentLoadManager_AssetLoadData(p);
@@ -439,7 +439,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ContentLoadManager/BundleLoadData (Footlong.Content.System.dll)
-    public unsafe partial class ContentLoadManager_BundleLoadData : global::H3Lib.Il2CppObject
+    public unsafe partial class ContentLoadManager_BundleLoadData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ContentLoadManager_BundleLoadData>
     {
         public ContentLoadManager_BundleLoadData(nint ptr) : base(ptr) { }
         public static ContentLoadManager_BundleLoadData? From(nint p) => p == 0 ? null : new ContentLoadManager_BundleLoadData(p);
@@ -480,7 +480,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ContentLoadManager/ModuleData (Footlong.Content.System.dll)
-    public unsafe partial class ContentLoadManager_ModuleData : global::H3Lib.Il2CppObject
+    public unsafe partial class ContentLoadManager_ModuleData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ContentLoadManager_ModuleData>
     {
         public ContentLoadManager_ModuleData(nint ptr) : base(ptr) { }
         public static ContentLoadManager_ModuleData? From(nint p) => p == 0 ? null : new ContentLoadManager_ModuleData(p);
@@ -651,7 +651,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ExternalReferenceAttribute (Footlong.Content.System.dll)
-    public unsafe partial class ExternalReferenceAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class ExternalReferenceAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ExternalReferenceAttribute>
     {
         public ExternalReferenceAttribute(nint ptr) : base(ptr) { }
         public static ExternalReferenceAttribute? From(nint p) => p == 0 ? null : new ExternalReferenceAttribute(p);
@@ -674,7 +674,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.FootlongConstants (Footlong.Content.System.dll)
-    public unsafe partial class FootlongConstants : global::H3Lib.Il2CppObject
+    public unsafe partial class FootlongConstants : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FootlongConstants>
     {
         public FootlongConstants(nint ptr) : base(ptr) { }
         public static FootlongConstants? From(nint p) => p == 0 ? null : new FootlongConstants(p);
@@ -730,7 +730,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.InternalReference (Footlong.Content.System.dll)
-    public unsafe partial class InternalReference : global::H3Lib.Il2CppObject
+    public unsafe partial class InternalReference : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InternalReference>
     {
         public InternalReference(nint ptr) : base(ptr) { }
         public static InternalReference? From(nint p) => p == 0 ? null : new InternalReference(p);
@@ -834,7 +834,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.PackedFile (Footlong.Content.System.dll)
-    public unsafe partial class PackedFile : global::H3Lib.Il2CppObject
+    public unsafe partial class PackedFile : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PackedFile>
     {
         public PackedFile(nint ptr) : base(ptr) { }
         public static PackedFile? From(nint p) => p == 0 ? null : new PackedFile(p);
@@ -870,7 +870,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.PackedFileEntry (Footlong.Content.System.dll)
-    public unsafe partial class PackedFileEntry : global::H3Lib.Il2CppObject
+    public unsafe partial class PackedFileEntry : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PackedFileEntry>
     {
         public PackedFileEntry(nint ptr) : base(ptr) { }
         public static PackedFileEntry? From(nint p) => p == 0 ? null : new PackedFileEntry(p);
@@ -949,7 +949,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.PackedFileEntry/BoundedFileStream (Footlong.Content.System.dll)
-    public unsafe partial class PackedFileEntry_BoundedFileStream : global::H3Lib.Il2CppObject
+    public unsafe partial class PackedFileEntry_BoundedFileStream : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PackedFileEntry_BoundedFileStream>
     {
         public PackedFileEntry_BoundedFileStream(nint ptr) : base(ptr) { }
         public static PackedFileEntry_BoundedFileStream? From(nint p) => p == 0 ? null : new PackedFileEntry_BoundedFileStream(p);
@@ -1077,7 +1077,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.PackedFileManifest (Footlong.Content.System.dll)
-    public unsafe partial class PackedFileManifest : global::H3Lib.Il2CppObject
+    public unsafe partial class PackedFileManifest : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PackedFileManifest>
     {
         public PackedFileManifest(nint ptr) : base(ptr) { }
         public static PackedFileManifest? From(nint p) => p == 0 ? null : new PackedFileManifest(p);
@@ -1176,7 +1176,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ReferencableAsset (Footlong.Content.System.dll)
-    public unsafe partial class ReferencableAsset : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class ReferencableAsset : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<ReferencableAsset>
     {
         public ReferencableAsset(nint ptr) : base(ptr) { }
         public static new ReferencableAsset? From(nint p) => p == 0 ? null : new ReferencableAsset(p);
@@ -1198,7 +1198,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ReferenceUtils (Footlong.Content.System.dll)
-    public unsafe partial class ReferenceUtils : global::H3Lib.Il2CppObject
+    public unsafe partial class ReferenceUtils : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReferenceUtils>
     {
         public ReferenceUtils(nint ptr) : base(ptr) { }
         public static ReferenceUtils? From(nint p) => p == 0 ? null : new ReferenceUtils(p);
@@ -1262,7 +1262,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.ScenePickerAttribute (Footlong.Content.System.dll)
-    public unsafe partial class ScenePickerAttribute : global::H3Game.UnityEngine.PropertyAttribute
+    public unsafe partial class ScenePickerAttribute : global::H3Game.UnityEngine.PropertyAttribute, global::H3Lib.IWrapper<ScenePickerAttribute>
     {
         public ScenePickerAttribute(nint ptr) : base(ptr) { }
         public static new ScenePickerAttribute? From(nint p) => p == 0 ? null : new ScenePickerAttribute(p);
@@ -1271,7 +1271,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.SerializableTypeUtility (Footlong.Content.System.dll)
-    public unsafe partial class SerializableTypeUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class SerializableTypeUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SerializableTypeUtility>
     {
         public SerializableTypeUtility(nint ptr) : base(ptr) { }
         public static SerializableTypeUtility? From(nint p) => p == 0 ? null : new SerializableTypeUtility(p);
@@ -1324,7 +1324,7 @@ namespace H3Game.Footlong.Content
     }
 
     // Footlong.Content.Utils (Footlong.Content.System.dll)
-    public unsafe partial class Utils : global::H3Lib.Il2CppObject
+    public unsafe partial class Utils : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Utils>
     {
         public Utils(nint ptr) : base(ptr) { }
         public static Utils? From(nint p) => p == 0 ? null : new Utils(p);

@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.AssetBundle (UnityEngine.AssetBundleModule.dll)
-    public unsafe partial class AssetBundle : global::H3Game.UnityEngine.Object
+    public unsafe partial class AssetBundle : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<AssetBundle>
     {
         public AssetBundle(nint ptr) : base(ptr) { }
         public static new AssetBundle? From(nint p) => p == 0 ? null : new AssetBundle(p);
@@ -354,7 +354,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AssetBundleCreateRequest (UnityEngine.AssetBundleModule.dll)
-    public unsafe partial class AssetBundleCreateRequest : global::H3Game.UnityEngine.AsyncOperation
+    public unsafe partial class AssetBundleCreateRequest : global::H3Game.UnityEngine.AsyncOperation, global::H3Lib.IWrapper<AssetBundleCreateRequest>
     {
         public AssetBundleCreateRequest(nint ptr) : base(ptr) { }
         public static new AssetBundleCreateRequest? From(nint p) => p == 0 ? null : new AssetBundleCreateRequest(p);
@@ -387,7 +387,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AssetBundleCreateRequest/BindingsMarshaller (UnityEngine.AssetBundleModule.dll)
-    public unsafe partial class AssetBundleCreateRequest_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class AssetBundleCreateRequest_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AssetBundleCreateRequest_BindingsMarshaller>
     {
         public AssetBundleCreateRequest_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static AssetBundleCreateRequest_BindingsMarshaller? From(nint p) => p == 0 ? null : new AssetBundleCreateRequest_BindingsMarshaller(p);
@@ -420,7 +420,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AssetBundleRecompressOperation (UnityEngine.AssetBundleModule.dll)
-    public unsafe partial class AssetBundleRecompressOperation : global::H3Game.UnityEngine.AsyncOperation
+    public unsafe partial class AssetBundleRecompressOperation : global::H3Game.UnityEngine.AsyncOperation, global::H3Lib.IWrapper<AssetBundleRecompressOperation>
     {
         public AssetBundleRecompressOperation(nint ptr) : base(ptr) { }
         public static new AssetBundleRecompressOperation? From(nint p) => p == 0 ? null : new AssetBundleRecompressOperation(p);
@@ -429,7 +429,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AssetBundleRequest (UnityEngine.AssetBundleModule.dll)
-    public unsafe partial class AssetBundleRequest : global::H3Game.UnityEngine.ResourceRequest
+    public unsafe partial class AssetBundleRequest : global::H3Game.UnityEngine.ResourceRequest, global::H3Lib.IWrapper<AssetBundleRequest>
     {
         public AssetBundleRequest(nint ptr) : base(ptr) { }
         public static new AssetBundleRequest? From(nint p) => p == 0 ? null : new AssetBundleRequest(p);
@@ -462,7 +462,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AssetBundleRequest/BindingsMarshaller (UnityEngine.AssetBundleModule.dll)
-    public unsafe partial class AssetBundleRequest_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class AssetBundleRequest_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AssetBundleRequest_BindingsMarshaller>
     {
         public AssetBundleRequest_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static AssetBundleRequest_BindingsMarshaller? From(nint p) => p == 0 ? null : new AssetBundleRequest_BindingsMarshaller(p);
@@ -495,7 +495,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AssetBundleUnloadOperation (UnityEngine.AssetBundleModule.dll)
-    public unsafe partial class AssetBundleUnloadOperation : global::H3Game.UnityEngine.AsyncOperation
+    public unsafe partial class AssetBundleUnloadOperation : global::H3Game.UnityEngine.AsyncOperation, global::H3Lib.IWrapper<AssetBundleUnloadOperation>
     {
         public AssetBundleUnloadOperation(nint ptr) : base(ptr) { }
         public static new AssetBundleUnloadOperation? From(nint p) => p == 0 ? null : new AssetBundleUnloadOperation(p);
@@ -504,7 +504,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AssetBundleUnloadOperation/BindingsMarshaller (UnityEngine.AssetBundleModule.dll)
-    public unsafe partial class AssetBundleUnloadOperation_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class AssetBundleUnloadOperation_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AssetBundleUnloadOperation_BindingsMarshaller>
     {
         public AssetBundleUnloadOperation_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static AssetBundleUnloadOperation_BindingsMarshaller? From(nint p) => p == 0 ? null : new AssetBundleUnloadOperation_BindingsMarshaller(p);

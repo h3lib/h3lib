@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.AI
 {
     // UnityEngine.AI.NavMesh (UnityEngine.AIModule.dll)
-    public unsafe partial class NavMesh : global::H3Lib.Il2CppObject
+    public unsafe partial class NavMesh : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NavMesh>
     {
         public NavMesh(nint ptr) : base(ptr) { }
         public static NavMesh? From(nint p) => p == 0 ? null : new NavMesh(p);
@@ -407,7 +407,7 @@ namespace H3Game.UnityEngine.AI
     }
 
     // UnityEngine.AI.NavMesh/OnNavMeshPreUpdate (UnityEngine.AIModule.dll)
-    public unsafe partial class NavMesh_OnNavMeshPreUpdate : global::H3Lib.Il2CppObject
+    public unsafe partial class NavMesh_OnNavMeshPreUpdate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NavMesh_OnNavMeshPreUpdate>
     {
         public NavMesh_OnNavMeshPreUpdate(nint ptr) : base(ptr) { }
         public static NavMesh_OnNavMeshPreUpdate? From(nint p) => p == 0 ? null : new NavMesh_OnNavMeshPreUpdate(p);
@@ -427,7 +427,7 @@ namespace H3Game.UnityEngine.AI
     }
 
     // UnityEngine.AI.NavMeshAgent (UnityEngine.AIModule.dll)
-    public unsafe partial class NavMeshAgent : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class NavMeshAgent : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<NavMeshAgent>
     {
         public NavMeshAgent(nint ptr) : base(ptr) { }
         public static new NavMeshAgent? From(nint p) => p == 0 ? null : new NavMeshAgent(p);
@@ -1296,7 +1296,7 @@ namespace H3Game.UnityEngine.AI
     }
 
     // UnityEngine.AI.NavMeshBuilder (UnityEngine.AIModule.dll)
-    public unsafe partial class NavMeshBuilder : global::H3Lib.Il2CppObject
+    public unsafe partial class NavMeshBuilder : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NavMeshBuilder>
     {
         public NavMeshBuilder(nint ptr) : base(ptr) { }
         public static NavMeshBuilder? From(nint p) => p == 0 ? null : new NavMeshBuilder(p);
@@ -1475,7 +1475,7 @@ namespace H3Game.UnityEngine.AI
     }
 
     // UnityEngine.AI.NavMeshData (UnityEngine.AIModule.dll)
-    public unsafe partial class NavMeshData : global::H3Game.UnityEngine.Object
+    public unsafe partial class NavMeshData : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<NavMeshData>
     {
         public NavMeshData(nint ptr) : base(ptr) { }
         public static new NavMeshData? From(nint p) => p == 0 ? null : new NavMeshData(p);
@@ -1805,7 +1805,7 @@ namespace H3Game.UnityEngine.AI
     }
 
     // UnityEngine.AI.NavMeshObstacle (UnityEngine.AIModule.dll)
-    public unsafe partial class NavMeshObstacle : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class NavMeshObstacle : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<NavMeshObstacle>
     {
         public NavMeshObstacle(nint ptr) : base(ptr) { }
         public static new NavMeshObstacle? From(nint p) => p == 0 ? null : new NavMeshObstacle(p);
@@ -1814,7 +1814,7 @@ namespace H3Game.UnityEngine.AI
     }
 
     // UnityEngine.AI.NavMeshPath (UnityEngine.AIModule.dll)
-    public unsafe partial class NavMeshPath : global::H3Lib.Il2CppObject
+    public unsafe partial class NavMeshPath : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NavMeshPath>
     {
         public NavMeshPath(nint ptr) : base(ptr) { }
         public static NavMeshPath? From(nint p) => p == 0 ? null : new NavMeshPath(p);
@@ -1938,7 +1938,7 @@ namespace H3Game.UnityEngine.AI
     }
 
     // UnityEngine.AI.NavMeshPath/BindingsMarshaller (UnityEngine.AIModule.dll)
-    public unsafe partial class NavMeshPath_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class NavMeshPath_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NavMeshPath_BindingsMarshaller>
     {
         public NavMeshPath_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static NavMeshPath_BindingsMarshaller? From(nint p) => p == 0 ? null : new NavMeshPath_BindingsMarshaller(p);

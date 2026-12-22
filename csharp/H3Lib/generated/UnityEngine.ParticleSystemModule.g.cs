@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.ParticleSystem (UnityEngine.ParticleSystemModule.dll)
-    public unsafe partial class ParticleSystem : global::H3Game.UnityEngine.Component
+    public unsafe partial class ParticleSystem : global::H3Game.UnityEngine.Component, global::H3Lib.IWrapper<ParticleSystem>
     {
         public ParticleSystem(nint ptr) : base(ptr) { }
         public static new ParticleSystem? From(nint p) => p == 0 ? null : new ParticleSystem(p);
@@ -2163,7 +2163,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.ParticleSystemRenderer (UnityEngine.ParticleSystemModule.dll)
-    public unsafe partial class ParticleSystemRenderer : global::H3Game.UnityEngine.Renderer
+    public unsafe partial class ParticleSystemRenderer : global::H3Game.UnityEngine.Renderer, global::H3Lib.IWrapper<ParticleSystemRenderer>
     {
         public ParticleSystemRenderer(nint ptr) : base(ptr) { }
         public static new ParticleSystemRenderer? From(nint p) => p == 0 ? null : new ParticleSystemRenderer(p);

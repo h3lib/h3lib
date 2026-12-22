@@ -6,7 +6,7 @@
 namespace H3Game
 {
     // UISupport (Unity.InputSystem.dll)
-    public unsafe partial class UISupport : global::H3Lib.Il2CppObject
+    public unsafe partial class UISupport : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UISupport>
     {
         public UISupport(nint ptr) : base(ptr) { }
         public static UISupport? From(nint p) => p == 0 ? null : new UISupport(p);
@@ -30,7 +30,7 @@ namespace H3Game
 namespace H3Game.Unity.XR.GoogleVr
 {
     // Unity.XR.GoogleVr.DaydreamController (Unity.InputSystem.dll)
-    public unsafe partial class DaydreamController : global::H3Game.UnityEngine.InputSystem.XR.XRController
+    public unsafe partial class DaydreamController : global::H3Game.UnityEngine.InputSystem.XR.XRController, global::H3Lib.IWrapper<DaydreamController>
     {
         public DaydreamController(nint ptr) : base(ptr) { }
         public static new DaydreamController? From(nint p) => p == 0 ? null : new DaydreamController(p);
@@ -248,7 +248,7 @@ namespace H3Game.Unity.XR.GoogleVr
     }
 
     // Unity.XR.GoogleVr.DaydreamHMD (Unity.InputSystem.dll)
-    public unsafe partial class DaydreamHMD : global::H3Game.UnityEngine.InputSystem.XR.XRHMD
+    public unsafe partial class DaydreamHMD : global::H3Game.UnityEngine.InputSystem.XR.XRHMD, global::H3Lib.IWrapper<DaydreamHMD>
     {
         public DaydreamHMD(nint ptr) : base(ptr) { }
         public static new DaydreamHMD? From(nint p) => p == 0 ? null : new DaydreamHMD(p);
@@ -261,7 +261,7 @@ namespace H3Game.Unity.XR.GoogleVr
 namespace H3Game.Unity.XR.Oculus.Input
 {
     // Unity.XR.Oculus.Input.GearVRTrackedController (Unity.InputSystem.dll)
-    public unsafe partial class GearVRTrackedController : global::H3Game.UnityEngine.InputSystem.XR.XRController
+    public unsafe partial class GearVRTrackedController : global::H3Game.UnityEngine.InputSystem.XR.XRController, global::H3Lib.IWrapper<GearVRTrackedController>
     {
         public GearVRTrackedController(nint ptr) : base(ptr) { }
         public static new GearVRTrackedController? From(nint p) => p == 0 ? null : new GearVRTrackedController(p);
@@ -443,7 +443,7 @@ namespace H3Game.Unity.XR.Oculus.Input
     }
 
     // Unity.XR.Oculus.Input.OculusHMD (Unity.InputSystem.dll)
-    public unsafe partial class OculusHMD : global::H3Game.UnityEngine.InputSystem.XR.XRHMD
+    public unsafe partial class OculusHMD : global::H3Game.UnityEngine.InputSystem.XR.XRHMD, global::H3Lib.IWrapper<OculusHMD>
     {
         public OculusHMD(nint ptr) : base(ptr) { }
         public static new OculusHMD? From(nint p) => p == 0 ? null : new OculusHMD(p);
@@ -697,7 +697,7 @@ namespace H3Game.Unity.XR.Oculus.Input
     }
 
     // Unity.XR.Oculus.Input.OculusHMDExtended (Unity.InputSystem.dll)
-    public unsafe partial class OculusHMDExtended : global::H3Game.Unity.XR.Oculus.Input.OculusHMD
+    public unsafe partial class OculusHMDExtended : global::H3Game.Unity.XR.Oculus.Input.OculusHMD, global::H3Lib.IWrapper<OculusHMDExtended>
     {
         public OculusHMDExtended(nint ptr) : base(ptr) { }
         public static new OculusHMDExtended? From(nint p) => p == 0 ? null : new OculusHMDExtended(p);
@@ -753,7 +753,7 @@ namespace H3Game.Unity.XR.Oculus.Input
     }
 
     // Unity.XR.Oculus.Input.OculusRemote (Unity.InputSystem.dll)
-    public unsafe partial class OculusRemote : global::H3Game.UnityEngine.InputSystem.InputDevice
+    public unsafe partial class OculusRemote : global::H3Game.UnityEngine.InputSystem.InputDevice, global::H3Lib.IWrapper<OculusRemote>
     {
         public OculusRemote(nint ptr) : base(ptr) { }
         public static new OculusRemote? From(nint p) => p == 0 ? null : new OculusRemote(p);
@@ -827,7 +827,7 @@ namespace H3Game.Unity.XR.Oculus.Input
     }
 
     // Unity.XR.Oculus.Input.OculusTouchController (Unity.InputSystem.dll)
-    public unsafe partial class OculusTouchController : global::H3Game.UnityEngine.InputSystem.XR.XRControllerWithRumble
+    public unsafe partial class OculusTouchController : global::H3Game.UnityEngine.InputSystem.XR.XRControllerWithRumble, global::H3Lib.IWrapper<OculusTouchController>
     {
         public OculusTouchController(nint ptr) : base(ptr) { }
         public static new OculusTouchController? From(nint p) => p == 0 ? null : new OculusTouchController(p);
@@ -1153,7 +1153,7 @@ namespace H3Game.Unity.XR.Oculus.Input
     }
 
     // Unity.XR.Oculus.Input.OculusTrackingReference (Unity.InputSystem.dll)
-    public unsafe partial class OculusTrackingReference : global::H3Game.UnityEngine.InputSystem.TrackedDevice
+    public unsafe partial class OculusTrackingReference : global::H3Game.UnityEngine.InputSystem.TrackedDevice, global::H3Lib.IWrapper<OculusTrackingReference>
     {
         public OculusTrackingReference(nint ptr) : base(ptr) { }
         public static new OculusTrackingReference? From(nint p) => p == 0 ? null : new OculusTrackingReference(p);
@@ -1213,7 +1213,7 @@ namespace H3Game.Unity.XR.Oculus.Input
 namespace H3Game.Unity.XR.OpenVR
 {
     // Unity.XR.OpenVR.HandedViveTracker (Unity.InputSystem.dll)
-    public unsafe partial class HandedViveTracker : global::H3Game.Unity.XR.OpenVR.ViveTracker
+    public unsafe partial class HandedViveTracker : global::H3Game.Unity.XR.OpenVR.ViveTracker, global::H3Lib.IWrapper<HandedViveTracker>
     {
         public HandedViveTracker(nint ptr) : base(ptr) { }
         public static new HandedViveTracker? From(nint p) => p == 0 ? null : new HandedViveTracker(p);
@@ -1323,7 +1323,7 @@ namespace H3Game.Unity.XR.OpenVR
     }
 
     // Unity.XR.OpenVR.OpenVRControllerWMR (Unity.InputSystem.dll)
-    public unsafe partial class OpenVRControllerWMR : global::H3Game.UnityEngine.InputSystem.XR.XRController
+    public unsafe partial class OpenVRControllerWMR : global::H3Game.UnityEngine.InputSystem.XR.XRController, global::H3Lib.IWrapper<OpenVRControllerWMR>
     {
         public OpenVRControllerWMR(nint ptr) : base(ptr) { }
         public static new OpenVRControllerWMR? From(nint p) => p == 0 ? null : new OpenVRControllerWMR(p);
@@ -1541,7 +1541,7 @@ namespace H3Game.Unity.XR.OpenVR
     }
 
     // Unity.XR.OpenVR.OpenVRHMD (Unity.InputSystem.dll)
-    public unsafe partial class OpenVRHMD : global::H3Game.UnityEngine.InputSystem.XR.XRHMD
+    public unsafe partial class OpenVRHMD : global::H3Game.UnityEngine.InputSystem.XR.XRHMD, global::H3Lib.IWrapper<OpenVRHMD>
     {
         public OpenVRHMD(nint ptr) : base(ptr) { }
         public static new OpenVRHMD? From(nint p) => p == 0 ? null : new OpenVRHMD(p);
@@ -1705,7 +1705,7 @@ namespace H3Game.Unity.XR.OpenVR
     }
 
     // Unity.XR.OpenVR.OpenVROculusTouchController (Unity.InputSystem.dll)
-    public unsafe partial class OpenVROculusTouchController : global::H3Game.UnityEngine.InputSystem.XR.XRControllerWithRumble
+    public unsafe partial class OpenVROculusTouchController : global::H3Game.UnityEngine.InputSystem.XR.XRControllerWithRumble, global::H3Lib.IWrapper<OpenVROculusTouchController>
     {
         public OpenVROculusTouchController(nint ptr) : base(ptr) { }
         public static new OpenVROculusTouchController? From(nint p) => p == 0 ? null : new OpenVROculusTouchController(p);
@@ -1923,7 +1923,7 @@ namespace H3Game.Unity.XR.OpenVR
     }
 
     // Unity.XR.OpenVR.ViveLighthouse (Unity.InputSystem.dll)
-    public unsafe partial class ViveLighthouse : global::H3Game.UnityEngine.InputSystem.TrackedDevice
+    public unsafe partial class ViveLighthouse : global::H3Game.UnityEngine.InputSystem.TrackedDevice, global::H3Lib.IWrapper<ViveLighthouse>
     {
         public ViveLighthouse(nint ptr) : base(ptr) { }
         public static new ViveLighthouse? From(nint p) => p == 0 ? null : new ViveLighthouse(p);
@@ -1932,7 +1932,7 @@ namespace H3Game.Unity.XR.OpenVR
     }
 
     // Unity.XR.OpenVR.ViveTracker (Unity.InputSystem.dll)
-    public unsafe partial class ViveTracker : global::H3Game.UnityEngine.InputSystem.TrackedDevice
+    public unsafe partial class ViveTracker : global::H3Game.UnityEngine.InputSystem.TrackedDevice, global::H3Lib.IWrapper<ViveTracker>
     {
         public ViveTracker(nint ptr) : base(ptr) { }
         public static new ViveTracker? From(nint p) => p == 0 ? null : new ViveTracker(p);
@@ -1988,7 +1988,7 @@ namespace H3Game.Unity.XR.OpenVR
     }
 
     // Unity.XR.OpenVR.ViveWand (Unity.InputSystem.dll)
-    public unsafe partial class ViveWand : global::H3Game.UnityEngine.InputSystem.XR.XRControllerWithRumble
+    public unsafe partial class ViveWand : global::H3Game.UnityEngine.InputSystem.XR.XRControllerWithRumble, global::H3Lib.IWrapper<ViveWand>
     {
         public ViveWand(nint ptr) : base(ptr) { }
         public static new ViveWand? From(nint p) => p == 0 ? null : new ViveWand(p);
@@ -2192,7 +2192,7 @@ namespace H3Game.Unity.XR.OpenVR
 namespace H3Game.UnityEngine.InputSystem
 {
     // UnityEngine.InputSystem.Accelerometer (Unity.InputSystem.dll)
-    public unsafe partial class Accelerometer : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class Accelerometer : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<Accelerometer>
     {
         public Accelerometer(nint ptr) : base(ptr) { }
         public static new Accelerometer? From(nint p) => p == 0 ? null : new Accelerometer(p);
@@ -2262,7 +2262,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.AmbientTemperatureSensor (Unity.InputSystem.dll)
-    public unsafe partial class AmbientTemperatureSensor : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class AmbientTemperatureSensor : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<AmbientTemperatureSensor>
     {
         public AmbientTemperatureSensor(nint ptr) : base(ptr) { }
         public static new AmbientTemperatureSensor? From(nint p) => p == 0 ? null : new AmbientTemperatureSensor(p);
@@ -2332,7 +2332,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.AttitudeSensor (Unity.InputSystem.dll)
-    public unsafe partial class AttitudeSensor : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class AttitudeSensor : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<AttitudeSensor>
     {
         public AttitudeSensor(nint ptr) : base(ptr) { }
         public static new AttitudeSensor? From(nint p) => p == 0 ? null : new AttitudeSensor(p);
@@ -2402,7 +2402,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.CommonUsages (Unity.InputSystem.dll)
-    public unsafe partial class CommonUsages : global::H3Lib.Il2CppObject
+    public unsafe partial class CommonUsages : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CommonUsages>
     {
         public CommonUsages(nint ptr) : base(ptr) { }
         public static CommonUsages? From(nint p) => p == 0 ? null : new CommonUsages(p);
@@ -2492,7 +2492,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.DefaultInputActions (Unity.InputSystem.dll)
-    public unsafe partial class DefaultInputActions : global::H3Lib.Il2CppObject
+    public unsafe partial class DefaultInputActions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DefaultInputActions>
     {
         public DefaultInputActions(nint ptr) : base(ptr) { }
         public static DefaultInputActions? From(nint p) => p == 0 ? null : new DefaultInputActions(p);
@@ -3116,7 +3116,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.FastKeyboard (Unity.InputSystem.dll)
-    public unsafe partial class FastKeyboard : global::H3Game.UnityEngine.InputSystem.Keyboard
+    public unsafe partial class FastKeyboard : global::H3Game.UnityEngine.InputSystem.Keyboard, global::H3Lib.IWrapper<FastKeyboard>
     {
         public FastKeyboard(nint ptr) : base(ptr) { }
         public static new FastKeyboard? From(nint p) => p == 0 ? null : new FastKeyboard(p);
@@ -4570,7 +4570,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.FastMouse (Unity.InputSystem.dll)
-    public unsafe partial class FastMouse : global::H3Game.UnityEngine.InputSystem.Mouse
+    public unsafe partial class FastMouse : global::H3Game.UnityEngine.InputSystem.Mouse, global::H3Lib.IWrapper<FastMouse>
     {
         public FastMouse(nint ptr) : base(ptr) { }
         public static new FastMouse? From(nint p) => p == 0 ? null : new FastMouse(p);
@@ -4940,7 +4940,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.FastTouchscreen (Unity.InputSystem.dll)
-    public unsafe partial class FastTouchscreen : global::H3Game.UnityEngine.InputSystem.Touchscreen
+    public unsafe partial class FastTouchscreen : global::H3Game.UnityEngine.InputSystem.Touchscreen, global::H3Lib.IWrapper<FastTouchscreen>
     {
         public FastTouchscreen(nint ptr) : base(ptr) { }
         public static new FastTouchscreen? From(nint p) => p == 0 ? null : new FastTouchscreen(p);
@@ -8275,7 +8275,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.Gamepad (Unity.InputSystem.dll)
-    public unsafe partial class Gamepad : global::H3Game.UnityEngine.InputSystem.InputDevice
+    public unsafe partial class Gamepad : global::H3Game.UnityEngine.InputSystem.InputDevice, global::H3Lib.IWrapper<Gamepad>
     {
         public Gamepad(nint ptr) : base(ptr) { }
         public static new Gamepad? From(nint p) => p == 0 ? null : new Gamepad(p);
@@ -8734,7 +8734,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.GravitySensor (Unity.InputSystem.dll)
-    public unsafe partial class GravitySensor : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class GravitySensor : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<GravitySensor>
     {
         public GravitySensor(nint ptr) : base(ptr) { }
         public static new GravitySensor? From(nint p) => p == 0 ? null : new GravitySensor(p);
@@ -8804,7 +8804,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.Gyroscope (Unity.InputSystem.dll)
-    public unsafe partial class Gyroscope : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class Gyroscope : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<Gyroscope>
     {
         public Gyroscope(nint ptr) : base(ptr) { }
         public static new Gyroscope? From(nint p) => p == 0 ? null : new Gyroscope(p);
@@ -8874,7 +8874,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.HingeAngle (Unity.InputSystem.dll)
-    public unsafe partial class HingeAngle : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class HingeAngle : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<HingeAngle>
     {
         public HingeAngle(nint ptr) : base(ptr) { }
         public static new HingeAngle? From(nint p) => p == 0 ? null : new HingeAngle(p);
@@ -8944,7 +8944,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.HumiditySensor (Unity.InputSystem.dll)
-    public unsafe partial class HumiditySensor : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class HumiditySensor : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<HumiditySensor>
     {
         public HumiditySensor(nint ptr) : base(ptr) { }
         public static new HumiditySensor? From(nint p) => p == 0 ? null : new HumiditySensor(p);
@@ -9014,7 +9014,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputAction (Unity.InputSystem.dll)
-    public unsafe partial class InputAction : global::H3Lib.Il2CppObject
+    public unsafe partial class InputAction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputAction>
     {
         public InputAction(nint ptr) : base(ptr) { }
         public static InputAction? From(nint p) => p == 0 ? null : new InputAction(p);
@@ -9768,7 +9768,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputActionAsset (Unity.InputSystem.dll)
-    public unsafe partial class InputActionAsset : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class InputActionAsset : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<InputActionAsset>
     {
         public InputActionAsset(nint ptr) : base(ptr) { }
         public static new InputActionAsset? From(nint p) => p == 0 ? null : new InputActionAsset(p);
@@ -10010,7 +10010,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputActionAsset/JsonVersion (Unity.InputSystem.dll)
-    public unsafe partial class InputActionAsset_JsonVersion : global::H3Lib.Il2CppObject
+    public unsafe partial class InputActionAsset_JsonVersion : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputActionAsset_JsonVersion>
     {
         public InputActionAsset_JsonVersion(nint ptr) : base(ptr) { }
         public static InputActionAsset_JsonVersion? From(nint p) => p == 0 ? null : new InputActionAsset_JsonVersion(p);
@@ -10090,7 +10090,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputActionMap (Unity.InputSystem.dll)
-    public unsafe partial class InputActionMap : global::H3Lib.Il2CppObject
+    public unsafe partial class InputActionMap : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputActionMap>
     {
         public InputActionMap(nint ptr) : base(ptr) { }
         public static InputActionMap? From(nint p) => p == 0 ? null : new InputActionMap(p);
@@ -10958,7 +10958,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputActionRebindingExtensions (Unity.InputSystem.dll)
-    public unsafe partial class InputActionRebindingExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class InputActionRebindingExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputActionRebindingExtensions>
     {
         public InputActionRebindingExtensions(nint ptr) : base(ptr) { }
         public static InputActionRebindingExtensions? From(nint p) => p == 0 ? null : new InputActionRebindingExtensions(p);
@@ -11378,7 +11378,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputActionRebindingExtensions/DeferBindingResolutionWrapper (Unity.InputSystem.dll)
-    public unsafe partial class InputActionRebindingExtensions_DeferBindingResolutionWrapper : global::H3Lib.Il2CppObject
+    public unsafe partial class InputActionRebindingExtensions_DeferBindingResolutionWrapper : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputActionRebindingExtensions_DeferBindingResolutionWrapper>
     {
         public InputActionRebindingExtensions_DeferBindingResolutionWrapper(nint ptr) : base(ptr) { }
         public static InputActionRebindingExtensions_DeferBindingResolutionWrapper? From(nint p) => p == 0 ? null : new InputActionRebindingExtensions_DeferBindingResolutionWrapper(p);
@@ -11547,7 +11547,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputActionRebindingExtensions/RebindingOperation (Unity.InputSystem.dll)
-    public unsafe partial class InputActionRebindingExtensions_RebindingOperation : global::H3Lib.Il2CppObject
+    public unsafe partial class InputActionRebindingExtensions_RebindingOperation : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputActionRebindingExtensions_RebindingOperation>
     {
         public InputActionRebindingExtensions_RebindingOperation(nint ptr) : base(ptr) { }
         public static InputActionRebindingExtensions_RebindingOperation? From(nint p) => p == 0 ? null : new InputActionRebindingExtensions_RebindingOperation(p);
@@ -12138,7 +12138,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputActionReference (Unity.InputSystem.dll)
-    public unsafe partial class InputActionReference : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class InputActionReference : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<InputActionReference>
     {
         public InputActionReference(nint ptr) : base(ptr) { }
         public static new InputActionReference? From(nint p) => p == 0 ? null : new InputActionReference(p);
@@ -12275,7 +12275,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputActionSetupExtensions (Unity.InputSystem.dll)
-    public unsafe partial class InputActionSetupExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class InputActionSetupExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputActionSetupExtensions>
     {
         public InputActionSetupExtensions(nint ptr) : base(ptr) { }
         public static InputActionSetupExtensions? From(nint p) => p == 0 ? null : new InputActionSetupExtensions(p);
@@ -13138,7 +13138,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputActionState (Unity.InputSystem.dll)
-    public unsafe partial class InputActionState : global::H3Lib.Il2CppObject
+    public unsafe partial class InputActionState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputActionState>
     {
         public InputActionState(nint ptr) : base(ptr) { }
         public static InputActionState? From(nint p) => p == 0 ? null : new InputActionState(p);
@@ -16065,7 +16065,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputBindingComposite (Unity.InputSystem.dll)
-    public unsafe partial class InputBindingComposite : global::H3Lib.Il2CppObject
+    public unsafe partial class InputBindingComposite : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputBindingComposite>
     {
         public InputBindingComposite(nint ptr) : base(ptr) { }
         public static InputBindingComposite? From(nint p) => p == 0 ? null : new InputBindingComposite(p);
@@ -16466,7 +16466,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputControl (Unity.InputSystem.dll)
-    public unsafe partial class InputControl : global::H3Lib.Il2CppObject
+    public unsafe partial class InputControl : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputControl>
     {
         public InputControl(nint ptr) : base(ptr) { }
         public static InputControl? From(nint p) => p == 0 ? null : new InputControl(p);
@@ -17032,7 +17032,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputControlExtensions (Unity.InputSystem.dll)
-    public unsafe partial class InputControlExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class InputControlExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputControlExtensions>
     {
         public InputControlExtensions(nint ptr) : base(ptr) { }
         public static InputControlExtensions? From(nint p) => p == 0 ? null : new InputControlExtensions(p);
@@ -17815,7 +17815,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputControlPath (Unity.InputSystem.dll)
-    public unsafe partial class InputControlPath : global::H3Lib.Il2CppObject
+    public unsafe partial class InputControlPath : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputControlPath>
     {
         public InputControlPath(nint ptr) : base(ptr) { }
         public static InputControlPath? From(nint p) => p == 0 ? null : new InputControlPath(p);
@@ -18774,7 +18774,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputDevice (Unity.InputSystem.dll)
-    public unsafe partial class InputDevice : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class InputDevice : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<InputDevice>
     {
         public InputDevice(nint ptr) : base(ptr) { }
         public static new InputDevice? From(nint p) => p == 0 ? null : new InputDevice(p);
@@ -19347,7 +19347,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputExtensions (Unity.InputSystem.dll)
-    public unsafe partial class InputExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class InputExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputExtensions>
     {
         public InputExtensions(nint ptr) : base(ptr) { }
         public static InputExtensions? From(nint p) => p == 0 ? null : new InputExtensions(p);
@@ -19410,7 +19410,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputFeatureNames (Unity.InputSystem.dll)
-    public unsafe partial class InputFeatureNames : global::H3Lib.Il2CppObject
+    public unsafe partial class InputFeatureNames : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputFeatureNames>
     {
         public InputFeatureNames(nint ptr) : base(ptr) { }
         public static InputFeatureNames? From(nint p) => p == 0 ? null : new InputFeatureNames(p);
@@ -19419,7 +19419,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputInteraction (Unity.InputSystem.dll)
-    public unsafe partial class InputInteraction : global::H3Lib.Il2CppObject
+    public unsafe partial class InputInteraction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputInteraction>
     {
         public InputInteraction(nint ptr) : base(ptr) { }
         public static InputInteraction? From(nint p) => p == 0 ? null : new InputInteraction(p);
@@ -19761,7 +19761,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputManager (Unity.InputSystem.dll)
-    public unsafe partial class InputManager : global::H3Lib.Il2CppObject
+    public unsafe partial class InputManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputManager>
     {
         public InputManager(nint ptr) : base(ptr) { }
         public static InputManager? From(nint p) => p == 0 ? null : new InputManager(p);
@@ -21334,7 +21334,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputProcessor (Unity.InputSystem.dll)
-    public unsafe partial class InputProcessor : global::H3Lib.Il2CppObject
+    public unsafe partial class InputProcessor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputProcessor>
     {
         public InputProcessor(nint ptr) : base(ptr) { }
         public static InputProcessor? From(nint p) => p == 0 ? null : new InputProcessor(p);
@@ -21387,7 +21387,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting>
     {
         public InputRemoting(nint ptr) : base(ptr) { }
         public static InputRemoting? From(nint p) => p == 0 ? null : new InputRemoting(p);
@@ -21593,7 +21593,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/ChangeUsageMsg (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_ChangeUsageMsg : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_ChangeUsageMsg : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_ChangeUsageMsg>
     {
         public InputRemoting_ChangeUsageMsg(nint ptr) : base(ptr) { }
         public static InputRemoting_ChangeUsageMsg? From(nint p) => p == 0 ? null : new InputRemoting_ChangeUsageMsg(p);
@@ -21637,7 +21637,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/ConnectMsg (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_ConnectMsg : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_ConnectMsg : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_ConnectMsg>
     {
         public InputRemoting_ConnectMsg(nint ptr) : base(ptr) { }
         public static InputRemoting_ConnectMsg? From(nint p) => p == 0 ? null : new InputRemoting_ConnectMsg(p);
@@ -21659,7 +21659,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/DisconnectMsg (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_DisconnectMsg : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_DisconnectMsg : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_DisconnectMsg>
     {
         public InputRemoting_DisconnectMsg(nint ptr) : base(ptr) { }
         public static InputRemoting_DisconnectMsg? From(nint p) => p == 0 ? null : new InputRemoting_DisconnectMsg(p);
@@ -21714,7 +21714,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/NewDeviceMsg (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_NewDeviceMsg : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_NewDeviceMsg : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_NewDeviceMsg>
     {
         public InputRemoting_NewDeviceMsg(nint ptr) : base(ptr) { }
         public static InputRemoting_NewDeviceMsg? From(nint p) => p == 0 ? null : new InputRemoting_NewDeviceMsg(p);
@@ -21763,7 +21763,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/NewEventsMsg (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_NewEventsMsg : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_NewEventsMsg : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_NewEventsMsg>
     {
         public InputRemoting_NewEventsMsg(nint ptr) : base(ptr) { }
         public static InputRemoting_NewEventsMsg? From(nint p) => p == 0 ? null : new InputRemoting_NewEventsMsg(p);
@@ -21807,7 +21807,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/NewLayoutMsg (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_NewLayoutMsg : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_NewLayoutMsg : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_NewLayoutMsg>
     {
         public InputRemoting_NewLayoutMsg(nint ptr) : base(ptr) { }
         public static InputRemoting_NewLayoutMsg? From(nint p) => p == 0 ? null : new InputRemoting_NewLayoutMsg(p);
@@ -21867,7 +21867,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/RemoveDeviceMsg (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_RemoveDeviceMsg : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_RemoveDeviceMsg : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_RemoveDeviceMsg>
     {
         public InputRemoting_RemoveDeviceMsg(nint ptr) : base(ptr) { }
         public static InputRemoting_RemoveDeviceMsg? From(nint p) => p == 0 ? null : new InputRemoting_RemoveDeviceMsg(p);
@@ -21900,7 +21900,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/StartSendingMsg (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_StartSendingMsg : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_StartSendingMsg : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_StartSendingMsg>
     {
         public InputRemoting_StartSendingMsg(nint ptr) : base(ptr) { }
         public static InputRemoting_StartSendingMsg? From(nint p) => p == 0 ? null : new InputRemoting_StartSendingMsg(p);
@@ -21922,7 +21922,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/StopSendingMsg (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_StopSendingMsg : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_StopSendingMsg : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_StopSendingMsg>
     {
         public InputRemoting_StopSendingMsg(nint ptr) : base(ptr) { }
         public static InputRemoting_StopSendingMsg? From(nint p) => p == 0 ? null : new InputRemoting_StopSendingMsg(p);
@@ -21944,7 +21944,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputRemoting/Subscriber (Unity.InputSystem.dll)
-    public unsafe partial class InputRemoting_Subscriber : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRemoting_Subscriber : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRemoting_Subscriber>
     {
         public InputRemoting_Subscriber(nint ptr) : base(ptr) { }
         public static InputRemoting_Subscriber? From(nint p) => p == 0 ? null : new InputRemoting_Subscriber(p);
@@ -21970,7 +21970,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputSettings (Unity.InputSystem.dll)
-    public unsafe partial class InputSettings : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class InputSettings : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<InputSettings>
     {
         public InputSettings(nint ptr) : base(ptr) { }
         public static new InputSettings? From(nint p) => p == 0 ? null : new InputSettings(p);
@@ -22501,7 +22501,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputSystem (Unity.InputSystem.dll)
-    public unsafe partial class InputSystem : global::H3Lib.Il2CppObject
+    public unsafe partial class InputSystem : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputSystem>
     {
         public InputSystem(nint ptr) : base(ptr) { }
         public static InputSystem? From(nint p) => p == 0 ? null : new InputSystem(p);
@@ -23377,7 +23377,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.InputValue (Unity.InputSystem.dll)
-    public unsafe partial class InputValue : global::H3Lib.Il2CppObject
+    public unsafe partial class InputValue : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputValue>
     {
         public InputValue(nint ptr) : base(ptr) { }
         public static InputValue? From(nint p) => p == 0 ? null : new InputValue(p);
@@ -23408,7 +23408,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.Joystick (Unity.InputSystem.dll)
-    public unsafe partial class Joystick : global::H3Game.UnityEngine.InputSystem.InputDevice
+    public unsafe partial class Joystick : global::H3Game.UnityEngine.InputSystem.InputDevice, global::H3Lib.IWrapper<Joystick>
     {
         public Joystick(nint ptr) : base(ptr) { }
         public static new Joystick? From(nint p) => p == 0 ? null : new Joystick(p);
@@ -23683,7 +23683,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.KeyEx (Unity.InputSystem.dll)
-    public unsafe partial class KeyEx : global::H3Lib.Il2CppObject
+    public unsafe partial class KeyEx : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<KeyEx>
     {
         public KeyEx(nint ptr) : base(ptr) { }
         public static KeyEx? From(nint p) => p == 0 ? null : new KeyEx(p);
@@ -23692,7 +23692,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.Keyboard (Unity.InputSystem.dll)
-    public unsafe partial class Keyboard : global::H3Game.UnityEngine.InputSystem.InputDevice
+    public unsafe partial class Keyboard : global::H3Game.UnityEngine.InputSystem.InputDevice, global::H3Lib.IWrapper<Keyboard>
     {
         public Keyboard(nint ptr) : base(ptr) { }
         public static new Keyboard? From(nint p) => p == 0 ? null : new Keyboard(p);
@@ -25285,7 +25285,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.LightSensor (Unity.InputSystem.dll)
-    public unsafe partial class LightSensor : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class LightSensor : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<LightSensor>
     {
         public LightSensor(nint ptr) : base(ptr) { }
         public static new LightSensor? From(nint p) => p == 0 ? null : new LightSensor(p);
@@ -25355,7 +25355,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.LinearAccelerationSensor (Unity.InputSystem.dll)
-    public unsafe partial class LinearAccelerationSensor : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class LinearAccelerationSensor : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<LinearAccelerationSensor>
     {
         public LinearAccelerationSensor(nint ptr) : base(ptr) { }
         public static new LinearAccelerationSensor? From(nint p) => p == 0 ? null : new LinearAccelerationSensor(p);
@@ -25425,7 +25425,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.MagneticFieldSensor (Unity.InputSystem.dll)
-    public unsafe partial class MagneticFieldSensor : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class MagneticFieldSensor : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<MagneticFieldSensor>
     {
         public MagneticFieldSensor(nint ptr) : base(ptr) { }
         public static new MagneticFieldSensor? From(nint p) => p == 0 ? null : new MagneticFieldSensor(p);
@@ -25495,7 +25495,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.Mouse (Unity.InputSystem.dll)
-    public unsafe partial class Mouse : global::H3Game.UnityEngine.InputSystem.Pointer
+    public unsafe partial class Mouse : global::H3Game.UnityEngine.InputSystem.Pointer, global::H3Lib.IWrapper<Mouse>
     {
         public Mouse(nint ptr) : base(ptr) { }
         public static new Mouse? From(nint p) => p == 0 ? null : new Mouse(p);
@@ -25708,7 +25708,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.Pen (Unity.InputSystem.dll)
-    public unsafe partial class Pen : global::H3Game.UnityEngine.InputSystem.Pointer
+    public unsafe partial class Pen : global::H3Game.UnityEngine.InputSystem.Pointer, global::H3Lib.IWrapper<Pen>
     {
         public Pen(nint ptr) : base(ptr) { }
         public static new Pen? From(nint p) => p == 0 ? null : new Pen(p);
@@ -25947,7 +25947,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.PlayerInput (Unity.InputSystem.dll)
-    public unsafe partial class PlayerInput : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class PlayerInput : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<PlayerInput>
     {
         public PlayerInput(nint ptr) : base(ptr) { }
         public static new PlayerInput? From(nint p) => p == 0 ? null : new PlayerInput(p);
@@ -26735,7 +26735,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.PlayerInput/ActionEvent (Unity.InputSystem.dll)
-    public unsafe partial class PlayerInput_ActionEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class PlayerInput_ActionEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<PlayerInput_ActionEvent>
     {
         public PlayerInput_ActionEvent(nint ptr) : base(ptr) { }
         public static new PlayerInput_ActionEvent? From(nint p) => p == 0 ? null : new PlayerInput_ActionEvent(p);
@@ -26770,7 +26770,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.PlayerInput/ControlsChangedEvent (Unity.InputSystem.dll)
-    public unsafe partial class PlayerInput_ControlsChangedEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class PlayerInput_ControlsChangedEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<PlayerInput_ControlsChangedEvent>
     {
         public PlayerInput_ControlsChangedEvent(nint ptr) : base(ptr) { }
         public static new PlayerInput_ControlsChangedEvent? From(nint p) => p == 0 ? null : new PlayerInput_ControlsChangedEvent(p);
@@ -26779,7 +26779,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.PlayerInput/DeviceLostEvent (Unity.InputSystem.dll)
-    public unsafe partial class PlayerInput_DeviceLostEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class PlayerInput_DeviceLostEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<PlayerInput_DeviceLostEvent>
     {
         public PlayerInput_DeviceLostEvent(nint ptr) : base(ptr) { }
         public static new PlayerInput_DeviceLostEvent? From(nint p) => p == 0 ? null : new PlayerInput_DeviceLostEvent(p);
@@ -26788,7 +26788,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.PlayerInput/DeviceRegainedEvent (Unity.InputSystem.dll)
-    public unsafe partial class PlayerInput_DeviceRegainedEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class PlayerInput_DeviceRegainedEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<PlayerInput_DeviceRegainedEvent>
     {
         public PlayerInput_DeviceRegainedEvent(nint ptr) : base(ptr) { }
         public static new PlayerInput_DeviceRegainedEvent? From(nint p) => p == 0 ? null : new PlayerInput_DeviceRegainedEvent(p);
@@ -26797,7 +26797,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.PlayerInputManager (Unity.InputSystem.dll)
-    public unsafe partial class PlayerInputManager : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class PlayerInputManager : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<PlayerInputManager>
     {
         public PlayerInputManager(nint ptr) : base(ptr) { }
         public static new PlayerInputManager? From(nint p) => p == 0 ? null : new PlayerInputManager(p);
@@ -27233,7 +27233,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.PlayerInputManager/PlayerJoinedEvent (Unity.InputSystem.dll)
-    public unsafe partial class PlayerInputManager_PlayerJoinedEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class PlayerInputManager_PlayerJoinedEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<PlayerInputManager_PlayerJoinedEvent>
     {
         public PlayerInputManager_PlayerJoinedEvent(nint ptr) : base(ptr) { }
         public static new PlayerInputManager_PlayerJoinedEvent? From(nint p) => p == 0 ? null : new PlayerInputManager_PlayerJoinedEvent(p);
@@ -27242,7 +27242,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.PlayerInputManager/PlayerLeftEvent (Unity.InputSystem.dll)
-    public unsafe partial class PlayerInputManager_PlayerLeftEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class PlayerInputManager_PlayerLeftEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<PlayerInputManager_PlayerLeftEvent>
     {
         public PlayerInputManager_PlayerLeftEvent(nint ptr) : base(ptr) { }
         public static new PlayerInputManager_PlayerLeftEvent? From(nint p) => p == 0 ? null : new PlayerInputManager_PlayerLeftEvent(p);
@@ -27266,7 +27266,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.Pointer (Unity.InputSystem.dll)
-    public unsafe partial class Pointer : global::H3Game.UnityEngine.InputSystem.InputDevice
+    public unsafe partial class Pointer : global::H3Game.UnityEngine.InputSystem.InputDevice, global::H3Lib.IWrapper<Pointer>
     {
         public Pointer(nint ptr) : base(ptr) { }
         public static new Pointer? From(nint p) => p == 0 ? null : new Pointer(p);
@@ -27442,7 +27442,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.PressureSensor (Unity.InputSystem.dll)
-    public unsafe partial class PressureSensor : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class PressureSensor : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<PressureSensor>
     {
         public PressureSensor(nint ptr) : base(ptr) { }
         public static new PressureSensor? From(nint p) => p == 0 ? null : new PressureSensor(p);
@@ -27512,7 +27512,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.ProximitySensor (Unity.InputSystem.dll)
-    public unsafe partial class ProximitySensor : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class ProximitySensor : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<ProximitySensor>
     {
         public ProximitySensor(nint ptr) : base(ptr) { }
         public static new ProximitySensor? From(nint p) => p == 0 ? null : new ProximitySensor(p);
@@ -27582,7 +27582,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.RemoteInputPlayerConnection (Unity.InputSystem.dll)
-    public unsafe partial class RemoteInputPlayerConnection : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class RemoteInputPlayerConnection : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<RemoteInputPlayerConnection>
     {
         public RemoteInputPlayerConnection(nint ptr) : base(ptr) { }
         public static new RemoteInputPlayerConnection? From(nint p) => p == 0 ? null : new RemoteInputPlayerConnection(p);
@@ -27715,7 +27715,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.RemoteInputPlayerConnection/Subscriber (Unity.InputSystem.dll)
-    public unsafe partial class RemoteInputPlayerConnection_Subscriber : global::H3Lib.Il2CppObject
+    public unsafe partial class RemoteInputPlayerConnection_Subscriber : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RemoteInputPlayerConnection_Subscriber>
     {
         public RemoteInputPlayerConnection_Subscriber(nint ptr) : base(ptr) { }
         public static RemoteInputPlayerConnection_Subscriber? From(nint p) => p == 0 ? null : new RemoteInputPlayerConnection_Subscriber(p);
@@ -27741,7 +27741,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.Sensor (Unity.InputSystem.dll)
-    public unsafe partial class Sensor : global::H3Game.UnityEngine.InputSystem.InputDevice
+    public unsafe partial class Sensor : global::H3Game.UnityEngine.InputSystem.InputDevice, global::H3Lib.IWrapper<Sensor>
     {
         public Sensor(nint ptr) : base(ptr) { }
         public static new Sensor? From(nint p) => p == 0 ? null : new Sensor(p);
@@ -27768,7 +27768,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.StepCounter (Unity.InputSystem.dll)
-    public unsafe partial class StepCounter : global::H3Game.UnityEngine.InputSystem.Sensor
+    public unsafe partial class StepCounter : global::H3Game.UnityEngine.InputSystem.Sensor, global::H3Lib.IWrapper<StepCounter>
     {
         public StepCounter(nint ptr) : base(ptr) { }
         public static new StepCounter? From(nint p) => p == 0 ? null : new StepCounter(p);
@@ -27848,7 +27848,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.Touchscreen (Unity.InputSystem.dll)
-    public unsafe partial class Touchscreen : global::H3Game.UnityEngine.InputSystem.Pointer
+    public unsafe partial class Touchscreen : global::H3Game.UnityEngine.InputSystem.Pointer, global::H3Lib.IWrapper<Touchscreen>
     {
         public Touchscreen(nint ptr) : base(ptr) { }
         public static new Touchscreen? From(nint p) => p == 0 ? null : new Touchscreen(p);
@@ -27992,7 +27992,7 @@ namespace H3Game.UnityEngine.InputSystem
     }
 
     // UnityEngine.InputSystem.TrackedDevice (Unity.InputSystem.dll)
-    public unsafe partial class TrackedDevice : global::H3Game.UnityEngine.InputSystem.InputDevice
+    public unsafe partial class TrackedDevice : global::H3Game.UnityEngine.InputSystem.InputDevice, global::H3Lib.IWrapper<TrackedDevice>
     {
         public TrackedDevice(nint ptr) : base(ptr) { }
         public static new TrackedDevice? From(nint p) => p == 0 ? null : new TrackedDevice(p);
@@ -28088,7 +28088,7 @@ namespace H3Game.UnityEngine.InputSystem
 namespace H3Game.UnityEngine.InputSystem.Android
 {
     // UnityEngine.InputSystem.Android.AndroidAccelerometer (Unity.InputSystem.dll)
-    public unsafe partial class AndroidAccelerometer : global::H3Game.UnityEngine.InputSystem.Accelerometer
+    public unsafe partial class AndroidAccelerometer : global::H3Game.UnityEngine.InputSystem.Accelerometer, global::H3Lib.IWrapper<AndroidAccelerometer>
     {
         public AndroidAccelerometer(nint ptr) : base(ptr) { }
         public static new AndroidAccelerometer? From(nint p) => p == 0 ? null : new AndroidAccelerometer(p);
@@ -28097,7 +28097,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidAmbientTemperature (Unity.InputSystem.dll)
-    public unsafe partial class AndroidAmbientTemperature : global::H3Game.UnityEngine.InputSystem.AmbientTemperatureSensor
+    public unsafe partial class AndroidAmbientTemperature : global::H3Game.UnityEngine.InputSystem.AmbientTemperatureSensor, global::H3Lib.IWrapper<AndroidAmbientTemperature>
     {
         public AndroidAmbientTemperature(nint ptr) : base(ptr) { }
         public static new AndroidAmbientTemperature? From(nint p) => p == 0 ? null : new AndroidAmbientTemperature(p);
@@ -28106,7 +28106,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidGameRotationVector (Unity.InputSystem.dll)
-    public unsafe partial class AndroidGameRotationVector : global::H3Game.UnityEngine.InputSystem.AttitudeSensor
+    public unsafe partial class AndroidGameRotationVector : global::H3Game.UnityEngine.InputSystem.AttitudeSensor, global::H3Lib.IWrapper<AndroidGameRotationVector>
     {
         public AndroidGameRotationVector(nint ptr) : base(ptr) { }
         public static new AndroidGameRotationVector? From(nint p) => p == 0 ? null : new AndroidGameRotationVector(p);
@@ -28115,7 +28115,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidGamepad (Unity.InputSystem.dll)
-    public unsafe partial class AndroidGamepad : global::H3Game.UnityEngine.InputSystem.Gamepad
+    public unsafe partial class AndroidGamepad : global::H3Game.UnityEngine.InputSystem.Gamepad, global::H3Lib.IWrapper<AndroidGamepad>
     {
         public AndroidGamepad(nint ptr) : base(ptr) { }
         public static new AndroidGamepad? From(nint p) => p == 0 ? null : new AndroidGamepad(p);
@@ -28124,7 +28124,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidGamepadWithDpadAxes (Unity.InputSystem.dll)
-    public unsafe partial class AndroidGamepadWithDpadAxes : global::H3Game.UnityEngine.InputSystem.Android.AndroidGamepad
+    public unsafe partial class AndroidGamepadWithDpadAxes : global::H3Game.UnityEngine.InputSystem.Android.AndroidGamepad, global::H3Lib.IWrapper<AndroidGamepadWithDpadAxes>
     {
         public AndroidGamepadWithDpadAxes(nint ptr) : base(ptr) { }
         public static new AndroidGamepadWithDpadAxes? From(nint p) => p == 0 ? null : new AndroidGamepadWithDpadAxes(p);
@@ -28133,7 +28133,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidGamepadWithDpadButtons (Unity.InputSystem.dll)
-    public unsafe partial class AndroidGamepadWithDpadButtons : global::H3Game.UnityEngine.InputSystem.Android.AndroidGamepad
+    public unsafe partial class AndroidGamepadWithDpadButtons : global::H3Game.UnityEngine.InputSystem.Android.AndroidGamepad, global::H3Lib.IWrapper<AndroidGamepadWithDpadButtons>
     {
         public AndroidGamepadWithDpadButtons(nint ptr) : base(ptr) { }
         public static new AndroidGamepadWithDpadButtons? From(nint p) => p == 0 ? null : new AndroidGamepadWithDpadButtons(p);
@@ -28142,7 +28142,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidGravitySensor (Unity.InputSystem.dll)
-    public unsafe partial class AndroidGravitySensor : global::H3Game.UnityEngine.InputSystem.GravitySensor
+    public unsafe partial class AndroidGravitySensor : global::H3Game.UnityEngine.InputSystem.GravitySensor, global::H3Lib.IWrapper<AndroidGravitySensor>
     {
         public AndroidGravitySensor(nint ptr) : base(ptr) { }
         public static new AndroidGravitySensor? From(nint p) => p == 0 ? null : new AndroidGravitySensor(p);
@@ -28151,7 +28151,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidGyroscope (Unity.InputSystem.dll)
-    public unsafe partial class AndroidGyroscope : global::H3Game.UnityEngine.InputSystem.Gyroscope
+    public unsafe partial class AndroidGyroscope : global::H3Game.UnityEngine.InputSystem.Gyroscope, global::H3Lib.IWrapper<AndroidGyroscope>
     {
         public AndroidGyroscope(nint ptr) : base(ptr) { }
         public static new AndroidGyroscope? From(nint p) => p == 0 ? null : new AndroidGyroscope(p);
@@ -28160,7 +28160,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidHingeAngle (Unity.InputSystem.dll)
-    public unsafe partial class AndroidHingeAngle : global::H3Game.UnityEngine.InputSystem.HingeAngle
+    public unsafe partial class AndroidHingeAngle : global::H3Game.UnityEngine.InputSystem.HingeAngle, global::H3Lib.IWrapper<AndroidHingeAngle>
     {
         public AndroidHingeAngle(nint ptr) : base(ptr) { }
         public static new AndroidHingeAngle? From(nint p) => p == 0 ? null : new AndroidHingeAngle(p);
@@ -28169,7 +28169,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidJoystick (Unity.InputSystem.dll)
-    public unsafe partial class AndroidJoystick : global::H3Game.UnityEngine.InputSystem.Joystick
+    public unsafe partial class AndroidJoystick : global::H3Game.UnityEngine.InputSystem.Joystick, global::H3Lib.IWrapper<AndroidJoystick>
     {
         public AndroidJoystick(nint ptr) : base(ptr) { }
         public static new AndroidJoystick? From(nint p) => p == 0 ? null : new AndroidJoystick(p);
@@ -28178,7 +28178,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidLightSensor (Unity.InputSystem.dll)
-    public unsafe partial class AndroidLightSensor : global::H3Game.UnityEngine.InputSystem.LightSensor
+    public unsafe partial class AndroidLightSensor : global::H3Game.UnityEngine.InputSystem.LightSensor, global::H3Lib.IWrapper<AndroidLightSensor>
     {
         public AndroidLightSensor(nint ptr) : base(ptr) { }
         public static new AndroidLightSensor? From(nint p) => p == 0 ? null : new AndroidLightSensor(p);
@@ -28187,7 +28187,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidLinearAccelerationSensor (Unity.InputSystem.dll)
-    public unsafe partial class AndroidLinearAccelerationSensor : global::H3Game.UnityEngine.InputSystem.LinearAccelerationSensor
+    public unsafe partial class AndroidLinearAccelerationSensor : global::H3Game.UnityEngine.InputSystem.LinearAccelerationSensor, global::H3Lib.IWrapper<AndroidLinearAccelerationSensor>
     {
         public AndroidLinearAccelerationSensor(nint ptr) : base(ptr) { }
         public static new AndroidLinearAccelerationSensor? From(nint p) => p == 0 ? null : new AndroidLinearAccelerationSensor(p);
@@ -28196,7 +28196,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidMagneticFieldSensor (Unity.InputSystem.dll)
-    public unsafe partial class AndroidMagneticFieldSensor : global::H3Game.UnityEngine.InputSystem.MagneticFieldSensor
+    public unsafe partial class AndroidMagneticFieldSensor : global::H3Game.UnityEngine.InputSystem.MagneticFieldSensor, global::H3Lib.IWrapper<AndroidMagneticFieldSensor>
     {
         public AndroidMagneticFieldSensor(nint ptr) : base(ptr) { }
         public static new AndroidMagneticFieldSensor? From(nint p) => p == 0 ? null : new AndroidMagneticFieldSensor(p);
@@ -28205,7 +28205,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidPressureSensor (Unity.InputSystem.dll)
-    public unsafe partial class AndroidPressureSensor : global::H3Game.UnityEngine.InputSystem.PressureSensor
+    public unsafe partial class AndroidPressureSensor : global::H3Game.UnityEngine.InputSystem.PressureSensor, global::H3Lib.IWrapper<AndroidPressureSensor>
     {
         public AndroidPressureSensor(nint ptr) : base(ptr) { }
         public static new AndroidPressureSensor? From(nint p) => p == 0 ? null : new AndroidPressureSensor(p);
@@ -28214,7 +28214,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidProximity (Unity.InputSystem.dll)
-    public unsafe partial class AndroidProximity : global::H3Game.UnityEngine.InputSystem.ProximitySensor
+    public unsafe partial class AndroidProximity : global::H3Game.UnityEngine.InputSystem.ProximitySensor, global::H3Lib.IWrapper<AndroidProximity>
     {
         public AndroidProximity(nint ptr) : base(ptr) { }
         public static new AndroidProximity? From(nint p) => p == 0 ? null : new AndroidProximity(p);
@@ -28223,7 +28223,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidRelativeHumidity (Unity.InputSystem.dll)
-    public unsafe partial class AndroidRelativeHumidity : global::H3Game.UnityEngine.InputSystem.HumiditySensor
+    public unsafe partial class AndroidRelativeHumidity : global::H3Game.UnityEngine.InputSystem.HumiditySensor, global::H3Lib.IWrapper<AndroidRelativeHumidity>
     {
         public AndroidRelativeHumidity(nint ptr) : base(ptr) { }
         public static new AndroidRelativeHumidity? From(nint p) => p == 0 ? null : new AndroidRelativeHumidity(p);
@@ -28232,7 +28232,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidRotationVector (Unity.InputSystem.dll)
-    public unsafe partial class AndroidRotationVector : global::H3Game.UnityEngine.InputSystem.AttitudeSensor
+    public unsafe partial class AndroidRotationVector : global::H3Game.UnityEngine.InputSystem.AttitudeSensor, global::H3Lib.IWrapper<AndroidRotationVector>
     {
         public AndroidRotationVector(nint ptr) : base(ptr) { }
         public static new AndroidRotationVector? From(nint p) => p == 0 ? null : new AndroidRotationVector(p);
@@ -28241,7 +28241,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidStepCounter (Unity.InputSystem.dll)
-    public unsafe partial class AndroidStepCounter : global::H3Game.UnityEngine.InputSystem.StepCounter
+    public unsafe partial class AndroidStepCounter : global::H3Game.UnityEngine.InputSystem.StepCounter, global::H3Lib.IWrapper<AndroidStepCounter>
     {
         public AndroidStepCounter(nint ptr) : base(ptr) { }
         public static new AndroidStepCounter? From(nint p) => p == 0 ? null : new AndroidStepCounter(p);
@@ -28250,7 +28250,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.AndroidSupport (Unity.InputSystem.dll)
-    public unsafe partial class AndroidSupport : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidSupport : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidSupport>
     {
         public AndroidSupport(nint ptr) : base(ptr) { }
         public static AndroidSupport? From(nint p) => p == 0 ? null : new AndroidSupport(p);
@@ -28285,7 +28285,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.DualShock4GamepadAndroid (Unity.InputSystem.dll)
-    public unsafe partial class DualShock4GamepadAndroid : global::H3Game.UnityEngine.InputSystem.DualShock.DualShockGamepad
+    public unsafe partial class DualShock4GamepadAndroid : global::H3Game.UnityEngine.InputSystem.DualShock.DualShockGamepad, global::H3Lib.IWrapper<DualShock4GamepadAndroid>
     {
         public DualShock4GamepadAndroid(nint ptr) : base(ptr) { }
         public static new DualShock4GamepadAndroid? From(nint p) => p == 0 ? null : new DualShock4GamepadAndroid(p);
@@ -28294,7 +28294,7 @@ namespace H3Game.UnityEngine.InputSystem.Android
     }
 
     // UnityEngine.InputSystem.Android.XboxOneGamepadAndroid (Unity.InputSystem.dll)
-    public unsafe partial class XboxOneGamepadAndroid : global::H3Game.UnityEngine.InputSystem.XInput.XInputController
+    public unsafe partial class XboxOneGamepadAndroid : global::H3Game.UnityEngine.InputSystem.XInput.XInputController, global::H3Lib.IWrapper<XboxOneGamepadAndroid>
     {
         public XboxOneGamepadAndroid(nint ptr) : base(ptr) { }
         public static new XboxOneGamepadAndroid? From(nint p) => p == 0 ? null : new XboxOneGamepadAndroid(p);
@@ -28353,7 +28353,7 @@ namespace H3Game.UnityEngine.InputSystem.Android.LowLevel
     }
 
     // UnityEngine.InputSystem.Android.LowLevel.AndroidCompensateDirectionProcessor (Unity.InputSystem.dll)
-    public unsafe partial class AndroidCompensateDirectionProcessor : global::H3Game.UnityEngine.InputSystem.Processors.CompensateDirectionProcessor
+    public unsafe partial class AndroidCompensateDirectionProcessor : global::H3Game.UnityEngine.InputSystem.Processors.CompensateDirectionProcessor, global::H3Lib.IWrapper<AndroidCompensateDirectionProcessor>
     {
         public AndroidCompensateDirectionProcessor(nint ptr) : base(ptr) { }
         public static new AndroidCompensateDirectionProcessor? From(nint p) => p == 0 ? null : new AndroidCompensateDirectionProcessor(p);
@@ -28377,7 +28377,7 @@ namespace H3Game.UnityEngine.InputSystem.Android.LowLevel
     }
 
     // UnityEngine.InputSystem.Android.LowLevel.AndroidCompensateRotationProcessor (Unity.InputSystem.dll)
-    public unsafe partial class AndroidCompensateRotationProcessor : global::H3Game.UnityEngine.InputSystem.Processors.CompensateRotationProcessor
+    public unsafe partial class AndroidCompensateRotationProcessor : global::H3Game.UnityEngine.InputSystem.Processors.CompensateRotationProcessor, global::H3Lib.IWrapper<AndroidCompensateRotationProcessor>
     {
         public AndroidCompensateRotationProcessor(nint ptr) : base(ptr) { }
         public static new AndroidCompensateRotationProcessor? From(nint p) => p == 0 ? null : new AndroidCompensateRotationProcessor(p);
@@ -28485,7 +28485,7 @@ namespace H3Game.UnityEngine.InputSystem.Android.LowLevel
     }
 
     // UnityEngine.InputSystem.Android.LowLevel.AndroidGameControllerState/Variants (Unity.InputSystem.dll)
-    public unsafe partial class AndroidGameControllerState_Variants : global::H3Lib.Il2CppObject
+    public unsafe partial class AndroidGameControllerState_Variants : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AndroidGameControllerState_Variants>
     {
         public AndroidGameControllerState_Variants(nint ptr) : base(ptr) { }
         public static AndroidGameControllerState_Variants? From(nint p) => p == 0 ? null : new AndroidGameControllerState_Variants(p);
@@ -28830,7 +28830,7 @@ namespace H3Game.UnityEngine.InputSystem.Android.LowLevel
 namespace H3Game.UnityEngine.InputSystem.Composites
 {
     // UnityEngine.InputSystem.Composites.AxisComposite (Unity.InputSystem.dll)
-    public unsafe partial class AxisComposite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite
+    public unsafe partial class AxisComposite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite, global::H3Lib.IWrapper<AxisComposite>
     {
         public AxisComposite(nint ptr) : base(ptr) { }
         public static new AxisComposite? From(nint p) => p == 0 ? null : new AxisComposite(p);
@@ -28901,7 +28901,7 @@ namespace H3Game.UnityEngine.InputSystem.Composites
     }
 
     // UnityEngine.InputSystem.Composites.ButtonWithOneModifier (Unity.InputSystem.dll)
-    public unsafe partial class ButtonWithOneModifier : global::H3Game.UnityEngine.InputSystem.InputBindingComposite
+    public unsafe partial class ButtonWithOneModifier : global::H3Game.UnityEngine.InputSystem.InputBindingComposite, global::H3Lib.IWrapper<ButtonWithOneModifier>
     {
         public ButtonWithOneModifier(nint ptr) : base(ptr) { }
         public static new ButtonWithOneModifier? From(nint p) => p == 0 ? null : new ButtonWithOneModifier(p);
@@ -28984,7 +28984,7 @@ namespace H3Game.UnityEngine.InputSystem.Composites
     }
 
     // UnityEngine.InputSystem.Composites.ButtonWithTwoModifiers (Unity.InputSystem.dll)
-    public unsafe partial class ButtonWithTwoModifiers : global::H3Game.UnityEngine.InputSystem.InputBindingComposite
+    public unsafe partial class ButtonWithTwoModifiers : global::H3Game.UnityEngine.InputSystem.InputBindingComposite, global::H3Lib.IWrapper<ButtonWithTwoModifiers>
     {
         public ButtonWithTwoModifiers(nint ptr) : base(ptr) { }
         public static new ButtonWithTwoModifiers? From(nint p) => p == 0 ? null : new ButtonWithTwoModifiers(p);
@@ -29070,7 +29070,7 @@ namespace H3Game.UnityEngine.InputSystem.Composites
     }
 
     // UnityEngine.InputSystem.Composites.OneModifierComposite (Unity.InputSystem.dll)
-    public unsafe partial class OneModifierComposite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite
+    public unsafe partial class OneModifierComposite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite, global::H3Lib.IWrapper<OneModifierComposite>
     {
         public OneModifierComposite(nint ptr) : base(ptr) { }
         public static new OneModifierComposite? From(nint p) => p == 0 ? null : new OneModifierComposite(p);
@@ -29201,7 +29201,7 @@ namespace H3Game.UnityEngine.InputSystem.Composites
     }
 
     // UnityEngine.InputSystem.Composites.TwoModifiersComposite (Unity.InputSystem.dll)
-    public unsafe partial class TwoModifiersComposite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite
+    public unsafe partial class TwoModifiersComposite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite, global::H3Lib.IWrapper<TwoModifiersComposite>
     {
         public TwoModifiersComposite(nint ptr) : base(ptr) { }
         public static new TwoModifiersComposite? From(nint p) => p == 0 ? null : new TwoModifiersComposite(p);
@@ -29316,7 +29316,7 @@ namespace H3Game.UnityEngine.InputSystem.Composites
     }
 
     // UnityEngine.InputSystem.Composites.Vector2Composite (Unity.InputSystem.dll)
-    public unsafe partial class Vector2Composite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite
+    public unsafe partial class Vector2Composite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite, global::H3Lib.IWrapper<Vector2Composite>
     {
         public Vector2Composite(nint ptr) : base(ptr) { }
         public static new Vector2Composite? From(nint p) => p == 0 ? null : new Vector2Composite(p);
@@ -29380,7 +29380,7 @@ namespace H3Game.UnityEngine.InputSystem.Composites
     }
 
     // UnityEngine.InputSystem.Composites.Vector3Composite (Unity.InputSystem.dll)
-    public unsafe partial class Vector3Composite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite
+    public unsafe partial class Vector3Composite : global::H3Game.UnityEngine.InputSystem.InputBindingComposite, global::H3Lib.IWrapper<Vector3Composite>
     {
         public Vector3Composite(nint ptr) : base(ptr) { }
         public static new Vector3Composite? From(nint p) => p == 0 ? null : new Vector3Composite(p);
@@ -29451,7 +29451,7 @@ namespace H3Game.UnityEngine.InputSystem.Composites
 namespace H3Game.UnityEngine.InputSystem.Controls
 {
     // UnityEngine.InputSystem.Controls.AnyKeyControl (Unity.InputSystem.dll)
-    public unsafe partial class AnyKeyControl : global::H3Game.UnityEngine.InputSystem.Controls.ButtonControl
+    public unsafe partial class AnyKeyControl : global::H3Game.UnityEngine.InputSystem.Controls.ButtonControl, global::H3Lib.IWrapper<AnyKeyControl>
     {
         public AnyKeyControl(nint ptr) : base(ptr) { }
         public static new AnyKeyControl? From(nint p) => p == 0 ? null : new AnyKeyControl(p);
@@ -29460,7 +29460,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.AxisControl (Unity.InputSystem.dll)
-    public unsafe partial class AxisControl : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class AxisControl : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<AxisControl>
     {
         public AxisControl(nint ptr) : base(ptr) { }
         public static new AxisControl? From(nint p) => p == 0 ? null : new AxisControl(p);
@@ -29559,7 +29559,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.ButtonControl (Unity.InputSystem.dll)
-    public unsafe partial class ButtonControl : global::H3Game.UnityEngine.InputSystem.Controls.AxisControl
+    public unsafe partial class ButtonControl : global::H3Game.UnityEngine.InputSystem.Controls.AxisControl, global::H3Lib.IWrapper<ButtonControl>
     {
         public ButtonControl(nint ptr) : base(ptr) { }
         public static new ButtonControl? From(nint p) => p == 0 ? null : new ButtonControl(p);
@@ -29678,7 +29678,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.DeltaControl (Unity.InputSystem.dll)
-    public unsafe partial class DeltaControl : global::H3Game.UnityEngine.InputSystem.Controls.Vector2Control
+    public unsafe partial class DeltaControl : global::H3Game.UnityEngine.InputSystem.Controls.Vector2Control, global::H3Lib.IWrapper<DeltaControl>
     {
         public DeltaControl(nint ptr) : base(ptr) { }
         public static new DeltaControl? From(nint p) => p == 0 ? null : new DeltaControl(p);
@@ -29770,7 +29770,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.DiscreteButtonControl (Unity.InputSystem.dll)
-    public unsafe partial class DiscreteButtonControl : global::H3Game.UnityEngine.InputSystem.Controls.ButtonControl
+    public unsafe partial class DiscreteButtonControl : global::H3Game.UnityEngine.InputSystem.Controls.ButtonControl, global::H3Lib.IWrapper<DiscreteButtonControl>
     {
         public DiscreteButtonControl(nint ptr) : base(ptr) { }
         public static new DiscreteButtonControl? From(nint p) => p == 0 ? null : new DiscreteButtonControl(p);
@@ -29811,7 +29811,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.DoubleControl (Unity.InputSystem.dll)
-    public unsafe partial class DoubleControl : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class DoubleControl : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<DoubleControl>
     {
         public DoubleControl(nint ptr) : base(ptr) { }
         public static new DoubleControl? From(nint p) => p == 0 ? null : new DoubleControl(p);
@@ -29820,7 +29820,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.DpadControl (Unity.InputSystem.dll)
-    public unsafe partial class DpadControl : global::H3Game.UnityEngine.InputSystem.Controls.Vector2Control
+    public unsafe partial class DpadControl : global::H3Game.UnityEngine.InputSystem.Controls.Vector2Control, global::H3Lib.IWrapper<DpadControl>
     {
         public DpadControl(nint ptr) : base(ptr) { }
         public static new DpadControl? From(nint p) => p == 0 ? null : new DpadControl(p);
@@ -29947,7 +29947,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.DpadControl/DpadAxisControl (Unity.InputSystem.dll)
-    public unsafe partial class DpadControl_DpadAxisControl : global::H3Game.UnityEngine.InputSystem.Controls.AxisControl
+    public unsafe partial class DpadControl_DpadAxisControl : global::H3Game.UnityEngine.InputSystem.Controls.AxisControl, global::H3Lib.IWrapper<DpadControl_DpadAxisControl>
     {
         public DpadControl_DpadAxisControl(nint ptr) : base(ptr) { }
         public static new DpadControl_DpadAxisControl? From(nint p) => p == 0 ? null : new DpadControl_DpadAxisControl(p);
@@ -29985,7 +29985,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.IntegerControl (Unity.InputSystem.dll)
-    public unsafe partial class IntegerControl : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class IntegerControl : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<IntegerControl>
     {
         public IntegerControl(nint ptr) : base(ptr) { }
         public static new IntegerControl? From(nint p) => p == 0 ? null : new IntegerControl(p);
@@ -30006,7 +30006,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.KeyControl (Unity.InputSystem.dll)
-    public unsafe partial class KeyControl : global::H3Game.UnityEngine.InputSystem.Controls.ButtonControl
+    public unsafe partial class KeyControl : global::H3Game.UnityEngine.InputSystem.Controls.ButtonControl, global::H3Lib.IWrapper<KeyControl>
     {
         public KeyControl(nint ptr) : base(ptr) { }
         public static new KeyControl? From(nint p) => p == 0 ? null : new KeyControl(p);
@@ -30057,7 +30057,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.QuaternionControl (Unity.InputSystem.dll)
-    public unsafe partial class QuaternionControl : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class QuaternionControl : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<QuaternionControl>
     {
         public QuaternionControl(nint ptr) : base(ptr) { }
         public static new QuaternionControl? From(nint p) => p == 0 ? null : new QuaternionControl(p);
@@ -30157,7 +30157,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.StickControl (Unity.InputSystem.dll)
-    public unsafe partial class StickControl : global::H3Game.UnityEngine.InputSystem.Controls.Vector2Control
+    public unsafe partial class StickControl : global::H3Game.UnityEngine.InputSystem.Controls.Vector2Control, global::H3Lib.IWrapper<StickControl>
     {
         public StickControl(nint ptr) : base(ptr) { }
         public static new StickControl? From(nint p) => p == 0 ? null : new StickControl(p);
@@ -30249,7 +30249,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.TouchControl (Unity.InputSystem.dll)
-    public unsafe partial class TouchControl : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class TouchControl : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<TouchControl>
     {
         public TouchControl(nint ptr) : base(ptr) { }
         public static new TouchControl? From(nint p) => p == 0 ? null : new TouchControl(p);
@@ -30513,7 +30513,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.TouchPhaseControl (Unity.InputSystem.dll)
-    public unsafe partial class TouchPhaseControl : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class TouchPhaseControl : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<TouchPhaseControl>
     {
         public TouchPhaseControl(nint ptr) : base(ptr) { }
         public static new TouchPhaseControl? From(nint p) => p == 0 ? null : new TouchPhaseControl(p);
@@ -30522,7 +30522,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.TouchPressControl (Unity.InputSystem.dll)
-    public unsafe partial class TouchPressControl : global::H3Game.UnityEngine.InputSystem.Controls.ButtonControl
+    public unsafe partial class TouchPressControl : global::H3Game.UnityEngine.InputSystem.Controls.ButtonControl, global::H3Lib.IWrapper<TouchPressControl>
     {
         public TouchPressControl(nint ptr) : base(ptr) { }
         public static new TouchPressControl? From(nint p) => p == 0 ? null : new TouchPressControl(p);
@@ -30542,7 +30542,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.Vector2Control (Unity.InputSystem.dll)
-    public unsafe partial class Vector2Control : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class Vector2Control : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<Vector2Control>
     {
         public Vector2Control(nint ptr) : base(ptr) { }
         public static new Vector2Control? From(nint p) => p == 0 ? null : new Vector2Control(p);
@@ -30606,7 +30606,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
     }
 
     // UnityEngine.InputSystem.Controls.Vector3Control (Unity.InputSystem.dll)
-    public unsafe partial class Vector3Control : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class Vector3Control : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<Vector3Control>
     {
         public Vector3Control(nint ptr) : base(ptr) { }
         public static new Vector3Control? From(nint p) => p == 0 ? null : new Vector3Control(p);
@@ -30692,7 +30692,7 @@ namespace H3Game.UnityEngine.InputSystem.Controls
 namespace H3Game.UnityEngine.InputSystem.DualShock
 {
     // UnityEngine.InputSystem.DualShock.DualShockGamepad (Unity.InputSystem.dll)
-    public unsafe partial class DualShockGamepad : global::H3Game.UnityEngine.InputSystem.Gamepad
+    public unsafe partial class DualShockGamepad : global::H3Game.UnityEngine.InputSystem.Gamepad, global::H3Lib.IWrapper<DualShockGamepad>
     {
         public DualShockGamepad(nint ptr) : base(ptr) { }
         public static new DualShockGamepad? From(nint p) => p == 0 ? null : new DualShockGamepad(p);
@@ -30933,7 +30933,7 @@ namespace H3Game.UnityEngine.InputSystem.DualShock
     }
 
     // UnityEngine.InputSystem.DualShock.DualShockSupport (Unity.InputSystem.dll)
-    public unsafe partial class DualShockSupport : global::H3Lib.Il2CppObject
+    public unsafe partial class DualShockSupport : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DualShockSupport>
     {
         public DualShockSupport(nint ptr) : base(ptr) { }
         public static DualShockSupport? From(nint p) => p == 0 ? null : new DualShockSupport(p);
@@ -31061,7 +31061,7 @@ namespace H3Game.UnityEngine.InputSystem.Editor
 namespace H3Game.UnityEngine.InputSystem.EnhancedTouch
 {
     // UnityEngine.InputSystem.EnhancedTouch.EnhancedTouchSupport (Unity.InputSystem.dll)
-    public unsafe partial class EnhancedTouchSupport : global::H3Lib.Il2CppObject
+    public unsafe partial class EnhancedTouchSupport : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EnhancedTouchSupport>
     {
         public EnhancedTouchSupport(nint ptr) : base(ptr) { }
         public static EnhancedTouchSupport? From(nint p) => p == 0 ? null : new EnhancedTouchSupport(p);
@@ -31149,7 +31149,7 @@ namespace H3Game.UnityEngine.InputSystem.EnhancedTouch
     }
 
     // UnityEngine.InputSystem.EnhancedTouch.Finger (Unity.InputSystem.dll)
-    public unsafe partial class Finger : global::H3Lib.Il2CppObject
+    public unsafe partial class Finger : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Finger>
     {
         public Finger(nint ptr) : base(ptr) { }
         public static Finger? From(nint p) => p == 0 ? null : new Finger(p);
@@ -31822,7 +31822,7 @@ namespace H3Game.UnityEngine.InputSystem.EnhancedTouch
     }
 
     // UnityEngine.InputSystem.EnhancedTouch.TouchHistory/Enumerator (Unity.InputSystem.dll)
-    public unsafe partial class TouchHistory_Enumerator : global::H3Lib.Il2CppObject
+    public unsafe partial class TouchHistory_Enumerator : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TouchHistory_Enumerator>
     {
         public TouchHistory_Enumerator(nint ptr) : base(ptr) { }
         public static TouchHistory_Enumerator? From(nint p) => p == 0 ? null : new TouchHistory_Enumerator(p);
@@ -31883,7 +31883,7 @@ namespace H3Game.UnityEngine.InputSystem.EnhancedTouch
     }
 
     // UnityEngine.InputSystem.EnhancedTouch.TouchSimulation (Unity.InputSystem.dll)
-    public unsafe partial class TouchSimulation : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class TouchSimulation : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<TouchSimulation>
     {
         public TouchSimulation(nint ptr) : base(ptr) { }
         public static new TouchSimulation? From(nint p) => p == 0 ? null : new TouchSimulation(p);
@@ -32073,7 +32073,7 @@ namespace H3Game.UnityEngine.InputSystem.EnhancedTouch
 namespace H3Game.UnityEngine.InputSystem.HID
 {
     // UnityEngine.InputSystem.HID.HID (Unity.InputSystem.dll)
-    public unsafe partial class HID : global::H3Game.UnityEngine.InputSystem.InputDevice
+    public unsafe partial class HID : global::H3Game.UnityEngine.InputSystem.InputDevice, global::H3Lib.IWrapper<HID>
     {
         public HID(nint ptr) : base(ptr) { }
         public static new HID? From(nint p) => p == 0 ? null : new HID(p);
@@ -32753,7 +32753,7 @@ namespace H3Game.UnityEngine.InputSystem.HID
     }
 
     // UnityEngine.InputSystem.HID.HID/HIDLayoutBuilder (Unity.InputSystem.dll)
-    public unsafe partial class HID_HIDLayoutBuilder : global::H3Lib.Il2CppObject
+    public unsafe partial class HID_HIDLayoutBuilder : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HID_HIDLayoutBuilder>
     {
         public HID_HIDLayoutBuilder(nint ptr) : base(ptr) { }
         public static HID_HIDLayoutBuilder? From(nint p) => p == 0 ? null : new HID_HIDLayoutBuilder(p);
@@ -32879,7 +32879,7 @@ namespace H3Game.UnityEngine.InputSystem.HID
     }
 
     // UnityEngine.InputSystem.HID.HIDParser (Unity.InputSystem.dll)
-    public unsafe partial class HIDParser : global::H3Lib.Il2CppObject
+    public unsafe partial class HIDParser : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HIDParser>
     {
         public HIDParser(nint ptr) : base(ptr) { }
         public static HIDParser? From(nint p) => p == 0 ? null : new HIDParser(p);
@@ -33048,7 +33048,7 @@ namespace H3Game.UnityEngine.InputSystem.HID
     }
 
     // UnityEngine.InputSystem.HID.HIDSupport (Unity.InputSystem.dll)
-    public unsafe partial class HIDSupport : global::H3Lib.Il2CppObject
+    public unsafe partial class HIDSupport : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HIDSupport>
     {
         public HIDSupport(nint ptr) : base(ptr) { }
         public static HIDSupport? From(nint p) => p == 0 ? null : new HIDSupport(p);
@@ -33214,7 +33214,7 @@ namespace H3Game.UnityEngine.InputSystem.Haptics
 namespace H3Game.UnityEngine.InputSystem.Interactions
 {
     // UnityEngine.InputSystem.Interactions.HoldInteraction (Unity.InputSystem.dll)
-    public unsafe partial class HoldInteraction : global::H3Lib.Il2CppObject
+    public unsafe partial class HoldInteraction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HoldInteraction>
     {
         public HoldInteraction(nint ptr) : base(ptr) { }
         public static HoldInteraction? From(nint p) => p == 0 ? null : new HoldInteraction(p);
@@ -33275,7 +33275,7 @@ namespace H3Game.UnityEngine.InputSystem.Interactions
     }
 
     // UnityEngine.InputSystem.Interactions.MultiTapInteraction (Unity.InputSystem.dll)
-    public unsafe partial class MultiTapInteraction : global::H3Lib.Il2CppObject
+    public unsafe partial class MultiTapInteraction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MultiTapInteraction>
     {
         public MultiTapInteraction(nint ptr) : base(ptr) { }
         public static MultiTapInteraction? From(nint p) => p == 0 ? null : new MultiTapInteraction(p);
@@ -33385,7 +33385,7 @@ namespace H3Game.UnityEngine.InputSystem.Interactions
     }
 
     // UnityEngine.InputSystem.Interactions.PressInteraction (Unity.InputSystem.dll)
-    public unsafe partial class PressInteraction : global::H3Lib.Il2CppObject
+    public unsafe partial class PressInteraction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PressInteraction>
     {
         public PressInteraction(nint ptr) : base(ptr) { }
         public static PressInteraction? From(nint p) => p == 0 ? null : new PressInteraction(p);
@@ -33446,7 +33446,7 @@ namespace H3Game.UnityEngine.InputSystem.Interactions
     }
 
     // UnityEngine.InputSystem.Interactions.SlowTapInteraction (Unity.InputSystem.dll)
-    public unsafe partial class SlowTapInteraction : global::H3Lib.Il2CppObject
+    public unsafe partial class SlowTapInteraction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SlowTapInteraction>
     {
         public SlowTapInteraction(nint ptr) : base(ptr) { }
         public static SlowTapInteraction? From(nint p) => p == 0 ? null : new SlowTapInteraction(p);
@@ -33507,7 +33507,7 @@ namespace H3Game.UnityEngine.InputSystem.Interactions
     }
 
     // UnityEngine.InputSystem.Interactions.TapInteraction (Unity.InputSystem.dll)
-    public unsafe partial class TapInteraction : global::H3Lib.Il2CppObject
+    public unsafe partial class TapInteraction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TapInteraction>
     {
         public TapInteraction(nint ptr) : base(ptr) { }
         public static TapInteraction? From(nint p) => p == 0 ? null : new TapInteraction(p);
@@ -33585,7 +33585,7 @@ namespace H3Game.UnityEngine.InputSystem.Interactions
 namespace H3Game.UnityEngine.InputSystem.Layouts
 {
     // UnityEngine.InputSystem.Layouts.InputControlAttribute (Unity.InputSystem.dll)
-    public unsafe partial class InputControlAttribute : global::H3Game.UnityEngine.PropertyAttribute
+    public unsafe partial class InputControlAttribute : global::H3Game.UnityEngine.PropertyAttribute, global::H3Lib.IWrapper<InputControlAttribute>
     {
         public InputControlAttribute(nint ptr) : base(ptr) { }
         public static new InputControlAttribute? From(nint p) => p == 0 ? null : new InputControlAttribute(p);
@@ -34008,7 +34008,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
     }
 
     // UnityEngine.InputSystem.Layouts.InputControlLayout (Unity.InputSystem.dll)
-    public unsafe partial class InputControlLayout : global::H3Lib.Il2CppObject
+    public unsafe partial class InputControlLayout : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputControlLayout>
     {
         public InputControlLayout(nint ptr) : base(ptr) { }
         public static InputControlLayout? From(nint p) => p == 0 ? null : new InputControlLayout(p);
@@ -34428,7 +34428,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
     }
 
     // UnityEngine.InputSystem.Layouts.InputControlLayout/Builder (Unity.InputSystem.dll)
-    public unsafe partial class InputControlLayout_Builder : global::H3Lib.Il2CppObject
+    public unsafe partial class InputControlLayout_Builder : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputControlLayout_Builder>
     {
         public InputControlLayout_Builder(nint ptr) : base(ptr) { }
         public static InputControlLayout_Builder? From(nint p) => p == 0 ? null : new InputControlLayout_Builder(p);
@@ -35751,7 +35751,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
     }
 
     // UnityEngine.InputSystem.Layouts.InputControlLayout/ControlItemJson (Unity.InputSystem.dll)
-    public unsafe partial class InputControlLayout_ControlItemJson : global::H3Lib.Il2CppObject
+    public unsafe partial class InputControlLayout_ControlItemJson : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputControlLayout_ControlItemJson>
     {
         public InputControlLayout_ControlItemJson(nint ptr) : base(ptr) { }
         public static InputControlLayout_ControlItemJson? From(nint p) => p == 0 ? null : new InputControlLayout_ControlItemJson(p);
@@ -35935,7 +35935,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
     }
 
     // UnityEngine.InputSystem.Layouts.InputControlLayout/LayoutNotFoundException (Unity.InputSystem.dll)
-    public unsafe partial class InputControlLayout_LayoutNotFoundException : global::H3Lib.Il2CppObject
+    public unsafe partial class InputControlLayout_LayoutNotFoundException : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputControlLayout_LayoutNotFoundException>
     {
         public InputControlLayout_LayoutNotFoundException(nint ptr) : base(ptr) { }
         public static InputControlLayout_LayoutNotFoundException? From(nint p) => p == 0 ? null : new InputControlLayout_LayoutNotFoundException(p);
@@ -35954,7 +35954,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
     }
 
     // UnityEngine.InputSystem.Layouts.InputControlLayoutAttribute (Unity.InputSystem.dll)
-    public unsafe partial class InputControlLayoutAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class InputControlLayoutAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputControlLayoutAttribute>
     {
         public InputControlLayoutAttribute(nint ptr) : base(ptr) { }
         public static InputControlLayoutAttribute? From(nint p) => p == 0 ? null : new InputControlLayoutAttribute(p);
@@ -36829,7 +36829,7 @@ namespace H3Game.UnityEngine.InputSystem.Layouts
     }
 
     // UnityEngine.InputSystem.Layouts.InputDeviceFindControlLayoutDelegate (Unity.InputSystem.dll)
-    public unsafe partial class InputDeviceFindControlLayoutDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class InputDeviceFindControlLayoutDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputDeviceFindControlLayoutDelegate>
     {
         public InputDeviceFindControlLayoutDelegate(nint ptr) : base(ptr) { }
         public static InputDeviceFindControlLayoutDelegate? From(nint p) => p == 0 ? null : new InputDeviceFindControlLayoutDelegate(p);
@@ -37940,7 +37940,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputDeviceCommandDelegate (Unity.InputSystem.dll)
-    public unsafe partial class InputDeviceCommandDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class InputDeviceCommandDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputDeviceCommandDelegate>
     {
         public InputDeviceCommandDelegate(nint ptr) : base(ptr) { }
         public static InputDeviceCommandDelegate? From(nint p) => p == 0 ? null : new InputDeviceCommandDelegate(p);
@@ -37949,7 +37949,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputDeviceExecuteCommandDelegate (Unity.InputSystem.dll)
-    public unsafe partial class InputDeviceExecuteCommandDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class InputDeviceExecuteCommandDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputDeviceExecuteCommandDelegate>
     {
         public InputDeviceExecuteCommandDelegate(nint ptr) : base(ptr) { }
         public static InputDeviceExecuteCommandDelegate? From(nint p) => p == 0 ? null : new InputDeviceExecuteCommandDelegate(p);
@@ -38296,7 +38296,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputEventListener/DisposableObserver (Unity.InputSystem.dll)
-    public unsafe partial class InputEventListener_DisposableObserver : global::H3Lib.Il2CppObject
+    public unsafe partial class InputEventListener_DisposableObserver : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputEventListener_DisposableObserver>
     {
         public InputEventListener_DisposableObserver(nint ptr) : base(ptr) { }
         public static InputEventListener_DisposableObserver? From(nint p) => p == 0 ? null : new InputEventListener_DisposableObserver(p);
@@ -38319,7 +38319,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputEventListener/ObserverState (Unity.InputSystem.dll)
-    public unsafe partial class InputEventListener_ObserverState : global::H3Lib.Il2CppObject
+    public unsafe partial class InputEventListener_ObserverState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputEventListener_ObserverState>
     {
         public InputEventListener_ObserverState(nint ptr) : base(ptr) { }
         public static InputEventListener_ObserverState? From(nint p) => p == 0 ? null : new InputEventListener_ObserverState(p);
@@ -38646,7 +38646,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputEventTrace (Unity.InputSystem.dll)
-    public unsafe partial class InputEventTrace : global::H3Lib.Il2CppObject
+    public unsafe partial class InputEventTrace : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputEventTrace>
     {
         public InputEventTrace(nint ptr) : base(ptr) { }
         public static InputEventTrace? From(nint p) => p == 0 ? null : new InputEventTrace(p);
@@ -39118,7 +39118,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputEventTrace/Enumerator (Unity.InputSystem.dll)
-    public unsafe partial class InputEventTrace_Enumerator : global::H3Lib.Il2CppObject
+    public unsafe partial class InputEventTrace_Enumerator : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputEventTrace_Enumerator>
     {
         public InputEventTrace_Enumerator(nint ptr) : base(ptr) { }
         public static InputEventTrace_Enumerator? From(nint p) => p == 0 ? null : new InputEventTrace_Enumerator(p);
@@ -39187,7 +39187,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputEventTrace/ReplayController (Unity.InputSystem.dll)
-    public unsafe partial class InputEventTrace_ReplayController : global::H3Lib.Il2CppObject
+    public unsafe partial class InputEventTrace_ReplayController : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputEventTrace_ReplayController>
     {
         public InputEventTrace_ReplayController(nint ptr) : base(ptr) { }
         public static InputEventTrace_ReplayController? From(nint p) => p == 0 ? null : new InputEventTrace_ReplayController(p);
@@ -39767,7 +39767,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputRuntime (Unity.InputSystem.dll)
-    public unsafe partial class InputRuntime : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRuntime : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRuntime>
     {
         public InputRuntime(nint ptr) : base(ptr) { }
         public static InputRuntime? From(nint p) => p == 0 ? null : new InputRuntime(p);
@@ -39782,7 +39782,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputRuntimeExtensions (Unity.InputSystem.dll)
-    public unsafe partial class InputRuntimeExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class InputRuntimeExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputRuntimeExtensions>
     {
         public InputRuntimeExtensions(nint ptr) : base(ptr) { }
         public static InputRuntimeExtensions? From(nint p) => p == 0 ? null : new InputRuntimeExtensions(p);
@@ -39791,7 +39791,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputState (Unity.InputSystem.dll)
-    public unsafe partial class InputState : global::H3Lib.Il2CppObject
+    public unsafe partial class InputState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputState>
     {
         public InputState(nint ptr) : base(ptr) { }
         public static InputState? From(nint p) => p == 0 ? null : new InputState(p);
@@ -39933,7 +39933,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputState/StateChangeMonitorDelegate (Unity.InputSystem.dll)
-    public unsafe partial class InputState_StateChangeMonitorDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class InputState_StateChangeMonitorDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputState_StateChangeMonitorDelegate>
     {
         public InputState_StateChangeMonitorDelegate(nint ptr) : base(ptr) { }
         public static InputState_StateChangeMonitorDelegate? From(nint p) => p == 0 ? null : new InputState_StateChangeMonitorDelegate(p);
@@ -40373,7 +40373,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputStateHistory (Unity.InputSystem.dll)
-    public unsafe partial class InputStateHistory : global::H3Lib.Il2CppObject
+    public unsafe partial class InputStateHistory : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputStateHistory>
     {
         public InputStateHistory(nint ptr) : base(ptr) { }
         public static InputStateHistory? From(nint p) => p == 0 ? null : new InputStateHistory(p);
@@ -40839,7 +40839,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputUpdate (Unity.InputSystem.dll)
-    public unsafe partial class InputUpdate : global::H3Lib.Il2CppObject
+    public unsafe partial class InputUpdate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputUpdate>
     {
         public InputUpdate(nint ptr) : base(ptr) { }
         public static InputUpdate? From(nint p) => p == 0 ? null : new InputUpdate(p);
@@ -40984,7 +40984,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.InputUpdateDelegate (Unity.InputSystem.dll)
-    public unsafe partial class InputUpdateDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class InputUpdateDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputUpdateDelegate>
     {
         public InputUpdateDelegate(nint ptr) : base(ptr) { }
         public static InputUpdateDelegate? From(nint p) => p == 0 ? null : new InputUpdateDelegate(p);
@@ -41221,7 +41221,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
     }
 
     // UnityEngine.InputSystem.LowLevel.NativeInputRuntime (Unity.InputSystem.dll)
-    public unsafe partial class NativeInputRuntime : global::H3Lib.Il2CppObject
+    public unsafe partial class NativeInputRuntime : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NativeInputRuntime>
     {
         public NativeInputRuntime(nint ptr) : base(ptr) { }
         public static NativeInputRuntime? From(nint p) => p == 0 ? null : new NativeInputRuntime(p);
@@ -42499,7 +42499,7 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
 namespace H3Game.UnityEngine.InputSystem.OnScreen
 {
     // UnityEngine.InputSystem.OnScreen.OnScreenButton (Unity.InputSystem.dll)
-    public unsafe partial class OnScreenButton : global::H3Game.UnityEngine.InputSystem.OnScreen.OnScreenControl
+    public unsafe partial class OnScreenButton : global::H3Game.UnityEngine.InputSystem.OnScreen.OnScreenControl, global::H3Lib.IWrapper<OnScreenButton>
     {
         public OnScreenButton(nint ptr) : base(ptr) { }
         public static new OnScreenButton? From(nint p) => p == 0 ? null : new OnScreenButton(p);
@@ -42551,7 +42551,7 @@ namespace H3Game.UnityEngine.InputSystem.OnScreen
     }
 
     // UnityEngine.InputSystem.OnScreen.OnScreenControl (Unity.InputSystem.dll)
-    public unsafe partial class OnScreenControl : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class OnScreenControl : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<OnScreenControl>
     {
         public OnScreenControl(nint ptr) : base(ptr) { }
         public static new OnScreenControl? From(nint p) => p == 0 ? null : new OnScreenControl(p);
@@ -42721,7 +42721,7 @@ namespace H3Game.UnityEngine.InputSystem.OnScreen
     }
 
     // UnityEngine.InputSystem.OnScreen.OnScreenStick (Unity.InputSystem.dll)
-    public unsafe partial class OnScreenStick : global::H3Game.UnityEngine.InputSystem.OnScreen.OnScreenControl
+    public unsafe partial class OnScreenStick : global::H3Game.UnityEngine.InputSystem.OnScreen.OnScreenControl, global::H3Lib.IWrapper<OnScreenStick>
     {
         public OnScreenStick(nint ptr) : base(ptr) { }
         public static new OnScreenStick? From(nint p) => p == 0 ? null : new OnScreenStick(p);
@@ -43006,7 +43006,7 @@ namespace H3Game.UnityEngine.InputSystem.OnScreen
     }
 
     // UnityEngine.InputSystem.OnScreen.OnScreenSupport (Unity.InputSystem.dll)
-    public unsafe partial class OnScreenSupport : global::H3Lib.Il2CppObject
+    public unsafe partial class OnScreenSupport : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<OnScreenSupport>
     {
         public OnScreenSupport(nint ptr) : base(ptr) { }
         public static OnScreenSupport? From(nint p) => p == 0 ? null : new OnScreenSupport(p);
@@ -43026,7 +43026,7 @@ namespace H3Game.UnityEngine.InputSystem.OnScreen
     }
 
     // UnityEngine.InputSystem.OnScreen.UGUIOnScreenControlUtils (Unity.InputSystem.dll)
-    public unsafe partial class UGUIOnScreenControlUtils : global::H3Lib.Il2CppObject
+    public unsafe partial class UGUIOnScreenControlUtils : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UGUIOnScreenControlUtils>
     {
         public UGUIOnScreenControlUtils(nint ptr) : base(ptr) { }
         public static UGUIOnScreenControlUtils? From(nint p) => p == 0 ? null : new UGUIOnScreenControlUtils(p);
@@ -43053,7 +43053,7 @@ namespace H3Game.UnityEngine.InputSystem.OnScreen
 namespace H3Game.UnityEngine.InputSystem.Processors
 {
     // UnityEngine.InputSystem.Processors.AxisDeadzoneProcessor (Unity.InputSystem.dll)
-    public unsafe partial class AxisDeadzoneProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class AxisDeadzoneProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<AxisDeadzoneProcessor>
     {
         public AxisDeadzoneProcessor(nint ptr) : base(ptr) { }
         public static new AxisDeadzoneProcessor? From(nint p) => p == 0 ? null : new AxisDeadzoneProcessor(p);
@@ -43111,7 +43111,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.ClampProcessor (Unity.InputSystem.dll)
-    public unsafe partial class ClampProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class ClampProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<ClampProcessor>
     {
         public ClampProcessor(nint ptr) : base(ptr) { }
         public static new ClampProcessor? From(nint p) => p == 0 ? null : new ClampProcessor(p);
@@ -43149,7 +43149,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.CompensateDirectionProcessor (Unity.InputSystem.dll)
-    public unsafe partial class CompensateDirectionProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class CompensateDirectionProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<CompensateDirectionProcessor>
     {
         public CompensateDirectionProcessor(nint ptr) : base(ptr) { }
         public static new CompensateDirectionProcessor? From(nint p) => p == 0 ? null : new CompensateDirectionProcessor(p);
@@ -43191,7 +43191,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.CompensateRotationProcessor (Unity.InputSystem.dll)
-    public unsafe partial class CompensateRotationProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class CompensateRotationProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<CompensateRotationProcessor>
     {
         public CompensateRotationProcessor(nint ptr) : base(ptr) { }
         public static new CompensateRotationProcessor? From(nint p) => p == 0 ? null : new CompensateRotationProcessor(p);
@@ -43233,7 +43233,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.InvertProcessor (Unity.InputSystem.dll)
-    public unsafe partial class InvertProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class InvertProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<InvertProcessor>
     {
         public InvertProcessor(nint ptr) : base(ptr) { }
         public static new InvertProcessor? From(nint p) => p == 0 ? null : new InvertProcessor(p);
@@ -43265,7 +43265,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.InvertVector2Processor (Unity.InputSystem.dll)
-    public unsafe partial class InvertVector2Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class InvertVector2Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<InvertVector2Processor>
     {
         public InvertVector2Processor(nint ptr) : base(ptr) { }
         public static new InvertVector2Processor? From(nint p) => p == 0 ? null : new InvertVector2Processor(p);
@@ -43303,7 +43303,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.InvertVector3Processor (Unity.InputSystem.dll)
-    public unsafe partial class InvertVector3Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class InvertVector3Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<InvertVector3Processor>
     {
         public InvertVector3Processor(nint ptr) : base(ptr) { }
         public static new InvertVector3Processor? From(nint p) => p == 0 ? null : new InvertVector3Processor(p);
@@ -43344,7 +43344,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.NormalizeProcessor (Unity.InputSystem.dll)
-    public unsafe partial class NormalizeProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class NormalizeProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<NormalizeProcessor>
     {
         public NormalizeProcessor(nint ptr) : base(ptr) { }
         public static new NormalizeProcessor? From(nint p) => p == 0 ? null : new NormalizeProcessor(p);
@@ -43411,7 +43411,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.NormalizeVector2Processor (Unity.InputSystem.dll)
-    public unsafe partial class NormalizeVector2Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class NormalizeVector2Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<NormalizeVector2Processor>
     {
         public NormalizeVector2Processor(nint ptr) : base(ptr) { }
         public static new NormalizeVector2Processor? From(nint p) => p == 0 ? null : new NormalizeVector2Processor(p);
@@ -43443,7 +43443,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.NormalizeVector3Processor (Unity.InputSystem.dll)
-    public unsafe partial class NormalizeVector3Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class NormalizeVector3Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<NormalizeVector3Processor>
     {
         public NormalizeVector3Processor(nint ptr) : base(ptr) { }
         public static new NormalizeVector3Processor? From(nint p) => p == 0 ? null : new NormalizeVector3Processor(p);
@@ -43475,7 +43475,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.ScaleProcessor (Unity.InputSystem.dll)
-    public unsafe partial class ScaleProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class ScaleProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<ScaleProcessor>
     {
         public ScaleProcessor(nint ptr) : base(ptr) { }
         public static new ScaleProcessor? From(nint p) => p == 0 ? null : new ScaleProcessor(p);
@@ -43510,7 +43510,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.ScaleVector2Processor (Unity.InputSystem.dll)
-    public unsafe partial class ScaleVector2Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class ScaleVector2Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<ScaleVector2Processor>
     {
         public ScaleVector2Processor(nint ptr) : base(ptr) { }
         public static new ScaleVector2Processor? From(nint p) => p == 0 ? null : new ScaleVector2Processor(p);
@@ -43548,7 +43548,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.ScaleVector3Processor (Unity.InputSystem.dll)
-    public unsafe partial class ScaleVector3Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class ScaleVector3Processor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<ScaleVector3Processor>
     {
         public ScaleVector3Processor(nint ptr) : base(ptr) { }
         public static new ScaleVector3Processor? From(nint p) => p == 0 ? null : new ScaleVector3Processor(p);
@@ -43589,7 +43589,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
     }
 
     // UnityEngine.InputSystem.Processors.StickDeadzoneProcessor (Unity.InputSystem.dll)
-    public unsafe partial class StickDeadzoneProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor
+    public unsafe partial class StickDeadzoneProcessor : global::H3Game.UnityEngine.InputSystem.InputProcessor, global::H3Lib.IWrapper<StickDeadzoneProcessor>
     {
         public StickDeadzoneProcessor(nint ptr) : base(ptr) { }
         public static new StickDeadzoneProcessor? From(nint p) => p == 0 ? null : new StickDeadzoneProcessor(p);
@@ -43661,7 +43661,7 @@ namespace H3Game.UnityEngine.InputSystem.Processors
 namespace H3Game.UnityEngine.InputSystem.UI
 {
     // UnityEngine.InputSystem.UI.BaseInputOverride (Unity.InputSystem.dll)
-    public unsafe partial class BaseInputOverride : global::H3Game.UnityEngine.EventSystems.BaseInput
+    public unsafe partial class BaseInputOverride : global::H3Game.UnityEngine.EventSystems.BaseInput, global::H3Lib.IWrapper<BaseInputOverride>
     {
         public BaseInputOverride(nint ptr) : base(ptr) { }
         public static new BaseInputOverride? From(nint p) => p == 0 ? null : new BaseInputOverride(p);
@@ -43680,7 +43680,7 @@ namespace H3Game.UnityEngine.InputSystem.UI
     }
 
     // UnityEngine.InputSystem.UI.ExtendedAxisEventData (Unity.InputSystem.dll)
-    public unsafe partial class ExtendedAxisEventData : global::H3Game.UnityEngine.EventSystems.AxisEventData
+    public unsafe partial class ExtendedAxisEventData : global::H3Game.UnityEngine.EventSystems.AxisEventData, global::H3Lib.IWrapper<ExtendedAxisEventData>
     {
         public ExtendedAxisEventData(nint ptr) : base(ptr) { }
         public static new ExtendedAxisEventData? From(nint p) => p == 0 ? null : new ExtendedAxisEventData(p);
@@ -43719,7 +43719,7 @@ namespace H3Game.UnityEngine.InputSystem.UI
     }
 
     // UnityEngine.InputSystem.UI.ExtendedPointerEventData (Unity.InputSystem.dll)
-    public unsafe partial class ExtendedPointerEventData : global::H3Game.UnityEngine.EventSystems.PointerEventData
+    public unsafe partial class ExtendedPointerEventData : global::H3Game.UnityEngine.EventSystems.PointerEventData, global::H3Lib.IWrapper<ExtendedPointerEventData>
     {
         public ExtendedPointerEventData(nint ptr) : base(ptr) { }
         public static new ExtendedPointerEventData? From(nint p) => p == 0 ? null : new ExtendedPointerEventData(p);
@@ -43914,7 +43914,7 @@ namespace H3Game.UnityEngine.InputSystem.UI
     }
 
     // UnityEngine.InputSystem.UI.ExtendedSubmitCancelEventData (Unity.InputSystem.dll)
-    public unsafe partial class ExtendedSubmitCancelEventData : global::H3Game.UnityEngine.EventSystems.BaseEventData
+    public unsafe partial class ExtendedSubmitCancelEventData : global::H3Game.UnityEngine.EventSystems.BaseEventData, global::H3Lib.IWrapper<ExtendedSubmitCancelEventData>
     {
         public ExtendedSubmitCancelEventData(nint ptr) : base(ptr) { }
         public static new ExtendedSubmitCancelEventData? From(nint p) => p == 0 ? null : new ExtendedSubmitCancelEventData(p);
@@ -43941,7 +43941,7 @@ namespace H3Game.UnityEngine.InputSystem.UI
     }
 
     // UnityEngine.InputSystem.UI.InputSystemUIInputModule (Unity.InputSystem.dll)
-    public unsafe partial class InputSystemUIInputModule : global::H3Game.UnityEngine.EventSystems.BaseInputModule
+    public unsafe partial class InputSystemUIInputModule : global::H3Game.UnityEngine.EventSystems.BaseInputModule, global::H3Lib.IWrapper<InputSystemUIInputModule>
     {
         public InputSystemUIInputModule(nint ptr) : base(ptr) { }
         public static new InputSystemUIInputModule? From(nint p) => p == 0 ? null : new InputSystemUIInputModule(p);
@@ -45096,7 +45096,7 @@ namespace H3Game.UnityEngine.InputSystem.UI
     }
 
     // UnityEngine.InputSystem.UI.MultiplayerEventSystem (Unity.InputSystem.dll)
-    public unsafe partial class MultiplayerEventSystem : global::H3Game.UnityEngine.EventSystems.EventSystem
+    public unsafe partial class MultiplayerEventSystem : global::H3Game.UnityEngine.EventSystems.EventSystem, global::H3Lib.IWrapper<MultiplayerEventSystem>
     {
         public MultiplayerEventSystem(nint ptr) : base(ptr) { }
         public static new MultiplayerEventSystem? From(nint p) => p == 0 ? null : new MultiplayerEventSystem(p);
@@ -45664,7 +45664,7 @@ namespace H3Game.UnityEngine.InputSystem.UI
     }
 
     // UnityEngine.InputSystem.UI.TrackedDeviceRaycaster (Unity.InputSystem.dll)
-    public unsafe partial class TrackedDeviceRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster
+    public unsafe partial class TrackedDeviceRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster, global::H3Lib.IWrapper<TrackedDeviceRaycaster>
     {
         public TrackedDeviceRaycaster(nint ptr) : base(ptr) { }
         public static new TrackedDeviceRaycaster? From(nint p) => p == 0 ? null : new TrackedDeviceRaycaster(p);
@@ -45953,7 +45953,7 @@ namespace H3Game.UnityEngine.InputSystem.UI
     }
 
     // UnityEngine.InputSystem.UI.VirtualMouseInput (Unity.InputSystem.dll)
-    public unsafe partial class VirtualMouseInput : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class VirtualMouseInput : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<VirtualMouseInput>
     {
         public VirtualMouseInput(nint ptr) : base(ptr) { }
         public static new VirtualMouseInput? From(nint p) => p == 0 ? null : new VirtualMouseInput(p);
@@ -47061,7 +47061,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
     }
 
     // UnityEngine.InputSystem.Users.InputUserSettings (Unity.InputSystem.dll)
-    public unsafe partial class InputUserSettings : global::H3Lib.Il2CppObject
+    public unsafe partial class InputUserSettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputUserSettings>
     {
         public InputUserSettings(nint ptr) : base(ptr) { }
         public static InputUserSettings? From(nint p) => p == 0 ? null : new InputUserSettings(p);
@@ -47270,7 +47270,7 @@ namespace H3Game.UnityEngine.InputSystem.Users
 namespace H3Game.UnityEngine.InputSystem.Utilities
 {
     // UnityEngine.InputSystem.Utilities.ArrayHelpers (Unity.InputSystem.dll)
-    public unsafe partial class ArrayHelpers : global::H3Lib.Il2CppObject
+    public unsafe partial class ArrayHelpers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ArrayHelpers>
     {
         public ArrayHelpers(nint ptr) : base(ptr) { }
         public static ArrayHelpers? From(nint p) => p == 0 ? null : new ArrayHelpers(p);
@@ -47279,7 +47279,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.CSharpCodeHelpers (Unity.InputSystem.dll)
-    public unsafe partial class CSharpCodeHelpers : global::H3Lib.Il2CppObject
+    public unsafe partial class CSharpCodeHelpers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CSharpCodeHelpers>
     {
         public CSharpCodeHelpers(nint ptr) : base(ptr) { }
         public static CSharpCodeHelpers? From(nint p) => p == 0 ? null : new CSharpCodeHelpers(p);
@@ -47344,7 +47344,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.DelegateHelpers (Unity.InputSystem.dll)
-    public unsafe partial class DelegateHelpers : global::H3Lib.Il2CppObject
+    public unsafe partial class DelegateHelpers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DelegateHelpers>
     {
         public DelegateHelpers(nint ptr) : base(ptr) { }
         public static DelegateHelpers? From(nint p) => p == 0 ? null : new DelegateHelpers(p);
@@ -47353,7 +47353,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.DisplayStringFormatAttribute (Unity.InputSystem.dll)
-    public unsafe partial class DisplayStringFormatAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class DisplayStringFormatAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DisplayStringFormatAttribute>
     {
         public DisplayStringFormatAttribute(nint ptr) : base(ptr) { }
         public static DisplayStringFormatAttribute? From(nint p) => p == 0 ? null : new DisplayStringFormatAttribute(p);
@@ -47380,7 +47380,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.ExceptionHelpers (Unity.InputSystem.dll)
-    public unsafe partial class ExceptionHelpers : global::H3Lib.Il2CppObject
+    public unsafe partial class ExceptionHelpers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ExceptionHelpers>
     {
         public ExceptionHelpers(nint ptr) : base(ptr) { }
         public static ExceptionHelpers? From(nint p) => p == 0 ? null : new ExceptionHelpers(p);
@@ -47403,7 +47403,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.ForDeviceEventObservable (Unity.InputSystem.dll)
-    public unsafe partial class ForDeviceEventObservable : global::H3Lib.Il2CppObject
+    public unsafe partial class ForDeviceEventObservable : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ForDeviceEventObservable>
     {
         public ForDeviceEventObservable(nint ptr) : base(ptr) { }
         public static ForDeviceEventObservable? From(nint p) => p == 0 ? null : new ForDeviceEventObservable(p);
@@ -47435,7 +47435,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.ForDeviceEventObservable/ForDevice (Unity.InputSystem.dll)
-    public unsafe partial class ForDeviceEventObservable_ForDevice : global::H3Lib.Il2CppObject
+    public unsafe partial class ForDeviceEventObservable_ForDevice : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ForDeviceEventObservable_ForDevice>
     {
         public ForDeviceEventObservable_ForDevice(nint ptr) : base(ptr) { }
         public static ForDeviceEventObservable_ForDevice? From(nint p) => p == 0 ? null : new ForDeviceEventObservable_ForDevice(p);
@@ -47515,7 +47515,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.InputActionTrace (Unity.InputSystem.dll)
-    public unsafe partial class InputActionTrace : global::H3Lib.Il2CppObject
+    public unsafe partial class InputActionTrace : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputActionTrace>
     {
         public InputActionTrace(nint ptr) : base(ptr) { }
         public static InputActionTrace? From(nint p) => p == 0 ? null : new InputActionTrace(p);
@@ -47840,7 +47840,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.InputArrayExtensions (Unity.InputSystem.dll)
-    public unsafe partial class InputArrayExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class InputArrayExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputArrayExtensions>
     {
         public InputArrayExtensions(nint ptr) : base(ptr) { }
         public static InputArrayExtensions? From(nint p) => p == 0 ? null : new InputArrayExtensions(p);
@@ -48211,7 +48211,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.MemoryHelpers (Unity.InputSystem.dll)
-    public unsafe partial class MemoryHelpers : global::H3Lib.Il2CppObject
+    public unsafe partial class MemoryHelpers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MemoryHelpers>
     {
         public MemoryHelpers(nint ptr) : base(ptr) { }
         public static MemoryHelpers? From(nint p) => p == 0 ? null : new MemoryHelpers(p);
@@ -48286,7 +48286,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.MiscHelpers (Unity.InputSystem.dll)
-    public unsafe partial class MiscHelpers : global::H3Lib.Il2CppObject
+    public unsafe partial class MiscHelpers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MiscHelpers>
     {
         public MiscHelpers(nint ptr) : base(ptr) { }
         public static MiscHelpers? From(nint p) => p == 0 ? null : new MiscHelpers(p);
@@ -48521,7 +48521,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.NumberHelpers (Unity.InputSystem.dll)
-    public unsafe partial class NumberHelpers : global::H3Lib.Il2CppObject
+    public unsafe partial class NumberHelpers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NumberHelpers>
     {
         public NumberHelpers(nint ptr) : base(ptr) { }
         public static NumberHelpers? From(nint p) => p == 0 ? null : new NumberHelpers(p);
@@ -48638,7 +48638,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.Observable (Unity.InputSystem.dll)
-    public unsafe partial class Observable : global::H3Lib.Il2CppObject
+    public unsafe partial class Observable : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Observable>
     {
         public Observable(nint ptr) : base(ptr) { }
         public static Observable? From(nint p) => p == 0 ? null : new Observable(p);
@@ -48859,7 +48859,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.ReadOnlyArrayExtensions (Unity.InputSystem.dll)
-    public unsafe partial class ReadOnlyArrayExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class ReadOnlyArrayExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReadOnlyArrayExtensions>
     {
         public ReadOnlyArrayExtensions(nint ptr) : base(ptr) { }
         public static ReadOnlyArrayExtensions? From(nint p) => p == 0 ? null : new ReadOnlyArrayExtensions(p);
@@ -48868,7 +48868,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.SpriteUtilities (Unity.InputSystem.dll)
-    public unsafe partial class SpriteUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class SpriteUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SpriteUtilities>
     {
         public SpriteUtilities(nint ptr) : base(ptr) { }
         public static SpriteUtilities? From(nint p) => p == 0 ? null : new SpriteUtilities(p);
@@ -48892,7 +48892,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.StringHelpers (Unity.InputSystem.dll)
-    public unsafe partial class StringHelpers : global::H3Lib.Il2CppObject
+    public unsafe partial class StringHelpers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<StringHelpers>
     {
         public StringHelpers(nint ptr) : base(ptr) { }
         public static StringHelpers? From(nint p) => p == 0 ? null : new StringHelpers(p);
@@ -49247,7 +49247,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
     }
 
     // UnityEngine.InputSystem.Utilities.TypeHelpers (Unity.InputSystem.dll)
-    public unsafe partial class TypeHelpers : global::H3Lib.Il2CppObject
+    public unsafe partial class TypeHelpers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TypeHelpers>
     {
         public TypeHelpers(nint ptr) : base(ptr) { }
         public static TypeHelpers? From(nint p) => p == 0 ? null : new TypeHelpers(p);
@@ -49417,7 +49417,7 @@ namespace H3Game.UnityEngine.InputSystem.Utilities
 namespace H3Game.UnityEngine.InputSystem.XInput
 {
     // UnityEngine.InputSystem.XInput.XInputController (Unity.InputSystem.dll)
-    public unsafe partial class XInputController : global::H3Game.UnityEngine.InputSystem.Gamepad
+    public unsafe partial class XInputController : global::H3Game.UnityEngine.InputSystem.Gamepad, global::H3Lib.IWrapper<XInputController>
     {
         public XInputController(nint ptr) : base(ptr) { }
         public static new XInputController? From(nint p) => p == 0 ? null : new XInputController(p);
@@ -49549,7 +49549,7 @@ namespace H3Game.UnityEngine.InputSystem.XInput
     }
 
     // UnityEngine.InputSystem.XInput.XInputSupport (Unity.InputSystem.dll)
-    public unsafe partial class XInputSupport : global::H3Lib.Il2CppObject
+    public unsafe partial class XInputSupport : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<XInputSupport>
     {
         public XInputSupport(nint ptr) : base(ptr) { }
         public static XInputSupport? From(nint p) => p == 0 ? null : new XInputSupport(p);
@@ -49656,7 +49656,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.BoneControl (Unity.InputSystem.dll)
-    public unsafe partial class BoneControl : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class BoneControl : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<BoneControl>
     {
         public BoneControl(nint ptr) : base(ptr) { }
         public static new BoneControl? From(nint p) => p == 0 ? null : new BoneControl(p);
@@ -49913,7 +49913,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.EyesControl (Unity.InputSystem.dll)
-    public unsafe partial class EyesControl : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class EyesControl : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<EyesControl>
     {
         public EyesControl(nint ptr) : base(ptr) { }
         public static new EyesControl? From(nint p) => p == 0 ? null : new EyesControl(p);
@@ -50073,7 +50073,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.PoseControl (Unity.InputSystem.dll)
-    public unsafe partial class PoseControl : global::H3Game.UnityEngine.InputSystem.InputControl
+    public unsafe partial class PoseControl : global::H3Game.UnityEngine.InputSystem.InputControl, global::H3Lib.IWrapper<PoseControl>
     {
         public PoseControl(nint ptr) : base(ptr) { }
         public static new PoseControl? From(nint p) => p == 0 ? null : new PoseControl(p);
@@ -50226,7 +50226,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.TrackedPoseDriver (Unity.InputSystem.dll)
-    public unsafe partial class TrackedPoseDriver : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class TrackedPoseDriver : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<TrackedPoseDriver>
     {
         public TrackedPoseDriver(nint ptr) : base(ptr) { }
         public static new TrackedPoseDriver? From(nint p) => p == 0 ? null : new TrackedPoseDriver(p);
@@ -50686,7 +50686,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.XRController (Unity.InputSystem.dll)
-    public unsafe partial class XRController : global::H3Game.UnityEngine.InputSystem.TrackedDevice
+    public unsafe partial class XRController : global::H3Game.UnityEngine.InputSystem.TrackedDevice, global::H3Lib.IWrapper<XRController>
     {
         public XRController(nint ptr) : base(ptr) { }
         public static new XRController? From(nint p) => p == 0 ? null : new XRController(p);
@@ -50726,7 +50726,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.XRControllerWithRumble (Unity.InputSystem.dll)
-    public unsafe partial class XRControllerWithRumble : global::H3Game.UnityEngine.InputSystem.XR.XRController
+    public unsafe partial class XRControllerWithRumble : global::H3Game.UnityEngine.InputSystem.XR.XRController, global::H3Lib.IWrapper<XRControllerWithRumble>
     {
         public XRControllerWithRumble(nint ptr) : base(ptr) { }
         public static new XRControllerWithRumble? From(nint p) => p == 0 ? null : new XRControllerWithRumble(p);
@@ -50749,7 +50749,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.XRDeviceDescriptor (Unity.InputSystem.dll)
-    public unsafe partial class XRDeviceDescriptor : global::H3Lib.Il2CppObject
+    public unsafe partial class XRDeviceDescriptor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<XRDeviceDescriptor>
     {
         public XRDeviceDescriptor(nint ptr) : base(ptr) { }
         public static XRDeviceDescriptor? From(nint p) => p == 0 ? null : new XRDeviceDescriptor(p);
@@ -50812,7 +50812,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.XRHMD (Unity.InputSystem.dll)
-    public unsafe partial class XRHMD : global::H3Game.UnityEngine.InputSystem.TrackedDevice
+    public unsafe partial class XRHMD : global::H3Game.UnityEngine.InputSystem.TrackedDevice, global::H3Lib.IWrapper<XRHMD>
     {
         public XRHMD(nint ptr) : base(ptr) { }
         public static new XRHMD? From(nint p) => p == 0 ? null : new XRHMD(p);
@@ -50940,7 +50940,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.XRLayoutBuilder (Unity.InputSystem.dll)
-    public unsafe partial class XRLayoutBuilder : global::H3Lib.Il2CppObject
+    public unsafe partial class XRLayoutBuilder : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<XRLayoutBuilder>
     {
         public XRLayoutBuilder(nint ptr) : base(ptr) { }
         public static XRLayoutBuilder? From(nint p) => p == 0 ? null : new XRLayoutBuilder(p);
@@ -51054,7 +51054,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.XRSupport (Unity.InputSystem.dll)
-    public unsafe partial class XRSupport : global::H3Lib.Il2CppObject
+    public unsafe partial class XRSupport : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<XRSupport>
     {
         public XRSupport(nint ptr) : base(ptr) { }
         public static XRSupport? From(nint p) => p == 0 ? null : new XRSupport(p);
@@ -51074,7 +51074,7 @@ namespace H3Game.UnityEngine.InputSystem.XR
     }
 
     // UnityEngine.InputSystem.XR.XRUtilities (Unity.InputSystem.dll)
-    public unsafe partial class XRUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class XRUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<XRUtilities>
     {
         public XRUtilities(nint ptr) : base(ptr) { }
         public static XRUtilities? From(nint p) => p == 0 ? null : new XRUtilities(p);
@@ -51485,7 +51485,7 @@ namespace H3Game.UnityEngine.InputSystem.XR.Haptics
 namespace H3Game.UnityEngine.XR.WindowsMR.Input
 {
     // UnityEngine.XR.WindowsMR.Input.HololensHand (Unity.InputSystem.dll)
-    public unsafe partial class HololensHand : global::H3Game.UnityEngine.InputSystem.XR.XRController
+    public unsafe partial class HololensHand : global::H3Game.UnityEngine.InputSystem.XR.XRController, global::H3Lib.IWrapper<HololensHand>
     {
         public HololensHand(nint ptr) : base(ptr) { }
         public static new HololensHand? From(nint p) => p == 0 ? null : new HololensHand(p);
@@ -51577,7 +51577,7 @@ namespace H3Game.UnityEngine.XR.WindowsMR.Input
     }
 
     // UnityEngine.XR.WindowsMR.Input.WMRHMD (Unity.InputSystem.dll)
-    public unsafe partial class WMRHMD : global::H3Game.UnityEngine.InputSystem.XR.XRHMD
+    public unsafe partial class WMRHMD : global::H3Game.UnityEngine.InputSystem.XR.XRHMD, global::H3Lib.IWrapper<WMRHMD>
     {
         public WMRHMD(nint ptr) : base(ptr) { }
         public static new WMRHMD? From(nint p) => p == 0 ? null : new WMRHMD(p);
@@ -51615,7 +51615,7 @@ namespace H3Game.UnityEngine.XR.WindowsMR.Input
     }
 
     // UnityEngine.XR.WindowsMR.Input.WMRSpatialController (Unity.InputSystem.dll)
-    public unsafe partial class WMRSpatialController : global::H3Game.UnityEngine.InputSystem.XR.XRControllerWithRumble
+    public unsafe partial class WMRSpatialController : global::H3Game.UnityEngine.InputSystem.XR.XRControllerWithRumble, global::H3Lib.IWrapper<WMRSpatialController>
     {
         public WMRSpatialController(nint ptr) : base(ptr) { }
         public static new WMRSpatialController? From(nint p) => p == 0 ? null : new WMRSpatialController(p);

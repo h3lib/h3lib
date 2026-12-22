@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.Collider2D (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class Collider2D : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class Collider2D : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<Collider2D>
     {
         public Collider2D(nint ptr) : base(ptr) { }
         public static new Collider2D? From(nint p) => p == 0 ? null : new Collider2D(p);
@@ -15,7 +15,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Collision2D (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class Collision2D : global::H3Lib.Il2CppObject
+    public unsafe partial class Collision2D : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Collision2D>
     {
         public Collision2D(nint ptr) : base(ptr) { }
         public static Collision2D? From(nint p) => p == 0 ? null : new Collision2D(p);
@@ -145,7 +145,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Physics2D (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class Physics2D : global::H3Lib.Il2CppObject
+    public unsafe partial class Physics2D : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Physics2D>
     {
         public Physics2D(nint ptr) : base(ptr) { }
         public static Physics2D? From(nint p) => p == 0 ? null : new Physics2D(p);
@@ -725,7 +725,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.PhysicsSceneExtensions2D (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsSceneExtensions2D : global::H3Lib.Il2CppObject
+    public unsafe partial class PhysicsSceneExtensions2D : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PhysicsSceneExtensions2D>
     {
         public PhysicsSceneExtensions2D(nint ptr) : base(ptr) { }
         public static PhysicsSceneExtensions2D? From(nint p) => p == 0 ? null : new PhysicsSceneExtensions2D(p);
@@ -851,7 +851,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Rigidbody2D (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class Rigidbody2D : global::H3Game.UnityEngine.Component
+    public unsafe partial class Rigidbody2D : global::H3Game.UnityEngine.Component, global::H3Lib.IWrapper<Rigidbody2D>
     {
         public Rigidbody2D(nint ptr) : base(ptr) { }
         public static new Rigidbody2D? From(nint p) => p == 0 ? null : new Rigidbody2D(p);
@@ -2003,7 +2003,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsEvents/PreSimulateEventHandler (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsEvents_PreSimulateEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class PhysicsEvents_PreSimulateEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PhysicsEvents_PreSimulateEventHandler>
     {
         public PhysicsEvents_PreSimulateEventHandler(nint ptr) : base(ptr) { }
         public static PhysicsEvents_PreSimulateEventHandler? From(nint p) => p == 0 ? null : new PhysicsEvents_PreSimulateEventHandler(p);
@@ -2276,7 +2276,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsLayers/LayerNames (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsLayers_LayerNames : global::H3Lib.Il2CppObject
+    public unsafe partial class PhysicsLayers_LayerNames : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PhysicsLayers_LayerNames>
     {
         public PhysicsLayers_LayerNames(nint ptr) : base(ptr) { }
         public static PhysicsLayers_LayerNames? From(nint p) => p == 0 ? null : new PhysicsLayers_LayerNames(p);
@@ -2339,7 +2339,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsLowLevelScripting2D (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsLowLevelScripting2D : global::H3Lib.Il2CppObject
+    public unsafe partial class PhysicsLowLevelScripting2D : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PhysicsLowLevelScripting2D>
     {
         public PhysicsLowLevelScripting2D(nint ptr) : base(ptr) { }
         public static PhysicsLowLevelScripting2D? From(nint p) => p == 0 ? null : new PhysicsLowLevelScripting2D(p);
@@ -3206,7 +3206,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsLowLevelSettings2D (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsLowLevelSettings2D : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class PhysicsLowLevelSettings2D : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<PhysicsLowLevelSettings2D>
     {
         public PhysicsLowLevelSettings2D(nint ptr) : base(ptr) { }
         public static new PhysicsLowLevelSettings2D? From(nint p) => p == 0 ? null : new PhysicsLowLevelSettings2D(p);
@@ -4662,7 +4662,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsWorldRenderer : global::H3Lib.Il2CppObject
+    public unsafe partial class PhysicsWorldRenderer : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PhysicsWorldRenderer>
     {
         public PhysicsWorldRenderer(nint ptr) : base(ptr) { }
         public static PhysicsWorldRenderer? From(nint p) => p == 0 ? null : new PhysicsWorldRenderer(p);
@@ -4799,7 +4799,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer/DrawerGroup/BaseDrawer (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_BaseDrawer : global::H3Lib.Il2CppObject
+    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_BaseDrawer : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PhysicsWorldRenderer_DrawerGroup_BaseDrawer>
     {
         public PhysicsWorldRenderer_DrawerGroup_BaseDrawer(nint ptr) : base(ptr) { }
         public static PhysicsWorldRenderer_DrawerGroup_BaseDrawer? From(nint p) => p == 0 ? null : new PhysicsWorldRenderer_DrawerGroup_BaseDrawer(p);
@@ -4880,7 +4880,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer/DrawerGroup/CapsuleGeometryDrawer (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_CapsuleGeometryDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer
+    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_CapsuleGeometryDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer, global::H3Lib.IWrapper<PhysicsWorldRenderer_DrawerGroup_CapsuleGeometryDrawer>
     {
         public PhysicsWorldRenderer_DrawerGroup_CapsuleGeometryDrawer(nint ptr) : base(ptr) { }
         public static new PhysicsWorldRenderer_DrawerGroup_CapsuleGeometryDrawer? From(nint p) => p == 0 ? null : new PhysicsWorldRenderer_DrawerGroup_CapsuleGeometryDrawer(p);
@@ -4910,7 +4910,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer/DrawerGroup/CircleGeometryDrawer (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_CircleGeometryDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer
+    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_CircleGeometryDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer, global::H3Lib.IWrapper<PhysicsWorldRenderer_DrawerGroup_CircleGeometryDrawer>
     {
         public PhysicsWorldRenderer_DrawerGroup_CircleGeometryDrawer(nint ptr) : base(ptr) { }
         public static new PhysicsWorldRenderer_DrawerGroup_CircleGeometryDrawer? From(nint p) => p == 0 ? null : new PhysicsWorldRenderer_DrawerGroup_CircleGeometryDrawer(p);
@@ -4940,7 +4940,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer/DrawerGroup/LineDrawer (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_LineDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer
+    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_LineDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer, global::H3Lib.IWrapper<PhysicsWorldRenderer_DrawerGroup_LineDrawer>
     {
         public PhysicsWorldRenderer_DrawerGroup_LineDrawer(nint ptr) : base(ptr) { }
         public static new PhysicsWorldRenderer_DrawerGroup_LineDrawer? From(nint p) => p == 0 ? null : new PhysicsWorldRenderer_DrawerGroup_LineDrawer(p);
@@ -4970,7 +4970,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer/DrawerGroup/PointDrawer (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_PointDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer
+    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_PointDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer, global::H3Lib.IWrapper<PhysicsWorldRenderer_DrawerGroup_PointDrawer>
     {
         public PhysicsWorldRenderer_DrawerGroup_PointDrawer(nint ptr) : base(ptr) { }
         public static new PhysicsWorldRenderer_DrawerGroup_PointDrawer? From(nint p) => p == 0 ? null : new PhysicsWorldRenderer_DrawerGroup_PointDrawer(p);
@@ -5000,7 +5000,7 @@ namespace H3Game.UnityEngine.LowLevelPhysics2D
     }
 
     // UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer/DrawerGroup/PolygonGeometryDrawer (UnityEngine.Physics2DModule.dll)
-    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_PolygonGeometryDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer
+    public unsafe partial class PhysicsWorldRenderer_DrawerGroup_PolygonGeometryDrawer : global::H3Game.UnityEngine.LowLevelPhysics2D.PhysicsWorldRenderer_DrawerGroup_BaseDrawer, global::H3Lib.IWrapper<PhysicsWorldRenderer_DrawerGroup_PolygonGeometryDrawer>
     {
         public PhysicsWorldRenderer_DrawerGroup_PolygonGeometryDrawer(nint ptr) : base(ptr) { }
         public static new PhysicsWorldRenderer_DrawerGroup_PolygonGeometryDrawer? From(nint p) => p == 0 ? null : new PhysicsWorldRenderer_DrawerGroup_PolygonGeometryDrawer(p);

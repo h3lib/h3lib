@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.CameraRaycastHelper (UnityEngine.InputLegacyModule.dll)
-    public unsafe partial class CameraRaycastHelper : global::H3Lib.Il2CppObject
+    public unsafe partial class CameraRaycastHelper : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CameraRaycastHelper>
     {
         public CameraRaycastHelper(nint ptr) : base(ptr) { }
         public static CameraRaycastHelper? From(nint p) => p == 0 ? null : new CameraRaycastHelper(p);
@@ -84,7 +84,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Input (UnityEngine.InputLegacyModule.dll)
-    public unsafe partial class Input : global::H3Lib.Il2CppObject
+    public unsafe partial class Input : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Input>
     {
         public Input(nint ptr) : base(ptr) { }
         public static Input? From(nint p) => p == 0 ? null : new Input(p);
@@ -458,7 +458,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.SendMouseEvents (UnityEngine.InputLegacyModule.dll)
-    public unsafe partial class SendMouseEvents : global::H3Lib.Il2CppObject
+    public unsafe partial class SendMouseEvents : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SendMouseEvents>
     {
         public SendMouseEvents(nint ptr) : base(ptr) { }
         public static SendMouseEvents? From(nint p) => p == 0 ? null : new SendMouseEvents(p);
@@ -827,7 +827,7 @@ namespace H3Game.UnityEngine
 namespace H3Game.UnityEngine.Internal
 {
     // UnityEngine.Internal.InputUnsafeUtility (UnityEngine.InputLegacyModule.dll)
-    public unsafe partial class InputUnsafeUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class InputUnsafeUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputUnsafeUtility>
     {
         public InputUnsafeUtility(nint ptr) : base(ptr) { }
         public static InputUnsafeUtility? From(nint p) => p == 0 ? null : new InputUnsafeUtility(p);

@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.Accessibility
 {
     // UnityEngine.Accessibility.AccessibilityHierarchy (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AccessibilityHierarchy : global::H3Lib.Il2CppObject
+    public unsafe partial class AccessibilityHierarchy : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AccessibilityHierarchy>
     {
         public AccessibilityHierarchy(nint ptr) : base(ptr) { }
         public static AccessibilityHierarchy? From(nint p) => p == 0 ? null : new AccessibilityHierarchy(p);
@@ -83,7 +83,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AccessibilityHierarchyService (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AccessibilityHierarchyService : global::H3Lib.Il2CppObject
+    public unsafe partial class AccessibilityHierarchyService : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AccessibilityHierarchyService>
     {
         public AccessibilityHierarchyService(nint ptr) : base(ptr) { }
         public static AccessibilityHierarchyService? From(nint p) => p == 0 ? null : new AccessibilityHierarchyService(p);
@@ -152,7 +152,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AccessibilityManager (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AccessibilityManager : global::H3Lib.Il2CppObject
+    public unsafe partial class AccessibilityManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AccessibilityManager>
     {
         public AccessibilityManager(nint ptr) : base(ptr) { }
         public static AccessibilityManager? From(nint p) => p == 0 ? null : new AccessibilityManager(p);
@@ -420,7 +420,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AccessibilityManager/ExclusiveLock (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AccessibilityManager_ExclusiveLock : global::H3Lib.Il2CppObject
+    public unsafe partial class AccessibilityManager_ExclusiveLock : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AccessibilityManager_ExclusiveLock>
     {
         public AccessibilityManager_ExclusiveLock(nint ptr) : base(ptr) { }
         public static AccessibilityManager_ExclusiveLock? From(nint p) => p == 0 ? null : new AccessibilityManager_ExclusiveLock(p);
@@ -457,7 +457,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AccessibilityManager/Nested (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AccessibilityManager_Nested : global::H3Lib.Il2CppObject
+    public unsafe partial class AccessibilityManager_Nested : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AccessibilityManager_Nested>
     {
         public AccessibilityManager_Nested(nint ptr) : base(ptr) { }
         public static AccessibilityManager_Nested? From(nint p) => p == 0 ? null : new AccessibilityManager_Nested(p);
@@ -639,7 +639,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AccessibilityNode (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AccessibilityNode : global::H3Lib.Il2CppObject
+    public unsafe partial class AccessibilityNode : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AccessibilityNode>
     {
         public AccessibilityNode(nint ptr) : base(ptr) { }
         public static AccessibilityNode? From(nint p) => p == 0 ? null : new AccessibilityNode(p);
@@ -1179,7 +1179,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AccessibilityNodeDataTests (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AccessibilityNodeDataTests : global::H3Lib.Il2CppObject
+    public unsafe partial class AccessibilityNodeDataTests : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AccessibilityNodeDataTests>
     {
         public AccessibilityNodeDataTests(nint ptr) : base(ptr) { }
         public static AccessibilityNodeDataTests? From(nint p) => p == 0 ? null : new AccessibilityNodeDataTests(p);
@@ -1219,7 +1219,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AccessibilityNodeManager (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AccessibilityNodeManager : global::H3Lib.Il2CppObject
+    public unsafe partial class AccessibilityNodeManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AccessibilityNodeManager>
     {
         public AccessibilityNodeManager(nint ptr) : base(ptr) { }
         public static AccessibilityNodeManager? From(nint p) => p == 0 ? null : new AccessibilityNodeManager(p);
@@ -1378,7 +1378,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AccessibilitySettings (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AccessibilitySettings : global::H3Lib.Il2CppObject
+    public unsafe partial class AccessibilitySettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AccessibilitySettings>
     {
         public AccessibilitySettings(nint ptr) : base(ptr) { }
         public static AccessibilitySettings? From(nint p) => p == 0 ? null : new AccessibilitySettings(p);
@@ -1462,7 +1462,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AssistiveSupport (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AssistiveSupport : global::H3Lib.Il2CppObject
+    public unsafe partial class AssistiveSupport : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AssistiveSupport>
     {
         public AssistiveSupport(nint ptr) : base(ptr) { }
         public static AssistiveSupport? From(nint p) => p == 0 ? null : new AssistiveSupport(p);
@@ -1549,7 +1549,7 @@ namespace H3Game.UnityEngine.Accessibility
     }
 
     // UnityEngine.Accessibility.AssistiveSupport/NotificationDispatcher (UnityEngine.AccessibilityModule.dll)
-    public unsafe partial class AssistiveSupport_NotificationDispatcher : global::H3Lib.Il2CppObject
+    public unsafe partial class AssistiveSupport_NotificationDispatcher : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AssistiveSupport_NotificationDispatcher>
     {
         public AssistiveSupport_NotificationDispatcher(nint ptr) : base(ptr) { }
         public static AssistiveSupport_NotificationDispatcher? From(nint p) => p == 0 ? null : new AssistiveSupport_NotificationDispatcher(p);

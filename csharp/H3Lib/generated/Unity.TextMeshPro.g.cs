@@ -73,7 +73,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.CodePoint (Unity.TextMeshPro.dll)
-    public unsafe partial class CodePoint : global::H3Lib.Il2CppObject
+    public unsafe partial class CodePoint : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CodePoint>
     {
         public CodePoint(nint ptr) : base(ptr) { }
         public static CodePoint? From(nint p) => p == 0 ? null : new CodePoint(p);
@@ -239,7 +239,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.ColorTween/ColorTweenCallback (Unity.TextMeshPro.dll)
-    public unsafe partial class ColorTween_ColorTweenCallback : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class ColorTween_ColorTweenCallback : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<ColorTween_ColorTweenCallback>
     {
         public ColorTween_ColorTweenCallback(nint ptr) : base(ptr) { }
         public static new ColorTween_ColorTweenCallback? From(nint p) => p == 0 ? null : new ColorTween_ColorTweenCallback(p);
@@ -255,7 +255,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.Compute_DT_EventArgs (Unity.TextMeshPro.dll)
-    public unsafe partial class Compute_DT_EventArgs : global::H3Lib.Il2CppObject
+    public unsafe partial class Compute_DT_EventArgs : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Compute_DT_EventArgs>
     {
         public Compute_DT_EventArgs(nint ptr) : base(ptr) { }
         public static Compute_DT_EventArgs? From(nint p) => p == 0 ? null : new Compute_DT_EventArgs(p);
@@ -295,7 +295,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.FaceInfo_Legacy (Unity.TextMeshPro.dll)
-    public unsafe partial class FaceInfo_Legacy : global::H3Lib.Il2CppObject
+    public unsafe partial class FaceInfo_Legacy : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FaceInfo_Legacy>
     {
         public FaceInfo_Legacy(nint ptr) : base(ptr) { }
         public static FaceInfo_Legacy? From(nint p) => p == 0 ? null : new FaceInfo_Legacy(p);
@@ -367,7 +367,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.FastAction (Unity.TextMeshPro.dll)
-    public unsafe partial class FastAction : global::H3Lib.Il2CppObject
+    public unsafe partial class FastAction : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FastAction>
     {
         public FastAction(nint ptr) : base(ptr) { }
         public static FastAction? From(nint p) => p == 0 ? null : new FastAction(p);
@@ -535,7 +535,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.FloatTween/FloatTweenCallback (Unity.TextMeshPro.dll)
-    public unsafe partial class FloatTween_FloatTweenCallback : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class FloatTween_FloatTweenCallback : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<FloatTween_FloatTweenCallback>
     {
         public FloatTween_FloatTweenCallback(nint ptr) : base(ptr) { }
         public static new FloatTween_FloatTweenCallback? From(nint p) => p == 0 ? null : new FloatTween_FloatTweenCallback(p);
@@ -728,7 +728,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.KerningPair (Unity.TextMeshPro.dll)
-    public unsafe partial class KerningPair : global::H3Lib.Il2CppObject
+    public unsafe partial class KerningPair : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<KerningPair>
     {
         public KerningPair(nint ptr) : base(ptr) { }
         public static KerningPair? From(nint p) => p == 0 ? null : new KerningPair(p);
@@ -846,7 +846,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.KerningTable (Unity.TextMeshPro.dll)
-    public unsafe partial class KerningTable : global::H3Lib.Il2CppObject
+    public unsafe partial class KerningTable : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<KerningTable>
     {
         public KerningTable(nint ptr) : base(ptr) { }
         public static KerningTable? From(nint p) => p == 0 ? null : new KerningTable(p);
@@ -1718,7 +1718,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.MaterialReferenceManager (Unity.TextMeshPro.dll)
-    public unsafe partial class MaterialReferenceManager : global::H3Lib.Il2CppObject
+    public unsafe partial class MaterialReferenceManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MaterialReferenceManager>
     {
         public MaterialReferenceManager(nint ptr) : base(ptr) { }
         public static MaterialReferenceManager? From(nint p) => p == 0 ? null : new MaterialReferenceManager(p);
@@ -2059,7 +2059,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.SetPropertyUtility (Unity.TextMeshPro.dll)
-    public unsafe partial class SetPropertyUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class SetPropertyUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SetPropertyUtility>
     {
         public SetPropertyUtility(nint ptr) : base(ptr) { }
         public static SetPropertyUtility? From(nint p) => p == 0 ? null : new SetPropertyUtility(p);
@@ -2086,7 +2086,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.ShaderUtilities (Unity.TextMeshPro.dll)
-    public unsafe partial class ShaderUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class ShaderUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ShaderUtilities>
     {
         public ShaderUtilities(nint ptr) : base(ptr) { }
         public static ShaderUtilities? From(nint p) => p == 0 ? null : new ShaderUtilities(p);
@@ -2419,7 +2419,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Asset (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Asset : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TMP_Asset : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TMP_Asset>
     {
         public TMP_Asset(nint ptr) : base(ptr) { }
         public static new TMP_Asset? From(nint p) => p == 0 ? null : new TMP_Asset(p);
@@ -2546,7 +2546,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Character (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Character : global::H3Game.TMPro.TMP_TextElement
+    public unsafe partial class TMP_Character : global::H3Game.TMPro.TMP_TextElement, global::H3Lib.IWrapper<TMP_Character>
     {
         public TMP_Character(nint ptr) : base(ptr) { }
         public static new TMP_Character? From(nint p) => p == 0 ? null : new TMP_Character(p);
@@ -2608,7 +2608,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_ColorGradient (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_ColorGradient : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TMP_ColorGradient : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TMP_ColorGradient>
     {
         public TMP_ColorGradient(nint ptr) : base(ptr) { }
         public static new TMP_ColorGradient? From(nint p) => p == 0 ? null : new TMP_ColorGradient(p);
@@ -2635,7 +2635,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Compatibility (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Compatibility : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_Compatibility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_Compatibility>
     {
         public TMP_Compatibility(nint ptr) : base(ptr) { }
         public static TMP_Compatibility? From(nint p) => p == 0 ? null : new TMP_Compatibility(p);
@@ -2673,7 +2673,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_DefaultControls (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_DefaultControls : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_DefaultControls : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_DefaultControls>
     {
         public TMP_DefaultControls(nint ptr) : base(ptr) { }
         public static TMP_DefaultControls? From(nint p) => p == 0 ? null : new TMP_DefaultControls(p);
@@ -2833,7 +2833,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Dropdown (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Dropdown : global::H3Game.UnityEngine.UI.Selectable
+    public unsafe partial class TMP_Dropdown : global::H3Game.UnityEngine.UI.Selectable, global::H3Lib.IWrapper<TMP_Dropdown>
     {
         public TMP_Dropdown(nint ptr) : base(ptr) { }
         public static new TMP_Dropdown? From(nint p) => p == 0 ? null : new TMP_Dropdown(p);
@@ -3403,7 +3403,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Dropdown/DropdownEvent (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Dropdown_DropdownEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class TMP_Dropdown_DropdownEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<TMP_Dropdown_DropdownEvent>
     {
         public TMP_Dropdown_DropdownEvent(nint ptr) : base(ptr) { }
         public static new TMP_Dropdown_DropdownEvent? From(nint p) => p == 0 ? null : new TMP_Dropdown_DropdownEvent(p);
@@ -3412,7 +3412,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Dropdown/DropdownItem (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Dropdown_DropdownItem : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class TMP_Dropdown_DropdownItem : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<TMP_Dropdown_DropdownItem>
     {
         public TMP_Dropdown_DropdownItem(nint ptr) : base(ptr) { }
         public static new TMP_Dropdown_DropdownItem? From(nint p) => p == 0 ? null : new TMP_Dropdown_DropdownItem(p);
@@ -3527,7 +3527,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Dropdown/OptionData (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Dropdown_OptionData : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_Dropdown_OptionData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_Dropdown_OptionData>
     {
         public TMP_Dropdown_OptionData(nint ptr) : base(ptr) { }
         public static TMP_Dropdown_OptionData? From(nint p) => p == 0 ? null : new TMP_Dropdown_OptionData(p);
@@ -3599,7 +3599,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Dropdown/OptionDataList (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Dropdown_OptionDataList : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_Dropdown_OptionDataList : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_Dropdown_OptionDataList>
     {
         public TMP_Dropdown_OptionDataList(nint ptr) : base(ptr) { }
         public static TMP_Dropdown_OptionDataList? From(nint p) => p == 0 ? null : new TMP_Dropdown_OptionDataList(p);
@@ -3629,7 +3629,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_DynamicFontAssetUtilities (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_DynamicFontAssetUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_DynamicFontAssetUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_DynamicFontAssetUtilities>
     {
         public TMP_DynamicFontAssetUtilities(nint ptr) : base(ptr) { }
         public static TMP_DynamicFontAssetUtilities? From(nint p) => p == 0 ? null : new TMP_DynamicFontAssetUtilities(p);
@@ -3721,7 +3721,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_FontAsset (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_FontAsset : global::H3Game.TMPro.TMP_Asset
+    public unsafe partial class TMP_FontAsset : global::H3Game.TMPro.TMP_Asset, global::H3Lib.IWrapper<TMP_FontAsset>
     {
         public TMP_FontAsset(nint ptr) : base(ptr) { }
         public static new TMP_FontAsset? From(nint p) => p == 0 ? null : new TMP_FontAsset(p);
@@ -5047,7 +5047,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_FontAssetUtilities (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_FontAssetUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_FontAssetUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_FontAssetUtilities>
     {
         public TMP_FontAssetUtilities(nint ptr) : base(ptr) { }
         public static TMP_FontAssetUtilities? From(nint p) => p == 0 ? null : new TMP_FontAssetUtilities(p);
@@ -5219,7 +5219,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_FontFeatureTable (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_FontFeatureTable : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_FontFeatureTable : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_FontFeatureTable>
     {
         public TMP_FontFeatureTable(nint ptr) : base(ptr) { }
         public static TMP_FontFeatureTable? From(nint p) => p == 0 ? null : new TMP_FontFeatureTable(p);
@@ -5428,7 +5428,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_FontUtilities (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_FontUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_FontUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_FontUtilities>
     {
         public TMP_FontUtilities(nint ptr) : base(ptr) { }
         public static TMP_FontUtilities? From(nint p) => p == 0 ? null : new TMP_FontUtilities(p);
@@ -5512,7 +5512,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Glyph (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Glyph : global::H3Game.TMPro.TMP_TextElement_Legacy
+    public unsafe partial class TMP_Glyph : global::H3Game.TMPro.TMP_TextElement_Legacy, global::H3Lib.IWrapper<TMP_Glyph>
     {
         public TMP_Glyph(nint ptr) : base(ptr) { }
         public static new TMP_Glyph? From(nint p) => p == 0 ? null : new TMP_Glyph(p);
@@ -5593,7 +5593,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_GlyphPairAdjustmentRecord (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_GlyphPairAdjustmentRecord : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_GlyphPairAdjustmentRecord : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_GlyphPairAdjustmentRecord>
     {
         public TMP_GlyphPairAdjustmentRecord(nint ptr) : base(ptr) { }
         public static TMP_GlyphPairAdjustmentRecord? From(nint p) => p == 0 ? null : new TMP_GlyphPairAdjustmentRecord(p);
@@ -5773,7 +5773,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_InputField (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_InputField : global::H3Game.UnityEngine.UI.Selectable
+    public unsafe partial class TMP_InputField : global::H3Game.UnityEngine.UI.Selectable, global::H3Lib.IWrapper<TMP_InputField>
     {
         public TMP_InputField(nint ptr) : base(ptr) { }
         public static new TMP_InputField? From(nint p) => p == 0 ? null : new TMP_InputField(p);
@@ -8219,7 +8219,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_InputField/OnChangeEvent (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_InputField_OnChangeEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class TMP_InputField_OnChangeEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<TMP_InputField_OnChangeEvent>
     {
         public TMP_InputField_OnChangeEvent(nint ptr) : base(ptr) { }
         public static new TMP_InputField_OnChangeEvent? From(nint p) => p == 0 ? null : new TMP_InputField_OnChangeEvent(p);
@@ -8228,7 +8228,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_InputField/OnValidateInput (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_InputField_OnValidateInput : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_InputField_OnValidateInput : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_InputField_OnValidateInput>
     {
         public TMP_InputField_OnValidateInput(nint ptr) : base(ptr) { }
         public static TMP_InputField_OnValidateInput? From(nint p) => p == 0 ? null : new TMP_InputField_OnValidateInput(p);
@@ -8277,7 +8277,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_InputField/SelectionEvent (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_InputField_SelectionEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class TMP_InputField_SelectionEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<TMP_InputField_SelectionEvent>
     {
         public TMP_InputField_SelectionEvent(nint ptr) : base(ptr) { }
         public static new TMP_InputField_SelectionEvent? From(nint p) => p == 0 ? null : new TMP_InputField_SelectionEvent(p);
@@ -8286,7 +8286,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_InputField/SubmitEvent (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_InputField_SubmitEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class TMP_InputField_SubmitEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<TMP_InputField_SubmitEvent>
     {
         public TMP_InputField_SubmitEvent(nint ptr) : base(ptr) { }
         public static new TMP_InputField_SubmitEvent? From(nint p) => p == 0 ? null : new TMP_InputField_SubmitEvent(p);
@@ -8295,7 +8295,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_InputField/TextSelectionEvent (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_InputField_TextSelectionEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class TMP_InputField_TextSelectionEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<TMP_InputField_TextSelectionEvent>
     {
         public TMP_InputField_TextSelectionEvent(nint ptr) : base(ptr) { }
         public static new TMP_InputField_TextSelectionEvent? From(nint p) => p == 0 ? null : new TMP_InputField_TextSelectionEvent(p);
@@ -8304,7 +8304,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_InputField/TouchScreenKeyboardEvent (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_InputField_TouchScreenKeyboardEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class TMP_InputField_TouchScreenKeyboardEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<TMP_InputField_TouchScreenKeyboardEvent>
     {
         public TMP_InputField_TouchScreenKeyboardEvent(nint ptr) : base(ptr) { }
         public static new TMP_InputField_TouchScreenKeyboardEvent? From(nint p) => p == 0 ? null : new TMP_InputField_TouchScreenKeyboardEvent(p);
@@ -8313,7 +8313,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_InputValidator (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_InputValidator : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TMP_InputValidator : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TMP_InputValidator>
     {
         public TMP_InputValidator(nint ptr) : base(ptr) { }
         public static new TMP_InputValidator? From(nint p) => p == 0 ? null : new TMP_InputValidator(p);
@@ -8440,7 +8440,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_MaterialManager (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_MaterialManager : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_MaterialManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_MaterialManager>
     {
         public TMP_MaterialManager(nint ptr) : base(ptr) { }
         public static TMP_MaterialManager? From(nint p) => p == 0 ? null : new TMP_MaterialManager(p);
@@ -8650,7 +8650,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_MaterialManager/FallbackMaterial (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_MaterialManager_FallbackMaterial : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_MaterialManager_FallbackMaterial : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_MaterialManager_FallbackMaterial>
     {
         public TMP_MaterialManager_FallbackMaterial(nint ptr) : base(ptr) { }
         public static TMP_MaterialManager_FallbackMaterial? From(nint p) => p == 0 ? null : new TMP_MaterialManager_FallbackMaterial(p);
@@ -8674,7 +8674,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_MaterialManager/MaskingMaterial (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_MaterialManager_MaskingMaterial : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_MaterialManager_MaskingMaterial : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_MaterialManager_MaskingMaterial>
     {
         public TMP_MaterialManager_MaskingMaterial(nint ptr) : base(ptr) { }
         public static TMP_MaterialManager_MaskingMaterial? From(nint p) => p == 0 ? null : new TMP_MaterialManager_MaskingMaterial(p);
@@ -8706,7 +8706,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Math (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Math : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_Math : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_Math>
     {
         public TMP_Math(nint ptr) : base(ptr) { }
         public static TMP_Math? From(nint p) => p == 0 ? null : new TMP_Math(p);
@@ -9108,7 +9108,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_ResourceManager (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_ResourceManager : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_ResourceManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_ResourceManager>
     {
         public TMP_ResourceManager(nint ptr) : base(ptr) { }
         public static TMP_ResourceManager? From(nint p) => p == 0 ? null : new TMP_ResourceManager(p);
@@ -9220,7 +9220,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_ScrollbarEventHandler (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_ScrollbarEventHandler : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class TMP_ScrollbarEventHandler : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<TMP_ScrollbarEventHandler>
     {
         public TMP_ScrollbarEventHandler(nint ptr) : base(ptr) { }
         public static new TMP_ScrollbarEventHandler? From(nint p) => p == 0 ? null : new TMP_ScrollbarEventHandler(p);
@@ -9263,7 +9263,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_SelectionCaret (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_SelectionCaret : global::H3Game.UnityEngine.UI.MaskableGraphic
+    public unsafe partial class TMP_SelectionCaret : global::H3Game.UnityEngine.UI.MaskableGraphic, global::H3Lib.IWrapper<TMP_SelectionCaret>
     {
         public TMP_SelectionCaret(nint ptr) : base(ptr) { }
         public static new TMP_SelectionCaret? From(nint p) => p == 0 ? null : new TMP_SelectionCaret(p);
@@ -9293,7 +9293,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Settings (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Settings : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TMP_Settings : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TMP_Settings>
     {
         public TMP_Settings(nint ptr) : base(ptr) { }
         public static new TMP_Settings? From(nint p) => p == 0 ? null : new TMP_Settings(p);
@@ -9944,7 +9944,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Settings/LineBreakingTable (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Settings_LineBreakingTable : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_Settings_LineBreakingTable : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_Settings_LineBreakingTable>
     {
         public TMP_Settings_LineBreakingTable(nint ptr) : base(ptr) { }
         public static TMP_Settings_LineBreakingTable? From(nint p) => p == 0 ? null : new TMP_Settings_LineBreakingTable(p);
@@ -9959,7 +9959,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Sprite (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Sprite : global::H3Game.TMPro.TMP_TextElement_Legacy
+    public unsafe partial class TMP_Sprite : global::H3Game.TMPro.TMP_TextElement_Legacy, global::H3Lib.IWrapper<TMP_Sprite>
     {
         public TMP_Sprite(nint ptr) : base(ptr) { }
         public static new TMP_Sprite? From(nint p) => p == 0 ? null : new TMP_Sprite(p);
@@ -9983,7 +9983,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_SpriteAnimator (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_SpriteAnimator : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class TMP_SpriteAnimator : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<TMP_SpriteAnimator>
     {
         public TMP_SpriteAnimator(nint ptr) : base(ptr) { }
         public static new TMP_SpriteAnimator? From(nint p) => p == 0 ? null : new TMP_SpriteAnimator(p);
@@ -10057,7 +10057,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_SpriteAsset (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_SpriteAsset : global::H3Game.TMPro.TMP_Asset
+    public unsafe partial class TMP_SpriteAsset : global::H3Game.TMPro.TMP_Asset, global::H3Lib.IWrapper<TMP_SpriteAsset>
     {
         public TMP_SpriteAsset(nint ptr) : base(ptr) { }
         public static new TMP_SpriteAsset? From(nint p) => p == 0 ? null : new TMP_SpriteAsset(p);
@@ -10333,7 +10333,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_SpriteCharacter (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_SpriteCharacter : global::H3Game.TMPro.TMP_TextElement
+    public unsafe partial class TMP_SpriteCharacter : global::H3Game.TMPro.TMP_TextElement, global::H3Lib.IWrapper<TMP_SpriteCharacter>
     {
         public TMP_SpriteCharacter(nint ptr) : base(ptr) { }
         public static new TMP_SpriteCharacter? From(nint p) => p == 0 ? null : new TMP_SpriteCharacter(p);
@@ -10363,7 +10363,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_SpriteGlyph (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_SpriteGlyph : global::H3Game.UnityEngine.TextCore.Glyph
+    public unsafe partial class TMP_SpriteGlyph : global::H3Game.UnityEngine.TextCore.Glyph, global::H3Lib.IWrapper<TMP_SpriteGlyph>
     {
         public TMP_SpriteGlyph(nint ptr) : base(ptr) { }
         public static new TMP_SpriteGlyph? From(nint p) => p == 0 ? null : new TMP_SpriteGlyph(p);
@@ -10386,7 +10386,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Style (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Style : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_Style : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_Style>
     {
         public TMP_Style(nint ptr) : base(ptr) { }
         public static TMP_Style? From(nint p) => p == 0 ? null : new TMP_Style(p);
@@ -10513,7 +10513,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_StyleSheet (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_StyleSheet : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class TMP_StyleSheet : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<TMP_StyleSheet>
     {
         public TMP_StyleSheet(nint ptr) : base(ptr) { }
         public static new TMP_StyleSheet? From(nint p) => p == 0 ? null : new TMP_StyleSheet(p);
@@ -10583,7 +10583,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_SubMesh (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_SubMesh : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class TMP_SubMesh : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<TMP_SubMesh>
     {
         public TMP_SubMesh(nint ptr) : base(ptr) { }
         public static new TMP_SubMesh? From(nint p) => p == 0 ? null : new TMP_SubMesh(p);
@@ -10942,7 +10942,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_SubMeshUI (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_SubMeshUI : global::H3Game.UnityEngine.UI.MaskableGraphic
+    public unsafe partial class TMP_SubMeshUI : global::H3Game.UnityEngine.UI.MaskableGraphic, global::H3Lib.IWrapper<TMP_SubMeshUI>
     {
         public TMP_SubMeshUI(nint ptr) : base(ptr) { }
         public static new TMP_SubMeshUI? From(nint p) => p == 0 ? null : new TMP_SubMeshUI(p);
@@ -11401,7 +11401,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Text (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Text : global::H3Game.UnityEngine.UI.MaskableGraphic
+    public unsafe partial class TMP_Text : global::H3Game.UnityEngine.UI.MaskableGraphic, global::H3Lib.IWrapper<TMP_Text>
     {
         public TMP_Text(nint ptr) : base(ptr) { }
         public static new TMP_Text? From(nint p) => p == 0 ? null : new TMP_Text(p);
@@ -15137,7 +15137,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_Text/MissingCharacterEventCallback (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_Text_MissingCharacterEventCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_Text_MissingCharacterEventCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_Text_MissingCharacterEventCallback>
     {
         public TMP_Text_MissingCharacterEventCallback(nint ptr) : base(ptr) { }
         public static TMP_Text_MissingCharacterEventCallback? From(nint p) => p == 0 ? null : new TMP_Text_MissingCharacterEventCallback(p);
@@ -15326,7 +15326,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_TextElement (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_TextElement : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_TextElement : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_TextElement>
     {
         public TMP_TextElement(nint ptr) : base(ptr) { }
         public static TMP_TextElement? From(nint p) => p == 0 ? null : new TMP_TextElement(p);
@@ -15459,7 +15459,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_TextElement_Legacy (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_TextElement_Legacy : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_TextElement_Legacy : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_TextElement_Legacy>
     {
         public TMP_TextElement_Legacy(nint ptr) : base(ptr) { }
         public static TMP_TextElement_Legacy? From(nint p) => p == 0 ? null : new TMP_TextElement_Legacy(p);
@@ -15495,7 +15495,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_TextInfo (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_TextInfo : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_TextInfo : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_TextInfo>
     {
         public TMP_TextInfo(nint ptr) : base(ptr) { }
         public static TMP_TextInfo? From(nint p) => p == 0 ? null : new TMP_TextInfo(p);
@@ -15632,7 +15632,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_TextParsingUtilities (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_TextParsingUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_TextParsingUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_TextParsingUtilities>
     {
         public TMP_TextParsingUtilities(nint ptr) : base(ptr) { }
         public static TMP_TextParsingUtilities? From(nint p) => p == 0 ? null : new TMP_TextParsingUtilities(p);
@@ -15825,7 +15825,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_TextUtilities (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_TextUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_TextUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_TextUtilities>
     {
         public TMP_TextUtilities(nint ptr) : base(ptr) { }
         public static TMP_TextUtilities? From(nint p) => p == 0 ? null : new TMP_TextUtilities(p);
@@ -16151,7 +16151,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_UpdateManager (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_UpdateManager : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_UpdateManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_UpdateManager>
     {
         public TMP_UpdateManager(nint ptr) : base(ptr) { }
         public static TMP_UpdateManager? From(nint p) => p == 0 ? null : new TMP_UpdateManager(p);
@@ -16347,7 +16347,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMP_UpdateRegistry (Unity.TextMeshPro.dll)
-    public unsafe partial class TMP_UpdateRegistry : global::H3Lib.Il2CppObject
+    public unsafe partial class TMP_UpdateRegistry : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMP_UpdateRegistry>
     {
         public TMP_UpdateRegistry(nint ptr) : base(ptr) { }
         public static TMP_UpdateRegistry? From(nint p) => p == 0 ? null : new TMP_UpdateRegistry(p);
@@ -16528,7 +16528,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMPro_EventManager (Unity.TextMeshPro.dll)
-    public unsafe partial class TMPro_EventManager : global::H3Lib.Il2CppObject
+    public unsafe partial class TMPro_EventManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMPro_EventManager>
     {
         public TMPro_EventManager(nint ptr) : base(ptr) { }
         public static TMPro_EventManager? From(nint p) => p == 0 ? null : new TMPro_EventManager(p);
@@ -16689,7 +16689,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TMPro_ExtensionMethods (Unity.TextMeshPro.dll)
-    public unsafe partial class TMPro_ExtensionMethods : global::H3Lib.Il2CppObject
+    public unsafe partial class TMPro_ExtensionMethods : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TMPro_ExtensionMethods>
     {
         public TMPro_ExtensionMethods(nint ptr) : base(ptr) { }
         public static TMPro_ExtensionMethods? From(nint p) => p == 0 ? null : new TMPro_ExtensionMethods(p);
@@ -16963,7 +16963,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TextContainer (Unity.TextMeshPro.dll)
-    public unsafe partial class TextContainer : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class TextContainer : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<TextContainer>
     {
         public TextContainer(nint ptr) : base(ptr) { }
         public static new TextContainer? From(nint p) => p == 0 ? null : new TextContainer(p);
@@ -17328,7 +17328,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TextMeshPro (Unity.TextMeshPro.dll)
-    public unsafe partial class TextMeshPro : global::H3Game.TMPro.TMP_Text
+    public unsafe partial class TextMeshPro : global::H3Game.TMPro.TMP_Text, global::H3Lib.IWrapper<TextMeshPro>
     {
         public TextMeshPro(nint ptr) : base(ptr) { }
         public static new TextMeshPro? From(nint p) => p == 0 ? null : new TextMeshPro(p);
@@ -18080,7 +18080,7 @@ namespace H3Game.TMPro
     }
 
     // TMPro.TextMeshProUGUI (Unity.TextMeshPro.dll)
-    public unsafe partial class TextMeshProUGUI : global::H3Game.TMPro.TMP_Text
+    public unsafe partial class TextMeshProUGUI : global::H3Game.TMPro.TMP_Text, global::H3Lib.IWrapper<TextMeshProUGUI>
     {
         public TextMeshProUGUI(nint ptr) : base(ptr) { }
         public static new TextMeshProUGUI? From(nint p) => p == 0 ? null : new TextMeshProUGUI(p);
@@ -19099,7 +19099,7 @@ namespace H3Game.TMPro.SpriteAssetUtilities
     }
 
     // TMPro.SpriteAssetUtilities.TexturePacker_JsonArray (Unity.TextMeshPro.dll)
-    public unsafe partial class TexturePacker_JsonArray : global::H3Lib.Il2CppObject
+    public unsafe partial class TexturePacker_JsonArray : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TexturePacker_JsonArray>
     {
         public TexturePacker_JsonArray(nint ptr) : base(ptr) { }
         public static TexturePacker_JsonArray? From(nint p) => p == 0 ? null : new TexturePacker_JsonArray(p);
@@ -19144,7 +19144,7 @@ namespace H3Game.TMPro.SpriteAssetUtilities
     }
 
     // TMPro.SpriteAssetUtilities.TexturePacker_JsonArray/SpriteDataObject (Unity.TextMeshPro.dll)
-    public unsafe partial class TexturePacker_JsonArray_SpriteDataObject : global::H3Lib.Il2CppObject
+    public unsafe partial class TexturePacker_JsonArray_SpriteDataObject : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TexturePacker_JsonArray_SpriteDataObject>
     {
         public TexturePacker_JsonArray_SpriteDataObject(nint ptr) : base(ptr) { }
         public static TexturePacker_JsonArray_SpriteDataObject? From(nint p) => p == 0 ? null : new TexturePacker_JsonArray_SpriteDataObject(p);

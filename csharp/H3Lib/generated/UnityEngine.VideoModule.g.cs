@@ -44,7 +44,7 @@ namespace H3Game.UnityEngine.Video
     }
 
     // UnityEngine.Video.VideoClip (UnityEngine.VideoModule.dll)
-    public unsafe partial class VideoClip : global::H3Game.UnityEngine.Object
+    public unsafe partial class VideoClip : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<VideoClip>
     {
         public VideoClip(nint ptr) : base(ptr) { }
         public static new VideoClip? From(nint p) => p == 0 ? null : new VideoClip(p);
@@ -53,7 +53,7 @@ namespace H3Game.UnityEngine.Video
     }
 
     // UnityEngine.Video.VideoPlayer (UnityEngine.VideoModule.dll)
-    public unsafe partial class VideoPlayer : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class VideoPlayer : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<VideoPlayer>
     {
         public VideoPlayer(nint ptr) : base(ptr) { }
         public static new VideoPlayer? From(nint p) => p == 0 ? null : new VideoPlayer(p);
@@ -203,7 +203,7 @@ namespace H3Game.UnityEngine.Video
     }
 
     // UnityEngine.Video.VideoPlayer/ErrorEventHandler (UnityEngine.VideoModule.dll)
-    public unsafe partial class VideoPlayer_ErrorEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class VideoPlayer_ErrorEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VideoPlayer_ErrorEventHandler>
     {
         public VideoPlayer_ErrorEventHandler(nint ptr) : base(ptr) { }
         public static VideoPlayer_ErrorEventHandler? From(nint p) => p == 0 ? null : new VideoPlayer_ErrorEventHandler(p);
@@ -226,7 +226,7 @@ namespace H3Game.UnityEngine.Video
     }
 
     // UnityEngine.Video.VideoPlayer/EventHandler (UnityEngine.VideoModule.dll)
-    public unsafe partial class VideoPlayer_EventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class VideoPlayer_EventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VideoPlayer_EventHandler>
     {
         public VideoPlayer_EventHandler(nint ptr) : base(ptr) { }
         public static VideoPlayer_EventHandler? From(nint p) => p == 0 ? null : new VideoPlayer_EventHandler(p);
@@ -248,7 +248,7 @@ namespace H3Game.UnityEngine.Video
     }
 
     // UnityEngine.Video.VideoPlayer/FrameReadyEventHandler (UnityEngine.VideoModule.dll)
-    public unsafe partial class VideoPlayer_FrameReadyEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class VideoPlayer_FrameReadyEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VideoPlayer_FrameReadyEventHandler>
     {
         public VideoPlayer_FrameReadyEventHandler(nint ptr) : base(ptr) { }
         public static VideoPlayer_FrameReadyEventHandler? From(nint p) => p == 0 ? null : new VideoPlayer_FrameReadyEventHandler(p);
@@ -271,7 +271,7 @@ namespace H3Game.UnityEngine.Video
     }
 
     // UnityEngine.Video.VideoPlayer/TimeEventHandler (UnityEngine.VideoModule.dll)
-    public unsafe partial class VideoPlayer_TimeEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class VideoPlayer_TimeEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VideoPlayer_TimeEventHandler>
     {
         public VideoPlayer_TimeEventHandler(nint ptr) : base(ptr) { }
         public static VideoPlayer_TimeEventHandler? From(nint p) => p == 0 ? null : new VideoPlayer_TimeEventHandler(p);

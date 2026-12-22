@@ -16,7 +16,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Canvas (UnityEngine.UIModule.dll)
-    public unsafe partial class Canvas : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class Canvas : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<Canvas>
     {
         public Canvas(nint ptr) : base(ptr) { }
         public static new Canvas? From(nint p) => p == 0 ? null : new Canvas(p);
@@ -859,7 +859,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Canvas/WillRenderCanvases (UnityEngine.UIModule.dll)
-    public unsafe partial class Canvas_WillRenderCanvases : global::H3Lib.Il2CppObject
+    public unsafe partial class Canvas_WillRenderCanvases : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Canvas_WillRenderCanvases>
     {
         public Canvas_WillRenderCanvases(nint ptr) : base(ptr) { }
         public static Canvas_WillRenderCanvases? From(nint p) => p == 0 ? null : new Canvas_WillRenderCanvases(p);
@@ -879,7 +879,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.CanvasGroup (UnityEngine.UIModule.dll)
-    public unsafe partial class CanvasGroup : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class CanvasGroup : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<CanvasGroup>
     {
         public CanvasGroup(nint ptr) : base(ptr) { }
         public static new CanvasGroup? From(nint p) => p == 0 ? null : new CanvasGroup(p);
@@ -1055,7 +1055,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.CanvasRenderer (UnityEngine.UIModule.dll)
-    public unsafe partial class CanvasRenderer : global::H3Game.UnityEngine.Component
+    public unsafe partial class CanvasRenderer : global::H3Game.UnityEngine.Component, global::H3Lib.IWrapper<CanvasRenderer>
     {
         public CanvasRenderer(nint ptr) : base(ptr) { }
         public static new CanvasRenderer? From(nint p) => p == 0 ? null : new CanvasRenderer(p);
@@ -1666,7 +1666,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.RectTransformUtility (UnityEngine.UIModule.dll)
-    public unsafe partial class RectTransformUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class RectTransformUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectTransformUtility>
     {
         public RectTransformUtility(nint ptr) : base(ptr) { }
         public static RectTransformUtility? From(nint p) => p == 0 ? null : new RectTransformUtility(p);
@@ -1884,7 +1884,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.UISystemProfilerApi (UnityEngine.UIModule.dll)
-    public unsafe partial class UISystemProfilerApi : global::H3Lib.Il2CppObject
+    public unsafe partial class UISystemProfilerApi : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UISystemProfilerApi>
     {
         public UISystemProfilerApi(nint ptr) : base(ptr) { }
         public static UISystemProfilerApi? From(nint p) => p == 0 ? null : new UISystemProfilerApi(p);

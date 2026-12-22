@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.EventSystems
 {
     // UnityEngine.EventSystems.AbstractEventData (UnityEngine.UI.dll)
-    public unsafe partial class AbstractEventData : global::H3Lib.Il2CppObject
+    public unsafe partial class AbstractEventData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AbstractEventData>
     {
         public AbstractEventData(nint ptr) : base(ptr) { }
         public static AbstractEventData? From(nint p) => p == 0 ? null : new AbstractEventData(p);
@@ -46,7 +46,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.AxisEventData (UnityEngine.UI.dll)
-    public unsafe partial class AxisEventData : global::H3Game.UnityEngine.EventSystems.BaseEventData
+    public unsafe partial class AxisEventData : global::H3Game.UnityEngine.EventSystems.BaseEventData, global::H3Lib.IWrapper<AxisEventData>
     {
         public AxisEventData(nint ptr) : base(ptr) { }
         public static new AxisEventData? From(nint p) => p == 0 ? null : new AxisEventData(p);
@@ -91,7 +91,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.BaseEventData (UnityEngine.UI.dll)
-    public unsafe partial class BaseEventData : global::H3Game.UnityEngine.EventSystems.AbstractEventData
+    public unsafe partial class BaseEventData : global::H3Game.UnityEngine.EventSystems.AbstractEventData, global::H3Lib.IWrapper<BaseEventData>
     {
         public BaseEventData(nint ptr) : base(ptr) { }
         public static new BaseEventData? From(nint p) => p == 0 ? null : new BaseEventData(p);
@@ -131,7 +131,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.BaseInput (UnityEngine.UI.dll)
-    public unsafe partial class BaseInput : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class BaseInput : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<BaseInput>
     {
         public BaseInput(nint ptr) : base(ptr) { }
         public static new BaseInput? From(nint p) => p == 0 ? null : new BaseInput(p);
@@ -310,7 +310,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.BaseInputModule (UnityEngine.UI.dll)
-    public unsafe partial class BaseInputModule : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class BaseInputModule : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<BaseInputModule>
     {
         public BaseInputModule(nint ptr) : base(ptr) { }
         public static new BaseInputModule? From(nint p) => p == 0 ? null : new BaseInputModule(p);
@@ -572,7 +572,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.BaseRaycaster (UnityEngine.UI.dll)
-    public unsafe partial class BaseRaycaster : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class BaseRaycaster : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<BaseRaycaster>
     {
         public BaseRaycaster(nint ptr) : base(ptr) { }
         public static new BaseRaycaster? From(nint p) => p == 0 ? null : new BaseRaycaster(p);
@@ -690,7 +690,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.EventSystem (UnityEngine.UI.dll)
-    public unsafe partial class EventSystem : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class EventSystem : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<EventSystem>
     {
         public EventSystem(nint ptr) : base(ptr) { }
         public static new EventSystem? From(nint p) => p == 0 ? null : new EventSystem(p);
@@ -1040,7 +1040,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.EventTrigger (UnityEngine.UI.dll)
-    public unsafe partial class EventTrigger : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class EventTrigger : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<EventTrigger>
     {
         public EventTrigger(nint ptr) : base(ptr) { }
         public static new EventTrigger? From(nint p) => p == 0 ? null : new EventTrigger(p);
@@ -1255,7 +1255,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.EventTrigger/Entry (UnityEngine.UI.dll)
-    public unsafe partial class EventTrigger_Entry : global::H3Lib.Il2CppObject
+    public unsafe partial class EventTrigger_Entry : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EventTrigger_Entry>
     {
         public EventTrigger_Entry(nint ptr) : base(ptr) { }
         public static EventTrigger_Entry? From(nint p) => p == 0 ? null : new EventTrigger_Entry(p);
@@ -1270,7 +1270,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.EventTrigger/TriggerEvent (UnityEngine.UI.dll)
-    public unsafe partial class EventTrigger_TriggerEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class EventTrigger_TriggerEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<EventTrigger_TriggerEvent>
     {
         public EventTrigger_TriggerEvent(nint ptr) : base(ptr) { }
         public static new EventTrigger_TriggerEvent? From(nint p) => p == 0 ? null : new EventTrigger_TriggerEvent(p);
@@ -1300,7 +1300,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.ExecuteEvents (UnityEngine.UI.dll)
-    public unsafe partial class ExecuteEvents : global::H3Lib.Il2CppObject
+    public unsafe partial class ExecuteEvents : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ExecuteEvents>
     {
         public ExecuteEvents(nint ptr) : base(ptr) { }
         public static ExecuteEvents? From(nint p) => p == 0 ? null : new ExecuteEvents(p);
@@ -1586,7 +1586,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.Physics2DRaycaster (UnityEngine.UI.dll)
-    public unsafe partial class Physics2DRaycaster : global::H3Game.UnityEngine.EventSystems.PhysicsRaycaster
+    public unsafe partial class Physics2DRaycaster : global::H3Game.UnityEngine.EventSystems.PhysicsRaycaster, global::H3Lib.IWrapper<Physics2DRaycaster>
     {
         public Physics2DRaycaster(nint ptr) : base(ptr) { }
         public static new Physics2DRaycaster? From(nint p) => p == 0 ? null : new Physics2DRaycaster(p);
@@ -1612,7 +1612,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.PhysicsRaycaster (UnityEngine.UI.dll)
-    public unsafe partial class PhysicsRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster
+    public unsafe partial class PhysicsRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster, global::H3Lib.IWrapper<PhysicsRaycaster>
     {
         public PhysicsRaycaster(nint ptr) : base(ptr) { }
         public static new PhysicsRaycaster? From(nint p) => p == 0 ? null : new PhysicsRaycaster(p);
@@ -1734,7 +1734,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.PhysicsRaycaster/RaycastHitComparer (UnityEngine.UI.dll)
-    public unsafe partial class PhysicsRaycaster_RaycastHitComparer : global::H3Lib.Il2CppObject
+    public unsafe partial class PhysicsRaycaster_RaycastHitComparer : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PhysicsRaycaster_RaycastHitComparer>
     {
         public PhysicsRaycaster_RaycastHitComparer(nint ptr) : base(ptr) { }
         public static PhysicsRaycaster_RaycastHitComparer? From(nint p) => p == 0 ? null : new PhysicsRaycaster_RaycastHitComparer(p);
@@ -1761,7 +1761,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.PointerEventData (UnityEngine.UI.dll)
-    public unsafe partial class PointerEventData : global::H3Game.UnityEngine.EventSystems.BaseEventData
+    public unsafe partial class PointerEventData : global::H3Game.UnityEngine.EventSystems.BaseEventData, global::H3Lib.IWrapper<PointerEventData>
     {
         public PointerEventData(nint ptr) : base(ptr) { }
         public static new PointerEventData? From(nint p) => p == 0 ? null : new PointerEventData(p);
@@ -2433,7 +2433,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.PointerInputModule (UnityEngine.UI.dll)
-    public unsafe partial class PointerInputModule : global::H3Game.UnityEngine.EventSystems.BaseInputModule
+    public unsafe partial class PointerInputModule : global::H3Game.UnityEngine.EventSystems.BaseInputModule, global::H3Lib.IWrapper<PointerInputModule>
     {
         public PointerInputModule(nint ptr) : base(ptr) { }
         public static new PointerInputModule? From(nint p) => p == 0 ? null : new PointerInputModule(p);
@@ -2605,7 +2605,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.PointerInputModule/ButtonState (UnityEngine.UI.dll)
-    public unsafe partial class PointerInputModule_ButtonState : global::H3Lib.Il2CppObject
+    public unsafe partial class PointerInputModule_ButtonState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PointerInputModule_ButtonState>
     {
         public PointerInputModule_ButtonState(nint ptr) : base(ptr) { }
         public static PointerInputModule_ButtonState? From(nint p) => p == 0 ? null : new PointerInputModule_ButtonState(p);
@@ -2656,7 +2656,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.PointerInputModule/MouseButtonEventData (UnityEngine.UI.dll)
-    public unsafe partial class PointerInputModule_MouseButtonEventData : global::H3Lib.Il2CppObject
+    public unsafe partial class PointerInputModule_MouseButtonEventData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PointerInputModule_MouseButtonEventData>
     {
         public PointerInputModule_MouseButtonEventData(nint ptr) : base(ptr) { }
         public static PointerInputModule_MouseButtonEventData? From(nint p) => p == 0 ? null : new PointerInputModule_MouseButtonEventData(p);
@@ -2691,7 +2691,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.PointerInputModule/MouseState (UnityEngine.UI.dll)
-    public unsafe partial class PointerInputModule_MouseState : global::H3Lib.Il2CppObject
+    public unsafe partial class PointerInputModule_MouseState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PointerInputModule_MouseState>
     {
         public PointerInputModule_MouseState(nint ptr) : base(ptr) { }
         public static PointerInputModule_MouseState? From(nint p) => p == 0 ? null : new PointerInputModule_MouseState(p);
@@ -2823,7 +2823,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.RaycasterManager (UnityEngine.UI.dll)
-    public unsafe partial class RaycasterManager : global::H3Lib.Il2CppObject
+    public unsafe partial class RaycasterManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RaycasterManager>
     {
         public RaycasterManager(nint ptr) : base(ptr) { }
         public static RaycasterManager? From(nint p) => p == 0 ? null : new RaycasterManager(p);
@@ -2865,7 +2865,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.StandaloneInputModule (UnityEngine.UI.dll)
-    public unsafe partial class StandaloneInputModule : global::H3Game.UnityEngine.EventSystems.PointerInputModule
+    public unsafe partial class StandaloneInputModule : global::H3Game.UnityEngine.EventSystems.PointerInputModule, global::H3Lib.IWrapper<StandaloneInputModule>
     {
         public StandaloneInputModule(nint ptr) : base(ptr) { }
         public static new StandaloneInputModule? From(nint p) => p == 0 ? null : new StandaloneInputModule(p);
@@ -3233,7 +3233,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.TouchInputModule (UnityEngine.UI.dll)
-    public unsafe partial class TouchInputModule : global::H3Game.UnityEngine.EventSystems.PointerInputModule
+    public unsafe partial class TouchInputModule : global::H3Game.UnityEngine.EventSystems.PointerInputModule, global::H3Lib.IWrapper<TouchInputModule>
     {
         public TouchInputModule(nint ptr) : base(ptr) { }
         public static new TouchInputModule? From(nint p) => p == 0 ? null : new TouchInputModule(p);
@@ -3372,7 +3372,7 @@ namespace H3Game.UnityEngine.EventSystems
     }
 
     // UnityEngine.EventSystems.UIBehaviour (UnityEngine.UI.dll)
-    public unsafe partial class UIBehaviour : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class UIBehaviour : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<UIBehaviour>
     {
         public UIBehaviour(nint ptr) : base(ptr) { }
         public static new UIBehaviour? From(nint p) => p == 0 ? null : new UIBehaviour(p);
@@ -3482,7 +3482,7 @@ namespace H3Game.UnityEngine.EventSystems
 namespace H3Game.UnityEngine.UI
 {
     // UnityEngine.UI.AnimationTriggers (UnityEngine.UI.dll)
-    public unsafe partial class AnimationTriggers : global::H3Lib.Il2CppObject
+    public unsafe partial class AnimationTriggers : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnimationTriggers>
     {
         public AnimationTriggers(nint ptr) : base(ptr) { }
         public static AnimationTriggers? From(nint p) => p == 0 ? null : new AnimationTriggers(p);
@@ -3596,7 +3596,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.AspectRatioFitter (UnityEngine.UI.dll)
-    public unsafe partial class AspectRatioFitter : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class AspectRatioFitter : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<AspectRatioFitter>
     {
         public AspectRatioFitter(nint ptr) : base(ptr) { }
         public static new AspectRatioFitter? From(nint p) => p == 0 ? null : new AspectRatioFitter(p);
@@ -3795,7 +3795,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.BaseMeshEffect (UnityEngine.UI.dll)
-    public unsafe partial class BaseMeshEffect : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class BaseMeshEffect : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<BaseMeshEffect>
     {
         public BaseMeshEffect(nint ptr) : base(ptr) { }
         public static new BaseMeshEffect? From(nint p) => p == 0 ? null : new BaseMeshEffect(p);
@@ -3860,7 +3860,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.BaseVertexEffect (UnityEngine.UI.dll)
-    public unsafe partial class BaseVertexEffect : global::H3Lib.Il2CppObject
+    public unsafe partial class BaseVertexEffect : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BaseVertexEffect>
     {
         public BaseVertexEffect(nint ptr) : base(ptr) { }
         public static BaseVertexEffect? From(nint p) => p == 0 ? null : new BaseVertexEffect(p);
@@ -3882,7 +3882,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Button (UnityEngine.UI.dll)
-    public unsafe partial class Button : global::H3Game.UnityEngine.UI.Selectable
+    public unsafe partial class Button : global::H3Game.UnityEngine.UI.Selectable, global::H3Lib.IWrapper<Button>
     {
         public Button(nint ptr) : base(ptr) { }
         public static new Button? From(nint p) => p == 0 ? null : new Button(p);
@@ -3949,7 +3949,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Button/ButtonClickedEvent (UnityEngine.UI.dll)
-    public unsafe partial class Button_ButtonClickedEvent : global::H3Game.UnityEngine.Events.UnityEvent
+    public unsafe partial class Button_ButtonClickedEvent : global::H3Game.UnityEngine.Events.UnityEvent, global::H3Lib.IWrapper<Button_ButtonClickedEvent>
     {
         public Button_ButtonClickedEvent(nint ptr) : base(ptr) { }
         public static new Button_ButtonClickedEvent? From(nint p) => p == 0 ? null : new Button_ButtonClickedEvent(p);
@@ -3958,7 +3958,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.CanvasScaler (UnityEngine.UI.dll)
-    public unsafe partial class CanvasScaler : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class CanvasScaler : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<CanvasScaler>
     {
         public CanvasScaler(nint ptr) : base(ptr) { }
         public static new CanvasScaler? From(nint p) => p == 0 ? null : new CanvasScaler(p);
@@ -4300,7 +4300,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.CanvasUpdateRegistry (UnityEngine.UI.dll)
-    public unsafe partial class CanvasUpdateRegistry : global::H3Lib.Il2CppObject
+    public unsafe partial class CanvasUpdateRegistry : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CanvasUpdateRegistry>
     {
         public CanvasUpdateRegistry(nint ptr) : base(ptr) { }
         public static CanvasUpdateRegistry? From(nint p) => p == 0 ? null : new CanvasUpdateRegistry(p);
@@ -4517,7 +4517,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ClipperRegistry (UnityEngine.UI.dll)
-    public unsafe partial class ClipperRegistry : global::H3Lib.Il2CppObject
+    public unsafe partial class ClipperRegistry : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ClipperRegistry>
     {
         public ClipperRegistry(nint ptr) : base(ptr) { }
         public static ClipperRegistry? From(nint p) => p == 0 ? null : new ClipperRegistry(p);
@@ -4580,7 +4580,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Clipping (UnityEngine.UI.dll)
-    public unsafe partial class Clipping : global::H3Lib.Il2CppObject
+    public unsafe partial class Clipping : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Clipping>
     {
         public Clipping(nint ptr) : base(ptr) { }
         public static Clipping? From(nint p) => p == 0 ? null : new Clipping(p);
@@ -4793,7 +4793,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ContentSizeFitter (UnityEngine.UI.dll)
-    public unsafe partial class ContentSizeFitter : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class ContentSizeFitter : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<ContentSizeFitter>
     {
         public ContentSizeFitter(nint ptr) : base(ptr) { }
         public static new ContentSizeFitter? From(nint p) => p == 0 ? null : new ContentSizeFitter(p);
@@ -4922,7 +4922,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.DefaultControls (UnityEngine.UI.dll)
-    public unsafe partial class DefaultControls : global::H3Lib.Il2CppObject
+    public unsafe partial class DefaultControls : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DefaultControls>
     {
         public DefaultControls(nint ptr) : base(ptr) { }
         public static DefaultControls? From(nint p) => p == 0 ? null : new DefaultControls(p);
@@ -5138,7 +5138,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.DefaultControls/DefaultRuntimeFactory (UnityEngine.UI.dll)
-    public unsafe partial class DefaultControls_DefaultRuntimeFactory : global::H3Lib.Il2CppObject
+    public unsafe partial class DefaultControls_DefaultRuntimeFactory : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DefaultControls_DefaultRuntimeFactory>
     {
         public DefaultControls_DefaultRuntimeFactory(nint ptr) : base(ptr) { }
         public static DefaultControls_DefaultRuntimeFactory? From(nint p) => p == 0 ? null : new DefaultControls_DefaultRuntimeFactory(p);
@@ -5187,7 +5187,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Dropdown (UnityEngine.UI.dll)
-    public unsafe partial class Dropdown : global::H3Game.UnityEngine.UI.Selectable
+    public unsafe partial class Dropdown : global::H3Game.UnityEngine.UI.Selectable, global::H3Lib.IWrapper<Dropdown>
     {
         public Dropdown(nint ptr) : base(ptr) { }
         public static new Dropdown? From(nint p) => p == 0 ? null : new Dropdown(p);
@@ -5664,7 +5664,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Dropdown/DropdownEvent (UnityEngine.UI.dll)
-    public unsafe partial class Dropdown_DropdownEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class Dropdown_DropdownEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<Dropdown_DropdownEvent>
     {
         public Dropdown_DropdownEvent(nint ptr) : base(ptr) { }
         public static new Dropdown_DropdownEvent? From(nint p) => p == 0 ? null : new Dropdown_DropdownEvent(p);
@@ -5673,7 +5673,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Dropdown/DropdownItem (UnityEngine.UI.dll)
-    public unsafe partial class Dropdown_DropdownItem : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class Dropdown_DropdownItem : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<Dropdown_DropdownItem>
     {
         public Dropdown_DropdownItem(nint ptr) : base(ptr) { }
         public static new Dropdown_DropdownItem? From(nint p) => p == 0 ? null : new Dropdown_DropdownItem(p);
@@ -5788,7 +5788,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Dropdown/OptionData (UnityEngine.UI.dll)
-    public unsafe partial class Dropdown_OptionData : global::H3Lib.Il2CppObject
+    public unsafe partial class Dropdown_OptionData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Dropdown_OptionData>
     {
         public Dropdown_OptionData(nint ptr) : base(ptr) { }
         public static Dropdown_OptionData? From(nint p) => p == 0 ? null : new Dropdown_OptionData(p);
@@ -5839,7 +5839,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Dropdown/OptionDataList (UnityEngine.UI.dll)
-    public unsafe partial class Dropdown_OptionDataList : global::H3Lib.Il2CppObject
+    public unsafe partial class Dropdown_OptionDataList : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Dropdown_OptionDataList>
     {
         public Dropdown_OptionDataList(nint ptr) : base(ptr) { }
         public static Dropdown_OptionDataList? From(nint p) => p == 0 ? null : new Dropdown_OptionDataList(p);
@@ -5869,7 +5869,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.FontData (UnityEngine.UI.dll)
-    public unsafe partial class FontData : global::H3Lib.Il2CppObject
+    public unsafe partial class FontData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FontData>
     {
         public FontData(nint ptr) : base(ptr) { }
         public static FontData? From(nint p) => p == 0 ? null : new FontData(p);
@@ -6140,7 +6140,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.FontUpdateTracker (UnityEngine.UI.dll)
-    public unsafe partial class FontUpdateTracker : global::H3Lib.Il2CppObject
+    public unsafe partial class FontUpdateTracker : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FontUpdateTracker>
     {
         public FontUpdateTracker(nint ptr) : base(ptr) { }
         public static FontUpdateTracker? From(nint p) => p == 0 ? null : new FontUpdateTracker(p);
@@ -6183,7 +6183,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Graphic (UnityEngine.UI.dll)
-    public unsafe partial class Graphic : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class Graphic : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<Graphic>
     {
         public Graphic(nint ptr) : base(ptr) { }
         public static new Graphic? From(nint p) => p == 0 ? null : new Graphic(p);
@@ -6773,7 +6773,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.GraphicRaycaster (UnityEngine.UI.dll)
-    public unsafe partial class GraphicRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster
+    public unsafe partial class GraphicRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster, global::H3Lib.IWrapper<GraphicRaycaster>
     {
         public GraphicRaycaster(nint ptr) : base(ptr) { }
         public static new GraphicRaycaster? From(nint p) => p == 0 ? null : new GraphicRaycaster(p);
@@ -6929,7 +6929,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.GraphicRegistry (UnityEngine.UI.dll)
-    public unsafe partial class GraphicRegistry : global::H3Lib.Il2CppObject
+    public unsafe partial class GraphicRegistry : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GraphicRegistry>
     {
         public GraphicRegistry(nint ptr) : base(ptr) { }
         public static GraphicRegistry? From(nint p) => p == 0 ? null : new GraphicRegistry(p);
@@ -7044,7 +7044,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.GridLayoutGroup (UnityEngine.UI.dll)
-    public unsafe partial class GridLayoutGroup : global::H3Game.UnityEngine.UI.LayoutGroup
+    public unsafe partial class GridLayoutGroup : global::H3Game.UnityEngine.UI.LayoutGroup, global::H3Lib.IWrapper<GridLayoutGroup>
     {
         public GridLayoutGroup(nint ptr) : base(ptr) { }
         public static new GridLayoutGroup? From(nint p) => p == 0 ? null : new GridLayoutGroup(p);
@@ -7241,7 +7241,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.HorizontalLayoutGroup (UnityEngine.UI.dll)
-    public unsafe partial class HorizontalLayoutGroup : global::H3Game.UnityEngine.UI.HorizontalOrVerticalLayoutGroup
+    public unsafe partial class HorizontalLayoutGroup : global::H3Game.UnityEngine.UI.HorizontalOrVerticalLayoutGroup, global::H3Lib.IWrapper<HorizontalLayoutGroup>
     {
         public HorizontalLayoutGroup(nint ptr) : base(ptr) { }
         public static new HorizontalLayoutGroup? From(nint p) => p == 0 ? null : new HorizontalLayoutGroup(p);
@@ -7282,7 +7282,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.HorizontalOrVerticalLayoutGroup (UnityEngine.UI.dll)
-    public unsafe partial class HorizontalOrVerticalLayoutGroup : global::H3Game.UnityEngine.UI.LayoutGroup
+    public unsafe partial class HorizontalOrVerticalLayoutGroup : global::H3Game.UnityEngine.UI.LayoutGroup, global::H3Lib.IWrapper<HorizontalOrVerticalLayoutGroup>
     {
         public HorizontalOrVerticalLayoutGroup(nint ptr) : base(ptr) { }
         public static new HorizontalOrVerticalLayoutGroup? From(nint p) => p == 0 ? null : new HorizontalOrVerticalLayoutGroup(p);
@@ -7503,7 +7503,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Image (UnityEngine.UI.dll)
-    public unsafe partial class Image : global::H3Game.UnityEngine.UI.MaskableGraphic
+    public unsafe partial class Image : global::H3Game.UnityEngine.UI.MaskableGraphic, global::H3Lib.IWrapper<Image>
     {
         public Image(nint ptr) : base(ptr) { }
         public static new Image? From(nint p) => p == 0 ? null : new Image(p);
@@ -8350,7 +8350,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.InputField (UnityEngine.UI.dll)
-    public unsafe partial class InputField : global::H3Game.UnityEngine.UI.Selectable
+    public unsafe partial class InputField : global::H3Game.UnityEngine.UI.Selectable, global::H3Lib.IWrapper<InputField>
     {
         public InputField(nint ptr) : base(ptr) { }
         public static new InputField? From(nint p) => p == 0 ? null : new InputField(p);
@@ -9980,7 +9980,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.InputField/EndEditEvent (UnityEngine.UI.dll)
-    public unsafe partial class InputField_EndEditEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class InputField_EndEditEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<InputField_EndEditEvent>
     {
         public InputField_EndEditEvent(nint ptr) : base(ptr) { }
         public static new InputField_EndEditEvent? From(nint p) => p == 0 ? null : new InputField_EndEditEvent(p);
@@ -10003,7 +10003,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.InputField/OnChangeEvent (UnityEngine.UI.dll)
-    public unsafe partial class InputField_OnChangeEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class InputField_OnChangeEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<InputField_OnChangeEvent>
     {
         public InputField_OnChangeEvent(nint ptr) : base(ptr) { }
         public static new InputField_OnChangeEvent? From(nint p) => p == 0 ? null : new InputField_OnChangeEvent(p);
@@ -10012,7 +10012,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.InputField/OnValidateInput (UnityEngine.UI.dll)
-    public unsafe partial class InputField_OnValidateInput : global::H3Lib.Il2CppObject
+    public unsafe partial class InputField_OnValidateInput : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputField_OnValidateInput>
     {
         public InputField_OnValidateInput(nint ptr) : base(ptr) { }
         public static InputField_OnValidateInput? From(nint p) => p == 0 ? null : new InputField_OnValidateInput(p);
@@ -10061,7 +10061,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.InputField/SubmitEvent (UnityEngine.UI.dll)
-    public unsafe partial class InputField_SubmitEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class InputField_SubmitEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<InputField_SubmitEvent>
     {
         public InputField_SubmitEvent(nint ptr) : base(ptr) { }
         public static new InputField_SubmitEvent? From(nint p) => p == 0 ? null : new InputField_SubmitEvent(p);
@@ -10070,7 +10070,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.LayoutElement (UnityEngine.UI.dll)
-    public unsafe partial class LayoutElement : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class LayoutElement : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<LayoutElement>
     {
         public LayoutElement(nint ptr) : base(ptr) { }
         public static new LayoutElement? From(nint p) => p == 0 ? null : new LayoutElement(p);
@@ -10307,7 +10307,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.LayoutGroup (UnityEngine.UI.dll)
-    public unsafe partial class LayoutGroup : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class LayoutGroup : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<LayoutGroup>
     {
         public LayoutGroup(nint ptr) : base(ptr) { }
         public static new LayoutGroup? From(nint p) => p == 0 ? null : new LayoutGroup(p);
@@ -10678,7 +10678,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.LayoutRebuilder (UnityEngine.UI.dll)
-    public unsafe partial class LayoutRebuilder : global::H3Lib.Il2CppObject
+    public unsafe partial class LayoutRebuilder : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<LayoutRebuilder>
     {
         public LayoutRebuilder(nint ptr) : base(ptr) { }
         public static LayoutRebuilder? From(nint p) => p == 0 ? null : new LayoutRebuilder(p);
@@ -10859,7 +10859,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.LayoutUtility (UnityEngine.UI.dll)
-    public unsafe partial class LayoutUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class LayoutUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<LayoutUtility>
     {
         public LayoutUtility(nint ptr) : base(ptr) { }
         public static LayoutUtility? From(nint p) => p == 0 ? null : new LayoutUtility(p);
@@ -10993,7 +10993,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Mask (UnityEngine.UI.dll)
-    public unsafe partial class Mask : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class Mask : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<Mask>
     {
         public Mask(nint ptr) : base(ptr) { }
         public static new Mask? From(nint p) => p == 0 ? null : new Mask(p);
@@ -11109,7 +11109,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.MaskUtilities (UnityEngine.UI.dll)
-    public unsafe partial class MaskUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class MaskUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MaskUtilities>
     {
         public MaskUtilities(nint ptr) : base(ptr) { }
         public static MaskUtilities? From(nint p) => p == 0 ? null : new MaskUtilities(p);
@@ -11192,7 +11192,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.MaskableGraphic (UnityEngine.UI.dll)
-    public unsafe partial class MaskableGraphic : global::H3Game.UnityEngine.UI.Graphic
+    public unsafe partial class MaskableGraphic : global::H3Game.UnityEngine.UI.Graphic, global::H3Lib.IWrapper<MaskableGraphic>
     {
         public MaskableGraphic(nint ptr) : base(ptr) { }
         public static new MaskableGraphic? From(nint p) => p == 0 ? null : new MaskableGraphic(p);
@@ -11414,7 +11414,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.MaskableGraphic/CullStateChangedEvent (UnityEngine.UI.dll)
-    public unsafe partial class MaskableGraphic_CullStateChangedEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class MaskableGraphic_CullStateChangedEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<MaskableGraphic_CullStateChangedEvent>
     {
         public MaskableGraphic_CullStateChangedEvent(nint ptr) : base(ptr) { }
         public static new MaskableGraphic_CullStateChangedEvent? From(nint p) => p == 0 ? null : new MaskableGraphic_CullStateChangedEvent(p);
@@ -11423,7 +11423,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Misc (UnityEngine.UI.dll)
-    public unsafe partial class Misc : global::H3Lib.Il2CppObject
+    public unsafe partial class Misc : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Misc>
     {
         public Misc(nint ptr) : base(ptr) { }
         public static Misc? From(nint p) => p == 0 ? null : new Misc(p);
@@ -11454,7 +11454,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.MultipleDisplayUtilities (UnityEngine.UI.dll)
-    public unsafe partial class MultipleDisplayUtilities : global::H3Lib.Il2CppObject
+    public unsafe partial class MultipleDisplayUtilities : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MultipleDisplayUtilities>
     {
         public MultipleDisplayUtilities(nint ptr) : base(ptr) { }
         public static MultipleDisplayUtilities? From(nint p) => p == 0 ? null : new MultipleDisplayUtilities(p);
@@ -11683,7 +11683,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Outline (UnityEngine.UI.dll)
-    public unsafe partial class Outline : global::H3Game.UnityEngine.UI.Shadow
+    public unsafe partial class Outline : global::H3Game.UnityEngine.UI.Shadow, global::H3Lib.IWrapper<Outline>
     {
         public Outline(nint ptr) : base(ptr) { }
         public static new Outline? From(nint p) => p == 0 ? null : new Outline(p);
@@ -11705,7 +11705,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.PositionAsUV1 (UnityEngine.UI.dll)
-    public unsafe partial class PositionAsUV1 : global::H3Game.UnityEngine.UI.BaseMeshEffect
+    public unsafe partial class PositionAsUV1 : global::H3Game.UnityEngine.UI.BaseMeshEffect, global::H3Lib.IWrapper<PositionAsUV1>
     {
         public PositionAsUV1(nint ptr) : base(ptr) { }
         public static new PositionAsUV1? From(nint p) => p == 0 ? null : new PositionAsUV1(p);
@@ -11727,7 +11727,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.RawImage (UnityEngine.UI.dll)
-    public unsafe partial class RawImage : global::H3Game.UnityEngine.UI.MaskableGraphic
+    public unsafe partial class RawImage : global::H3Game.UnityEngine.UI.MaskableGraphic, global::H3Lib.IWrapper<RawImage>
     {
         public RawImage(nint ptr) : base(ptr) { }
         public static new RawImage? From(nint p) => p == 0 ? null : new RawImage(p);
@@ -11815,7 +11815,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.RectMask2D (UnityEngine.UI.dll)
-    public unsafe partial class RectMask2D : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class RectMask2D : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<RectMask2D>
     {
         public RectMask2D(nint ptr) : base(ptr) { }
         public static new RectMask2D? From(nint p) => p == 0 ? null : new RectMask2D(p);
@@ -12018,7 +12018,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.RectangularVertexClipper (UnityEngine.UI.dll)
-    public unsafe partial class RectangularVertexClipper : global::H3Lib.Il2CppObject
+    public unsafe partial class RectangularVertexClipper : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RectangularVertexClipper>
     {
         public RectangularVertexClipper(nint ptr) : base(ptr) { }
         public static RectangularVertexClipper? From(nint p) => p == 0 ? null : new RectangularVertexClipper(p);
@@ -12048,7 +12048,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ReflectionMethodsCache (UnityEngine.UI.dll)
-    public unsafe partial class ReflectionMethodsCache : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectionMethodsCache : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectionMethodsCache>
     {
         public ReflectionMethodsCache(nint ptr) : base(ptr) { }
         public static ReflectionMethodsCache? From(nint p) => p == 0 ? null : new ReflectionMethodsCache(p);
@@ -12088,7 +12088,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ReflectionMethodsCache/GetRayIntersectionAllCallback (UnityEngine.UI.dll)
-    public unsafe partial class ReflectionMethodsCache_GetRayIntersectionAllCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectionMethodsCache_GetRayIntersectionAllCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectionMethodsCache_GetRayIntersectionAllCallback>
     {
         public ReflectionMethodsCache_GetRayIntersectionAllCallback(nint ptr) : base(ptr) { }
         public static ReflectionMethodsCache_GetRayIntersectionAllCallback? From(nint p) => p == 0 ? null : new ReflectionMethodsCache_GetRayIntersectionAllCallback(p);
@@ -12137,7 +12137,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ReflectionMethodsCache/GetRayIntersectionAllNonAllocCallback (UnityEngine.UI.dll)
-    public unsafe partial class ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback>
     {
         public ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback(nint ptr) : base(ptr) { }
         public static ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback? From(nint p) => p == 0 ? null : new ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback(p);
@@ -12188,7 +12188,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ReflectionMethodsCache/GetRaycastNonAllocCallback (UnityEngine.UI.dll)
-    public unsafe partial class ReflectionMethodsCache_GetRaycastNonAllocCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectionMethodsCache_GetRaycastNonAllocCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectionMethodsCache_GetRaycastNonAllocCallback>
     {
         public ReflectionMethodsCache_GetRaycastNonAllocCallback(nint ptr) : base(ptr) { }
         public static ReflectionMethodsCache_GetRaycastNonAllocCallback? From(nint p) => p == 0 ? null : new ReflectionMethodsCache_GetRaycastNonAllocCallback(p);
@@ -12239,7 +12239,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ReflectionMethodsCache/Raycast2DCallback (UnityEngine.UI.dll)
-    public unsafe partial class ReflectionMethodsCache_Raycast2DCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectionMethodsCache_Raycast2DCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectionMethodsCache_Raycast2DCallback>
     {
         public ReflectionMethodsCache_Raycast2DCallback(nint ptr) : base(ptr) { }
         public static ReflectionMethodsCache_Raycast2DCallback? From(nint p) => p == 0 ? null : new ReflectionMethodsCache_Raycast2DCallback(p);
@@ -12290,7 +12290,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ReflectionMethodsCache/Raycast3DCallback (UnityEngine.UI.dll)
-    public unsafe partial class ReflectionMethodsCache_Raycast3DCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectionMethodsCache_Raycast3DCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectionMethodsCache_Raycast3DCallback>
     {
         public ReflectionMethodsCache_Raycast3DCallback(nint ptr) : base(ptr) { }
         public static ReflectionMethodsCache_Raycast3DCallback? From(nint p) => p == 0 ? null : new ReflectionMethodsCache_Raycast3DCallback(p);
@@ -12351,7 +12351,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ReflectionMethodsCache/RaycastAllCallback (UnityEngine.UI.dll)
-    public unsafe partial class ReflectionMethodsCache_RaycastAllCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class ReflectionMethodsCache_RaycastAllCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ReflectionMethodsCache_RaycastAllCallback>
     {
         public ReflectionMethodsCache_RaycastAllCallback(nint ptr) : base(ptr) { }
         public static ReflectionMethodsCache_RaycastAllCallback? From(nint p) => p == 0 ? null : new ReflectionMethodsCache_RaycastAllCallback(p);
@@ -12400,7 +12400,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ScrollRect (UnityEngine.UI.dll)
-    public unsafe partial class ScrollRect : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class ScrollRect : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<ScrollRect>
     {
         public ScrollRect(nint ptr) : base(ptr) { }
         public static new ScrollRect? From(nint p) => p == 0 ? null : new ScrollRect(p);
@@ -13335,7 +13335,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ScrollRect/ScrollRectEvent (UnityEngine.UI.dll)
-    public unsafe partial class ScrollRect_ScrollRectEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class ScrollRect_ScrollRectEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<ScrollRect_ScrollRectEvent>
     {
         public ScrollRect_ScrollRectEvent(nint ptr) : base(ptr) { }
         public static new ScrollRect_ScrollRectEvent? From(nint p) => p == 0 ? null : new ScrollRect_ScrollRectEvent(p);
@@ -13351,7 +13351,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Scrollbar (UnityEngine.UI.dll)
-    public unsafe partial class Scrollbar : global::H3Game.UnityEngine.UI.Selectable
+    public unsafe partial class Scrollbar : global::H3Game.UnityEngine.UI.Selectable, global::H3Lib.IWrapper<Scrollbar>
     {
         public Scrollbar(nint ptr) : base(ptr) { }
         public static new Scrollbar? From(nint p) => p == 0 ? null : new Scrollbar(p);
@@ -13793,7 +13793,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Scrollbar/ScrollEvent (UnityEngine.UI.dll)
-    public unsafe partial class Scrollbar_ScrollEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class Scrollbar_ScrollEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<Scrollbar_ScrollEvent>
     {
         public Scrollbar_ScrollEvent(nint ptr) : base(ptr) { }
         public static new Scrollbar_ScrollEvent? From(nint p) => p == 0 ? null : new Scrollbar_ScrollEvent(p);
@@ -13802,7 +13802,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Selectable (UnityEngine.UI.dll)
-    public unsafe partial class Selectable : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class Selectable : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<Selectable>
     {
         public Selectable(nint ptr) : base(ptr) { }
         public static new Selectable? From(nint p) => p == 0 ? null : new Selectable(p);
@@ -14404,7 +14404,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.SetPropertyUtility (UnityEngine.UI.dll)
-    public unsafe partial class SetPropertyUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class SetPropertyUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SetPropertyUtility>
     {
         public SetPropertyUtility(nint ptr) : base(ptr) { }
         public static SetPropertyUtility? From(nint p) => p == 0 ? null : new SetPropertyUtility(p);
@@ -14431,7 +14431,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Shadow (UnityEngine.UI.dll)
-    public unsafe partial class Shadow : global::H3Game.UnityEngine.UI.BaseMeshEffect
+    public unsafe partial class Shadow : global::H3Game.UnityEngine.UI.BaseMeshEffect, global::H3Lib.IWrapper<Shadow>
     {
         public Shadow(nint ptr) : base(ptr) { }
         public static new Shadow? From(nint p) => p == 0 ? null : new Shadow(p);
@@ -14544,7 +14544,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Slider (UnityEngine.UI.dll)
-    public unsafe partial class Slider : global::H3Game.UnityEngine.UI.Selectable
+    public unsafe partial class Slider : global::H3Game.UnityEngine.UI.Selectable, global::H3Lib.IWrapper<Slider>
     {
         public Slider(nint ptr) : base(ptr) { }
         public static new Slider? From(nint p) => p == 0 ? null : new Slider(p);
@@ -15010,7 +15010,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Slider/SliderEvent (UnityEngine.UI.dll)
-    public unsafe partial class Slider_SliderEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class Slider_SliderEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<Slider_SliderEvent>
     {
         public Slider_SliderEvent(nint ptr) : base(ptr) { }
         public static new Slider_SliderEvent? From(nint p) => p == 0 ? null : new Slider_SliderEvent(p);
@@ -15131,7 +15131,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.StencilMaterial (UnityEngine.UI.dll)
-    public unsafe partial class StencilMaterial : global::H3Lib.Il2CppObject
+    public unsafe partial class StencilMaterial : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<StencilMaterial>
     {
         public StencilMaterial(nint ptr) : base(ptr) { }
         public static StencilMaterial? From(nint p) => p == 0 ? null : new StencilMaterial(p);
@@ -15214,7 +15214,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.StencilMaterial/MatEntry (UnityEngine.UI.dll)
-    public unsafe partial class StencilMaterial_MatEntry : global::H3Lib.Il2CppObject
+    public unsafe partial class StencilMaterial_MatEntry : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<StencilMaterial_MatEntry>
     {
         public StencilMaterial_MatEntry(nint ptr) : base(ptr) { }
         public static StencilMaterial_MatEntry? From(nint p) => p == 0 ? null : new StencilMaterial_MatEntry(p);
@@ -15253,7 +15253,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Text (UnityEngine.UI.dll)
-    public unsafe partial class Text : global::H3Game.UnityEngine.UI.MaskableGraphic
+    public unsafe partial class Text : global::H3Game.UnityEngine.UI.MaskableGraphic, global::H3Lib.IWrapper<Text>
     {
         public Text(nint ptr) : base(ptr) { }
         public static new Text? From(nint p) => p == 0 ? null : new Text(p);
@@ -15716,7 +15716,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Toggle (UnityEngine.UI.dll)
-    public unsafe partial class Toggle : global::H3Game.UnityEngine.UI.Selectable
+    public unsafe partial class Toggle : global::H3Game.UnityEngine.UI.Selectable, global::H3Lib.IWrapper<Toggle>
     {
         public Toggle(nint ptr) : base(ptr) { }
         public static new Toggle? From(nint p) => p == 0 ? null : new Toggle(p);
@@ -15901,7 +15901,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.Toggle/ToggleEvent (UnityEngine.UI.dll)
-    public unsafe partial class Toggle_ToggleEvent : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class Toggle_ToggleEvent : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<Toggle_ToggleEvent>
     {
         public Toggle_ToggleEvent(nint ptr) : base(ptr) { }
         public static new Toggle_ToggleEvent? From(nint p) => p == 0 ? null : new Toggle_ToggleEvent(p);
@@ -15916,7 +15916,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.ToggleGroup (UnityEngine.UI.dll)
-    public unsafe partial class ToggleGroup : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class ToggleGroup : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<ToggleGroup>
     {
         public ToggleGroup(nint ptr) : base(ptr) { }
         public static new ToggleGroup? From(nint p) => p == 0 ? null : new ToggleGroup(p);
@@ -16044,7 +16044,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.VertexHelper (UnityEngine.UI.dll)
-    public unsafe partial class VertexHelper : global::H3Lib.Il2CppObject
+    public unsafe partial class VertexHelper : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VertexHelper>
     {
         public VertexHelper(nint ptr) : base(ptr) { }
         public static VertexHelper? From(nint p) => p == 0 ? null : new VertexHelper(p);
@@ -16264,7 +16264,7 @@ namespace H3Game.UnityEngine.UI
     }
 
     // UnityEngine.UI.VerticalLayoutGroup (UnityEngine.UI.dll)
-    public unsafe partial class VerticalLayoutGroup : global::H3Game.UnityEngine.UI.HorizontalOrVerticalLayoutGroup
+    public unsafe partial class VerticalLayoutGroup : global::H3Game.UnityEngine.UI.HorizontalOrVerticalLayoutGroup, global::H3Lib.IWrapper<VerticalLayoutGroup>
     {
         public VerticalLayoutGroup(nint ptr) : base(ptr) { }
         public static new VerticalLayoutGroup? From(nint p) => p == 0 ? null : new VerticalLayoutGroup(p);
@@ -16458,7 +16458,7 @@ namespace H3Game.UnityEngine.UI.CoroutineTween
     }
 
     // UnityEngine.UI.CoroutineTween.ColorTween/ColorTweenCallback (UnityEngine.UI.dll)
-    public unsafe partial class ColorTween_ColorTweenCallback : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class ColorTween_ColorTweenCallback : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<ColorTween_ColorTweenCallback>
     {
         public ColorTween_ColorTweenCallback(nint ptr) : base(ptr) { }
         public static new ColorTween_ColorTweenCallback? From(nint p) => p == 0 ? null : new ColorTween_ColorTweenCallback(p);
@@ -16598,7 +16598,7 @@ namespace H3Game.UnityEngine.UI.CoroutineTween
     }
 
     // UnityEngine.UI.CoroutineTween.FloatTween/FloatTweenCallback (UnityEngine.UI.dll)
-    public unsafe partial class FloatTween_FloatTweenCallback : global::H3Game.UnityEngine.Events.UnityEventBase
+    public unsafe partial class FloatTween_FloatTweenCallback : global::H3Game.UnityEngine.Events.UnityEventBase, global::H3Lib.IWrapper<FloatTween_FloatTweenCallback>
     {
         public FloatTween_FloatTweenCallback(nint ptr) : base(ptr) { }
         public static new FloatTween_FloatTweenCallback? From(nint p) => p == 0 ? null : new FloatTween_FloatTweenCallback(p);
@@ -16611,7 +16611,7 @@ namespace H3Game.UnityEngine.UI.CoroutineTween
 namespace H3Game.UnityEngine.UIElements
 {
     // UnityEngine.UIElements.PanelEventHandler (UnityEngine.UI.dll)
-    public unsafe partial class PanelEventHandler : global::H3Game.UnityEngine.EventSystems.UIBehaviour
+    public unsafe partial class PanelEventHandler : global::H3Game.UnityEngine.EventSystems.UIBehaviour, global::H3Lib.IWrapper<PanelEventHandler>
     {
         public PanelEventHandler(nint ptr) : base(ptr) { }
         public static new PanelEventHandler? From(nint p) => p == 0 ? null : new PanelEventHandler(p);
@@ -16987,7 +16987,7 @@ namespace H3Game.UnityEngine.UIElements
     }
 
     // UnityEngine.UIElements.PanelEventHandler/PointerEvent (UnityEngine.UI.dll)
-    public unsafe partial class PanelEventHandler_PointerEvent : global::H3Lib.Il2CppObject
+    public unsafe partial class PanelEventHandler_PointerEvent : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PanelEventHandler_PointerEvent>
     {
         public PanelEventHandler_PointerEvent(nint ptr) : base(ptr) { }
         public static PanelEventHandler_PointerEvent? From(nint p) => p == 0 ? null : new PanelEventHandler_PointerEvent(p);
@@ -17558,7 +17558,7 @@ namespace H3Game.UnityEngine.UIElements
     }
 
     // UnityEngine.UIElements.PanelRaycaster (UnityEngine.UI.dll)
-    public unsafe partial class PanelRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster
+    public unsafe partial class PanelRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster, global::H3Lib.IWrapper<PanelRaycaster>
     {
         public PanelRaycaster(nint ptr) : base(ptr) { }
         public static new PanelRaycaster? From(nint p) => p == 0 ? null : new PanelRaycaster(p);
@@ -17666,7 +17666,7 @@ namespace H3Game.UnityEngine.UIElements
     }
 
     // UnityEngine.UIElements.UIToolkitInteroperabilityBridge (UnityEngine.UI.dll)
-    public unsafe partial class UIToolkitInteroperabilityBridge : global::H3Lib.Il2CppObject
+    public unsafe partial class UIToolkitInteroperabilityBridge : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<UIToolkitInteroperabilityBridge>
     {
         public UIToolkitInteroperabilityBridge(nint ptr) : base(ptr) { }
         public static UIToolkitInteroperabilityBridge? From(nint p) => p == 0 ? null : new UIToolkitInteroperabilityBridge(p);
@@ -17996,7 +17996,7 @@ namespace H3Game.UnityEngine.UIElements
     }
 
     // UnityEngine.UIElements.WorldDocumentRaycaster (UnityEngine.UI.dll)
-    public unsafe partial class WorldDocumentRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster
+    public unsafe partial class WorldDocumentRaycaster : global::H3Game.UnityEngine.EventSystems.BaseRaycaster, global::H3Lib.IWrapper<WorldDocumentRaycaster>
     {
         public WorldDocumentRaycaster(nint ptr) : base(ptr) { }
         public static new WorldDocumentRaycaster? From(nint p) => p == 0 ? null : new WorldDocumentRaycaster(p);

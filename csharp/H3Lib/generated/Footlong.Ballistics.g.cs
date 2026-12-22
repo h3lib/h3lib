@@ -6,7 +6,7 @@
 namespace H3Game
 {
     // __JobReflectionRegistrationOutput__13096025551850105781 (Footlong.Ballistics.dll)
-    public unsafe partial class __JobReflectionRegistrationOutput__13096025551850105781 : global::H3Lib.Il2CppObject
+    public unsafe partial class __JobReflectionRegistrationOutput__13096025551850105781 : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<__JobReflectionRegistrationOutput__13096025551850105781>
     {
         public __JobReflectionRegistrationOutput__13096025551850105781(nint ptr) : base(ptr) { }
         public static __JobReflectionRegistrationOutput__13096025551850105781? From(nint p) => p == 0 ? null : new __JobReflectionRegistrationOutput__13096025551850105781(p);
@@ -33,7 +33,7 @@ namespace H3Game
     }
 
     // __UnmanagedPostProcessorOutput__13096025551850105781 (Footlong.Ballistics.dll)
-    public unsafe partial class __UnmanagedPostProcessorOutput__13096025551850105781 : global::H3Lib.Il2CppObject
+    public unsafe partial class __UnmanagedPostProcessorOutput__13096025551850105781 : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<__UnmanagedPostProcessorOutput__13096025551850105781>
     {
         public __UnmanagedPostProcessorOutput__13096025551850105781(nint ptr) : base(ptr) { }
         public static __UnmanagedPostProcessorOutput__13096025551850105781? From(nint p) => p == 0 ? null : new __UnmanagedPostProcessorOutput__13096025551850105781(p);
@@ -791,7 +791,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.BakeEcsExt (Footlong.Ballistics.dll)
-    public unsafe partial class BakeEcsExt : global::H3Lib.Il2CppObject
+    public unsafe partial class BakeEcsExt : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BakeEcsExt>
     {
         public BakeEcsExt(nint ptr) : base(ptr) { }
         public static BakeEcsExt? From(nint p) => p == 0 ? null : new BakeEcsExt(p);
@@ -1146,7 +1146,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.BallisticFreezeSystem/__codegen__OnUpdate_0000007C$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class BallisticFreezeSystem___codegen__OnUpdate_0000007C_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class BallisticFreezeSystem___codegen__OnUpdate_0000007C_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BallisticFreezeSystem___codegen__OnUpdate_0000007C_BurstDirectCall>
     {
         public BallisticFreezeSystem___codegen__OnUpdate_0000007C_BurstDirectCall(nint ptr) : base(ptr) { }
         public static BallisticFreezeSystem___codegen__OnUpdate_0000007C_BurstDirectCall? From(nint p) => p == 0 ? null : new BallisticFreezeSystem___codegen__OnUpdate_0000007C_BurstDirectCall(p);
@@ -1192,7 +1192,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.BallisticFreezeSystem/__codegen__OnUpdate_0000007C$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class BallisticFreezeSystem___codegen__OnUpdate_0000007C_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class BallisticFreezeSystem___codegen__OnUpdate_0000007C_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<BallisticFreezeSystem___codegen__OnUpdate_0000007C_PostfixBurstDelegate>
     {
         public BallisticFreezeSystem___codegen__OnUpdate_0000007C_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static BallisticFreezeSystem___codegen__OnUpdate_0000007C_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new BallisticFreezeSystem___codegen__OnUpdate_0000007C_PostfixBurstDelegate(p);
@@ -1306,7 +1306,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.Ballistics (Footlong.Ballistics.dll)
-    public unsafe partial class Ballistics : global::H3Lib.Il2CppObject
+    public unsafe partial class Ballistics : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Ballistics>
     {
         public Ballistics(nint ptr) : base(ptr) { }
         public static Ballistics? From(nint p) => p == 0 ? null : new Ballistics(p);
@@ -1426,7 +1426,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.BallisticsEventManager (Footlong.Ballistics.dll)
-    public unsafe partial class BallisticsEventManager : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class BallisticsEventManager : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<BallisticsEventManager>
     {
         public BallisticsEventManager(nint ptr) : base(ptr) { }
         public static new BallisticsEventManager? From(nint p) => p == 0 ? null : new BallisticsEventManager(p);
@@ -1459,7 +1459,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.BulletTrailSettings (Footlong.Ballistics.dll)
-    public unsafe partial class BulletTrailSettings : global::H3Game.UnityEngine.MonoBehaviour
+    public unsafe partial class BulletTrailSettings : global::H3Game.UnityEngine.MonoBehaviour, global::H3Lib.IWrapper<BulletTrailSettings>
     {
         public BulletTrailSettings(nint ptr) : base(ptr) { }
         public static new BulletTrailSettings? From(nint p) => p == 0 ? null : new BulletTrailSettings(p);
@@ -1596,7 +1596,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ClearSourceCollidersSystem/__codegen__OnUpdate_000000F2$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_BurstDirectCall>
     {
         public ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_BurstDirectCall(nint ptr) : base(ptr) { }
         public static ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_BurstDirectCall? From(nint p) => p == 0 ? null : new ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_BurstDirectCall(p);
@@ -1642,7 +1642,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ClearSourceCollidersSystem/__codegen__OnUpdate_000000F2$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_PostfixBurstDelegate>
     {
         public ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new ClearSourceCollidersSystem___codegen__OnUpdate_000000F2_PostfixBurstDelegate(p);
@@ -1687,7 +1687,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.Dynamics (Footlong.Ballistics.dll)
-    public unsafe partial class Dynamics : global::H3Lib.Il2CppObject
+    public unsafe partial class Dynamics : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Dynamics>
     {
         public Dynamics(nint ptr) : base(ptr) { }
         public static Dynamics? From(nint p) => p == 0 ? null : new Dynamics(p);
@@ -1844,7 +1844,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.EcsBakePrewarm (Footlong.Ballistics.dll)
-    public unsafe partial class EcsBakePrewarm : global::H3Lib.Il2CppObject
+    public unsafe partial class EcsBakePrewarm : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EcsBakePrewarm>
     {
         public EcsBakePrewarm(nint ptr) : base(ptr) { }
         public static EcsBakePrewarm? From(nint p) => p == 0 ? null : new EcsBakePrewarm(p);
@@ -1869,7 +1869,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.EcsBakeQueue (Footlong.Ballistics.dll)
-    public unsafe partial class EcsBakeQueue : global::H3Lib.Il2CppObject
+    public unsafe partial class EcsBakeQueue : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EcsBakeQueue>
     {
         public EcsBakeQueue(nint ptr) : base(ptr) { }
         public static EcsBakeQueue? From(nint p) => p == 0 ? null : new EcsBakeQueue(p);
@@ -1889,7 +1889,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.EcsExtensions (Footlong.Ballistics.dll)
-    public unsafe partial class EcsExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class EcsExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EcsExtensions>
     {
         public EcsExtensions(nint ptr) : base(ptr) { }
         public static EcsExtensions? From(nint p) => p == 0 ? null : new EcsExtensions(p);
@@ -2667,7 +2667,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.InfoTrailExtractionSystem/__codegen__OnUpdate_000001FE$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_BurstDirectCall>
     {
         public InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_BurstDirectCall(nint ptr) : base(ptr) { }
         public static InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_BurstDirectCall? From(nint p) => p == 0 ? null : new InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_BurstDirectCall(p);
@@ -2713,7 +2713,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.InfoTrailExtractionSystem/__codegen__OnUpdate_000001FE$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_PostfixBurstDelegate>
     {
         public InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new InfoTrailExtractionSystem___codegen__OnUpdate_000001FE_PostfixBurstDelegate(p);
@@ -2758,7 +2758,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.InfoTrailRenderSystem (Footlong.Ballistics.dll)
-    public unsafe partial class InfoTrailRenderSystem : global::H3Lib.Il2CppObject
+    public unsafe partial class InfoTrailRenderSystem : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InfoTrailRenderSystem>
     {
         public InfoTrailRenderSystem(nint ptr) : base(ptr) { }
         public static InfoTrailRenderSystem? From(nint p) => p == 0 ? null : new InfoTrailRenderSystem(p);
@@ -3234,7 +3234,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.LinkEntities/__codegen__OnUpdate_0000003E$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class LinkEntities___codegen__OnUpdate_0000003E_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class LinkEntities___codegen__OnUpdate_0000003E_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<LinkEntities___codegen__OnUpdate_0000003E_BurstDirectCall>
     {
         public LinkEntities___codegen__OnUpdate_0000003E_BurstDirectCall(nint ptr) : base(ptr) { }
         public static LinkEntities___codegen__OnUpdate_0000003E_BurstDirectCall? From(nint p) => p == 0 ? null : new LinkEntities___codegen__OnUpdate_0000003E_BurstDirectCall(p);
@@ -3280,7 +3280,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.LinkEntities/__codegen__OnUpdate_0000003E$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class LinkEntities___codegen__OnUpdate_0000003E_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class LinkEntities___codegen__OnUpdate_0000003E_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<LinkEntities___codegen__OnUpdate_0000003E_PostfixBurstDelegate>
     {
         public LinkEntities___codegen__OnUpdate_0000003E_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static LinkEntities___codegen__OnUpdate_0000003E_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new LinkEntities___codegen__OnUpdate_0000003E_PostfixBurstDelegate(p);
@@ -3325,7 +3325,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.McDrag (Footlong.Ballistics.dll)
-    public unsafe partial class McDrag : global::H3Lib.Il2CppObject
+    public unsafe partial class McDrag : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<McDrag>
     {
         public McDrag(nint ptr) : base(ptr) { }
         public static McDrag? From(nint p) => p == 0 ? null : new McDrag(p);
@@ -4083,7 +4083,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileInitSystem/__codegen__OnUpdate_000000F8$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileInitSystem___codegen__OnUpdate_000000F8_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileInitSystem___codegen__OnUpdate_000000F8_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileInitSystem___codegen__OnUpdate_000000F8_BurstDirectCall>
     {
         public ProjectileInitSystem___codegen__OnUpdate_000000F8_BurstDirectCall(nint ptr) : base(ptr) { }
         public static ProjectileInitSystem___codegen__OnUpdate_000000F8_BurstDirectCall? From(nint p) => p == 0 ? null : new ProjectileInitSystem___codegen__OnUpdate_000000F8_BurstDirectCall(p);
@@ -4129,7 +4129,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileInitSystem/__codegen__OnUpdate_000000F8$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileInitSystem___codegen__OnUpdate_000000F8_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileInitSystem___codegen__OnUpdate_000000F8_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileInitSystem___codegen__OnUpdate_000000F8_PostfixBurstDelegate>
     {
         public ProjectileInitSystem___codegen__OnUpdate_000000F8_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static ProjectileInitSystem___codegen__OnUpdate_000000F8_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new ProjectileInitSystem___codegen__OnUpdate_000000F8_PostfixBurstDelegate(p);
@@ -4424,7 +4424,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileRateManager (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileRateManager : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileRateManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileRateManager>
     {
         public ProjectileRateManager(nint ptr) : base(ptr) { }
         public static ProjectileRateManager? From(nint p) => p == 0 ? null : new ProjectileRateManager(p);
@@ -4481,7 +4481,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveGroup (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveGroup : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveGroup : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveGroup>
     {
         public ProjectileResolveGroup(nint ptr) : base(ptr) { }
         public static ProjectileResolveGroup? From(nint p) => p == 0 ? null : new ProjectileResolveGroup(p);
@@ -4571,7 +4571,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveGroup/EndECB (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveGroup_EndECB : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveGroup_EndECB : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveGroup_EndECB>
     {
         public ProjectileResolveGroup_EndECB(nint ptr) : base(ptr) { }
         public static ProjectileResolveGroup_EndECB? From(nint p) => p == 0 ? null : new ProjectileResolveGroup_EndECB(p);
@@ -4708,7 +4708,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveGroup/StartECB (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveGroup_StartECB : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveGroup_StartECB : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveGroup_StartECB>
     {
         public ProjectileResolveGroup_StartECB(nint ptr) : base(ptr) { }
         public static ProjectileResolveGroup_StartECB? From(nint p) => p == 0 ? null : new ProjectileResolveGroup_StartECB(p);
@@ -5087,7 +5087,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveSystem/ScheduleBackward_000001CE$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveSystem_ScheduleBackward_000001CE_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveSystem_ScheduleBackward_000001CE_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveSystem_ScheduleBackward_000001CE_BurstDirectCall>
     {
         public ProjectileResolveSystem_ScheduleBackward_000001CE_BurstDirectCall(nint ptr) : base(ptr) { }
         public static ProjectileResolveSystem_ScheduleBackward_000001CE_BurstDirectCall? From(nint p) => p == 0 ? null : new ProjectileResolveSystem_ScheduleBackward_000001CE_BurstDirectCall(p);
@@ -5139,7 +5139,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveSystem/ScheduleBackward_000001CE$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveSystem_ScheduleBackward_000001CE_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveSystem_ScheduleBackward_000001CE_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveSystem_ScheduleBackward_000001CE_PostfixBurstDelegate>
     {
         public ProjectileResolveSystem_ScheduleBackward_000001CE_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static ProjectileResolveSystem_ScheduleBackward_000001CE_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new ProjectileResolveSystem_ScheduleBackward_000001CE_PostfixBurstDelegate(p);
@@ -5196,7 +5196,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveSystem/ScheduleFlight_000001CD$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveSystem_ScheduleFlight_000001CD_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveSystem_ScheduleFlight_000001CD_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveSystem_ScheduleFlight_000001CD_BurstDirectCall>
     {
         public ProjectileResolveSystem_ScheduleFlight_000001CD_BurstDirectCall(nint ptr) : base(ptr) { }
         public static ProjectileResolveSystem_ScheduleFlight_000001CD_BurstDirectCall? From(nint p) => p == 0 ? null : new ProjectileResolveSystem_ScheduleFlight_000001CD_BurstDirectCall(p);
@@ -5248,7 +5248,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveSystem/ScheduleFlight_000001CD$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveSystem_ScheduleFlight_000001CD_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveSystem_ScheduleFlight_000001CD_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveSystem_ScheduleFlight_000001CD_PostfixBurstDelegate>
     {
         public ProjectileResolveSystem_ScheduleFlight_000001CD_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static ProjectileResolveSystem_ScheduleFlight_000001CD_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new ProjectileResolveSystem_ScheduleFlight_000001CD_PostfixBurstDelegate(p);
@@ -5305,7 +5305,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveSystem/ScheduleResolve_000001CF$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveSystem_ScheduleResolve_000001CF_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveSystem_ScheduleResolve_000001CF_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveSystem_ScheduleResolve_000001CF_BurstDirectCall>
     {
         public ProjectileResolveSystem_ScheduleResolve_000001CF_BurstDirectCall(nint ptr) : base(ptr) { }
         public static ProjectileResolveSystem_ScheduleResolve_000001CF_BurstDirectCall? From(nint p) => p == 0 ? null : new ProjectileResolveSystem_ScheduleResolve_000001CF_BurstDirectCall(p);
@@ -5357,7 +5357,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveSystem/ScheduleResolve_000001CF$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveSystem_ScheduleResolve_000001CF_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveSystem_ScheduleResolve_000001CF_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveSystem_ScheduleResolve_000001CF_PostfixBurstDelegate>
     {
         public ProjectileResolveSystem_ScheduleResolve_000001CF_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static ProjectileResolveSystem_ScheduleResolve_000001CF_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new ProjectileResolveSystem_ScheduleResolve_000001CF_PostfixBurstDelegate(p);
@@ -5442,7 +5442,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveSystem/__codegen__OnDestroy_000001DB$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveSystem___codegen__OnDestroy_000001DB_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveSystem___codegen__OnDestroy_000001DB_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveSystem___codegen__OnDestroy_000001DB_BurstDirectCall>
     {
         public ProjectileResolveSystem___codegen__OnDestroy_000001DB_BurstDirectCall(nint ptr) : base(ptr) { }
         public static ProjectileResolveSystem___codegen__OnDestroy_000001DB_BurstDirectCall? From(nint p) => p == 0 ? null : new ProjectileResolveSystem___codegen__OnDestroy_000001DB_BurstDirectCall(p);
@@ -5488,7 +5488,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileResolveSystem/__codegen__OnDestroy_000001DB$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileResolveSystem___codegen__OnDestroy_000001DB_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileResolveSystem___codegen__OnDestroy_000001DB_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileResolveSystem___codegen__OnDestroy_000001DB_PostfixBurstDelegate>
     {
         public ProjectileResolveSystem___codegen__OnDestroy_000001DB_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static ProjectileResolveSystem___codegen__OnDestroy_000001DB_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new ProjectileResolveSystem___codegen__OnDestroy_000001DB_PostfixBurstDelegate(p);
@@ -5995,7 +5995,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileSignalInitSystem/__codegen__OnUpdate_000001E1$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_BurstDirectCall>
     {
         public ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_BurstDirectCall(nint ptr) : base(ptr) { }
         public static ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_BurstDirectCall? From(nint p) => p == 0 ? null : new ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_BurstDirectCall(p);
@@ -6041,7 +6041,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.ProjectileSignalInitSystem/__codegen__OnUpdate_000001E1$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_PostfixBurstDelegate>
     {
         public ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new ProjectileSignalInitSystem___codegen__OnUpdate_000001E1_PostfixBurstDelegate(p);
@@ -7188,7 +7188,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.SpawnPrefabFollower (Footlong.Ballistics.dll)
-    public unsafe partial class SpawnPrefabFollower : global::H3Lib.Il2CppObject
+    public unsafe partial class SpawnPrefabFollower : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SpawnPrefabFollower>
     {
         public SpawnPrefabFollower(nint ptr) : base(ptr) { }
         public static SpawnPrefabFollower? From(nint p) => p == 0 ? null : new SpawnPrefabFollower(p);
@@ -7230,7 +7230,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.TrailRenderData (Footlong.Ballistics.dll)
-    public unsafe partial class TrailRenderData : global::H3Lib.Il2CppObject
+    public unsafe partial class TrailRenderData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TrailRenderData>
     {
         public TrailRenderData(nint ptr) : base(ptr) { }
         public static TrailRenderData? From(nint p) => p == 0 ? null : new TrailRenderData(p);
@@ -7703,7 +7703,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.VfxTrailExtractionSystem/__codegen__OnUpdate_0000024D$BurstDirectCall (Footlong.Ballistics.dll)
-    public unsafe partial class VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_BurstDirectCall : global::H3Lib.Il2CppObject
+    public unsafe partial class VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_BurstDirectCall : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_BurstDirectCall>
     {
         public VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_BurstDirectCall(nint ptr) : base(ptr) { }
         public static VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_BurstDirectCall? From(nint p) => p == 0 ? null : new VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_BurstDirectCall(p);
@@ -7749,7 +7749,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.VfxTrailExtractionSystem/__codegen__OnUpdate_0000024D$PostfixBurstDelegate (Footlong.Ballistics.dll)
-    public unsafe partial class VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_PostfixBurstDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_PostfixBurstDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_PostfixBurstDelegate>
     {
         public VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_PostfixBurstDelegate(nint ptr) : base(ptr) { }
         public static VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_PostfixBurstDelegate? From(nint p) => p == 0 ? null : new VfxTrailExtractionSystem___codegen__OnUpdate_0000024D_PostfixBurstDelegate(p);
@@ -7983,7 +7983,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.VfxTrailRenderData (Footlong.Ballistics.dll)
-    public unsafe partial class VfxTrailRenderData : global::H3Lib.Il2CppObject
+    public unsafe partial class VfxTrailRenderData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VfxTrailRenderData>
     {
         public VfxTrailRenderData(nint ptr) : base(ptr) { }
         public static VfxTrailRenderData? From(nint p) => p == 0 ? null : new VfxTrailRenderData(p);
@@ -8051,7 +8051,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.VfxTrailRenderSystem (Footlong.Ballistics.dll)
-    public unsafe partial class VfxTrailRenderSystem : global::H3Lib.Il2CppObject
+    public unsafe partial class VfxTrailRenderSystem : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VfxTrailRenderSystem>
     {
         public VfxTrailRenderSystem(nint ptr) : base(ptr) { }
         public static VfxTrailRenderSystem? From(nint p) => p == 0 ? null : new VfxTrailRenderSystem(p);
@@ -8289,7 +8289,7 @@ namespace H3Game.Footlong.Ballistics
     }
 
     // Footlong.Ballistics.VfxTrailShaderProperties (Footlong.Ballistics.dll)
-    public unsafe partial class VfxTrailShaderProperties : global::H3Lib.Il2CppObject
+    public unsafe partial class VfxTrailShaderProperties : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VfxTrailShaderProperties>
     {
         public VfxTrailShaderProperties(nint ptr) : base(ptr) { }
         public static VfxTrailShaderProperties? From(nint p) => p == 0 ? null : new VfxTrailShaderProperties(p);

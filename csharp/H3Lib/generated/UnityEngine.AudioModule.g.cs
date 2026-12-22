@@ -58,7 +58,7 @@ namespace H3Game.Unity.Audio
 namespace H3Game.UnityEngine
 {
     // UnityEngine.AudioBehaviour (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioBehaviour : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class AudioBehaviour : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<AudioBehaviour>
     {
         public AudioBehaviour(nint ptr) : base(ptr) { }
         public static new AudioBehaviour? From(nint p) => p == 0 ? null : new AudioBehaviour(p);
@@ -67,7 +67,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AudioClip (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioClip : global::H3Game.UnityEngine.Audio.AudioResource
+    public unsafe partial class AudioClip : global::H3Game.UnityEngine.Audio.AudioResource, global::H3Lib.IWrapper<AudioClip>
     {
         public AudioClip(nint ptr) : base(ptr) { }
         public static new AudioClip? From(nint p) => p == 0 ? null : new AudioClip(p);
@@ -389,7 +389,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AudioClip/PCMReaderCallback (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioClip_PCMReaderCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class AudioClip_PCMReaderCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AudioClip_PCMReaderCallback>
     {
         public AudioClip_PCMReaderCallback(nint ptr) : base(ptr) { }
         public static AudioClip_PCMReaderCallback? From(nint p) => p == 0 ? null : new AudioClip_PCMReaderCallback(p);
@@ -411,7 +411,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AudioClip/PCMSetPositionCallback (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioClip_PCMSetPositionCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class AudioClip_PCMSetPositionCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AudioClip_PCMSetPositionCallback>
     {
         public AudioClip_PCMSetPositionCallback(nint ptr) : base(ptr) { }
         public static AudioClip_PCMSetPositionCallback? From(nint p) => p == 0 ? null : new AudioClip_PCMSetPositionCallback(p);
@@ -446,7 +446,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AudioListener (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioListener : global::H3Game.UnityEngine.AudioBehaviour
+    public unsafe partial class AudioListener : global::H3Game.UnityEngine.AudioBehaviour, global::H3Lib.IWrapper<AudioListener>
     {
         public AudioListener(nint ptr) : base(ptr) { }
         public static new AudioListener? From(nint p) => p == 0 ? null : new AudioListener(p);
@@ -455,7 +455,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AudioSettings (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioSettings : global::H3Lib.Il2CppObject
+    public unsafe partial class AudioSettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AudioSettings>
     {
         public AudioSettings(nint ptr) : base(ptr) { }
         public static AudioSettings? From(nint p) => p == 0 ? null : new AudioSettings(p);
@@ -564,7 +564,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AudioSettings/AudioConfigurationChangeHandler (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioSettings_AudioConfigurationChangeHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class AudioSettings_AudioConfigurationChangeHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AudioSettings_AudioConfigurationChangeHandler>
     {
         public AudioSettings_AudioConfigurationChangeHandler(nint ptr) : base(ptr) { }
         public static AudioSettings_AudioConfigurationChangeHandler? From(nint p) => p == 0 ? null : new AudioSettings_AudioConfigurationChangeHandler(p);
@@ -586,7 +586,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AudioSettings/Mobile (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioSettings_Mobile : global::H3Lib.Il2CppObject
+    public unsafe partial class AudioSettings_Mobile : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AudioSettings_Mobile>
     {
         public AudioSettings_Mobile(nint ptr) : base(ptr) { }
         public static AudioSettings_Mobile? From(nint p) => p == 0 ? null : new AudioSettings_Mobile(p);
@@ -664,7 +664,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AudioSource (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioSource : global::H3Game.UnityEngine.AudioBehaviour
+    public unsafe partial class AudioSource : global::H3Game.UnityEngine.AudioBehaviour, global::H3Lib.IWrapper<AudioSource>
     {
         public AudioSource(nint ptr) : base(ptr) { }
         public static new AudioSource? From(nint p) => p == 0 ? null : new AudioSource(p);
@@ -1234,7 +1234,7 @@ namespace H3Game.UnityEngine.Audio
     }
 
     // UnityEngine.Audio.AudioMixer (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioMixer : global::H3Game.UnityEngine.Object
+    public unsafe partial class AudioMixer : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<AudioMixer>
     {
         public AudioMixer(nint ptr) : base(ptr) { }
         public static new AudioMixer? From(nint p) => p == 0 ? null : new AudioMixer(p);
@@ -1356,7 +1356,7 @@ namespace H3Game.UnityEngine.Audio
     }
 
     // UnityEngine.Audio.AudioPlayableBinding (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioPlayableBinding : global::H3Lib.Il2CppObject
+    public unsafe partial class AudioPlayableBinding : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AudioPlayableBinding>
     {
         public AudioPlayableBinding(nint ptr) : base(ptr) { }
         public static AudioPlayableBinding? From(nint p) => p == 0 ? null : new AudioPlayableBinding(p);
@@ -1391,7 +1391,7 @@ namespace H3Game.UnityEngine.Audio
     }
 
     // UnityEngine.Audio.AudioPlayableGraphExtensions (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioPlayableGraphExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class AudioPlayableGraphExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AudioPlayableGraphExtensions>
     {
         public AudioPlayableGraphExtensions(nint ptr) : base(ptr) { }
         public static AudioPlayableGraphExtensions? From(nint p) => p == 0 ? null : new AudioPlayableGraphExtensions(p);
@@ -1535,7 +1535,7 @@ namespace H3Game.UnityEngine.Audio
     }
 
     // UnityEngine.Audio.AudioResource (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioResource : global::H3Game.UnityEngine.Object
+    public unsafe partial class AudioResource : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<AudioResource>
     {
         public AudioResource(nint ptr) : base(ptr) { }
         public static new AudioResource? From(nint p) => p == 0 ? null : new AudioResource(p);
@@ -1738,7 +1738,7 @@ namespace H3Game.UnityEngine.Audio
     }
 
     // UnityEngine.Audio.ScriptableGeneratorBindings (UnityEngine.AudioModule.dll)
-    public unsafe partial class ScriptableGeneratorBindings : global::H3Lib.Il2CppObject
+    public unsafe partial class ScriptableGeneratorBindings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ScriptableGeneratorBindings>
     {
         public ScriptableGeneratorBindings(nint ptr) : base(ptr) { }
         public static ScriptableGeneratorBindings? From(nint p) => p == 0 ? null : new ScriptableGeneratorBindings(p);
@@ -1766,7 +1766,7 @@ namespace H3Game.UnityEngine.Audio
     }
 
     // UnityEngine.Audio.ScriptableProcessorBindings (UnityEngine.AudioModule.dll)
-    public unsafe partial class ScriptableProcessorBindings : global::H3Lib.Il2CppObject
+    public unsafe partial class ScriptableProcessorBindings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ScriptableProcessorBindings>
     {
         public ScriptableProcessorBindings(nint ptr) : base(ptr) { }
         public static ScriptableProcessorBindings? From(nint p) => p == 0 ? null : new ScriptableProcessorBindings(p);
@@ -1779,7 +1779,7 @@ namespace H3Game.UnityEngine.Audio
 namespace H3Game.UnityEngine.Experimental.Audio
 {
     // UnityEngine.Experimental.Audio.AudioSampleProvider (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioSampleProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class AudioSampleProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AudioSampleProvider>
     {
         public AudioSampleProvider(nint ptr) : base(ptr) { }
         public static AudioSampleProvider? From(nint p) => p == 0 ? null : new AudioSampleProvider(p);
@@ -1816,7 +1816,7 @@ namespace H3Game.UnityEngine.Experimental.Audio
     }
 
     // UnityEngine.Experimental.Audio.AudioSampleProvider/SampleFramesHandler (UnityEngine.AudioModule.dll)
-    public unsafe partial class AudioSampleProvider_SampleFramesHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class AudioSampleProvider_SampleFramesHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AudioSampleProvider_SampleFramesHandler>
     {
         public AudioSampleProvider_SampleFramesHandler(nint ptr) : base(ptr) { }
         public static AudioSampleProvider_SampleFramesHandler? From(nint p) => p == 0 ? null : new AudioSampleProvider_SampleFramesHandler(p);

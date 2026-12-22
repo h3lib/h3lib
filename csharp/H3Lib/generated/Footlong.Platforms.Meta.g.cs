@@ -6,7 +6,7 @@
 namespace H3Game
 {
     // ScoreSync (Footlong.Platforms.Meta.dll)
-    public unsafe partial class ScoreSync : global::H3Lib.Il2CppObject
+    public unsafe partial class ScoreSync : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ScoreSync>
     {
         public ScoreSync(nint ptr) : base(ptr) { }
         public static ScoreSync? From(nint p) => p == 0 ? null : new ScoreSync(p);
@@ -62,7 +62,7 @@ namespace H3Game
     }
 
     // SyncState (Footlong.Platforms.Meta.dll)
-    public unsafe partial class SyncState : global::H3Lib.Il2CppObject
+    public unsafe partial class SyncState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SyncState>
     {
         public SyncState(nint ptr) : base(ptr) { }
         public static SyncState? From(nint p) => p == 0 ? null : new SyncState(p);
@@ -96,7 +96,7 @@ namespace H3Game
 namespace H3Game.Footlong.Platforms.Meta
 {
     // Footlong.Platforms.Meta.MetaPlatform (Footlong.Platforms.Meta.dll)
-    public unsafe partial class MetaPlatform : global::H3Game.Footlong.Platforms.PlatformBase
+    public unsafe partial class MetaPlatform : global::H3Game.Footlong.Platforms.PlatformBase, global::H3Lib.IWrapper<MetaPlatform>
     {
         public MetaPlatform(nint ptr) : base(ptr) { }
         public static new MetaPlatform? From(nint p) => p == 0 ? null : new MetaPlatform(p);
@@ -409,7 +409,7 @@ namespace H3Game.Footlong.Platforms.Meta
     }
 
     // Footlong.Platforms.Meta.MetaPlatform/AssetFileDownloadData (Footlong.Platforms.Meta.dll)
-    public unsafe partial class MetaPlatform_AssetFileDownloadData : global::H3Lib.Il2CppObject
+    public unsafe partial class MetaPlatform_AssetFileDownloadData : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<MetaPlatform_AssetFileDownloadData>
     {
         public MetaPlatform_AssetFileDownloadData(nint ptr) : base(ptr) { }
         public static MetaPlatform_AssetFileDownloadData? From(nint p) => p == 0 ? null : new MetaPlatform_AssetFileDownloadData(p);
@@ -477,7 +477,7 @@ namespace H3Game.Footlong.Platforms.Meta
     }
 
     // Footlong.Platforms.Meta.Utils (Footlong.Platforms.Meta.dll)
-    public unsafe partial class Utils : global::H3Lib.Il2CppObject
+    public unsafe partial class Utils : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Utils>
     {
         public Utils(nint ptr) : base(ptr) { }
         public static Utils? From(nint p) => p == 0 ? null : new Utils(p);

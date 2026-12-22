@@ -30,7 +30,7 @@ namespace H3Game.UnityEngine.Playables
     }
 
     // UnityEngine.Playables.PlayableDirector (UnityEngine.DirectorModule.dll)
-    public unsafe partial class PlayableDirector : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class PlayableDirector : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<PlayableDirector>
     {
         public PlayableDirector(nint ptr) : base(ptr) { }
         public static new PlayableDirector? From(nint p) => p == 0 ? null : new PlayableDirector(p);
@@ -372,7 +372,7 @@ namespace H3Game.UnityEngine.Playables
     }
 
     // UnityEngine.Playables.PlayableSystems (UnityEngine.DirectorModule.dll)
-    public unsafe partial class PlayableSystems : global::H3Lib.Il2CppObject
+    public unsafe partial class PlayableSystems : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PlayableSystems>
     {
         public PlayableSystems(nint ptr) : base(ptr) { }
         public static PlayableSystems? From(nint p) => p == 0 ? null : new PlayableSystems(p);
@@ -418,7 +418,7 @@ namespace H3Game.UnityEngine.Playables
     }
 
     // UnityEngine.Playables.PlayableSystems/DataPlayableOutputList (UnityEngine.DirectorModule.dll)
-    public unsafe partial class PlayableSystems_DataPlayableOutputList : global::H3Lib.Il2CppObject
+    public unsafe partial class PlayableSystems_DataPlayableOutputList : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PlayableSystems_DataPlayableOutputList>
     {
         public PlayableSystems_DataPlayableOutputList(nint ptr) : base(ptr) { }
         public static PlayableSystems_DataPlayableOutputList? From(nint p) => p == 0 ? null : new PlayableSystems_DataPlayableOutputList(p);
@@ -462,7 +462,7 @@ namespace H3Game.UnityEngine.Playables
     }
 
     // UnityEngine.Playables.PlayableSystems/DataPlayableOutputList/DataPlayableOutputEnumerator (UnityEngine.DirectorModule.dll)
-    public unsafe partial class PlayableSystems_DataPlayableOutputList_DataPlayableOutputEnumerator : global::H3Lib.Il2CppObject
+    public unsafe partial class PlayableSystems_DataPlayableOutputList_DataPlayableOutputEnumerator : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PlayableSystems_DataPlayableOutputList_DataPlayableOutputEnumerator>
     {
         public PlayableSystems_DataPlayableOutputList_DataPlayableOutputEnumerator(nint ptr) : base(ptr) { }
         public static PlayableSystems_DataPlayableOutputList_DataPlayableOutputEnumerator? From(nint p) => p == 0 ? null : new PlayableSystems_DataPlayableOutputList_DataPlayableOutputEnumerator(p);
@@ -523,7 +523,7 @@ namespace H3Game.UnityEngine.Playables
     }
 
     // UnityEngine.Playables.PlayableSystems/PlayableSystemDelegate (UnityEngine.DirectorModule.dll)
-    public unsafe partial class PlayableSystems_PlayableSystemDelegate : global::H3Lib.Il2CppObject
+    public unsafe partial class PlayableSystems_PlayableSystemDelegate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<PlayableSystems_PlayableSystemDelegate>
     {
         public PlayableSystems_PlayableSystemDelegate(nint ptr) : base(ptr) { }
         public static PlayableSystems_PlayableSystemDelegate? From(nint p) => p == 0 ? null : new PlayableSystems_PlayableSystemDelegate(p);

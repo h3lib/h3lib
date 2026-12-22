@@ -352,7 +352,7 @@ namespace H3Game.UnityEngine.TextCore
     }
 
     // UnityEngine.TextCore.Glyph (UnityEngine.TextCoreFontEngineModule.dll)
-    public unsafe partial class Glyph : global::H3Lib.Il2CppObject
+    public unsafe partial class Glyph : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Glyph>
     {
         public Glyph(nint ptr) : base(ptr) { }
         public static Glyph? From(nint p) => p == 0 ? null : new Glyph(p);
@@ -637,7 +637,7 @@ namespace H3Game.UnityEngine.TextCore
 namespace H3Game.UnityEngine.TextCore.LowLevel
 {
     // UnityEngine.TextCore.LowLevel.FontEngine (UnityEngine.TextCoreFontEngineModule.dll)
-    public unsafe partial class FontEngine : global::H3Lib.Il2CppObject
+    public unsafe partial class FontEngine : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<FontEngine>
     {
         public FontEngine(nint ptr) : base(ptr) { }
         public static FontEngine? From(nint p) => p == 0 ? null : new FontEngine(p);

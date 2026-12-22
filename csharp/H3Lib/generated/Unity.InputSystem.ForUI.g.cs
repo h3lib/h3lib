@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine.InputSystem.Plugins.InputForUI
 {
     // UnityEngine.InputSystem.Plugins.InputForUI.InputSystemProvider (Unity.InputSystem.ForUI.dll)
-    public unsafe partial class InputSystemProvider : global::H3Lib.Il2CppObject
+    public unsafe partial class InputSystemProvider : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputSystemProvider>
     {
         public InputSystemProvider(nint ptr) : base(ptr) { }
         public static InputSystemProvider? From(nint p) => p == 0 ? null : new InputSystemProvider(p);
@@ -429,7 +429,7 @@ namespace H3Game.UnityEngine.InputSystem.Plugins.InputForUI
     }
 
     // UnityEngine.InputSystem.Plugins.InputForUI.InputSystemProvider/Actions (Unity.InputSystem.ForUI.dll)
-    public unsafe partial class InputSystemProvider_Actions : global::H3Lib.Il2CppObject
+    public unsafe partial class InputSystemProvider_Actions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<InputSystemProvider_Actions>
     {
         public InputSystemProvider_Actions(nint ptr) : base(ptr) { }
         public static InputSystemProvider_Actions? From(nint p) => p == 0 ? null : new InputSystemProvider_Actions(p);

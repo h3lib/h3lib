@@ -121,7 +121,7 @@ namespace H3Game.Unity.Loading
     }
 
     // Unity.Loading.ContentLoadInterface (UnityEngine.ContentLoadModule.dll)
-    public unsafe partial class ContentLoadInterface : global::H3Lib.Il2CppObject
+    public unsafe partial class ContentLoadInterface : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ContentLoadInterface>
     {
         public ContentLoadInterface(nint ptr) : base(ptr) { }
         public static ContentLoadInterface? From(nint p) => p == 0 ? null : new ContentLoadInterface(p);

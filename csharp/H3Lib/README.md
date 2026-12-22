@@ -125,6 +125,7 @@ Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-v
 | `Hook.Install(method, replacement, o => orig = ...)` | Swaps the method's code pointer; hands you the old one first, to call as the original. Chains with other mods' hooks, C++ or C#. |
 | `GameArray<T>`, `GameList<T>` | The game's arrays and `List<T>`s, as the wrappers give them (0.9; they were `nint` before): `foreach`, LINQ, `list[i]`, `Count`, and `Add`, `Insert`, `RemoveAt`, `Clear` for lists. They are the game's own, not copies. `array.Resized(n)` makes a longer or shorter one. |
 | `GameDictionary<K, V>`, `GameSet<T>` | The same for `Dictionary` and `HashSet`: `foreach`, LINQ, `dict[key]`, `TryGetValue`, `Contains`, `Add`, `Remove`, `Clear`. |
+| `GameRef<T>` | The game's `ExternalReference<T>`, how it points at items, rounds, scenes and other content by id: `vendo._chipItem.Asset`, `.RefId`, `GameRef<ItemDef>.To("extref://footlong.base/Module_CHIP")`. |
 | `GameArray.Of(itemClass, values)`, `GameArray.Strings(...)` | New arrays to give the game. Old code that set an array from an `nint` needs `GameArray<T>.From(ptr, GameItem...)`. |
 | `GcHandle`, `GcHandle.KeepForever(obj)` | Keep a game object alive across frames. Freeing one crashed before 0.5 (handles are pointers in Unity 6, and were cut to 32 bits). |
 | `VendoApp`, `VendoApp.Register<T>()` | Your own vendo app, built from an empty page: see below. |

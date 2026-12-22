@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.Terrain (UnityEngine.TerrainModule.dll)
-    public unsafe partial class Terrain : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class Terrain : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<Terrain>
     {
         public Terrain(nint ptr) : base(ptr) { }
         public static new Terrain? From(nint p) => p == 0 ? null : new Terrain(p);
@@ -114,7 +114,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TerrainCallbacks (UnityEngine.TerrainModule.dll)
-    public unsafe partial class TerrainCallbacks : global::H3Lib.Il2CppObject
+    public unsafe partial class TerrainCallbacks : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TerrainCallbacks>
     {
         public TerrainCallbacks(nint ptr) : base(ptr) { }
         public static TerrainCallbacks? From(nint p) => p == 0 ? null : new TerrainCallbacks(p);
@@ -156,7 +156,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TerrainCallbacks/HeightmapChangedCallback (UnityEngine.TerrainModule.dll)
-    public unsafe partial class TerrainCallbacks_HeightmapChangedCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class TerrainCallbacks_HeightmapChangedCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TerrainCallbacks_HeightmapChangedCallback>
     {
         public TerrainCallbacks_HeightmapChangedCallback(nint ptr) : base(ptr) { }
         public static TerrainCallbacks_HeightmapChangedCallback? From(nint p) => p == 0 ? null : new TerrainCallbacks_HeightmapChangedCallback(p);
@@ -180,7 +180,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TerrainCallbacks/TextureChangedCallback (UnityEngine.TerrainModule.dll)
-    public unsafe partial class TerrainCallbacks_TextureChangedCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class TerrainCallbacks_TextureChangedCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TerrainCallbacks_TextureChangedCallback>
     {
         public TerrainCallbacks_TextureChangedCallback(nint ptr) : base(ptr) { }
         public static TerrainCallbacks_TextureChangedCallback? From(nint p) => p == 0 ? null : new TerrainCallbacks_TextureChangedCallback(p);
@@ -205,7 +205,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TerrainData (UnityEngine.TerrainModule.dll)
-    public unsafe partial class TerrainData : global::H3Game.UnityEngine.Object
+    public unsafe partial class TerrainData : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<TerrainData>
     {
         public TerrainData(nint ptr) : base(ptr) { }
         public static new TerrainData? From(nint p) => p == 0 ? null : new TerrainData(p);
@@ -556,7 +556,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.TreePrototype (UnityEngine.TerrainModule.dll)
-    public unsafe partial class TreePrototype : global::H3Lib.Il2CppObject
+    public unsafe partial class TreePrototype : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TreePrototype>
     {
         public TreePrototype(nint ptr) : base(ptr) { }
         public static TreePrototype? From(nint p) => p == 0 ? null : new TreePrototype(p);
@@ -640,7 +640,7 @@ namespace H3Game.UnityEngine
 namespace H3Game.UnityEngine.Rendering
 {
     // UnityEngine.Rendering.SpeedTreeWindManager (UnityEngine.TerrainModule.dll)
-    public unsafe partial class SpeedTreeWindManager : global::H3Lib.Il2CppObject
+    public unsafe partial class SpeedTreeWindManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SpeedTreeWindManager>
     {
         public SpeedTreeWindManager(nint ptr) : base(ptr) { }
         public static SpeedTreeWindManager? From(nint p) => p == 0 ? null : new SpeedTreeWindManager(p);
@@ -684,7 +684,7 @@ namespace H3Game.UnityEngine.Rendering
 namespace H3Game.UnityEngine.TerrainUtils
 {
     // UnityEngine.TerrainUtils.TerrainMap (UnityEngine.TerrainModule.dll)
-    public unsafe partial class TerrainMap : global::H3Lib.Il2CppObject
+    public unsafe partial class TerrainMap : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TerrainMap>
     {
         public TerrainMap(nint ptr) : base(ptr) { }
         public static TerrainMap? From(nint p) => p == 0 ? null : new TerrainMap(p);
@@ -811,7 +811,7 @@ namespace H3Game.UnityEngine.TerrainUtils
     }
 
     // UnityEngine.TerrainUtils.TerrainUtility (UnityEngine.TerrainModule.dll)
-    public unsafe partial class TerrainUtility : global::H3Lib.Il2CppObject
+    public unsafe partial class TerrainUtility : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<TerrainUtility>
     {
         public TerrainUtility(nint ptr) : base(ptr) { }
         public static TerrainUtility? From(nint p) => p == 0 ? null : new TerrainUtility(p);

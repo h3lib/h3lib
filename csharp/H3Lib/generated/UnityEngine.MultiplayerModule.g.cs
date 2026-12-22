@@ -6,7 +6,7 @@
 namespace H3Game.Unity.Multiplayer.PlayMode
 {
     // Unity.Multiplayer.PlayMode.CurrentPlayer (UnityEngine.MultiplayerModule.dll)
-    public unsafe partial class CurrentPlayer : global::H3Lib.Il2CppObject
+    public unsafe partial class CurrentPlayer : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CurrentPlayer>
     {
         public CurrentPlayer(nint ptr) : base(ptr) { }
         public static CurrentPlayer? From(nint p) => p == 0 ? null : new CurrentPlayer(p);
@@ -32,7 +32,7 @@ namespace H3Game.Unity.Multiplayer.PlayMode
     }
 
     // Unity.Multiplayer.PlayMode.CurrentPlayerApi (UnityEngine.MultiplayerModule.dll)
-    public unsafe partial class CurrentPlayerApi : global::H3Lib.Il2CppObject
+    public unsafe partial class CurrentPlayerApi : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<CurrentPlayerApi>
     {
         public CurrentPlayerApi(nint ptr) : base(ptr) { }
         public static CurrentPlayerApi? From(nint p) => p == 0 ? null : new CurrentPlayerApi(p);

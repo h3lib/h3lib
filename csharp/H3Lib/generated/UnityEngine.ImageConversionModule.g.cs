@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.ImageConversion (UnityEngine.ImageConversionModule.dll)
-    public unsafe partial class ImageConversion : global::H3Lib.Il2CppObject
+    public unsafe partial class ImageConversion : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ImageConversion>
     {
         public ImageConversion(nint ptr) : base(ptr) { }
         public static ImageConversion? From(nint p) => p == 0 ? null : new ImageConversion(p);

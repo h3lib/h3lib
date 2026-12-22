@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.AnimationClip (UnityEngine.AnimationModule.dll)
-    public unsafe partial class AnimationClip : global::H3Game.UnityEngine.Motion
+    public unsafe partial class AnimationClip : global::H3Game.UnityEngine.Motion, global::H3Lib.IWrapper<AnimationClip>
     {
         public AnimationClip(nint ptr) : base(ptr) { }
         public static new AnimationClip? From(nint p) => p == 0 ? null : new AnimationClip(p);
@@ -224,7 +224,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AnimationEvent (UnityEngine.AnimationModule.dll)
-    public unsafe partial class AnimationEvent : global::H3Lib.Il2CppObject
+    public unsafe partial class AnimationEvent : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnimationEvent>
     {
         public AnimationEvent(nint ptr) : base(ptr) { }
         public static AnimationEvent? From(nint p) => p == 0 ? null : new AnimationEvent(p);
@@ -319,7 +319,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AnimationState (UnityEngine.AnimationModule.dll)
-    public unsafe partial class AnimationState : global::H3Game.UnityEngine.TrackedReference
+    public unsafe partial class AnimationState : global::H3Game.UnityEngine.TrackedReference, global::H3Lib.IWrapper<AnimationState>
     {
         public AnimationState(nint ptr) : base(ptr) { }
         public static new AnimationState? From(nint p) => p == 0 ? null : new AnimationState(p);
@@ -328,7 +328,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Animator (UnityEngine.AnimationModule.dll)
-    public unsafe partial class Animator : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class Animator : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<Animator>
     {
         public Animator(nint ptr) : base(ptr) { }
         public static new Animator? From(nint p) => p == 0 ? null : new Animator(p);
@@ -796,7 +796,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AnimatorOverrideController (UnityEngine.AnimationModule.dll)
-    public unsafe partial class AnimatorOverrideController : global::H3Game.UnityEngine.RuntimeAnimatorController
+    public unsafe partial class AnimatorOverrideController : global::H3Game.UnityEngine.RuntimeAnimatorController, global::H3Lib.IWrapper<AnimatorOverrideController>
     {
         public AnimatorOverrideController(nint ptr) : base(ptr) { }
         public static new AnimatorOverrideController? From(nint p) => p == 0 ? null : new AnimatorOverrideController(p);
@@ -821,7 +821,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AnimatorOverrideController/OnOverrideControllerDirtyCallback (UnityEngine.AnimationModule.dll)
-    public unsafe partial class AnimatorOverrideController_OnOverrideControllerDirtyCallback : global::H3Lib.Il2CppObject
+    public unsafe partial class AnimatorOverrideController_OnOverrideControllerDirtyCallback : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnimatorOverrideController_OnOverrideControllerDirtyCallback>
     {
         public AnimatorOverrideController_OnOverrideControllerDirtyCallback(nint ptr) : base(ptr) { }
         public static AnimatorOverrideController_OnOverrideControllerDirtyCallback? From(nint p) => p == 0 ? null : new AnimatorOverrideController_OnOverrideControllerDirtyCallback(p);
@@ -887,7 +887,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Avatar (UnityEngine.AnimationModule.dll)
-    public unsafe partial class Avatar : global::H3Game.UnityEngine.Object
+    public unsafe partial class Avatar : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<Avatar>
     {
         public Avatar(nint ptr) : base(ptr) { }
         public static new Avatar? From(nint p) => p == 0 ? null : new Avatar(p);
@@ -963,7 +963,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.AvatarMask (UnityEngine.AnimationModule.dll)
-    public unsafe partial class AvatarMask : global::H3Game.UnityEngine.Object
+    public unsafe partial class AvatarMask : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<AvatarMask>
     {
         public AvatarMask(nint ptr) : base(ptr) { }
         public static new AvatarMask? From(nint p) => p == 0 ? null : new AvatarMask(p);
@@ -1099,7 +1099,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.GCHandlePool (UnityEngine.AnimationModule.dll)
-    public unsafe partial class GCHandlePool : global::H3Lib.Il2CppObject
+    public unsafe partial class GCHandlePool : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<GCHandlePool>
     {
         public GCHandlePool(nint ptr) : base(ptr) { }
         public static GCHandlePool? From(nint p) => p == 0 ? null : new GCHandlePool(p);
@@ -1225,7 +1225,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.HumanTrait (UnityEngine.AnimationModule.dll)
-    public unsafe partial class HumanTrait : global::H3Lib.Il2CppObject
+    public unsafe partial class HumanTrait : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HumanTrait>
     {
         public HumanTrait(nint ptr) : base(ptr) { }
         public static HumanTrait? From(nint p) => p == 0 ? null : new HumanTrait(p);
@@ -1248,7 +1248,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.Motion (UnityEngine.AnimationModule.dll)
-    public unsafe partial class Motion : global::H3Game.UnityEngine.Object
+    public unsafe partial class Motion : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<Motion>
     {
         public Motion(nint ptr) : base(ptr) { }
         public static new Motion? From(nint p) => p == 0 ? null : new Motion(p);
@@ -1281,7 +1281,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.RuntimeAnimatorController (UnityEngine.AnimationModule.dll)
-    public unsafe partial class RuntimeAnimatorController : global::H3Game.UnityEngine.Object
+    public unsafe partial class RuntimeAnimatorController : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<RuntimeAnimatorController>
     {
         public RuntimeAnimatorController(nint ptr) : base(ptr) { }
         public static new RuntimeAnimatorController? From(nint p) => p == 0 ? null : new RuntimeAnimatorController(p);
@@ -1290,7 +1290,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.SharedBetweenAnimatorsAttribute (UnityEngine.AnimationModule.dll)
-    public unsafe partial class SharedBetweenAnimatorsAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class SharedBetweenAnimatorsAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<SharedBetweenAnimatorsAttribute>
     {
         public SharedBetweenAnimatorsAttribute(nint ptr) : base(ptr) { }
         public static SharedBetweenAnimatorsAttribute? From(nint p) => p == 0 ? null : new SharedBetweenAnimatorsAttribute(p);
@@ -1322,7 +1322,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.StateMachineBehaviour (UnityEngine.AnimationModule.dll)
-    public unsafe partial class StateMachineBehaviour : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class StateMachineBehaviour : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<StateMachineBehaviour>
     {
         public StateMachineBehaviour(nint ptr) : base(ptr) { }
         public static new StateMachineBehaviour? From(nint p) => p == 0 ? null : new StateMachineBehaviour(p);
@@ -2027,7 +2027,7 @@ namespace H3Game.UnityEngine.Animations
     }
 
     // UnityEngine.Animations.AnimationPlayableBinding (UnityEngine.AnimationModule.dll)
-    public unsafe partial class AnimationPlayableBinding : global::H3Lib.Il2CppObject
+    public unsafe partial class AnimationPlayableBinding : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnimationPlayableBinding>
     {
         public AnimationPlayableBinding(nint ptr) : base(ptr) { }
         public static AnimationPlayableBinding? From(nint p) => p == 0 ? null : new AnimationPlayableBinding(p);
@@ -2062,7 +2062,7 @@ namespace H3Game.UnityEngine.Animations
     }
 
     // UnityEngine.Animations.AnimationPlayableExtensions (UnityEngine.AnimationModule.dll)
-    public unsafe partial class AnimationPlayableExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class AnimationPlayableExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnimationPlayableExtensions>
     {
         public AnimationPlayableExtensions(nint ptr) : base(ptr) { }
         public static AnimationPlayableExtensions? From(nint p) => p == 0 ? null : new AnimationPlayableExtensions(p);
@@ -2101,7 +2101,7 @@ namespace H3Game.UnityEngine.Animations
     }
 
     // UnityEngine.Animations.AnimationPlayableGraphExtensions (UnityEngine.AnimationModule.dll)
-    public unsafe partial class AnimationPlayableGraphExtensions : global::H3Lib.Il2CppObject
+    public unsafe partial class AnimationPlayableGraphExtensions : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnimationPlayableGraphExtensions>
     {
         public AnimationPlayableGraphExtensions(nint ptr) : base(ptr) { }
         public static AnimationPlayableGraphExtensions? From(nint p) => p == 0 ? null : new AnimationPlayableGraphExtensions(p);
@@ -2391,7 +2391,7 @@ namespace H3Game.UnityEngine.Animations
     }
 
     // UnityEngine.Animations.DiscreteEvaluationAttribute (UnityEngine.AnimationModule.dll)
-    public unsafe partial class DiscreteEvaluationAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class DiscreteEvaluationAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DiscreteEvaluationAttribute>
     {
         public DiscreteEvaluationAttribute(nint ptr) : base(ptr) { }
         public static DiscreteEvaluationAttribute? From(nint p) => p == 0 ? null : new DiscreteEvaluationAttribute(p);
@@ -2400,7 +2400,7 @@ namespace H3Game.UnityEngine.Animations
     }
 
     // UnityEngine.Animations.NotKeyableAttribute (UnityEngine.AnimationModule.dll)
-    public unsafe partial class NotKeyableAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class NotKeyableAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<NotKeyableAttribute>
     {
         public NotKeyableAttribute(nint ptr) : base(ptr) { }
         public static NotKeyableAttribute? From(nint p) => p == 0 ? null : new NotKeyableAttribute(p);

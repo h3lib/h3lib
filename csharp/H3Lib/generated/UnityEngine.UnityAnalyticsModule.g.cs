@@ -6,7 +6,7 @@
 namespace H3Game.UnityEngine
 {
     // UnityEngine.RemoteConfigSettings (UnityEngine.UnityAnalyticsModule.dll)
-    public unsafe partial class RemoteConfigSettings : global::H3Lib.Il2CppObject
+    public unsafe partial class RemoteConfigSettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RemoteConfigSettings>
     {
         public RemoteConfigSettings(nint ptr) : base(ptr) { }
         public static RemoteConfigSettings? From(nint p) => p == 0 ? null : new RemoteConfigSettings(p);
@@ -35,7 +35,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.RemoteConfigSettingsHelper (UnityEngine.UnityAnalyticsModule.dll)
-    public unsafe partial class RemoteConfigSettingsHelper : global::H3Lib.Il2CppObject
+    public unsafe partial class RemoteConfigSettingsHelper : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RemoteConfigSettingsHelper>
     {
         public RemoteConfigSettingsHelper(nint ptr) : base(ptr) { }
         public static RemoteConfigSettingsHelper? From(nint p) => p == 0 ? null : new RemoteConfigSettingsHelper(p);
@@ -59,7 +59,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.RemoteSettings (UnityEngine.UnityAnalyticsModule.dll)
-    public unsafe partial class RemoteSettings : global::H3Lib.Il2CppObject
+    public unsafe partial class RemoteSettings : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RemoteSettings>
     {
         public RemoteSettings(nint ptr) : base(ptr) { }
         public static RemoteSettings? From(nint p) => p == 0 ? null : new RemoteSettings(p);
@@ -108,7 +108,7 @@ namespace H3Game.UnityEngine
     }
 
     // UnityEngine.RemoteSettings/UpdatedEventHandler (UnityEngine.UnityAnalyticsModule.dll)
-    public unsafe partial class RemoteSettings_UpdatedEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class RemoteSettings_UpdatedEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<RemoteSettings_UpdatedEventHandler>
     {
         public RemoteSettings_UpdatedEventHandler(nint ptr) : base(ptr) { }
         public static RemoteSettings_UpdatedEventHandler? From(nint p) => p == 0 ? null : new RemoteSettings_UpdatedEventHandler(p);
@@ -132,7 +132,7 @@ namespace H3Game.UnityEngine
 namespace H3Game.UnityEngine.Analytics
 {
     // UnityEngine.Analytics.Analytics (UnityEngine.UnityAnalyticsModule.dll)
-    public unsafe partial class Analytics : global::H3Lib.Il2CppObject
+    public unsafe partial class Analytics : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Analytics>
     {
         public Analytics(nint ptr) : base(ptr) { }
         public static Analytics? From(nint p) => p == 0 ? null : new Analytics(p);
@@ -266,7 +266,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.AnalyticsSessionInfo (UnityEngine.UnityAnalyticsModule.dll)
-    public unsafe partial class AnalyticsSessionInfo : global::H3Lib.Il2CppObject
+    public unsafe partial class AnalyticsSessionInfo : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnalyticsSessionInfo>
     {
         public AnalyticsSessionInfo(nint ptr) : base(ptr) { }
         public static AnalyticsSessionInfo? From(nint p) => p == 0 ? null : new AnalyticsSessionInfo(p);
@@ -306,7 +306,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.AnalyticsSessionInfo/IdentityTokenChanged (UnityEngine.UnityAnalyticsModule.dll)
-    public unsafe partial class AnalyticsSessionInfo_IdentityTokenChanged : global::H3Lib.Il2CppObject
+    public unsafe partial class AnalyticsSessionInfo_IdentityTokenChanged : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnalyticsSessionInfo_IdentityTokenChanged>
     {
         public AnalyticsSessionInfo_IdentityTokenChanged(nint ptr) : base(ptr) { }
         public static AnalyticsSessionInfo_IdentityTokenChanged? From(nint p) => p == 0 ? null : new AnalyticsSessionInfo_IdentityTokenChanged(p);
@@ -328,7 +328,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.AnalyticsSessionInfo/SessionStateChanged (UnityEngine.UnityAnalyticsModule.dll)
-    public unsafe partial class AnalyticsSessionInfo_SessionStateChanged : global::H3Lib.Il2CppObject
+    public unsafe partial class AnalyticsSessionInfo_SessionStateChanged : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnalyticsSessionInfo_SessionStateChanged>
     {
         public AnalyticsSessionInfo_SessionStateChanged(nint ptr) : base(ptr) { }
         public static AnalyticsSessionInfo_SessionStateChanged? From(nint p) => p == 0 ? null : new AnalyticsSessionInfo_SessionStateChanged(p);
@@ -361,7 +361,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.ContinuousEvent (UnityEngine.UnityAnalyticsModule.dll)
-    public unsafe partial class ContinuousEvent : global::H3Lib.Il2CppObject
+    public unsafe partial class ContinuousEvent : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<ContinuousEvent>
     {
         public ContinuousEvent(nint ptr) : base(ptr) { }
         public static ContinuousEvent? From(nint p) => p == 0 ? null : new ContinuousEvent(p);

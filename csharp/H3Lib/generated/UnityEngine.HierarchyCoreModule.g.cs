@@ -6,7 +6,7 @@
 namespace H3Game.Unity.Hierarchy
 {
     // Unity.Hierarchy.DefaultHierarchySearchQueryParser (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class DefaultHierarchySearchQueryParser : global::H3Lib.Il2CppObject
+    public unsafe partial class DefaultHierarchySearchQueryParser : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<DefaultHierarchySearchQueryParser>
     {
         public DefaultHierarchySearchQueryParser(nint ptr) : base(ptr) { }
         public static DefaultHierarchySearchQueryParser? From(nint p) => p == 0 ? null : new DefaultHierarchySearchQueryParser(p);
@@ -18,7 +18,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.Hierarchy (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class Hierarchy : global::H3Lib.Il2CppObject
+    public unsafe partial class Hierarchy : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Hierarchy>
     {
         public Hierarchy(nint ptr) : base(ptr) { }
         public static Hierarchy? From(nint p) => p == 0 ? null : new Hierarchy(p);
@@ -539,7 +539,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.Hierarchy/BindingsMarshaller (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class Hierarchy_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class Hierarchy_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Hierarchy_BindingsMarshaller>
     {
         public Hierarchy_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static Hierarchy_BindingsMarshaller? From(nint p) => p == 0 ? null : new Hierarchy_BindingsMarshaller(p);
@@ -562,7 +562,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.Hierarchy/HandlerCreatedEventHandler (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class Hierarchy_HandlerCreatedEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class Hierarchy_HandlerCreatedEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<Hierarchy_HandlerCreatedEventHandler>
     {
         public Hierarchy_HandlerCreatedEventHandler(nint ptr) : base(ptr) { }
         public static Hierarchy_HandlerCreatedEventHandler? From(nint p) => p == 0 ? null : new Hierarchy_HandlerCreatedEventHandler(p);
@@ -584,7 +584,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyCommandList (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyCommandList : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyCommandList : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyCommandList>
     {
         public HierarchyCommandList(nint ptr) : base(ptr) { }
         public static HierarchyCommandList? From(nint p) => p == 0 ? null : new HierarchyCommandList(p);
@@ -655,7 +655,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyCommandList/BindingsMarshaller (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyCommandList_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyCommandList_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyCommandList_BindingsMarshaller>
     {
         public HierarchyCommandList_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static HierarchyCommandList_BindingsMarshaller? From(nint p) => p == 0 ? null : new HierarchyCommandList_BindingsMarshaller(p);
@@ -678,7 +678,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyFlattened (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyFlattened : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyFlattened : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyFlattened>
     {
         public HierarchyFlattened(nint ptr) : base(ptr) { }
         public static HierarchyFlattened? From(nint p) => p == 0 ? null : new HierarchyFlattened(p);
@@ -940,7 +940,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyFlattened/BindingsMarshaller (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyFlattened_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyFlattened_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyFlattened_BindingsMarshaller>
     {
         public HierarchyFlattened_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static HierarchyFlattened_BindingsMarshaller? From(nint p) => p == 0 ? null : new HierarchyFlattened_BindingsMarshaller(p);
@@ -1262,7 +1262,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyNodeTypeHandlerBase (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyNodeTypeHandlerBase : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyNodeTypeHandlerBase : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyNodeTypeHandlerBase>
     {
         public HierarchyNodeTypeHandlerBase(nint ptr) : base(ptr) { }
         public static HierarchyNodeTypeHandlerBase? From(nint p) => p == 0 ? null : new HierarchyNodeTypeHandlerBase(p);
@@ -1614,7 +1614,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyNodeTypeHandlerBase/BindingsMarshaller (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyNodeTypeHandlerBase_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyNodeTypeHandlerBase_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyNodeTypeHandlerBase_BindingsMarshaller>
     {
         public HierarchyNodeTypeHandlerBase_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static HierarchyNodeTypeHandlerBase_BindingsMarshaller? From(nint p) => p == 0 ? null : new HierarchyNodeTypeHandlerBase_BindingsMarshaller(p);
@@ -1944,7 +1944,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchySearchQueryDescriptor (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchySearchQueryDescriptor : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchySearchQueryDescriptor : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchySearchQueryDescriptor>
     {
         public HierarchySearchQueryDescriptor(nint ptr) : base(ptr) { }
         public static HierarchySearchQueryDescriptor? From(nint p) => p == 0 ? null : new HierarchySearchQueryDescriptor(p);
@@ -2101,7 +2101,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyViewModel (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyViewModel : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyViewModel : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyViewModel>
     {
         public HierarchyViewModel(nint ptr) : base(ptr) { }
         public static HierarchyViewModel? From(nint p) => p == 0 ? null : new HierarchyViewModel(p);
@@ -2704,7 +2704,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyViewModel/BindingsMarshaller (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyViewModel_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyViewModel_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyViewModel_BindingsMarshaller>
     {
         public HierarchyViewModel_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static HierarchyViewModel_BindingsMarshaller? From(nint p) => p == 0 ? null : new HierarchyViewModel_BindingsMarshaller(p);
@@ -2754,7 +2754,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyViewModel/FlagsChangedEventHandler (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyViewModel_FlagsChangedEventHandler : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyViewModel_FlagsChangedEventHandler : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyViewModel_FlagsChangedEventHandler>
     {
         public HierarchyViewModel_FlagsChangedEventHandler(nint ptr) : base(ptr) { }
         public static HierarchyViewModel_FlagsChangedEventHandler? From(nint p) => p == 0 ? null : new HierarchyViewModel_FlagsChangedEventHandler(p);
@@ -2844,7 +2844,7 @@ namespace H3Game.Unity.Hierarchy
     }
 
     // Unity.Hierarchy.HierarchyViewModelNodesEnumerable/Predicate (UnityEngine.HierarchyCoreModule.dll)
-    public unsafe partial class HierarchyViewModelNodesEnumerable_Predicate : global::H3Lib.Il2CppObject
+    public unsafe partial class HierarchyViewModelNodesEnumerable_Predicate : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<HierarchyViewModelNodesEnumerable_Predicate>
     {
         public HierarchyViewModelNodesEnumerable_Predicate(nint ptr) : base(ptr) { }
         public static HierarchyViewModelNodesEnumerable_Predicate? From(nint p) => p == 0 ? null : new HierarchyViewModelNodesEnumerable_Predicate(p);

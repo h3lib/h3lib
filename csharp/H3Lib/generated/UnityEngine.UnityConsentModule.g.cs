@@ -23,7 +23,7 @@ namespace H3Game.UnityEngine.UnityConsent
     }
 
     // UnityEngine.UnityConsent.EndUserConsent (UnityEngine.UnityConsentModule.dll)
-    public unsafe partial class EndUserConsent : global::H3Lib.Il2CppObject
+    public unsafe partial class EndUserConsent : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<EndUserConsent>
     {
         public EndUserConsent(nint ptr) : base(ptr) { }
         public static EndUserConsent? From(nint p) => p == 0 ? null : new EndUserConsent(p);

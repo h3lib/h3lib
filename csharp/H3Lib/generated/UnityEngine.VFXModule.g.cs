@@ -53,7 +53,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VFXEventAttribute (UnityEngine.VFXModule.dll)
-    public unsafe partial class VFXEventAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class VFXEventAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VFXEventAttribute>
     {
         public VFXEventAttribute(nint ptr) : base(ptr) { }
         public static VFXEventAttribute? From(nint p) => p == 0 ? null : new VFXEventAttribute(p);
@@ -159,7 +159,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VFXEventAttribute/BindingsMarshaller (UnityEngine.VFXModule.dll)
-    public unsafe partial class VFXEventAttribute_BindingsMarshaller : global::H3Lib.Il2CppObject
+    public unsafe partial class VFXEventAttribute_BindingsMarshaller : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VFXEventAttribute_BindingsMarshaller>
     {
         public VFXEventAttribute_BindingsMarshaller(nint ptr) : base(ptr) { }
         public static VFXEventAttribute_BindingsMarshaller? From(nint p) => p == 0 ? null : new VFXEventAttribute_BindingsMarshaller(p);
@@ -182,7 +182,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VFXExpressionValues (UnityEngine.VFXModule.dll)
-    public unsafe partial class VFXExpressionValues : global::H3Lib.Il2CppObject
+    public unsafe partial class VFXExpressionValues : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VFXExpressionValues>
     {
         public VFXExpressionValues(nint ptr) : base(ptr) { }
         public static VFXExpressionValues? From(nint p) => p == 0 ? null : new VFXExpressionValues(p);
@@ -208,7 +208,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VFXManager (UnityEngine.VFXModule.dll)
-    public unsafe partial class VFXManager : global::H3Lib.Il2CppObject
+    public unsafe partial class VFXManager : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VFXManager>
     {
         public VFXManager(nint ptr) : base(ptr) { }
         public static VFXManager? From(nint p) => p == 0 ? null : new VFXManager(p);
@@ -326,7 +326,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VFXRenderer (UnityEngine.VFXModule.dll)
-    public unsafe partial class VFXRenderer : global::H3Game.UnityEngine.Renderer
+    public unsafe partial class VFXRenderer : global::H3Game.UnityEngine.Renderer, global::H3Lib.IWrapper<VFXRenderer>
     {
         public VFXRenderer(nint ptr) : base(ptr) { }
         public static new VFXRenderer? From(nint p) => p == 0 ? null : new VFXRenderer(p);
@@ -335,7 +335,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VFXSpawnerCallbacks (UnityEngine.VFXModule.dll)
-    public unsafe partial class VFXSpawnerCallbacks : global::H3Game.UnityEngine.ScriptableObject
+    public unsafe partial class VFXSpawnerCallbacks : global::H3Game.UnityEngine.ScriptableObject, global::H3Lib.IWrapper<VFXSpawnerCallbacks>
     {
         public VFXSpawnerCallbacks(nint ptr) : base(ptr) { }
         public static new VFXSpawnerCallbacks? From(nint p) => p == 0 ? null : new VFXSpawnerCallbacks(p);
@@ -381,7 +381,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VFXSpawnerState (UnityEngine.VFXModule.dll)
-    public unsafe partial class VFXSpawnerState : global::H3Lib.Il2CppObject
+    public unsafe partial class VFXSpawnerState : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<VFXSpawnerState>
     {
         public VFXSpawnerState(nint ptr) : base(ptr) { }
         public static VFXSpawnerState? From(nint p) => p == 0 ? null : new VFXSpawnerState(p);
@@ -458,7 +458,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VisualEffect (UnityEngine.VFXModule.dll)
-    public unsafe partial class VisualEffect : global::H3Game.UnityEngine.Behaviour
+    public unsafe partial class VisualEffect : global::H3Game.UnityEngine.Behaviour, global::H3Lib.IWrapper<VisualEffect>
     {
         public VisualEffect(nint ptr) : base(ptr) { }
         public static new VisualEffect? From(nint p) => p == 0 ? null : new VisualEffect(p);
@@ -525,7 +525,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VisualEffectAsset (UnityEngine.VFXModule.dll)
-    public unsafe partial class VisualEffectAsset : global::H3Game.UnityEngine.VFX.VisualEffectObject
+    public unsafe partial class VisualEffectAsset : global::H3Game.UnityEngine.VFX.VisualEffectObject, global::H3Lib.IWrapper<VisualEffectAsset>
     {
         public VisualEffectAsset(nint ptr) : base(ptr) { }
         public static new VisualEffectAsset? From(nint p) => p == 0 ? null : new VisualEffectAsset(p);
@@ -540,7 +540,7 @@ namespace H3Game.UnityEngine.VFX
     }
 
     // UnityEngine.VFX.VisualEffectObject (UnityEngine.VFXModule.dll)
-    public unsafe partial class VisualEffectObject : global::H3Game.UnityEngine.Object
+    public unsafe partial class VisualEffectObject : global::H3Game.UnityEngine.Object, global::H3Lib.IWrapper<VisualEffectObject>
     {
         public VisualEffectObject(nint ptr) : base(ptr) { }
         public static new VisualEffectObject? From(nint p) => p == 0 ? null : new VisualEffectObject(p);

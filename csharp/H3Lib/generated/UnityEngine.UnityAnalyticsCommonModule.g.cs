@@ -6,7 +6,7 @@
 namespace H3Game.UnityEditor.Analytics
 {
     // UnityEditor.Analytics.AssetDatabaseRefreshAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class AssetDatabaseRefreshAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class AssetDatabaseRefreshAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<AssetDatabaseRefreshAnalytic>
     {
         public AssetDatabaseRefreshAnalytic(nint ptr) : base(ptr) { }
         public static new AssetDatabaseRefreshAnalytic? From(nint p) => p == 0 ? null : new AssetDatabaseRefreshAnalytic(p);
@@ -90,7 +90,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.AssetExportAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class AssetExportAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class AssetExportAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<AssetExportAnalytic>
     {
         public AssetExportAnalytic(nint ptr) : base(ptr) { }
         public static new AssetExportAnalytic? From(nint p) => p == 0 ? null : new AssetExportAnalytic(p);
@@ -126,7 +126,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.AssetImportAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class AssetImportAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class AssetImportAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<AssetImportAnalytic>
     {
         public AssetImportAnalytic(nint ptr) : base(ptr) { }
         public static new AssetImportAnalytic? From(nint p) => p == 0 ? null : new AssetImportAnalytic(p);
@@ -153,7 +153,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.AssetImportStatusAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class AssetImportStatusAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class AssetImportStatusAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<AssetImportStatusAnalytic>
     {
         public AssetImportStatusAnalytic(nint ptr) : base(ptr) { }
         public static new AssetImportStatusAnalytic? From(nint p) => p == 0 ? null : new AssetImportStatusAnalytic(p);
@@ -204,7 +204,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.BuildAssetBundleAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class BuildAssetBundleAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class BuildAssetBundleAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<BuildAssetBundleAnalytic>
     {
         public BuildAssetBundleAnalytic(nint ptr) : base(ptr) { }
         public static new BuildAssetBundleAnalytic? From(nint p) => p == 0 ? null : new BuildAssetBundleAnalytic(p);
@@ -231,7 +231,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.CollabOperationAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class CollabOperationAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class CollabOperationAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<CollabOperationAnalytic>
     {
         public CollabOperationAnalytic(nint ptr) : base(ptr) { }
         public static new CollabOperationAnalytic? From(nint p) => p == 0 ? null : new CollabOperationAnalytic(p);
@@ -267,7 +267,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.LicensingErrorAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class LicensingErrorAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class LicensingErrorAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<LicensingErrorAnalytic>
     {
         public LicensingErrorAnalytic(nint ptr) : base(ptr) { }
         public static new LicensingErrorAnalytic? From(nint p) => p == 0 ? null : new LicensingErrorAnalytic(p);
@@ -303,7 +303,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.LicensingInitAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class LicensingInitAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class LicensingInitAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<LicensingInitAnalytic>
     {
         public LicensingInitAnalytic(nint ptr) : base(ptr) { }
         public static new LicensingInitAnalytic? From(nint p) => p == 0 ? null : new LicensingInitAnalytic(p);
@@ -345,7 +345,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.MetalPatchShaderComputeBufferAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class MetalPatchShaderComputeBufferAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class MetalPatchShaderComputeBufferAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<MetalPatchShaderComputeBufferAnalytic>
     {
         public MetalPatchShaderComputeBufferAnalytic(nint ptr) : base(ptr) { }
         public static new MetalPatchShaderComputeBufferAnalytic? From(nint p) => p == 0 ? null : new MetalPatchShaderComputeBufferAnalytic(p);
@@ -366,7 +366,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.NavmeshBakingAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class NavmeshBakingAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class NavmeshBakingAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<NavmeshBakingAnalytic>
     {
         public NavmeshBakingAnalytic(nint ptr) : base(ptr) { }
         public static new NavmeshBakingAnalytic? From(nint p) => p == 0 ? null : new NavmeshBakingAnalytic(p);
@@ -399,7 +399,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.PackageManagerAddPackageAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class PackageManagerAddPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic
+    public unsafe partial class PackageManagerAddPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic, global::H3Lib.IWrapper<PackageManagerAddPackageAnalytic>
     {
         public PackageManagerAddPackageAnalytic(nint ptr) : base(ptr) { }
         public static new PackageManagerAddPackageAnalytic? From(nint p) => p == 0 ? null : new PackageManagerAddPackageAnalytic(p);
@@ -420,7 +420,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.PackageManagerBaseAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class PackageManagerBaseAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class PackageManagerBaseAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<PackageManagerBaseAnalytic>
     {
         public PackageManagerBaseAnalytic(nint ptr) : base(ptr) { }
         public static new PackageManagerBaseAnalytic? From(nint p) => p == 0 ? null : new PackageManagerBaseAnalytic(p);
@@ -447,7 +447,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.PackageManagerEmbedPackageAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class PackageManagerEmbedPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic
+    public unsafe partial class PackageManagerEmbedPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic, global::H3Lib.IWrapper<PackageManagerEmbedPackageAnalytic>
     {
         public PackageManagerEmbedPackageAnalytic(nint ptr) : base(ptr) { }
         public static new PackageManagerEmbedPackageAnalytic? From(nint p) => p == 0 ? null : new PackageManagerEmbedPackageAnalytic(p);
@@ -468,7 +468,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.PackageManagerRemovePackageAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class PackageManagerRemovePackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic
+    public unsafe partial class PackageManagerRemovePackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic, global::H3Lib.IWrapper<PackageManagerRemovePackageAnalytic>
     {
         public PackageManagerRemovePackageAnalytic(nint ptr) : base(ptr) { }
         public static new PackageManagerRemovePackageAnalytic? From(nint p) => p == 0 ? null : new PackageManagerRemovePackageAnalytic(p);
@@ -489,7 +489,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.PackageManagerResetPackageAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class PackageManagerResetPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic
+    public unsafe partial class PackageManagerResetPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic, global::H3Lib.IWrapper<PackageManagerResetPackageAnalytic>
     {
         public PackageManagerResetPackageAnalytic(nint ptr) : base(ptr) { }
         public static new PackageManagerResetPackageAnalytic? From(nint p) => p == 0 ? null : new PackageManagerResetPackageAnalytic(p);
@@ -510,7 +510,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.PackageManagerResolveErrorPackageAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class PackageManagerResolveErrorPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic
+    public unsafe partial class PackageManagerResolveErrorPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic, global::H3Lib.IWrapper<PackageManagerResolveErrorPackageAnalytic>
     {
         public PackageManagerResolveErrorPackageAnalytic(nint ptr) : base(ptr) { }
         public static new PackageManagerResolveErrorPackageAnalytic? From(nint p) => p == 0 ? null : new PackageManagerResolveErrorPackageAnalytic(p);
@@ -537,7 +537,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.PackageManagerResolvePackageAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class PackageManagerResolvePackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic
+    public unsafe partial class PackageManagerResolvePackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic, global::H3Lib.IWrapper<PackageManagerResolvePackageAnalytic>
     {
         public PackageManagerResolvePackageAnalytic(nint ptr) : base(ptr) { }
         public static new PackageManagerResolvePackageAnalytic? From(nint p) => p == 0 ? null : new PackageManagerResolvePackageAnalytic(p);
@@ -582,7 +582,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.PackageManagerStartServerPackageAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class PackageManagerStartServerPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic
+    public unsafe partial class PackageManagerStartServerPackageAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic, global::H3Lib.IWrapper<PackageManagerStartServerPackageAnalytic>
     {
         public PackageManagerStartServerPackageAnalytic(nint ptr) : base(ptr) { }
         public static new PackageManagerStartServerPackageAnalytic? From(nint p) => p == 0 ? null : new PackageManagerStartServerPackageAnalytic(p);
@@ -603,7 +603,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.PackageManagerTestAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class PackageManagerTestAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic
+    public unsafe partial class PackageManagerTestAnalytic : global::H3Game.UnityEditor.Analytics.PackageManagerBaseAnalytic, global::H3Lib.IWrapper<PackageManagerTestAnalytic>
     {
         public PackageManagerTestAnalytic(nint ptr) : base(ptr) { }
         public static new PackageManagerTestAnalytic? From(nint p) => p == 0 ? null : new PackageManagerTestAnalytic(p);
@@ -624,7 +624,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.ProjectSettingsInformationAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class ProjectSettingsInformationAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class ProjectSettingsInformationAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<ProjectSettingsInformationAnalytic>
     {
         public ProjectSettingsInformationAnalytic(nint ptr) : base(ptr) { }
         public static new ProjectSettingsInformationAnalytic? From(nint p) => p == 0 ? null : new ProjectSettingsInformationAnalytic(p);
@@ -651,7 +651,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.SendGameBuildAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class SendGameBuildAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class SendGameBuildAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<SendGameBuildAnalytic>
     {
         public SendGameBuildAnalytic(nint ptr) : base(ptr) { }
         public static new SendGameBuildAnalytic? From(nint p) => p == 0 ? null : new SendGameBuildAnalytic(p);
@@ -675,7 +675,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.StallMarkerAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class StallMarkerAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class StallMarkerAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<StallMarkerAnalytic>
     {
         public StallMarkerAnalytic(nint ptr) : base(ptr) { }
         public static new StallMarkerAnalytic? From(nint p) => p == 0 ? null : new StallMarkerAnalytic(p);
@@ -705,7 +705,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.StallSummaryAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class StallSummaryAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class StallSummaryAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<StallSummaryAnalytic>
     {
         public StallSummaryAnalytic(nint ptr) : base(ptr) { }
         public static new StallSummaryAnalytic? From(nint p) => p == 0 ? null : new StallSummaryAnalytic(p);
@@ -729,7 +729,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.TestAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class TestAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class TestAnalytic : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<TestAnalytic>
     {
         public TestAnalytic(nint ptr) : base(ptr) { }
         public static new TestAnalytic? From(nint p) => p == 0 ? null : new TestAnalytic(p);
@@ -753,7 +753,7 @@ namespace H3Game.UnityEditor.Analytics
     }
 
     // UnityEditor.Analytics.VCProviderAnalytics (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class VCProviderAnalytics : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class VCProviderAnalytics : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<VCProviderAnalytics>
     {
         public VCProviderAnalytics(nint ptr) : base(ptr) { }
         public static new VCProviderAnalytics? From(nint p) => p == 0 ? null : new VCProviderAnalytics(p);
@@ -781,7 +781,7 @@ namespace H3Game.UnityEditor.Analytics
 namespace H3Game.UnityEngine.Analytics
 {
     // UnityEngine.Analytics.AnalyticInfoAttribute (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class AnalyticInfoAttribute : global::H3Lib.Il2CppObject
+    public unsafe partial class AnalyticInfoAttribute : global::H3Lib.Il2CppObject, global::H3Lib.IWrapper<AnalyticInfoAttribute>
     {
         public AnalyticInfoAttribute(nint ptr) : base(ptr) { }
         public static AnalyticInfoAttribute? From(nint p) => p == 0 ? null : new AnalyticInfoAttribute(p);
@@ -802,7 +802,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.SubsystemsAnalyticBase (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class SubsystemsAnalyticBase : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class SubsystemsAnalyticBase : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<SubsystemsAnalyticBase>
     {
         public SubsystemsAnalyticBase(nint ptr) : base(ptr) { }
         public static new SubsystemsAnalyticBase? From(nint p) => p == 0 ? null : new SubsystemsAnalyticBase(p);
@@ -814,7 +814,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.SubsystemsAnalyticInfo (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class SubsystemsAnalyticInfo : global::H3Game.UnityEngine.Analytics.SubsystemsAnalyticBase
+    public unsafe partial class SubsystemsAnalyticInfo : global::H3Game.UnityEngine.Analytics.SubsystemsAnalyticBase, global::H3Lib.IWrapper<SubsystemsAnalyticInfo>
     {
         public SubsystemsAnalyticInfo(nint ptr) : base(ptr) { }
         public static new SubsystemsAnalyticInfo? From(nint p) => p == 0 ? null : new SubsystemsAnalyticInfo(p);
@@ -847,7 +847,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.SubsystemsAnalyticStart (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class SubsystemsAnalyticStart : global::H3Game.UnityEngine.Analytics.SubsystemsAnalyticBase
+    public unsafe partial class SubsystemsAnalyticStart : global::H3Game.UnityEngine.Analytics.SubsystemsAnalyticBase, global::H3Lib.IWrapper<SubsystemsAnalyticStart>
     {
         public SubsystemsAnalyticStart(nint ptr) : base(ptr) { }
         public static new SubsystemsAnalyticStart? From(nint p) => p == 0 ? null : new SubsystemsAnalyticStart(p);
@@ -868,7 +868,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.SubsystemsAnalyticStop (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class SubsystemsAnalyticStop : global::H3Game.UnityEngine.Analytics.SubsystemsAnalyticBase
+    public unsafe partial class SubsystemsAnalyticStop : global::H3Game.UnityEngine.Analytics.SubsystemsAnalyticBase, global::H3Lib.IWrapper<SubsystemsAnalyticStop>
     {
         public SubsystemsAnalyticStop(nint ptr) : base(ptr) { }
         public static new SubsystemsAnalyticStop? From(nint p) => p == 0 ? null : new SubsystemsAnalyticStop(p);
@@ -889,7 +889,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.VRDeviceActiveControllersAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class VRDeviceActiveControllersAnalytic : global::H3Game.UnityEngine.Analytics.VRDeviceAnalyticBase
+    public unsafe partial class VRDeviceActiveControllersAnalytic : global::H3Game.UnityEngine.Analytics.VRDeviceAnalyticBase, global::H3Lib.IWrapper<VRDeviceActiveControllersAnalytic>
     {
         public VRDeviceActiveControllersAnalytic(nint ptr) : base(ptr) { }
         public static new VRDeviceActiveControllersAnalytic? From(nint p) => p == 0 ? null : new VRDeviceActiveControllersAnalytic(p);
@@ -913,7 +913,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.VRDeviceAnalyticAspect (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class VRDeviceAnalyticAspect : global::H3Game.UnityEngine.Analytics.VRDeviceAnalyticBase
+    public unsafe partial class VRDeviceAnalyticAspect : global::H3Game.UnityEngine.Analytics.VRDeviceAnalyticBase, global::H3Lib.IWrapper<VRDeviceAnalyticAspect>
     {
         public VRDeviceAnalyticAspect(nint ptr) : base(ptr) { }
         public static new VRDeviceAnalyticAspect? From(nint p) => p == 0 ? null : new VRDeviceAnalyticAspect(p);
@@ -937,7 +937,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.VRDeviceAnalyticBase (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class VRDeviceAnalyticBase : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase
+    public unsafe partial class VRDeviceAnalyticBase : global::H3Game.UnityEngine.Analytics.AnalyticsEventBase, global::H3Lib.IWrapper<VRDeviceAnalyticBase>
     {
         public VRDeviceAnalyticBase(nint ptr) : base(ptr) { }
         public static new VRDeviceAnalyticBase? From(nint p) => p == 0 ? null : new VRDeviceAnalyticBase(p);
@@ -946,7 +946,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.VRDeviceMirrorAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class VRDeviceMirrorAnalytic : global::H3Game.UnityEngine.Analytics.VRDeviceAnalyticBase
+    public unsafe partial class VRDeviceMirrorAnalytic : global::H3Game.UnityEngine.Analytics.VRDeviceAnalyticBase, global::H3Lib.IWrapper<VRDeviceMirrorAnalytic>
     {
         public VRDeviceMirrorAnalytic(nint ptr) : base(ptr) { }
         public static new VRDeviceMirrorAnalytic? From(nint p) => p == 0 ? null : new VRDeviceMirrorAnalytic(p);
@@ -970,7 +970,7 @@ namespace H3Game.UnityEngine.Analytics
     }
 
     // UnityEngine.Analytics.VRDeviceUserAnalytic (UnityEngine.UnityAnalyticsCommonModule.dll)
-    public unsafe partial class VRDeviceUserAnalytic : global::H3Game.UnityEngine.Analytics.VRDeviceAnalyticBase
+    public unsafe partial class VRDeviceUserAnalytic : global::H3Game.UnityEngine.Analytics.VRDeviceAnalyticBase, global::H3Lib.IWrapper<VRDeviceUserAnalytic>
     {
         public VRDeviceUserAnalytic(nint ptr) : base(ptr) { }
         public static new VRDeviceUserAnalytic? From(nint p) => p == 0 ? null : new VRDeviceUserAnalytic(p);

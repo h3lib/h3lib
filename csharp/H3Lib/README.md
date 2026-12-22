@@ -121,6 +121,23 @@ protected override void OnLoad()
 It needs a player to be there, which is so in the start screen and the hub. The scene is the game's
 `SceneDef`; Unity's own name for a scene is only a code.
 
+## Controllers
+
+```csharp
+Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () => ...);   // X; from OnLoad too
+Controls.WhenReleased(...);
+Controls.IsHeld(hand, button);  Controls.Stick(hand);  Controls.Trigger(hand);  Controls.Grip(hand);
+Controls.Buzz(hand, 0.5f, 0.1f);   // vibration: strength 0-1, seconds
+```
+
+Primary is A or X, Secondary B or Y. The game still does its own thing with a button. Tested with
+simulated presses, not yet with real controllers.
+
+## The game's managers
+
+The game has one object each of `Player`, `Items`, `Gravity`, `InventoryManager`, `Input` and 42 more. Get it
+with `Player.I`, on Unity's thread; it is null while there is none.
+
 ## Messages to the player
 
 ```csharp

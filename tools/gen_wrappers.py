@@ -434,6 +434,10 @@ class Gen:
             p = pc.get("parent")
         return "global::H3Lib.Il2CppObject"
 
+    # One of the game's managers: Player : Singleton<Player>. The wrapper gets the I that C# would have.
+    def is_singleton(self, c):
+        return not c.get("generic") and c.get("parent") in ("Footlong.Singleton`1", "Footlong.SingletonWithSaveData`2")
+
     def lookup_expr(self, c):
         k = self.key(c)
         parts = k.split("/")
@@ -544,9 +548,14 @@ class Gen:
             out.append(f"    public static {is_new}{simple}? From(nint p) => p == 0 ? null : new {simple}(p);")
         out.append(f"    static class M {{ public static readonly global::H3Lib.Il2CppClass Class = {self.lookup_expr(c)}; }}")
         out.append(f"    public static {is_new}global::H3Lib.Il2CppClass GameClass => M.Class;")
+        singleton = not is_struct and self.is_singleton(c)
+        if singleton:
+            out.append(f"    public static {simple}? I => global::H3Lib.GameSingleton<{simple}>.Get(M.Class);")
 
         used = {simple.lstrip("@"), "Ptr", "Class", "GameClass", "From", "Equals", "GetHashCode", "ToString", "M", "Methods",
                 "GetType", "MemberwiseClone", "Finalize"}
+        if singleton:
+            used.add("I")
         lookups = []   # lines defining lazy statics
         members = []
         hooks = []

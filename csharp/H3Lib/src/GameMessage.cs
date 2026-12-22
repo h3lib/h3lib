@@ -1,7 +1,5 @@
-using System.Linq;
 using H3Game;
 using H3Game.Footlong;
-using UnityEngine = H3Game.UnityEngine;
 
 namespace H3Lib;
 
@@ -17,7 +15,7 @@ public static class GameMessage
     // for text that isn't yours.
     public static void Show(string title, string text, bool fanfare = false) => GameLoop.Run(() =>
     {
-        UnityEngine.Object? tracker = UnityEngine.Object.FindObjectsOfType(ActivityTracker.GameClass.TypeObject, false)?.FirstOrDefault();
+        ActivityTracker? tracker = ActivityTracker.I;
         if (tracker == null)
         {
             Log.Warn($"can't show the message '{title}' here");
@@ -26,6 +24,6 @@ public static class GameMessage
         // The game marks an activity as seen when its pop-up is closed, so it needs one; ours goes nowhere.
         using var made = new GcHandle(SavedActivity.GameClass.New());
         var activity = new SavedActivity(made.Target) { Title = title, Description = text };
-        new ActivityTracker(tracker).ShowToast(activity, title, text, fanfare);
+        tracker.ShowToast(activity, title, text, fanfare);
     });
 }

@@ -193,6 +193,19 @@ GameLoop.WhenPlayerAppears(player =>
 A gun's own `_itemDef` is empty; use `GameItems.Of`. Spawning isn't tried in multiplayer: other players may
 not see the item.
 
+## Sosigs and other content
+
+```csharp
+GameSosigs.WhenAppears(sosig => ...);     // spawned or placed; these two from OnLoad too
+GameSosigs.WhenDies(sosig => ...);
+SosigProfile? who = GameSosigs.Find("Greydog");      // GameSosigs.Profiles has all 50
+Sosig? s = GameSosigs.Spawn(who!, position, AIManager_Team.Hostile);
+foreach (Sosig here in GameSosigs.All) ...           // a new one joins in the next frame
+```
+
+`GameContent.All<SceneDef>()` lists any other kind of content the game defines, and
+`GameContent.Find<SceneDef>("extref://footlong.base/SceneDef_Hub")` gets one by id.
+
 ## Components
 
 As in Unity: `thing.GetComponent<FirearmBase>()`, `GetComponentInChildren`, `GetComponentInParent`,

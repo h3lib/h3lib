@@ -11,7 +11,7 @@ namespace AppTest;
 // GameMessage: the pop-up shows our text and nothing goes into the saved activities.
 static class Messages
 {
-    static int before;
+    static int before = -1;   // activities when Show was called; -1: another mod's message is expected
 
     static ActivityTracker Tracker => new(UnityEngine.Object.FindObjectsOfType(ActivityTracker.GameClass.TypeObject, false)![0]!);
 
@@ -37,9 +37,9 @@ static class Messages
     public static void Look(UnityEngine.Transform camera, Action<string, bool> check)
     {
         Toast toast = Tracker.toast!;
-        check($"message: '{toast.titleText!.text}', '{toast.descriptionText!.text}'", toast.titleText.text == "Hello from a mod");
+        check($"message: '{toast.titleText!.text}', '{toast.descriptionText!.text}'", before < 0 || toast.titleText.text == "Hello from a mod");
         check($"it is on show, {toast.canvasGroup!.alpha:0.00}", toast.canvasGroup.alpha > 0.5f && toast.gameObject!.activeInHierarchy);
-        check($"nothing saved, {before} activities", Saved() == before);
+        if (before >= 0) check($"nothing saved, {before} activities", Saved() == before);
         UnityEngine.Transform t = toast.transform!;
         Log.Info($"pop-up at {t.position}, scale {t.lossyScale.x}, under {t.parent?.name}");
         UnityEngine.Transform eyes = UnityEngine.Camera.main!.transform!;

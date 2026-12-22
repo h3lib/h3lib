@@ -337,7 +337,11 @@ public sealed unsafe class AppTestMod : Mod
 
     static void Click(VendOS os, UnityEngine.Transform t)
     {
-        os._shootUIHandler!.SendClick(Center(t));
+        // The game finds what was hit through this camera.
+        UnityEngine.Camera? eyes = os._shootUIHandler!._camera;
+        Vector3 at = eyes == null ? default : eyes.WorldToViewportPoint(Center(t));
+        Log.Info($"clicking {t.name}: in view at {F(at.x)}, {F(at.y)}, {F(at.z)} m away, camera {eyes?.name}");
+        os._shootUIHandler.SendClick(Center(t));
     }
 
     // --- pictures ------------------------------------------------------------------------------

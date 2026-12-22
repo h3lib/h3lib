@@ -175,6 +175,10 @@ as long as you call it each time instead of keeping what it returns.
 button; `Show(more)` opens it. Pages are in the vendo's own history, so its Back and Forward buttons go
 through them too. Opening the app from the home screen starts at the first page.
 
+**Icon.** Put a 512 x 128 PNG, white on transparent, in the mod's folder as `icons/<app name>.png` and the
+build puts it into the mod. Without one, the launcher shows the name in block letters.
+[make-icons.ps1](../../tools/make-icons.ps1) draws ours.
+
 **Every frame, and sounds.** `GameLoop.EveryFrame(() => ...)` runs while there is a player.
 `GameSound.Load(path).Play(0.5f)` plays a .wav, .ogg or .mp3, once the game runs; `GameSound.WriteTone` makes a beep.
 

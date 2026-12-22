@@ -30,24 +30,50 @@ public static class VendoIcon
     };
 
     // From a PNG or JPG. Null if it can't be read (logged). Launcher icons look best at 512 x 128.
-    public static unsafe UnityEngine.Sprite? FromFile(string path)
+    public static UnityEngine.Sprite? FromFile(string path)
     {
         try
         {
-            byte[] file = File.ReadAllBytes(path);
-            nint data = Il2Cpp.Api.array_new(Il2CppClass.Find("System", "Byte").Ptr, (nuint)file.Length);
-            using var keep = new GcHandle(data);
-            file.CopyTo(new Span<byte>(Il2Cpp.ArrayData<byte>(data), file.Length));
-
-            UnityEngine.Texture2D tex = VendoApps.NewTexture(4, 4);   // LoadImage resizes it
-            if (!UnityEngine.ImageConversion.LoadImage(tex, data)) throw new InvalidDataException("not a PNG or JPG");
-            return VendoApps.SpriteOf(tex);
+            return FromBytes(File.ReadAllBytes(path));
         }
         catch (Exception e)
         {
             Log.Error($"loading picture {path}", e);
             return null;
         }
+    }
+
+    // icons/<name>.png from the mod's project folder, which the build puts into the mod. Null if there is
+    // none. Made once, then shared.
+    public static UnityEngine.Sprite? BuiltIn(string name)
+    {
+        if (builtIn.TryGetValue(name, out UnityEngine.Sprite? sprite)) return sprite;
+        using Stream? file = typeof(VendoIcon).Assembly.GetManifestResourceStream($"icons/{name}.png");
+        if (file == null) return null;
+        try
+        {
+            var bytes = new byte[file.Length];
+            file.ReadExactly(bytes);
+            return builtIn[name] = FromBytes(bytes);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"loading icon {name}", e);
+            return null;
+        }
+    }
+
+    static readonly Dictionary<string, UnityEngine.Sprite?> builtIn = new();
+
+    static unsafe UnityEngine.Sprite? FromBytes(byte[] file)
+    {
+        nint data = Il2Cpp.Api.array_new(Il2CppClass.Find("System", "Byte").Ptr, (nuint)file.Length);
+        using var keep = new GcHandle(data);
+        file.CopyTo(new Span<byte>(Il2Cpp.ArrayData<byte>(data), file.Length));
+
+        UnityEngine.Texture2D tex = VendoApps.NewTexture(4, 4);   // LoadImage resizes it
+        if (!UnityEngine.ImageConversion.LoadImage(tex, data)) throw new InvalidDataException("not a PNG or JPG");
+        return VendoApps.SpriteOf(tex);
     }
 
     // Characters it has no letter for are left blank.

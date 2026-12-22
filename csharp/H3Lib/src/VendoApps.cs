@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using H3Game.TMPro;
 using H3Lib.Unity;
 using App = H3Game.Footlong.VendOS.App;
@@ -129,10 +131,7 @@ public static unsafe class VendoApps
             Log.Info("  disabled FivR's HighFiveCounter");
         }
 
-        // FivR.Update watches the player's hands and high-fives the page when it's slapped. Nothing else in
-        // an app needs Update; VendOS opens and closes it through plain method calls.
-        app.enabled = false;
-        Log.Info("  disabled FivR's high-five detection");
+        StopHighFives(app);
 
         TMP_Text? tmp = TMP_Text.From(app.GetComponentInChildren(tmpType, true));
         if (tmp == null)
@@ -152,6 +151,27 @@ public static unsafe class VendoApps
         tmp.alignment = TextAlignmentOptions.TopLeft;
         tmp.text = text;
         return size;
+    }
+
+    // FivR.Update watches the player's hands and high-fives the page when it's slapped. Skip it for our
+    // copies. (Disabling the component instead, as H3Lib 0.5.1 did, takes the app off the home screen.)
+    static readonly HashSet<nint> noHighFives = new();
+    static delegate* unmanaged<nint, nint, void> origFivRUpdate;
+
+    static void StopHighFives(App app)
+    {
+        if (origFivRUpdate == null)
+            origFivRUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(FivR.Methods.Update,
+                (delegate* unmanaged<nint, nint, void>)&FivRUpdateHook);
+        // Kept alive so that its address never becomes another FivR's.
+        noHighFives.Add(GcHandle.KeepForever(app));
+        Log.Info("  turned off FivR's high-five detection");
+    }
+
+    [UnmanagedCallersOnly]
+    static void FivRUpdateHook(nint self, nint method)
+    {
+        if (!noHighFives.Contains(self)) origFivRUpdate(self, method);
     }
 
     // --- sprites --------------------------------------------------------------------------------

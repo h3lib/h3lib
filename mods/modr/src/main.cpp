@@ -16,7 +16,7 @@
 #include "h3lib/h3lib.hpp"
 
 #define MOD_ID "modr"
-#define MOD_VERSION "0.2.2"
+#define MOD_VERSION "0.2.3"
 
 H3LIB_MOD(MOD_ID, MOD_VERSION, "MODR")
 

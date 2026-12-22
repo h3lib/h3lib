@@ -18,7 +18,8 @@ of its `modFiles` or `lateModFiles` is loaded (C++ looks at the first `modFiles`
 `<ModData>/modr.cfg` works as in C++: `step=N` (1 copy FivR, 2 name+colour, 3 logo, 4 text) stops after
 step N, `assign=0` keeps FivR's icon.
 
-Status: **0.3.1** ignores slaps on the screen (H3Lib 0.5.1; run 34). **0.3.0**, 2026-12-22, XR simulator, on both the hub vendo and Sandbox Vendo's copy. The log,
+Status: **0.3.2** ignores slaps on the screen and is on the home screen (H3Lib 0.6; run 42). 0.3.1 ignored
+slaps but was missing from the home screen. **0.3.0**, 2026-12-22, XR simulator, on both the hub vendo and Sandbox Vendo's copy. The log,
 and the app's name, colour, position, text layout and page text read back from the game, are the same
 as C++ MODR's (runs 29 and 31) apart from mod names and versions. Not looked at in the hub yet, and
 the `modr.cfg` switches haven't been tried in this version.

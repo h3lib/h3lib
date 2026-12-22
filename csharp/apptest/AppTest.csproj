@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Test mod for vendo apps. Id and version are in mod.json; build with build.ps1. -->
+  <PropertyGroup>
+    <RootNamespace>AppTest</RootNamespace>
+    <H3ModClass>AppTest.AppTestMod</H3ModClass>
+    <H3ModTag>AppTest</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

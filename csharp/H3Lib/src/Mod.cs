@@ -100,5 +100,5 @@ public static unsafe class ModHost
 
 public static class H3LibInfo
 {
-    public const string Version = "0.5.1";
+    public const string Version = "0.6.0";
 }

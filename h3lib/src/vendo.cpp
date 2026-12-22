@@ -1,8 +1,10 @@
 #include "h3lib/vendo.hpp"
 
 #include <cstring>
+#include <vector>
 
 #include "h3lib/gc.hpp"
+#include "h3lib/hook.hpp"
 #include "h3lib/log.hpp"
 
 namespace h3lib::vendo {
@@ -28,6 +30,24 @@ bool g_ready;
 std::string name_of(Il2CppObject* obj) {
     Il2CppString* s = call<Il2CppString*>(m_get_name, obj);
     return s ? to_std(s) : "?";
+}
+
+// FivR.Update watches the player's hands and high-fives the page when it's slapped. Skip it for our
+// copies. (Disabling the component instead, as h3lib 0.1.3 did, takes the app off the home screen.)
+std::vector<void*> g_no_high_fives;
+void (*g_orig_fivr_update)(void*, const MethodInfo*);
+
+void hook_fivr_update(void* self, const MethodInfo* m) {
+    for (void* app : g_no_high_fives)
+        if (app == self) return;
+    g_orig_fivr_update(self, m);
+}
+
+void stop_high_fives(Il2CppObject* app) {
+    if (!g_orig_fivr_update && !hook(find_method(c_fivr, "Update", {}), hook_fivr_update, g_orig_fivr_update)) return;
+    // Kept alive so that its address never becomes another FivR's.
+    g_no_high_fives.push_back(keep_forever(app));
+    H3LIB_LOGI("  turned off FivR's high-five detection");
 }
 
 int child_count(Il2CppObject* t) { return call<int>(m_child_count, t); }
@@ -173,10 +193,7 @@ float set_text_page(void* vendos, Il2CppObject* app, const std::string& text) {
         H3LIB_LOGI("  disabled FivR's HighFiveCounter");
     }
 
-    // FivR.Update watches the player's hands and high-fives the page when it's slapped. Nothing else in
-    // an app needs Update; VendOS opens and closes it through plain method calls.
-    call(m_set_enabled, app, false);
-    H3LIB_LOGI("  disabled FivR's high-five detection");
+    stop_high_fives(app);
 
     Il2CppObject* tmp = call<Il2CppObject*>(m_get_component_in_children, app, type_of(c_tmp_text), true);
     if (!tmp) {

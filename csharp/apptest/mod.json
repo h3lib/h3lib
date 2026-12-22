@@ -1,0 +1,18 @@
+{
+  "_QPVersion": "1.2.0",
+  "name": "Test: vendo apps",
+  "id": "apptest",
+  "author": "Tom",
+  "version": "0.1.0",
+  "packageId": "com.rustltd.h3vr2",
+  "packageVersion": "20261210B",
+  "modloader": "Scotland2",
+  "description": "Test mod for H3Lib's vendo app framework. Not for players.",
+  "modFiles": [
+    "libapptest.so"
+  ],
+  "lateModFiles": [],
+  "libraryFiles": [],
+  "dependencies": [],
+  "fileCopies": []
+}

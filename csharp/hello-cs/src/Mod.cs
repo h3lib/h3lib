@@ -230,10 +230,19 @@ public sealed unsafe class HelloMod : Mod
         var app = new FivR(slapping);
         if (at == Wait)
         {
-            Log.Info($"slap {name}: open {app.IsCurrentApp}, visible {F(app._retainedView?.alpha ?? -1)}, enabled {app.enabled}, hand checks {slapUpdates} in {Wait} frames, page '{Page(app)}'");
+            Log.Info($"slap {name}: on the home screen {OnHomeScreen(slapping)}, open {app.IsCurrentApp}, visible {F(app._retainedView?.alpha ?? -1)}, enabled {app.enabled}, hand checks {slapUpdates} in {Wait} frames, page '{Page(app)}'");
             app.DoHighFive(true);
         }
         if (at == PerApp - 1) Log.Info($"slap {name}: after a high-five, page '{Page(app)}'");
+    }
+
+    static bool OnHomeScreen(nint app)
+    {
+        Il2CppClass launcher = H3Game.Footlong.VendOS.Home.AppLauncher.GameClass;
+        nint found = new VendOS(slapVendOS)._appContainer!.gameObject!.GetComponentsInternal(launcher.TypeObject, true, true, true, false, 0);
+        for (int i = 0; i < Il2Cpp.ArrayLength(found); i++)
+            if (new H3Game.Footlong.VendOS.Home.AppLauncher(Il2Cpp.ArrayData<nint>(found)[i])._app == new App(app)) return true;
+        return false;
     }
 
     static string Page(App app)

@@ -1,4 +1,4 @@
-# H3Lib (C#) 0.5
+# H3Lib (C#) 0.6
 
 Write H3VR2 mods in C#. H3Lib is the C# side of [h3lib](../../h3lib): the same il2cpp access,
 hooks, logging and config, plus typed wrappers for every class of the game's own code, generated
@@ -115,11 +115,36 @@ Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-v
 | `field.Get<T>(obj)` / `Set<T>(obj, value)` | Value-type fields. |
 | `Hook.Install(method, replacement)` | Swaps the method's code pointer; returns the old one to call as the original. Chains with other mods' hooks, C++ or C#. |
 | `GcHandle`, `GcHandle.KeepForever(obj)` | Keep a game object alive across frames. Freeing one crashed before 0.5 (handles are pointers in Unity 6, and were cut to 32 bits). |
+| `VendoApp`, `VendoApp.Register<T>()` | Your own vendo app, built from an empty page: see below. |
+| `GameDelegate.UnityAction(target, action)` | A C# `Action` as a delegate the game can call, for `button.onClick!.AddListener(...)`. |
 | `VendoApps.Add(vendos, new AppSpec(name, color, icon, text))` | Adds an app to a vendo: a copy of FivR with your name, colour, icon and text page. Call it from a `VendOS.Start` hook, before the original. The single steps (`CopyFivR`, `SetNameColor`, `SetTextPage`...) are public too; [modr-cs](../modr-cs) uses them. |
 | `VendoApps.MakeSprite(w, h, pixels)` | A sprite from RGBA pixels, bottom row first, safe to use as an app icon. |
 | `Il2Cpp.String(s)`, `Il2Cpp.ToManaged(str)` | Game strings to and from C#. |
 | `Il2Cpp.ClassOf(obj)`, `Unbox<T>`, `ArrayData<T>`, `ArrayLength` | |
 | `Config.Load(path)`, `ModData.Path`, `ModData.Combine(rel)` | `key=value` config files, same format as the C++ one. `ModData.Path` is `/sdcard/ModData/com.rustltd.h3vr2`. |
+
+### Vendo apps
+
+```csharp
+sealed class MyApp : VendoApp
+{
+    public MyApp() : base("MYAPP", new Color(0.2f, 0.6f, 0.3f)) { }
+
+    protected override void Build(VendoPage page)
+    {
+        page.Title("My app");
+        VendoText status = page.Text("Not pressed yet.");
+        page.Button("Press me", () => status.Text = "Pressed.");
+    }
+}
+
+protected override void OnLoad() => VendoApp.Register<MyApp>();   // in the mod class
+```
+
+Every vendo gets its own instance. Items stack from the top of a 512 x 230 page; there is no scrolling
+yet, and a page that is too full logs a warning. The launcher icon is the name in block letters unless
+you override `MakeIcon`. Exceptions in a button's action are logged. `Open()` shows the app.
+[apptest](../apptest) is a complete example. Unlike `VendoApps.Add`, nothing is copied from FivR.
 
 ### Wrappers
 

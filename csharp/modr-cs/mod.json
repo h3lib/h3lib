@@ -3,7 +3,7 @@
   "name": "MODR (C#)",
   "id": "modrcs",
   "author": "Tom",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "packageId": "com.rustltd.h3vr2",
   "packageVersion": "20261210B",
   "modloader": "Scotland2",

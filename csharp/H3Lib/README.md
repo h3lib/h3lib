@@ -102,6 +102,25 @@ generates the exports (`obj\H3ModEntry.g.cs`) and compiles H3Lib's sources into 
 Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-vendo-cs)
 (Sandbox Vendo in C#).
 
+## The right moment
+
+`GameLoop` runs your code on Unity's thread. Call it from anywhere, `OnLoad` included:
+
+```csharp
+protected override void OnLoad()
+{
+    GameLoop.WhenPlayerAppears(player => player.ListenOnTakeDamage(d => ...));   // each new player object
+    GameLoop.WhenSceneChanges(scene => Log.Info($"now in {scene.Name}"));        // "Start Screen", "Hub", ...
+    GameLoop.EveryFrame(() => ...);
+    GameTimer t = GameLoop.Every(5, () => ...);   // seconds of game time; t.Stop() ends it
+    GameLoop.After(2, () => ...);                 // once
+    GameLoop.Run(() => ...);                      // once, in the next frame
+}
+```
+
+It needs a player to be there, which is so in the start screen and the hub. The scene is the game's
+`SceneDef`; Unity's own name for a scene is only a code.
+
 ## Game events
 
 The wrappers have a `Listen` method for every event of the game whose arguments they can read, and for
@@ -117,7 +136,8 @@ grab.Stop();
 ```
 
 They belong to one object: listen on each gun you care about. Call them on Unity's thread. An exception
-in your function is logged and doesn't stop other listeners.
+in your function is logged and doesn't stop other listeners. For the player, use `WhenPlayerAppears` above:
+the hub has another player object than the start screen.
 
 Some events ask for a value that you may change:
 
@@ -238,8 +258,7 @@ Put text from a file or a player through `VendoText.Plain` before showing it, so
 build puts it into the mod. Without one, the launcher shows the name in block letters.
 [make-icons.ps1](../../tools/make-icons.ps1) draws ours.
 
-**Every frame, and sounds.** `GameLoop.EveryFrame(() => ...)` runs while there is a player.
-`GameSound.Load(path).Play(0.5f)` plays a .wav, .ogg or .mp3, once the game runs; `GameSound.WriteTone` makes a beep.
+**Sounds.** `GameSound.Load(path).Play(0.5f)` plays a .wav, .ogg or .mp3, once the game runs; `GameSound.WriteTone` makes a beep.
 
 [apptest](../apptest) uses all of this.
 

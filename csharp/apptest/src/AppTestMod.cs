@@ -99,6 +99,7 @@ public sealed unsafe class AppTestMod : Mod
         GameLoop.EveryFrame(() => frames++);
         GameLoop.EveryFrame(() => { failing++; throw new InvalidOperationException("on purpose, every frame"); });
         GameLoop.EveryFrame(() => framesAfter++);
+        Moments.Listen();
         Log.Info("hooked");
     }
 
@@ -237,6 +238,7 @@ public sealed unsafe class AppTestMod : Mod
                 Lists.Run(os, Check);
                 References.Run(os, Check);
                 Events.Run(os, Check);
+                Moments.Run(Check);
                 Check($"every frame: {frames} times, a failing one {failing}, one after it {framesAfter}", frames > 100 && failing == 1 && framesAfter == frames);
                 d.MainShown = 0;
                 break;

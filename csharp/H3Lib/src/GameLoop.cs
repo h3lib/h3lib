@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
 namespace H3Lib;
@@ -11,31 +10,36 @@ namespace H3Lib;
 // An exception is logged and stops that function from being called again, so it can't fill the log.
 public static unsafe class GameLoop
 {
-    static readonly List<Action> actions = new();
+    static readonly object adding = new();
+    // Replaced, never changed: a mod may add while the game's thread goes through it.
+    static volatile Action[] actions = [];
     static delegate* unmanaged<nint, nint, void> origUpdate;
 
     public static void EveryFrame(Action action)
     {
-        actions.Add(action);
-        if (origUpdate == null)
-            origUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(H3Game.Footlong.Player.Methods.Update,
-                (delegate* unmanaged<nint, nint, void>)&UpdateHook);
+        lock (adding)
+        {
+            actions = [.. actions, action];
+            if (origUpdate == null)
+                Hook.Install(H3Game.Footlong.Player.Methods.Update,
+                    (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
+        }
     }
 
     [UnmanagedCallersOnly]
     static void UpdateHook(nint self, nint method)
     {
         origUpdate(self, method);
-        for (int i = 0; i < actions.Count; i++)
+        foreach (Action action in actions)
         {
             try
             {
-                actions[i]();
+                action();
             }
             catch (Exception e)
             {
                 Log.Error("in an every-frame function; it won't run again", e);
-                actions.RemoveAt(i--);
+                lock (adding) actions = Array.FindAll(actions, a => a != action);
             }
         }
     }

@@ -95,9 +95,14 @@ public sealed unsafe class AppTestMod : Mod
         for (int i = 0; i < FillerApp.Count; i++) VendoApp.Register<FillerApp>();
         press = Config.Load(ModData.Combine("apptest.cfg")).Get("press");
         vendo2 = Config.Load(ModData.Combine("apptest.cfg")).GetInt("vendo", 1) == 2;
-        origUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(H3Game.Footlong.Player.Methods.Update, (delegate* unmanaged<nint, nint, void>)&UpdateHook);
+        Hook.Install(H3Game.Footlong.Player.Methods.Update, (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
+        GameLoop.EveryFrame(() => frames++);
+        GameLoop.EveryFrame(() => { failing++; throw new InvalidOperationException("on purpose, every frame"); });
+        GameLoop.EveryFrame(() => framesAfter++);
         Log.Info("hooked");
     }
+
+    static int frames, failing, framesAfter;
 
     [UnmanagedCallersOnly]
     static void UpdateHook(nint self, nint method)
@@ -229,6 +234,7 @@ public sealed unsafe class AppTestMod : Mod
                 StartCamera(os);
                 StructHooks.Run(Check);
                 VirtualHooks.Run(os, d.App, Check);
+                Check($"every frame: {frames} times, a failing one {failing}, one after it {framesAfter}", frames > 100 && failing == 1 && framesAfter == frames);
                 d.MainShown = 0;
                 break;
             case 3:

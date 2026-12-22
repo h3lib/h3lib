@@ -22,11 +22,19 @@ static unsafe class VirtualHooks
     static void Closed(nint self, nint m) { calls.Add("closed " + Il2Cpp.ClassOf(self).Name); closed(self, m); }
 
     public static void InstallEarly() =>
-        closed = (delegate* unmanaged<nint, nint, void>)Hook.Install(App.GameClass.Method("Closed"), (delegate* unmanaged<nint, nint, void>)&Closed);
+        Hook.Install(App.GameClass.Method("Closed"), (delegate* unmanaged<nint, nint, void>)&Closed, o => closed = (delegate* unmanaged<nint, nint, void>)o);
 
     public static void Run(VendOS os, App ours, Action<string, bool> check)
     {
-        opened = (delegate* unmanaged<nint, nint, void>)Hook.Install(App.GameClass.Method("Opened"), (delegate* unmanaged<nint, nint, void>)&Opened);
+        Il2CppMethod method = App.GameClass.Method("Opened");
+        bool live = true;
+        Hook.Install(method, (delegate* unmanaged<nint, nint, void>)&Opened, o =>
+        {
+            opened = (delegate* unmanaged<nint, nint, void>)o;
+            live = *(nint*)method.Ptr != o;
+        });
+        check("the original is stored before the hook is live", !live);
+        check("then the hook is live", *(nint*)method.Ptr == (nint)(delegate* unmanaged<nint, nint, void>)&Opened);
         var fivr = new App(os._appContainer!.GetComponentInChildren(H3Game.Footlong.VendOS.FivR.FivR.GameClass.TypeObject, true)!);
         calls.Clear();
         os.NavigateAppState(ours, 0);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace H3Lib;
 
@@ -26,27 +27,39 @@ namespace H3Lib;
 //       origStart(self, method);
 //   }
 //
-//   origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.StartMethod,
-//                   (delegate* unmanaged<nint, nint, void>)&StartHook);
+//   Hook.Install(VendOS.Methods.Start, (delegate* unmanaged<nint, nint, void>)&StartHook,
+//       o => origStart = (delegate* unmanaged<nint, nint, void>)o);
 //
 // The hook's signature is the method's as compiled: self first (instance methods), then the
 // parameters (objects as nint, value types as themselves), then the MethodInfo* as the last nint.
 // An exception escaping an [UnmanagedCallersOnly] method kills the game, so catch everything.
 public static unsafe class Hook
 {
-    // Installs the hook and returns the code pointer it replaced: cast it to your function pointer
-    // type and call it to run the original (and any hooks installed before yours).
-    public static nint Install(Il2CppMethod method, void* replacement)
+    // Installs the hook. keepOriginal gets the code pointer it replaces, before the hook can run: cast
+    // it to your function pointer type and call it to run the original (and any hooks installed before yours).
+    public static void Install(Il2CppMethod method, void* replacement, Action<nint> keepOriginal)
     {
         if (method.IsNull) throw new ArgumentException("Hook.Install: null method");
         if (replacement == null) throw new ArgumentException("Hook.Install: null replacement");
         nint* mi = (nint*)method.Ptr;
         nint orig = mi[0];
+        if (orig == 0) throw new ArgumentException($"Hook.Install: {method} has no compiled code");
+        keepOriginal(orig);
+        // The game's threads must see what keepOriginal wrote before they see the hook.
+        Interlocked.MemoryBarrier();
         bool same = mi[1] == orig;   // else it is a value type's method, which virtual calls reach through a stub
         if (same) mi[1] = (nint)replacement;
         mi[0] = (nint)replacement;
         if (same) PatchVirtual(method, (nint)replacement);
-        return orig;
+    }
+
+    // The same, returning the code pointer it replaced. The game may call your hook before you have
+    // stored that, so only use it where the method can't be running yet.
+    public static nint Install(Il2CppMethod method, void* replacement)
+    {
+        nint original = 0;
+        Install(method, replacement, o => original = o);
+        return original;
     }
 
     // --- virtual calls ---------------------------------------------------------------------------

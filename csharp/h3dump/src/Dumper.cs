@@ -42,7 +42,7 @@ public sealed unsafe class Dumper : Mod
     {
         Log.Info($"load on thread {gettid()}");
         Il2CppMethod update = Il2CppClass.Find("Footlong", "MainMenuController").Method("Update");
-        origUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(update, (delegate* unmanaged<nint, nint, void>)&UpdateHook);
+        Hook.Install(update, (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
         Log.Info("waiting for MainMenuController.Update");
     }
 

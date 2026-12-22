@@ -169,17 +169,21 @@ public abstract unsafe class VendoApp(string name, Color color)
 
     // --- registering -----------------------------------------------------------------------------
 
-    static readonly List<Func<VendoApp>> registered = new();
+    static readonly object registering = new();
+    static volatile Func<VendoApp>[] registered = [];   // replaced, never changed: a vendo may be starting
     static delegate* unmanaged<nint, nint, void> origStart;
 
     // Adds the app to every vendo that starts from now on. Call from OnLoad.
     public static void Register<T>() where T : VendoApp, new()
     {
         VendoApps.Init();
-        registered.Add(() => new T());
-        if (origStart == null)
-            origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.Methods.Start,
-                (delegate* unmanaged<nint, nint, void>)&StartHook);
+        lock (registering)
+        {
+            registered = [.. registered, () => new T()];
+            if (origStart == null)
+                Hook.Install(VendOS.Methods.Start,
+                    (delegate* unmanaged<nint, nint, void>)&StartHook, o => origStart = (delegate* unmanaged<nint, nint, void>)o);
+        }
     }
 
     [UnmanagedCallersOnly]

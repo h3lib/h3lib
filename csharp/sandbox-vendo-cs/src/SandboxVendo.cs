@@ -42,8 +42,8 @@ public sealed unsafe class SandboxVendo : Mod
         _ = UnityEngine.Object.GameClass;
 
         // Chains with other mods hooking VendOS.Start (MODR): each calls the pointer it found.
-        origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.Methods.Start,
-            (delegate* unmanaged<nint, nint, void>)&StartHook);
+        Hook.Install(VendOS.Methods.Start,
+            (delegate* unmanaged<nint, nint, void>)&StartHook, o => origStart = (delegate* unmanaged<nint, nint, void>)o);
         Log.Info("hooked VendOS.Start");
     }
 

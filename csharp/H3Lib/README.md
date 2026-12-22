@@ -75,8 +75,8 @@ public sealed unsafe class MyMod : Mod
 
     protected override void OnLoad()
     {
-        origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.Methods.Start,
-            (delegate* unmanaged<nint, nint, void>)&StartHook);
+        Hook.Install(VendOS.Methods.Start,
+            (delegate* unmanaged<nint, nint, void>)&StartHook, o => origStart = (delegate* unmanaged<nint, nint, void>)o);
         Log.Info("hooked VendOS.Start");
     }
 
@@ -122,7 +122,7 @@ Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-v
 | `method.Invoke(self, args...)` | Through `il2cpp_runtime_invoke`: game exceptions become `Il2CppException`. Objects as their pointer, value types as a pointer to the value (`Arg.Of(&v)`). Returns the result object (boxed for value types: `Il2Cpp.Unbox<T>`). Checks the argument count. |
 | `field.GetObject(obj)` / `SetObject(obj, value)` | Fields holding objects (classes, strings, arrays). |
 | `field.Get<T>(obj)` / `Set<T>(obj, value)` | Value-type fields. |
-| `Hook.Install(method, replacement)` | Swaps the method's code pointer; returns the old one to call as the original. Chains with other mods' hooks, C++ or C#. |
+| `Hook.Install(method, replacement, o => orig = ...)` | Swaps the method's code pointer; hands you the old one first, to call as the original. Chains with other mods' hooks, C++ or C#. |
 | `GcHandle`, `GcHandle.KeepForever(obj)` | Keep a game object alive across frames. Freeing one crashed before 0.5 (handles are pointers in Unity 6, and were cut to 32 bits). |
 | `VendoApp`, `VendoApp.Register<T>()` | Your own vendo app, built from an empty page: see below. |
 | `GameDelegate.UnityAction(target, action)` | A C# `Action` as a delegate the game can call, for `button.onClick!.AddListener(...)`. |

@@ -161,8 +161,8 @@ public static unsafe class VendoApps
     static void StopHighFives(App app)
     {
         if (origFivRUpdate == null)
-            origFivRUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(FivR.Methods.Update,
-                (delegate* unmanaged<nint, nint, void>)&FivRUpdateHook);
+            Hook.Install(FivR.Methods.Update,
+                (delegate* unmanaged<nint, nint, void>)&FivRUpdateHook, o => origFivRUpdate = (delegate* unmanaged<nint, nint, void>)o);
         // Kept alive so that its address never becomes another FivR's.
         noHighFives.Add(GcHandle.KeepForever(app));
         Log.Info("  turned off FivR's high-five detection");

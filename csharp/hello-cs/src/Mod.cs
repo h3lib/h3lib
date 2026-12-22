@@ -24,12 +24,12 @@ public sealed unsafe class HelloMod : Mod
 
     protected override void OnLoad()
     {
-        origStart = (delegate* unmanaged<nint, nint, void>)Hook.Install(VendOS.Methods.Start,
-            (delegate* unmanaged<nint, nint, void>)&StartHook);
-        origPlayerUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(H3Game.Footlong.Player.Methods.Update,
-            (delegate* unmanaged<nint, nint, void>)&PlayerUpdateHook);
-        origFivRUpdate = (delegate* unmanaged<nint, nint, void>)Hook.Install(FivR.Methods.Update,
-            (delegate* unmanaged<nint, nint, void>)&FivRUpdateHook);
+        Hook.Install(VendOS.Methods.Start,
+            (delegate* unmanaged<nint, nint, void>)&StartHook, o => origStart = (delegate* unmanaged<nint, nint, void>)o);
+        Hook.Install(H3Game.Footlong.Player.Methods.Update,
+            (delegate* unmanaged<nint, nint, void>)&PlayerUpdateHook, o => origPlayerUpdate = (delegate* unmanaged<nint, nint, void>)o);
+        Hook.Install(FivR.Methods.Update,
+            (delegate* unmanaged<nint, nint, void>)&FivRUpdateHook, o => origFivRUpdate = (delegate* unmanaged<nint, nint, void>)o);
         Log.Info($"hooked {VendOS.Methods.Start}");
     }
 

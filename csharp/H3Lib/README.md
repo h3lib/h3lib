@@ -1,4 +1,4 @@
-# H3Lib (C#) 0.9
+# H3Lib (C#) 0.10
 
 Write H3VR2 mods in C#. H3Lib is the C# side of [h3lib](../../h3lib): the same il2cpp access,
 hooks, logging and config, plus typed wrappers for every class of the game's own code, generated
@@ -22,7 +22,8 @@ logs that match the C++ ones.
 
 ## A mod
 
-The quick way, which makes `csharp\mymod` with a vendo app that has a button, a switch and a slider:
+The quick way, which makes `csharp\mymod` with a vendo app: a button that gives you a gun,
+a switch to be told what you pick up, and a slider:
 
 ```powershell
 .\tools\new-mod.ps1 "My Mod"

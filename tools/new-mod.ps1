@@ -48,6 +48,7 @@ param([string]$Ndk = $env:ANDROID_NDK_HOME)
 & "$PSScriptRoot\..\H3Lib\build-mod.ps1" -ModDir $PSScriptRoot -Ndk $Ndk
 '@
 $files["src\$modClass.cs"] = @'
+using H3Game.Footlong.Content;
 using H3Lib;
 using H3Lib.Unity;
 
@@ -55,28 +56,48 @@ namespace @CLASS@;
 
 public sealed class @MODCLASS@ : Mod
 {
-    protected override void OnLoad() => VendoApp.Register<@CLASS@App>();
+    // Runs while the game is still loading, so ask here to be called later.
+    protected override void OnLoad()
+    {
+        VendoApp.Register<@CLASS@App>();
+        GameLoop.WhenPlayerAppears(player =>
+        {
+            player.LeftInteractionHand!.ListenOnGrabbed((_, thing, _) => Grabbed(thing));
+            player.RightInteractionHand!.ListenOnGrabbed((_, thing, _) => Grabbed(thing));
+        });
+    }
+
+    static void Grabbed(H3Game.Footlong.Interactable? thing)
+    {
+        if (thing == null || !@CLASS@App.TellGrabs) return;
+        ItemDef? item = GameItems.Of(thing.gameObject!);
+        if (item != null) GameMessage.Show("You picked up", VendoText.Plain(GameItems.NameOf(item)));
+    }
 }
 
 // Settings are saved in <ModData>/@CFG@.cfg.
 // For a launcher picture, add icons/@APP@.png (512 x 128, white on transparent).
 public sealed class @CLASS@App : VendoApp
 {
-    int _pressed;
+    public static bool TellGrabs { get; private set; }
 
-    public @CLASS@App() : base("@APP@", new Color(0.20f, 0.55f, 0.35f)) { }
+    int _given;
+
+    public @CLASS@App() : base("@APP@", new Color(0.20f, 0.55f, 0.35f)) => TellGrabs = Settings.GetBool("tell_grabs", false);
 
     protected override void Build(VendoPage page)
     {
         page.Title("@APP@");
-        VendoText status = page.Text("Not pressed yet.");
-        page.Button("Press me", () =>
+        VendoText status = page.Text("Nothing given yet.");
+        page.Button("Give me a gun", () =>
         {
-            status.Text = $"Pressed {++_pressed} times.";
-            Log.Info($"pressed {_pressed} times, switch is {Settings.GetBool("switch", false)}");
+            ItemDef? gun = GameItems.Find("AK-74");
+            if (gun == null || GameItems.SpawnInFront(gun) == null) return;
+            status.Text = $"Guns given: {++_given}.";
+            Log.Info($"gave {GameItems.NameOf(gun)}");
         });
         VendoGroup grid = page.Grid();
-        grid.Toggle("A switch", "switch", false);
+        grid.Toggle("Say what I grab", "tell_grabs", false, on => TellGrabs = on);
         grid.Slider("A number", 0, 10, "number", 5, whole: true);
     }
 }

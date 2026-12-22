@@ -259,8 +259,8 @@ A struct property returns a copy, as in any C#: change the copy and assign it ba
   member usually means that.
 
 - **`load()` runs on a thread il2cpp's GC doesn't know.** The loader calls it on the process's main
-  thread (tid = pid), not Unity's. If game code allocates enough there to start a garbage collection,
-  il2cpp aborts ("Collecting from unknown thread"). Finding classes and installing hooks is fine;
+  thread (tid = pid), not Unity's. The game aborts if its garbage collector starts on a thread it doesn't
+  know, so H3Lib introduces this one while your code runs. Finding classes and installing hooks is fine;
   for heavy work (or creating game objects), hook something Unity calls, such as an `Update`, and do
   it there the first time (see `csharp/h3dump`).
 

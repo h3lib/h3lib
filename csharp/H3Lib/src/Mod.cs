@@ -75,7 +75,7 @@ public static unsafe class ModHost
                 _mod = null;
                 return;
             }
-            _mod.RunLoad();
+            OnGameThread(_mod.RunLoad);
         }
         catch (Exception e)
         {
@@ -84,12 +84,27 @@ public static unsafe class ModHost
         }
     }
 
+    // The loader calls us on a thread the game's garbage collector doesn't know. Were it to start there,
+    // because we or a class we look up needs memory, it would abort the game. So introduce the thread.
+    static void OnGameThread(Action run)
+    {
+        nint attached = Il2Cpp.Api.thread_current() == 0 ? Il2Cpp.Api.thread_attach(Il2Cpp.Api.domain_get()) : 0;
+        try
+        {
+            run();
+        }
+        finally
+        {
+            if (attached != 0) Il2Cpp.Api.thread_detach(attached);
+        }
+    }
+
     public static void LateLoad()
     {
         if (_mod == null) return;
         try
         {
-            _mod.RunLateLoad();
+            OnGameThread(_mod.RunLateLoad);
         }
         catch (Exception e)
         {

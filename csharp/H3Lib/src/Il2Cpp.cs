@@ -15,6 +15,10 @@ public static unsafe class Il2Cpp
     internal static class Api
     {
         public static delegate* unmanaged<nint> domain_get;
+        public static delegate* unmanaged<nint> thread_current;
+        public static delegate* unmanaged<nint, nint> thread_attach;
+        public static delegate* unmanaged<nint, void> thread_detach;
+        public static delegate* unmanaged<int, void> gc_collect;
         public static delegate* unmanaged<nint, nuint*, nint*> domain_get_assemblies;
         public static delegate* unmanaged<nint, nint> assembly_get_image;
         public static delegate* unmanaged<nint, byte*, byte*, nint> class_from_name;
@@ -123,6 +127,10 @@ public static unsafe class Il2Cpp
         Api.method_is_generic = (delegate* unmanaged<nint, bool>)R("method_is_generic");
         Api.method_get_class = (delegate* unmanaged<nint, nint>)R("method_get_class");
         Api.type_get_name = (delegate* unmanaged<nint, byte*>)R("type_get_name");
+        Api.thread_current = (delegate* unmanaged<nint>)R("thread_current");
+        Api.thread_attach = (delegate* unmanaged<nint, nint>)R("thread_attach");
+        Api.thread_detach = (delegate* unmanaged<nint, void>)R("thread_detach");
+        Api.gc_collect = (delegate* unmanaged<int, void>)R("gc_collect");
         Api.type_get_object = (delegate* unmanaged<nint, nint>)R("type_get_object");
         Api.object_new = (delegate* unmanaged<nint, nint>)R("object_new");
         Api.object_get_class = (delegate* unmanaged<nint, nint>)R("object_get_class");

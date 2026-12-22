@@ -46,6 +46,23 @@ private:
     void* handle_ = nullptr;
 };
 
+// Put one at the top of load(). The loader calls it on a thread the game's GC doesn't know; if a
+// collection happens to start there, the game aborts. This introduces the thread until load() returns.
+class GameThread {
+public:
+    GameThread() {
+        if (il2cpp::init() && !il2cpp::api::thread_current()) attached_ = il2cpp::api::thread_attach(il2cpp::api::domain_get());
+    }
+    ~GameThread() {
+        if (attached_) il2cpp::api::thread_detach(attached_);
+    }
+    GameThread(const GameThread&) = delete;
+    GameThread& operator=(const GameThread&) = delete;
+
+private:
+    void* attached_ = nullptr;
+};
+
 // Takes a strong handle that is never freed, and returns obj. For objects handed to the game that
 // must live as long as the game uses them (a few per vendo).
 template <typename T>

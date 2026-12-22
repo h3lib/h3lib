@@ -80,6 +80,13 @@ public sealed unsafe class AppTestMod : Mod
 
     protected override void OnLoad()
     {
+        // apptest.cfg "gc=on": the game's garbage collector starts while mods load, which is rare otherwise.
+        if (Config.Load(ModData.Combine("apptest.cfg")).GetBool("gc", false))
+        {
+            Log.Info($"collecting; thread known to the game: {Il2Cpp.Api.thread_current() != 0}");
+            for (int i = 0; i < 3; i++) Il2Cpp.Api.gc_collect(2);
+            Log.Info("collected");
+        }
         // As if the player had changed one setting before.
         File.WriteAllText(ModData.Combine("testr.cfg"), "# keep me\ngravity = 0.5\nmotto = hello there\n");
         VirtualHooks.InstallEarly();
@@ -389,6 +396,9 @@ public sealed unsafe class AppTestMod : Mod
         UnityEngine.Camera? eyes = os._shootUIHandler!._camera;
         Vector3 at = eyes == null ? default : eyes.WorldToViewportPoint(Center(t));
         Log.Info($"clicking {t.name}: in view at {F(at.x)}, {F(at.y)}, {F(at.z)} m away, camera {eyes?.name}");
+        // It ignores clicks the player can't see. Someone at the PC can move the simulated player.
+        if (eyes != null && (at.z <= 0 || at.x is < 0 or > 1 || at.y is < 0 or > 1))
+            Check("the player has moved and can't see the screen, so this click won't work; RUN THE TEST AGAIN", false);
         os._shootUIHandler.SendClick(Center(t));
     }
 

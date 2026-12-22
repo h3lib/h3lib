@@ -10,6 +10,9 @@ namespace h3lib::il2cpp {
 
 namespace api {
 Il2CppDomain* (*domain_get)();
+void* (*thread_current)();
+void* (*thread_attach)(Il2CppDomain*);
+void (*thread_detach)(void*);
 const Il2CppAssembly** (*domain_get_assemblies)(const Il2CppDomain*, size_t*);
 const Il2CppImage* (*assembly_get_image)(const Il2CppAssembly*);
 Il2CppClass* (*class_from_name)(const Il2CppImage*, const char*, const char*);
@@ -65,6 +68,9 @@ bool init() {
     bool ok = true;
 #define R(n) ok &= resolve(lib, "il2cpp_" #n, api::n)
     R(domain_get);
+    R(thread_current);
+    R(thread_attach);
+    R(thread_detach);
     R(domain_get_assemblies);
     R(assembly_get_image);
     R(class_from_name);

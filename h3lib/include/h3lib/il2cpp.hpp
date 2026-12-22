@@ -31,6 +31,9 @@ namespace h3lib::il2cpp {
 
 namespace api {
 extern Il2CppDomain* (*domain_get)();
+extern void* (*thread_current)();
+extern void* (*thread_attach)(Il2CppDomain*);
+extern void (*thread_detach)(void*);
 extern const Il2CppAssembly** (*domain_get_assemblies)(const Il2CppDomain*, size_t*);
 extern const Il2CppImage* (*assembly_get_image)(const Il2CppAssembly*);
 extern Il2CppClass* (*class_from_name)(const Il2CppImage*, const char*, const char*);

@@ -12,7 +12,7 @@
 #include "h3lib/h3lib.hpp"
 
 #define MOD_ID "sandboxvendo"
-#define MOD_VERSION "0.2.0"
+#define MOD_VERSION "0.2.1"
 
 H3LIB_MOD(MOD_ID, MOD_VERSION, "SandboxVendo")
 
@@ -209,6 +209,7 @@ bool install() {
 }  // namespace
 
 H3LIB_EXPORT void load() {
+    h3lib::GameThread known;
     if (install()) {
         LOGI("hooked VendOS.Start");
     } else {

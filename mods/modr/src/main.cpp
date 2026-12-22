@@ -16,7 +16,7 @@
 #include "h3lib/h3lib.hpp"
 
 #define MOD_ID "modr"
-#define MOD_VERSION "0.2.3"
+#define MOD_VERSION "0.2.4"
 
 H3LIB_MOD(MOD_ID, MOD_VERSION, "MODR")
 
@@ -253,6 +253,7 @@ bool install() {
 }  // namespace
 
 H3LIB_EXPORT void load() {
+    h3lib::GameThread known;
     if (install()) {
         LOGI("hooked VendOS.Start");
     } else {

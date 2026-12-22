@@ -12,6 +12,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if (-not $Ndk) { $Ndk = 'D:\Android\android-ndk-r30' }
 if (-not (Test-Path $Ndk)) { throw "Android NDK not found. Pass -Ndk <path> or set ANDROID_NDK_HOME." }
+if (-not (Test-Path $Dotnet) -and ($found = Get-Command dotnet.exe -ErrorAction SilentlyContinue)) { $Dotnet = $found.Source }
 if (-not (Test-Path $Dotnet)) { throw ".NET SDK not found at $Dotnet. Pass -Dotnet <path to dotnet.exe>." }
 $bin = Join-Path $Ndk 'toolchains\llvm\prebuilt\windows-x86_64\bin'
 $lib = $PSScriptRoot

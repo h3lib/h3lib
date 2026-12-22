@@ -1,5 +1,7 @@
 # The guide to the game's classes
 
+For mods in C# with [H3Lib](../../csharp/H3Lib/README.md); all code in it is C#. How to do common things is in the [recipes](recipes.md).
+
 One page with every class of H3VR2's own code: what it is for, its members, its name in H3Lib, the
 events you can listen to, and which classes use it. Make it, then double-click `index.html`; it works
 offline.

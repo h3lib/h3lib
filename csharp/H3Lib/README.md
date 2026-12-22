@@ -2,9 +2,8 @@
 
 Looking for what a class of the game does, or how to do something? See the [guide and recipes](../../docs/guide/README.md).
 
-Write H3VR2 mods in C#. H3Lib is the C# side of [h3lib](../../h3lib): the same il2cpp access,
-hooks, logging and config, plus typed wrappers for every class of the game's own code, generated
-from its metadata, so game code reads like C#:
+The library for writing H3VR2 mods, in C#: vendo apps, menus, hooks, logging and settings, and typed
+wrappers for every class of the game's own code, generated from its metadata, so game code reads like C#:
 
 ```csharp
 using VendOS = H3Game.Footlong.VendOS.VendOS;

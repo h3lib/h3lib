@@ -41685,6 +41685,9 @@ namespace H3Game.UnityEngine.InputSystem.LowLevel
         /// <summary>Calls your function when m_OnBeforeUpdate is raised.</summary>
         public global::H3Lib.GameListener ListenM_OnBeforeUpdate(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType> action) =>
             global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnBeforeUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType>())));
+        /// <summary>Calls your function when m_OnUpdate is raised.</summary>
+        public global::H3Lib.GameListener ListenM_OnUpdate(global::System.Action<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType, global::H3Lib.Changeable<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventBuffer>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.InputSystem.LowLevel.InputUpdateType>()), v.Changeable<global::H3Game.UnityEngine.InputSystem.LowLevel.InputEventBuffer>()));
         /// <summary>Calls your function when m_ShutdownMethod is raised.</summary>
         public global::H3Lib.GameListener ListenM_ShutdownMethod(global::System.Action action) =>
             global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_ShutdownMethod", (ref global::H3Lib.EventValues v) => action());

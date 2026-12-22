@@ -81977,6 +81977,9 @@ namespace H3Game.UnityEngine.UIElements.Layout
         public static global::H3Game.UnityEngine.UIElements.Layout.InvokeBaselineFunctionDelegate? s_InvokeBaselineDelegate { get => global::H3Game.UnityEngine.UIElements.Layout.InvokeBaselineFunctionDelegate.From(_f3.GetStaticObject()); set => _f3.SetStaticObject((nint)value); }
         public static nint s_InvokeMeasureFunction { get => _f4.GetStatic<nint>(); set => _f4.SetStatic(value); }
         public static nint s_InvokeBaselineFunction { get => _f5.GetStatic<nint>(); set => _f5.SetStatic(value); }
+        /// <summary>Calls your function when s_InvokeMeasureDelegate is raised.</summary>
+        public static global::H3Lib.GameListener ListenS_InvokeMeasureDelegate(global::System.Action<global::H3Lib.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutNode>, float, global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode, float, global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode, global::H3Lib.Changeable<nint>, global::H3Lib.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutSize>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_InvokeMeasureDelegate", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutNode>(), v.Floats(global::H3Lib.GameItem.Value<float>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode>()), v.Floats(global::H3Lib.GameItem.Value<float>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UIElements.Layout.LayoutMeasureMode>()), v.Changeable<nint>(), v.Changeable<global::H3Game.UnityEngine.UIElements.Layout.LayoutSize>()));
         /// <summary>The game methods of LayoutDelegates, for Hook.Install.</summary>
         public static class Methods
         {

@@ -4447,6 +4447,9 @@ namespace H3Game.UnityEngine
         /// <summary>Calls your function when lowMemory is raised.</summary>
         public static global::H3Lib.GameListener ListenLowMemory(global::System.Action action) =>
             global::H3Lib.GameEvent.Listen(M.Class, 0, "lowMemory", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when memoryUsageChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenMemoryUsageChanged(global::System.Action<global::H3Lib.Changeable<global::H3Game.UnityEngine.ApplicationMemoryUsageChange>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "memoryUsageChanged", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Game.UnityEngine.ApplicationMemoryUsageChange>()));
         /// <summary>Calls your function when onBeforeRender is raised.</summary>
         public static global::H3Lib.GameListener ListenOnBeforeRender(global::System.Action action) =>
             global::H3Lib.GameEvent.Listen(M.Class, 0, "onBeforeRender", (ref global::H3Lib.EventValues v) => action());
@@ -58930,6 +58933,12 @@ namespace H3Game.UnityEngine.Rendering
         public nint m_Ptr { get => _f0.Get<nint>(Ptr); set => _f0.Set(Ptr, value); }
         public static global::H3Game.UnityEngine.Rendering.GPUDrivenRendererDataNativeCallback? s_NativeRendererCallback { get => global::H3Game.UnityEngine.Rendering.GPUDrivenRendererDataNativeCallback.From(_f1.GetStaticObject()); set => _f1.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.Rendering.GPUDrivenLODGroupDataNativeCallback? s_NativeLODGroupCallback { get => global::H3Game.UnityEngine.Rendering.GPUDrivenLODGroupDataNativeCallback.From(_f2.GetStaticObject()); set => _f2.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when s_NativeLODGroupCallback is raised.</summary>
+        public static global::H3Lib.GameListener ListenS_NativeLODGroupCallback(global::System.Action<global::H3Lib.Changeable<global::H3Game.UnityEngine.Rendering.GPUDrivenLODGroupDataNative>, global::H3Game.UnityEngine.Rendering.GPUDrivenLODGroupDataCallback?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_NativeLODGroupCallback", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Game.UnityEngine.Rendering.GPUDrivenLODGroupDataNative>(), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Rendering.GPUDrivenLODGroupDataCallback.From))));
+        /// <summary>Calls your function when s_NativeRendererCallback is raised.</summary>
+        public static global::H3Lib.GameListener ListenS_NativeRendererCallback(global::System.Action<global::H3Lib.Changeable<global::H3Game.UnityEngine.Rendering.GPUDrivenRendererGroupDataNative>, global::H3Lib.GameList<global::H3Game.UnityEngine.Mesh?>?, global::H3Lib.GameList<global::H3Game.UnityEngine.Material?>?, global::H3Game.UnityEngine.Rendering.GPUDrivenRendererDataCallback?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_NativeRendererCallback", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Game.UnityEngine.Rendering.GPUDrivenRendererGroupDataNative>(), v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.UnityEngine.Mesh?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Mesh.From)))), v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.UnityEngine.Material?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Material.From)))), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Rendering.GPUDrivenRendererDataCallback.From))));
         /// <summary>The game methods of GPUDrivenProcessor, for Hook.Install.</summary>
         public static class Methods
         {

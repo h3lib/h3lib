@@ -280,15 +280,21 @@ class Gen:
             if c is None or c.get("parent") != "System.MulticastDelegate":
                 return None
             invoke = next((m for m in c["methods"] if m["name"] == "Invoke"), None)
-            if invoke is None or invoke["ret"]["kind"] != 1 or any(p["type"].get("byref") for p in invoke["params"]):
+            if invoke is None or invoke["ret"]["kind"] != 1:
                 return None
             params = [p["type"]["name"] for p in invoke["params"]]
         out, whole, floating = [], 0, 0
         for p in params:
-            item = self.item(p)
+            item = self.item(p.rstrip("&"))
             if item is None:
                 return None
             tt, how = item
+            if p.endswith("&"):
+                if not how.startswith(("Value<", "Struct<")):
+                    return None
+                whole += 1
+                out.append((f"global::H3Lib.Changeable<{tt}>", f"v.Changeable<{tt}>()"))
+                continue
             if tt == "double":
                 floating += 1
                 out.append((tt, "v.Double()"))

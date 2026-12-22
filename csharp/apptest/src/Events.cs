@@ -7,6 +7,7 @@ using Footlong = H3Game.Footlong;
 using DamageSummary = H3Game.Footlong.Damage.DamageSummary;
 using Pose = H3Game.UnityEngine.Pose;
 using Source = H3Game.Footlong.InteractionHand_InteractSource;
+using UnityEngine = H3Game.UnityEngine;
 using VendOS = H3Game.Footlong.VendOS.VendOS;
 
 namespace AppTest;
@@ -99,6 +100,23 @@ static unsafe class Events
         GameListener pause = Footlong.Pause.ListenGamePaused(() => paused = true);
         pause.Stop();
         check("static event: listening and stopping", !paused);
+
+        // Values a listener may change, asked for by the game's own code.
+        var gravity = new Footlong.Gravity(UnityEngine.Object.FindObjectsOfType(Footlong.Gravity.GameClass.TypeObject, true)![0]!);
+        Vector3 normal = gravity.GetPlayerGravity();
+        GameListener half = gravity.ListenModifyPlayerGravity(g => g.Value *= 0.5f);
+        Vector3 halved = gravity.GetPlayerGravity();
+        half.Stop();
+        Vector3 back = gravity.GetPlayerGravity();
+        check($"player gravity {normal.y}, halved {halved.y}, back {back.y}", normal.y < -1 && MathF.Abs(halved.y - normal.y / 2) < 0.01f && back.y == normal.y);
+
+        var sosig = new Footlong.Sosig(Blank(Footlong.Sosig.GameClass));
+        sosig.ListenModifySpeed(s => s.Value *= 2);
+        GameListener everyone = Footlong.Sosig.ListenModifySpeedGlobal(s => s.Value += 1);
+        float speed = 3;
+        sosig.ApplySpeedModifiers(ref speed);
+        everyone.Stop();
+        check($"Sosig speed 3, doubled and one more: {speed}", speed is 7 or 8);
 
         int navigated = 0;
         GameListener listener = os.ListenNavigated((_, to) => navigated++);

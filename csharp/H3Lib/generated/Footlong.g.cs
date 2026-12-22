@@ -32637,6 +32637,9 @@ namespace H3Game.Footlong
         public int lastFireAudioFrame { get => _f9.Get<int>(Ptr); set => _f9.Set(Ptr, value); }
         public global::H3Game.Footlong.FirearmBase_CanPullTriggerEvent? CanPullTriggerCheck { get => global::H3Game.Footlong.FirearmBase_CanPullTriggerEvent.From(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, (nint)value); }
         public static global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>? _ownHits { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.RaycastHit>.From(_f11.GetStaticObject(), global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RaycastHit>()); set => _f11.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when CanPullTriggerCheck is raised.</summary>
+        public global::H3Lib.GameListener ListenCanPullTriggerCheck(global::System.Action<global::H3Lib.Changeable<bool>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "CanPullTriggerCheck", (ref global::H3Lib.EventValues v) => action(v.Changeable<bool>()));
         /// <summary>The game methods of FirearmBase, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -37117,6 +37120,9 @@ namespace H3Game.Footlong
         }
         public global::H3Game.Footlong.GrabPoint_ModifyPose? modifier { get => global::H3Game.Footlong.GrabPoint_ModifyPose.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public int priority { get => _f1.Get<int>(Ptr); set => _f1.Set(Ptr, value); }
+        /// <summary>Calls your function when modifier is raised.</summary>
+        public global::H3Lib.GameListener ListenModifier(global::System.Action<global::H3Game.Footlong.GrabPoint?, global::H3Lib.Changeable<global::H3Lib.Unity.Vector3>, global::H3Lib.Changeable<global::H3Lib.Unity.Quaternion>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "modifier", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.GrabPoint.From)), v.Changeable<global::H3Lib.Unity.Vector3>(), v.Changeable<global::H3Lib.Unity.Quaternion>()));
         /// <summary>The game methods of GrabPoint_PoseModifier, for Hook.Install.</summary>
         public static class Methods
         {
@@ -37542,6 +37548,15 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Gravity_GravityMod? ModifyAllGravity { get => global::H3Game.Footlong.Gravity_GravityMod.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Gravity_GravityMod? ModifyPhysicsGravity { get => global::H3Game.Footlong.Gravity_GravityMod.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Gravity_GravityMod? ModifyPlayerGravity { get => global::H3Game.Footlong.Gravity_GravityMod.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when ModifyAllGravity is raised.</summary>
+        public global::H3Lib.GameListener ListenModifyAllGravity(global::System.Action<global::H3Lib.Changeable<global::H3Lib.Unity.Vector3>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ModifyAllGravity", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Lib.Unity.Vector3>()));
+        /// <summary>Calls your function when ModifyPhysicsGravity is raised.</summary>
+        public global::H3Lib.GameListener ListenModifyPhysicsGravity(global::System.Action<global::H3Lib.Changeable<global::H3Lib.Unity.Vector3>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ModifyPhysicsGravity", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Lib.Unity.Vector3>()));
+        /// <summary>Calls your function when ModifyPlayerGravity is raised.</summary>
+        public global::H3Lib.GameListener ListenModifyPlayerGravity(global::System.Action<global::H3Lib.Changeable<global::H3Lib.Unity.Vector3>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ModifyPlayerGravity", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Lib.Unity.Vector3>()));
         /// <summary>The game methods of Gravity, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -89427,6 +89442,21 @@ namespace H3Game.Footlong
         public static global::H3Game.Footlong.Sosig_DamageResistModifier? ModifyDamageResistGlobal { get => global::H3Game.Footlong.Sosig_DamageResistModifier.From(_f17.GetStaticObject()); set => _f17.SetStaticObject((nint)value); }
         public global::H3Game.Footlong.Sosig_SpeedModifier? ModifySpeed { get => global::H3Game.Footlong.Sosig_SpeedModifier.From(_f18.GetObject(Ptr)); set => _f18.SetObject(Ptr, (nint)value); }
         public static global::H3Game.Footlong.Sosig_SpeedModifier? ModifySpeedGlobal { get => global::H3Game.Footlong.Sosig_SpeedModifier.From(_f19.GetStaticObject()); set => _f19.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when ModifyDamageResist is raised.</summary>
+        public global::H3Lib.GameListener ListenModifyDamageResist(global::System.Action<global::H3Lib.Changeable<global::H3Game.Footlong.DamageCalculator_SosigDamage>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ModifyDamageResist", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Game.Footlong.DamageCalculator_SosigDamage>()));
+        /// <summary>Calls your function when ModifyDamageResistGlobal is raised.</summary>
+        public static global::H3Lib.GameListener ListenModifyDamageResistGlobal(global::System.Action<global::H3Lib.Changeable<global::H3Game.Footlong.DamageCalculator_SosigDamage>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "ModifyDamageResistGlobal", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Game.Footlong.DamageCalculator_SosigDamage>()));
+        /// <summary>Calls your function when ModifySpeed is raised.</summary>
+        public global::H3Lib.GameListener ListenModifySpeed(global::System.Action<global::H3Lib.Changeable<float>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ModifySpeed", (ref global::H3Lib.EventValues v) => action(v.Changeable<float>()));
+        /// <summary>Calls your function when ModifySpeedGlobal is raised.</summary>
+        public static global::H3Lib.GameListener ListenModifySpeedGlobal(global::System.Action<global::H3Lib.Changeable<float>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "ModifySpeedGlobal", (ref global::H3Lib.EventValues v) => action(v.Changeable<float>()));
+        /// <summary>Calls your function when ModifyStats is raised.</summary>
+        public global::H3Lib.GameListener ListenModifyStats(global::System.Action<global::H3Game.Footlong.Content.SosigStats, global::H3Lib.Changeable<int>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ModifyStats", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.SosigStats>()), v.Changeable<int>()));
         /// <summary>The game methods of Sosig, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -93021,6 +93051,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.SosigHands_Hand? heldBy { get => global::H3Game.Footlong.SosigHands_Hand.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
         public nint onGrab { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
         public nint onDrop { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        /// <summary>Calls your function when ModifyHoldPose is raised.</summary>
+        public global::H3Lib.GameListener ListenModifyHoldPose(global::System.Action<global::H3Lib.Changeable<global::H3Lib.Unity.Vector3>, global::H3Lib.Changeable<global::H3Lib.Unity.Quaternion>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ModifyHoldPose", (ref global::H3Lib.EventValues v) => action(v.Changeable<global::H3Lib.Unity.Vector3>(), v.Changeable<global::H3Lib.Unity.Quaternion>()));
         /// <summary>Calls your function when onDrop is raised.</summary>
         public global::H3Lib.GameListener ListenOnDrop(global::System.Action<global::H3Game.Footlong.SosigHands_Hand?> action) =>
             global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDrop", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigHands_Hand.From))));
@@ -104298,6 +104331,9 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("modifier")) : __f0;
         public global::H3Game.Footlong.Throwable_ModifyPose? modifier { get => global::H3Game.Footlong.Throwable_ModifyPose.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when modifier is raised.</summary>
+        public global::H3Lib.GameListener ListenModifier(global::System.Action<global::H3Game.Footlong.Interactable?, global::H3Lib.Changeable<global::H3Lib.Unity.Vector3>, global::H3Lib.Changeable<global::H3Lib.Unity.Quaternion>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "modifier", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Interactable.From)), v.Changeable<global::H3Lib.Unity.Vector3>(), v.Changeable<global::H3Lib.Unity.Quaternion>()));
     }
 
     // Footlong.Throwable/VelModifier (Footlong.dll)
@@ -104310,6 +104346,9 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppField __f0;
         static global::H3Lib.Il2CppField _f0 => __f0.IsNull ? (__f0 = M.Class.Field("modifier")) : __f0;
         public global::H3Game.Footlong.Throwable_ModifyVel? modifier { get => global::H3Game.Footlong.Throwable_ModifyVel.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when modifier is raised.</summary>
+        public global::H3Lib.GameListener ListenModifier(global::System.Action<global::H3Game.Footlong.Interactable?, global::H3Lib.Changeable<global::H3Lib.Unity.Vector3>, global::H3Lib.Changeable<global::H3Lib.Unity.Vector3>> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "modifier", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Interactable.From)), v.Changeable<global::H3Lib.Unity.Vector3>(), v.Changeable<global::H3Lib.Unity.Vector3>()));
     }
 
     // Footlong.ThrowablePhysAdjust (Footlong.dll)

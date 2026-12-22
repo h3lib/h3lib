@@ -105,7 +105,7 @@ Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-v
 ## Game events
 
 The wrappers have a `Listen` method for every event of the game whose arguments they can read, and for
-fields the game uses like events (221 in `Footlong.dll`):
+fields the game uses like events (234 in `Footlong.dll`):
 
 ```csharp
 player.ListenOnTakeDamage(damage => Log.Info($"ouch, {damage.amount}"));
@@ -117,8 +117,14 @@ grab.Stop();
 ```
 
 They belong to one object: listen on each gun you care about. Call them on Unity's thread. An exception
-in your function is logged and doesn't stop other listeners. Events that let listeners change a value
-(`Sosig.ModifySpeed`, by-ref parameters) are left out.
+in your function is logged and doesn't stop other listeners.
+
+Some events ask for a value that you may change:
+
+```csharp
+gravity.ListenModifyPlayerGravity(g => g.Value *= 0.5f);
+Footlong.Sosig.ListenModifySpeedGlobal(speed => speed.Value *= 2);   // every Sosig
+```
 
 ## Spawning items
 

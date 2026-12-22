@@ -112,6 +112,15 @@ public static unsafe class GameEvent
     }
 }
 
+// A value that an event lets you change: sosig.ListenModifySpeed(speed => speed.Value *= 2).
+// Only use it inside your function; the value is gone afterwards.
+public readonly unsafe struct Changeable<T> where T : unmanaged
+{
+    readonly T* _at;
+    internal Changeable(T* at) => _at = at;
+    public ref T Value => ref *_at;
+}
+
 // What an event was raised with, read in order. The generator picks the call for each parameter by
 // arm64's rules for passing arguments.
 public unsafe struct EventValues
@@ -144,6 +153,9 @@ public unsafe struct EventValues
         for (int i = 0; i < item.Size / 4; i++) parts[i] = *(float*)(_floating + _nextFloating++);
         return item.Read((nint)parts);
     }
+
+    // A value the listener may change.
+    public Changeable<T> Changeable<T>() where T : unmanaged => new((T*)_whole[_nextWhole++]);
 
     public double Double() => _floating[_nextFloating++];
 }

@@ -121,6 +121,16 @@ protected override void OnLoad()
 It needs a player to be there, which is so in the start screen and the hub. The scene is the game's
 `SceneDef`; Unity's own name for a scene is only a code.
 
+## Messages to the player
+
+```csharp
+GameMessage.Show("Low ammo", "Only 5 rounds left.");
+```
+
+shows the game's own pop-up near the player, wherever they are, in capitals like all of them. Messages
+wait for each other and stay a few seconds. Nothing is saved. Call it from any thread; `fanfare: true` adds
+the winning sound (not tried yet).
+
 ## Game events
 
 The wrappers have a `Listen` method for every event of the game whose arguments they can read, and for

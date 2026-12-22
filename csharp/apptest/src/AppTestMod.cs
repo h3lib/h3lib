@@ -129,6 +129,7 @@ public sealed unsafe class AppTestMod : Mod
     // the steps, logging and photographing the app after each. A step is a text, to press the button in
     // the same row, or text>number, to move the slider with that label. !grab puts a loaded gun in the
     // right hand, !shoot fires it and "!shoot other" fires one that isn't held.
+    // !message shows two messages and !look points the camera at the pop-up.
     // !Back and !Forward press the vendo's buttons; "!set testr.cfg gravity 2" changes a settings file.
     // vendo=2 does it on the second vendo (Sandbox Vendo's copy) instead of the first.
     static string press = "";
@@ -183,6 +184,8 @@ public sealed unsafe class AppTestMod : Mod
             else if (step == "!grab") Guns.Grab();
             else if (step == "!shoot") Guns.Shoot(held: true);
             else if (step == "!shoot other") Guns.Shoot(held: false);
+            else if (step == "!message") Messages.Show(Check);
+            else if (step == "!look") Messages.Look(camera!, Check);
             else throw new ArgumentException($"unknown step {step}");
             return;
         }
@@ -416,6 +419,7 @@ public sealed unsafe class AppTestMod : Mod
     // --- pictures ------------------------------------------------------------------------------
 
     static UnityEngine.RenderTexture? target;
+    static UnityEngine.Transform? camera;
 
     // A second camera straight in front of the vendo's screen, drawing into a texture.
     static void StartCamera(VendOS os)
@@ -428,6 +432,7 @@ public sealed unsafe class AppTestMod : Mod
         nint raw = UnityEngine.GameObject.GameClass.New();
         UnityEngine.GameObject.GameClass.Method(".ctor", "System.String").Invoke(raw, Il2Cpp.String("AppTestCamera"));
         var go = new UnityEngine.GameObject(raw);
+        camera = go.transform;
         var cam = new UnityEngine.Camera(go.AddComponent(UnityEngine.Camera.GameClass.TypeObject)!);
         UnityEngine.Transform screen = os.transform!;
         float height = 256 * screen.lossyScale.y;

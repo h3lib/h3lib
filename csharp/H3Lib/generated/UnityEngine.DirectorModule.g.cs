@@ -337,6 +337,15 @@ namespace H3Game.UnityEngine.Playables
         public nint played { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint paused { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public nint stopped { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        /// <summary>Calls your function when paused is raised.</summary>
+        public global::H3Lib.GameListener ListenPaused(global::System.Action<global::H3Game.UnityEngine.Playables.PlayableDirector?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "paused", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Playables.PlayableDirector.From))));
+        /// <summary>Calls your function when played is raised.</summary>
+        public global::H3Lib.GameListener ListenPlayed(global::System.Action<global::H3Game.UnityEngine.Playables.PlayableDirector?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "played", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Playables.PlayableDirector.From))));
+        /// <summary>Calls your function when stopped is raised.</summary>
+        public global::H3Lib.GameListener ListenStopped(global::System.Action<global::H3Game.UnityEngine.Playables.PlayableDirector?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "stopped", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Playables.PlayableDirector.From))));
         /// <summary>The game methods of PlayableDirector, for Hook.Install.</summary>
         public static new class Methods
         {

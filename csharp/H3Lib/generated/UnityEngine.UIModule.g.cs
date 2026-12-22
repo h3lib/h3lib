@@ -804,6 +804,12 @@ namespace H3Game.UnityEngine
         }
         public static global::H3Game.UnityEngine.Canvas_WillRenderCanvases? preWillRenderCanvases { get => global::H3Game.UnityEngine.Canvas_WillRenderCanvases.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.Canvas_WillRenderCanvases? willRenderCanvases { get => global::H3Game.UnityEngine.Canvas_WillRenderCanvases.From(_f1.GetStaticObject()); set => _f1.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when preWillRenderCanvases is raised.</summary>
+        public static global::H3Lib.GameListener ListenPreWillRenderCanvases(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "preWillRenderCanvases", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when willRenderCanvases is raised.</summary>
+        public static global::H3Lib.GameListener ListenWillRenderCanvases(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "willRenderCanvases", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Canvas, for Hook.Install.</summary>
         public static new class Methods
         {

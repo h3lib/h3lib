@@ -219,6 +219,12 @@ namespace H3Game.UnityEngineInternal.Input
         public static nint onBeforeUpdate { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static nint onShouldRunUpdate { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         public static nint s_OnDeviceDiscoveredCallback { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
+        /// <summary>Calls your function when onBeforeUpdate is raised.</summary>
+        public static global::H3Lib.GameListener ListenOnBeforeUpdate(global::System.Action<global::H3Game.UnityEngineInternal.Input.NativeInputUpdateType> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onBeforeUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngineInternal.Input.NativeInputUpdateType>())));
+        /// <summary>Calls your function when s_OnDeviceDiscoveredCallback is raised.</summary>
+        public static global::H3Lib.GameListener ListenS_OnDeviceDiscoveredCallback(global::System.Action<int, string?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_OnDeviceDiscoveredCallback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.String)));
         /// <summary>The game methods of NativeInputSystem, for Hook.Install.</summary>
         public static class Methods
         {

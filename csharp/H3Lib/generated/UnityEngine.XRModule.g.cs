@@ -836,6 +836,15 @@ namespace H3Game.UnityEngine.XR
         public static nint deviceConnected { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static nint deviceDisconnected { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         public static nint deviceConfigChanged { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
+        /// <summary>Calls your function when deviceConfigChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenDeviceConfigChanged(global::System.Action<global::H3Game.UnityEngine.XR.InputDevice> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "deviceConfigChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.XR.InputDevice>())));
+        /// <summary>Calls your function when deviceConnected is raised.</summary>
+        public static global::H3Lib.GameListener ListenDeviceConnected(global::System.Action<global::H3Game.UnityEngine.XR.InputDevice> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "deviceConnected", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.XR.InputDevice>())));
+        /// <summary>Calls your function when deviceDisconnected is raised.</summary>
+        public static global::H3Lib.GameListener ListenDeviceDisconnected(global::System.Action<global::H3Game.UnityEngine.XR.InputDevice> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "deviceDisconnected", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.XR.InputDevice>())));
         /// <summary>The game methods of InputDevices, for Hook.Install.</summary>
         public static class Methods
         {
@@ -1028,6 +1037,18 @@ namespace H3Game.UnityEngine.XR
         public static nint trackingLost { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static nint nodeAdded { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         public static nint nodeRemoved { get => _f3.GetStaticObject(); set => _f3.SetStaticObject(value); }
+        /// <summary>Calls your function when nodeAdded is raised.</summary>
+        public static global::H3Lib.GameListener ListenNodeAdded(global::System.Action<global::H3Game.UnityEngine.XR.XRNodeState> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "nodeAdded", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.XR.XRNodeState>())));
+        /// <summary>Calls your function when nodeRemoved is raised.</summary>
+        public static global::H3Lib.GameListener ListenNodeRemoved(global::System.Action<global::H3Game.UnityEngine.XR.XRNodeState> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "nodeRemoved", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.XR.XRNodeState>())));
+        /// <summary>Calls your function when trackingAcquired is raised.</summary>
+        public static global::H3Lib.GameListener ListenTrackingAcquired(global::System.Action<global::H3Game.UnityEngine.XR.XRNodeState> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "trackingAcquired", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.XR.XRNodeState>())));
+        /// <summary>Calls your function when trackingLost is raised.</summary>
+        public static global::H3Lib.GameListener ListenTrackingLost(global::System.Action<global::H3Game.UnityEngine.XR.XRNodeState> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "trackingLost", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.XR.XRNodeState>())));
         /// <summary>The game methods of InputTracking, for Hook.Install.</summary>
         public static class Methods
         {
@@ -1770,6 +1791,9 @@ namespace H3Game.UnityEngine.XR
         }
         public nint displayFocusChanged { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public global::H3Game.UnityEngine.HDROutputSettings? m_HDROutputSettings { get => global::H3Game.UnityEngine.HDROutputSettings.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when displayFocusChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenDisplayFocusChanged(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "displayFocusChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of XRDisplaySubsystem, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -2111,6 +2135,12 @@ namespace H3Game.UnityEngine.XR
         public nint trackingOriginUpdated { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint boundaryChanged { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public global::H3Lib.GameList<ulong>? m_DeviceIdsCache { get => global::H3Lib.GameList<ulong>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Value<ulong>()); set => _f2.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when boundaryChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenBoundaryChanged(global::System.Action<global::H3Game.UnityEngine.XR.XRInputSubsystem?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "boundaryChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.XR.XRInputSubsystem.From))));
+        /// <summary>Calls your function when trackingOriginUpdated is raised.</summary>
+        public global::H3Lib.GameListener ListenTrackingOriginUpdated(global::System.Action<global::H3Game.UnityEngine.XR.XRInputSubsystem?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "trackingOriginUpdated", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.XR.XRInputSubsystem.From))));
         /// <summary>The game methods of XRInputSubsystem, for Hook.Install.</summary>
         public static new class Methods
         {

@@ -56,6 +56,9 @@ namespace H3Game.UnityEngine.UnityConsent
             }
         }
         public static nint consentStateChanged { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
+        /// <summary>Calls your function when consentStateChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenConsentStateChanged(global::System.Action<global::H3Game.UnityEngine.UnityConsent.ConsentState> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "consentStateChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.UnityConsent.ConsentState>())));
         /// <summary>The game methods of EndUserConsent, for Hook.Install.</summary>
         public static class Methods
         {

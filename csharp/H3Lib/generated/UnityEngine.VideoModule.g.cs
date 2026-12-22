@@ -186,6 +186,30 @@ namespace H3Game.UnityEngine.Video
         public global::H3Game.UnityEngine.Video.VideoPlayer_EventHandler? seekCompleted { get => global::H3Game.UnityEngine.Video.VideoPlayer_EventHandler.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Video.VideoPlayer_TimeEventHandler? clockResyncOccurred { get => global::H3Game.UnityEngine.Video.VideoPlayer_TimeEventHandler.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Video.VideoPlayer_FrameReadyEventHandler? frameReady { get => global::H3Game.UnityEngine.Video.VideoPlayer_FrameReadyEventHandler.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when clockResyncOccurred is raised.</summary>
+        public global::H3Lib.GameListener ListenClockResyncOccurred(global::System.Action<global::H3Game.UnityEngine.Video.VideoPlayer?, double> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "clockResyncOccurred", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Video.VideoPlayer.From)), v.Double()));
+        /// <summary>Calls your function when errorReceived is raised.</summary>
+        public global::H3Lib.GameListener ListenErrorReceived(global::System.Action<global::H3Game.UnityEngine.Video.VideoPlayer?, string?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "errorReceived", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Video.VideoPlayer.From)), v.Whole(global::H3Lib.GameItem.String)));
+        /// <summary>Calls your function when frameDropped is raised.</summary>
+        public global::H3Lib.GameListener ListenFrameDropped(global::System.Action<global::H3Game.UnityEngine.Video.VideoPlayer?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "frameDropped", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Video.VideoPlayer.From))));
+        /// <summary>Calls your function when frameReady is raised.</summary>
+        public global::H3Lib.GameListener ListenFrameReady(global::System.Action<global::H3Game.UnityEngine.Video.VideoPlayer?, long> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "frameReady", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Video.VideoPlayer.From)), v.Whole(global::H3Lib.GameItem.Value<long>())));
+        /// <summary>Calls your function when loopPointReached is raised.</summary>
+        public global::H3Lib.GameListener ListenLoopPointReached(global::System.Action<global::H3Game.UnityEngine.Video.VideoPlayer?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "loopPointReached", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Video.VideoPlayer.From))));
+        /// <summary>Calls your function when prepareCompleted is raised.</summary>
+        public global::H3Lib.GameListener ListenPrepareCompleted(global::System.Action<global::H3Game.UnityEngine.Video.VideoPlayer?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "prepareCompleted", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Video.VideoPlayer.From))));
+        /// <summary>Calls your function when seekCompleted is raised.</summary>
+        public global::H3Lib.GameListener ListenSeekCompleted(global::System.Action<global::H3Game.UnityEngine.Video.VideoPlayer?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "seekCompleted", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Video.VideoPlayer.From))));
+        /// <summary>Calls your function when started is raised.</summary>
+        public global::H3Lib.GameListener ListenStarted(global::System.Action<global::H3Game.UnityEngine.Video.VideoPlayer?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "started", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Video.VideoPlayer.From))));
         /// <summary>The game methods of VideoPlayer, for Hook.Install.</summary>
         public static new class Methods
         {

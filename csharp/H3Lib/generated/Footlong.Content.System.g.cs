@@ -369,6 +369,12 @@ namespace H3Game.Footlong.Content
         public static global::H3Game.Unity.Profiling.ProfilerMarker s_profilerMarkerLoadBundleSync { get => _f9.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f9.SetStatic(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker s_profilerMarketWaitForCompletionSynchronously { get => _f10.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f10.SetStatic(value); }
         public static global::H3Game.Unity.Profiling.ProfilerMarker s_profilerMarkerGetInternalAsset { get => _f11.GetStatic<global::H3Game.Unity.Profiling.ProfilerMarker>(); set => _f11.SetStatic(value); }
+        /// <summary>Calls your function when InitializationComplete is raised.</summary>
+        public static global::H3Lib.GameListener ListenInitializationComplete(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "InitializationComplete", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when _initializationCompleteDelegates is raised.</summary>
+        public static global::H3Lib.GameListener Listen_initializationCompleteDelegates(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "_initializationCompleteDelegates", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of ContentLoadManager, for Hook.Install.</summary>
         public static class Methods
         {

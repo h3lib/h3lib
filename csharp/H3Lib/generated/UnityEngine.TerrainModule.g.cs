@@ -147,6 +147,12 @@ namespace H3Game.UnityEngine
         }
         public static global::H3Game.UnityEngine.TerrainCallbacks_HeightmapChangedCallback? heightmapChanged { get => global::H3Game.UnityEngine.TerrainCallbacks_HeightmapChangedCallback.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.TerrainCallbacks_TextureChangedCallback? textureChanged { get => global::H3Game.UnityEngine.TerrainCallbacks_TextureChangedCallback.From(_f1.GetStaticObject()); set => _f1.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when heightmapChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenHeightmapChanged(global::System.Action<global::H3Game.UnityEngine.Terrain?, global::H3Game.UnityEngine.RectInt, bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "heightmapChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Terrain.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RectInt>()), v.Whole(global::H3Lib.GameItem.Value<bool>())));
+        /// <summary>Calls your function when textureChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenTextureChanged(global::System.Action<global::H3Game.UnityEngine.Terrain?, string?, global::H3Game.UnityEngine.RectInt, bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "textureChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Terrain.From)), v.Whole(global::H3Lib.GameItem.String), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.RectInt>()), v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of TerrainCallbacks, for Hook.Install.</summary>
         public static class Methods
         {

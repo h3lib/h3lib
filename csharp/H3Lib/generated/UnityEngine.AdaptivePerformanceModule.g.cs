@@ -1601,6 +1601,21 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         public float m_OverallFrameTimeAccu { get => _f32.Get<float>(Ptr); set => _f32.Set(Ptr, value); }
         public global::H3Game.UnityEngine.AdaptivePerformance.RunningAverage? m_GpuFrameTime { get => global::H3Game.UnityEngine.AdaptivePerformance.RunningAverage.From(_f33.GetObject(Ptr)); set => _f33.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.AdaptivePerformance.RunningAverage? m_CpuFrameTime { get => global::H3Game.UnityEngine.AdaptivePerformance.RunningAverage.From(_f34.GetObject(Ptr)); set => _f34.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when PerformanceBoostChangeEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenPerformanceBoostChangeEvent(global::System.Action<global::H3Game.UnityEngine.AdaptivePerformance.PerformanceBoostChangeEventArgs> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "PerformanceBoostChangeEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.AdaptivePerformance.PerformanceBoostChangeEventArgs>())));
+        /// <summary>Calls your function when PerformanceBottleneckChangeEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenPerformanceBottleneckChangeEvent(global::System.Action<global::H3Game.UnityEngine.AdaptivePerformance.PerformanceBottleneckChangeEventArgs> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "PerformanceBottleneckChangeEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.AdaptivePerformance.PerformanceBottleneckChangeEventArgs>())));
+        /// <summary>Calls your function when PerformanceLevelChangeEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenPerformanceLevelChangeEvent(global::System.Action<global::H3Game.UnityEngine.AdaptivePerformance.PerformanceLevelChangeEventArgs> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "PerformanceLevelChangeEvent", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.AdaptivePerformance.PerformanceLevelChangeEventArgs>())));
+        /// <summary>Calls your function when PerformanceModeEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenPerformanceModeEvent(global::System.Action<global::H3Game.UnityEngine.AdaptivePerformance.PerformanceMode> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "PerformanceModeEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.AdaptivePerformance.PerformanceMode>())));
+        /// <summary>Calls your function when ThermalEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenThermalEvent(global::System.Action<global::H3Game.UnityEngine.AdaptivePerformance.ThermalMetrics> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ThermalEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.AdaptivePerformance.ThermalMetrics>())));
         /// <summary>The game methods of AdaptivePerformanceManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4432,6 +4447,9 @@ namespace H3Game.UnityEngine.AdaptivePerformance
         }
         public static nint m_Instance { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         public static global::H3Game.UnityEngine.AdaptivePerformance.LifecycleEventHandler? LifecycleEventHandler { get => global::H3Game.UnityEngine.AdaptivePerformance.LifecycleEventHandler.From(_f1.GetStaticObject()); set => _f1.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when LifecycleEventHandler is raised.</summary>
+        public static global::H3Lib.GameListener ListenLifecycleEventHandler(global::System.Action<nint, global::H3Game.UnityEngine.AdaptivePerformance.LifecycleChangeType> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "LifecycleEventHandler", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.AdaptivePerformance.LifecycleChangeType>())));
     }
 
     // UnityEngine.AdaptivePerformance.IAdaptivePerformanceSettings (UnityEngine.AdaptivePerformanceModule.dll)

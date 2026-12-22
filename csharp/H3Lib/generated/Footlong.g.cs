@@ -207,6 +207,9 @@ namespace H3Game
         public nint workOrderRewardQueue { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
         public nint levelRewardQueue { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
         public nint toastQueue { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnActivitiesChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnActivitiesChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnActivitiesChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of ActivityTracker, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -751,6 +754,12 @@ namespace H3Game
         public float DeferredTimer { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
         public bool IsPausedByGlobalPause { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         public nint StoppedDelegates { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        /// <summary>Calls your function when Stopped is raised.</summary>
+        public global::H3Lib.GameListener ListenStopped(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "Stopped", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when StoppedDelegates is raised.</summary>
+        public global::H3Lib.GameListener ListenStoppedDelegates(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "StoppedDelegates", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Audio_PlayingSound, for Hook.Install.</summary>
         public static class Methods
         {
@@ -943,6 +952,9 @@ namespace H3Game
         public global::H3Game.FLButton? _foveationUpButton { get => global::H3Game.FLButton.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? _foveationDownEvent { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Events.UnityEvent? _foveationUpEvent { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when conditionalButtonAction is raised.</summary>
+        public global::H3Lib.GameListener ListenConditionalButtonAction(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "conditionalButtonAction", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of BladeMenuController, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -9094,6 +9106,9 @@ namespace H3Game
         public bool unlockCooldown { get => _f9.Get<bool>(Ptr); set => _f9.Set(Ptr, value); }
         public static global::H3Game.Footlong.Save.NamespacedName SaveDataLocation { get => _f10.GetStatic<global::H3Game.Footlong.Save.NamespacedName>(); set => _f10.SetStatic(value); }
         public global::H3Game.WorkOrderManager_WorkOrderSaveData? SaveData { get => global::H3Game.WorkOrderManager_WorkOrderSaveData.From(_f11.GetObject(Ptr)); set => _f11.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnWorkOrdersChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnWorkOrdersChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnWorkOrdersChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of WorkOrderManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -9401,6 +9416,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.AIEntityVerticalSlice? entity { get => global::H3Game.Footlong.AIEntityVerticalSlice.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.AIAwarenessVerticalSlice_AwarenessOfEntity?>? awareOfEntities { get => global::H3Lib.GameList<global::H3Game.Footlong.AIAwarenessVerticalSlice_AwarenessOfEntity?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.AIAwarenessVerticalSlice_AwarenessOfEntity.From)); set => _f7.SetObject(Ptr, (nint)value); }
         public int scanPeriodOffset { get => _f8.Get<int>(Ptr); set => _f8.Set(Ptr, value); }
+        /// <summary>Calls your function when OnSeeEntity is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSeeEntity(global::System.Action<global::H3Game.Footlong.AIEntityVerticalSlice?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSeeEntity", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.AIEntityVerticalSlice.From))));
         /// <summary>The game methods of AIAwarenessVerticalSlice, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -9784,6 +9802,9 @@ namespace H3Game.Footlong
         public global::H3Lib.GameList<global::H3Game.Footlong.AIManager_SosigSquad?>? squads { get => global::H3Lib.GameList<global::H3Game.Footlong.AIManager_SosigSquad?>.From(_f16.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.AIManager_SosigSquad.From)); set => _f16.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameDictionary<global::H3Game.Footlong.SosigVoiceLine, global::H3Game.Footlong.BoolTimer>? globalVoiceLineCooldowns { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.SosigVoiceLine, global::H3Game.Footlong.BoolTimer>.From(_f17.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigVoiceLine.From)!, global::H3Lib.GameItem.Value<global::H3Game.Footlong.BoolTimer>()); set => _f17.SetObject(Ptr, (nint)value); }
         public int squadTicker { get => _f18.Get<int>(Ptr); set => _f18.Set(Ptr, value); }
+        /// <summary>Calls your function when onSosigSpawned is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSosigSpawned(global::System.Action<global::H3Game.Footlong.Sosig?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onSosigSpawned", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From))));
         /// <summary>The game methods of AIManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -12244,6 +12265,18 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Interactable? _interactable { get => global::H3Game.Footlong.Interactable.From(_f35.GetObject(Ptr)); set => _f35.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Throwable? _throwable { get => global::H3Game.Footlong.Throwable.From(_f36.GetObject(Ptr)); set => _f36.SetObject(Ptr, (nint)value); }
         public bool IsLaserGrabbingOverride { get => _f37.Get<bool>(Ptr); set => _f37.Set(Ptr, value); }
+        /// <summary>Calls your function when OnAttached is raised.</summary>
+        public global::H3Lib.GameListener ListenOnAttached(global::System.Action<global::H3Game.Footlong.AttachmentMount?, int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnAttached", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.AttachmentMount.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+        /// <summary>Calls your function when OnDetached is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDetached(global::System.Action<global::H3Game.Footlong.AttachmentMount?, int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDetached", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.AttachmentMount.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+        /// <summary>Calls your function when OnHoverChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHoverChanged(global::System.Action<global::H3Game.Footlong.AttachmentMount?, int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHoverChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.AttachmentMount.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
+        /// <summary>Calls your function when OnSubSubmountChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSubSubmountChanged(global::System.Action<global::H3Game.Footlong.AttachmentMount?, int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSubSubmountChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.AttachmentMount.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
         /// <summary>The game methods of Attachment, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -12874,6 +12907,21 @@ namespace H3Game.Footlong
         public nint OnSubmountChanged { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
         public nint OnAnyAttachmentChanged { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.AttachmentMount_MountBlockedModifier?>? _mountBlockedModifiers { get => global::H3Lib.GameList<global::H3Game.Footlong.AttachmentMount_MountBlockedModifier?>.From(_f13.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.AttachmentMount_MountBlockedModifier.From)); set => _f13.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnAnyAttachmentChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnAnyAttachmentChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnAnyAttachmentChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnAttachmentAdded is raised.</summary>
+        public global::H3Lib.GameListener ListenOnAttachmentAdded(global::System.Action<global::H3Game.Footlong.Attachment?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnAttachmentAdded", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Attachment.From))));
+        /// <summary>Calls your function when OnAttachmentHoverChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnAttachmentHoverChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnAttachmentHoverChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnAttachmentRemoved is raised.</summary>
+        public global::H3Lib.GameListener ListenOnAttachmentRemoved(global::System.Action<global::H3Game.Footlong.Attachment?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnAttachmentRemoved", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Attachment.From))));
+        /// <summary>Calls your function when OnSubmountChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSubmountChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSubmountChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of AttachmentMount, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -14364,6 +14412,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.BoolTimer bounceSimRunning { get => _f20.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f20.Set(Ptr, value); }
         public global::H3Game.Footlong.PROcclusion.PROccludable? occludable { get => global::H3Game.Footlong.PROcclusion.PROccludable.From(_f21.GetObject(Ptr)); set => _f21.SetObject(Ptr, (nint)value); }
         public bool _worldLocked { get => _f22.Get<bool>(Ptr); set => _f22.Set(Ptr, value); }
+        /// <summary>Calls your function when OnOpenOrClose is raised.</summary>
+        public global::H3Lib.GameListener ListenOnOpenOrClose(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnOpenOrClose", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of Bag, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -16805,6 +16856,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Content.VisualEffectDef? breakVFXAsset { get => global::H3Game.Footlong.Content.VisualEffectDef.From(_f15.GetObject(Ptr)); set => _f15.SetObject(Ptr, (nint)value); }
         public float storedMass { get => _f16.Get<float>(Ptr); set => _f16.Set(Ptr, value); }
         public int hits { get => _f17.Get<int>(Ptr); set => _f17.Set(Ptr, value); }
+        /// <summary>Calls your function when OnBreak is raised.</summary>
+        public global::H3Lib.GameListener ListenOnBreak(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnBreak", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of BreakableProp, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -17184,6 +17238,24 @@ namespace H3Game.Footlong
         public nint OnCHIPRemoved { get => _f21.GetObject(Ptr); set => _f21.SetObject(Ptr, value); }
         public nint OnCHIPLocked { get => _f22.GetObject(Ptr); set => _f22.SetObject(Ptr, value); }
         public nint OnCHIPUnlocked { get => _f23.GetObject(Ptr); set => _f23.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnCHIPInserted is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCHIPInserted(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCHIPInserted", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnCHIPLocked is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCHIPLocked(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCHIPLocked", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnCHIPRemoved is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCHIPRemoved(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCHIPRemoved", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnCHIPUnlocked is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCHIPUnlocked(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCHIPUnlocked", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnSocketLocked is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSocketLocked(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSocketLocked", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnSocketUnlocked is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSocketUnlocked(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSocketUnlocked", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of CHIPSocket, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -17390,6 +17462,9 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.Transform? _campaignContainer { get => global::H3Game.UnityEngine.Transform.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public nint OnCampaignChanged { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public bool init { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
+        /// <summary>Calls your function when OnCampaignChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCampaignChanged(global::System.Action<global::H3Game.Footlong.FacilityCampaign?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCampaignChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityCampaign.From))));
         /// <summary>The game methods of CampaignList, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -19020,6 +19095,9 @@ namespace H3Game.Footlong
         public global::H3Game.FMODUnity.EventReference depositSound { get => _f2.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f2.Set(Ptr, value); }
         public nint onDeposit { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer depositDelayTimer { get => _f4.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f4.Set(Ptr, value); }
+        /// <summary>Calls your function when onDeposit is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDeposit(global::System.Action<global::H3Game.Footlong.Content.ItemMoneyDef?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDeposit", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemMoneyDef.From))));
         /// <summary>The game methods of CoinSlot, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -19427,6 +19505,9 @@ namespace H3Game.Footlong
         public int totalMisses { get => _f13.Get<int>(Ptr); set => _f13.Set(Ptr, value); }
         public int totalNoShoot { get => _f14.Get<int>(Ptr); set => _f14.Set(Ptr, value); }
         public global::H3Game.Footlong.PracticalShootingChallenge? challenge { get => global::H3Game.Footlong.PracticalShootingChallenge.From(_f15.GetObject(Ptr)); set => _f15.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnHitAction is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHitAction(global::System.Action<float, global::H3Lib.Unity.Vector3> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitAction", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>()), v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>())));
         /// <summary>The game methods of ComplexTarget, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -20239,6 +20320,27 @@ namespace H3Game.Footlong
         public float compoundItemMassGrams { get => _f14.Get<float>(Ptr); set => _f14.Set(Ptr, value); }
         public float compoundBaseItemMassGrams { get => _f15.Get<float>(Ptr); set => _f15.Set(Ptr, value); }
         public float compoundAddedItemMassGrams { get => _f16.Get<float>(Ptr); set => _f16.Set(Ptr, value); }
+        /// <summary>Calls your function when OnChildAdded is raised.</summary>
+        public global::H3Lib.GameListener ListenOnChildAdded(global::System.Action<global::H3Game.Footlong.VirtualRigidbody?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnChildAdded", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.VirtualRigidbody.From))));
+        /// <summary>Calls your function when OnChildRemoved is raised.</summary>
+        public global::H3Lib.GameListener ListenOnChildRemoved(global::System.Action<global::H3Game.Footlong.VirtualRigidbody?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnChildRemoved", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.VirtualRigidbody.From))));
+        /// <summary>Calls your function when OnCollisionEnterEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCollisionEnterEvent(global::System.Action<global::H3Game.UnityEngine.Collision?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCollisionEnterEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collision.From))));
+        /// <summary>Calls your function when OnCollisionExitEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCollisionExitEvent(global::System.Action<global::H3Game.UnityEngine.Collision?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCollisionExitEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collision.From))));
+        /// <summary>Calls your function when OnTriggerEnterEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTriggerEnterEvent(global::System.Action<global::H3Game.UnityEngine.Collider?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTriggerEnterEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From))));
+        /// <summary>Calls your function when OnTriggerExitEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTriggerExitEvent(global::System.Action<global::H3Game.UnityEngine.Collider?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTriggerExitEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From))));
+        /// <summary>Calls your function when OnTriggerStayEvent is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTriggerStayEvent(global::System.Action<global::H3Game.UnityEngine.Collider?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTriggerStayEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From))));
         /// <summary>The game methods of CompoundRigidbody, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -20630,6 +20732,9 @@ namespace H3Game.Footlong
         public bool randomizeAllAxis { get => _f25.Get<bool>(Ptr); set => _f25.Set(Ptr, value); }
         public nint OnHitAction { get => _f26.GetObject(Ptr); set => _f26.SetObject(Ptr, value); }
         public int currentScore { get => _f27.Get<int>(Ptr); set => _f27.Set(Ptr, value); }
+        /// <summary>Calls your function when OnHitAction is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHitAction(global::System.Action<float, global::H3Lib.Unity.Vector3> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitAction", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>()), v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>())));
         /// <summary>The game methods of ConfigurableRespawningBullseye, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -22048,6 +22153,9 @@ namespace H3Game.Footlong
         public float _lastDebugReportTime { get => _f6.Get<float>(Ptr); set => _f6.Set(Ptr, value); }
         public float timer { get => _f7.Get<float>(Ptr); set => _f7.Set(Ptr, value); }
         public static nint DebugReportCaptureData { get => _f8.GetStaticObject(); set => _f8.SetStaticObject(value); }
+        /// <summary>Calls your function when DebugReportCaptureData is raised.</summary>
+        public static global::H3Lib.GameListener ListenDebugReportCaptureData(global::System.Action<global::H3Lib.GameList<global::H3Game.Footlong.DebugSettings_OrderedMessage?>?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "DebugReportCaptureData", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Game.Footlong.DebugSettings_OrderedMessage?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.DebugSettings_OrderedMessage.From))))));
         /// <summary>The game methods of DebugSettings, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -22981,6 +23089,9 @@ namespace H3Game.Footlong
         public nint onLockStateChanged { get => _f16.GetObject(Ptr); set => _f16.SetObject(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer pressDelay { get => _f17.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f17.Set(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer touchCooldown { get => _f18.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f18.Set(Ptr, value); }
+        /// <summary>Calls your function when onLockStateChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnLockStateChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onLockStateChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of DoorControlButton, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -23140,6 +23251,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.LaserGrid? gridHeavyWeaponAlarm { get => global::H3Game.Footlong.LaserGrid.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.LaserGrid? gridBarrier { get => global::H3Game.Footlong.LaserGrid.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public nint onActiveGridChanged { get => _f6.GetObject(Ptr); set => _f6.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onActiveGridChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnActiveGridChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onActiveGridChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of DoorFrameLaserGridEmitter, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -26283,6 +26397,9 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.GameObject? loadingScreenPrefab { get => global::H3Game.UnityEngine.GameObject.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public static nint BeforeSceneExit { get => _f4.GetStaticObject(); set => _f4.SetStaticObject(value); }
         public static global::H3Game.Footlong.Serialization.SavedPlayerState? PlayerStateBetweenScenes { get => global::H3Game.Footlong.Serialization.SavedPlayerState.From(_f5.GetStaticObject()); set => _f5.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when BeforeSceneExit is raised.</summary>
+        public static global::H3Lib.GameListener ListenBeforeSceneExit(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "BeforeSceneExit", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of FLSceneManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -26641,6 +26758,12 @@ namespace H3Game.Footlong
         public nint onExtract { get => _f19.GetObject(Ptr); set => _f19.SetObject(Ptr, value); }
         public static global::H3Game.Footlong.Save.NamespacedName RunHistorySaveDataLocation { get => _f20.GetStatic<global::H3Game.Footlong.Save.NamespacedName>(); set => _f20.SetStatic(value); }
         public static global::H3Game.Footlong.Save.NamespacedName InProgressRunSaveDataLocation { get => _f21.GetStatic<global::H3Game.Footlong.Save.NamespacedName>(); set => _f21.SetStatic(value); }
+        /// <summary>Calls your function when onExplore is raised.</summary>
+        public global::H3Lib.GameListener ListenOnExplore(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onExplore", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when onExtract is raised.</summary>
+        public global::H3Lib.GameListener ListenOnExtract(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onExtract", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Facility, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -29317,6 +29440,9 @@ namespace H3Game.Footlong
         public global::H3Lib.GameRef<global::H3Game.Footlong.Content.MapIconDef> iconDef { get => _f2.Get<global::H3Lib.GameRef<global::H3Game.Footlong.Content.MapIconDef>>(Ptr); set => _f2.Set(Ptr, value); }
         public bool hasIconDef { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
         public nint _texHandle { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnIconsChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenOnIconsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnIconsChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of FacilityMapIcon, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -32964,6 +33090,9 @@ namespace H3Game.Footlong
             _m10.InvokeRaw(0, __a);
         }
         public static global::H3Game.Footlong.FlagManager_FlagUpdatedDelegate? FlagUpdated { get => global::H3Game.Footlong.FlagManager_FlagUpdatedDelegate.From(_f0.GetStaticObject()); set => _f0.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when FlagUpdated is raised.</summary>
+        public static global::H3Lib.GameListener ListenFlagUpdated(global::System.Action<global::H3Game.Footlong.FlagManager_FlagUpdatedEventArgs?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "FlagUpdated", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.FlagManager_FlagUpdatedEventArgs.From))));
         /// <summary>The game methods of FlagManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -35153,6 +35282,9 @@ namespace H3Game.Footlong
         public float lastWaveTime { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
         public bool wavingDir { get => _f4.Get<bool>(Ptr); set => _f4.Set(Ptr, value); }
         public nint onStartWaving { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onStartWaving is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStartWaving(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStartWaving", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of GestureRecognition_Wave, for Hook.Install.</summary>
         public static class Methods
         {
@@ -35212,6 +35344,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.GestureRecognition_Wave? waveR { get => global::H3Game.Footlong.GestureRecognition_Wave.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public bool oldWaving { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
         public nint onStartWaving { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onStartWaving is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStartWaving(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStartWaving", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of GestureRecognition_WaveEitherHand, for Hook.Install.</summary>
         public static class Methods
         {
@@ -36594,6 +36729,18 @@ namespace H3Game.Footlong
         public global::H3Lib.GameList<global::H3Game.Footlong.GrabPoint_GrabEnabledModifier?>? grabEnabledModifiers { get => global::H3Lib.GameList<global::H3Game.Footlong.GrabPoint_GrabEnabledModifier?>.From(_f40.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.GrabPoint_GrabEnabledModifier.From)); set => _f40.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.GrabPoint_PoseModifierList? leftHandPoseMods { get => global::H3Game.Footlong.GrabPoint_PoseModifierList.From(_f41.GetObject(Ptr)); set => _f41.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.GrabPoint_PoseModifierList? rightHandPoseMods { get => global::H3Game.Footlong.GrabPoint_PoseModifierList.From(_f42.GetObject(Ptr)); set => _f42.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnDropped is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDropped(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDropped", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnGrabbed is raised.</summary>
+        public global::H3Lib.GameListener ListenOnGrabbed(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnGrabbed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnHoverEnd is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHoverEnd(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHoverEnd", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnHoverStart is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHoverStart(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHoverStart", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
         /// <summary>The game methods of GrabPoint, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -38591,6 +38738,12 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.BoolTimer ContinueUpdatingAnimations { get => _f36.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f36.Set(Ptr, value); }
         public bool deserializing { get => _f37.Get<bool>(Ptr); set => _f37.Set(Ptr, value); }
         public int lastSoundFrame { get => _f38.Get<int>(Ptr); set => _f38.Set(Ptr, value); }
+        /// <summary>Calls your function when onPlayerStoreOrRemove is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPlayerStoreOrRemove(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPlayerStoreOrRemove", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when onStoreOrRemove is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStoreOrRemove(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStoreOrRemove", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of GridStorage, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -39762,6 +39915,12 @@ namespace H3Game.Footlong
         public global::H3Lib.Unity.Vector3 defaultIndexTipPos { get => _f11.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f11.Set(Ptr, value); }
         public global::H3Game.Footlong.HandPose? _poseBuffer { get => global::H3Game.Footlong.HandPose.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.HandPose? grabPose { get => global::H3Game.Footlong.HandPose.From(_f13.GetObject(Ptr)); set => _f13.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when onBindGlove is raised.</summary>
+        public global::H3Lib.GameListener ListenOnBindGlove(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onBindGlove", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when onWillUnbindGlove is raised.</summary>
+        public global::H3Lib.GameListener ListenOnWillUnbindGlove(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onWillUnbindGlove", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of HandAnimator, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -41642,6 +41801,15 @@ namespace H3Game.Footlong
         public global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>? entranceBlockers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.GameObject?>.From(_f18.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GameObject.From)); set => _f18.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Sosig?>? activeSosigs { get => global::H3Lib.GameList<global::H3Game.Footlong.Sosig?>.From(_f19.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From)); set => _f19.SetObject(Ptr, (nint)value); }
         public nint OnHoldReset { get => _f20.GetObject(Ptr); set => _f20.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnHoldReset is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHoldReset(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHoldReset", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnHoldStarted is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHoldStarted(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHoldStarted", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnWin is raised.</summary>
+        public global::H3Lib.GameListener ListenOnWin(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnWin", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of HoldRoom, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -42693,6 +42861,27 @@ namespace H3Game.Footlong
         public global::H3Lib.GameArray<global::H3Game.Footlong.FirearmBase?>? _firearms { get => global::H3Lib.GameArray<global::H3Game.Footlong.FirearmBase?>.From(_f14.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmBase.From)); set => _f14.SetObject(Ptr, (nint)value); }
         public int _roundIndex { get => _f15.Get<int>(Ptr); set => _f15.Set(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemDef?>? _rounds { get => global::H3Lib.GameArray<global::H3Game.Footlong.Content.ItemDef?>.From(_f16.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f16.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnCalculatedZeroChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCalculatedZeroChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCalculatedZeroChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnFirearmChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnFirearmChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnFirearmChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnFirearmsChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnFirearmsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnFirearmsChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnRangeChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnRangeChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnRangeChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnRangeForceSet is raised.</summary>
+        public global::H3Lib.GameListener ListenOnRangeForceSet(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnRangeForceSet", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnRoundChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnRoundChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnRoundChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnRoundsChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnRoundsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnRoundsChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of IMenuLinkableObject_BaseZeroData, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -42784,6 +42973,9 @@ namespace H3Game.Footlong
         static global::H3Lib.Il2CppField _f1 => __f1.IsNull ? (__f1 = M.Class.Field("OnValueChanged")) : __f1;
         public string Name { get => global::H3Lib.Il2Cpp.ToManaged(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public nint OnValueChanged { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnValueChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnValueChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnValueChanged", (ref global::H3Lib.EventValues v) => action());
     }
 
     public enum IMenuLinkableObject_DataUnit : int
@@ -44142,6 +44334,9 @@ namespace H3Game.Footlong
         }
         public global::H3Lib.GameArray<global::H3Game.Footlong.NaniteCube?>? cubes { get => global::H3Lib.GameArray<global::H3Game.Footlong.NaniteCube?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.NaniteCube.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public nint onCleanse { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onCleanse is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCleanse(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onCleanse", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of InfectedHardware, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -45677,6 +45872,45 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Interactable_InteractEvent? OnParentLastDrop { get => global::H3Game.Footlong.Interactable_InteractEvent.From(_f24.GetObject(Ptr)); set => _f24.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.BoolTimer disableHandlingAudio { get => _f25.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f25.Set(Ptr, value); }
         public static int lastSoundFrame { get => _f26.GetStatic<int>(); set => _f26.SetStatic(value); }
+        /// <summary>Calls your function when OnDistantGrab is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDistantGrab(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDistantGrab", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnDrop is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDrop(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDrop", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnFirstGrab is raised.</summary>
+        public global::H3Lib.GameListener ListenOnFirstGrab(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnFirstGrab", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnGrab is raised.</summary>
+        public global::H3Lib.GameListener ListenOnGrab(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnGrab", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnHoverEnd is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHoverEnd(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHoverEnd", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnHoverStart is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHoverStart(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHoverStart", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnLastDrop is raised.</summary>
+        public global::H3Lib.GameListener ListenOnLastDrop(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnLastDrop", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnParentDrop is raised.</summary>
+        public global::H3Lib.GameListener ListenOnParentDrop(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnParentDrop", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnParentFirstGrab is raised.</summary>
+        public global::H3Lib.GameListener ListenOnParentFirstGrab(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnParentFirstGrab", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnParentGrab is raised.</summary>
+        public global::H3Lib.GameListener ListenOnParentGrab(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnParentGrab", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnParentHoverEnd is raised.</summary>
+        public global::H3Lib.GameListener ListenOnParentHoverEnd(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnParentHoverEnd", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnParentHoverStart is raised.</summary>
+        public global::H3Lib.GameListener ListenOnParentHoverStart(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnParentHoverStart", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when OnParentLastDrop is raised.</summary>
+        public global::H3Lib.GameListener ListenOnParentLastDrop(global::System.Action<global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnParentLastDrop", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
         /// <summary>The game methods of Interactable, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -46844,6 +47078,18 @@ namespace H3Game.Footlong
         public bool BlockStorageWhileDropping { get => _f56.Get<bool>(Ptr); set => _f56.Set(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer suppressHaptics { get => _f57.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f57.Set(Ptr, value); }
         public global::H3Game.Footlong.InteractionHand_HoldingMemory prePauseHolding { get => _f58.Get<global::H3Game.Footlong.InteractionHand_HoldingMemory>(Ptr); set => _f58.Set(Ptr, value); }
+        /// <summary>Calls your function when OnDropped is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDropped(global::System.Action<global::H3Game.Footlong.InteractionHand?, global::H3Game.Footlong.Interactable?, global::H3Game.Footlong.InteractionHand_InteractSource> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDropped", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Interactable.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.InteractionHand_InteractSource>())));
+        /// <summary>Calls your function when OnGrabbed is raised.</summary>
+        public global::H3Lib.GameListener ListenOnGrabbed(global::System.Action<global::H3Game.Footlong.InteractionHand?, global::H3Game.Footlong.Interactable?, global::H3Game.Footlong.InteractionHand_InteractSource> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnGrabbed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Interactable.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.InteractionHand_InteractSource>())));
+        /// <summary>Calls your function when OnPreDrop is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPreDrop(global::System.Action<global::H3Game.Footlong.InteractionHand?, global::H3Game.Footlong.Interactable?, global::H3Game.Footlong.InteractionHand_InteractSource> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPreDrop", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Interactable.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.InteractionHand_InteractSource>())));
+        /// <summary>Calls your function when OnPreGrab is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPreGrab(global::System.Action<global::H3Game.Footlong.InteractionHand?, global::H3Game.Footlong.Interactable?, global::H3Game.Footlong.InteractionHand_InteractSource> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPreGrab", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Interactable.From)), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.InteractionHand_InteractSource>())));
         /// <summary>The game methods of InteractionHand, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -47115,6 +47361,12 @@ namespace H3Game.Footlong
         public nint onStartDumping { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public nint onFinishDumping { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public bool isDumping { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
+        /// <summary>Calls your function when onFinishDumping is raised.</summary>
+        public global::H3Lib.GameListener ListenOnFinishDumping(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onFinishDumping", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when onStartDumping is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStartDumping(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStartDumping", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of InventoryManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -48127,6 +48379,9 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.GameObject? hitParticles { get => global::H3Game.UnityEngine.GameObject.From(_f12.GetObject(Ptr)); set => _f12.SetObject(Ptr, (nint)value); }
         public float currentDistance { get => _f13.Get<float>(Ptr); set => _f13.Set(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer repeatDamageTimer { get => _f14.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f14.Set(Ptr, value); }
+        /// <summary>Calls your function when onCatchPlayerTeleport is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCatchPlayerTeleport(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onCatchPlayerTeleport", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Laser, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -51332,6 +51587,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.LevelGridItem? _levelPrefab { get => global::H3Game.Footlong.LevelGridItem.From(_f1.GetObject(Ptr)); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Game.UnityEngine.Transform? _levelContainer { get => global::H3Game.UnityEngine.Transform.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public nint OnLevelChanged { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnLevelChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnLevelChanged(global::System.Action<global::H3Game.Footlong.FacilityLevel?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnLevelChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityLevel.From))));
         /// <summary>The game methods of LevelList, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -51765,6 +52023,9 @@ namespace H3Game.Footlong
         public bool runInEditMode { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
         public nint onWillRender { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         public global::H3Lib.Unity.Vector3 oldAnchorPos { get => _f5.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f5.Set(Ptr, value); }
+        /// <summary>Calls your function when onWillRender is raised.</summary>
+        public global::H3Lib.GameListener ListenOnWillRender(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onWillRender", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of LightAnchorSideSwitcher, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -53299,6 +53560,9 @@ namespace H3Game.Footlong
         public int _index { get => _f6.Get<int>(Ptr); set => _f6.Set(Ptr, value); }
         public float _posPrev { get => _f7.Get<float>(Ptr); set => _f7.Set(Ptr, value); }
         public bool _isDragging { get => _f8.Get<bool>(Ptr); set => _f8.Set(Ptr, value); }
+        /// <summary>Calls your function when OnIndexChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnIndexChanged(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnIndexChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
         /// <summary>The game methods of LinkedObjectMenu_FixedSlider, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -53486,6 +53750,12 @@ namespace H3Game.Footlong
         public bool _isDragging { get => _f12.Get<bool>(Ptr); set => _f12.Set(Ptr, value); }
         public bool _hasTargetPos { get => _f13.Get<bool>(Ptr); set => _f13.Set(Ptr, value); }
         public float _targetPos { get => _f14.Get<float>(Ptr); set => _f14.Set(Ptr, value); }
+        /// <summary>Calls your function when OnIndexChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnIndexChanged(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnIndexChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
+        /// <summary>Calls your function when OnValueChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnValueChanged(global::System.Action<float> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnValueChanged", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>())));
         /// <summary>The game methods of LinkedObjectMenu_FreeSlider, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -54129,6 +54399,9 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.Transform? _loadoutContainer { get => global::H3Game.UnityEngine.Transform.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameRef<global::H3Game.Footlong.FacilityLoadout> _defaultLoadout { get => _f3.Get<global::H3Lib.GameRef<global::H3Game.Footlong.FacilityLoadout>>(Ptr); set => _f3.Set(Ptr, value); }
         public nint OnLoadoutChanged { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnLoadoutChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnLoadoutChanged(global::System.Action<global::H3Game.Footlong.FacilityLoadout?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnLoadoutChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityLoadout.From))));
         /// <summary>The game methods of LoadoutList, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -60539,6 +60812,24 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.MagazineWellCollisionSensor? collisionSensor { get => global::H3Game.Footlong.MagazineWellCollisionSensor.From(_f68.GetObject(Ptr)); set => _f68.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.MagazineWellTrigger?>? triggers { get => global::H3Lib.GameList<global::H3Game.Footlong.MagazineWellTrigger?>.From(_f69.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MagazineWellTrigger.From)); set => _f69.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameDictionary<string, int>? magazineReleaseInteractionDict { get => global::H3Lib.GameDictionary<string, int>.From(_f70.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<int>()); set => _f70.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnMagazineInsert is raised.</summary>
+        public global::H3Lib.GameListener ListenOnMagazineInsert(global::System.Action<global::H3Game.Footlong.Magazine?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnMagazineInsert", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Magazine.From))));
+        /// <summary>Calls your function when OnMagazineLock is raised.</summary>
+        public global::H3Lib.GameListener ListenOnMagazineLock(global::System.Action<global::H3Game.Footlong.Magazine?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnMagazineLock", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Magazine.From))));
+        /// <summary>Calls your function when OnMagazinePulledPastLock is raised.</summary>
+        public global::H3Lib.GameListener ListenOnMagazinePulledPastLock(global::System.Action<global::H3Game.Footlong.Magazine?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnMagazinePulledPastLock", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Magazine.From))));
+        /// <summary>Calls your function when OnMagazineRemove is raised.</summary>
+        public global::H3Lib.GameListener ListenOnMagazineRemove(global::System.Action<global::H3Game.Footlong.Magazine?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnMagazineRemove", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Magazine.From))));
+        /// <summary>Calls your function when OnMagazineRoundContentChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnMagazineRoundContentChanged(global::System.Action<global::H3Game.Footlong.Magazine?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnMagazineRoundContentChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Magazine.From))));
+        /// <summary>Calls your function when OnMagazineUnlock is raised.</summary>
+        public global::H3Lib.GameListener ListenOnMagazineUnlock(global::System.Action<global::H3Game.Footlong.Magazine?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnMagazineUnlock", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Magazine.From))));
         /// <summary>The game methods of MagazineWell, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -62143,6 +62434,12 @@ namespace H3Game.Footlong
         public nint onEndCut { get => _f13.GetObject(Ptr); set => _f13.SetObject(Ptr, value); }
         public global::H3Game.Footlong.MeleeWeapon? weapon { get => global::H3Game.Footlong.MeleeWeapon.From(_f14.GetObject(Ptr)); set => _f14.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.MeleeBlade_Cut?>? cutting { get => global::H3Lib.GameList<global::H3Game.Footlong.MeleeBlade_Cut?>.From(_f15.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.MeleeBlade_Cut.From)); set => _f15.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when onEndCut is raised.</summary>
+        public global::H3Lib.GameListener ListenOnEndCut(global::System.Action<global::H3Game.Footlong.MeleeBlade_Cut?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onEndCut", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.MeleeBlade_Cut.From))));
+        /// <summary>Calls your function when onStartCut is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStartCut(global::System.Action<global::H3Game.Footlong.MeleeBlade_Cut?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStartCut", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.MeleeBlade_Cut.From))));
         /// <summary>The game methods of MeleeBlade, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -62861,6 +63158,12 @@ namespace H3Game.Footlong
         public nint OnTriggerClicked { get => _f19.GetObject(Ptr); set => _f19.SetObject(Ptr, value); }
         public nint OnTriggerHeld { get => _f20.GetObject(Ptr); set => _f20.SetObject(Ptr, value); }
         public bool onCooldown { get => _f21.Get<bool>(Ptr); set => _f21.Set(Ptr, value); }
+        /// <summary>Calls your function when OnTriggerClicked is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTriggerClicked(global::System.Action<global::H3Game.UnityEngine.Ray> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTriggerClicked", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Ray>())));
+        /// <summary>Calls your function when OnTriggerHeld is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTriggerHeld(global::System.Action<global::H3Game.UnityEngine.Ray> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTriggerHeld", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Ray>())));
         /// <summary>The game methods of MenuGun, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -64794,6 +65097,9 @@ namespace H3Game.Footlong
         public global::H3Game.FMODUnity.EventReference sfxOnShot { get => _f9.Get<global::H3Game.FMODUnity.EventReference>(Ptr); set => _f9.Set(Ptr, value); }
         public nint OnShot { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
         public bool _muzzleVFXLoaded { get => _f11.Get<bool>(Ptr); set => _f11.Set(Ptr, value); }
+        /// <summary>Calls your function when OnShot is raised.</summary>
+        public global::H3Lib.GameListener ListenOnShot(global::System.Action<global::H3Game.Footlong.FirearmModules.Barrel?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnShot", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmModules.Barrel.From))));
         /// <summary>The game methods of MuzzleDevice, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -65325,6 +65631,9 @@ namespace H3Game.Footlong
             _m2.InvokeRaw(Ptr, null);
         }
         public nint FinishAction { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        /// <summary>Calls your function when FinishAction is raised.</summary>
+        public global::H3Lib.GameListener ListenFinishAction(global::System.Action<global::H3Game.Footlong.MuzzleVFXEffect?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "FinishAction", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.MuzzleVFXEffect.From))));
         /// <summary>The game methods of MuzzleVFXEffect, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -66400,6 +66709,12 @@ namespace H3Game.Footlong
         public static nint _bcw { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         public static global::H3Game.Footlong.OnlineServices_AuthState _state { get => _f1.GetStatic<global::H3Game.Footlong.OnlineServices_AuthState>(); set => _f1.SetStatic(value); }
         public static nint _loggedInEvents { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
+        /// <summary>Calls your function when OnLoggedIn is raised.</summary>
+        public static global::H3Lib.GameListener ListenOnLoggedIn(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnLoggedIn", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when _loggedInEvents is raised.</summary>
+        public static global::H3Lib.GameListener Listen_loggedInEvents(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "_loggedInEvents", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of OnlineServices, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -66906,6 +67221,9 @@ namespace H3Game.Footlong
         public global::H3Lib.GameList<global::H3Game.UnityEngine.MeshRenderer?>? _hitPointRenderers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.MeshRenderer?>.From(_f9.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.MeshRenderer.From)); set => _f9.SetObject(Ptr, (nint)value); }
         public float _hitPointInitialZ { get => _f10.Get<float>(Ptr); set => _f10.Set(Ptr, value); }
         public nint OnHit { get => _f11.GetObject(Ptr); set => _f11.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnHit is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHit(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHit", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of PaperTarget, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -67798,6 +68116,12 @@ namespace H3Game.Footlong
         public static nint GamePaused { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         public static nint GameUnpaused { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static int _pauseCount { get => _f2.GetStatic<int>(); set => _f2.SetStatic(value); }
+        /// <summary>Calls your function when GamePaused is raised.</summary>
+        public static global::H3Lib.GameListener ListenGamePaused(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "GamePaused", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when GameUnpaused is raised.</summary>
+        public static global::H3Lib.GameListener ListenGameUnpaused(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "GameUnpaused", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Pause, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -70560,6 +70884,33 @@ namespace H3Game.Footlong
         public float _deathScreenTimer { get => _f87.Get<float>(Ptr); set => _f87.Set(Ptr, value); }
         public float _lenientRespawnScreenTimer { get => _f88.Get<float>(Ptr); set => _f88.Set(Ptr, value); }
         public static global::H3Game.Footlong.Save.NamespacedName _cosmeticsSaveLocation { get => _f89.GetStatic<global::H3Game.Footlong.Save.NamespacedName>(); set => _f89.SetStatic(value); }
+        /// <summary>Calls your function when OnCarryWeightChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCarryWeightChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCarryWeightChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnDie is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDie(global::System.Action<global::H3Game.Footlong.Damage.DamageSummary> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDie", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Damage.DamageSummary>())));
+        /// <summary>Calls your function when OnDiePostFadeOut is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDiePostFadeOut(global::System.Action<global::H3Game.Footlong.Damage.DamageSummary> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDiePostFadeOut", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Damage.DamageSummary>())));
+        /// <summary>Calls your function when OnMeleeHit is raised.</summary>
+        public global::H3Lib.GameListener ListenOnMeleeHit(global::System.Action<global::H3Game.Footlong.Damage.DamageSummary> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnMeleeHit", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Damage.DamageSummary>())));
+        /// <summary>Calls your function when OnPlayerReset is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPlayerReset(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPlayerReset", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnProjectileHit is raised.</summary>
+        public global::H3Lib.GameListener ListenOnProjectileHit(global::System.Action<global::H3Game.Footlong.Ballistics.HitSummary> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnProjectileHit", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Ballistics.HitSummary>())));
+        /// <summary>Calls your function when OnTakeDamage is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTakeDamage(global::System.Action<global::H3Game.Footlong.Damage.DamageSummary> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTakeDamage", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Struct<global::H3Game.Footlong.Damage.DamageSummary>())));
+        /// <summary>Calls your function when OnTeleport is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTeleport(global::System.Action<global::H3Game.UnityEngine.Pose, global::H3Game.UnityEngine.Pose> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTeleport", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Pose>()), v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Pose>())));
+        /// <summary>Calls your function when OnWearablesChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnWearablesChange(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnWearablesChange", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Player, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -72847,6 +73198,21 @@ namespace H3Game.Footlong
         public global::H3Lib.Unity.Vector3 alignTargetPos { get => _f40.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f40.Set(Ptr, value); }
         public global::H3Lib.Unity.Quaternion alignTargetRot { get => _f41.Get<global::H3Lib.Unity.Quaternion>(Ptr); set => _f41.Set(Ptr, value); }
         public float alignTargetScl { get => _f42.Get<float>(Ptr); set => _f42.Set(Ptr, value); }
+        /// <summary>Calls your function when OnContentsChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnContentsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnContentsChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnHarnessChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHarnessChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHarnessChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnPocketRootDeserialized is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPocketRootDeserialized(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPocketRootDeserialized", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnProxyChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnProxyChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnProxyChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnSpawnLockChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSpawnLockChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSpawnLockChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Pocket, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -73015,6 +73381,12 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.Events.UnityEvent? OnScoredEvent { get => global::H3Game.UnityEngine.Events.UnityEvent.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public int hits { get => _f8.Get<int>(Ptr); set => _f8.Set(Ptr, value); }
         public global::H3Game.Footlong.PracticalShootingChallenge? challenge { get => global::H3Game.Footlong.PracticalShootingChallenge.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnHitAction is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHitAction(global::System.Action<float, global::H3Lib.Unity.Vector3> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitAction", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>()), v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>())));
+        /// <summary>Calls your function when OnScoredAction is raised.</summary>
+        public global::H3Lib.GameListener ListenOnScoredAction(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnScoredAction", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of PopTarget, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -74016,6 +74388,9 @@ namespace H3Game.Footlong
         public float maxLifetime { get => _f1.Get<float>(Ptr); set => _f1.Set(Ptr, value); }
         public nint FinishAction { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public float finishTimer { get => _f3.Get<float>(Ptr); set => _f3.Set(Ptr, value); }
+        /// <summary>Calls your function when FinishAction is raised.</summary>
+        public global::H3Lib.GameListener ListenFinishAction(global::System.Action<global::H3Game.Footlong.ProjectileImpactEffect?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "FinishAction", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.ProjectileImpactEffect.From))));
         /// <summary>The game methods of ProjectileImpactEffect, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -75905,6 +76280,27 @@ namespace H3Game.Footlong
         public bool mainRayWasGrounded { get => _f56.Get<bool>(Ptr); set => _f56.Set(Ptr, value); }
         public global::H3Lib.Unity.Vector3 raysGroundNormal { get => _f57.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f57.Set(Ptr, value); }
         public float raysGroundHeight { get => _f58.Get<float>(Ptr); set => _f58.Set(Ptr, value); }
+        /// <summary>Calls your function when OnBeforeUpdate is raised.</summary>
+        public global::H3Lib.GameListener ListenOnBeforeUpdate(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnBeforeUpdate", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnHitGround is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHitGround(global::System.Action<global::H3Lib.Unity.Vector3> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitGround", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>())));
+        /// <summary>Calls your function when OnPostUpdate is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPostUpdate(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPostUpdate", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnTeleportFall is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTeleportFall(global::System.Action<float> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTeleportFall", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>())));
+        /// <summary>Calls your function when beforeTeleport is raised.</summary>
+        public global::H3Lib.GameListener ListenBeforeTeleport(global::System.Action<global::H3Lib.Unity.Vector3, global::H3Game.Footlong.MovingPlatform?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "beforeTeleport", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.MovingPlatform.From))));
+        /// <summary>Calls your function when onInstantMove is raised.</summary>
+        public global::H3Lib.GameListener ListenOnInstantMove(global::System.Action<global::H3Game.UnityEngine.Pose, global::H3Game.UnityEngine.Pose> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onInstantMove", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Pose>()), v.Pointed(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Pose>())));
+        /// <summary>Calls your function when onTeleport is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTeleport(global::System.Action<global::H3Lib.Unity.Vector3, global::H3Lib.Unity.Vector3> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onTeleport", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()), v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>())));
         /// <summary>The game methods of RaycastCharacterController, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -76700,6 +77096,9 @@ namespace H3Game.Footlong
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.ReflectionProbe?>? probes { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.ReflectionProbe?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.ReflectionProbe.From)); set => _f0.SetObject(Ptr, (nint)value); }
         public nint onProbesUpdated { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public bool useRotation { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
+        /// <summary>Calls your function when onProbesUpdated is raised.</summary>
+        public global::H3Lib.GameListener ListenOnProbesUpdated(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onProbesUpdated", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of ReflectionProbeLookup, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -77027,6 +77426,15 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.IMenuLinkableObject_FloatArrayData? _linkableMenu_reticleBrightness { get => global::H3Game.Footlong.IMenuLinkableObject_FloatArrayData.From(_f36.GetObject(Ptr)); set => _f36.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.IMenuLinkableObject_FloatData? _linkableMenu_elevation { get => global::H3Game.Footlong.IMenuLinkableObject_FloatData.From(_f37.GetObject(Ptr)); set => _f37.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.IMenuLinkableObject_FloatData? _linkableMenu_windage { get => global::H3Game.Footlong.IMenuLinkableObject_FloatData.From(_f38.GetObject(Ptr)); set => _f38.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnColorChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnColorChanged(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnColorChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
+        /// <summary>Calls your function when OnIntensityChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnIntensityChanged(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnIntensityChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
+        /// <summary>Calls your function when OnReticleChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnReticleChanged(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnReticleChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
         /// <summary>The game methods of ReflexSight, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -80471,6 +80879,15 @@ namespace H3Game.Footlong
         public nint OnIndexChanged { get => _f12.GetObject(Ptr); set => _f12.SetObject(Ptr, value); }
         public nint OnIncrement { get => _f13.GetObject(Ptr); set => _f13.SetObject(Ptr, value); }
         public nint OnDecrement { get => _f14.GetObject(Ptr); set => _f14.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnDecrement is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDecrement(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDecrement", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnIncrement is raised.</summary>
+        public global::H3Lib.GameListener ListenOnIncrement(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnIncrement", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnIndexChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnIndexChanged(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnIndexChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
         /// <summary>The game methods of RotaryKnobAphysical, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -81432,6 +81849,12 @@ namespace H3Game.Footlong
         public nint OnLoadedRound { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public global::H3Game.Footlong.RoundHolder_RoundValidator? canHoldRound { get => global::H3Game.Footlong.RoundHolder_RoundValidator.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.RoundData?>? _rounds { get => global::H3Lib.GameList<global::H3Game.Footlong.RoundData?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.RoundData.From)); set => _f3.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnContentsChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnContentsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnContentsChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnLoadedRound is raised.</summary>
+        public global::H3Lib.GameListener ListenOnLoadedRound(global::System.Action<global::H3Game.Footlong.RoundData?, int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnLoadedRound", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.RoundData.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
         /// <summary>The game methods of RoundHolder, for Hook.Install.</summary>
         public static class Methods
         {
@@ -82405,6 +82828,9 @@ namespace H3Game.Footlong
         public static int _currentProfileIndex { get => _f2.GetStatic<int>(); set => _f2.SetStatic(value); }
         public static global::H3Lib.GameList<global::H3Game.Footlong.Save.SaveDataScope?>? _profileScopes { get => global::H3Lib.GameList<global::H3Game.Footlong.Save.SaveDataScope?>.From(_f3.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Save.SaveDataScope.From)); set => _f3.SetStaticObject((nint)value); }
         public static global::H3Game.Footlong.Save.SaveDataScope? _globalScope { get => global::H3Game.Footlong.Save.SaveDataScope.From(_f4.GetStaticObject()); set => _f4.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when ActiveProfileChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenActiveProfileChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "ActiveProfileChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of SaveManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -82629,6 +83055,9 @@ namespace H3Game.Footlong
         public nint _data { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public nint OnDismissed { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public bool _dismissed { get => _f2.Get<bool>(Ptr); set => _f2.Set(Ptr, value); }
+        /// <summary>Calls your function when OnDismissed is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDismissed(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDismissed", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of SavedActivity, for Hook.Install.</summary>
         public static class Methods
         {
@@ -82689,6 +83118,9 @@ namespace H3Game.Footlong
             _m6.InvokeRaw(Ptr, null);
         }
         public nint onNewScanned { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onNewScanned is raised.</summary>
+        public global::H3Lib.GameListener ListenOnNewScanned(global::System.Action<global::H3Game.Footlong.Content.ScannableDef?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onNewScanned", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ScannableDef.From))));
         /// <summary>The game methods of ScanManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -82817,6 +83249,12 @@ namespace H3Game.Footlong
         public nint onStartScan { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         public nint onFinishScan { get => _f5.GetObject(Ptr); set => _f5.SetObject(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.Footlong.Scannable_ScannableRenderer?>? scannableRenderers { get => global::H3Lib.GameArray<global::H3Game.Footlong.Scannable_ScannableRenderer?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Scannable_ScannableRenderer.From)); set => _f6.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when onFinishScan is raised.</summary>
+        public global::H3Lib.GameListener ListenOnFinishScan(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onFinishScan", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when onStartScan is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStartScan(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStartScan", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Scannable, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -84420,6 +84858,21 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.IMenuLinkableObject_FloatArrayData? _linkableMenu_reticleBrightness { get => global::H3Game.Footlong.IMenuLinkableObject_FloatArrayData.From(_f73.GetObject(Ptr)); set => _f73.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.IMenuLinkableObject_FloatData? _linkableMenu_elevation { get => global::H3Game.Footlong.IMenuLinkableObject_FloatData.From(_f74.GetObject(Ptr)); set => _f74.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.IMenuLinkableObject_FloatData? _linkableMenu_windage { get => global::H3Game.Footlong.IMenuLinkableObject_FloatData.From(_f75.GetObject(Ptr)); set => _f75.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnMagnificationChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnMagnificationChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnMagnificationChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnManualWindageElevationChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnManualWindageElevationChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnManualWindageElevationChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnReticleChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnReticleChanged(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnReticleChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
+        /// <summary>Calls your function when OnReticleColorChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnReticleColorChanged(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnReticleColorChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
+        /// <summary>Calls your function when OnReticleIntensityChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnReticleIntensityChanged(global::System.Action<int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnReticleIntensityChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<int>())));
         /// <summary>The game methods of Scope, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -85913,6 +86366,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.SecurityNodeBase? parent { get => global::H3Game.Footlong.SecurityNodeBase.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
         public bool localPowered { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public nint onStateChange { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onStateChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStateChange(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStateChange", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of SecurityNodeBase, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -86321,6 +86777,9 @@ namespace H3Game.Footlong
         public float lastAlertEndTime { get => _f20.Get<float>(Ptr); set => _f20.Set(Ptr, value); }
         public global::H3Game.Footlong.MusicController_Envelope? _intensityEnvelope { get => global::H3Game.Footlong.MusicController_Envelope.From(_f21.GetObject(Ptr)); set => _f21.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameDictionary<global::H3Game.Footlong.SosigExtruder, global::H3Game.Footlong.SecuritySystem_RespondingSosig?>? responders { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.SosigExtruder, global::H3Game.Footlong.SecuritySystem_RespondingSosig?>.From(_f22.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigExtruder.From)!, global::H3Lib.GameItem.Object(global::H3Game.Footlong.SecuritySystem_RespondingSosig.From)); set => _f22.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnAlertChange is raised.</summary>
+        public static global::H3Lib.GameListener ListenOnAlertChange(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnAlertChange", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of SecuritySystem, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -86718,6 +87177,9 @@ namespace H3Game.Footlong
         public global::H3Lib.GameDictionary<global::H3Game.Footlong.FirearmModules.Barrel, global::H3Game.Footlong.SelfLoadingFirearm_BoltBreech>? barrelBoltBreechDict { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.FirearmModules.Barrel, global::H3Game.Footlong.SelfLoadingFirearm_BoltBreech>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmModules.Barrel.From)!, global::H3Lib.GameItem.Value<global::H3Game.Footlong.SelfLoadingFirearm_BoltBreech>()); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<global::H3Game.Footlong.ILoadable_LoadableRoundHolder>? _loadableRoundHolders { get => global::H3Lib.GameArray<global::H3Game.Footlong.ILoadable_LoadableRoundHolder>.From(_f9.GetObject(Ptr), global::H3Lib.GameItem.Struct<global::H3Game.Footlong.ILoadable_LoadableRoundHolder>()); set => _f9.SetObject(Ptr, (nint)value); }
         public nint AfterUpdate { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        /// <summary>Calls your function when AfterUpdate is raised.</summary>
+        public global::H3Lib.GameListener ListenAfterUpdate(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "AfterUpdate", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of SelfLoadingFirearm, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -87015,6 +87477,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Settings_SettingsSaveData? _saveData { get => global::H3Game.Footlong.Settings_SettingsSaveData.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Save.NamespacedName _saveDataLocation { get => _f5.Get<global::H3Game.Footlong.Save.NamespacedName>(Ptr); set => _f5.Set(Ptr, value); }
         public bool overrideLocale { get => _f6.Get<bool>(Ptr); set => _f6.Set(Ptr, value); }
+        /// <summary>Calls your function when OnSettingsChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSettingsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSettingsChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Settings, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -87887,6 +88352,9 @@ namespace H3Game.Footlong
         public float _lastImpactSound { get => _f2.Get<float>(Ptr); set => _f2.Set(Ptr, value); }
         public global::H3Lib.GameRef<global::H3Game.Footlong.Content.PerceivableSoundProfile> _perceivableSoundProfile { get => _f3.Get<global::H3Lib.GameRef<global::H3Game.Footlong.Content.PerceivableSoundProfile>>(Ptr); set => _f3.Set(Ptr, value); }
         public global::H3Game.Footlong.IAudioImpactController_ObjectImpactedDelegate? ObjectImpacted { get => global::H3Game.Footlong.IAudioImpactController_ObjectImpactedDelegate.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when ObjectImpacted is raised.</summary>
+        public global::H3Lib.GameListener ListenObjectImpacted(global::System.Action<nint, global::H3Game.Footlong.ObjectImpactEventArgs?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ObjectImpacted", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.ObjectImpactEventArgs.From))));
         /// <summary>The game methods of SimpleObjectImpactController, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -88024,6 +88492,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.MPOCTargetSequence? MPOCSeqeuence { get => global::H3Game.Footlong.MPOCTargetSequence.From(_f17.GetObject(Ptr)); set => _f17.SetObject(Ptr, (nint)value); }
         public bool useLocalPosition { get => _f18.Get<bool>(Ptr); set => _f18.Set(Ptr, value); }
         public bool randomizeAllAxis { get => _f19.Get<bool>(Ptr); set => _f19.Set(Ptr, value); }
+        /// <summary>Calls your function when OnHitAction is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHitAction(global::System.Action<float, global::H3Lib.Unity.Vector3> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHitAction", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>()), v.Floats(global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>())));
         /// <summary>The game methods of SimpleRespawningBullseye, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -89471,6 +89942,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.SosigHoldable? takingHoldable { get => global::H3Game.Footlong.SosigHoldable.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Content.ItemDef? takingItem { get => global::H3Game.Footlong.Content.ItemDef.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
         public float takeTimer { get => _f9.Get<float>(Ptr); set => _f9.Set(Ptr, value); }
+        /// <summary>Calls your function when onTakeItem is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTakeItem(global::System.Action<global::H3Game.Footlong.Content.ItemDef?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onTakeItem", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From))));
         /// <summary>The game methods of SosigBehaviorTakeItemFromPlayer, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -91535,6 +92009,12 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.BoolTimer stunned { get => _f26.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f26.Set(Ptr, value); }
         public global::H3Game.Footlong.SosigHands_CatchState catchState { get => _f27.Get<global::H3Game.Footlong.SosigHands_CatchState>(Ptr); set => _f27.Set(Ptr, value); }
         public global::H3Game.Footlong.SosigHands_ReloadState reloadState { get => _f28.Get<global::H3Game.Footlong.SosigHands_ReloadState>(Ptr); set => _f28.Set(Ptr, value); }
+        /// <summary>Calls your function when onPlayerGrabbedHeld is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPlayerGrabbedHeld(global::System.Action<global::H3Game.Footlong.SosigHoldable?, global::H3Game.Footlong.SosigHands_Hand?, global::H3Game.Footlong.InteractionHand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onPlayerGrabbedHeld", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigHoldable.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigHands_Hand.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From))));
+        /// <summary>Calls your function when onReload is raised.</summary>
+        public global::H3Lib.GameListener ListenOnReload(global::System.Action<global::H3Game.Footlong.SosigHoldable?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onReload", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigHoldable.From))));
         /// <summary>The game methods of SosigHands, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -92541,6 +93021,12 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.SosigHands_Hand? heldBy { get => global::H3Game.Footlong.SosigHands_Hand.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
         public nint onGrab { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
         public nint onDrop { get => _f10.GetObject(Ptr); set => _f10.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onDrop is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDrop(global::System.Action<global::H3Game.Footlong.SosigHands_Hand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onDrop", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigHands_Hand.From))));
+        /// <summary>Calls your function when onGrab is raised.</summary>
+        public global::H3Lib.GameListener ListenOnGrab(global::System.Action<global::H3Game.Footlong.SosigHands_Hand?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onGrab", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigHands_Hand.From))));
         /// <summary>The game methods of SosigHoldable, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -92943,6 +93429,9 @@ namespace H3Game.Footlong
         public global::H3Lib.Unity.Vector2 ballsticRecoveryAttemptRange { get => _f39.Get<global::H3Lib.Unity.Vector2>(Ptr); set => _f39.Set(Ptr, value); }
         public float maxJointLimit { get => _f40.Get<float>(Ptr); set => _f40.Set(Ptr, value); }
         public bool despawning { get => _f41.Get<bool>(Ptr); set => _f41.Set(Ptr, value); }
+        /// <summary>Calls your function when OnDie is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDie(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDie", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of SosigLinkManagerVerticalSlice, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -94035,6 +94524,21 @@ namespace H3Game.Footlong
         public global::H3Game.UnityEngine.GameObject? testSpeechBubbleGO { get => global::H3Game.UnityEngine.GameObject.From(_f30.GetObject(Ptr)); set => _f30.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.SosigNPCConversation? runningConversation { get => global::H3Game.Footlong.SosigNPCConversation.From(_f31.GetObject(Ptr)); set => _f31.SetObject(Ptr, (nint)value); }
         public nint conversationCancelToken { get => _f32.GetObject(Ptr); set => _f32.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onEndConversation is raised.</summary>
+        public global::H3Lib.GameListener ListenOnEndConversation(global::System.Action<global::H3Game.Footlong.SosigNPCConversation?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onEndConversation", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigNPCConversation.From))));
+        /// <summary>Calls your function when onEndInteract is raised.</summary>
+        public global::H3Lib.GameListener ListenOnEndInteract(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onEndInteract", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when onStartConversation is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStartConversation(global::System.Action<global::H3Game.Footlong.SosigNPCConversation?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStartConversation", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.SosigNPCConversation.From))));
+        /// <summary>Calls your function when onStartInteract is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStartInteract(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onStartInteract", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when updateFlags is raised.</summary>
+        public global::H3Lib.GameListener ListenUpdateFlags(global::System.Action<global::H3Lib.GameDictionary<string, bool>?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "updateFlags", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameDictionary<string, bool>.From(__p, global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<bool>())))));
         /// <summary>The game methods of SosigNPCConversationRuntime, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -94263,6 +94767,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.SosigExtruder? respawnExtruder { get => global::H3Game.Footlong.SosigExtruder.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public bool respawning { get => _f8.Get<bool>(Ptr); set => _f8.Set(Ptr, value); }
         public nint onSpawn { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onSpawn is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSpawn(global::System.Action<global::H3Game.Footlong.Sosig?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onSpawn", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Sosig.From))));
         /// <summary>The game methods of SosigNPCSpawner, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -97889,6 +98396,12 @@ namespace H3Game.Footlong
         public float _tickTimer { get => _f5.Get<float>(Ptr); set => _f5.Set(Ptr, value); }
         public global::H3Game.Footlong.IStatusEffectCollection_StatusEffectAddedDelegate? Added { get => global::H3Game.Footlong.IStatusEffectCollection_StatusEffectAddedDelegate.From(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.IStatusEffectCollection_StatusEffectRemovedDelegate? Removed { get => global::H3Game.Footlong.IStatusEffectCollection_StatusEffectRemovedDelegate.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when Added is raised.</summary>
+        public global::H3Lib.GameListener ListenAdded(global::System.Action<global::H3Game.Footlong.StatusEffect?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "Added", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.StatusEffect.From))));
+        /// <summary>Calls your function when Removed is raised.</summary>
+        public global::H3Lib.GameListener ListenRemoved(global::System.Action<global::H3Game.Footlong.StatusEffect?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "Removed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.StatusEffect.From))));
         /// <summary>The game methods of StatusEffectCollection, for Hook.Install.</summary>
         public static class Methods
         {
@@ -98112,6 +98625,12 @@ namespace H3Game.Footlong
         public bool stuckInterpolating { get => _f26.Get<bool>(Ptr); set => _f26.Set(Ptr, value); }
         public nint magnetAudioLoop { get => _f27.GetObject(Ptr); set => _f27.SetObject(Ptr, value); }
         public global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>? colBuffer { get => global::H3Lib.GameArray<global::H3Game.UnityEngine.Collider?>.From(_f28.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Collider.From)); set => _f28.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnPrimed is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPrimed(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPrimed", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnStuck is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStuck(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnStuck", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of StickyShoe, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -98693,6 +99212,15 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Storable_StorageEvent? OnBeforeStore { get => global::H3Game.Footlong.Storable_StorageEvent.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Storable_StorageEvent? OnAfterStore { get => global::H3Game.Footlong.Storable_StorageEvent.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.Storable_StorageEvent? OnRemovedFromStorage { get => global::H3Game.Footlong.Storable_StorageEvent.From(_f10.GetObject(Ptr)); set => _f10.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnAfterStore is raised.</summary>
+        public global::H3Lib.GameListener ListenOnAfterStore(global::System.Action<nint> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnAfterStore", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer)));
+        /// <summary>Calls your function when OnBeforeStore is raised.</summary>
+        public global::H3Lib.GameListener ListenOnBeforeStore(global::System.Action<nint> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnBeforeStore", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer)));
+        /// <summary>Calls your function when OnRemovedFromStorage is raised.</summary>
+        public global::H3Lib.GameListener ListenOnRemovedFromStorage(global::System.Action<nint> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnRemovedFromStorage", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer)));
         /// <summary>The game methods of Storable, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -101606,6 +102134,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.HoldRoom? holdRoom { get => global::H3Game.Footlong.HoldRoom.From(_f2.GetObject(Ptr)); set => _f2.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.PCG.GeneratedLevel? level { get => global::H3Game.Footlong.PCG.GeneratedLevel.From(_f3.GetObject(Ptr)); set => _f3.SetObject(Ptr, (nint)value); }
         public static nint OnSecurityProgressUpdated { get => _f4.GetStaticObject(); set => _f4.SetStaticObject(value); }
+        /// <summary>Calls your function when OnSecurityProgressUpdated is raised.</summary>
+        public static global::H3Lib.GameListener ListenOnSecurityProgressUpdated(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnSecurityProgressUpdated", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of TakeAndHoldLevel, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -103516,6 +104047,12 @@ namespace H3Game.Footlong
         public float _lastImpactSound { get => _f52.Get<float>(Ptr); set => _f52.Set(Ptr, value); }
         public global::H3Game.Footlong.IAudioImpactController_ObjectImpactedDelegate? ObjectImpacted { get => global::H3Game.Footlong.IAudioImpactController_ObjectImpactedDelegate.From(_f53.GetObject(Ptr)); set => _f53.SetObject(Ptr, (nint)value); }
         public bool canDistantGrabWhileKinematic { get => _f54.Get<bool>(Ptr); set => _f54.Set(Ptr, value); }
+        /// <summary>Calls your function when ObjectImpacted is raised.</summary>
+        public global::H3Lib.GameListener ListenObjectImpacted(global::System.Action<nint, global::H3Game.Footlong.ObjectImpactEventArgs?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "ObjectImpacted", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Pointer), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.ObjectImpactEventArgs.From))));
+        /// <summary>Calls your function when OnBeforeHoldUpdate is raised.</summary>
+        public global::H3Lib.GameListener ListenOnBeforeHoldUpdate(global::System.Action<global::H3Game.Footlong.Interactable?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnBeforeHoldUpdate", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.Interactable.From))));
         /// <summary>The game methods of Throwable, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -106982,6 +107519,12 @@ namespace H3Game.Footlong
         public global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>? _debugItemsList { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.ItemDef?>.From(_f31.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ItemDef.From)); set => _f31.SetObject(Ptr, (nint)value); }
         public bool _chipSocketLocked { get => _f32.Get<bool>(Ptr); set => _f32.Set(Ptr, value); }
         public global::H3Game.Footlong.BoolTimer soundCooldown { get => _f33.Get<global::H3Game.Footlong.BoolTimer>(Ptr); set => _f33.Set(Ptr, value); }
+        /// <summary>Calls your function when OnChipsChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnChipsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnChipsChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnSynthCoilChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnSynthCoilChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnSynthCoilChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Vendo, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -107122,6 +107665,9 @@ namespace H3Game.Footlong
         public float _timer { get => _f7.Get<float>(Ptr); set => _f7.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Lib.GameArray<global::H3Game.Footlong.VirtualRigidbody?>?>? _lastSensedObjects { get => global::H3Lib.GameList<global::H3Lib.GameArray<global::H3Game.Footlong.VirtualRigidbody?>?>.From(_f8.GetObject(Ptr), global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<global::H3Game.Footlong.VirtualRigidbody?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VirtualRigidbody.From)))); set => _f8.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.VendoObjectSensor_SensedObjectsChangedDelegate? SensedObjectsChanged { get => global::H3Game.Footlong.VendoObjectSensor_SensedObjectsChangedDelegate.From(_f9.GetObject(Ptr)); set => _f9.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when SensedObjectsChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenSensedObjectsChanged(global::System.Action<global::H3Lib.GameList<global::H3Lib.GameArray<global::H3Game.Footlong.VirtualRigidbody?>?>?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "SensedObjectsChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameList<global::H3Lib.GameArray<global::H3Game.Footlong.VirtualRigidbody?>?>.From(__p, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<global::H3Game.Footlong.VirtualRigidbody?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VirtualRigidbody.From))))))));
         /// <summary>The game methods of VendoObjectSensor, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -108212,6 +108758,9 @@ namespace H3Game.Footlong
         public global::H3Lib.GameList<string?>? _formattedChars { get => global::H3Lib.GameList<string?>.From(_f4.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Lib.Unity.Color _numericColor { get => _f5.Get<global::H3Lib.Unity.Color>(Ptr); set => _f5.Set(Ptr, value); }
         public string _numericHexCode { get => global::H3Lib.Il2Cpp.ToManaged(_f6.GetObject(Ptr)); set => _f6.SetObject(Ptr, value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
+        /// <summary>Calls your function when OnValueChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnValueChanged(global::System.Action<string?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnValueChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String)));
         /// <summary>The game methods of VirtualKeypad, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -108787,6 +109336,30 @@ namespace H3Game.Footlong
         public float addedItemMassGrams { get => _f27.Get<float>(Ptr); set => _f27.Set(Ptr, value); }
         public bool hasItemMass { get => _f28.Get<bool>(Ptr); set => _f28.Set(Ptr, value); }
         public float baseItemMass { get => _f29.Get<float>(Ptr); set => _f29.Set(Ptr, value); }
+        /// <summary>Calls your function when OnAddedToCompoundRigidbody is raised.</summary>
+        public global::H3Lib.GameListener ListenOnAddedToCompoundRigidbody(global::System.Action<global::H3Game.Footlong.CompoundRigidbody?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnAddedToCompoundRigidbody", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.CompoundRigidbody.From))));
+        /// <summary>Calls your function when OnAfterAffixmentUpdate is raised.</summary>
+        public global::H3Lib.GameListener ListenOnAfterAffixmentUpdate(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnAfterAffixmentUpdate", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnBeforeAffixmentUpdate is raised.</summary>
+        public global::H3Lib.GameListener ListenOnBeforeAffixmentUpdate(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnBeforeAffixmentUpdate", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnCompoundBodyChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCompoundBodyChanged(global::System.Action<global::H3Game.Footlong.CompoundRigidbody?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCompoundBodyChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.CompoundRigidbody.From))));
+        /// <summary>Calls your function when OnCompoundBodyRootOriginChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCompoundBodyRootOriginChanged(global::System.Action<global::H3Game.Footlong.CompoundRigidbody?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCompoundBodyRootOriginChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.CompoundRigidbody.From))));
+        /// <summary>Calls your function when OnRemovedCompoundRigidbody is raised.</summary>
+        public global::H3Lib.GameListener ListenOnRemovedCompoundRigidbody(global::System.Action<global::H3Game.Footlong.CompoundRigidbody?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnRemovedCompoundRigidbody", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.CompoundRigidbody.From))));
+        /// <summary>Calls your function when beforeDestroyLocalRigidbody is raised.</summary>
+        public global::H3Lib.GameListener ListenBeforeDestroyLocalRigidbody(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "beforeDestroyLocalRigidbody", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when onCreateLocalRigidbody is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCreateLocalRigidbody(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onCreateLocalRigidbody", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of VirtualRigidbody, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -110396,6 +110969,9 @@ namespace H3Game.Footlong
         public global::H3Game.Footlong.Storable? m_harnessed { get => global::H3Game.Footlong.Storable.From(_f18.GetObject(Ptr)); set => _f18.SetObject(Ptr, (nint)value); }
         public bool _isEasingIn { get => _f19.Get<bool>(Ptr); set => _f19.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Coroutine? _easeInCoroutine { get => global::H3Game.UnityEngine.Coroutine.From(_f20.GetObject(Ptr)); set => _f20.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnStorageChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStorageChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnStorageChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of WearableSlot, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -112390,6 +112966,12 @@ namespace H3Game.Footlong
         public global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ScannableDef, global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>?>? _scanWikiLookup { get => global::H3Lib.GameDictionary<global::H3Game.Footlong.Content.ScannableDef, global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>?>.From(_f0.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.ScannableDef.From)!, global::H3Lib.GameItem.Object(__p => global::H3Lib.GameSet<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.WienRpedia.WikiPage.From)))); set => _f0.SetObject(Ptr, (nint)value); }
         public nint onUnlockedPage { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public nint onFullyScannedPage { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onFullyScannedPage is raised.</summary>
+        public global::H3Lib.GameListener ListenOnFullyScannedPage(global::System.Action<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onFullyScannedPage", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.WienRpedia.WikiPage.From))));
+        /// <summary>Calls your function when onUnlockedPage is raised.</summary>
+        public global::H3Lib.GameListener ListenOnUnlockedPage(global::System.Action<global::H3Game.Footlong.VendOS.WienRpedia.WikiPage?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onUnlockedPage", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.WienRpedia.WikiPage.From))));
         /// <summary>The game methods of WikiManager, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -114540,6 +115122,12 @@ namespace H3Game.Footlong
         public global::H3Lib.Unity.Vector3 _closedPosition { get => _f2.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f2.Set(Ptr, value); }
         public nint OnToggle { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
         public nint OnToggleEarly { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnToggle is raised.</summary>
+        public global::H3Lib.GameListener ListenOnToggle(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnToggle", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+        /// <summary>Calls your function when OnToggleEarly is raised.</summary>
+        public global::H3Lib.GameListener ListenOnToggleEarly(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnToggleEarly", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of WristMenuPage, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -114732,6 +115320,9 @@ namespace H3Game.Footlong
         public nint OnStateChange { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public global::H3Game.Footlong.WristMenuStateHandler_WristMenuState _currentState { get => _f1.Get<global::H3Game.Footlong.WristMenuStateHandler_WristMenuState>(Ptr); set => _f1.Set(Ptr, value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.WristMenuPage?>? _pages { get => global::H3Lib.GameList<global::H3Game.Footlong.WristMenuPage?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.WristMenuPage.From)); set => _f2.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnStateChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStateChange(global::System.Action<global::H3Game.Footlong.WristMenuStateHandler_WristMenuState> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnStateChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.WristMenuStateHandler_WristMenuState>())));
         /// <summary>The game methods of WristMenuStateHandler, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -115584,6 +116175,9 @@ namespace H3Game.Footlong.AI
         public bool active { get => _f1.Get<bool>(Ptr); set => _f1.Set(Ptr, value); }
         public float initTime { get => _f2.Get<float>(Ptr); set => _f2.Set(Ptr, value); }
         public nint onFireGun { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        /// <summary>Calls your function when onFireGun is raised.</summary>
+        public global::H3Lib.GameListener ListenOnFireGun(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onFireGun", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of SosigBehavior, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -118375,6 +118969,21 @@ namespace H3Game.Footlong.AI
         public global::H3Lib.Unity.Vector3 culledRootPos { get => _f108.Get<global::H3Lib.Unity.Vector3>(Ptr); set => _f108.Set(Ptr, value); }
         public global::H3Lib.Unity.Quaternion culledRootRot { get => _f109.Get<global::H3Lib.Unity.Quaternion>(Ptr); set => _f109.Set(Ptr, value); }
         public bool despawning { get => _f110.Get<bool>(Ptr); set => _f110.Set(Ptr, value); }
+        /// <summary>Calls your function when OnDie is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDie(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDie", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnGoBallistic is raised.</summary>
+        public global::H3Lib.GameListener ListenOnGoBallistic(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnGoBallistic", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when OnLinkConnectionsChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnLinkConnectionsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnLinkConnectionsChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when onBodyStateChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnBodyStateChange(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onBodyStateChange", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when onTakeDamage is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTakeDamage(global::System.Action<global::H3Game.Footlong.DamageCalculator_SosigDamage> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "onTakeDamage", (ref global::H3Lib.EventValues v) => action(v.Pointed(global::H3Lib.GameItem.Struct<global::H3Game.Footlong.DamageCalculator_SosigDamage>())));
         /// <summary>The game methods of SosigBody, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -121080,6 +121689,9 @@ namespace H3Game.Footlong.Challenge.ChallengeSelection
         public nint OnStateChange { get => _f4.GetObject(Ptr); set => _f4.SetObject(Ptr, value); }
         public global::H3Game.Footlong.Challenge.ChallengePackSO_ChallengePack _currentPack { get => _f5.Get<global::H3Game.Footlong.Challenge.ChallengePackSO_ChallengePack>(Ptr); set => _f5.Set(Ptr, value); }
         public bool _initialized { get => _f6.Get<bool>(Ptr); set => _f6.Set(Ptr, value); }
+        /// <summary>Calls your function when OnStateChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnStateChange(global::System.Action<global::H3Game.Footlong.Challenge.ChallengeSelection.ChallengeHoloPanel_ChallengePanelState> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnStateChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.Challenge.ChallengeSelection.ChallengeHoloPanel_ChallengePanelState>())));
         /// <summary>The game methods of ChallengeHoloPanel, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -123465,6 +124077,9 @@ namespace H3Game.Footlong.FirearmModules
         public global::H3Game.UnityEngine.Transform? _muzzleTransformDynamic { get => global::H3Game.UnityEngine.Transform.From(_f21.GetObject(Ptr)); set => _f21.SetObject(Ptr, (nint)value); }
         public nint OnMuzzleAttachmentsUpdated { get => _f22.GetObject(Ptr); set => _f22.SetObject(Ptr, value); }
         public bool _muzzleVFXLoaded { get => _f23.Get<bool>(Ptr); set => _f23.Set(Ptr, value); }
+        /// <summary>Calls your function when OnMuzzleAttachmentsUpdated is raised.</summary>
+        public global::H3Lib.GameListener ListenOnMuzzleAttachmentsUpdated(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnMuzzleAttachmentsUpdated", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Barrel, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -125196,6 +125811,9 @@ namespace H3Game.Footlong.FirearmModules
         public global::H3Game.UnityEngine.Pose _brokenPoseOffset { get => _f52.Get<global::H3Game.UnityEngine.Pose>(Ptr); set => _f52.Set(Ptr, value); }
         public global::H3Game.Footlong.InteractionHand? _brokenPoseOffsetHand { get => global::H3Game.Footlong.InteractionHand.From(_f53.GetObject(Ptr)); set => _f53.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.GrabPoint? _brokenPoseOffsetGrabPoint { get => global::H3Game.Footlong.GrabPoint.From(_f54.GetObject(Ptr)); set => _f54.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnCocked is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCocked(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCocked", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of BreakActionHingePhysical, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -125478,6 +126096,9 @@ namespace H3Game.Footlong.FirearmModules
         public float roundMassGrams { get => _f14.Get<float>(Ptr); set => _f14.Set(Ptr, value); }
         public float roundMassAddedToVRB { get => _f15.Get<float>(Ptr); set => _f15.Set(Ptr, value); }
         public global::H3Game.Footlong.FirearmModules.Chamber_ExtractEvent? OnPreHandExtract { get => global::H3Game.Footlong.FirearmModules.Chamber_ExtractEvent.From(_f16.GetObject(Ptr)); set => _f16.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnPreHandExtract is raised.</summary>
+        public global::H3Lib.GameListener ListenOnPreHandExtract(global::System.Action<global::H3Game.Footlong.InteractionHand?, global::H3Game.Footlong.FirearmModules.Chamber?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnPreHandExtract", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.InteractionHand.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.FirearmModules.Chamber.From))));
         /// <summary>The game methods of Chamber, for Hook.Install.</summary>
         public static class Methods
         {
@@ -132790,6 +133411,9 @@ namespace H3Game.Footlong.FirearmModules
         public global::H3Game.UnityEngine.Pose _holdingPosePrev { get => _f27.Get<global::H3Game.UnityEngine.Pose>(Ptr); set => _f27.Set(Ptr, value); }
         public float _posNrmOnGrabbed { get => _f28.Get<float>(Ptr); set => _f28.Set(Ptr, value); }
         public nint OnDropped { get => _f29.GetObject(Ptr); set => _f29.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnDropped is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDropped(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDropped", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of Hammer, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -134516,6 +135140,9 @@ namespace H3Game.Footlong.HubMenu
         public global::H3Game.UnityEngine.UI.RawImage? previewImage { get => global::H3Game.UnityEngine.UI.RawImage.From(_f7.GetObject(Ptr)); set => _f7.SetObject(Ptr, (nint)value); }
         public global::H3Game.TMPro.TMP_Text? descText { get => global::H3Game.TMPro.TMP_Text.From(_f8.GetObject(Ptr)); set => _f8.SetObject(Ptr, (nint)value); }
         public nint loadedPreview { get => _f9.GetObject(Ptr); set => _f9.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnCampaignChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnCampaignChanged(global::System.Action<global::H3Game.Footlong.FacilityCampaign?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnCampaignChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.FacilityCampaign.From))));
         /// <summary>The game methods of FacilityCampaignSelector, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -141101,6 +141728,9 @@ namespace H3Game.Footlong.PROcclusion
         public global::H3Lib.GameList<global::H3Game.UnityEngine.Renderer?>? renderers { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Renderer?>.From(_f11.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Renderer.From)); set => _f11.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.Canvas?>? canvases { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Canvas?>.From(_f12.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Canvas.From)); set => _f12.SetObject(Ptr, (nint)value); }
         public nint OnVisibilityChanged { get => _f13.GetObject(Ptr); set => _f13.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnVisibilityChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnVisibilityChanged(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnVisibilityChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of PROccludable, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -141425,6 +142055,9 @@ namespace H3Game.Footlong.PROcclusion
         public global::H3Game.Footlong.PROcclusion.PROcclusionRoom? _roomA { get => global::H3Game.Footlong.PROcclusion.PROcclusionRoom.From(_f4.GetObject(Ptr)); set => _f4.SetObject(Ptr, (nint)value); }
         public global::H3Game.Footlong.PROcclusion.PROcclusionRoom? _roomB { get => global::H3Game.Footlong.PROcclusion.PROcclusionRoom.From(_f5.GetObject(Ptr)); set => _f5.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>? corners { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector3>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector3>()); set => _f6.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnPortalsChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenOnPortalsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnPortalsChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of PROcclusionPortal, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -141522,6 +142155,9 @@ namespace H3Game.Footlong.PROcclusion
         public global::H3Lib.GameList<global::H3Game.Footlong.PROcclusion.PROcclusionPortal?>? portals { get => global::H3Lib.GameList<global::H3Game.Footlong.PROcclusion.PROcclusionPortal?>.From(_f3.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.PROcclusion.PROcclusionPortal.From)); set => _f3.SetObject(Ptr, (nint)value); }
         public int index { get => _f4.Get<int>(Ptr); set => _f4.Set(Ptr, value); }
         public bool visible { get => _f5.Get<bool>(Ptr); set => _f5.Set(Ptr, value); }
+        /// <summary>Calls your function when OnRoomsChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenOnRoomsChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "OnRoomsChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of PROcclusionRoom, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -143747,6 +144383,9 @@ namespace H3Game.Footlong.SharedUI
         public bool _wasScrollingLastFrame { get => _f18.Get<bool>(Ptr); set => _f18.Set(Ptr, value); }
         public global::H3Game.UnityEngine.Coroutine? _updateChildrenCoroutine { get => global::H3Game.UnityEngine.Coroutine.From(_f19.GetObject(Ptr)); set => _f19.SetObject(Ptr, (nint)value); }
         public nint OnScrollStopped { get => _f20.GetObject(Ptr); set => _f20.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnScrollStopped is raised.</summary>
+        public global::H3Lib.GameListener ListenOnScrollStopped(global::System.Action<global::H3Game.UnityEngine.RectTransform?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnScrollStopped", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.RectTransform.From))));
         /// <summary>The game methods of CarouselScrollRect, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -143795,6 +144434,9 @@ namespace H3Game.Footlong.SharedUI
             _m0.InvokeRaw(Ptr, null);
         }
         public nint OnChildrenChanged { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnChildrenChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnChildrenChanged(global::System.Action<global::H3Game.UnityEngine.RectTransform?, int> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnChildrenChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.RectTransform.From)), v.Whole(global::H3Lib.GameItem.Value<int>())));
         /// <summary>The game methods of ChildListener, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -144530,6 +145172,9 @@ namespace H3Game.Footlong.StructuredLearning.CategoryPanel
         public global::H3Lib.Unity.Color InactiveColor { get => _f13.Get<global::H3Lib.Unity.Color>(Ptr); set => _f13.Set(Ptr, value); }
         public global::H3Lib.Unity.Color InactiveTextColor { get => _f14.Get<global::H3Lib.Unity.Color>(Ptr); set => _f14.Set(Ptr, value); }
         public global::H3Game.SL_Manager? _manager { get => global::H3Game.SL_Manager.From(_f15.GetObject(Ptr)); set => _f15.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnLessonChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnLessonChanged(global::System.Action<global::H3Game.Footlong.LessonSO_LessonDefinition?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnLessonChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.LessonSO_LessonDefinition.From))));
         /// <summary>The game methods of CertificationCategoryPanel, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -146468,6 +147113,9 @@ namespace H3Game.Footlong.VendOS
         public global::H3Lib.GameList<global::H3Game.Footlong.Content.GameModeDef?>? _unlockedGameModeDefinitions { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.GameModeDef?>.From(_f6.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.GameModeDef.From)); set => _f6.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.Footlong.Content.SceneDef?>? _unlockedSceneDefinitions { get => global::H3Lib.GameList<global::H3Game.Footlong.Content.SceneDef?>.From(_f7.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.Footlong.Content.SceneDef.From)); set => _f7.SetObject(Ptr, (nint)value); }
         public nint OnInit { get => _f8.GetObject(Ptr); set => _f8.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnInit is raised.</summary>
+        public global::H3Lib.GameListener ListenOnInit(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnInit", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of App, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -147042,6 +147690,9 @@ namespace H3Game.Footlong.VendOS
         public nint _historyForward { get => _f28.GetObject(Ptr); set => _f28.SetObject(Ptr, value); }
         public global::H3Game.Footlong.Content.Currencies _internalCurrencyCapacities { get => _f29.Get<global::H3Game.Footlong.Content.Currencies>(Ptr); set => _f29.Set(Ptr, value); }
         public global::H3Game.Footlong.VendOS.VendOS_NavigateDelegate? Navigated { get => global::H3Game.Footlong.VendOS.VendOS_NavigateDelegate.From(_f30.GetObject(Ptr)); set => _f30.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when Navigated is raised.</summary>
+        public global::H3Lib.GameListener ListenNavigated(global::System.Action<global::H3Game.Footlong.VendOS.VendOS_AppState?, global::H3Game.Footlong.VendOS.VendOS_AppState?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "Navigated", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.VendOS_AppState.From)), v.Whole(global::H3Lib.GameItem.Object(global::H3Game.Footlong.VendOS.VendOS_AppState.From))));
         /// <summary>The game methods of VendOS, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -148100,6 +148751,9 @@ namespace H3Game.Footlong.VendOS.FivR
         public float _hullExpansionMeters { get => _f12.Get<float>(Ptr); set => _f12.Set(Ptr, value); }
         public float _followThroughAllowance { get => _f13.Get<float>(Ptr); set => _f13.Set(Ptr, value); }
         public nint OnHighFive { get => _f14.GetObject(Ptr); set => _f14.SetObject(Ptr, value); }
+        /// <summary>Calls your function when OnHighFive is raised.</summary>
+        public global::H3Lib.GameListener ListenOnHighFive(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnHighFive", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of FivR, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -149492,6 +150146,15 @@ namespace H3Game.Footlong.VendOS.ItemSpawner
         public global::H3Game.I2.Loc.LocalizedString _homeDirectoryName { get => _f29.Get<global::H3Game.I2.Loc.LocalizedString>(Ptr); set => _f29.Set(Ptr, value); }
         public bool _showEverything { get => _f30.Get<bool>(Ptr); set => _f30.Set(Ptr, value); }
         public float _multiSpawnTime { get => _f31.Get<float>(Ptr); set => _f31.Set(Ptr, value); }
+        /// <summary>Calls your function when OnDirectoryModeChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnDirectoryModeChange(global::System.Action<global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner_DirectoryMode> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnDirectoryModeChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.VendOS.ItemSpawner.ItemSpawner_DirectoryMode>())));
+        /// <summary>Calls your function when OnItemFilterChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnItemFilterChange(global::System.Action<global::H3Game.Footlong.Content.ItemSpawnerDef_ItemType> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnItemFilterChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.Footlong.Content.ItemSpawnerDef_ItemType>())));
+        /// <summary>Calls your function when OnLoadingStateChange is raised.</summary>
+        public global::H3Lib.GameListener ListenOnLoadingStateChange(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnLoadingStateChange", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of ItemSpawner, for Hook.Install.</summary>
         public static new class Methods
         {

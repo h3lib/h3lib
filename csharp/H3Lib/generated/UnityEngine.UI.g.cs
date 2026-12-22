@@ -6726,6 +6726,15 @@ namespace H3Game.UnityEngine.UI
         public global::H3Game.UnityEngine.Mesh? m_CachedMesh { get => global::H3Game.UnityEngine.Mesh.From(_f19.GetObject(Ptr)); set => _f19.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>? m_CachedUvs { get => global::H3Lib.GameArray<global::H3Lib.Unity.Vector2>.From(_f20.GetObject(Ptr), global::H3Lib.GameItem.Value<global::H3Lib.Unity.Vector2>()); set => _f20.SetObject(Ptr, (nint)value); }
         public nint m_ColorTweenRunner { get => _f21.GetObject(Ptr); set => _f21.SetObject(Ptr, value); }
+        /// <summary>Calls your function when m_OnDirtyLayoutCallback is raised.</summary>
+        public global::H3Lib.GameListener ListenM_OnDirtyLayoutCallback(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnDirtyLayoutCallback", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when m_OnDirtyMaterialCallback is raised.</summary>
+        public global::H3Lib.GameListener ListenM_OnDirtyMaterialCallback(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnDirtyMaterialCallback", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when m_OnDirtyVertsCallback is raised.</summary>
+        public global::H3Lib.GameListener ListenM_OnDirtyVertsCallback(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_OnDirtyVertsCallback", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of Graphic, for Hook.Install.</summary>
         public static new class Methods
         {

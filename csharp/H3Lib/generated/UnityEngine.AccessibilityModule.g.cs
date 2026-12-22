@@ -389,6 +389,12 @@ namespace H3Game.UnityEngine.Accessibility
         public static nint nodeFocusChanged { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static nint asyncNotificationContexts { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         public bool m_RefreshNodeFramesRequested { get => _f3.Get<bool>(Ptr); set => _f3.Set(Ptr, value); }
+        /// <summary>Calls your function when nodeFocusChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenNodeFocusChanged(global::System.Action<global::H3Game.UnityEngine.Accessibility.AccessibilityNode?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "nodeFocusChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Accessibility.AccessibilityNode.From))));
+        /// <summary>Calls your function when screenReaderStatusChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenScreenReaderStatusChanged(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "screenReaderStatusChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of AccessibilityManager, for Hook.Install.</summary>
         public static class Methods
         {
@@ -928,6 +934,15 @@ namespace H3Game.UnityEngine.Accessibility
         public global::H3Game.UnityEngine.Accessibility.AccessibilityState m_State { get => _f14.Get<global::H3Game.UnityEngine.Accessibility.AccessibilityState>(Ptr); set => _f14.Set(Ptr, value); }
         public bool m_IsActive { get => _f15.Get<bool>(Ptr); set => _f15.Set(Ptr, value); }
         public bool m_AllowsDirectInteraction { get => _f16.Get<bool>(Ptr); set => _f16.Set(Ptr, value); }
+        /// <summary>Calls your function when decremented is raised.</summary>
+        public global::H3Lib.GameListener ListenDecremented(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "decremented", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when focusChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenFocusChanged(global::System.Action<global::H3Game.UnityEngine.Accessibility.AccessibilityNode?, bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "focusChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Accessibility.AccessibilityNode.From)), v.Whole(global::H3Lib.GameItem.Value<bool>())));
+        /// <summary>Calls your function when incremented is raised.</summary>
+        public global::H3Lib.GameListener ListenIncremented(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "incremented", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of AccessibilityNode, for Hook.Install.</summary>
         public static class Methods
         {
@@ -1441,6 +1456,15 @@ namespace H3Game.UnityEngine.Accessibility
         public static nint fontScaleChanged { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         public static nint boldTextStatusChanged { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static nint closedCaptioningStatusChanged { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
+        /// <summary>Calls your function when boldTextStatusChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenBoldTextStatusChanged(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "boldTextStatusChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+        /// <summary>Calls your function when closedCaptioningStatusChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenClosedCaptioningStatusChanged(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "closedCaptioningStatusChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
+        /// <summary>Calls your function when fontScaleChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenFontScaleChanged(global::System.Action<float> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "fontScaleChanged", (ref global::H3Lib.EventValues v) => action(v.Floats(global::H3Lib.GameItem.Value<float>())));
         /// <summary>The game methods of AccessibilitySettings, for Hook.Install.</summary>
         public static class Methods
         {
@@ -1539,6 +1563,12 @@ namespace H3Game.UnityEngine.Accessibility
         public static nint screenReaderStatusChanged { get => _f0.GetStaticObject(); set => _f0.SetStaticObject(value); }
         public static nint nodeFocusChanged { get => _f1.GetStaticObject(); set => _f1.SetStaticObject(value); }
         public static global::H3Game.UnityEngine.Accessibility.AssistiveSupport_ScreenReaderStatusOverride s_ScreenReaderStatusOverride { get => _f2.GetStatic<global::H3Game.UnityEngine.Accessibility.AssistiveSupport_ScreenReaderStatusOverride>(); set => _f2.SetStatic(value); }
+        /// <summary>Calls your function when nodeFocusChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenNodeFocusChanged(global::System.Action<global::H3Game.UnityEngine.Accessibility.AccessibilityNode?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "nodeFocusChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Accessibility.AccessibilityNode.From))));
+        /// <summary>Calls your function when screenReaderStatusChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenScreenReaderStatusChanged(global::System.Action<bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "screenReaderStatusChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of AssistiveSupport, for Hook.Install.</summary>
         public static class Methods
         {

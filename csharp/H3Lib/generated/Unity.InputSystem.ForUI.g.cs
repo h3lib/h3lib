@@ -387,6 +387,9 @@ namespace H3Game.UnityEngine.InputSystem.Plugins.InputForUI
         public global::H3Game.UnityEngine.InputForUI.NavigationEventRepeatHelper? m_RepeatHelper { get => global::H3Game.UnityEngine.InputForUI.NavigationEventRepeatHelper.From(_f18.GetObject(Ptr)); set => _f18.SetObject(Ptr, (nint)value); }
         public bool m_ResetSeenEventsOnUpdate { get => _f19.Get<bool>(Ptr); set => _f19.Set(Ptr, value); }
         public static nint s_OnRegisterActions { get => _f20.GetStaticObject(); set => _f20.SetStaticObject(value); }
+        /// <summary>Calls your function when s_OnRegisterActions is raised.</summary>
+        public static global::H3Lib.GameListener ListenS_OnRegisterActions(global::System.Action<global::H3Game.UnityEngine.InputSystem.InputActionAsset?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "s_OnRegisterActions", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.InputSystem.InputActionAsset.From))));
         /// <summary>The game methods of InputSystemProvider, for Hook.Install.</summary>
         public static class Methods
         {

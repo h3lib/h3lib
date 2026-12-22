@@ -5591,6 +5591,9 @@ namespace H3Game.UnityEngine
         public static nint GenericContactModifyEvent { get => _f2.GetStaticObject(); set => _f2.SetStaticObject(value); }
         public static global::H3Game.UnityEngine.Physics_ContactEventDelegate? ContactEvent { get => global::H3Game.UnityEngine.Physics_ContactEventDelegate.From(_f3.GetStaticObject()); set => _f3.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.Collision? s_ReusableCollision { get => global::H3Game.UnityEngine.Collision.From(_f4.GetStaticObject()); set => _f4.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when GenericContactModifyEvent is raised.</summary>
+        public static global::H3Lib.GameListener ListenGenericContactModifyEvent(global::System.Action<global::H3Game.UnityEngine.PhysicsScene, nint, int, bool> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "GenericContactModifyEvent", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.PhysicsScene>()), v.Whole(global::H3Lib.GameItem.Value<nint>()), v.Whole(global::H3Lib.GameItem.Value<int>()), v.Whole(global::H3Lib.GameItem.Value<bool>())));
         /// <summary>The game methods of Physics, for Hook.Install.</summary>
         public static class Methods
         {

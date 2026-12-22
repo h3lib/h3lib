@@ -3972,6 +3972,9 @@ namespace H3Game.UnityEngine
             return __r == 0 ? default : *(nint*)global::H3Lib.Il2Cpp.Unbox(__r);
         }
         public global::H3Game.UnityEngine.AndroidJavaRunnable? mRunnable { get => global::H3Game.UnityEngine.AndroidJavaRunnable.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when mRunnable is raised.</summary>
+        public global::H3Lib.GameListener ListenMRunnable(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "mRunnable", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of AndroidJavaRunnableProxy, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4521,6 +4524,12 @@ namespace H3Game.UnityEngine.Android
         public static global::H3Game.UnityEngine.Android.AndroidInsets? m_CurrentAndroidInsets { get => global::H3Game.UnityEngine.Android.AndroidInsets.From(_f4.GetStaticObject()); set => _f4.SetStaticObject((nint)value); }
         public static nint onConfigurationChanged { get => _f5.GetStaticObject(); set => _f5.SetStaticObject(value); }
         public static nint onInsetsChanged { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
+        /// <summary>Calls your function when onConfigurationChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenOnConfigurationChanged(global::System.Action<global::H3Game.UnityEngine.Android.AndroidConfiguration?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onConfigurationChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Android.AndroidConfiguration.From))));
+        /// <summary>Calls your function when onInsetsChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenOnInsetsChanged(global::System.Action<global::H3Game.UnityEngine.Android.AndroidInsets?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "onInsetsChanged", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Android.AndroidInsets.From))));
         /// <summary>The game methods of AndroidApplication, for Hook.Install.</summary>
         public static class Methods
         {
@@ -4658,6 +4667,9 @@ namespace H3Game.UnityEngine.Android
         }
         public nint m_Callback { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
         public global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.Android.AndroidAssetPackStatus>? m_AssetPacks { get => global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.Android.AndroidAssetPackStatus>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.Android.AndroidAssetPackStatus>()); set => _f1.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when m_Callback is raised.</summary>
+        public global::H3Lib.GameListener ListenM_Callback(global::System.Action<global::H3Game.UnityEngine.Android.AndroidAssetPackInfo?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_Callback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Android.AndroidAssetPackInfo.From))));
         /// <summary>The game methods of AndroidAssetPacks_AssetPackManagerDownloadStatusCallback, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4683,6 +4695,9 @@ namespace H3Game.UnityEngine.Android
             _m0.InvokeRaw(Ptr, __a);
         }
         public nint m_Callback { get => _f0.GetObject(Ptr); set => _f0.SetObject(Ptr, value); }
+        /// <summary>Calls your function when m_Callback is raised.</summary>
+        public global::H3Lib.GameListener ListenM_Callback(global::System.Action<global::H3Game.UnityEngine.Android.AndroidAssetPackUseMobileDataRequestResult?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_Callback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Android.AndroidAssetPackUseMobileDataRequestResult.From))));
         /// <summary>The game methods of AndroidAssetPacks_AssetPackManagerMobileDataConfirmationCallback, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -4720,6 +4735,9 @@ namespace H3Game.UnityEngine.Android
         public global::H3Lib.GameList<string?>? m_AssetPackNames { get => global::H3Lib.GameList<string?>.From(_f1.GetObject(Ptr), global::H3Lib.GameItem.String); set => _f1.SetObject(Ptr, (nint)value); }
         public global::H3Lib.GameList<global::H3Game.UnityEngine.Android.AndroidAssetPackState?>? m_States { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Android.AndroidAssetPackState?>.From(_f2.GetObject(Ptr), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Android.AndroidAssetPackState.From)); set => _f2.SetObject(Ptr, (nint)value); }
         public long m_Size { get => _f3.Get<long>(Ptr); set => _f3.Set(Ptr, value); }
+        /// <summary>Calls your function when m_Callback is raised.</summary>
+        public global::H3Lib.GameListener ListenM_Callback(global::System.Action<ulong, global::H3Lib.GameArray<global::H3Game.UnityEngine.Android.AndroidAssetPackState?>?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "m_Callback", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<ulong>()), v.Whole(global::H3Lib.GameItem.Object(__p => global::H3Lib.GameArray<global::H3Game.UnityEngine.Android.AndroidAssetPackState?>.From(__p, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Android.AndroidAssetPackState.From))))));
         /// <summary>The game methods of AndroidAssetPacks_AssetPackManagerStatusQueryCallback, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -5382,6 +5400,18 @@ namespace H3Game.UnityEngine.Android
         public nint PermissionDenied { get => _f1.GetObject(Ptr); set => _f1.SetObject(Ptr, value); }
         public nint PermissionDeniedAndDontAskAgain { get => _f2.GetObject(Ptr); set => _f2.SetObject(Ptr, value); }
         public nint PermissionRequestDismissed { get => _f3.GetObject(Ptr); set => _f3.SetObject(Ptr, value); }
+        /// <summary>Calls your function when PermissionDenied is raised.</summary>
+        public global::H3Lib.GameListener ListenPermissionDenied(global::System.Action<string?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "PermissionDenied", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String)));
+        /// <summary>Calls your function when PermissionDeniedAndDontAskAgain is raised.</summary>
+        public global::H3Lib.GameListener ListenPermissionDeniedAndDontAskAgain(global::System.Action<string?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "PermissionDeniedAndDontAskAgain", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String)));
+        /// <summary>Calls your function when PermissionGranted is raised.</summary>
+        public global::H3Lib.GameListener ListenPermissionGranted(global::System.Action<string?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "PermissionGranted", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String)));
+        /// <summary>Calls your function when PermissionRequestDismissed is raised.</summary>
+        public global::H3Lib.GameListener ListenPermissionRequestDismissed(global::System.Action<string?> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "PermissionRequestDismissed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.String)));
         /// <summary>The game methods of PermissionCallbacks, for Hook.Install.</summary>
         public static new class Methods
         {

@@ -12,6 +12,7 @@ namespace H3Game.<game namespace>, nested classes flattened as Outer_Inner:
     il2cpp_runtime_invoke (game exceptions become Il2CppException) and virtual methods are resolved
     on the object first, so overrides run;
   - Methods.<name>: the Il2CppMethod of each method, for Hook.Install;
+  - Listen<name> for each event and delegate field whose parameters we can read (H3Lib.GameEvent);
   - C# enums for the game's enums.
   - C# structs for the game's structs, with the game's exact field offsets and size, and their own
     properties and methods. Structs of other assemblies are written too when a member uses them.
@@ -82,6 +83,7 @@ class Gen:
             self.classes[self.key(c)] = c
         self.prefixes = prefixes
         self.skipped = defaultdict(int)
+        self.event_count = 0
         self.items = {}      # C# type of an array or list -> how its items are stored (a GameItem)
         self.wrap = {}       # game full name -> C# full type name (wrapper classes)
         self.enums = {}      # game full name -> C# full type name
@@ -146,15 +148,19 @@ class Gen:
             return "GameArray", [name[:-2]]
         for start, wrapper in COLLECTIONS.items():
             if name.startswith(start) and name.endswith(">"):
-                parts, depth = [""], 0
-                for ch in name[len(start):-1]:
-                    depth += (ch in "<[") - (ch in ">]")
-                    if ch == "," and depth == 0:
-                        parts.append("")
-                    else:
-                        parts[-1] += ch
-                return wrapper, [p.strip() for p in parts]
+                return wrapper, Gen.split_generic(name[len(start):-1])
         return None
+
+    @staticmethod
+    def split_generic(inside):
+        parts, depth = [""], 0
+        for ch in inside:
+            depth += (ch in "<[") - (ch in ">]")
+            if ch == "," and depth == 0:
+                parts.append("")
+            else:
+                parts[-1] += ch
+        return [p.strip() for p in parts]
 
     def innermost(self, name):
         """The names of the items, of their items if they are collections too, and so on."""
@@ -260,6 +266,75 @@ class Gen:
             return None
         wrapper = self.wrap.get(self.by_dotted.get(name[len(REFERENCE):-1]))
         return f"global::H3Lib.GameRef<{wrapper}>" if wrapper else plain
+
+    # --- events --------------------------------------------------------------------------------
+
+    def event_values(self, name):
+        """[(C# type, C# reading it from EventValues v)] for a delegate type that returns nothing, or None."""
+        if name == "System.Action":
+            return []
+        if name.startswith("System.Action<") and name.endswith(">"):
+            params = self.split_generic(name[len("System.Action<"):-1])
+        else:
+            c = self.classes.get(self.by_dotted.get(name))
+            if c is None or c.get("parent") != "System.MulticastDelegate":
+                return None
+            invoke = next((m for m in c["methods"] if m["name"] == "Invoke"), None)
+            if invoke is None or invoke["ret"]["kind"] != 1 or any(p["type"].get("byref") for p in invoke["params"]):
+                return None
+            params = [p["type"]["name"] for p in invoke["params"]]
+        out, whole, floating = [], 0, 0
+        for p in params:
+            item = self.item(p)
+            if item is None:
+                return None
+            tt, how = item
+            if tt == "double":
+                floating += 1
+                out.append((tt, "v.Double()"))
+                continue
+            size, floats = 8, 0
+            if tt == "float":
+                floats = 1
+            elif p.startswith(REFERENCE):
+                size = 32
+            elif not (how.startswith("Object(") or how in ("String", "Pointer") or p in PRIM_BY_NAME):
+                c = self.classes.get(self.by_dotted.get(p))
+                if c["kind"] == "struct":
+                    size, floats = c["size"], self.float_count(c)
+                    if floats is None or (floats and floats * 4 != size):
+                        return None
+            if 1 <= floats <= 4:
+                call = "Floats"
+                floating += floats
+            elif size > 16:
+                call = "Pointed"
+                whole += 1
+            else:
+                call = "Whole"
+                whole += (size + 7) // 8
+            out.append((tt, f"v.{call}(global::H3Lib.GameItem.{how})"))
+        return out if whole <= 7 and floating <= 8 else None
+
+    def float_count(self, c):
+        """How many floats a struct consists of, 0 if it has anything else in it, None if unknown."""
+        n = 0
+        for f in c["fields"]:
+            if f.get("static") or f.get("literal"):
+                continue
+            if f["type"]["kind"] == 12:
+                n += 1
+            elif f["type"]["kind"] == 17 and self.enum_prim(f["type"].get("class")) is None:
+                inner = self.classes.get(f["type"].get("class"))
+                part = self.float_count(inner) if inner else None
+                if not part:
+                    return part if c["size"] <= 16 else 0
+                n += part
+            elif f["type"]["kind"] == 13:
+                return None if c["size"] <= 32 else 0
+            else:
+                return 0
+        return n
 
     def has_objects(self, k):
         """Whether a struct has objects in it, or something we don't know."""
@@ -630,6 +705,27 @@ class Gen:
                     g, s = f"{fr}.GetObject(Ptr)", f"{fr}.SetObject(Ptr, value)"
             members.append(f"    public {st}{tt} {name} {{ get => {g}; set => {s}; }}")
 
+        # events, and fields with a delegate that the game uses like one
+        events = {m["name"][4:]: (m["params"][0]["type"], m.get("static")) for m in methods
+                  if m["name"].startswith("add_") and len(m["params"]) == 1}
+        for f in c["fields"]:
+            if "<" not in f["name"] and not f.get("literal"):
+                events.setdefault(f["name"], (f["type"], f.get("static")))
+        for event, (t, is_static) in sorted(events.items()):
+            if is_struct or t["kind"] not in (18, 21):
+                continue
+            values = self.event_values(t["name"])
+            name = "Listen" + ident(event).lstrip("@")[:1].upper() + ident(event).lstrip("@")[1:]
+            if values is None or name in used:
+                continue
+            used.add(name)
+            self.event_count += 1
+            action = "global::System.Action" + (f"<{', '.join(tt for tt, _ in values)}>" if values else "")
+            members.append(f"    /// <summary>Calls your function when {event} is raised.</summary>")
+            members.append(f"    public {'static ' if is_static else ''}global::H3Lib.GameListener {name}({action} action) =>")
+            members.append(f"        global::H3Lib.GameEvent.Listen(M.Class, {'0' if is_static else 'Ptr'}, {cs_string(event)}, "
+                           f"(ref global::H3Lib.EventValues v) => action({', '.join(read for _, read in values)}));")
+
         out += lookups
         out += members
         if hooks:
@@ -673,7 +769,7 @@ class Gen:
                 fh.write("\n".join(out))
             print(f"{asm}: {n} types -> {path} ({os.path.getsize(path) // 1024} KB)")
             total += n
-        print(f"total {total} types; skipped members (types not expressible): {dict(self.skipped)}")
+        print(f"total {total} types; {self.event_count} events; skipped members (types not expressible): {dict(self.skipped)}")
 
 
 def main():

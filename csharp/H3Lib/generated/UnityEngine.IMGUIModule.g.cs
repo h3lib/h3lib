@@ -2134,6 +2134,9 @@ namespace H3Game.UnityEngine
         public static global::H3Game.UnityEngine.GUIContent? s_TextImage { get => global::H3Game.UnityEngine.GUIContent.From(_f7.GetStaticObject()); set => _f7.SetStaticObject((nint)value); }
         public static string k_ZeroWidthSpace { get => global::H3Lib.Il2Cpp.ToManaged(_f8.GetStaticObject()); set => _f8.SetStaticObject(value == null ? 0 : global::H3Lib.Il2Cpp.String(value)); }
         public static global::H3Game.UnityEngine.GUIContent? none { get => global::H3Game.UnityEngine.GUIContent.From(_f9.GetStaticObject()); set => _f9.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when OnTextChanged is raised.</summary>
+        public global::H3Lib.GameListener ListenOnTextChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnTextChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of GUIContent, for Hook.Install.</summary>
         public static class Methods
         {
@@ -3945,6 +3948,9 @@ namespace H3Game.UnityEngine
         public global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.GUIStyle?>? m_Styles { get => global::H3Lib.GameDictionary<string, global::H3Game.UnityEngine.GUIStyle?>.From(_f27.GetObject(Ptr), global::H3Lib.GameItem.String!, global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.GUIStyle.From)); set => _f27.SetObject(Ptr, (nint)value); }
         public static global::H3Game.UnityEngine.GUISkin_SkinChangedDelegate? m_SkinChanged { get => global::H3Game.UnityEngine.GUISkin_SkinChangedDelegate.From(_f28.GetStaticObject()); set => _f28.SetStaticObject((nint)value); }
         public static global::H3Game.UnityEngine.GUISkin? current { get => global::H3Game.UnityEngine.GUISkin.From(_f29.GetStaticObject()); set => _f29.SetStaticObject((nint)value); }
+        /// <summary>Calls your function when m_SkinChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenM_SkinChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "m_SkinChanged", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of GUISkin, for Hook.Install.</summary>
         public static new class Methods
         {
@@ -6177,6 +6183,21 @@ namespace H3Game.UnityEngine
         public static nint beforeEventProcessed { get => _f9.GetStaticObject(); set => _f9.SetStaticObject(value); }
         public static global::H3Game.UnityEngine.Event? m_Event { get => global::H3Game.UnityEngine.Event.From(_f10.GetStaticObject()); set => _f10.SetStaticObject((nint)value); }
         public static nint s_HasCurrentWindowKeyFocusFunc { get => _f11.GetStaticObject(); set => _f11.SetStaticObject(value); }
+        /// <summary>Calls your function when beforeEventProcessed is raised.</summary>
+        public static global::H3Lib.GameListener ListenBeforeEventProcessed(global::System.Action<global::H3Game.UnityEngine.EventType, global::H3Game.UnityEngine.KeyCode, global::H3Game.UnityEngine.EventModifiers> action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "beforeEventProcessed", (ref global::H3Lib.EventValues v) => action(v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.EventType>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.KeyCode>()), v.Whole(global::H3Lib.GameItem.Value<global::H3Game.UnityEngine.EventModifiers>())));
+        /// <summary>Calls your function when cleanupRoots is raised.</summary>
+        public static global::H3Lib.GameListener ListenCleanupRoots(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "cleanupRoots", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when guiChanged is raised.</summary>
+        public static global::H3Lib.GameListener ListenGuiChanged(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "guiChanged", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when releaseCapture is raised.</summary>
+        public static global::H3Lib.GameListener ListenReleaseCapture(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "releaseCapture", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when takeCapture is raised.</summary>
+        public static global::H3Lib.GameListener ListenTakeCapture(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "takeCapture", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of GUIUtility, for Hook.Install.</summary>
         public static class Methods
         {

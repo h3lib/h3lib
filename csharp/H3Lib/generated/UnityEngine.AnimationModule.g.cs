@@ -813,6 +813,9 @@ namespace H3Game.UnityEngine
             _m0.InvokeRaw(0, __a);
         }
         public global::H3Game.UnityEngine.AnimatorOverrideController_OnOverrideControllerDirtyCallback? OnOverrideControllerDirty { get => global::H3Game.UnityEngine.AnimatorOverrideController_OnOverrideControllerDirtyCallback.From(_f0.GetObject(Ptr)); set => _f0.SetObject(Ptr, (nint)value); }
+        /// <summary>Calls your function when OnOverrideControllerDirty is raised.</summary>
+        public global::H3Lib.GameListener ListenOnOverrideControllerDirty(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, Ptr, "OnOverrideControllerDirty", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of AnimatorOverrideController, for Hook.Install.</summary>
         public static new class Methods
         {

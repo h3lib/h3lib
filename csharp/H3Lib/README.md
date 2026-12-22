@@ -102,6 +102,24 @@ generates the exports (`obj\H3ModEntry.g.cs`) and compiles H3Lib's sources into 
 Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-vendo-cs)
 (Sandbox Vendo in C#).
 
+## Game events
+
+The wrappers have a `Listen` method for every event of the game whose arguments they can read, and for
+fields the game uses like events (221 in `Footlong.dll`):
+
+```csharp
+player.ListenOnTakeDamage(damage => Log.Info($"ouch, {damage.amount}"));
+magazineWell.ListenOnMagazineInsert(magazine => ...);
+Footlong.Pause.ListenGamePaused(() => ...);
+
+GameListener grab = gun.ListenOnGrab(hand => ...);
+grab.Stop();
+```
+
+They belong to one object: listen on each gun you care about. Call them on Unity's thread. An exception
+in your function is logged and doesn't stop other listeners. Events that let listeners change a value
+(`Sosig.ModifySpeed`, by-ref parameters) are left out.
+
 ## Spawning items
 
 The game does it itself, on Unity's thread (a button of a vendo app, a hook, `GameLoop.EveryFrame`):

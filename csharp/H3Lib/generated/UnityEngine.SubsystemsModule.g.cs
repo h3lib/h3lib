@@ -452,6 +452,18 @@ namespace H3Game.UnityEngine
         public static global::H3Lib.GameList<global::H3Game.UnityEngine.Subsystem?>? s_DeprecatedSubsystems { get => global::H3Lib.GameList<global::H3Game.UnityEngine.Subsystem?>.From(_f4.GetStaticObject(), global::H3Lib.GameItem.Object(global::H3Game.UnityEngine.Subsystem.From)); set => _f4.SetStaticObject((nint)value); }
         public static nint reloadSubsytemsStarted { get => _f5.GetStaticObject(); set => _f5.SetStaticObject(value); }
         public static nint reloadSubsytemsCompleted { get => _f6.GetStaticObject(); set => _f6.SetStaticObject(value); }
+        /// <summary>Calls your function when afterReloadSubsystems is raised.</summary>
+        public static global::H3Lib.GameListener ListenAfterReloadSubsystems(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "afterReloadSubsystems", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when beforeReloadSubsystems is raised.</summary>
+        public static global::H3Lib.GameListener ListenBeforeReloadSubsystems(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "beforeReloadSubsystems", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when reloadSubsytemsCompleted is raised.</summary>
+        public static global::H3Lib.GameListener ListenReloadSubsytemsCompleted(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "reloadSubsytemsCompleted", (ref global::H3Lib.EventValues v) => action());
+        /// <summary>Calls your function when reloadSubsytemsStarted is raised.</summary>
+        public static global::H3Lib.GameListener ListenReloadSubsytemsStarted(global::System.Action action) =>
+            global::H3Lib.GameEvent.Listen(M.Class, 0, "reloadSubsytemsStarted", (ref global::H3Lib.EventValues v) => action());
         /// <summary>The game methods of SubsystemManager, for Hook.Install.</summary>
         public static class Methods
         {

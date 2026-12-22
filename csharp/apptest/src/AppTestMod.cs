@@ -16,7 +16,7 @@ namespace AppTest;
 sealed class DemoApp : VendoApp
 {
     public static readonly List<DemoApp> All = new();
-    public int Pressed;
+    public int Pressed, MainShown, SecondShown;
     public VendoButton? Press, Throws, More;
     public VendoText? Status, Hidden;
     public VendoToggle? Switch;
@@ -30,6 +30,7 @@ sealed class DemoApp : VendoApp
     protected override void Build(VendoPage page)
     {
         Main = page;
+        page.Shown += () => MainShown++;
         page.Title("Test app");
         page.Text("Built from nothing with <b>H3Lib</b>. This line is long on purpose, to see whether text wraps at the edge of the page and whether what comes after it moves down to make room for it.");
         Hidden = page.Text("Hidden text: this must not show.");
@@ -48,6 +49,7 @@ sealed class DemoApp : VendoApp
 
         page.Image(VendoIcon.FromText("PICTURE"), 256, 64);
         Second = NewPage("Second page");
+        Second.Shown += () => SecondShown++;
         Second.Text("Its own page, with a Back button.");
         More = page.Button("Second page", () => Show(Second));
         page.Text("The end.");
@@ -111,6 +113,7 @@ public sealed unsafe class AppTestMod : Mod
     // the steps, logging and photographing the app after each. A step is a text, to press the button in
     // the same row, or text>number, to move the slider with that label. !grab puts a loaded gun in the
     // right hand, !shoot fires it and "!shoot other" fires one that isn't held.
+    // !Back and !Forward press the vendo's buttons; "!set testr.cfg gravity 2" changes a settings file.
     // vendo=2 does it on the second vendo (Sandbox Vendo's copy) instead of the first.
     static string press = "";
     static bool vendo2;
@@ -154,7 +157,14 @@ public sealed unsafe class AppTestMod : Mod
     {
         if (step[0] == '!')
         {
-            if (step == "!grab") Guns.Grab();
+            if (step.StartsWith("!set "))
+            {
+                string[] set = step.Split(' ', 4);
+                Config file = Config.Shared(ModData.Combine(set[1]));
+                file.Set(set[2], set[3]);
+            }
+            else if (step is "!Back" or "!Forward") ClickHeader(os, step[1..]);
+            else if (step == "!grab") Guns.Grab();
             else if (step == "!shoot") Guns.Shoot(held: true);
             else if (step == "!shoot other") Guns.Shoot(held: false);
             else throw new ArgumentException($"unknown step {step}");
@@ -218,6 +228,7 @@ public sealed unsafe class AppTestMod : Mod
                 Click(os, Launcher().transform!); break;
             case 4:
                 Check("clicking the launcher opens the app", d.App.IsCurrentApp);
+                Check($"Shown ran {d.MainShown} and {d.SecondShown} times", d.MainShown == 1 && d.SecondShown == 0);
                 Shot("app");
                 Click(os, d.Press!.Component.transform!);
                 break;
@@ -284,6 +295,8 @@ public sealed unsafe class AppTestMod : Mod
                 Check("but it starts at that page", OnPage(d, d.Second!));
                 d.Back();
                 Check("our Back stays in the app", OnPage(d, d.Main!));
+                // Clicked, Forward, Show, and Open after Show from elsewhere.
+                Check($"the second page's Shown ran {d.SecondShown} times", d.SecondShown == 4);
                 Config saved = Config.Load(ModData.Combine("testr.cfg"));
                 Check($"saved: {string.Join(" ", saved.Values)}", saved.GetBool("infinite_ammo", false) && saved.GetFloat("gravity", 0) == 1.5f && saved.Get("speed") == "Fast");
                 Check("comment kept", File.ReadAllText(ModData.Combine("testr.cfg")).StartsWith("# keep me"));

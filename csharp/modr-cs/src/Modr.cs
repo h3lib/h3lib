@@ -52,6 +52,7 @@ public sealed class ModrApp : VendoApp
         page.Text($"<color=#AAAAAA>MODR {Modr.OwnVersion}</color>", 8);
         all.RemoveAll(a => !a.Alive);
         all.Add(this);
+        page.Shown += Refresh;
         Refresh();
     }
 

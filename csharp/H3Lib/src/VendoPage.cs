@@ -189,6 +189,22 @@ public sealed class VendoPage : VendoGroup
     VendoPage(VendoApp app, GameUI.ScrollRect scroll, ConfiguR templates) : base(app, NewContent(scroll), templates) =>
         _scroll = GcHandle.Weak(scroll);
 
+    // Runs each time the player gets to this page, by any button, the vendo's Back and Forward included.
+    // The place to refresh what it shows.
+    public event Action? Shown;
+
+    internal void OnShown()
+    {
+        try
+        {
+            Shown?.Invoke();
+        }
+        catch (Exception e)
+        {
+            Log.Error("in a page's Shown", e);
+        }
+    }
+
     // How far down it is scrolled: 0 top, 1 bottom.
     public float Scroll
     {

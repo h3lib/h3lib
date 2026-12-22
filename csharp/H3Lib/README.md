@@ -174,6 +174,7 @@ as long as you call it each time instead of keeping what it returns.
 **More pages.** `VendoPage more = NewPage("More");` in `Build` makes one with a heading and a Back
 button; `Show(more)` opens it. Pages are in the vendo's own history, so its Back and Forward buttons go
 through them too. Opening the app from the home screen starts at the first page.
+`more.Shown += () => ...` runs each time the player gets to a page, by any button: refresh it there.
 
 **Icon.** Put a 512 x 128 PNG, white on transparent, in the mod's folder as `icons/<app name>.png` and the
 build puts it into the mod. Without one, the launcher shows the name in block letters.

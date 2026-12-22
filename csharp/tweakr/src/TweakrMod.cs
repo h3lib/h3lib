@@ -46,8 +46,9 @@ public sealed class TweakrApp : VendoApp
                 List<Setting> settings = file.Read();
                 if (settings.Count == 0) continue;
                 VendoPage own = SettingsPage(file, settings);
+                own.Shown += () => Refresh(file);   // the mod may have changed it
                 VendoGroup row = page.Row();
-                row.Button("Open", () => { Refresh(file); Show(own); }, 60);
+                row.Button("Open", () => Show(own), 60);
                 row.Text($"<b>{Plain(ModName(file.Name))}</b>  {Gray}{Plain(file.Name)}.cfg, {settings.Count} {(settings.Count == 1 ? "setting" : "settings")}</color>");
                 count++;
             }

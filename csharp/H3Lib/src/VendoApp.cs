@@ -136,6 +136,7 @@ public abstract unsafe class VendoApp(string name, Color color)
             && new WikiState(to.State).Page is { } text && text.StartsWith(PageMark))
             page = _pages[int.Parse(text.AsSpan(PageMark.Length))];
         Switch(page);
+        page.OnShown();
     }
 
     void Switch(VendoPage page)

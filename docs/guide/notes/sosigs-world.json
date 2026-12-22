@@ -26,7 +26,7 @@
     "sure": "clear"
    },
    "team": {
-    "note": "Friendly, Hostile or Infected. Set it by spawning with that team. Changing it later may not reach the AI, which keeps its own copy of the team.",
+    "note": "Friendly, Hostile or Infected. Set it by spawning with that team. Changed later, a turret still goes by the old one, also after Write.",
     "sure": "clear"
    },
    "profile": {

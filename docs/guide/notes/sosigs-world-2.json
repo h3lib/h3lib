@@ -3113,10 +3113,10 @@
   "area": "Machines",
   "summary": "A gun turret: sees, aims and shoots at the other side.",
   "sure": "clear",
-  "use": "// Brings out the turrets that wait for an alert. Their side can't be changed\nforeach (TurretFloorCeiling turret in GameObjects.All<TurretFloorCeiling>()) turret.onlyActiveDuringSecurityAlert = false;",
+  "use": "// The turrets of the levels that load from now on are on your side. Later is too late: the AI reads the side as a turret starts.\nHook.Before(TurretFloorCeiling.Methods.Start, (TurretFloorCeiling turret) =>\n{\n    turret.team = AIManager_Team.Friendly;\n    turret.onlyActiveDuringSecurityAlert = false;   // don't wait for an alert\n});",
   "members": {
    "team": {
-    "note": "Whose side it is on. Changing it later does nothing: it goes on shooting at the enemies of its first side, also after Write. No way to switch it is known.",
+    "note": "The side it is on. Set it in a Hook.Before on TurretFloorCeiling.Start. Changed later, or in a hook on TurretBase.Start (which never runs), it does nothing.",
     "sure": "tested"
    },
    "fireRate": {

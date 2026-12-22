@@ -256,13 +256,14 @@ static class SosigGuesses
         if (turret.GetComponent<TurretFloorCeiling>() is { } hidden) hidden.onlyActiveDuringSecurityAlert = false;
         Vector3 eye = (turret.visionPosition ?? turret.transform!).position;
         Vector3 floor = GameWorld.StandingPlace(eye + turret.transform!.forward * 3 - new Vector3(0, 1.5f, 0), 5) ?? eye;
-        // The turret's side was changed before it started (FriendlyTurrets); the Sosig's own side a moment after it appears.
+        // The turret's side was changed before it started (FriendlyTurrets); the Sosig's own side a moment after it appears,
+        // which the turret doesn't notice.
         (AIManager_Team Side, AIManager_Team? Then, bool Write, bool Shot)[] rounds =
         [
             (AIManager_Team.Friendly, null, false, false),
             (AIManager_Team.Hostile, null, false, true),
-            (AIManager_Team.Friendly, AIManager_Team.Hostile, false, true),
-            (AIManager_Team.Friendly, AIManager_Team.Hostile, true, true),
+            (AIManager_Team.Friendly, AIManager_Team.Hostile, false, false),
+            (AIManager_Team.Friendly, AIManager_Team.Hostile, true, false),
         ];
         for (int i = 0; i < rounds.Length; i++)
         {
@@ -281,7 +282,7 @@ static class SosigGuesses
                 {
                     bool hit = target.Dead || target.body!.mustard < 99;
                     Log.Info($"turret made friendly, Sosig {side}, then {then}, written {write}: hit {hit}, dead {target.Dead}, mustard {target.body!.mustard:0}; {About(turret)}");
-                    if (then == null || write) check($"a friendly turret and a {side} Sosig, then {then}", hit == shot);
+                    check($"a friendly turret and a {side} Sosig, then {then}", hit == shot);
                     target.DestroySosig(true, true);
                 });
             });

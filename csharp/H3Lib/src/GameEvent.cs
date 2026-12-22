@@ -19,11 +19,13 @@ public sealed class GameListener
 {
     internal long Id;
     internal GameEvent.Handler? Handler;
+    internal Action? Undo;   // for the ones that aren't a game event
 
     public void Stop()
     {
         Handler = null;
         GameEvent.Forget(this);
+        Undo?.Invoke();
     }
 }
 

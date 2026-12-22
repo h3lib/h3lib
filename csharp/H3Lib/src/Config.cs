@@ -166,8 +166,16 @@ public sealed class Config
         {
             DateTime written = File.GetLastWriteTimeUtc(_path!);
             if (_unsaved || written == _written) return;
+            Config now;
+            try
+            {
+                now = Parse(File.Exists(_path) ? File.ReadAllText(_path!) : "");
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                return;   // someone is writing it; next time
+            }
             _written = written;
-            Config now = Load(_path!);
             foreach (string key in new HashSet<string>([.. _values.Keys, .. now._values.Keys]))
                 if (_values.GetValueOrDefault(key) != now._values.GetValueOrDefault(key)) changed.Add(key);
             _values.Clear();

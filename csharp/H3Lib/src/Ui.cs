@@ -16,6 +16,7 @@ static class Ui
         nint raw = UnityEngine.GameObject.GameClass.New();
         UnityEngine.GameObject.GameClass.Method(".ctor", "System.String").Invoke(raw, Il2Cpp.String(name));
         var go = new UnityEngine.GameObject(raw);
+        using var keep = new GcHandle(raw);
         go.layer = parent.gameObject!.layer;
         go.AddComponent(UnityEngine.RectTransform.GameClass.TypeObject);   // replaces the plain Transform
         go.transform!.SetParent(parent, false);

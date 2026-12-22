@@ -22,6 +22,11 @@ public static class GameObjects
     public static T? GetComponent<T>(this Component c) where T : Component, IWrapper<T> =>
         T.From(c.GetComponent(T.GameClass.TypeObject));
 
+    // Whether it is there and not destroyed. Unity's == null says that too, but ours only compares pointers.
+    // For objects you have kept: a script (MonoBehaviour) can be asked at any time, others need a GcHandle.
+    public static bool IsAlive([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] this Object? o) =>
+        o is not null && o.Ptr != 0 && Object.IsNativeObjectAlive(o);
+
     // On the object itself or the first one below it.
     public static T? GetComponentInChildren<T>(this GameObject o, bool includeInactive = false) where T : Component, IWrapper<T> =>
         T.From(o.GetComponentInChildren(T.GameClass.TypeObject, includeInactive));

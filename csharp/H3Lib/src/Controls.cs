@@ -27,8 +27,8 @@ public static class Controls
     static readonly object adding = new();
     static volatile Listener[] listeners = [];
 
-    public static void WhenPressed(ControllerHand hand, ControllerButton button, Action action) => Add(new(hand, button, false, action));
-    public static void WhenReleased(ControllerHand hand, ControllerButton button, Action action) => Add(new(hand, button, true, action));
+    public static GameListener WhenPressed(ControllerHand hand, ControllerButton button, Action action) => Add(new(hand, button, false, action));
+    public static GameListener WhenReleased(ControllerHand hand, ControllerButton button, Action action) => Add(new(hand, button, true, action));
 
     public static bool IsHeld(ControllerHand hand, ControllerButton button) =>
         Input.I?.GetButton((Input_XRKeyCode)button, (Input_XRHand)hand) ?? false;
@@ -45,7 +45,7 @@ public static class Controls
     public static void Buzz(ControllerHand hand, float strength, float seconds) =>
         Haptic.I?.PlayHaptic(strength, seconds, hand == ControllerHand.Left ? Player_Handedness.Left : Player_Handedness.Right);
 
-    static void Add(Listener listener)
+    static GameListener Add(Listener listener)
     {
         bool first;
         lock (adding)
@@ -53,13 +53,33 @@ public static class Controls
             first = listeners.Length == 0;
             listeners = [.. listeners, listener];
         }
-        if (first) GameLoop.EveryFrame(Check);
+        if (first && !started)
+        {
+            started = true;
+            GameLoop.EveryFrame(Check);
+        }
+        return new GameListener { Undo = () => { lock (adding) listeners = GameLoop.Without(listeners, listener); } };
     }
 
     static void Check()
     {
-        Input? input = Input.I;
-        if (input == null) return;
+        if (listeners.Length == 0) return;
+        try
+        {
+            if (Input.I is { } input) Check(input);
+        }
+        catch (Exception e)
+        {
+            // The game can be between two scenes; the next frame may be fine.
+            if (!complained) Log.Error("reading the controllers", e);
+            complained = true;
+        }
+    }
+
+    static bool started, complained;
+
+    static void Check(Input input)
+    {
         foreach (Listener l in listeners)
         {
             var (key, hand) = ((Input_XRKeyCode)l.Button, (Input_XRHand)l.Hand);

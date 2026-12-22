@@ -16,7 +16,7 @@ public interface IWrapper<T> where T : class
 //   loadout.Primary = GameRef<ItemDef>.To(other.RefId.RefId);
 //
 // It is a struct: to change one inside another object, set the whole field.
-public struct GameRef<T> where T : Il2CppObject, IWrapper<T>
+public unsafe struct GameRef<T> where T : Il2CppObject, IWrapper<T>
 {
     // The same without the type; the generic one has the same fields.
     public ExternalReference Plain;
@@ -27,7 +27,15 @@ public struct GameRef<T> where T : Il2CppObject, IWrapper<T>
     public bool IsEmpty => Plain.IsEmpty;
 
     // What it points at. The game looks it up the first time.
-    public T? Asset => T.From(Plain.GetAsset());
+    public T? Asset
+    {
+        get
+        {
+            nint asset = Plain.GetAsset();
+            bool right = asset != 0 && (Il2Cpp.Api.class_is_interface(T.GameClass.Ptr) || Il2Cpp.ClassOf(asset).Is(T.GameClass));
+            return right ? T.From(asset) : null;
+        }
+    }
 
     public static implicit operator ExternalReference(GameRef<T> r) => r.Plain;
     public override string ToString() => IsEmpty ? "(empty)" : RefId ?? "";

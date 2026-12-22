@@ -11,7 +11,8 @@ namespace H3Lib;
 //       protected override void OnLoad() { ... find classes, install hooks ... }
 //   }
 //
-// An exception thrown out of any of these is caught and logged, and the mod goes inactive.
+// An exception thrown out of any of these is caught and logged, and the later ones are not called. What the
+// mod had already set up (hooks, GameLoop) keeps running.
 public abstract class Mod
 {
     public string Id { get; internal set; } = "";
@@ -75,7 +76,7 @@ public static unsafe class ModHost
                 _mod = null;
                 return;
             }
-            OnGameThread(_mod.RunLoad);
+            Il2Cpp.WithThread(_mod.RunLoad);
         }
         catch (Exception e)
         {
@@ -84,27 +85,12 @@ public static unsafe class ModHost
         }
     }
 
-    // The loader calls us on a thread the game's garbage collector doesn't know. Were it to start there,
-    // because we or a class we look up needs memory, it would abort the game. So introduce the thread.
-    static void OnGameThread(Action run)
-    {
-        nint attached = Il2Cpp.Api.thread_current() == 0 ? Il2Cpp.Api.thread_attach(Il2Cpp.Api.domain_get()) : 0;
-        try
-        {
-            run();
-        }
-        finally
-        {
-            if (attached != 0) Il2Cpp.Api.thread_detach(attached);
-        }
-    }
-
     public static void LateLoad()
     {
         if (_mod == null) return;
         try
         {
-            OnGameThread(_mod.RunLateLoad);
+            Il2Cpp.WithThread(_mod.RunLateLoad);
         }
         catch (Exception e)
         {

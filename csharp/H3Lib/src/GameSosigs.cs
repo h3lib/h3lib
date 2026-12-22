@@ -38,24 +38,35 @@ public static class GameSosigs
     static readonly object adding = new();
     static volatile Action<Sosig>[] appears = [];
     static volatile Action<Sosig>[] dies = [];
-    static bool watching;
+    static bool watching, complained;
 
-    // The ones we have seen. Weak: an address can be used again later.
-    static readonly List<GcHandle> known = new();
+    // The ones we have met, and which functions know them. Weak: an address can be used again later.
+    sealed class Met(Sosig sosig)
+    {
+        public readonly GcHandle Sosig = GcHandle.Weak(sosig);
+        public readonly HashSet<Action<Sosig>> Told = new();
+        public Action<Sosig>[]? All;   // the functions there were when we last told them
+        public GameListener? Death;
+    }
+
+    static readonly List<Met> known = new();
     static GcHandle? manager;
     static int lastCount, frames;
 
-    // For each new one: spawned, or placed in the scene like the ones in the hub.
-    public static void WhenAppears(Action<Sosig> action)
+    // For each new one: spawned, or placed in the scene like the ones in the hub. Also for those that are
+    // there already.
+    public static GameListener WhenAppears(Action<Sosig> action)
     {
         lock (adding) appears = [.. appears, action];
         Watch();
+        return new GameListener { Undo = () => { lock (adding) appears = GameLoop.Without(appears, action); } };
     }
 
-    public static void WhenDies(Action<Sosig> action)
+    public static GameListener WhenDies(Action<Sosig> action)
     {
         lock (adding) dies = [.. dies, action];
         Watch();
+        return new GameListener { Undo = () => { lock (adding) dies = GameLoop.Without(dies, action); } };
     }
 
     static void Watch()
@@ -65,7 +76,19 @@ public static class GameSosigs
             if (watching) return;
             watching = true;
         }
-        GameLoop.EveryFrame(Look);
+        GameLoop.EveryFrame(() =>
+        {
+            try
+            {
+                Look();
+            }
+            catch (Exception e)
+            {
+                // The game can be between two scenes; the next look may be fine.
+                if (!complained) Log.Error("looking for Sosigs", e);
+                complained = true;
+            }
+        });
     }
 
     static void Look()
@@ -74,52 +97,60 @@ public static class GameSosigs
         if (now == null) return;
         if (manager?.Target != now.Ptr)
         {
+            // The game tells about spawned ones at once; the list below also has the placed ones.
+            now.ListenOnSosigSpawned(s => { if (s != null) Meet(s); });
             manager?.Dispose();
             manager = GcHandle.Weak(now);
             lastCount = -1;
-            // The game tells about spawned ones at once; the list below also has the placed ones.
-            now.ListenOnSosigSpawned(s => { if (s != null) Meet(s); });
         }
         int count = now.sosigs?.Count ?? 0;
         if (count == lastCount && ++frames < 60) return;
         lastCount = count;
         frames = 0;
-        foreach (GcHandle old in known)
-            if (old.Target == 0) old.Dispose();
-        known.RemoveAll(k => k.Target == 0);
+        foreach (Met gone in known)
+        {
+            if (gone.Sosig.Target != 0) continue;
+            gone.Death?.Stop();
+            gone.Sosig.Dispose();
+        }
+        known.RemoveAll(k => k.Sosig.Target == 0);
         foreach (Sosig s in All.ToArray()) Meet(s);
     }
 
     static void Meet(Sosig sosig)
     {
-        if (known.Exists(k => k.Target == sosig.Ptr)) return;
-        H3Game.Footlong.AI.SosigBody? body = sosig.body;
-        if (body == null) return;   // not set up yet; the next look finds it
-        known.Add(GcHandle.Weak(sosig));
-        if (!body.Dead)
+        Met? met = known.Find(k => k.Sosig.Target == sosig.Ptr);
+        if (met == null)
         {
-            GameListener? listener = null;
-            listener = body.ListenOnDie(() =>
+            H3Game.Footlong.AI.SosigBody? body = sosig.body;
+            if (body == null) return;   // not set up yet; the next look finds it
+            met = new Met(sosig);
+            if (!body.Dead)
             {
-                listener?.Stop();
-                Tell(dies, sosig, "when a Sosig died");
-            });
+                met.Death = body.ListenOnDie(() =>
+                {
+                    met.Death?.Stop();
+                    foreach (Action<Sosig> action in dies) Tell(action, sosig, "when a Sosig died");
+                });
+            }
+            known.Add(met);
         }
-        Tell(appears, sosig, "when a Sosig appeared");
+        Action<Sosig>[] all = appears;
+        if (met.All == all) return;
+        met.All = all;
+        foreach (Action<Sosig> action in all)
+            if (met.Told.Add(action)) Tell(action, sosig, "when a Sosig appeared");
     }
 
-    static void Tell(Action<Sosig>[] actions, Sosig sosig, string where)
+    static void Tell(Action<Sosig> action, Sosig sosig, string where)
     {
-        foreach (Action<Sosig> action in actions)
+        try
         {
-            try
-            {
-                action(sosig);
-            }
-            catch (Exception e)
-            {
-                Log.Error(where, e);
-            }
+            action(sosig);
+        }
+        catch (Exception e)
+        {
+            Log.Error(where, e);
         }
     }
 }

@@ -111,8 +111,10 @@ public readonly unsafe struct Il2CppMethod(nint ptr)
             throw new ArgumentException($"{this}: given {args.Length} arguments, it takes {ParamCount}");
         nint exc = 0;
         nint result;
-        fixed (nint* a = args)
-            result = Il2Cpp.Api.runtime_invoke(Ptr, self, (void**)a, &exc);
+        // On the stack, where the game's garbage collector sees them.
+        nint* a = stackalloc nint[args.Length];
+        for (int i = 0; i < args.Length; i++) a[i] = args[i];
+        result = Il2Cpp.Api.runtime_invoke(Ptr, self, (void**)a, &exc);
         if (exc != 0) throw new Il2CppException($"{Name} threw: {Il2Cpp.FormatException(exc)}", exc);
         return result;
     }

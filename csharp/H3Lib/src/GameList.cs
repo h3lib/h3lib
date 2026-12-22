@@ -137,12 +137,14 @@ public sealed unsafe class GameList<T> : Il2CppObject, IReadOnlyList<T>
     public void Clear() => Method("Clear", 0).InvokeRaw(Ptr, null);
 
     // Looked up on this list's own class: List<int> and List<GameObject> have different methods.
-    Il2CppMethod Method(string name, int parameters)
+    Il2CppMethod Method(string name, int parameters) => methods.GetOrAdd((Class.Ptr, name, parameters), _ =>
     {
         foreach (Il2CppMethod m in Class.Methods())
             if (m.Name == name && m.ParamCount == parameters) return m;
         throw new MissingMemberException($"{Class.FullName}.{name} not found");
-    }
+    });
+
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<(nint, string, int), Il2CppMethod> methods = new();
 
     public IEnumerator<T> GetEnumerator()
     {

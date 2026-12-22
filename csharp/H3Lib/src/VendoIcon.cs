@@ -78,6 +78,7 @@ public static class VendoIcon
     // Characters it has no letter for are left blank.
     public static UnityEngine.Sprite? FromText(string text)
     {
+        if (texts.TryGetValue(text, out UnityEngine.Sprite? made)) return made;
         var pixels = new Color32[Width * Height];
         int columns = Math.Max(1, text.Length * 6 - 1);
         int scale = Math.Clamp((Width - 32) / columns, 1, 14);
@@ -95,6 +96,8 @@ public static class VendoIcon
                         pixels.AsSpan(line * Width + x, scale).Fill(new Color32(255, 255, 255));
                 }
         }
-        return VendoApps.MakeSprite(Width, Height, pixels);
+        return texts[text] = VendoApps.MakeSprite(Width, Height, pixels);
     }
+
+    static readonly Dictionary<string, UnityEngine.Sprite?> texts = new();   // made once each
 }

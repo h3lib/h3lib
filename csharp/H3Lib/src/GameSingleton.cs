@@ -12,7 +12,8 @@ public static class GameSingleton<T> where T : Il2CppObject, IWrapper<T>
         {
             // It is in the game's Singleton<T>, one or more classes up.
             Il2CppClass c = T.GameClass;
-            while (c.Name != "Singleton`1") c = c.Parent;
+            while (!c.IsNull && c.Name != "Singleton`1") c = c.Parent;
+            if (c.IsNull) throw new System.MissingMemberException($"{T.GameClass} is no Singleton in this version of the game");
             getter = c.Method("get_I");
         }
         return T.From(getter.Invoke(0));

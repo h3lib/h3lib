@@ -171,7 +171,7 @@ public static unsafe class VendoApps
     [UnmanagedCallersOnly]
     static void FivRUpdateHook(nint self, nint method)
     {
-        if (!noHighFives.Contains(self)) origFivRUpdate(self, method);
+        if (!noHighFives.Contains(self)) Original.Run(FivR.Methods.Update, (nint)origFivRUpdate, self);
     }
 
     // --- sprites --------------------------------------------------------------------------------

@@ -22,9 +22,7 @@ public static class GameContent
 
     static T? As<T>(ReferencableAsset? asset) where T : ReferencableAsset, IWrapper<T>
     {
-        Il2CppClass c = asset?.Class ?? default, wanted = T.GameClass;
-        while (!c.IsNull && c != wanted) c = c.Parent;
-        return c.IsNull ? null : T.From(asset!);
+        return asset is not null && asset.Class.Is(T.GameClass) ? T.From(asset) : null;
     }
 
     // By id, such as extref://footlong.base/SceneDef_Hub. Null if there is none, or if it is another kind.

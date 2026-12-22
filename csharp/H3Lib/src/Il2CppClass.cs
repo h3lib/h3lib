@@ -15,12 +15,21 @@ public readonly unsafe struct Il2CppClass(nint ptr) : IEquatable<Il2CppClass>
     public string FullName => Namespace.Length == 0 ? Name : Namespace + "." + Name;
     public Il2CppClass Parent => new(Il2Cpp.Api.class_get_parent(Ptr));
 
+    // Whether it is that class or comes from it.
+    public bool Is(Il2CppClass other)
+    {
+        Il2CppClass c = this;
+        while (!c.IsNull && c != other) c = c.Parent;
+        return !c.IsNull;
+    }
+
     // The class's System.Type object, for game methods that take a Type (GetComponent(Type), ...).
     public nint TypeObject => Il2Cpp.Api.type_get_object(Il2Cpp.Api.class_get_type(Ptr));
 
     // Searches every loaded assembly. Returns a null class (and logs) if there is none.
     public static Il2CppClass TryFind(string ns, string name)
     {
+        if (!Il2Cpp.Ready) throw new InvalidOperationException($"too early to use the game ({name}): do it in OnLoad or later");
         nuint count = 0;
         nint* assemblies = Il2Cpp.Api.domain_get_assemblies(Il2Cpp.Api.domain_get(), &count);
         fixed (byte* n = Native.Utf8Z(ns))

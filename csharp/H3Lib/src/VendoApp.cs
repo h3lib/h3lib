@@ -201,7 +201,7 @@ public abstract unsafe class VendoApp(string name, Color color)
                 Log.Error("adding a vendo app", e);
             }
         }
-        origStart(self, method);
+        Original.Run(VendOS.Methods.Start, (nint)origStart, self);
     }
 
     // --- building --------------------------------------------------------------------------------
@@ -226,6 +226,7 @@ public abstract unsafe class VendoApp(string name, Color color)
 
         // Built switched off, so that nothing runs until it is complete.
         UnityEngine.GameObject go = Ui.NewObject(Name, container);
+        using var keep = new GcHandle(go);   // only we know it for now
         go.SetActive(false);
         try
         {

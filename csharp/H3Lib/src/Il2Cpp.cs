@@ -8,8 +8,9 @@ namespace H3Lib;
 // ModHost calls Init before the mod's OnLoad; everything else here needs it to have succeeded.
 //
 // Pointers to game objects (nint) are not seen by the game's garbage collector: like a raw pointer
-// in C++, one kept across frames can be freed under you. Keep them only as long as the game does
-// (a component of a live scene), or hold a GcHandle.
+// in C++, one kept across frames can be freed under you. The game's own scripts (MonoBehaviours, such as Player or
+// FirearmBase) stay as long as they are in the scene. For anything else, also a GameObject or Transform,
+// hold a GcHandle or ask for it again.
 public static unsafe class Il2Cpp
 {
     internal static class Api
@@ -185,6 +186,21 @@ public static unsafe class Il2Cpp
         return ok;
     }
 
+    // Runs it with this thread known to the game. The game's garbage collector doesn't know a thread that
+    // the loader or C# made, and were it to start on such a one, it would abort the game.
+    internal static void WithThread(Action run)
+    {
+        nint attached = Api.thread_current() == 0 ? Api.thread_attach(Api.domain_get()) : 0;
+        try
+        {
+            run();
+        }
+        finally
+        {
+            if (attached != 0) Api.thread_detach(attached);
+        }
+    }
+
     // --- strings ---------------------------------------------------------------------------
 
     // New game (System.String) string.
@@ -233,7 +249,8 @@ public static unsafe class Il2Cpp
     {
         byte* buf = stackalloc byte[2048];
         buf[0] = 0;
-        Api.format_exception(exc, buf, 2048);
+        Api.format_exception(exc, buf, 2047);
+        buf[2047] = 0;   // a long text comes without its end
         return Str(buf) ?? "(no message)";
     }
 }

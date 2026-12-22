@@ -15,6 +15,8 @@ namespace H3Lib;
 //   GameTimer t = GameLoop.Every(5, () => ...);   // seconds; After(5, ...) does it once
 //   GameLoop.Run(() => ...);                      // once, in the next frame
 //
+// What they return has a Stop().
+//
 // All of it needs a player to be there, as there is in every scene you can stand in. An exception is
 // logged; a function that runs again and again is stopped by it, so it can't fill the log.
 public static unsafe class GameLoop
@@ -27,25 +29,36 @@ public static unsafe class GameLoop
     static volatile GameTimer[] timers = [];
     static delegate* unmanaged<nint, nint, void> origUpdate;
 
-    public static void EveryFrame(Action action)
+    public static GameListener EveryFrame(Action action)
     {
         lock (adding) actions = [.. actions, action];
         Start();
+        return new GameListener { Undo = () => { lock (adding) actions = Without(actions, action); } };
     }
 
     // For each new player object: when the game starts and usually after loading another scene. What you
-    // listened to on the old one is gone, so this is the place to listen to a player's events.
-    public static void WhenPlayerAppears(Action<Player> action)
+    // listened to on the old one is gone, so this is the place to listen to a player's events. Don't call
+    // the other GameLoop or Controls functions in it: those stay, and you would get one more each time.
+    public static GameListener WhenPlayerAppears(Action<Player> action)
     {
         lock (adding) playerActions = [.. playerActions, action];
         Start();
+        return new GameListener { Undo = () => { lock (adding) playerActions = Without(playerActions, action); } };
     }
 
     // With the scene the player is in now, also for the first one.
-    public static void WhenSceneChanges(Action<SceneDef> action)
+    public static GameListener WhenSceneChanges(Action<SceneDef> action)
     {
         lock (adding) sceneActions = [.. sceneActions, action];
         Start();
+        return new GameListener { Undo = () => { lock (adding) sceneActions = Without(sceneActions, action); } };
+    }
+
+    // Without one of them, should it be there twice.
+    internal static T[] Without<T>(T[] all, T one) where T : class
+    {
+        int at = Array.IndexOf(all, one);
+        return at < 0 ? all : [.. all[..at], .. all[(at + 1)..]];
     }
 
     // Seconds of game time: it stands still while the game is paused. Counts from the next frame.
@@ -69,30 +82,24 @@ public static unsafe class GameLoop
     {
         lock (adding)
         {
-            if (origUpdate == null)
-                Hook.Install(Player.Methods.Update,
-                    (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
+            if (origUpdate != null) return;
+            Il2Cpp.WithThread(() => Hook.Install(Player.Methods.Update,
+                (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o));
         }
     }
 
     [UnmanagedCallersOnly]
     static void UpdateHook(nint self, nint method)
     {
-        origUpdate(self, method);
-        try
-        {
-            if (sceneActions.Length > 0) CheckScene();
-            if (playerActions.Length > 0) CheckPlayer(self);
-            if (timers.Length > 0) CheckTimers();
-        }
-        catch (Exception e)
-        {
-            Log.Error("GameLoop", e);
-        }
+        Original.Run(Player.Methods.Update, (nint)origUpdate, self);
+        // Each on its own, so that trouble with one doesn't stop the others.
+        if (sceneActions.Length > 0) Try("looking for a new scene", CheckScene);
+        if (playerActions.Length > 0) CheckPlayer(self);
+        if (timers.Length > 0) Try("in the timers", CheckTimers);
         foreach (Action action in actions)
         {
             if (!Try("in an every-frame function; it won't run again", action))
-                lock (adding) actions = Array.FindAll(actions, a => a != action);
+                lock (adding) actions = Without(actions, action);
         }
     }
 
@@ -113,24 +120,32 @@ public static unsafe class GameLoop
     // --- players -----------------------------------------------------------------------------------
 
     // The ones we have seen, and which functions know them. Weak: an address can be used again later.
-    static readonly List<(GcHandle Player, HashSet<Action<Player>> Told)> players = new();
+    sealed class Seen(nint player)
+    {
+        public readonly GcHandle Player = GcHandle.Weak(player);
+        public readonly HashSet<Action<Player>> Told = new();
+        public Action<Player>[]? All;   // the functions there were when we last told them
+    }
+
+    static readonly List<Seen> players = new();
 
     static void CheckPlayer(nint self)
     {
-        HashSet<Action<Player>>? told = null;
-        foreach ((GcHandle known, HashSet<Action<Player>> t) in players)
-            if (known.Target == self) told = t;
-        if (told == null)
+        Seen? seen = null;
+        foreach (Seen s in players)
+            if (s.Player.Target == self) seen = s;
+        if (seen == null)
         {
-            foreach ((GcHandle known, _) in players)
-                if (known.Target == 0) known.Dispose();
-            players.RemoveAll(p => p.Player.Target == 0);
-            players.Add((GcHandle.Weak(self), told = new()));
+            foreach (Seen s in players)
+                if (s.Player.Target == 0) s.Player.Dispose();
+            players.RemoveAll(s => s.Player.Target == 0);
+            players.Add(seen = new Seen(self));
         }
         Action<Player>[] all = playerActions;
-        if (told.Count == all.Length) return;
+        if (seen.All == all) return;
+        seen.All = all;
         foreach (Action<Player> action in all)
-            if (told.Add(action)) Try("when a player appeared", () => action(new Player(self)));
+            if (seen.Told.Add(action)) Try("when a player appeared", () => action(new Player(self)));
     }
 
     // --- scenes ------------------------------------------------------------------------------------
@@ -138,6 +153,7 @@ public static unsafe class GameLoop
     static readonly HashSet<Action<SceneDef>> toldScene = new();
     static Scene scene;
     static int framesWithoutDef;
+    static Action<SceneDef>[]? sceneTold;   // the functions there were when we last told them
 
     static void CheckScene()
     {
@@ -147,9 +163,11 @@ public static unsafe class GameLoop
             scene = now;
             framesWithoutDef = 0;
             toldScene.Clear();
+            sceneTold = null;
         }
         Action<SceneDef>[] all = sceneActions;
-        if (toldScene.Count == all.Length) return;
+        if (sceneTold == all) return;
+        if (framesWithoutDef > 600 && ++framesWithoutDef % 60 != 0) return;   // it won't come; look now and then
         // Unity's name for the scene is only the def's guid. The def can be set a little later.
         SceneDef? def = FLSceneManager._currentScene;
         if (def == null || def.Guid != now.name) def = SceneSettings.Current?.SceneDef;
@@ -158,6 +176,7 @@ public static unsafe class GameLoop
             if (++framesWithoutDef == 600) Log.Warn($"the game doesn't say which scene {now.name} is");
             return;
         }
+        sceneTold = all;
         foreach (Action<SceneDef> action in all)
             if (toldScene.Add(action)) Try("when the scene changed", () => action(def));
     }

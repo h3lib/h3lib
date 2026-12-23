@@ -55,6 +55,7 @@ python tools\gen_guide.py metadata\h3dump.json                  # after changing
 - The game runs from a copy of Venture's runtime, `test-backup\venture`, on the second virtual desktop, with its sound on S/PDIF, so the owner can use the
   PC. The headset may give a moment of sound at the start. How: `tools/quiet-window.ps1`, and `-Quiet` in `run-sim-test.ps1`.
 - Run tests in the background and wait for the end. Use a new run number each time; the logs are your evidence.
+- One group only, in about a minute: `-Cfg 'only=hands'`; the names are in `RunSlow` in `AppTestMod.cs`. The whole suite still has to pass at the end.
 - Good: `app test done, 0 failed`, and `True` for every "matches backup", "same" and "save is as before".
 - `app test done` never appeared: look for `load failed`, `signal 6` or `Fatal` in the log, and at the last line your mod wrote.
   Nothing there? Compare with the last run that worked: which mods were installed (`setup done` lines) and which line is missing. Then

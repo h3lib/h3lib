@@ -78,6 +78,7 @@ public sealed unsafe class AppTestMod : Mod
     static delegate* unmanaged<nint, nint, void> origUpdate;
     static int frame;
     static bool done;
+    static string only = "";   // apptest.cfg "only=hands,parts": just those of RunSlow, to try a new test quickly
 
     protected override void OnLoad()
     {
@@ -95,6 +96,7 @@ public sealed unsafe class AppTestMod : Mod
         FillerApp.Count = Config.Load(ModData.Combine("apptest.cfg")).GetInt("apps", 0);
         for (int i = 0; i < FillerApp.Count; i++) VendoApp.Register<FillerApp>();
         press = Config.Load(ModData.Combine("apptest.cfg")).Get("press");
+        only = Config.Load(ModData.Combine("apptest.cfg")).Get("only");
         vendo2 = Config.Load(ModData.Combine("apptest.cfg")).GetInt("vendo", 1) == 2;
         Hook.Install(H3Game.Footlong.Player.Methods.Update, (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
         GameLoop.EveryFrame(() => frames++);
@@ -125,7 +127,11 @@ public sealed unsafe class AppTestMod : Mod
         if (demo == null) return;
         try
         {
-            if (press == "") Step(++frame);
+            if (only != "")
+            {
+                if (++frame == 60) RunSlow(demo.VendOS);
+            }
+            else if (press == "") Step(++frame);
             else PressStep(++frame);
         }
         catch (Exception e)
@@ -439,24 +445,26 @@ public sealed unsafe class AppTestMod : Mod
     static void RunSlow(VendOS os)
     {
         StartPhotos(os);
-        (float Takes, Action Run)[] tests =
+        (string Name, float Takes, Action Run)[] tests =
         [
-            (8.5f, () => GunTests.Run(Check)),
-            (3.5f, () => { Models.Run(Check); Photo(1.2f, "house", () => Models.Shown, 0.8f, Models.Remove); }),
-            (4, () => SoundTests.Run(Check)),
-            (10, () => { Wrist.Run(Check); Photo(4, "wrist", () => Wrist.Shown, 0.45f, () => { }); }),
-            (6, () => PlayerTests.Run(Check)),
-            (6, () => WorldTests.Run(Check)),
-            (11, () => Guesses.Run(Check)),
-            (10, () => MoreGuesses.Run(Check)),
-            (13, () => GunGuesses.Run(Check)),
-            (24, () => GunPartTests.Run(Check)),
-            (2, () => Boards.Look(Check)),
-            (14, () => SosigGuesses.Run(Check)),
+            ("guns", 8.5f, () => GunTests.Run(Check)),
+            ("models", 3.5f, () => { Models.Run(Check); Photo(1.2f, "house", () => Models.Shown, 0.8f, Models.Remove); }),
+            ("sound", 4, () => SoundTests.Run(Check)),
+            ("wrist", 10, () => { Wrist.Run(Check); Photo(4, "wrist", () => Wrist.Shown, 0.45f, () => { }); }),
+            ("player", 6, () => PlayerTests.Run(Check)),
+            ("world", 6, () => WorldTests.Run(Check)),
+            ("guesses", 11, () => Guesses.Run(Check)),
+            ("more", 10, () => MoreGuesses.Run(Check)),
+            ("bullets", 13, () => GunGuesses.Run(Check)),
+            ("parts", 24, () => GunPartTests.Run(Check)),
+            ("hands", 22, () => HandGunTests.Run(Check)),
+            ("boards", 2, () => Boards.Look(Check)),
+            ("sosigs", 14, () => SosigGuesses.Run(Check)),
         ];
         float at = 0;
-        foreach ((float takes, Action run) in tests)
+        foreach ((string name, float takes, Action run) in tests)
         {
+            if (only != "" && !only.Split(',').Contains(name)) continue;
             GameLoop.After(at, () =>
             {
                 try

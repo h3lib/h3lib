@@ -106,8 +106,8 @@
     "sure": "guess"
    },
    "LoadInternalMagazine": {
-    "note": "Loads the fixed magazine with this kind of round, probably until it is full.",
-    "sure": "guess"
+    "note": "Loads the fixed magazine with this kind of round until it is full: 5 in an M24A1.",
+    "sure": "tested"
    },
    "CanPullTrigger": {
     "note": "Asks everyone who listens to CanPullTriggerCheck whether the trigger may be pulled.",
@@ -289,7 +289,7 @@
  },
  "Footlong.BoltActionFirearm": {
   "area": "Guns",
-  "summary": "A gun whose bolt is worked by hand between shots. It may also be used for other hand-worked guns with a straight pull; we haven't checked which guns use it.",
+  "summary": "A gun whose bolt is worked by hand between shots, such as the M24A1. Pump-action shotguns are SelfLoadingFirearm (the Model 37 is), and falling block, rolling block and trapdoor rifles BreachLoadingFirearm.",
   "sure": "clear",
   "members": {
    "boltAction": {
@@ -345,8 +345,8 @@
     "sure": "clear"
    },
    "HammerImpact": {
-    "note": "Called when a hammer reaches the end. If \"fire\" is true, it should fire that barrel.",
-    "sure": "guess"
+    "note": "Called when a hammer reaches the end. With \"fire\" true it fires that barrel, so it also works from code; with false nothing happens.",
+    "sure": "tested"
    },
    "TryLoad": {
     "note": "Loads one round by hand.",
@@ -405,8 +405,8 @@
     "sure": "clear"
    },
    "multiBarrelFireIndex": {
-    "note": "The barrel that fires next when they take turns.",
-    "sure": "guess"
+    "note": "The barrel that fires next when they take turns: 0, and 1 after the first shot.",
+    "sure": "tested"
    },
    "resetBarrelIndexOnOpenAction": {
     "note": "Whether opening the gun starts again at the first barrel.",
@@ -449,8 +449,8 @@
     "sure": "clear"
    },
    "HammerImpact": {
-    "note": "Called when a hammer reaches the end. If \"fire\" is true, it should fire that barrel.",
-    "sure": "guess"
+    "note": "Called when a hammer reaches the end. With \"fire\" true it fires the barrel with that number, and only that one. Not with the safety on, which is how a shotgun we spawned came, nor with the gun open.",
+    "sure": "tested"
    },
    "TryLoad": {
     "note": "Loads one round by hand.",
@@ -521,8 +521,8 @@
     "sure": "tested"
    },
    "SetCylinderPos": {
-    "note": "Turns the cylinder to a position. Its unit is not known.",
-    "sure": "guess"
+    "note": "Turns the cylinder to a chamber by its number: 0, 1, 2. It stays there. 0.5 leaves it halfway.",
+    "sure": "tested"
    },
    "IsSpinning": {
     "note": "Whether the whole gun is being spun around the finger. It uses the Spinnable component, so probably not the cylinder.",
@@ -1373,12 +1373,12 @@
   "sure": "clear",
   "members": {
    "Lock": {
-    "note": "Closes and locks the gun. It may only lock it where it is.",
-    "sure": "guess"
+    "note": "Closes and locks the gun from any position: locked at once, and shut half a second later.",
+    "sure": "tested"
    },
    "Unlock": {
-    "note": "Lets the barrels drop open, as the release lever does.",
-    "sure": "clear"
+    "note": "Unlocks the barrels. On its own that isn't enough: a closed gun locks again the next moment. To open it, call Unlock and SetHingeAngle each frame, 2 degrees more every time up to _maxAngle. A gun that nobody holds falls shut when you stop.",
+    "sure": "tested"
    },
    "Locked": {
     "note": "Whether it is closed.",
@@ -1803,8 +1803,8 @@
     "sure": "clear"
    },
    "SetPosition": {
-    "note": "Moves it there. FirearmBase.SetHammerCocked is safer.",
-    "sure": "guess"
+    "note": "Moves it there: 1 is cocked, and at 0 the gun isn't cocked any more. FirearmBase.SetHammerCocked is simpler for cocking.",
+    "sure": "tested"
    },
    "OnDropped": {
     "note": "Called when it falls. The bool probably says whether it can fire.",
@@ -1859,8 +1859,8 @@
     "sure": "clear"
    },
    "SetPos": {
-    "note": "Moves it. FirearmBase.SetSafetyEngaged is simpler.",
-    "sure": "guess"
+    "note": "Moves it: 0 is on and 1 is off, on an M24A1. FirearmBase.SetSafetyEngaged is simpler.",
+    "sure": "tested"
    }
   }
  },

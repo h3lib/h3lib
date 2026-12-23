@@ -14,7 +14,7 @@ public sealed class TunrMod : Mod
     protected override void OnLoad()
     {
         VendoApp.Register<TunrApp>();
-        GameLoop.EveryFrame(TunrApp.Watch);
+        GameItems.WhenPickedUp((thing, _) => TunrApp.Take(thing.GetComponentInParent<FirearmBase>(true)));
     }
 }
 
@@ -53,11 +53,8 @@ public sealed class TunrApp : VendoApp
 
     public TunrApp() : base("TUNR", new Color(0.72f, 0.50f, 0.08f)) { }
 
-    // Runs every frame: a gun may be in the hand only for a moment.
-    public static void Watch()
+    public static void Take(FirearmBase? held)
     {
-        if (!all.Any(a => a.Alive)) return;
-        FirearmBase? held = GameGuns.Held(ControllerHand.Right) ?? GameGuns.Held(ControllerHand.Left);
         if (held == null || held.Ptr == last?.Target) return;
         last?.Dispose();
         last = GcHandle.Weak(held);

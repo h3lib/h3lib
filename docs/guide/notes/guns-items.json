@@ -2516,16 +2516,16 @@
     "sure": "clear"
    },
    "OnMagazineLock": {
-    "note": "The magazine clicked into place. This is the one for \"reloaded\".",
-    "sure": "clear"
+    "note": "The magazine clicked into place, by hand or by code. This is the one for \"reloaded\"; GameGuns.WhenMagazineIn uses it.",
+    "sure": "tested"
    },
    "OnMagazineUnlock": {
     "note": "The catch let go of it.",
     "sure": "clear"
    },
    "OnMagazineRemove": {
-    "note": "The magazine is out.",
-    "sure": "clear"
+    "note": "The magazine is out. GameGuns.WhenMagazineOut uses it.",
+    "sure": "tested"
    },
    "OnMagazinePulledPastLock": {
     "note": "The magazine was pulled out past the catch by force.",

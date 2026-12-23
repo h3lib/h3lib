@@ -14,8 +14,9 @@ namespace H3Lib;
 //   GameItems.SpawnInFront(GameItems.Find("AK74")!);
 //   var guns = GameItems.With<ItemFirearmDef>();
 //   ItemDef? held = GameItems.Held(ControllerHand.Right);
+//   GameItems.WhenPickedUp((thing, hand) => ...);   // and WhenDropped; from anywhere, OnLoad included
 //
-// On Unity's thread only.
+// The rest is for Unity's thread only.
 public static class GameItems
 {
     public static IEnumerable<ItemDef> All => ItemDb.AllItems?.Where(i => i != null).Select(i => i!) ?? [];
@@ -72,5 +73,66 @@ public static class GameItems
     {
         Interactable? thing = Player.I?.GetInteractionHand((Input_XRHand)hand)?.HoldingInteractable;
         return thing == null ? null : Of(thing.gameObject!);
+    }
+
+    // --- events ------------------------------------------------------------------------------------
+
+    static readonly object adding = new();
+    static volatile Action<GameObject, ControllerHand>[] pickedUp = [], dropped = [];
+    static readonly List<GameListener> hands = [];
+    static bool watching;
+
+    // Each time a hand takes something, by the player or by the game. Also a second hand on the same thing, and things
+    // that aren't items, such as a door handle: Of(thing) tells which item it is. For a gun held by a part of it, the
+    // thing is that part: thing.GetComponentInParent<FirearmBase>(true) is the gun.
+    public static GameListener WhenPickedUp(Action<GameObject, ControllerHand> action)
+    {
+        lock (adding) pickedUp = [.. pickedUp, action];
+        Watch();
+        return new GameListener { Undo = () => { lock (adding) pickedUp = GameLoop.Without(pickedUp, action); } };
+    }
+
+    // The same for letting go, also into a pocket.
+    public static GameListener WhenDropped(Action<GameObject, ControllerHand> action)
+    {
+        lock (adding) dropped = [.. dropped, action];
+        Watch();
+        return new GameListener { Undo = () => { lock (adding) dropped = GameLoop.Without(dropped, action); } };
+    }
+
+    static void Watch()
+    {
+        lock (adding)
+        {
+            if (watching) return;
+            watching = true;
+        }
+        GameLoop.WhenPlayerAppears(player =>
+        {
+            foreach (GameListener old in hands) old.Stop();   // the last player's
+            hands.Clear();
+            foreach (ControllerHand side in new[] { ControllerHand.Left, ControllerHand.Right })
+            {
+                if (player.GetInteractionHand((Input_XRHand)side) is not { } hand) continue;
+                hands.Add(hand.ListenOnGrabbed((_, thing, _) => Tell("when something was picked up", pickedUp, thing, side)));
+                hands.Add(hand.ListenOnDropped((_, thing, _) => Tell("when something was dropped", dropped, thing, side)));
+            }
+        });
+    }
+
+    static void Tell(string where, Action<GameObject, ControllerHand>[] actions, Interactable? thing, ControllerHand hand)
+    {
+        if (!thing.IsAlive()) return;
+        foreach (Action<GameObject, ControllerHand> action in actions)
+        {
+            try
+            {
+                action(thing.gameObject!, hand);
+            }
+            catch (Exception e)
+            {
+                Log.Error(where, e);
+            }
+        }
     }
 }

@@ -187,9 +187,11 @@ GameItems.SpawnInFront(ak!);                         // or Spawn(item, position)
 ItemDef? held = GameItems.Held(ControllerHand.Right);
 ItemDef? what = GameItems.Of(someGameObject);        // which item it is, or is a part of
 
-GameLoop.WhenPlayerAppears(player =>
-    player.RightInteractionHand!.ListenOnGrabbed((hand, thing, source) => ...));   // and ListenOnDropped
+GameItems.WhenPickedUp((thing, hand) => ...);        // and WhenDropped; these two from OnLoad too
 ```
+
+`thing` is what the hand holds, which can be a part of a gun (`thing.GetComponentInParent<FirearmBase>(true)` is the gun) or
+no item at all, such as a door handle (`GameItems.Of(thing)` is null).
 
 A gun's own `_itemDef` is empty; use `GameItems.Of`. Spawning isn't tried in multiplayer: other players may
 not see the item.
@@ -213,6 +215,8 @@ foreach (Sosig here in GameSosigs.All) ...           // a new one joins in the n
 
 ```csharp
 GameGuns.WhenFired((gun, held) => ...);              // every shot of any gun; from OnLoad too
+GameGuns.WhenAppears(gun => ...);                    // each new gun, at most 40 frames late; from OnLoad too
+GameGuns.WhenMagazineIn((gun, magazine) => ...);     // it clicked into place; WhenMagazineOut: it is out
 FirearmBase? gun = GameGuns.Held(ControllerHand.Right);
 GameGuns.AddMagazine(gun);  GameGuns.FillUp(gun);    // doesn't cock it: gun.SetHammerCocked(true)
 GameGuns.Rack(gun);         // works the bolt: loads a round and cocks it, a moment later
@@ -221,6 +225,9 @@ GameGuns.SetFireRate(gun, 2);  GameGuns.SetRecoil(gun, 0.5f);  GameGuns.SetMode(
 GameGuns.SetBoltMass(gun, 0.5f);  GameGuns.SetSpring(gun, 2);  GameGuns.SetGas(gun, 0);
 GameGuns.Restore(gun);                               // as it was
 ```
+
+A gun in a closed locker or on the hub's belt is switched off, and "appears" when it is first switched on. Later it doesn't
+again. The magazine a new gun comes with isn't told about, nor rounds put in one by one.
 
 A light bolt cycles faster, a heavy one slower, a stiff spring closes faster, and without gas the bolt of a gas-operated gun
 stays shut. All of these are compared to the gun's own, and return false for a gun without that part. `csharp/tunr` is an

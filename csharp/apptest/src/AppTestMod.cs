@@ -107,6 +107,7 @@ public sealed unsafe class AppTestMod : Mod
         Sosigs.Listen();
         Fixes.Listen();
         GunTests.Listen();
+        ItemEvents.Listen();
         PlayerTests.Listen();
         Wrist.Listen();
         Tasks.Listen();
@@ -467,6 +468,7 @@ public sealed unsafe class AppTestMod : Mod
             ("bullets", 13, () => GunGuesses.Run(Check)),
             ("parts", 24, () => GunPartTests.Run(Check)),
             ("hands", 22, () => HandGunTests.Run(Check)),
+            ("events", 7, () => ItemEvents.Run(Check)),
             ("boards", 2, () => Boards.Look(Check)),
             ("sosigs", 14, () => SosigGuesses.Run(Check)),
         ];

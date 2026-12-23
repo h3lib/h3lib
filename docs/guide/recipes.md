@@ -81,20 +81,26 @@ GameLoop.Every(1, () =>
 
 ### Do something when the player picks something up
 
-**Tested**, with a grab done by code. The player is a new object in each scene, so listen again each time.
-
 ```csharp
-GameLoop.WhenPlayerAppears(player =>
+protected override void OnLoad()
 {
-    player.RightInteractionHand?.ListenOnGrabbed((hand, thing, source) =>
+    GameItems.WhenPickedUp((thing, hand) =>
     {
-        if (thing?.gameObject is { } o && GameItems.Of(o) is { } item)
-            Log.Info($"took {GameItems.NameOf(item)}");
+        if (GameItems.Of(thing) is { } item) Log.Info($"{hand} hand: {GameItems.NameOf(item)}");
     });
-});
+}
 ```
 
-`ListenOnDropped` is the same for letting go.
+`GameItems.WhenDropped` is the same for letting go. Doors and levers count too; for those `GameItems.Of` gives null.
+
+### Do something when a gun is reloaded
+
+```csharp
+GameGuns.WhenMagazineIn((gun, magazine) => Log.Info($"{GameGuns.Rounds(gun)} rounds"));
+```
+
+`GameGuns.WhenMagazineOut` tells when it is out, and `GameGuns.WhenAppears(gun => ...)` about each new gun. Rounds put in one by
+one, as in a revolver, aren't told about.
 
 ### Copy what the player holds
 

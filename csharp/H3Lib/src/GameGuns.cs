@@ -15,7 +15,8 @@ public enum FireMode { Safe, Fire, SemiAuto, FullAuto, Burst }
 
 // The game's guns.
 //
-//   GameGuns.WhenFired((gun, held) => ...);      // from anywhere, OnLoad included
+//   GameGuns.WhenFired((gun, held) => ...);      // from anywhere, OnLoad included; so are the other When...
+//   GameGuns.WhenAppears(gun => ...);   GameGuns.WhenMagazineIn((gun, magazine) => ...);
 //   FirearmBase? gun = GameGuns.Held(ControllerHand.Right);
 //   GameGuns.FillUp(gun);   GameGuns.SetInfiniteAmmo(gun, true);
 //   GameGuns.SetFireRate(gun, 2);   GameGuns.SetRecoil(gun, 0.5f);   GameGuns.Restore(gun);
@@ -89,6 +90,7 @@ public static unsafe class GameGuns
         }
         searched = frame;
         nextSearch = frame + 40;
+        if (appears.Length > 0 || magazineIn.Length > 0 || magazineOut.Length > 0) Meet(there);
     }
 
     static void Shot(FirearmBase gun)
@@ -114,6 +116,102 @@ public static unsafe class GameGuns
             {
                 Log.Error("when a gun fired", e);
             }
+        }
+    }
+
+    // --- guns that appear, and their magazines -------------------------------------------------------
+
+    static volatile Action<FirearmBase>[] appears = [];
+    static volatile Action<FirearmBase, Magazine>[] magazineIn = [], magazineOut = [];
+
+    // The ones we have met, and which functions know them. Weak: an address can be used again later.
+    sealed class Met(nint gun)
+    {
+        public readonly GcHandle Gun = GcHandle.Weak(gun);
+        public readonly HashSet<Action<FirearmBase>> Told = [];
+        public List<GameListener>? Wells;
+    }
+
+    static readonly List<Met> met = [];
+
+    // For each new gun: spawned, or in the scene when it loads. Also for those that are there already. Up to 40 frames
+    // late. One in a closed locker or the like is switched off, and counts from when it is first switched on.
+    public static GameListener WhenAppears(Action<FirearmBase> action)
+    {
+        lock (adding) appears = [.. appears, action];
+        nextSearch = 0;
+        Watch();
+        return new GameListener { Undo = () => { lock (adding) appears = GameLoop.Without(appears, action); } };
+    }
+
+    // A magazine clicked into place in a gun, by hand or by code. Not for the one a new gun comes with, nor in the
+    // first 40 frames of a gun, nor for rounds put in a gun one by one.
+    public static GameListener WhenMagazineIn(Action<FirearmBase, Magazine> action)
+    {
+        lock (adding) magazineIn = [.. magazineIn, action];
+        nextSearch = 0;
+        Watch();
+        return new GameListener { Undo = () => { lock (adding) magazineIn = GameLoop.Without(magazineIn, action); } };
+    }
+
+    // It is out of the gun.
+    public static GameListener WhenMagazineOut(Action<FirearmBase, Magazine> action)
+    {
+        lock (adding) magazineOut = [.. magazineOut, action];
+        nextSearch = 0;
+        Watch();
+        return new GameListener { Undo = () => { lock (adding) magazineOut = GameLoop.Without(magazineOut, action); } };
+    }
+
+    static void Meet(HashSet<nint> there)
+    {
+        foreach (Met gone in met)
+        {
+            if (gone.Gun.Target != 0) continue;
+            foreach (GameListener listener in gone.Wells ?? []) listener.Stop();
+            gone.Gun.Dispose();
+        }
+        met.RemoveAll(m => m.Gun.Target == 0);
+        Dictionary<nint, Met> known = met.ToDictionary(m => m.Gun.Target);
+        foreach (nint ptr in there)
+        {
+            if (!known.TryGetValue(ptr, out Met? one)) met.Add(one = new Met(ptr));
+            var gun = new FirearmBase(ptr);
+            if (one.Wells == null && (magazineIn.Length > 0 || magazineOut.Length > 0)) ListenToWells(gun, one.Wells = []);
+            foreach (Action<FirearmBase> action in appears)
+                if (one.Told.Add(action)) Try("when a gun appeared", () => action(gun));
+        }
+    }
+
+    static void ListenToWells(FirearmBase gun, List<GameListener> listeners)
+    {
+        nint ptr = gun.Ptr;
+        Try("listening to a gun's magazine", () =>
+        {
+            foreach (MagazineWell well in Real(gun.GetMagazineWells()))
+            {
+                listeners.Add(well.ListenOnMagazineLock(m => Tell("when a magazine went in", magazineIn, m)));
+                listeners.Add(well.ListenOnMagazineRemove(m => Tell("when a magazine came out", magazineOut, m)));
+            }
+        });
+
+        // The well is the gun's own part, so the gun is alive when this runs.
+        void Tell(string where, Action<FirearmBase, Magazine>[] actions, Magazine? magazine)
+        {
+            if (magazine == null) return;
+            foreach (Action<FirearmBase, Magazine> action in actions) Try(where, () => action(new FirearmBase(ptr), magazine));
+        }
+    }
+
+    static void Try(string where, Action action)
+    {
+        try
+        {
+            action();
+        }
+        catch (Exception e)
+        {
+            Log.Error(where, e);
         }
     }
 

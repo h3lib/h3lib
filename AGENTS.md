@@ -14,13 +14,15 @@ Read this whole file first. On the owner's PC also read `HANDOFF.md` (not on Git
 
 ## How to work, step by step
 
-1. `git status`, `git log --oneline -5`. Make a branch.
+1. `git status`, `git log --oneline -5`, and the end of `HANDOFF.md`: where the work stopped and the next run number. Make a branch.
+   Hundreds of changed files you didn't touch? That is line endings: use `git -c core.autocrlf=true status`, and the same for `diff` and `add`.
 2. Find something similar that already works and copy its shape. Look in `docs/guide/recipes.md`, `csharp/H3Lib/README.md`, then `csharp/apptest/src`.
 3. Look up every game class and member before using it (next section). **Never guess a name or a signature.**
 4. Make the smallest change that does the job. One thing at a time.
-5. Build. Fix the first error first; later ones are often caused by it.
+5. Build, **after** the edit has finished: an edit and a build sent together can build the old code. Fix the first error first; later ones
+   are often caused by it.
 6. Add a check to `csharp/apptest` that would fail without your change, and run it in the game.
-7. Read the log, not only the last line. Look at the pictures if it is something to see.
+7. Wait for the run to end and read the log, not only the last line. Look at the pictures if it is something to see.
 8. Update the docs that mention it, commit with a message that says what changed and what was tested.
 
 Stuck after two tries of the same idea? Stop. Write down what you know, what you assumed, and test the assumption with a `Log.Info`.
@@ -42,16 +44,35 @@ grep -rn "LoadWithDefaultRound" csharp/*/src docs/guide               # who uses
 ```powershell
 .\tools\new-mod.ps1 "My Mod"
 .\csharp\apptest\build.ps1 -Ndk D:\Android\android-ndk-r30      # the same for every mod folder; up to a minute
-.\tools\test-run.ps1 -Run 156 -Cfg 'damage=on' -Limit 280       # the whole suite, in the hub; about 3 minutes
+.\tools\test-run.ps1 -Run 156 -Without testr,modrcs,hubboard,raidprof -Cfg 'damage=on' -Limit 280   # the whole suite; about 3 minutes
 .\tools\test-run.ps1 -Run 157 -Extra D:\H3VR2\csharp\testr -Press 'TESTR|Press me'
 python tools\gen_guide.py metadata\h3dump.json                  # after changing notes
 ```
 
 - Changing `csharp/H3Lib` changes nothing until each mod is **built again**: the library is compiled into it.
+- **Leave out the owner's own C# mods with `-Without`**, as above. apptest's app is called TESTR, like the TESTR mod's; a vendo takes one app
+  of a name, so with that mod installed the tests never start.
 - Run tests in the background and wait for the end. Use a new run number each time; the logs are your evidence.
 - Good: `app test done, 0 failed`, and `True` for every "matches backup", "same" and "save is as before".
 - `app test done` never appeared: look for `load failed`, `signal 6` or `Fatal` in the log, and at the last line your mod wrote.
+  Nothing there? Compare with the last run that worked: which mods were installed (`setup done` lines) and which line is missing. Then
+  leave out **all** the other mods at once; if it works, put them back one by one. One run answers more than reading code for ten minutes.
+- `settings changed since the backup; not testing`: the owner changed a setting or has a new mod. Look which `.cfg` it is. If a mod of theirs
+  wrote it, copy that one file to `test-backup\cfg-before-tweakr` and tell them. Never change or delete theirs to get past this.
 - Errors with "on purpose" in them are part of the tests.
+
+## A test run isn't over until the game is put back
+
+`test-run.ps1` puts the save, mods and settings back at its **end**. If your session or the script is stopped before that, the owner is left
+with the test mods, without their own, and with a save the test changed. This has happened.
+
+- Don't end your turn or say you are done while a run is going, unless your tool really wakes you when it ends. Say "a test is running,
+  please don't close me or start the game", and when it will be over.
+- Before your first run, and after any that was cut off, check for leftovers: `apptest` or `testautohub` in the game's `Mods` folder.
+- To clean up, with the game closed: `.\tools\restore-mods.ps1`, then compare `Modloader`, `Mods` and the `.cfg` files with the backup, as the
+  end of `test-run.ps1` does. The save from just before the run is the newest folder in `test-backup\saves`. **Ask before putting it back**, and
+  say which files differ and when they were written: if the owner has played since, it would wipe that.
+- Commit what works before a long run, and write the next step in `HANDOFF.md`, so that a stop loses nothing.
 
 ## Code that doesn't crash the game
 
@@ -71,10 +92,14 @@ python tools\gen_guide.py metadata\h3dump.json                  # after changing
 - A failed check has three possible causes: the code, the test, or a wrong idea of the game. Find out which before changing anything.
   Never loosen a check just to make it pass.
 - Simulated hands don't grip, and clicks only reach what is visible on the screen. Say so when that limits a result.
-- When a test settles a guess, change its note to `tested` and correct everything that said otherwise.
+- A difference must be bigger than the noise. Times are counted in whole frames (about 0.011 s), so 0.056 s against 0.067 s is one frame: repeat
+  it a few times, or make the change bigger, before you call it faster.
+- When a test settles a guess, change its note to `tested` and correct everything that said otherwise. Do it **after** the run in which that check
+  passed, not while it is going, and write only what was seen: positions 0 and 1 tried is not "0, 1, 2".
+- If you change a check because you had the game wrong, it counts only once the new check has passed too.
 
 ## Style and reporting
 
 - C# like the code around it: short, few comments, and those say why. No new helper for something used once. Match each file's layout.
-- Plain words to the owner. Start with the result; list what failed or wasn't tested. If you were wrong, say so.
+- Plain words to the owner. Say what you know and what you suspect apart. Start with the result; list what failed or wasn't tested. If you were wrong, say so.
 - Before stopping: tests stopped, game as it was, work committed, and `HANDOFF.md` says what is next.

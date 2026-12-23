@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- TUNR, a vendo app that tunes the gun you hold. Id and version are in mod.json; build with build.ps1. -->
+  <PropertyGroup>
+    <RootNamespace>Tunr</RootNamespace>
+    <H3ModClass>Tunr.TunrMod</H3ModClass>
+    <H3ModTag>TUNR</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

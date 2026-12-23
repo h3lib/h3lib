@@ -244,6 +244,7 @@ public static unsafe class GameGuns
     {
         public required GcHandle Gun;   // weak: an address can be used again later
         public float? FireRate, Recoil;
+        public float[]? BoltMass, Spring, Gas;   // one for each bolt or barrel
         public FireMode? Mode;
         public bool Infinite;
     }
@@ -310,9 +311,38 @@ public static unsafe class GameGuns
         return true;
     }
 
+    // The parts that work the gun, all compared to its own. A light bolt cycles faster and a heavy one slower; a stiff
+    // spring closes faster. Without gas the bolt stays shut. False for guns that don't have the part.
+    public static bool SetBoltMass(FirearmBase gun, float times) =>
+        Bolts(gun) is { Length: > 0 } bolts && Scale(bolts, ref ChangeOf(gun).BoltMass, b => b.mass, (b, v) => b.mass = v, times);
+
+    public static bool SetSpring(FirearmBase gun, float times) =>
+        Springs(gun) is { Length: > 0 } springs && Scale(springs, ref ChangeOf(gun).Spring, s => s.springConstant, (s, v) => s.springConstant = v, times);
+
+    public static bool SetGas(FirearmBase gun, float times) =>
+        GasBarrels(gun) is { Length: > 0 } barrels && Scale(barrels, ref ChangeOf(gun).Gas, b => b.gasPortFactor, (b, v) => b.gasPortFactor = v, times);
+
+    // Whether it has a bolt that works by itself.
+    public static bool HasBolt(FirearmBase gun) => Bolts(gun).Length > 0;
+
+    static CyclicBolt[] Bolts(FirearmBase gun) => Real(gun.GetComponent<SelfLoadingFirearm>()?.GetCyclicBolts());
+    static CyclicBolt_Spring[] Springs(FirearmBase gun) => Real(Bolts(gun).Select(b => b.mainSpring));
+    static Barrel[] GasBarrels(FirearmBase gun) => Bolts(gun).Any(b => b.UsesGas) ? [.. Real(gun.GetBarrels()).Where(b => b.hasGasPort)] : [];
+
+    static bool Scale<T>(T[] things, ref float[]? own, Func<T, float> get, Action<T, float> set, float times)
+    {
+        own ??= [.. things.Select(get)];
+        for (int i = 0; i < System.Math.Min(own.Length, things.Length); i++) set(things[i], own[i] * times);
+        return true;
+    }
+
     // Compared to how it was: 1 if nothing was changed.
     public static float FireRate(FirearmBase gun) => Times(gun.GetComponent<SelfLoadingFirearm>()?.timescale, Known(gun)?.FireRate);
     public static float Recoil(FirearmBase gun) => Times(gun.recoil?.recoilFactor, Known(gun)?.Recoil);
+
+    public static float BoltMass(FirearmBase gun) => Known(gun)?.BoltMass is { } own ? Times(Bolts(gun).FirstOrDefault()?.mass, own[0]) : 1;
+    public static float Spring(FirearmBase gun) => Known(gun)?.Spring is { } own ? Times(Springs(gun).FirstOrDefault()?.springConstant, own[0]) : 1;
+    public static float Gas(FirearmBase gun) => Known(gun)?.Gas is { } own ? Times(GasBarrels(gun).FirstOrDefault()?.gasPortFactor, own[0]) : 1;
 
     static float Times(float? now, float? before) => now is { } n && before is { } b && b != 0 ? n / b : 1;
 
@@ -337,12 +367,15 @@ public static unsafe class GameGuns
         return true;
     }
 
-    // Undoes the four Set... functions above.
+    // Undoes all the Set... functions above.
     public static void Restore(FirearmBase gun)
     {
         if (Known(gun) is not { } change) return;
         if (change.FireRate is { } rate) gun.GetComponent<SelfLoadingFirearm>()!.timescale = rate;
         if (change.Recoil is { } kick && gun.recoil is { } recoil) recoil.recoilFactor = kick;
+        if (change.BoltMass != null) SetBoltMass(gun, 1);
+        if (change.Spring != null) SetSpring(gun, 1);
+        if (change.Gas != null) SetGas(gun, 1);
         if (change.Mode is { } mode) gun.SetFiringMode((GameMode)mode);
         change.Gun.Dispose();
         changes.Remove(change);

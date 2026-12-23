@@ -4,7 +4,7 @@
 # Usage: .\restore-mods.ps1 [-Remove <mod id> ...]   (default removes every test mod id below)
 
 param(
-    [string[]]$Remove = @('hellocs', 'sandboxvendocs', 'modrcs', 'apptest', 'tweakr', 'timr', 'h3dump', 'testautohub')
+    [string[]]$Remove = @('hellocs', 'sandboxvendocs', 'modrcs', 'apptest', 'tweakr', 'timr', 'tunr', 'h3dump', 'testautohub')
 )
 
 $ErrorActionPreference = 'Stop'

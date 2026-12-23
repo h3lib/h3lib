@@ -218,8 +218,13 @@ GameGuns.AddMagazine(gun);  GameGuns.FillUp(gun);    // doesn't cock it: gun.Set
 GameGuns.Rack(gun);         // works the bolt: loads a round and cocks it, a moment later
 GameGuns.SetInfiniteAmmo(gun, true);                 // refills after every shot
 GameGuns.SetFireRate(gun, 2);  GameGuns.SetRecoil(gun, 0.5f);  GameGuns.SetMode(gun, FireMode.FullAuto);
+GameGuns.SetBoltMass(gun, 0.5f);  GameGuns.SetSpring(gun, 2);  GameGuns.SetGas(gun, 0);
 GameGuns.Restore(gun);                               // as it was
 ```
+
+A light bolt cycles faster, a heavy one slower, a stiff spring closes faster, and without gas the bolt of a gas-operated gun
+stays shut. All of these are compared to the gun's own, and return false for a gun without that part. `csharp/tunr` is an
+app with them. `Has...`, `FireRate`, `BoltMass` and so on only know what your own mod changed.
 
 `Rounds`, `Round`, `IsLoaded`, `Mode` and `Modes` tell what it is like now. `SetRecoil` sets the game's number, but
 whether it feels right hasn't been tried: the simulator's hands don't grip.

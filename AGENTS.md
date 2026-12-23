@@ -50,6 +50,9 @@ python tools\gen_guide.py metadata\h3dump.json                  # after changing
 ```
 
 - Changing `csharp/H3Lib` changes nothing until each mod is **built again**: the library is compiled into it.
+- So each mod also has its **own copy** of the library's memory. `GameGuns.HasInfiniteAmmo` in apptest doesn't know what another mod
+  switched on: check what the game itself shows, such as the rounds in the gun.
+- Wait for the output of **your** run, by its own file. The newest output file can still be the last run's, and says all is well.
 - Leave out the owner's own C# mods with `-Without`, as above, for a test of one thing at a time. A vendo takes one app of a name: two mods with
   an app of the same name, and the second never appears.
 - The game runs from a copy of Venture's runtime, `test-backup\venture`, on the second virtual desktop, with its sound on S/PDIF, so the owner can use the

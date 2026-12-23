@@ -36,9 +36,11 @@ static unsafe class Guns
 
     static Il2CppObject RoundItem(FirearmBase gun) => gun.GetBarrel(0)!.chamber!.LoadedRound()!.def!;
 
-    public static void Grab()
+    // bolt: one that loads itself, with another of those beside it.
+    public static void Grab(bool bolt = false)
     {
         List<FirearmBase> guns = Loaded();
+        if (bolt) guns = [.. guns.OrderByDescending(GameGuns.HasBolt)];
         Log.Info($"loaded guns: {string.Join(", ", guns.Select(g => g.name))}");
         inHand = guns[0];
         other = guns.Count > 1 ? guns[1] : null;
@@ -58,6 +60,19 @@ static unsafe class Guns
         }
         hand.ForceGrab(inHand.interactable, null, InteractionHand_GrabInput.Grip);
         Log.Info($"grabbed {inHand.name}: held {inHand.IsHeld()}; other {other?.name}: held {other?.IsHeld()}");
+    }
+
+    // Only what the game itself knows: another mod has its own copy of H3Lib, so our GameGuns can't say what it changed.
+    // The real numbers in the gun that was grabbed, and in the other, which nobody should change.
+    public static void Describe()
+    {
+        foreach (FirearmBase? gun in new[] { inHand, other })
+        {
+            if (gun == null) continue;
+            var self = gun.GetComponent<SelfLoadingFirearm>();
+            H3Game.Footlong.FirearmModules.CyclicBolt? bolt = self?.GetCyclicBolt(0);
+            Log.Info($"{(gun == inHand ? "held" : "other")} {gun.name}: timescale {self?.timescale}, bolt {bolt?.mass}, spring {bolt?.mainSpring?.springConstant}, gas {gun.GetBarrel(0)?.gasPortFactor}, recoil {gun.recoil?.recoilFactor}, rounds {GameGuns.Rounds(gun)}");
+        }
     }
 
     public static void Shoot(bool held)

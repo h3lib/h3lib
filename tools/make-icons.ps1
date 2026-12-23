@@ -51,6 +51,17 @@ $flask = {
     Clear-Shape $g { $g.FillEllipse($clear, 36, 70, 11, 11); $g.FillEllipse($clear, 54, 74, 8, 8) }
 }
 
+$bullet = {
+    param($g)
+    $tip = New-Object Drawing.Drawing2D.GraphicsPath
+    $tip.AddBezier((Get-Point 32 42), (Get-Point 33 22), (Get-Point 42 8), (Get-Point 50 3))
+    $tip.AddBezier((Get-Point 50 3), (Get-Point 58 8), (Get-Point 67 22), (Get-Point 68 42))
+    $tip.CloseFigure()
+    $g.FillPath($white, $tip)
+    $g.FillRectangle($white, 28, 48, 44, 36)
+    $g.FillRectangle($white, 24, 89, 52, 8)
+}
+
 function Save-Icon([string]$mod, [string]$name, [scriptblock]$symbol) {
     $big = New-Object Drawing.Bitmap (512 * $K), (128 * $K)
     $g = [Drawing.Graphics]::FromImage($big)
@@ -115,3 +126,4 @@ Save-Icon 'modr-cs' 'MODR' $puzzle
 Save-Icon 'tweakr' 'TWEAKR' $sliders
 Save-Icon 'timr' 'TIMR' $stopwatch
 Save-Icon 'apptest' 'TESTR' $flask
+Save-Icon 'tunr' 'TUNR' $bullet

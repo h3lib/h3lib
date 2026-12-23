@@ -13,7 +13,7 @@ $x = Compare-Object (Hashes (Get-ChildItem "$md\*.cfg")) (Hashes (Get-ChildItem 
 if ($x) { "settings changed since the backup; not testing"; return }
 if ($Cfg) { ($Cfg -split ";") | Set-Content "$md\apptest.cfg" -Encoding ascii }
 if ($Press) { "press=$Press" | Set-Content "$md\apptest.cfg" -Encoding ascii }
-D:\H3VR2\tools\run-sim-test.ps1 -Log "D:\H3VR2\test-backup\run$Run.log" -Seconds $Limit -Install (@("D:\H3VR2\tools\test-autohub", "D:\H3VR2\csharp\apptest") + $Extra) -Remove $Without -StopOn '[AppTest] app test done' -StopDelay 1
+D:\H3VR2\tools\run-sim-test.ps1 -Log "D:\H3VR2\test-backup\run$Run.log" -Seconds $Limit -Install (@("D:\H3VR2\tools\test-autohub", "D:\H3VR2\csharp\apptest") + $Extra) -Remove $Without -StopOn '[AppTest] app test done' -StopDelay 1 -Quiet
 Get-Content "D:\H3VR2\test-backup\run$Run.log" -Encoding UTF8 | Select-String -CaseSensitive "Fatal signal|Exit code: 1|\[AppTest\] (FAILED|app test|ok: ($Show))| [EW] \[AppTest" | Select-Object -First 50 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(300, $_.Line.Length)) }
 for ($i = 0; $i -lt 10 -and (Get-Process venture-runtime -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
 if ($Cfg) { Remove-Item "$md\apptest.cfg" -ErrorAction SilentlyContinue }

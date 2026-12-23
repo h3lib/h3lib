@@ -7,6 +7,8 @@
 #   -Seconds is still the upper limit. Example: -StopOn '[SandboxVendo] copy started'.
 #   -Install copies each mod's build\<so> and mod.json into the game's ModData before starting.
 #   -Remove takes installed mods out first (by id), e.g. the C++ sandboxvendo when testing the C# one.
+#   -Quiet (needs -StopOn) shows the game on the second virtual desktop and plays it on -Speaker, so the PC stays usable. It runs a
+#   copy of Venture's runtime, test-backup\venture, as Windows remembers a program's output by its path.
 # ModData is not put back afterwards: back it up before, restore it after (restore-mods.ps1).
 # The player's save is: the game saves while it runs, so it is copied to test-backup\saves\<time> first and
 # put back when the game has exited. The last 10 copies are kept.
@@ -17,7 +19,9 @@ param(
     [string[]]$Install = @(),
     [string[]]$Remove = @(),
     [string]$StopOn = '',
-    [int]$StopDelay = 5
+    [int]$StopDelay = 5,
+    [switch]$Quiet,
+    [string]$Speaker = 'Digital Audio (S/PDIF)'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -67,14 +71,37 @@ if (-not $StopOn) {
 
 # With -StopOn the runtime runs as its own process, so the log can be watched while it runs.
 Remove-Item $Log -ErrorAction SilentlyContinue
+if ($Quiet) {
+    $own = Join-Path $PSScriptRoot '..\test-backup\venture'
+    robocopy (Split-Path $exe) $own /MIR /NJH /NJS /NDL /NFL /NP | Out-Null
+    $exe = (Resolve-Path "$own\venture-runtime.exe").Path
+    $env:VENTURE_PC_AUDIO = '1'   # the PC's speaker, not the one the simulator names
+    . "$PSScriptRoot\quiet-window.ps1"
+}
 $runArgs = @('--game', "`"$($game.FullName)`"", '--package', 'com.rustltd.h3vr2',
     '--run-seconds', $Seconds, '--log', "`"$Log`"")
 $p = Start-Process $exe -ArgumentList $runArgs -NoNewWindow -PassThru `
     -RedirectStandardOutput "$Log.stdout.txt" -RedirectStandardError "$Log.stderr.txt"
 $start = Get-Date
 $seen = $false
+$heard = $chosen = $false
+$tries = 0
 while (-not $p.HasExited) {
-    Start-Sleep -Seconds 1
+    for ($i = 0; $i -lt 4; $i++) {
+        Start-Sleep -Milliseconds 250
+        if (-not $Quiet) { continue }
+        # The game runs in a second venture-runtime, which starts the simulator, whose window it is.
+        $all = Get-CimInstance Win32_Process -Filter "name='venture-runtime.exe' or name='MetaXRSimulator.exe'"
+        $child = ($all | Where-Object ParentProcessId -eq $p.Id | Select-Object -First 1).ProcessId
+        if (-not $child) { continue }
+        if ($tries -lt 20 -and -not $chosen) { $tries++; $chosen = Set-Speaker $child $Speaker }   # it refuses at first
+        foreach ($sim in $all | Where-Object ParentProcessId -eq $child) { if (Move-ToSecondDesktop $sim.ProcessId) { Write-Host 'moved the window to another desktop' } }
+    }
+    if ($Quiet -and -not $heard -and (Test-Path $Log) -and ($line = Select-String -Path $Log -Pattern "Audio output device '(.*?)' via" | Select-Object -Last 1)) {
+        $heard = $true
+        Write-Host "sound: $($line.Matches[0].Groups[1].Value)"
+        if ($line.Line -notlike "*$Speaker*") { Write-Host "not on ${Speaker}, so muted: $(Set-Mute $child)" }
+    }
     if (-not $seen -and (Test-Path $Log) -and (Select-String -Path $Log -SimpleMatch -Pattern $StopOn -Quiet)) {
         $seen = $true
         Write-Host ("found '{0}' after {1:N0} s; stopping in {2} s" -f $StopOn, ((Get-Date) - $start).TotalSeconds, $StopDelay)

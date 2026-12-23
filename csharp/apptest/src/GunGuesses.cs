@@ -151,7 +151,8 @@ static class GunGuesses
         int bullets = round.NumProjectiles;
 
         // Puts the gun in front of its chest and fires. Then: the chest's Integrity lost and the hits.
-        void Shoot(string what, Action<float, int> then)
+        // Again if it missed, as the Sosig sways: a miss says nothing about the bullet.
+        void Shoot(string what, Action<float, int> then, int tries = 3)
         {
             After(0.15f, what, () =>
             {
@@ -176,7 +177,8 @@ static class GunGuesses
                     Log.Info($"{what} ({loaded}, then {GameGuns.Rounds(gun)}): {hits} hits, {hooked} at the hook; that link {core.Integrity:0.0}, mustard {sosig.body.mustard:0.0}, dead {sosig.Dead}, lost {before - Whole():0.0} together");
                     watching = false;
                     Log.Info($"its events: {string.Join("; ", events)}");
-                    then(before - Whole(), hits);
+                    if (hits == 0 && tries > 1) Shoot(what, then, tries - 1);
+                    else then(before - Whole(), hits);
                 });
             });
         }

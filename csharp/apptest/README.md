@@ -3,8 +3,8 @@
 Test mod for H3Lib's `VendoApp`, and a small example of one (`DemoApp` in `src/AppTestMod.cs`).
 Not for players.
 
-It adds a TESTR app to every vendo, then on the first one clicks the launcher and the controls, scrolls,
-visits a second page, checks the saved settings (`testr.cfg`, which it overwrites) and opens the app again. Clicks go through the vendo's own "shoot the
+It adds a DEMO app to every vendo, then on the first one clicks the launcher and the controls, scrolls,
+visits a second page, checks the saved settings (`demo.cfg`, which it overwrites) and opens the app again. Clicks go through the vendo's own "shoot the
 screen" code, so they pass the canvas and raycaster like a real one; VR hands and pointers use another
 raycaster, which this does not test.
 

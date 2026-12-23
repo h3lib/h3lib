@@ -54,7 +54,7 @@
     "sure": "clear"
    },
    "SetHammerCocked": {
-    "note": "Cocks the gun without moving the bolt. IsCocked says so only a moment later, not at once. `GameGuns.Rack` works the bolt instead.",
+    "note": "Cocks the gun without moving the bolt. IsCocked says so only a moment later, not at once. `GameGuns.Rack` works the bolt instead. With false it did nothing on an AK: the hammer stayed up and IsCocked true.",
     "sure": "tested"
    },
    "HasMagazineLocked": {
@@ -114,8 +114,8 @@
     "sure": "clear"
    },
    "CanPullTriggerCheck": {
-    "note": "An event with a bool that listeners can change. Setting it to false should block the trigger: the gun's own parts use it while a thumb is busy on a lever.",
-    "sure": "guess"
+    "note": "An event with a bool that listeners can change. Setting it to false makes CanPullTrigger return false, so it blocks the trigger; stopping the listener puts it back. The gun's own parts use it while a thumb is busy on a lever.",
+    "sure": "tested"
    },
    "recoil": {
     "note": "The gun's Recoil component. Change its recoilFactor to change the kick.",
@@ -218,11 +218,11 @@
   "area": "Guns",
   "summary": "A gun that reloads itself from the energy of the shot: semi-automatic, burst and full-auto. The AK-74 is one. Its bolt, springs and trigger parts are simulated, so changing those changes how it runs.",
   "sure": "tested",
-  "use": "var ak = GameItems.SpawnInFront(GameItems.Find(\"AK-74\")!)!.GetComponentInChildren<SelfLoadingFirearm>()!;\nak.timescale = 1.5f;   // a guess, not tested: the mechanism runs 1.5 times as fast",
+  "use": "var ak = GameItems.SpawnInFront(GameItems.Find(\"AK-74\")!)!.GetComponentInChildren<SelfLoadingFirearm>()!;\nak.timescale = 1.5f;   // the mechanism runs 1.5 times as fast; SetFireRate does this and remembers the old value",
   "members": {
    "timescale": {
-    "note": "Seems to be how fast time passes for the gun's own mechanism. A higher number should give a higher rate of fire. Not tested.",
-    "sure": "guess"
+    "note": "How fast the gun's own mechanism runs: 2 is twice as fast as it was, 1 as it was. SetFireRate changes it; at a tenth, the AK's bolt took over four times as long to cycle.",
+    "sure": "tested"
    },
    "fireControlGroup": {
     "note": "The trigger, sear, hammer and selector together.",
@@ -517,8 +517,8 @@
     "sure": "clear"
    },
    "LoadAllChambers": {
-    "note": "Puts this round in every chamber. The quick way to fill a revolver.",
-    "sure": "guess"
+    "note": "Puts this round in every chamber. The quick way to fill a revolver: all five of a Model 442 were loaded from one round.",
+    "sure": "tested"
    },
    "SetCylinderPos": {
     "note": "Turns the cylinder to a position. Its unit is not known.",
@@ -577,8 +577,8 @@
     "sure": "clear"
    },
    "EjectRound": {
-    "note": "Takes the round out of one chamber and drops it as an object.",
-    "sure": "guess"
+    "note": "Takes the round out of one chamber and drops it as an object, which it returns. The others stay.",
+    "sure": "tested"
    },
    "canGravityEject": {
     "note": "Whether rounds fall out when you tip the gun up.",
@@ -725,8 +725,8 @@
     "sure": "clear"
    },
    "gasPortFactor": {
-    "note": "How much gas the bolt gets. More should make it cycle harder; adjustable gas systems change this.",
-    "sure": "guess"
+    "note": "How much gas the bolt gets. On an AK with hasGasPort true and this at 1, setting it to 0 stopped the bolt cycling: it stayed shut and the spent case stayed in the chamber.",
+    "sure": "tested"
    },
    "gasPortLocationMillimeter": {
     "note": "How far along the barrel the gas port is.",
@@ -804,8 +804,8 @@
     "sure": "tested"
    },
    "Loaded": {
-    "note": "Whether anything is in it. This probably counts an empty case too.",
-    "sure": "guess"
+    "note": "Whether anything is in it. It counts a spent case too: true for a live round and after the round in it was marked fired.",
+    "sure": "tested"
    },
    "LoadRound": {
     "note": "Puts a round in. The bool leaves out the sound. It replaced a fired round fine in our test. It doesn't check the calibre as far as we know, so ask CanLoadRound first.",
@@ -889,16 +889,16 @@
     "sure": "clear"
    },
    "mass": {
-    "note": "Weight of the bolt, probably in grams. A lighter bolt should cycle faster.",
-    "sure": "guess"
+    "note": "Weight of the bolt in grams (the AK's is 555). Half made a cycle take 0.44 s instead of 0.76 s, double 1.18 s, measured with the gun slowed to a tenth.",
+    "sure": "tested"
    },
    "MassGrams": {
     "note": "Weight of the bolt in grams, to read only.",
     "sure": "clear"
    },
    "mainSpring": {
-    "note": "The spring that pushes the bolt forward. A stiffer one should close faster.",
-    "sure": "guess"
+    "note": "The spring that pushes the bolt forward. Doubling its springConstant on the AK (299) made a cycle take 0.58 s instead of 0.76 s, measured with the gun slowed to a tenth; the bolt then came back only 0.7 of the way and still loaded.",
+    "sure": "tested"
    },
    "bufferSpring": {
     "note": "A second spring at the back of the stroke, when hasBufferSpring is true.",
@@ -1610,20 +1610,20 @@
     "sure": "clear"
    },
    "IncrementPosition": {
-    "note": "One step on. The hand is the one that does it; forcePosition should skip the checks.",
-    "sure": "guess"
+    "note": "One step on, with the animation. From the first position of the AK's selector it went to the second with forcePosition true.",
+    "sure": "tested"
    },
    "DecrementPosition": {
     "note": "One step back.",
     "sure": "clear"
    },
    "SetTargetPosition": {
-    "note": "Moves to a position with the animation.",
-    "sure": "guess"
+    "note": "Moves to a position with the animation: from the last position of the AK's selector, position 0 and forcePosition true took it to the first.",
+    "sure": "tested"
    },
    "SetPositionDirect": {
-    "note": "Jumps to a position without the animation.",
-    "sure": "guess"
+    "note": "Jumps to a position without the animation. It takes the position's number, not a 0 to 1 fraction, though the parameter is named positionNrm: 0 and 2 gave the AK's first and last.",
+    "sure": "tested"
    },
    "IsPositionValid": {
     "note": "Whether it can go to that position now.",
@@ -1693,12 +1693,12 @@
   "sure": "clear",
   "members": {
    "PosNrm": {
-    "note": "Its position, 0 to 1. Cocked is probably 1.",
-    "sure": "guess"
+    "note": "Its position. Not simply 0 to 1: the AK's hammer is at 0.81 when cocked, and 0 is down. IsCocked doesn't follow it.",
+    "sure": "tested"
    },
    "SetPosition": {
-    "note": "Moves it. FirearmBase.SetHammerCocked is safer.",
-    "sure": "guess"
+    "note": "Moves the hammer, but the gun still counts as cocked: at 0, FirearmBase.IsCocked stayed true. FirearmBase.SetHammerCocked(true) put it up again.",
+    "sure": "tested"
    },
    "dropTime": {
     "note": "How long it takes to fall.",
@@ -2318,7 +2318,7 @@
   "area": "Ammo",
   "summary": "A magazine: detachable or fixed in the gun (isInternal). Get one from a spawned item, or from the gun's magazine well.",
   "sure": "clear",
-  "use": "Magazine? magazine = gun.GetMagazineWell(0)?.CurrentMagazine;\nItemDef? kind = magazine?.RoundHolder?.GetRound(0)?.def;\nif (magazine != null && kind != null)\n{\n    Log.Info($\"{magazine.RoundCount()} rounds of {kind.name}\");\n    magazine.LoadWithRound(kind, 30);   // not tested: may add or replace\n}",
+  "use": "Magazine? magazine = gun.GetMagazineWell(0)?.CurrentMagazine;\nItemDef? kind = magazine?.RoundHolder?.GetRound(0)?.def;\nif (magazine != null && kind != null)\n{\n    Log.Info($\"{magazine.RoundCount()} rounds of {kind.name}\");\n    magazine.LoadWithRound(kind, 30);   // empties it and loads that many, or as many as fit\n}",
   "members": {
    "RoundCount": {
     "note": "How many rounds are in it.",
@@ -2345,8 +2345,8 @@
     "sure": "clear"
    },
    "GetRound": {
-    "note": "The round at a place, and where it sits. Place 0 is probably the next one to be fed.",
-    "sure": "guess"
+    "note": "The round at a place, and where it sits. Place 0 is the next one to be fed: it was the same round as RoundHolder.GetRound(0), and its pose came back filled in.",
+    "sure": "tested"
    },
    "GetLoadedRounds": {
     "note": "All rounds in it.",
@@ -2797,8 +2797,8 @@
     "sure": "tested"
    },
    "fired": {
-    "note": "True for an empty case. Setting it to false should make it live again; call Chamber.OnContentsChanged after.",
-    "sure": "guess"
+    "note": "True for an empty case. Set it to false and call Chamber.OnContentsChanged, and a spent case is live again: it could be shot once more.",
+    "sure": "tested"
    },
    "roundDef": {
     "note": "The round's own data: bullet, speed, pressure.",
@@ -2809,8 +2809,8 @@
     "sure": "clear"
    },
    "GetLength": {
-    "note": "Its length. An empty case may be shorter.",
-    "sure": "guess"
+    "note": "Its length in millimetres. An empty case is shorter: 39.8 against 57 for the AK's round.",
+    "sure": "tested"
    }
   }
  },
@@ -2824,16 +2824,16 @@
     "sure": "clear"
    },
    "GetRound": {
-    "note": "The round at a place. Place 0 is probably the next to be fed.",
-    "sure": "guess"
+    "note": "The round at a place. Place 0 is the next to be fed: after a magazine was filled, RemoveRound(true) took out the round GetRound(0) gave.",
+    "sure": "tested"
    },
    "LoadRound": {
-    "note": "Adds a round, at a place if you give one. Unlike TryLoadRound it doesn't seem to check anything.",
-    "sure": "guess"
+    "note": "Adds a round, at a place if you give one, without checking capacity: a full 10-round magazine took an 11th round. TryLoadRound refused the same round.",
+    "sure": "tested"
    },
    "TryLoadRound": {
-    "note": "Adds a round if it is allowed. False if not.",
-    "sure": "clear"
+    "note": "Adds a round if it is allowed. False if not: it refused a round for a full magazine.",
+    "sure": "tested"
    },
    "RemoveRound": {
     "note": "Takes a round out and returns it.",
@@ -2876,12 +2876,12 @@
   "use": "GameObject made = GameItems.SpawnInFront(magazineItem)!;\nRoundContainerUtil.TryLoadRoundContainerWithDefaultRound(made, magazineItem);",
   "members": {
    "TryLoadRoundContainerWithDefaultRound": {
-    "note": "Fills it with the usual round. Give it the item of the magazine itself, or of the gun it is for.",
-    "sure": "guess"
+    "note": "Fills it with the usual round. Give it the item of the magazine itself; that filled an AK's.",
+    "sure": "tested"
    },
    "TryLoadRoundContainer": {
-    "note": "Loads this many of a round you choose.",
-    "sure": "guess"
+    "note": "Loads this many of a round you choose. 3 in a full AK magazine left 3, so it empties it first.",
+    "sure": "tested"
    }
   }
  },
@@ -3042,12 +3042,12 @@
   "sure": "clear",
   "members": {
    "LoadWithRound": {
-    "note": "Puts this many of a round in it.",
-    "sure": "guess"
+    "note": "Adds this many of a round: 2 and then 3 makes 5, unlike Magazine.LoadWithRound, which empties it first. False if it is full.",
+    "sure": "tested"
    },
    "LoadWithDefaultRound": {
-    "note": "Fills it with the usual round.",
-    "sure": "guess"
+    "note": "Fills it with the usual round. Give it the speedloader's own item.",
+    "sure": "tested"
    },
    "RoundSlots": {
     "note": "Its places for rounds.",

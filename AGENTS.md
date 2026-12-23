@@ -50,8 +50,10 @@ python tools\gen_guide.py metadata\h3dump.json                  # after changing
 ```
 
 - Changing `csharp/H3Lib` changes nothing until each mod is **built again**: the library is compiled into it.
-- **Leave out the owner's own C# mods with `-Without`**, as above. apptest's app is called TESTR, like the TESTR mod's; a vendo takes one app
-  of a name, so with that mod installed the tests never start.
+- Leave out the owner's own C# mods with `-Without`, as above, for a test of one thing at a time. A vendo takes one app of a name: two mods with
+  an app of the same name, and the second never appears.
+- The game runs from a copy of Venture's runtime, `test-backup\venture`, on the second virtual desktop, with its sound on S/PDIF, so the owner can use the
+  PC. The headset may give a moment of sound at the start. How: `tools/quiet-window.ps1`, and `-Quiet` in `run-sim-test.ps1`.
 - Run tests in the background and wait for the end. Use a new run number each time; the logs are your evidence.
 - Good: `app test done, 0 failed`, and `True` for every "matches backup", "same" and "save is as before".
 - `app test done` never appeared: look for `load failed`, `signal 6` or `Fatal` in the log, and at the last line your mod wrote.
@@ -92,8 +94,8 @@ with the test mods, without their own, and with a save the test changed. This ha
 - A failed check has three possible causes: the code, the test, or a wrong idea of the game. Find out which before changing anything.
   Never loosen a check just to make it pass.
 - Simulated hands don't grip, and clicks only reach what is visible on the screen. Say so when that limits a result.
-- A difference must be bigger than the noise. Times are counted in whole frames (about 0.011 s), so 0.056 s against 0.067 s is one frame: repeat
-  it a few times, or make the change bigger, before you call it faster.
+- A difference must be bigger than the noise. Times are counted in whole frames (about 0.011 s), so 0.056 s against 0.067 s is one frame. Repeat
+  it, or slow the thing down: `GameGuns.SetFireRate(gun, 0.1f)` made the same difference 0.44 s against 0.76 s.
 - When a test settles a guess, change its note to `tested` and correct everything that said otherwise. Do it **after** the run in which that check
   passed, not while it is going, and write only what was seen: positions 0 and 1 tried is not "0, 1, 2".
 - If you change a check because you had the game wrong, it counts only once the new check has passed too.

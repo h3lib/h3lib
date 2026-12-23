@@ -26,8 +26,8 @@ sealed class DemoApp : VendoApp
     public VendoPage? Main, Second;
     public readonly List<string> Heard = new();
 
-    // Steps on another app (press=): out of the way, as that one may be the TESTR mod.
-    public DemoApp() : base(AppTestMod.Pressing ? "DEMO" : "TESTR", new Color(0.85f, 0.35f, 0.15f)) => All.Add(this);
+    // Not TESTR: a vendo takes one app of a name, and that is the TESTR mod's.
+    public DemoApp() : base("DEMO", new Color(0.85f, 0.35f, 0.15f)) => All.Add(this);
 
     protected override void Build(VendoPage page)
     {
@@ -89,7 +89,7 @@ public sealed unsafe class AppTestMod : Mod
             Log.Info("collected");
         }
         // As if the player had changed one setting before.
-        File.WriteAllText(ModData.Combine("testr.cfg"), "# keep me\ngravity = 0.5\nmotto = hello there\n");
+        File.WriteAllText(ModData.Combine("demo.cfg"), "# keep me\ngravity = 0.5\nmotto = hello there\n");
         VirtualHooks.InstallEarly();
         VendoApp.Register<DemoApp>();
         FillerApp.Count = Config.Load(ModData.Combine("apptest.cfg")).GetInt("apps", 0);
@@ -345,9 +345,9 @@ public sealed unsafe class AppTestMod : Mod
                 Check("our Back stays in the app", OnPage(d, d.Main!));
                 // Clicked, Forward, Show, and Open after Show from elsewhere.
                 Check($"the second page's Shown ran {d.SecondShown} times", d.SecondShown == 4);
-                Config saved = Config.Load(ModData.Combine("testr.cfg"));
+                Config saved = Config.Load(ModData.Combine("demo.cfg"));
                 Check($"saved: {string.Join(" ", saved.Values)}", saved.GetBool("infinite_ammo", false) && saved.GetFloat("gravity", 0) == 1.5f && saved.Get("speed") == "Fast");
-                Check("comment kept", File.ReadAllText(ModData.Combine("testr.cfg")).StartsWith("# keep me"));
+                Check("comment kept", File.ReadAllText(ModData.Combine("demo.cfg")).StartsWith("# keep me"));
                 os.NavigateHome();
                 break;
             case 14: d.Open(); break;
@@ -372,7 +372,7 @@ public sealed unsafe class AppTestMod : Mod
                 break;
             case 26:
                 Shot("typed");
-                Check("typed text saved", Config.Load(ModData.Combine("testr.cfg")).Get("callsign") == "H3 <");
+                Check("typed text saved", Config.Load(ModData.Combine("demo.cfg")).Get("callsign") == "H3 <");
                 RunSlow(os);
                 done = true;
                 break;
@@ -450,6 +450,7 @@ public sealed unsafe class AppTestMod : Mod
             (11, () => Guesses.Run(Check)),
             (10, () => MoreGuesses.Run(Check)),
             (13, () => GunGuesses.Run(Check)),
+            (24, () => GunPartTests.Run(Check)),
             (2, () => Boards.Look(Check)),
             (14, () => SosigGuesses.Run(Check)),
         ];

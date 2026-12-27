@@ -68,6 +68,9 @@ page that fails says so on that page. It works only while a player is within 5 m
 | 274 | 20261210B, H3MP2's | Hub Board; next to TUNR, TESTR, MODR, Cursed, Raid Profiler, Sandbox Vendo | 0 failed |
 | 275 | 20261221A, Holster | the same, with Caleb's guns and H3MP2 1.0.1 (off) too | 0 failed |
 | 276 | 20261210B, H3MP2's | apptest, whole suite, next to the mods of 274 | 0 failed |
+| 285 | 20261221A, Holster | apptest of the old kind, H3Lib 0.15, only `maps` | 0 failed; the picture looks right |
+| 289, 291 | 20261210B, H3MP2's | H3Lib 0.15 with Toppings: a pistol of our own with maps in `.ktx` | they show, and it shoots; a check of the test itself failed |
+| 292 | 20261221A, Holster | apptest of the old kind, H3Lib 0.15, whole suite | 0 of 379 failed |
 
 `version.sh` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.
 
@@ -75,7 +78,7 @@ page that fails says so on that page. It works only while a player is within 5 m
 NativeAOT.
 
 **Not tried:** a real headset, H3MP2 online, long sessions, real hands, two mods with buttons on the wrist menu, a mod that
-needs a newer H3Lib, C# MODR, TIMR, TWEAKR and Sandbox Vendo of this kind (they build).
+needs a newer H3Lib, mods built with 0.14 on the mod H3Lib 0.15, apptest of the new kind with 0.15, C# MODR, TIMR, TWEAKR and Sandbox Vendo of this kind (they build).
 
 **Size:** 15 MB to download, 47 MB installed, of which H3Lib is 20 MB. Nothing is left out yet. The file is there four times: twice in the
 mod folders, once as the loader's copy, and unpacked.

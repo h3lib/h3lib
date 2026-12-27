@@ -21,7 +21,11 @@
 #include <unistd.h>
 #include "stub.h"
 
+// The app csharp/questcheck has other ones.
+#ifndef HOME
 #define HOME "/data/data/com.rustltd.h3vr2/files"
+#define ENTRY "H3Lib.dll"
+#endif
 #define FILES HOME "/h3lib"
 
 #define say(...) __android_log_print(ANDROID_LOG_INFO, "H3Lib", __VA_ARGS__)
@@ -209,10 +213,10 @@ static bool start(void) {
     if (!domain) return fail(".NET didn't start");
     double started = now();
 
-    void* assembly = mono_domain_assembly_open(domain, FILES "/H3Lib.dll");
+    void* assembly = mono_domain_assembly_open(domain, FILES "/" ENTRY);
     void* type = assembly ? mono_class_from_name(mono_assembly_get_image(assembly), "H3Lib", "SharedHost") : NULL;
     void* method = type ? mono_class_get_method_from_name(type, "Start", 2) : NULL;
-    if (!method) return fail("H3Lib.dll has no SharedHost.Start");
+    if (!method) return fail(ENTRY " has no SharedHost.Start");
     const char* stubs = getenv(STUBS);
     intptr_t first = stubs ? (intptr_t)strtoull(stubs, NULL, 16) : 0;
     void* arguments[] = { &first, &managed_late_load };

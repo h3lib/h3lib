@@ -72,6 +72,8 @@ page that fails says so on that page. It works only while a player is within 5 m
 | 289, 291 | 20261210B, H3MP2's | H3Lib 0.15 with Toppings: a pistol of our own with maps in `.ktx` | they show, and it shoots; a check of the test itself failed |
 | 292 | 20261221A, Holster | apptest of the old kind, H3Lib 0.15, whole suite | 0 of 379 failed |
 | 293 | 20261221A, Holster | the mod of the first-mod guide, all built from a fresh clone | its app works |
+| 296 | 20261210B, H3MP2's | H3Lib 0.15 with Toppings: melee | 0 of 100 failed |
+| 297 | 20261210B, H3MP2's | apptest of the old kind, H3Lib 0.15, whole suite | 0 of 379 failed |
 
 `tools/test-version.ps1` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.
 

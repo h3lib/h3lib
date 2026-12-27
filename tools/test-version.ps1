@@ -6,8 +6,9 @@
 #   -Install <qmod>,...     mods for the run; the ones the user has there are left out      -Cfg 'only=hands'   apptest.cfg
 #   -StopOn 'text'          ends the run            -Keep h3dump.json   files to take out of ModData, to test-backup\run180-<name>
 #   -Files @{'h3mp2.cfg'='mode=off'}   settings of other mods; always this one with H3MP2, or it goes online
+#   -Folders @{'Toppings'='D:\items'}   puts what is in that folder in ModData\Toppings
 param([string]$Game = '200609-29392968997050072', [int]$Run, [string[]]$Install = @(), [string]$Cfg, [string]$StopOn = '[AppTest] app test done',
-    [string[]]$Keep = @(), [hashtable]$Files = @{}, [int]$Limit = 300, [switch]$Restore, [string]$About, [switch]$NoWindow, [string]$Who = 'H3Lib')
+    [string[]]$Keep = @(), [hashtable]$Files = @{}, [hashtable]$Folders = @{}, [int]$Limit = 300, [switch]$Restore, [string]$About, [switch]$NoWindow, [string]$Who = 'H3Lib')
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\test-lock.ps1"
 . "$PSScriptRoot\test-window.ps1"
@@ -67,6 +68,7 @@ try {
     if ($Cfg) { ($Cfg -split ';') | Set-Content "$md\apptest.cfg" -Encoding ascii }
 
     foreach ($f in $Files.Keys) { ($Files[$f] -split ';') | Set-Content "$md\$f" -Encoding ascii }
+    foreach ($f in $Folders.Keys) { New-Item -ItemType Directory -Force "$md\$f" | Out-Null; Copy-Item "$($Folders[$f])\*" "$md\$f" -Recurse -Force }
 
     $sim = Get-ChildItem 'C:\Program Files\MetaXRSimulator' -Directory | Sort-Object Name -Descending | Select-Object -First 1
     $env:XR_RUNTIME_JSON = Join-Path $sim.FullName 'meta_openxr_simulator.json'

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using H3Lib.Unity;
 using UnityEngine = H3Game.UnityEngine;
 
@@ -45,16 +46,18 @@ public static class VendoIcon
 
     // icons/<name>.png from the mod's project folder, which the build puts into the mod. Null if there is
     // none. Made once, then shared.
-    public static UnityEngine.Sprite? BuiltIn(string name)
+    public static UnityEngine.Sprite? BuiltIn(string name) => BuiltIn(name, ModIdentity.Current.Assembly);
+
+    internal static UnityEngine.Sprite? BuiltIn(string name, Assembly mod)
     {
-        if (builtIn.TryGetValue(name, out UnityEngine.Sprite? sprite)) return sprite;
-        using Stream? file = typeof(VendoIcon).Assembly.GetManifestResourceStream($"icons/{name}.png");
+        if (builtIn.TryGetValue((mod, name), out UnityEngine.Sprite? sprite)) return sprite;
+        using Stream? file = mod.GetManifestResourceStream($"icons/{name}.png");
         if (file == null) return null;
         try
         {
             var bytes = new byte[file.Length];
             file.ReadExactly(bytes);
-            return builtIn[name] = FromBytes(bytes);
+            return builtIn[(mod, name)] = FromBytes(bytes);
         }
         catch (Exception e)
         {
@@ -63,7 +66,7 @@ public static class VendoIcon
         }
     }
 
-    static readonly Dictionary<string, UnityEngine.Sprite?> builtIn = new();
+    static readonly Dictionary<(Assembly, string), UnityEngine.Sprite?> builtIn = new();
 
     static UnityEngine.Sprite? FromBytes(byte[] file)
     {

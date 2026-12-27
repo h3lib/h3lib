@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Linq;
 using H3Game.Footlong;
 using H3Game.Footlong.Content;
@@ -48,8 +49,9 @@ public sealed class GameModel : IDisposable
     public static GameModel BuiltIn(string name)
     {
         string path = "models/" + name + (name.EndsWith(".obj", StringComparison.OrdinalIgnoreCase) ? "" : ".obj");
-        byte[] file = ModelFiles.BuiltIn(path) ?? throw ModelFiles.NotBuiltIn(name + ".obj");
-        return Read(Path.GetFileNameWithoutExtension(path), file, other => ModelFiles.BuiltInBeside(path, other));
+        Assembly mod = ModIdentity.Current.Assembly;
+        byte[] file = ModelFiles.BuiltIn(path, mod) ?? throw ModelFiles.NotBuiltIn(name + ".obj", mod);
+        return Read(Path.GetFileNameWithoutExtension(path), file, other => ModelFiles.BuiltInBeside(path, other, mod));
     }
 
     // An .obj file on disk, with its .mtl and textures beside it. Throws if it can't be read.

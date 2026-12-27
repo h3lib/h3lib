@@ -23,10 +23,12 @@ namespace H3Lib;
 // another scene. Your function runs on Unity's thread.
 public static class WristMenu
 {
-    static readonly string modId = typeof(WristMenu).Assembly.GetName().Name![3..];   // lib<id>
-
     // The heading above your buttons. Change it in OnLoad; the default is the mod's id.
-    public static string Title { get; set; } = modId;
+    public static string Title
+    {
+        get => ModIdentity.Current.Title;
+        set => ModIdentity.Current.Title = value;
+    }
 
     public static WristButton Button(string label, Action onClick) => Add(new WristButton(label, onClick));
 
@@ -36,7 +38,7 @@ public static class WristMenu
     // vendo app's (its SettingsFile). def is used until there is one.
     public static WristSwitch Switch(string label, string key, bool def, Action<bool>? onChange = null, string? file = null)
     {
-        string path = ModData.Combine(file ?? modId + ".cfg");
+        string path = ModData.Combine(file ?? ModIdentity.Current.Id + ".cfg");
         Config settings = Config.Shared(path);
         WristSwitch made = Switch(label, settings.GetBool(key, def), on => { settings.Set(key, on); onChange?.Invoke(on); });
         settings.Watch(key, () => { made.Value = settings.GetBool(key, def); return true; });
@@ -70,6 +72,7 @@ public static class WristMenu
         lock (adding)
         {
             first = items.Length == 0;
+            item.Mod = ModIdentity.Current;
             items = [.. items, item];
         }
         changed = true;
@@ -146,7 +149,7 @@ public static class WristMenu
     // --- building ------------------------------------------------------------------------------------
     //
     // The menu has pages, each with a number (its state), and buttons that show the page with their number.
-    // We add a page and a button with a number the game doesn't use. All mods share them: each has its own
+    // We add a page and a button with a number the game doesn't use. All mods share them: some have their own
     // copy of this library, and the first to come makes the page. So the number, and the names on the way to
     // Content, must stay the same in later versions.
 
@@ -180,14 +183,13 @@ public static class WristMenu
                 Log.Info("made the wrist menu's Mods page");
             }
             UnityEngine.Transform content = ours.transform!.Find(ContentPath) ?? throw new InvalidOperationException($"the Mods page has no {ContentPath}");
-            UnityEngine.Transform grid = Section(content, button, workshop);
             foreach (WristItem item in all)
             {
                 if (Ui.IsAlive(item.Placed)) continue;
                 ReactiveButton made = CopyButton(button, workshop);
                 made.gameObject!.name = item.Label;
                 item.Put(made);
-                made.transform!.SetParent(grid, false);
+                made.transform!.SetParent(Section(content, button, workshop, item.Mod!), false);
             }
         }
         finally
@@ -270,10 +272,10 @@ public static class WristMenu
         return page;
     }
 
-    // Our mod's part of the page: its name and below that a grid. Gives the grid.
-    static UnityEngine.Transform Section(UnityEngine.Transform content, ReactiveButton button, UnityEngine.GameObject workshop)
+    // One mod's part of the page: its name and below that a grid. Gives the grid.
+    static UnityEngine.Transform Section(UnityEngine.Transform content, ReactiveButton button, UnityEngine.GameObject workshop, ModIdentity mod)
     {
-        string name = "H3Lib " + modId;
+        string name = "H3Lib " + mod.Id;
         if (content.Find(name) is { } there) return there.Find("Grid")!;
 
         var view = new UnityEngine.RectTransform(content.parent!.parent!).rect;
@@ -299,7 +301,7 @@ public static class WristMenu
         title.alignment = TextAlignmentOptions.Left;
         title.textWrappingMode = TextWrappingModes.NoWrap;
         title.raycastTarget = false;
-        title.text = Title;
+        title.text = mod.Title;
 
         UnityEngine.GameObject grid = Ui.NewObject("Grid", section.transform!);
         var cells = grid.AddComponent<GameUI.GridLayoutGroup>();
@@ -536,6 +538,7 @@ public abstract class WristItem
     public ReactiveButton? Component => Ui.IsAlive(Placed) ? new ReactiveButton(Placed!.Target) : null;
 
     internal GcHandle? Placed;
+    internal ModIdentity? Mod;   // whose it is
 
     private protected abstract void Press();
     private protected virtual string Text => Label;

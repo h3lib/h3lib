@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Reflection;
 using System.Runtime.InteropServices;
 
 namespace H3Lib;
@@ -41,7 +44,56 @@ public unsafe struct CModInfo
     public ulong VersionLong;
 }
 
-// Called by the generated exports (obj\H3ModEntry.g.cs). Not for use from mods.
+// In a mod's DLL, written by the build from its mod.json and .csproj.
+[AttributeUsage(AttributeTargets.Assembly)]
+public sealed class H3ModAttribute(string id, string version, string tag, Type type) : Attribute
+{
+    public string Id { get; } = id;
+    public string Version { get; } = version;
+    public string Tag { get; } = tag;
+    public Type Type { get; } = type;
+}
+
+// One mod, for what goes under its name: log lines, icons, models, its part of the wrist menu.
+sealed class ModIdentity(string id, string tag, Assembly assembly)
+{
+    public readonly string Id = id, Tag = tag;
+    public readonly byte[] TagBytes = Native.Utf8Z(tag);
+    public readonly Assembly Assembly = assembly;
+    public string Title = id;   // on the wrist menu
+
+    // The library itself, and in a mod with the library compiled into it, that mod.
+    public static ModIdentity Library { get; private set; } = new("h3lib", "H3Lib", typeof(ModIdentity).Assembly);
+
+    internal static void SetOnly(string id, string tag) => Library = new(id, tag, typeof(ModIdentity).Assembly);
+
+#if H3LIB_SHARED
+    static volatile Dictionary<Assembly, ModIdentity> mods = [];
+
+    internal static void Add(ModIdentity mod) => mods = new(mods) { [mod.Assembly] = mod };
+
+    public static ModIdentity Of(Assembly assembly) => mods.GetValueOrDefault(assembly, Library);
+
+    // The mod whose code is running: the nearest on the stack. It takes a while, so not for every frame.
+    public static ModIdentity Current => Nearest(new StackTrace(1, false)) ?? Library;
+
+    // The mod an exception came from.
+    public static ModIdentity Of(Exception e) => Nearest(new StackTrace(e, false)) ?? Current;
+
+    static ModIdentity? Nearest(StackTrace trace)
+    {
+        foreach (StackFrame frame in trace.GetFrames())
+            if (frame.GetMethod()?.DeclaringType?.Assembly is { } assembly && mods.TryGetValue(assembly, out ModIdentity? mod)) return mod;
+        return null;
+    }
+#else
+    public static ModIdentity Of(Assembly assembly) => Library;
+    public static ModIdentity Current => Library;
+    public static ModIdentity Of(Exception e) => Library;
+#endif
+}
+
+// Called by the generated exports (obj\H3ModEntry.g.cs) of a mod with the library compiled into it. Not for use from mods.
 public static unsafe class ModHost
 {
     static Mod? _mod;
@@ -51,7 +103,7 @@ public static unsafe class ModHost
         info->Id = Native.Leak(id);
         info->VersionString = Native.Leak(version);
         info->VersionLong = 0;
-        Log.SetTag(tag);
+        ModIdentity.SetOnly(id, tag);
         try
         {
             _mod = new T { Id = id, Version = version };
@@ -115,7 +167,7 @@ public static unsafe class ModHost
 // MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
 public static partial class H3LibInfo
 {
-    public const string Version = "0.12.0";
+    public const string Version = "0.13.0";
 
     static string? _game;
 

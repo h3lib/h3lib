@@ -196,7 +196,7 @@ sealed unsafe class HookedMethod
     }
 
     // The first few only: a method can run many times in each frame.
-    internal static void LogFailure(string where, string what, ref int count)
+    internal static void LogFailure(string where, string what, ref int count, ModIdentity mod)
     {
         const int most = 10;
         int n = Interlocked.Increment(ref count);
@@ -205,8 +205,8 @@ sealed unsafe class HookedMethod
             count = most;
             return;
         }
-        Log.Error($"{where}: {what}");
-        if (n == most) Log.Error($"{where}: more of these won't be logged");
+        Log.Error($"{where}: {what}", mod);
+        if (n == most) Log.Error($"{where}: more of these won't be logged", mod);
     }
 
     // --- calls from the game -----------------------------------------------------------------------
@@ -282,11 +282,11 @@ sealed unsafe class HookedMethod
         }
         catch (Il2CppException e)
         {
-            LogFailure("in the game's own code", $"{Name}: {e.Message}", ref _failed);
+            LogFailure("in the game's own code", $"{Name}: {e.Message}", ref _failed, ModIdentity.Library);
         }
         catch (Exception e)
         {
-            LogFailure($"in the hook on {Name}", e.ToString(), ref _failed);
+            LogFailure($"in the hook on {Name}", e.ToString(), ref _failed, ModIdentity.Of(e));
         }
     }
 

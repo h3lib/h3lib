@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Test mod for what mods share, next to others. Only with build-mod.ps1 -Shared. -->
+  <PropertyGroup>
+    <RootNamespace>ShareCheck</RootNamespace>
+    <H3ModClass>ShareCheck.ShareCheckMod</H3ModClass>
+    <H3ModTag>ShareCheck</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

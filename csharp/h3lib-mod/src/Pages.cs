@@ -112,7 +112,7 @@ static class Pages
         $"Health <b>{GamePlayer.Health:0}</b>",
         $"Sosigs <b>{GameSosigs.All.Count()}</b>",
         $"Guns <b>{GameObjects.All<H3Game.Footlong.FirearmBase>().Length}</b>",
-        $"Memory of this mod <b>{GC.GetTotalMemory(false) / 1048576f:0.0} MB</b>",
+        $"Memory of the C# mods <b>{GC.GetTotalMemory(false) / 1048576f:0.0} MB</b>",
         $"Game running for <b>{TimeSpan.FromSeconds(UnityEngine.Time.realtimeSinceStartup):h\\:mm\\:ss}</b>");
 
     // The game's own errors and those of mods that go through Unity's log. The same one twice in a row counts once.

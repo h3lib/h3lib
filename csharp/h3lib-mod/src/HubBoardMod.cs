@@ -13,8 +13,8 @@ namespace HubBoard;
 // page 1 is the game's own and the others are a panel in front of it. Two buttons beside the board turn the pages: touch
 // one, or point at it and pull the trigger.
 //
-// Your pages, and the settings, are in <ModData>/board.txt; see Pages.cs.
-public sealed class HubBoardMod : Mod
+// Your pages, and the settings, are in <ModData>/board.txt; see Pages.cs. h3lib.cfg "hub_board=off" leaves the board alone.
+sealed class HubBoardMod : Mod
 {
     const string ScreenMaterial = "HubLatestUpdatesKiosk";
     const float Touch = 0.1f, PointWithin = 5;

@@ -1,0 +1,16 @@
+{
+  "_QPVersion": "1.2.0",
+  "name": "H3Lib",
+  "id": "h3lib",
+  "author": "Tom",
+  "version": "0.13.0",
+  "packageId": "com.rustltd.h3vr2",
+  "packageVersion": "20261221A",
+  "modloader": "Scotland2",
+  "description": "The library that C# mods share. Other mods need it. Also gives the right board at the hub's stairs pages.",
+  "modFiles": ["libh3lib.so"],
+  "lateModFiles": [],
+  "libraryFiles": [],
+  "dependencies": [],
+  "fileCopies": []
+}

@@ -1,0 +1,16 @@
+{
+  "_QPVersion": "1.2.0",
+  "name": "Test: shared H3Lib",
+  "id": "sharecheck",
+  "author": "Tom",
+  "version": "0.1.0",
+  "packageId": "com.rustltd.h3vr2",
+  "packageVersion": "20261221A",
+  "modloader": "Scotland2",
+  "description": "Checks H3Lib as a mod of its own, next to other mods. Not for players.",
+  "modFiles": ["libsharecheck.so"],
+  "lateModFiles": [],
+  "libraryFiles": [],
+  "dependencies": [],
+  "fileCopies": []
+}

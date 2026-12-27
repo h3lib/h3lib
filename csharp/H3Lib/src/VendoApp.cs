@@ -53,7 +53,7 @@ public abstract unsafe class VendoApp(string name, Color color)
 
     // The launcher button's picture. Default: icons/<Name>.png in the mod's project folder, or the name
     // in block letters if there is none.
-    protected virtual UnityEngine.Sprite? MakeIcon() => VendoIcon.BuiltIn(Name) ?? VendoIcon.FromText(Name);
+    protected virtual UnityEngine.Sprite? MakeIcon() => VendoIcon.BuiltIn(Name, GetType().Assembly) ?? VendoIcon.FromText(Name);
 
     // Fill the first page. Runs once per vendo, just before the vendo starts.
     protected abstract void Build(VendoPage page);

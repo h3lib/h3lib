@@ -38,7 +38,7 @@ public sealed class HookListener
         }
         catch (Exception e)
         {
-            HookedMethod.LogFailure($"in a function {(IsBefore ? "before" : "after")} {Method.Name}", e.ToString(), ref _failed);
+            HookedMethod.LogFailure($"in a function {(IsBefore ? "before" : "after")} {Method.Name}", e.ToString(), ref _failed, ModIdentity.Of(e));
         }
     }
 }

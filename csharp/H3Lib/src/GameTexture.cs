@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using H3Lib.Unity;
 using UnityEngine = H3Game.UnityEngine;
 
@@ -22,8 +23,11 @@ public static class GameTexture
 {
     public static UnityEngine.Texture2D Load(string path, bool solid = false) => FromBytes(File.ReadAllBytes(path), solid, path);
 
-    public static UnityEngine.Texture2D BuiltIn(string name, bool solid = false) =>
-        FromBytes(ModelFiles.BuiltIn("models/" + name) ?? throw ModelFiles.NotBuiltIn(name), solid, name);
+    public static UnityEngine.Texture2D BuiltIn(string name, bool solid = false)
+    {
+        Assembly mod = ModIdentity.Current.Assembly;
+        return FromBytes(ModelFiles.BuiltIn("models/" + name, mod) ?? throw ModelFiles.NotBuiltIn(name, mod), solid, name);
+    }
 
     // The contents of a PNG or JPG file.
     public static UnityEngine.Texture2D FromBytes(byte[] file, bool solid = false, string name = "texture")
@@ -120,10 +124,8 @@ static unsafe class UnityAsset
 // Files next to a model, on disk or put into the mod by the build.
 static class ModelFiles
 {
-    static readonly System.Reflection.Assembly mod = typeof(ModelFiles).Assembly;
-
     // By its path in the mod's folder; capitals don't matter. Null if there is none.
-    public static byte[]? BuiltIn(string path)
+    public static byte[]? BuiltIn(string path, Assembly mod)
     {
         string? name = mod.GetManifestResourceNames().FirstOrDefault(n => string.Equals(n, path, StringComparison.OrdinalIgnoreCase));
         if (name == null) return null;
@@ -133,7 +135,7 @@ static class ModelFiles
         return bytes;
     }
 
-    public static FileNotFoundException NotBuiltIn(string name)
+    public static FileNotFoundException NotBuiltIn(string name, Assembly mod)
     {
         string[] there = mod.GetManifestResourceNames().Where(n => n.StartsWith("models/")).Select(n => n[7..]).ToArray();
         return new FileNotFoundException($"no {name} in the mod; {(there.Length == 0 ? "its models folder is empty" : "there is " + string.Join(", ", there))}");
@@ -156,10 +158,10 @@ static class ModelFiles
         return null;
     }
 
-    public static byte[]? BuiltInBeside(string model, string name)
+    public static byte[]? BuiltInBeside(string model, string name, Assembly mod)
     {
         name = name.Replace('\\', '/');
         string folder = model[..(model.LastIndexOf('/') + 1)];
-        return BuiltIn(folder + name) ?? BuiltIn(folder + name[(name.LastIndexOf('/') + 1)..]);
+        return BuiltIn(folder + name, mod) ?? BuiltIn(folder + name[(name.LastIndexOf('/') + 1)..], mod);
     }
 }

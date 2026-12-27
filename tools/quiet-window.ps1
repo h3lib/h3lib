@@ -1,5 +1,5 @@
 # Keeps a test run out of the way. Dot-source it, then call these every second or so while the program runs:
-#   Move-ToSecondDesktop <process id>   moves its windows to the second virtual desktop as they appear
+#   Move-ToSecondDesktop <process id> [-Desktop 1]   moves its windows to the second virtual desktop, or that one, as they appear
 #   Set-Speaker <process id> <name>     plays its sound on another output, such as 'Digital Audio (S/PDIF)'. It counts for
 #                                       programs that play on the default speaker. Windows remembers it, as with Set-Mute.
 #   Set-Mute <process id>               mutes its sound. Windows remembers that for the program's path, also after it ended,
@@ -53,8 +53,8 @@ public static class SecondDesktop
         return result;
     }
 
-    // With always, to the second desktop even if that is the one in front.
-    public static int Move(int process, bool always)
+    // To the desktop with that number, from 1. With 0, to the second, or another one if that is in front.
+    public static int Move(int process, int number)
     {
         var windows = new List<IntPtr>();
         EnumWindows((w, a) => { uint p; GetWindowThreadProcessId(w, out p); if (p == process && IsWindowVisible(w) && !moved.Contains(w)) windows.Add(w); return true; }, IntPtr.Zero);
@@ -71,8 +71,8 @@ public static class SecondDesktop
         Guid id = new Guid("FF72FFDD-BE7E-43FC-9C03-AD81681E88E4");
         IntPtr current, target;
         manager.GetCurrentDesktop(out current);
-        Marshal.ThrowExceptionForHR(desktops.GetAt(1, ref id, out target));
-        if (target == current && !always) Marshal.ThrowExceptionForHR(desktops.GetAt(count > 2 ? 2 : 0, ref id, out target));   // they are on the second
+        Marshal.ThrowExceptionForHR(desktops.GetAt(number > 0 ? number - 1 : 1, ref id, out target));
+        if (target == current && number == 0) Marshal.ThrowExceptionForHR(desktops.GetAt(count > 2 ? 2 : 0, ref id, out target));   // they are on the second
 
         int done = 0;
         foreach (IntPtr w in windows)
@@ -177,7 +177,7 @@ public static class ProgramSpeaker
 }
 '@
 
-function Move-ToSecondDesktop([int]$ProcessId, [switch]$Always) { try { [SecondDesktop]::Move($ProcessId, $Always) } catch { Write-Host "couldn't move the window: $($_.Exception.Message)"; 0 } }
+function Move-ToSecondDesktop([int]$ProcessId, [int]$Desktop = 0) { try { [SecondDesktop]::Move($ProcessId, $Desktop) } catch { Write-Host "couldn't move the window: $($_.Exception.Message)"; 0 } }
 function Set-Mute([int]$ProcessId) { try { [ProgramSound]::Mute($ProcessId) } catch { Write-Host "couldn't mute: $($_.Exception.Message)"; 0 } }
 function Set-Speaker([int]$ProcessId, [string]$Name) {
     try {

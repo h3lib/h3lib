@@ -14,7 +14,7 @@
     "sure": "tested"
    },
    "InHubMode": {
-    "note": "The kind of vendo. In sandbox mode everything is free. Set them after Start has run: Sandbox Vendo does this.",
+    "note": "The kind of vendo. In sandbox mode everything is free. Set them after Start has run: Sandbox Vendo does this. The settings panel in the first room of a new save is a VendOS in hub mode too, but has no FivR app.",
     "sure": "tested"
    },
    "InSandboxMode": {

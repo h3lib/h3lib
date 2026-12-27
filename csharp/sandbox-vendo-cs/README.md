@@ -7,6 +7,8 @@ to the hub vendo, running in sandbox mode (free item spawner). Same logic and th
 Don't install it together with the C++ Sandbox Vendo: each would add its own copy.
 
 Status (2026-12-20, XR simulator, with C++ MODR 0.2.1 and the C# test mod):
+- **0.3.1** doesn't copy the settings panel in the first room of a new save, which has no FivR app. Tested on the simulator
+  in that room and in the hub, 2026-12-27.
 - **0.3.0** uses H3Lib's generated Unity wrappers (`H3Game.UnityEngine.Object`, `Transform`) for
   `Instantiate`, `Destroy` and `transform` instead of the removed hand-written classes. Log
   identical to the C++ 0.2.0 run in game (runs 25 and 26, 2026-12-22); not looked at in the hub yet.

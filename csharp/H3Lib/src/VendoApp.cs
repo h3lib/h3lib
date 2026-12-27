@@ -220,8 +220,13 @@ public abstract unsafe class VendoApp(string name, Color color)
             Log.Info($"replacing the copied {Name} app");
             UnityEngine.Object.DestroyImmediate(there.gameObject);
         }
-        FivR model = FivR.From(container.GetComponentInChildren(FivR.GameClass.TypeObject, true))
-            ?? throw new InvalidOperationException("no FivR app to take the canvas settings from");
+        FivR? model = FivR.From(container.GetComponentInChildren(FivR.GameClass.TypeObject, true));
+        if (model == null)
+        {
+            // The settings panel in a new save's first room is a VendOS too, without the apps.
+            Log.Info($"not a real vendo (no FivR app); {Name} not added");
+            return;
+        }
         _vendos = GcHandle.Weak(vendos);
 
         // Built switched off, so that nothing runs until it is complete.

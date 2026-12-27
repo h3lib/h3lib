@@ -4,6 +4,7 @@ using H3Lib;
 using H3Lib.Unity;
 using Vendo = H3Game.Footlong.Vendo;
 using VendOS = H3Game.Footlong.VendOS.VendOS;
+using FivR = H3Game.Footlong.VendOS.FivR.FivR;
 using UnityEngine = H3Game.UnityEngine;
 
 namespace SandboxVendoCs;
@@ -37,6 +38,7 @@ public sealed unsafe class SandboxVendo : Mod
         // than inside the hook. Generated wrappers find each method the first time it's called.
         _ = VendOS.GameClass;
         _ = Vendo.GameClass;
+        _ = FivR.GameClass;
         _ = UnityEngine.Transform.GameClass;
         _ = UnityEngine.GameObject.GameClass;
         _ = UnityEngine.Object.GameClass;
@@ -136,6 +138,13 @@ public sealed unsafe class SandboxVendo : Mod
         if (vendo == null)
         {
             Log.Error("VendOS has no Vendo before Start, nothing to copy");
+            return null;
+        }
+
+        // The settings panel in a new save's first room is also a Vendo with a VendOS in hub mode, but has no FivR app.
+        if (vendo.GetComponentInChildren(FivR.GameClass.TypeObject, true) == null)
+        {
+            Log.Info("no FivR app, so not a real vendo; not copying it");
             return null;
         }
 

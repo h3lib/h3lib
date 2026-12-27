@@ -12,7 +12,7 @@
 #include "h3lib/h3lib.hpp"
 
 #define MOD_ID "sandboxvendo"
-#define MOD_VERSION "0.2.1"
+#define MOD_VERSION "0.2.2"
 
 H3LIB_MOD(MOD_ID, MOD_VERSION, "SandboxVendo")
 
@@ -45,6 +45,8 @@ const MethodInfo* m_set_position;
 const MethodInfo* m_get_right;
 const MethodInfo* m_get_forward;
 const MethodInfo* m_get_up;
+const MethodInfo* m_get_in_children;
+Il2CppObject* t_fivr;  // System.Type of the FivR app
 Field<void*> f_vendo_vendos;  // Vendo._vendOS
 
 // All calls here go straight through methodPointer, as before h3lib.
@@ -104,6 +106,12 @@ void* clone_vendo(void* vendos, void** copy_vendos_out) {
     void* vendo = get_obj(m_get_vendo, vendos);
     if (!vendo) {
         LOGE("VendOS has no Vendo before Start, nothing to copy");
+        return nullptr;
+    }
+
+    // The settings panel in a new save's first room is also a Vendo with a VendOS in hub mode, but has no FivR app.
+    if (!call<void*>(m_get_in_children, vendo, t_fivr, true)) {
+        LOGI("no FivR app, so not a real vendo; not copying it");
         return nullptr;
     }
 
@@ -177,7 +185,9 @@ bool install() {
     Il2CppClass* object = find_class("UnityEngine", "Object");
     Il2CppClass* component = find_class("UnityEngine", "Component");
     Il2CppClass* transform = find_class("UnityEngine", "Transform");
-    if (!vendos || !vendo || !object || !component || !transform) return false;
+    Il2CppClass* fivr = find_class("Footlong.VendOS.FivR", "FivR");
+    if (!vendos || !vendo || !object || !component || !transform || !fivr) return false;
+    t_fivr = type_of(fivr);
 
     m_vendos_start = find_method(vendos, "Start", {});
     m_get_in_hub_mode = find_method(vendos, "get_InHubMode", {});
@@ -194,11 +204,12 @@ bool install() {
     m_get_right = find_method(transform, "get_right", {});
     m_get_forward = find_method(transform, "get_forward", {});
     m_get_up = find_method(transform, "get_up", {});
+    m_get_in_children = find_method(component, "GetComponentInChildren", {"System.Type", "System.Boolean"});
     f_vendo_vendos = find_field<void*>(vendo, "_vendOS");
 
     if (!m_vendos_start || !m_get_in_hub_mode || !m_set_in_hub_mode || !m_get_in_sandbox_mode ||
         !m_set_in_sandbox_mode || !m_destroy || !m_get_game_object || !m_get_vendo || !m_instantiate || !m_get_transform ||
-        !m_get_position || !m_set_position || !m_get_right || !m_get_forward || !m_get_up || !f_vendo_vendos) {
+        !m_get_position || !m_set_position || !m_get_right || !m_get_forward || !m_get_up || !m_get_in_children || !t_fivr || !f_vendo_vendos) {
         return false;
     }
 

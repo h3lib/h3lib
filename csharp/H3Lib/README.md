@@ -388,7 +388,8 @@ sealed class MyApp : VendoApp
 protected override void OnLoad() => VendoApp.Register<MyApp>();   // in the mod class
 ```
 
-Every vendo gets its own instance. The launcher icon is the name in block letters unless you override
+Every vendo gets its own instance, except the settings panel in the first room of a new save: that is a `VendOS` in hub mode too,
+but has no FivR app. The launcher icon is the name in block letters unless you override
 `MakeIcon` (`VendoIcon.FromFile` loads a PNG). Exceptions in your code are logged. `Open()` shows the
 app. Unlike `VendoApps.Add`, nothing is copied from FivR.
 

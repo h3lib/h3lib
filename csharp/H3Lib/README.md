@@ -1,6 +1,7 @@
 # H3Lib (C#) 0.12
 
-Looking for what a class of the game does, or how to do something? See the [guide and recipes](../../docs/guide/README.md).
+New here? Start with [your first mod](../../docs/first-mod.md). There is also a [list of all functions](../../docs/functions.md), the
+[recipes](../../docs/guide/recipes.md) and the [guide to the game's classes](../../docs/guide/README.md).
 
 The library for writing H3VR2 mods, in C#: vendo apps, menus, hooks, logging and settings, and typed
 wrappers for every class of the game's own code, generated from its metadata, so game code reads like C#:

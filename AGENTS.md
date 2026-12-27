@@ -48,6 +48,7 @@ grep -rn "LoadWithDefaultRound" csharp/*/src docs/guide               # who uses
 .\tools\test-run.ps1 -Run 156 -Without testr,modrcs,hubboard,raidprof -Cfg 'damage=on' -Limit 280   # the whole suite; about 3 minutes
 .\tools\test-run.ps1 -Run 157 -Extra D:\H3VR2\csharp\testr -Press 'TESTR|Press me'
 python tools\gen_guide.py metadata\h3dump.json                  # after changing notes
+python tools\gen_functions.py                                   # after changing public functions or their comments in csharp\H3Lib\src
 ```
 
 - `test-run.ps1` uses game 20261210B. `test-version.ps1` runs mods you name on another version (20261221A) and puts its data folder back. If it was cut

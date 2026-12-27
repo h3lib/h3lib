@@ -224,6 +224,15 @@ Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () =>
 GameLoop.WhenPlayerAppears(_ => GameMessage.Show("My mod", "It is <b>on</b>."));
 ```
 
+### Give my mod a page in the hub
+
+**Tested**, by a simulated hand. It is on the board right of the stairs, and only in mods that share H3Lib (`h3lib.qmod`); in others it does nothing.
+
+```csharp
+ModPages.Add("My mod", "Hold a gun and press <b>A</b>.");
+ModPages.Add("My numbers", () => $"Guns here: <b>{GameObjects.All<FirearmBase>().Length}</b>");   // asked again while somebody is near
+```
+
 ### Play my own sound
 
 **Tested** that it plays without errors; nobody has listened to it. The file has to be on the headset; this one is made by the mod.

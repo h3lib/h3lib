@@ -170,7 +170,8 @@ public sealed class GameModel : IDisposable
 
     // As one of the game's items, dressed up: the player can pick it up, throw it and put it away. It keeps
     // the item's weight and sound, and the game still takes it for that item. Without like, it is the
-    // piece of junk that is nearest in size. Null if the game can't make the item.
+    // piece of junk that is nearest in size. Null if the game can't make the item. For a real item of your own, one the
+    // game knows by its own name, use the mod Toppings.
     public UnityEngine.GameObject? SpawnGrabbable(Vector3 position, ItemDef? like = null)
     {
         Build();   // so that a mistake in the model doesn't leave the item behind

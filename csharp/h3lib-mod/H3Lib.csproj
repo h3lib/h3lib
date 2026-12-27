@@ -2,7 +2,7 @@
   <!-- The library as one DLL that all mods share, from the same sources that a NativeAOT mod compiles into itself, and Hub Board. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>0.13.0</Version>
+    <Version>0.14.0</Version>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>disable</ImplicitUsings>

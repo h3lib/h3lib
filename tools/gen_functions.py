@@ -12,7 +12,7 @@ OUT = TOP / "docs/functions.md"
 
 GROUPS = [
     ("Your mod", ["Mod", "Log", "Config", "SaveData"]),
-    ("Screens and messages", ["VendoApp", "VendoPage", "VendoIcon", "WristMenu", "GameMessage"]),
+    ("Screens and messages", ["VendoApp", "VendoPage", "VendoIcon", "WristMenu", "GameMessage", "ModPages"]),
     ("Guns, items and Sosigs", ["GameGuns", "GameItems", "GameSosigs", "GameContent"]),
     ("Player, controllers and world", ["GamePlayer", "Controls", "GameWorld"]),
     ("Time and waiting", ["GameLoop", "GameTask"]),
@@ -23,7 +23,7 @@ GROUPS = [
 ]
 # Public only because the library's own parts need them.
 INTERNAL = {"HookValue", "HookedMethod", "Native", "ObjFile", "Original", "Ui", "VendoKeyboard"}
-INTERNAL_TYPES = {"CModInfo", "ModHost"}
+INTERNAL_TYPES = {"CModInfo", "H3ModAttribute", "ModHost"}
 
 TYPE = re.compile(r"public (?:(?:static|sealed|abstract|unsafe|readonly|partial|ref) )*(class|struct|enum|interface|record struct|record|delegate)\b")
 

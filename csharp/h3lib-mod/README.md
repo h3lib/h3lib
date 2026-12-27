@@ -36,8 +36,20 @@ threads then ended up in Mono's handler: the game quit (run 200) or hung before 
 
 ## Hub Board
 
-Pages on the board right of the hub's stairs: your own from `board.txt`, the mods, numbers and errors. The first page is the game's own.
-`hub_board=off` in `h3lib.cfg` leaves the board alone, and so does the old mod Hub Board, if it is still installed.
+Pages on the board right of the hub's stairs. It starts at the game's own; touch `<` and `>`, or point at them and pull the trigger.
+
+| Page | |
+|---|---|
+| Your own | from `board.txt` in the game's `files` folder, if you make one: `# Title`, then its text |
+| Mods | what is installed, with versions, what is off, and what didn't start and why |
+| Of mods | `ModPages.Add("TUNR", "Hold a gun and ...")`, see `H3Lib/src/ModPages.cs` |
+| Numbers, Errors | for who makes mods, only with `hub_board_debug=on` |
+
+Settings, in `h3lib.cfg` (make it if it isn't there): `hub_board=off` leaves the board alone, and so does the old mod Hub Board, if it is still
+installed. `hub_board_debug=on` adds the last two pages.
+
+It can't take anything else down: if the board isn't there or something in it fails, it writes one line in the log and takes itself away. A mod's
+page that fails says so on that page. It works only while a player is within 5 m. The code is `src/HubBoard.cs` and `src/BoardPages.cs`.
 
 ## Tested (2026-12-27, on the simulator)
 
@@ -49,12 +61,16 @@ Pages on the board right of the hub's stairs: your own from `board.txt`, the mod
 | 216 | 20261221A, Holster | TUNR without H3Lib | the message in the log |
 | 217 | 20261221A, Holster | apptest of the old kind, with H3Lib 0.13 | 0 of 365 failed |
 
+| 256 | 20261221A, Holster | H3Lib 0.14: Hub Board, with a mod that can't start | 0 failed |
+| 258 | 20261221A, Holster | the same, with `hub_board_debug=on` and a `board.txt` | 0 failed |
+| 261 | 20261221A, Holster | the same, with `hub_board=off` | the board left alone: the test finds no buttons |
+
 `version.sh` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.
 
 .NET takes about 0.7 s to start, and mods 1 to 4 s more: code is compiled when it first runs, so a first time can also take longer than with
 NativeAOT.
 
-**Not tried:** a real headset, H3MP2 online, long sessions, real hands, `hub_board=off`, two mods with buttons on the wrist menu, a mod that
+**Not tried:** the whole suite with H3Lib 0.14, a real headset, H3MP2 online, long sessions, real hands, two mods with buttons on the wrist menu, a mod that
 needs a newer H3Lib, C# MODR, TIMR, TWEAKR and Sandbox Vendo of this kind (they build).
 
 **Size:** 15 MB to download, 47 MB installed, of which H3Lib is 20 MB. Nothing is left out yet. The file is there four times: twice in the

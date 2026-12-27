@@ -271,6 +271,16 @@ WristMenu.Switch("Low gravity", false, on => GameWorld.GravityScale = on ? 0.3f 
 
 They are on a "Mods" page that all mods share. Items have `Label`, `Visible` and `Enabled`.
 
+## A page in the hub
+
+```csharp
+ModPages.Add("My Mod", "Hold a gun and press <b>A</b>.");                // from OnLoad
+ModPages.Add("Kills", () => $"Sosigs killed: <b>{kills}</b>");           // asked again while somebody is near
+```
+
+For reading only, on [Hub Board](../h3lib-mod/README.md#hub-board), so only in a mod that shares H3Lib; in others it does nothing. New
+in 0.14 and may still change.
+
 ## Your own models
 
 ```csharp
@@ -283,6 +293,7 @@ GameModel ball = GameModel.Ball(0.1f, new Color(1, 0, 0));      // also Box, Cyl
 
 No transparency or normal maps. A picture's alpha is its roughness in this game. A grabbable one is still the
 original item to the game, in weight, sound and probably saves; how it sits in a real hand isn't tested.
+For a real item of your own, one the game knows by its own name, use the mod Toppings.
 
 ## Saving
 

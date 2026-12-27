@@ -18,7 +18,7 @@ static class LevelTests
 {
     static string[] levels = [];
     static string die = "";
-    static bool keep = true, machines, boards;   // "boards=on": pictures of the hubboard mod's pages
+    static bool keep = true, machines, boards;   // "boards=on": tries Hub Board, with "level=Hub"
     static string facility = "";   // the FacilityLevel to run; "machines=on" tries its doors and turrets instead of the rest
     static string carry = "";   // "carry=on" or "off": swaps what is on the sling for a gun, with KeepPlayerStateFromHub so; "keep=no": LoadScene without keepItems
     static int next;
@@ -42,6 +42,7 @@ static class LevelTests
         boards = config.Get("boards", "") == "on";
         machines = config.Get("machines", "") == "on";
         facility = config.Get("facility", "FLevel_Bunker1_UpperReach");
+        if (boards) Boards.AddPages();
         if (!On) return;
         if (machines) SosigGuesses.FriendlyTurrets();
         GamePlayer.WhenHurt(d => heard.Add($"hurt {d.amount:0.#}"));

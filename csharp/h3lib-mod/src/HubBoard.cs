@@ -2,46 +2,77 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using H3Lib;
 using H3Lib.Unity;
 using H3Game.TMPro;
 using UnityEngine = H3Game.UnityEngine;
 
-namespace HubBoard;
+namespace H3Lib;
 
-// Debug tool: pages for the board right of the hub's stairs ("Most Recent Retrieval"). That is a picture on a screen, so
-// page 1 is the game's own and the others are a panel in front of it. Two buttons beside the board turn the pages: touch
-// one, or point at it and pull the trigger.
+// Pages on the board right of the hub's stairs ("Most Recent Retrieval"). That is a picture on a screen, so page 1 is the
+// game's own and the others are a panel in front of it: which mods there are, the pages of mods (ModPages) and the
+// player's own (BoardPages). Two buttons beside the board turn them: touch one, or point at it and pull the trigger.
 //
-// Your pages, and the settings, are in <ModData>/board.txt; see Pages.cs. h3lib.cfg "hub_board=off" leaves the board alone.
-sealed class HubBoardMod : Mod
+// Settings, in h3lib.cfg: "hub_board=off" leaves the board alone, "hub_board_debug=on" adds pages with numbers and errors.
+//
+// It isn't needed for anything, so when something goes wrong it takes itself away and says so once in the log. It does
+// nothing outside the hub, and in the hub only looks twice a second whether the player is near.
+static class HubBoard
 {
     const string ScreenMaterial = "HubLatestUpdatesKiosk";
-    const float Touch = 0.1f, PointWithin = 5;
+    const float Touch = 0.1f, Near = 5;
 
     static UnityEngine.GameObject? root, panel;
     static TextMeshPro title = null!, text = null!, count = null!;
     static float width, height;
-    static List<Page> pages = [];
+    static List<ModPage> pages = [];
     static int page;   // 0 is the game's own
+    static int seen;   // ModPages.Changes when we last looked
     static UnityEngine.GameObject? picture;
     static UnityEngine.Texture2D? pictureTexture;
-    static readonly bool[] touching = new bool[2];
-    static float nextLook, nextTurn;
+    static readonly bool[] touching = new bool[2], pulled = new bool[2];
+    static readonly HashSet<ModPage> broken = [];
+    static GameTimer? looking;
+    static GameListener? hands;   // only while the player is near
+    static float nextTurn;
 
     static readonly Color dark = new(0.03f, 0.035f, 0.04f), blue = new(0.05f, 0.35f, 0.7f), light = new(0.85f, 0.87f, 0.9f);
 
-    protected override void OnLoad()
+    static Config Settings => Config.Shared(ModData.Combine("h3lib.cfg"));
+
+    public static void Start()
     {
-        Pages.Listen();
+        if (Settings.GetBool("hub_board_debug", false)) BoardPages.Debug();
         GameLoop.WhenSceneChanges(scene =>
         {
-            root = null;   // gone with the scene
-            if (scene.Name == "Hub") GameLoop.After(1, Build);
+            TakeAway();
+            if (scene.Name == "Hub" && Wanted()) GameLoop.After(1, () => Careful(Build));
         });
-        GameLoop.EveryFrame(Frame);
-        foreach (ControllerHand hand in Enum.GetValues<ControllerHand>())
-            Controls.WhenPressed(hand, ControllerButton.Trigger, () => Point(hand));
+    }
+
+    // Hub Board was a mod of its own; two of them would fight over the board.
+    static bool Wanted() => Settings.GetBool("hub_board", true) && !File.Exists(ModData.Combine("Modloader/early_mods/libhubboard.so"));
+
+    static void Careful(Action action)
+    {
+        try
+        {
+            action();
+        }
+        catch (Exception e)
+        {
+            Log.Own($"Hub Board is off until the hub loads again: {e.GetType().Name}: {e.Message}{e.StackTrace?.Split('\n')[0]}", warn: true);
+            TakeAway();
+        }
+    }
+
+    static void TakeAway()
+    {
+        looking?.Stop();
+        hands?.Stop();
+        (looking, hands) = (null, null);
+        if (root.IsAlive()) UnityEngine.Object.Destroy(root);
+        if (pictureTexture.IsAlive()) GameTexture.Free(pictureTexture);
+        (root, picture, pictureTexture) = (null, null, null);
     }
 
     // --- making it ---------------------------------------------------------------------------------
@@ -52,7 +83,7 @@ sealed class HubBoardMod : Mod
         UnityEngine.Renderer? screen = GameObjects.All<UnityEngine.Renderer>().FirstOrDefault(r => r.sharedMaterial?.name?.StartsWith(ScreenMaterial) == true);
         if (screen == null)
         {
-            Log.Warn($"no board with the material {ScreenMaterial} in the hub");
+            Log.Own($"Hub Board is off: no board with the material {ScreenMaterial} in the hub", warn: true);
             return;
         }
         UnityEngine.Transform at = screen.transform!;
@@ -72,7 +103,7 @@ sealed class HubBoardMod : Mod
         Vector3 center = at.TransformPoint(box.m_Center);
         if (Dot(normal, GamePlayer.Head!.position - center) < 0) normal = -normal;
         if (up.y < 0) up = -up;
-        Log.Info($"board at {center}, {width:0.00} x {height:0.00} m, facing {normal}, up {up}; sides {string.Join(", ", sides.Select(s => s.Size.ToString("0.000")))}");
+        Log.Own($"Hub Board: board at {center}, {width:0.00} x {height:0.00} m, facing {normal}, up {up}; sides {string.Join(", ", sides.Select(s => s.Size.ToString("0.000")))}");
 
         root = Empty("Hub Board", null);
         root.transform!.position = center + normal * 0.006f;
@@ -83,6 +114,10 @@ sealed class HubBoardMod : Mod
         float edge = width * 0.05f;
         title = Text(panel.transform!, 0, height * 0.42f, width - edge * 2, height * 0.1f, width * 0.75f, TextAlignmentOptions.Left);
         text = Text(panel.transform!, 0, -height * 0.05f, width - edge * 2, height * 0.8f, width * 0.45f, TextAlignmentOptions.TopLeft);
+        text.fontSizeMax = text.fontSize;
+        text.fontSizeMin = text.fontSize * 0.4f;
+        text.enableAutoSizing = true;
+        text.overflowMode = TextOverflowModes.Truncate;
 
         for (int i = 0; i < 2; i++)
         {
@@ -93,9 +128,11 @@ sealed class HubBoardMod : Mod
         Flat(root.transform, 0.18f, 0.07f, dark, ButtonX(1), ButtonY - 0.11f, wallZ[1]);
         count = Text(root.transform, ButtonX(1), ButtonY - 0.11f, 0.18f, 0.07f, 0.4f, TextAlignmentOptions.Center, wallZ[1]);
 
-        Pages.Changed();
-        pages = Pages.All();
-        Show(Pages.Start - 1);
+        BoardPages.Changed();
+        seen = ModPages.Changes;
+        pages = BoardPages.All();
+        Show(BoardPages.Start - 1);
+        looking = GameLoop.Every(0.5f, () => Careful(Look));
     }
 
     // On the concrete left and right of the screen, 1.15 m above its lower edge, which is nearly on the floor.
@@ -106,7 +143,7 @@ sealed class HubBoardMod : Mod
     {
         Vector3 from = root!.transform!.TransformPoint(new Vector3(ButtonX(button), ButtonY, 0)) + normal * 0.5f;
         WorldHit? hit = GameWorld.Ray(from, -normal, 1.2f);
-        Log.Info($"the wall behind button {button}: {hit?.Object.name}, {hit?.Distance - 0.5f:0.000} m behind the page");
+        Log.Own($"Hub Board: the wall behind button {button}: {hit?.Object.name}, {hit?.Distance - 0.5f:0.000} m behind the page");
         return hit is { } wall ? wall.Distance - 0.5f - 0.004f : 0;
     }
 
@@ -153,7 +190,7 @@ sealed class HubBoardMod : Mod
     {
         int all = pages.Count + 1;
         page = (to % all + all) % all;
-        nextTurn = UnityEngine.Time.realtimeSinceStartup + Pages.Turn;
+        nextTurn = UnityEngine.Time.realtimeSinceStartup + BoardPages.Turn;
         count.text = $"{page + 1} / {all}";
         panel!.SetActive(page > 0);
         if (picture.IsAlive()) UnityEngine.Object.Destroy(picture);
@@ -162,9 +199,9 @@ sealed class HubBoardMod : Mod
         pictureTexture = null;
         if (page == 0) return;
 
-        Page now = pages[page - 1];
+        ModPage now = pages[page - 1];
         title.text = $"<b>{now.Title}</b>";
-        text.text = now.Live?.Invoke() ?? now.Text;
+        text.text = TextOf(now);
         if (now.Picture == null) return;
         try
         {
@@ -175,33 +212,75 @@ sealed class HubBoardMod : Mod
         }
         catch (Exception e)
         {
-            Log.Error($"picture {now.Picture}", e);
+            if (broken.Add(now)) Log.Error($"the picture of the page {now.Title}, {now.Picture}", e);
             text.text = $"No picture: {VendoText.Plain(e.Message)}";
         }
     }
 
-    static void Frame()
+    // A mod's function can fail; that is told once, under the mod's name, and the page says so.
+    static string TextOf(ModPage page)
     {
-        Pages.Frame();
+        try
+        {
+            return page.Live?.Invoke() ?? page.Text;
+        }
+        catch (Exception e)
+        {
+            if (broken.Add(page)) Log.Error($"the page {page.Title}", e);
+            return "<color=#ff8800>This page has an error. The log says more.</color>";
+        }
+    }
+
+    // Twice a second in the hub.
+    static void Look()
+    {
+        if (!root.IsAlive())
+        {
+            TakeAway();
+            return;
+        }
+        bool near = GamePlayer.Head is { } head && (head.position - root.transform!.position).magnitude < Near;
+        if (near != (hands != null))
+        {
+            hands?.Stop();
+            hands = near ? GameLoop.EveryFrame(() => Careful(Hands)) : null;
+            for (int i = 0; i < 2; i++) (touching[i], pulled[i]) = (true, true);   // what they do already doesn't count
+        }
+        if (!near) return;
+
+        bool changed = BoardPages.Changed();
+        if (changed || seen != ModPages.Changes)
+        {
+            seen = ModPages.Changes;
+            ModPage? now = page > 0 ? pages[page - 1] : null;
+            pages = BoardPages.All();
+            // Stay on it, also when others came before it or board.txt was read again.
+            int at = now == null ? -1 : pages.IndexOf(now);
+            if (at < 0 && now != null) at = pages.FindIndex(p => p.Title == now.Title);
+            Show(at + 1);
+        }
+        else if (BoardPages.Turn > 0 && UnityEngine.Time.realtimeSinceStartup > nextTurn) Press(1);
+        else if (page > 0 && pages[page - 1].Live != null) text.text = TextOf(pages[page - 1]);
+    }
+
+    static void Hands()
+    {
         if (!root.IsAlive()) return;
         for (int button = 0; button < 2; button++)
         {
             Vector3 at = ButtonPlace(button);
-            bool now = Enum.GetValues<ControllerHand>().Any(hand => GamePlayer.Hand(hand) is { } h && (h.position - at).magnitude < Touch);
+            bool now = false;
+            for (int hand = 0; hand < 2; hand++)
+                now |= GamePlayer.Hand((ControllerHand)hand) is { } h && (h.position - at).magnitude < Touch;
             if (now && !touching[button]) Press(button);
             touching[button] = now;
         }
-
-        float time = UnityEngine.Time.realtimeSinceStartup;
-        if (time < nextLook) return;
-        nextLook = time + 0.5f;
-        if (Pages.Changed())
+        for (int hand = 0; hand < 2; hand++)
         {
-            pages = Pages.All();
-            Show(page);
+            bool now = Controls.IsHeld((ControllerHand)hand, ControllerButton.Trigger);
+            if (now && !pulled[hand]) Point((ControllerHand)hand);
+            pulled[hand] = now;
         }
-        else if (Pages.Turn > 0 && time > nextTurn) Press(1);
-        else if (page > 0 && pages[page - 1].Live is { } live) text.text = live();
     }
 
     static Vector3 ButtonPlace(int button) => root!.transform!.TransformPoint(new Vector3(ButtonX(button), ButtonY, wallZ[button]));
@@ -209,7 +288,7 @@ sealed class HubBoardMod : Mod
     static void Press(int button)
     {
         Show(page + (button == 0 ? -1 : 1));
-        Log.Info($"page {page + 1} of {pages.Count + 1}: {(page == 0 ? "the game's own" : pages[page - 1].Title)}");
+        Log.Own($"Hub Board: page {page + 1} of {pages.Count + 1}, {(page == 0 ? "the game's own" : pages[page - 1].Title)}");
     }
 
     // Where that hand points on the board's plane.
@@ -217,7 +296,7 @@ sealed class HubBoardMod : Mod
     {
         if (!root.IsAlive() || GamePlayer.Hand(hand) is not { } from) return;
         Vector3 start = root.transform!.InverseTransformPoint(from.position), ahead = root.transform.InverseTransformPoint(from.position + from.forward) - start;
-        if (start.z > 0 || ahead.z < 0.01f || -start.z / ahead.z > PointWithin) return;
+        if (start.z > 0 || ahead.z < 0.01f || -start.z / ahead.z > Near) return;
         Vector3 hit = start + ahead * (-start.z / ahead.z);
         for (int button = 0; button < 2; button++)
             if (MathF.Abs(hit.x - ButtonX(button)) < 0.1f && MathF.Abs(hit.y - ButtonY) < 0.08f) Press(button);

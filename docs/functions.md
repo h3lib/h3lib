@@ -12,7 +12,7 @@ comments say which ones you can also call from `OnLoad`. Names such as `FirearmB
 | | |
 |---|---|
 | [Your mod](#your-mod) | [Mod](#mod), [Log](#log), [Config](#config), [SaveData](#savedata) |
-| [Screens and messages](#screens-and-messages) | [VendoApp](#vendoapp), [VendoPage](#vendopage), [VendoIcon](#vendoicon), [WristMenu](#wristmenu), [GameMessage](#gamemessage) |
+| [Screens and messages](#screens-and-messages) | [VendoApp](#vendoapp), [VendoPage](#vendopage), [VendoIcon](#vendoicon), [WristMenu](#wristmenu), [GameMessage](#gamemessage), [ModPages](#modpages) |
 | [Guns, items and Sosigs](#guns-items-and-sosigs) | [GameGuns](#gameguns), [GameItems](#gameitems), [GameSosigs](#gamesosigs), [GameContent](#gamecontent) |
 | [Player, controllers and world](#player-controllers-and-world) | [GamePlayer](#gameplayer), [Controls](#controls), [GameWorld](#gameworld) |
 | [Time and waiting](#time-and-waiting) | [GameLoop](#gameloop), [GameTask](#gametask) |
@@ -54,7 +54,7 @@ abstract class Mod
 
 // MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
 static class H3LibInfo
-    const string Version = "0.12.0"
+    const string Version = "0.14.0"
 
     // The version of the running game, like "20261221A". From OnLoad on.
     static string Game { get; }
@@ -459,6 +459,41 @@ static class GameMessage
 ```
 
 [Source](../csharp/H3Lib/src/GameMessage.cs) · [Top](#functions)
+
+### ModPages
+
+A page of your mod for the player to read, on the board right of the stairs in the hub. For what your mod does, its
+buttons, or how things stand:
+
+```csharp
+ModPages.Add("TUNR", "Hold a gun and open TUNR on the vendo.");
+ModPages.Add("Kills", () => $"Sosigs killed: <b>{kills}</b>");      // asked again while somebody is near
+ModPage page = ModPages.Add("News", "...");   page.Text = "...";   page.Picture = path;   page.Remove();
+```
+
+Text can have TextMeshPro's tags, such as &lt;b&gt; and &lt;color=#ff8800&gt;; put text from a file or a player through
+VendoText.Plain. Long text is made smaller to fit. For things to press, make a VendoApp.
+
+From anywhere, OnLoad included. Only mods that share H3Lib (the mod h3lib.qmod) have the board; in one with the library
+compiled into it this does nothing. New in 0.14, so it may still change.
+
+```csharp
+static class ModPages
+    static ModPage Add(string title, string text)
+    static ModPage Add(string title, Func<string> text)
+
+sealed class ModPage
+    string Title { get; set; }
+
+    // Setting it also ends a text that is asked for again and again.
+    string Text { get; set; }
+
+    // A PNG or JPG file, which fills the page instead of the text.
+    string? Picture { get; set; }
+    void Remove()
+```
+
+[Source](../csharp/H3Lib/src/ModPages.cs) · [Top](#functions)
 
 ## Guns, items and Sosigs
 
@@ -1153,7 +1188,8 @@ sealed class GameModel : IDisposable
 
     // As one of the game's items, dressed up: the player can pick it up, throw it and put it away. It keeps
     // the item's weight and sound, and the game still takes it for that item. Without like, it is the
-    // piece of junk that is nearest in size. Null if the game can't make the item.
+    // piece of junk that is nearest in size. Null if the game can't make the item. For a real item of your own, one the
+    // game knows by its own name, use the mod Toppings.
     UnityEngine.GameObject? SpawnGrabbable(Vector3 position, ItemDef? like = null)
 
     // Shows the model instead of what an item looks like, and gives it the model's shape to bump into

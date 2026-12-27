@@ -28,6 +28,9 @@ static unsafe class SharedHost
 
     static readonly List<Mod> running = [];
 
+    // Why a mod isn't running, by id. Hub Board shows it.
+    public static readonly Dictionary<string, string> Problems = [];
+
     static void Start(nint firstStub, out nint lateLoad)
     {
         lateLoad = (nint)(delegate* unmanaged<void>)&LateLoad;
@@ -46,7 +49,7 @@ static unsafe class SharedHost
         Il2Cpp.WithThread(() =>
         {
             if (H3LibInfo.WrongGame != "") Log.Warn($"made for game {H3LibInfo.MadeFor}, and this is {H3LibInfo.Game}: something may be missing");
-            if (HubBoardWanted()) Try("Hub Board can't start", () => Begin(new HubBoard.HubBoardMod(), "hubboard", H3LibInfo.Version));
+            Try("Hub Board can't start", HubBoard.Start);
         });
 
         var stubs = new List<nint>();
@@ -62,6 +65,7 @@ static unsafe class SharedHost
         stub->Taken = 1;
         if (stub->Form != KnownForm)
         {
+            Problems[id] = $"Built for another H3Lib than {H3LibInfo.Version}";
             Log.Error($"{id} was built for another H3Lib than {H3LibInfo.Version}; it is not started");
             return;
         }
@@ -72,6 +76,7 @@ static unsafe class SharedHost
             Version ours = typeof(Mod).Assembly.GetName().Version!;
             if (assembly.GetReferencedAssemblies().FirstOrDefault(a => a.Name == "H3Lib")?.Version is { } needs && needs > ours)
             {
+                Problems[id] = $"Needs H3Lib {needs.ToString(3)} or newer";
                 Log.Error($"{id} needs H3Lib {needs.ToString(3)} or newer, and this is {ours.ToString(3)}; it is not started");
                 return;
             }
@@ -81,7 +86,9 @@ static unsafe class SharedHost
         }
         catch (Exception e)
         {
-            Log.Error($"{id} can't start", e is TargetInvocationException { InnerException: { } inner } ? inner : e);
+            Exception why = e is TargetInvocationException { InnerException: { } inner } ? inner : e;
+            Problems[id] = $"Can't start: {why.Message.Split('\n')[0]}";
+            Log.Error($"{id} can't start", why);
         }
     }
 
@@ -93,10 +100,6 @@ static unsafe class SharedHost
         mod.RunLoad();
         running.Add(mod);
     }
-
-    // It was a mod of its own; two of them would fight over the board.
-    static bool HubBoardWanted() =>
-        Config.Load(ModData.Combine("h3lib.cfg")).GetBool("hub_board", true) && !File.Exists(ModData.Combine("Modloader/early_mods/libhubboard.so"));
 
     [UnmanagedCallersOnly]
     static void LateLoad()

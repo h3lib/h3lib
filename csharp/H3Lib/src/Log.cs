@@ -20,6 +20,9 @@ public static unsafe class Log
     // For what the library notices about a mod while none of that mod's code runs.
     internal static void Error(string text, ModIdentity mod) => Write(PrioError, text, mod);
 
+    // For what the library does by itself, which another mod's hook can be the start of.
+    internal static void Own(string text, bool warn = false) => Write(warn ? PrioWarn : PrioInfo, text, ModIdentity.Library);
+
     static void Write(int prio, string text, ModIdentity mod)
     {
         byte[] msg = Native.Utf8Z(text);

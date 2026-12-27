@@ -52,6 +52,7 @@ python tools\gen_guide.py metadata\h3dump.json                  # after changing
 - `test-run.ps1` uses game 20261210B. `test-version.ps1` runs mods you name on another version (20261221A) and puts its data folder back. If it was cut
   off, `.\tools\test-version.ps1 -Restore`. H3Lib's wrappers are from 20261221A; a change to them must pass on both.
 - Changing `csharp/H3Lib` changes nothing until each mod is **built again**: the library is compiled into it.
+- Except mods built with `-Shared`, which use the one in `h3lib.qmod` (`csharp/h3lib-mod/README.md`). Don't change what those already use.
 - So each mod also has its **own copy** of the library's memory. `GameGuns.HasInfiniteAmmo` in apptest doesn't know what another mod
   switched on: check what the game itself shows, such as the rounds in the gun.
 - Wait for the output of **your** run, by its own file. The newest output file can still be the last run's, and says all is well.

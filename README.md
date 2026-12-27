@@ -73,7 +73,7 @@ Working on this with an AI agent? It should read [AGENTS.md](AGENTS.md) first.
 | `csharp/tweakr`, `csharp/timr` | TWEAKR: change mods' settings in the game. TIMR: a shot timer |
 | `csharp/tunr` | TUNR: tune the gun in your hand: fire rate, bolt weight, spring, gas, recoil, ammo |
 | `csharp/testr` | TESTR: every control a vendo app can have |
-| `csharp/hubboard` | Hub Board: your own pages on the hub's right board (a debug mod) |
+| `csharp/h3lib-mod` | [H3Lib as one mod that others share](csharp/h3lib-mod/README.md), new, with Hub Board: your own pages on the hub's right board |
 | `csharp/apptest`, `csharp/hello-cs` | Test mods that check the library in the running game |
 | `csharp/h3dump` | Dumps the game's types, for the wrappers and the guide |
 | `docs/guide` | The guide and the recipes |

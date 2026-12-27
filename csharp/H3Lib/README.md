@@ -17,6 +17,8 @@ A mod is compiled ahead of time with .NET NativeAOT into an arm64 Android `.so` 
 `setup`/`load`/`late_load`, so H3MP2's loader loads it like a C++ mod. Each mod carries its own
 small .NET runtime (about 1 MB); there is no JIT and nothing to install on the device.
 
+New: mods can also share one H3Lib, as a mod of its own. See [h3lib-mod](../h3lib-mod/README.md).
+
 Tested on 2026-12-22 on the XR simulator (game 20261210B): two C# mods and C++ MODR in one game,
 hooks chained across all three, and the C# Sandbox Vendo and MODR, written on the generated wrappers, with
 logs that match the C++ ones.

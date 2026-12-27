@@ -1,47 +1,61 @@
-# Shared runtime (experiment)
+# The mod H3Lib
 
-Can one mod start .NET inside the game and run other mods as plain DLLs that share one library? Today every mod is NativeAOT and has its
-own runtime and its own copy of H3Lib.
+H3Lib as one mod that others share. `h3lib.qmod` holds .NET, `H3Lib.dll` and [Hub Board](#hub-board); a mod made with it is a DLL of a few
+kilobytes inside a small `.so`. The other way, with the library and a NativeAOT runtime compiled into each mod, still works and is what the
+`build.ps1` of each mod does.
 
-`native/host.c` is the mod the loader opens. It starts Microsoft's Mono for Android (`libcoreclr.so` of the .NET 10 runtime pack) and runs
-`Host.dll`, which loads every DLL in `mods`. `ModA` and `ModB` both use `Shared.dll`.
+```powershell
+.\csharp\h3lib-mod\build.ps1                                   # build\h3lib.qmod
+.\csharp\H3Lib\build-mod.ps1 -ModDir .\csharp\tunr -Shared     # tunr\build\shared\tunr.qmod, which needs h3lib.qmod
+```
 
-`build.ps1` builds it, `run.ps1 -Run 187` tries it in the game and puts everything back. Results are at the end of this file.
+The runtime comes from the NuGet package `microsoft.netcore.app.runtime.linux-bionic-arm64`, which must be in the NuGet cache; the build
+doesn't download it yet.
 
-## Results (2026-12-27, runs 200 to 207, game 20261210B in Venture, on the simulator, H3MP2's loader 0.3.0)
+## What a mod gets from it
 
-It works. In run 207 the real H3Lib 0.12 was one `H3Lib.dll`, used by TUNR (its source unchanged) and `ModC`, a small mod with hooks:
+- One library for all: what one mod switches on, such as infinite ammo, others can see.
+- The same source as before. Log lines, icons, models and the part of the wrist menu are still each mod's own: H3Lib looks at whose code is on
+  the stack (`ModIdentity` in `Mod.cs`), also for exceptions that it catches.
+- A fix in H3Lib reaches every mod without building them again. So what mods use may not be renamed, removed or given other arguments, not
+  even optional ones: a mod that was built before would no longer find it.
+- `mod.json` gets a dependency on `h3lib`. Without H3Lib a mod does nothing and says so in the log. One built with a newer H3Lib isn't started.
+- All mods together can hook 160 different methods with `Hook.Before` and `Hook.After` (`HookStubs`), not 160 each.
 
-- Both loaded, TUNR's app was added to the hub's vendo, and hooks, events, scene changes and `EveryFrame` ran each frame.
-- Two DLLs share one library's memory (`ModA`, `ModB`). Exceptions, null references, code made while running, tasks and calls from
-  native threads work.
-- The game reached the hub and ran at 70 to 72 frames a second for the rest of the run, while a thread made and collected 10 MB each second.
-- .NET starts in 0.7 s, H3Lib with two mods in 0.4 s more. 100 player positions through H3Lib take 0.22 ms; NativeAOT wasn't measured.
+## How it works
 
-**What it needed:** the game's garbage collector stops threads with signals 30 (SIGPWR) and 24 (SIGXCPU), and Mono takes the same two. The
-game's threads then ended up in Mono's handler: the game quit (run 200) or hung before its first frame (201 to 204). Now Mono runs with
+1. `setup()` of every mod's `.so` (`native/stub.c`) puts the address of its DLL in a list, which starts at an environment variable. All
+   `setup()`s come before the first `load()`, so the order of the mods doesn't matter.
+2. `load()` of `libh3lib.so` (`native/host.c`) writes .NET's files to the game's `files/h3lib`, only if they changed, starts Mono, and calls
+   `SharedHost.Start`. That loads each DLL from memory and runs `OnSetup` and `OnLoad`.
+3. `late_load()` runs every `OnLateLoad`.
+
+**Signals:** the game's garbage collector stops threads with signals 30 (SIGPWR) and 24 (SIGXCPU), and Mono takes the same two. The game's
+threads then ended up in Mono's handler: the game quit (run 200) or hung before its first frame (201 to 204). Now Mono runs with
 `MONO_THREADS_SUSPEND=coop`, which needs no signals, and `host.c` keeps it from taking those two.
 
-In H3Lib one line differs (`H3LIB_SHARED` in `Native.cs`), as Mono doesn't let us redirect `__Internal`.
+## Hub Board
 
-**Both loaders, next to other mods (runs 208 to 212, simulator, 2026-12-27).** All reached the hub with 0 failed, TUNR's app was added, and Mono
-sent no signal, made no `exit` call and failed no assertion. "All" is H3MP2 1.0.1 with `mode=off`, Cursed 1.5.0, Hub Board, MODR, Raid Profiler,
-TESTR (these four with a NativeAOT runtime each) and the C++ Sandbox Vendo.
+Pages on the board right of the hub's stairs: your own from `board.txt`, the mods, numbers and errors. The first page is the game's own.
+`hub_board=off` in `h3lib.cfg` leaves the board alone, and so does the old mod Hub Board, if it is still installed.
 
-| Run | Game | Loader | Other mods | .NET started after | H3Lib, ModC, TUNR |
-|---|---|---|---|---|---|
-| 208 | 20261221A | Holster 0.1.0 | none | 0.7 s | 0.4 s |
-| 209 | 20261221A | Holster 0.1.0 | all | 1.7 s | 1.2 s |
-| 210 | 20261210B | H3MP2 0.3.0 | all | 0.9 s | 0.3 s |
-| 211 | 20261221A | Holster 0.1.0 | all | 1.4 s | 1.1 s |
-| 212 | 20261210B | H3MP2 0.3.0 | all | 0.8 s | 0.4 s |
+## Tested (2026-12-27, on the simulator)
 
-About 70 to 72 frames a second once in the hub. It starts slower with Holster's loader and all mods; why wasn't looked into. That loader calls
-`load()` on Unity's thread, so the game waits for it. The runs are made with `version.sh`.
+| Run | Game, loader | Mods | |
+|---|---|---|---|
+| 213 | 20261221A, Holster | ShareCheck, TUNR, TESTR | 0 failed; 72 frames a second in the hub |
+| 214 | 20261221A, Holster | apptest, whole suite | 1 of 365 failed: the check came after its sound had ended; it no longer depends on that |
+| 215 | 20261210B, H3MP2's | apptest, TUNR, TESTR; next to H3MP2 1.0.1 (off), Cursed, and MODR and Hub Board of the old kind | 0 of 365 failed |
+| 216 | 20261221A, Holster | TUNR without H3Lib | the message in the log |
+| 217 | 20261221A, Holster | apptest of the old kind, with H3Lib 0.13 | 0 of 365 failed |
 
-**Not tried:** a real headset, H3MP2 online, apptest's whole suite, long sessions, pressing anything in TUNR.
+`version.sh` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.
 
-**Still made for one mod per library:** the log tag, `ModHost`, icons and models built into a mod (`VendoIcon`, `ModelFiles`), the mod's id in
-`WristMenu`. `Config` and `SaveData` weren't checked. A mod can't be told apart in the log yet.
+.NET takes about 0.7 s to start, and mods 1 to 4 s more: code is compiled when it first runs, so a first time can also take longer than with
+NativeAOT.
 
-**Size:** 47 MB, of which H3Lib is 20 MB and .NET 26 MB, with nothing left out yet.
+**Not tried:** a real headset, H3MP2 online, long sessions, real hands, `hub_board=off`, two mods with buttons on the wrist menu, a mod that
+needs a newer H3Lib, C# MODR, TIMR, TWEAKR and Sandbox Vendo of this kind (they build).
+
+**Size:** 15 MB to download, 47 MB installed, of which H3Lib is 20 MB. Nothing is left out yet. The file is there four times: twice in the
+mod folders, once as the loader's copy, and unpacked.

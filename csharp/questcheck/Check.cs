@@ -28,6 +28,7 @@ static unsafe class SharedHost
         public delegate* unmanaged<int, byte*, void> Report;
         public delegate* unmanaged<delegate* unmanaged<void>, int, int*, int> Storm;
         public delegate* unmanaged<int> StillOurs;
+        public int Finished;
     }
 #pragma warning restore CS0649
 
@@ -91,6 +92,7 @@ static unsafe class SharedHost
         Check("H3Lib.dll, loaded from memory as a mod is", CompileH3Lib);
         Check("threads of the game in C#, stopped by its collector, while .NET collects", Storm);
         Check("its signals are left alone", () => host->StillOurs() == 1);
+        host->Finished = 1;
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -115,7 +117,8 @@ static unsafe class SharedHost
         foreach (Type type in library.GetTypes().Where(t => t.Namespace?.StartsWith("H3Lib") == true && !t.ContainsGenericParameters))
             foreach (MethodInfo method in type.GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance))
             {
-                if (method.IsAbstract || method.ContainsGenericParameters || method.GetMethodBody() == null) continue;
+                // A DllImport has nothing to compile, and asking for its body throws.
+                if (method.IsAbstract || method.ContainsGenericParameters || method.Attributes.HasFlag(MethodAttributes.PinvokeImpl)) continue;
                 try { RuntimeHelpers.PrepareMethod(method.MethodHandle); compiled++; }
                 catch (Exception e) { errors.Add($"{type.Name}.{method.Name}: {e.GetType().Name}: {e.Message}"); }
             }

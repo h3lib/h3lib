@@ -15,6 +15,12 @@ It can't tell whether .NET gets on with the game itself, nor whether the game st
 .\csharp\questcheck\build.ps1      # build\questcheck.apk, signed with a key that it makes in build\key
 ```
 
+## Tested
+
+2026-12-27, in Venture without the game (`build.ps1 -Venture`, `venture.sh`): 0 failed, four times. .NET started in 0.2 s, 1335 methods of H3Lib
+compiled in 2.5 s, and about 2550 stops during 600,000 calls into C# did no harm. Without `our_sigaction` in `host.c` it crashed within a second,
+so the check does see that problem. Venture runs only the library: the window and installing the `.apk` are **not tried**, and neither is a headset.
+
 ## On the headset (Quest 3 or 3S, as the game needs)
 
 1. Turn on developer mode in the Meta Horizon app on the phone, connect the Quest by USB and allow USB debugging in the headset.

@@ -42,6 +42,12 @@ static void line(bool ok, const char* form, ...) {
 
 static void report(int ok, const char* text) { line(ok, "%s", text); }
 
+static double now(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec * 1000.0 + t.tv_nsec / 1e6;
+}
+
 // ---- What the game's garbage collector does: SIGPWR stops a thread inside the handler, SIGXCPU lets it go on
 
 static sem_t stopped;
@@ -93,10 +99,11 @@ static int storm(void (*work)(void), int milliseconds, int* calls) {
     storm_work = work;
     storm_over = false;
     storm_calls = 0;
-    int began = stop_count, rounds = milliseconds / 4;
+    int began = stop_count;
+    double over = now() + milliseconds;
     bool ok = true;
     for (int i = 0; i < THREADS; i++) pthread_create(&threads[i], NULL, storm_thread, NULL);
-    for (int r = 0; r < rounds && ok; r++) {
+    while (ok && now() < over) {
         for (int i = 0; i < THREADS; i++) pthread_kill(threads[i], SIGPWR);
         struct timespec until;
         clock_gettime(CLOCK_REALTIME, &until);
@@ -118,6 +125,7 @@ typedef struct {
     void (*report)(int ok, const char* text);
     int (*storm)(void (*work)(void), int milliseconds, int* calls);
     int (*still_ours)(void);
+    int finished;
 } Host;
 
 static int still_ours_int(void) { return still_ours(); }
@@ -128,12 +136,6 @@ static const char* property(const char* name) {
     char* v = value[at++ & 3];
     if (__system_property_get(name, v) <= 0) strcpy(v, "?");
     return v;
-}
-
-static double now(void) {
-    struct timespec t;
-    clock_gettime(CLOCK_MONOTONIC, &t);
-    return t.tv_sec * 1000.0 + t.tv_nsec / 1e6;
 }
 
 // A loader copies a mod into the app's own folder and opens it there, as nothing can be opened from /sdcard.
@@ -148,7 +150,7 @@ static bool copy(const char* from, const char* to) {
 }
 
 static void run(const char* reports) {
-    static Host host = { report, storm, still_ours_int };
+    static Host host = { report, storm, still_ours_int, 0 };
     char path[512], environment[32];
     if (reports) {
         snprintf(path, sizeof path, "%s/report.txt", reports);
@@ -179,6 +181,7 @@ static void run(const char* reports) {
     double began = now();
     load();
     line(true, "load() took %.0f ms with the checks in it", now() - began);
+    line(host.finished, "all checks in C# were run");
     line(still_ours(), "the signals 30 and 24 still go to the game's collector");
     late_load();
 end:

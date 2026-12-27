@@ -86,9 +86,6 @@ D:\H3VR2\tools\test-queue.ps1 -Who 'Toppings' -About 'keeping an item' { param($
 - Leave out `-Run`: you get the next free number, and `run 188: our turn` says which. Several starts in one script: `-Runs 3`.
 - Start it in the background, as the wait can be long (60 minutes at most, `-Wait`). While you are in line you can edit, but **don't build a mod
   that your run will use** and don't close your session. To leave the line, stop your own process.
-- Every run also opens a window on the first desktop, with a camera to fly around the game (`csharp/freecam`); the owner wants that. It costs frame time while it is
-  open: use `-NoFreecam` for runs that measure the frame rate, and only for those. A run script of your own calls `Start-Freecam` and
-  `Stop-Freecam` from `tools/freecam.ps1`.
 - It always is the copy in `D:\H3VR2\tools`, also from a worktree or another project. `run-sim-test.ps1` refuses to run outside a turn.
 - `a run was cut off`: nobody goes on until the game is as it was. If it was yours, clean up (next section), then `test-queue.ps1 -Clear`. If not,
   ask that session or the owner; don't clear another's run, and don't delete files in `test-backup\queue`.

@@ -80,8 +80,8 @@ D:\H3VR2\tools\test-queue.ps1                    # who is testing and who is nex
 D:\H3VR2\tools\test-queue.ps1 -Who 'Toppings' -About 'keeping an item' { param($Run) .\testitems\try.ps1 -Run $Run }     # any other script
 ```
 
-- Say with `-Who` which session you are and with `-About` why you test, in words the owner understands: the small window at the top right shows
-  them, with the step, what it tests and who is next. New steps in apptest announce themselves: give them an `About` in `RunSlow`.
+- Say with `-Who` which session you are and with `-About` why you test, in words the owner understands: the small window on the second desktop
+  (only one, the newest run's) shows them, with the step, what it tests and who is next. New steps in apptest announce themselves: give them an `About` in `RunSlow`.
 - Leave out `-Run`: you get the next free number, and `run 188: our turn` says which. Several starts in one script: `-Runs 3`.
 - Start it in the background, as the wait can be long (60 minutes at most, `-Wait`). While you are in line you can edit, but **don't build a mod
   that your run will use** and don't close your session. To leave the line, stop your own process.

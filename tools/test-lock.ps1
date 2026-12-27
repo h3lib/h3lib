@@ -1,5 +1,5 @@
 # The line of test runs, so that sessions don't start the game over each other. For scripts; by hand it's test-queue.ps1. Dot-source it, then:
-#   $turn = Enter-TestQueue <who> <about> [-Run 0] [-Runs 1] [-Wait 60]    waits for our turn. $turn.Run is the run's number, a free one with -Run 0.
+#   $turn = Enter-TestQueue <who> <about> [-Run 0] [-Runs 1] [-Wait 60]    waits for our turn. $turn.Run is the run's number, a free one with -Run 0 or if it's taken.
 #                                                                         Throws when there won't be a turn.
 #   Exit-TestQueue $turn [-CutOff]    lets the next one go. With -CutOff nobody goes until the game was put back and test-queue.ps1 -Clear.
 # Inside a turn (also in a script that one starts) Enter gives the same turn at once, with Own = $false, and Exit does nothing.
@@ -46,6 +46,11 @@ function Enter-TestQueue([string]$Who, [string]$About, [int]$Run = 0, [int]$Runs
         return [pscustomobject]@{ Own = $false; Run = $Run; file = $t.file }
     }
     $turn = Use-QueueLock {
+        # Two sessions that pick the same number would write over each other's log.
+        if ($Run -and ((Test-Path "$testBackup\run$Run.log") -or (Get-TestQueue | Where-Object { $Run -ge $_.run -and $Run -lt $_.run + $_.runs }))) {
+            Write-Host "run $Run is taken; using the next free number"
+            $Run = 0
+        }
         if (-not $Run) {
             $used = @(Get-ChildItem $testBackup -Filter 'run*' | ForEach-Object { if ($_.Name -match '^run(\d+)(-(\d+))?') { [int]$Matches[1]; if ($Matches[3]) { [int]$Matches[3] } } }) +
                 @(Get-TestQueue | ForEach-Object { $_.run + $_.runs - 1 })

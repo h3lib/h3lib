@@ -53,7 +53,8 @@ public static class SecondDesktop
         return result;
     }
 
-    public static int Move(int process)
+    // With always, to the second desktop even if that is the one in front.
+    public static int Move(int process, bool always)
     {
         var windows = new List<IntPtr>();
         EnumWindows((w, a) => { uint p; GetWindowThreadProcessId(w, out p); if (p == process && IsWindowVisible(w) && !moved.Contains(w)) windows.Add(w); return true; }, IntPtr.Zero);
@@ -71,7 +72,7 @@ public static class SecondDesktop
         IntPtr current, target;
         manager.GetCurrentDesktop(out current);
         Marshal.ThrowExceptionForHR(desktops.GetAt(1, ref id, out target));
-        if (target == current) Marshal.ThrowExceptionForHR(desktops.GetAt(count > 2 ? 2 : 0, ref id, out target));   // they are on the second
+        if (target == current && !always) Marshal.ThrowExceptionForHR(desktops.GetAt(count > 2 ? 2 : 0, ref id, out target));   // they are on the second
 
         int done = 0;
         foreach (IntPtr w in windows)
@@ -176,7 +177,7 @@ public static class ProgramSpeaker
 }
 '@
 
-function Move-ToSecondDesktop([int]$ProcessId) { try { [SecondDesktop]::Move($ProcessId) } catch { Write-Host "couldn't move the window: $($_.Exception.Message)"; 0 } }
+function Move-ToSecondDesktop([int]$ProcessId, [switch]$Always) { try { [SecondDesktop]::Move($ProcessId, $Always) } catch { Write-Host "couldn't move the window: $($_.Exception.Message)"; 0 } }
 function Set-Mute([int]$ProcessId) { try { [ProgramSound]::Mute($ProcessId) } catch { Write-Host "couldn't mute: $($_.Exception.Message)"; 0 } }
 function Set-Speaker([int]$ProcessId, [string]$Name) {
     try {

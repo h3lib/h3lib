@@ -1,11 +1,12 @@
 # A small window that says what a test run is doing: the step, what it tests, the last check, and when it's safe to play again.
+# There is only one, on the second virtual desktop, where the game is too: a new run's window takes the place of the last one.
 # It runs as its own process and only reads two files, so closing it does nothing to the test. It never takes the keyboard.
 # Dot-source this file, then:
 #   Start-TestWindow <log> <title> <about> <seconds at most> [<text in the log that ends it>]     Set-TestStatus <log> <text>     Stop-TestWindow <log> <good?> <text>
 # The steps come from the game's log, from any mod that writes them like apptest:
 #   [AppTest] now testing 4/17 sound: GameSound at places in the world      [AppTest] ok: ...      [AppTest] FAILED: ...
 # With a good end it closes by itself after half a minute; otherwise it stays.
-param([string]$WindowForLog)
+param([string]$WindowForLog, [string]$WindowId)
 
 function Set-TestStatus([string]$Log, [string]$Text, [string]$Kind = 'now') {
     # A test must never fail because of its window.
@@ -21,7 +22,9 @@ function Start-TestWindow([string]$Log, [string]$Title, [string]$About, [int]$Li
         Set-TestStatus $Log $PID 'owner'
         Set-TestStatus $Log (Get-Date).Ticks 'start'
         Set-TestStatus $Log 'Getting ready: installing the test mods and starting the game'
-        Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\test-window.ps1`"", '-WindowForLog', "`"$Log`""
+        $id = [guid]::NewGuid().ToString()
+        [IO.File]::WriteAllText("$PSScriptRoot\..\test-backup\window.txt", $id)
+        Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\test-window.ps1`"", '-WindowForLog', "`"$Log`"", '-WindowId', $id
     } catch { Write-Host "no test window: $($_.Exception.Message)" }
 }
 function Stop-TestWindow([string]$Log, [bool]$Good, [string]$Text) { Set-TestStatus $Log $Text $(if ($Good) { 'good' } else { 'bad' }) }
@@ -29,6 +32,7 @@ function Stop-TestWindow([string]$Log, [bool]$Good, [string]$Text) { Set-TestSta
 if (-not $WindowForLog) { return }
 
 . "$PSScriptRoot\test-lock.ps1"
+. "$PSScriptRoot\quiet-window.ps1"
 Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
@@ -36,8 +40,8 @@ public class QuietForm : Form
 {
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();   // or Windows stretches it, and the text is blurry
     protected override bool ShowWithoutActivation { get { return true; } }
-    // Never active, on top, and not in the taskbar.
-    protected override CreateParams CreateParams { get { var p = base.CreateParams; p.ExStyle |= 0x08000000 | 0x8 | 0x80; return p; } }
+    // Never active, and on top. Not a tool window (0x80): Windows can't move those to another desktop.
+    protected override CreateParams CreateParams { get { var p = base.CreateParams; p.ExStyle |= 0x08000000 | 0x8; return p; } }
 }
 '@
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -48,7 +52,9 @@ $g = [Drawing.Graphics]::FromHwnd([IntPtr]::Zero); $scale = $g.DpiX / 96; $g.Dis
 $white = [Drawing.Color]::FromArgb(235, 235, 235); $grey = [Drawing.Color]::FromArgb(160, 160, 160)
 $green = [Drawing.Color]::FromArgb(120, 200, 130); $red = [Drawing.Color]::FromArgb(240, 120, 110)
 $form = New-Object QuietForm
-$form.FormBorderStyle = 'FixedToolWindow'
+$form.FormBorderStyle = 'FixedSingle'
+$form.MaximizeBox = $form.MinimizeBox = $form.ShowIcon = $false
+$form.Opacity = 0   # until it is on its desktop
 $form.StartPosition = 'Manual'
 $form.BackColor = [Drawing.Color]::FromArgb(24, 24, 24)
 $form.ClientSize = New-Object Drawing.Size ([int](400 * $scale)), ([int](256 * $scale))
@@ -74,7 +80,7 @@ $fail = Add-Line 178 18 9 $red
 $next = Add-Line 202 18 9 $grey
 $note = Add-Line 226 18 9 $white
 
-$s = @{ logs = @($WindowForLog); looked = $null; offsets = @{}; rest = @{}; ok = 0; failed = 0; limit = 0; stopOn = ''; owner = 0; start = Get-Date; end = $null; good = $false; tests = $false }
+$s = @{ logs = @($WindowForLog); looked = $null; tries = 0; offsets = @{}; rest = @{}; ok = 0; failed = 0; limit = 0; stopOn = ''; owner = 0; start = Get-Date; end = $null; good = $false; tests = $false }
 
 # The new whole lines of a file that something else is writing, or may delete.
 function Read-New([string]$Path) {
@@ -127,6 +133,9 @@ function Set-End([bool]$Good, [string]$Text) {
 }
 
 function Update-Window {
+    if ([IO.File]::ReadAllText("$PSScriptRoot\..\test-backup\window.txt") -ne $WindowId) { $form.Close(); return }
+    # Windows knows it only a moment after it is made. With one desktop it stays on that.
+    if ($form.Opacity -eq 0 -and $form.Visible -and ((Move-ToSecondDesktop $PID -Always) -or ++$s.tries -ge 10)) { $form.Opacity = 1 }
     foreach ($line in Read-New "$WindowForLog.status.txt") {
         $kind, $text = $line -split ': ', 2
         switch ($kind) {
@@ -164,5 +173,4 @@ $timer = New-Object Windows.Forms.Timer
 $timer.Interval = 300
 $timer.add_Tick({ try { Update-Window } catch { $last.Text = "test window: $($_.Exception.Message)" } })
 $timer.Start()
-Update-Window
 [Windows.Forms.Application]::Run($form)

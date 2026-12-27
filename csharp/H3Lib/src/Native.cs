@@ -22,8 +22,12 @@ internal static unsafe class Native
     [DllImport("libdl.so")]
     public static extern nint dlsym(nint handle, byte* name);
 
-    // In native/original.c, linked into every mod.
+    // In native/original.c, linked into every mod; a library of its own for the shared runtime.
+#if H3LIB_SHARED
+    [DllImport("liboriginal.so")]
+#else
     [DllImport("__Internal")]
+#endif
     public static extern nint h3lib_invoke_real();
 
     public const int RTLD_NOW = 2, RTLD_NOLOAD = 4;

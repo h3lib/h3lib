@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The real TUNR, unchanged, as a DLL that uses the shared H3Lib. -->
+  <PropertyGroup>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\tunr\src\**\*.cs" />
+    <ProjectReference Include="..\H3Lib\H3Lib.csproj" />
+  </ItemGroup>
+</Project>

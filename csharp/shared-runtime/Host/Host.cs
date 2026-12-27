@@ -60,7 +60,30 @@ public static unsafe class Host
             return $"40 MB made and collected in {watch.ElapsedMilliseconds} ms, {GC.GetTotalMemory(true) / 1048576f:0.0} MB left";
         });
         Try("tasks", () => Later.Thread().Result);
+        Try("H3Lib", () => StartH3Lib(mods + "/h3"));
         callback = (nint)(delegate* unmanaged<void>)&FromTheGame;
+    }
+
+    // What ModHost does for each mod today, once for all of them.
+    static string StartH3Lib(string mods)
+    {
+        var watch = Stopwatch.StartNew();
+        H3Lib.Log.SetTag("SharedRt");
+        if (!H3Lib.Il2Cpp.Init()) throw new Exception("il2cpp isn't there");
+        H3Lib.GameTask.Start();
+        string started = "";
+        foreach (string file in Directory.GetFiles(mods, "*.dll").Order())
+        {
+            foreach (Type type in AssemblyLoadContext.Default.LoadFromAssemblyPath(file).GetTypes().Where(t => t.IsSubclassOf(typeof(H3Lib.Mod))))
+            {
+                var mod = (H3Lib.Mod)Activator.CreateInstance(type)!;
+                mod.Id = Path.GetFileNameWithoutExtension(file).ToLowerInvariant();
+                mod.Version = "0";
+                H3Lib.Il2Cpp.WithThread(() => { mod.RunSetup(); mod.RunLoad(); mod.RunLateLoad(); });
+                started += $" {mod.Id}";
+            }
+        }
+        return $"H3Lib {H3Lib.H3LibInfo.Version} with{started}, in {watch.ElapsedMilliseconds} ms";
     }
 
     static long Sum(int steps)
@@ -85,7 +108,7 @@ public static unsafe class Host
     {
         Try("a call from a native thread", () => { GC.Collect(); return $"thread {Environment.CurrentManagedThreadId}"; });
         // The game goes on; collect now and then to see whether both get along.
-        for (int i = 0; i < 60; i++)
+        for (int i = 0; i < 75; i++)
         {
             Thread.Sleep(1000);
             for (int n = 0; n < 50_000; n++) GC.KeepAlive(new byte[200]);

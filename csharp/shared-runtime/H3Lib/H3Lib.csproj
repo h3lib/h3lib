@@ -2,6 +2,7 @@
   <!-- The real H3Lib as one DLL, from the same sources that are compiled into each mod today. -->
   <PropertyGroup>
     <ImplicitUsings>disable</ImplicitUsings>
+    <DefineConstants>$(DefineConstants);H3LIB_SHARED</DefineConstants>
     <DebugType>none</DebugType>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>

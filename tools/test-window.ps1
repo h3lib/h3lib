@@ -23,7 +23,7 @@ function Start-TestWindow([string]$Log, [string]$Title, [string]$About, [int]$Li
         Set-TestStatus $Log (Get-Date).Ticks 'start'
         Set-TestStatus $Log 'Getting ready: installing the test mods and starting the game'
         $id = [guid]::NewGuid().ToString()
-        [IO.File]::WriteAllText("$PSScriptRoot\..\test-backup\window.txt", $id)
+        [IO.File]::WriteAllText("D:\H3VR2\test-backup\window.txt", $id)
         Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\test-window.ps1`"", '-WindowForLog', "`"$Log`"", '-WindowId', $id
     } catch { Write-Host "no test window: $($_.Exception.Message)" }
 }
@@ -133,7 +133,7 @@ function Set-End([bool]$Good, [string]$Text) {
 }
 
 function Update-Window {
-    if ([IO.File]::ReadAllText("$PSScriptRoot\..\test-backup\window.txt") -ne $WindowId) { $form.Close(); return }
+    if ([IO.File]::ReadAllText("D:\H3VR2\test-backup\window.txt") -ne $WindowId) { $form.Close(); return }
     # Windows knows it only a moment after it is made. With one desktop it stays on that.
     if ($form.Opacity -eq 0 -and $form.Visible -and ((Move-ToSecondDesktop $PID -Always) -or ++$s.tries -ge 10)) { $form.Opacity = 1 }
     foreach ($line in Read-New "$WindowForLog.status.txt") {

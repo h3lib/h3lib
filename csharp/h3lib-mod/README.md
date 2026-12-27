@@ -68,6 +68,7 @@ page that fails says so on that page. It works only while a player is within 5 m
 | 274 | 20261210B, H3MP2's | Hub Board; next to TUNR, TESTR, MODR, Cursed, Raid Profiler, Sandbox Vendo | 0 failed |
 | 275 | 20261221A, Holster | the same, with Caleb's guns and H3MP2 1.0.1 (off) too | 0 failed |
 | 276 | 20261210B, H3MP2's | apptest, whole suite, next to the mods of 274 | 0 failed |
+| 293 | 20261221A, Holster | the mod of the first-mod guide, all built from a fresh clone | its app works |
 
 `tools/test-version.ps1` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.
 

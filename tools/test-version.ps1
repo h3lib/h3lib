@@ -3,8 +3,9 @@
 #   -Game 200609-...        the game's folder       -Run 180            number of the log: test-backup\run180.log
 #   -Install <qmod>,...     mods for the run; the ones the user has there are left out      -Cfg 'only=hands'   apptest.cfg
 #   -StopOn 'text'          ends the run            -Keep h3dump.json   files to take out of ModData, to test-backup\run180-<name>
+#   -Files @{'h3mp2.cfg'='mode=off'}   settings of other mods; always this one with H3MP2, or it goes online
 param([string]$Game = '200609-29392968997050072', [int]$Run, [string[]]$Install = @(), [string]$Cfg, [string]$StopOn = '[AppTest] app test done',
-    [string[]]$Keep = @(), [int]$Limit = 300, [switch]$Restore)
+    [string[]]$Keep = @(), [hashtable]$Files = @{}, [int]$Limit = 300, [switch]$Restore)
 $ErrorActionPreference = 'Stop'
 if (Get-Process *venture*, Holster -ErrorAction SilentlyContinue) { 'Venture or Holster is open; not testing'; return }
 $name = "com.rustltd.h3vr2@$Game"; $data = (Get-Item "$env:LOCALAPPDATA\Venture\data\users\*\$name").FullName
@@ -53,6 +54,8 @@ try {
     $env:DOTNET_NOLOGO = 1
     foreach ($q in $Install) { D:\dotnet\dotnet.exe D:\Holster\src\Holster.Cli\bin\Debug\net10.0\holster.dll install $q --data $name | Select-String '^Done' | ForEach-Object Line }
     if ($Cfg) { ($Cfg -split ';') | Set-Content "$md\apptest.cfg" -Encoding ascii }
+
+    foreach ($f in $Files.Keys) { ($Files[$f] -split ';') | Set-Content "$md\$f" -Encoding ascii }
 
     $log = "$backup\run$Run.log"
     $sim = Get-ChildItem 'C:\Program Files\MetaXRSimulator' -Directory | Sort-Object Name -Descending | Select-Object -First 1

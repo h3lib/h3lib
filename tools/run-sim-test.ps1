@@ -9,6 +9,7 @@
 #   -Remove takes installed mods out first (by id), e.g. the C++ sandboxvendo when testing the C# one.
 #   -Quiet (needs -StopOn) shows the game on the second virtual desktop and plays it on -Speaker, so the PC stays usable. It runs a
 #   copy of Venture's runtime, test-backup\venture, as Windows remembers a program's output by its path.
+# It only runs inside a turn of the test queue: test-queue.ps1 -Who <who> -About <what> { .\run-sim-test.ps1 ... }
 # ModData is not put back afterwards: back it up before, restore it after (restore-mods.ps1).
 # The player's save is: the game saves while it runs, so it is copied to test-backup\saves\<time> first and
 # put back when the game has exited. The last 10 copies are kept.
@@ -28,6 +29,7 @@ $ErrorActionPreference = 'Stop'
 $app = Get-ChildItem "$env:LOCALAPPDATA\Venture\data\users\*\com.rustltd.h3vr2@*" -Directory | Select-Object -First 1
 $md = Join-Path $app.FullName 'external\ModData\com.rustltd.h3vr2'
 $game = Get-ChildItem 'D:\Venture Games\com.rustltd.h3vr2' -Directory | Where-Object Name -like '*-*' | Select-Object -First 1
+if (-not $env:H3VR2_TEST_TURN) { throw 'start this through tools\test-queue.ps1, so that sessions do not test over each other' }
 if (Get-Process venture, venture-runtime -ErrorAction SilentlyContinue) { throw "Venture is running; close it first" }
 
 foreach ($id in $Remove) {

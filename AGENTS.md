@@ -8,6 +8,7 @@ Read this whole file first. On the owner's PC also read `HANDOFF.md` (not on Git
 1. **Never push, publish or install into the owner's game without their yes.** `HANDOFF.md` says how to push; never push that file.
 2. **Never run the game while the owner plays.** Don't close their Venture; ask. Stop only processes you started.
 3. **After every test run the save, mods and settings must be as before.** `tools/test-run.ps1` does it and prints it. Read those lines.
+   **Every test that starts the game goes through the test queue** (below), from every session and project. Never start the game around it.
 4. Never touch passwords or one-time codes. Leave untracked files you didn't make alone, and don't commit them: use `git add <file>`, not `git add .`.
 5. **Never claim what you didn't see.** "It builds" is not "it works". Say which was checked: built, run in the simulator, or tried by hand.
 6. Don't edit `csharp/H3Lib/generated/`; it comes from `tools/gen_wrappers.py`.
@@ -47,6 +48,7 @@ grep -rn "LoadWithDefaultRound" csharp/*/src docs/guide               # who uses
 .\tools\test-run.ps1 -Run 156 -Without testr,modrcs,hubboard,raidprof -Cfg 'damage=on' -Limit 280   # the whole suite; about 3 minutes
 .\tools\test-run.ps1 -Run 157 -Extra D:\H3VR2\csharp\testr -Press 'TESTR|Press me'
 python tools\gen_guide.py metadata\h3dump.json                  # after changing notes
+python tools\gen_functions.py                                   # after changing public functions or their comments in csharp\H3Lib\src
 ```
 
 - `test-run.ps1` uses game 20261210B. `test-version.ps1` runs mods you name on another version (20261221A) and puts its data folder back. If it was cut
@@ -60,7 +62,7 @@ python tools\gen_guide.py metadata\h3dump.json                  # after changing
   an app of the same name, and the second never appears.
 - The game runs from a copy of Venture's runtime, `test-backup\venture`, on the second virtual desktop, with its sound on S/PDIF, so the owner can use the
   PC. The headset may give a moment of sound at the start. How: `tools/quiet-window.ps1`, and `-Quiet` in `run-sim-test.ps1`.
-- Run tests in the background and wait for the end. Use a new run number each time; the logs are your evidence.
+- Run tests in the background and wait for the end. Every run has a new number; the logs are your evidence.
 - One group only, in about a minute: `-Cfg 'only=hands'`; the names are in `RunSlow` in `AppTestMod.cs`. The whole suite still has to pass at the end.
 - Good: `app test done, 0 failed`, and `True` for every "matches backup", "same" and "save is as before".
 - `app test done` never appeared: look for `load failed`, `signal 6` or `Fatal` in the log, and at the last line your mod wrote.
@@ -69,6 +71,25 @@ python tools\gen_guide.py metadata\h3dump.json                  # after changing
 - `settings changed since the backup; not testing`: the owner changed a setting or has a new mod. Look which `.cfg` it is. If a mod of theirs
   wrote it, copy that one file to `test-backup\cfg-before-tweakr` and tell them. Never change or delete theirs to get past this.
 - Errors with "on purpose" in them are part of the tests.
+
+## The test queue: one run at a time
+
+Several sessions work here at once, and two runs at the same time spoil each other's save and mods. So they stand in line:
+
+```powershell
+D:\H3VR2\tools\test-queue.ps1                    # who is testing and who is next
+.\tools\test-run.ps1 -Who 'Guide' -About 'does the bolt lock' -Cfg 'only=parts'     # stands in line by itself; so does test-version.ps1
+D:\H3VR2\tools\test-queue.ps1 -Who 'Toppings' -About 'keeping an item' { param($Run) .\testitems\try.ps1 -Run $Run }     # any other script
+```
+
+- Say with `-Who` which session you are and with `-About` why you test, in words the owner understands: the small window on the second desktop
+  (only one, the newest run's) shows them, with the step, what it tests and who is next. New steps in apptest announce themselves: give them an `About` in `RunSlow`.
+- Leave out `-Run`: you get the next free number, and `run 188: our turn` says which. Several starts in one script: `-Runs 3`.
+- Start it in the background, as the wait can be long (60 minutes at most, `-Wait`). While you are in line you can edit, but **don't build a mod
+  that your run will use** and don't close your session. To leave the line, stop your own process.
+- It always is the copy in `D:\H3VR2\tools`, also from a worktree or another project. `run-sim-test.ps1` refuses to run outside a turn.
+- `a run was cut off`: nobody goes on until the game is as it was. If it was yours, clean up (next section), then `test-queue.ps1 -Clear`. If not,
+  ask that session or the owner; don't clear another's run, and don't delete files in `test-backup\queue`.
 
 ## A test run isn't over until the game is put back
 

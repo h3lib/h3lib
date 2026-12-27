@@ -46,6 +46,29 @@ public static class GameMaterial
         else material.DisableKeyword("_EMISSION");
     }
 
+    // Bumps, and how rough and metal it is from place to place; null for neither. From GameTexture with TextureKind.Normal and
+    // RoughMetal. Call it after Set, whose roughness and metal are multiplied by what is in the picture: give 1 and 1.
+    // The mesh needs tangents for the bumps, which GameModel makes.
+    public static void SetMaps(UnityEngine.Material material, UnityEngine.Texture2D? normal, UnityEngine.Texture2D? roughMetal)
+    {
+        if (!material.HasProperty("_PbrMap") || !material.HasProperty("_BumpMap")) return;
+        bool on = normal is not null || roughMetal is not null, had = material.IsKeywordEnabled("_NORMALMAP") && material.IsKeywordEnabled("_BASEALPHAMODE_PBRMAP");
+        if (!on && !had) return;
+        if (!UnityAsset.IsAlive(flat)) flat = GameTexture.Numbers(4, 4, Enumerable.Repeat(new Color32 { r = 128, g = 128, b = 128, a = 128 }, 16).ToArray(), "H3Lib flat");
+        if (!UnityAsset.IsAlive(white)) white = GameTexture.Numbers(4, 4, Enumerable.Repeat(new Color32 { r = 255, g = 255, b = 255, a = 255 }, 16).ToArray(), "H3Lib white");
+        material.SetTexture("_BumpMap", normal ?? flat);
+        material.SetTexture("_PbrMap", roughMetal ?? white);
+        // The game's build has these two together, with and without glow, and few other sets of switches.
+        foreach (string? name in material.shaderKeywords?.ToArray() ?? [])
+            if (name != null && name != "_EMISSION") material.DisableKeyword(name);
+        material.EnableKeyword("_BASEALPHAMODE_PBRMAP");
+        material.EnableKeyword("_NORMALMAP");
+        SetFloat(material, "_BASEALPHAMODE", 2);
+        SetFloat(material, "_BumpScale", 1);
+    }
+
+    static UnityEngine.Texture2D? flat, white;
+
     public static void Free(UnityEngine.Material material) => UnityAsset.Destroy(material);
 
     // Whether it can still be drawn. The game may have unloaded what we borrowed it from.

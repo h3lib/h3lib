@@ -1,0 +1,25 @@
+# Its front is where z points away from. Round bumps on the last two, lit alike. Shiny at the top, matt below; metal on the left.
+mtllib panel.mtl
+vt 0 0
+vt 1 0
+vt 1 1
+vt 0 1
+vn 0 0 -1
+v 0.32 -0.1 0
+v 0.12 -0.1 0
+v 0.12 0.1 0
+v 0.32 0.1 0
+usemtl plain
+f -4/1/1 -3/2/1 -2/3/1 -1/4/1
+v 0.10 -0.1 0
+v -0.10 -0.1 0
+v -0.10 0.1 0
+v 0.10 0.1 0
+usemtl png
+f -4/1/1 -3/2/1 -2/3/1 -1/4/1
+v -0.12 -0.1 0
+v -0.32 -0.1 0
+v -0.32 0.1 0
+v -0.12 0.1 0
+usemtl ktx
+f -4/1/1 -3/2/1 -2/3/1 -1/4/1

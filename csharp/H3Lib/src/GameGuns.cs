@@ -270,6 +270,14 @@ public static unsafe class GameGuns
         return added;
     }
 
+    // Fills one that isn't in a gun, or is: with this kind, else the kind in it or its usual one.
+    public static int FillUp(Magazine magazine, ItemDef? round = null)
+    {
+        ItemDef? kind = round ?? First(magazine);
+        if (kind == null && GameItems.Of(magazine.gameObject!)?.GetProperty<ItemRoundContainerDef>() is { } def && !def._defaultRound.IsEmpty) kind = def._defaultRound.Asset;
+        return kind == null ? 0 : Fill(magazine, kind);
+    }
+
     // Pulls the bolt all the way back, as a player does with the handle, and its spring closes it in the next
     // moments: that throws out what is in the chamber, takes a round from the magazine and cocks the gun. False for
     // guns without such a bolt.
@@ -286,15 +294,20 @@ public static unsafe class GameGuns
         foreach (Magazine magazine in Magazines(gun))
         {
             ItemDef? kind = round ?? First(magazine) ?? Usual(gun);
-            if (kind == null) continue;
-            for (int i = 0; i < 1000; i++)
-            {
-                RoundData made = NewRound(kind);
-                if (!magazine.CanLoadRound(made)) break;
-                // At the far end: the bolt may just be taking the first one.
-                magazine.RoundHolder!.LoadRound(made, magazine.RoundCount());
-                added++;
-            }
+            if (kind != null) added += Fill(magazine, kind);
+        }
+        return added;
+    }
+
+    static int Fill(Magazine magazine, ItemDef kind)
+    {
+        int added = 0;
+        for (; added < 1000; added++)
+        {
+            RoundData made = NewRound(kind);
+            if (!magazine.CanLoadRound(made)) break;
+            // At the far end: the bolt may just be taking the first one.
+            magazine.RoundHolder!.LoadRound(made, magazine.RoundCount());
         }
         return added;
     }
@@ -323,7 +336,14 @@ public static unsafe class GameGuns
             .Select(i => (Item: i, Def: i.GetProperty<ItemRoundContainerDef>()!))
             .Where(m => !m.Def._type.IsEmpty && fits.Contains(m.Def._type.RefId))
             .OrderBy(m => MathF.Abs(m.Def.Capacity - usual)).FirstOrDefault().Item;
-        if (item == null) return null;
+        return item == null ? null : AddMagazine(gun, item);
+    }
+
+    // This one. Null if there is no empty place for a magazine or it doesn't fit.
+    public static Magazine? AddMagazine(FirearmBase gun, ItemDef item)
+    {
+        MagazineWell? well = Real(gun.GetMagazineWells()).FirstOrDefault(w => w.CurrentMagazine == null);
+        if (well == null) return null;
         GameObject? made = GameItems.Spawn(item, well.transform!.position, well.transform.rotation);
         Magazine? magazine = made?.GetComponentInChildren<Magazine>();
         if (magazine != null && well.TryInsertMagazine(magazine, 1, true))

@@ -18,6 +18,9 @@ public sealed class ModelPart
     public string Name;
     public Color Color;
     public UnityEngine.Texture2D? Texture;    // from GameTexture; multiplied by the colour
+    // Its bumps, and red: shade, green: roughness, blue: metal; from GameTexture with a TextureKind. The picture's roughness and
+    // metal are multiplied by the two below.
+    public UnityEngine.Texture2D? NormalMap, RoughMetalMap;
     public float Roughness = 0.8f;            // 0 is like a mirror, 1 is matt
     public float Metal;                       // 0 or 1
     public Color Glow;                        // the colour it gives off by itself
@@ -33,6 +36,9 @@ public sealed class ModelPart
     // The picture a model file asks for, until it is made into a texture.
     internal string? TextureName;
     internal byte[]? TextureFile;
+    internal (string Name, byte[] File)? NormalFile, RoughFile, MetalFile;
+
+    internal bool HasNormalMap => NormalMap is not null || NormalFile != null;
 
     public ModelPart(Color color, string name = "part")
     {

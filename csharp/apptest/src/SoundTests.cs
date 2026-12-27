@@ -27,7 +27,9 @@ static class SoundTests
         PlayingSound both = tone.Play(0.1f, 2);
         check($"in both ears: volume {both.Volume:0.00}, pitch {both.Pitch:0.00}", both.IsPlaying && tone.IsPlaying && Near(both.Volume, 0.1f) && Near(both.Pitch, 2));
 
-        var close = (OwnSound)tone.PlayAt(head + new Vector3(0, 0, 0.5f), 0.1f);
+        // A loop, as the first run of the code below can take longer than the tone.
+        var close = (OwnSound)tone.PlayAt(head + new Vector3(0, 0, 0.5f), 0.1f, loop: true);
+        PlayingSound ends = tone.PlayAt(head + new Vector3(0, 0, 0.5f), 0.1f);
         var middle = (OwnSound)tone.PlayAt(head + new Vector3(0, 0, 10), 0.1f, loop: true);
         var away = (OwnSound)tone.PlayAt(head + new Vector3(0, 0, 60), 0.1f, loop: true);
         PlayingSound still = tone.PlayAt(head, 0.1f);
@@ -46,16 +48,17 @@ static class SoundTests
         });
         GameLoop.After(0.8f, () =>
         {
-            check("ended by themselves, but not the loops or the paused one", !both.IsPlaying && !close.IsPlaying && middle.IsPlaying && away.IsPlaying && still.IsPlaying && still.Paused);
+            check("ended by themselves, but not the loops or the paused one", !both.IsPlaying && !ends.IsPlaying && close.IsPlaying && middle.IsPlaying && away.IsPlaying && still.IsPlaying && still.Paused);
             both.Volume = 1;
             both.Stop();
             check($"follows to {thing.transform.position}: {hum.Position}", Near(hum.Position, thing.transform.position) && Near(once.Position, hum.Position));
             middle.Position = head;
             middle.Pitch = 0.5f;
             check($"moved to {middle.Position}, pitch {middle.Pitch:0.00}", Near(middle.Position, head) && Near(middle.Pitch, 0.5f));
+            close.Stop();
             away.Stop();
             still.Stop();
-            check("stopped", !away.IsPlaying && !still.IsPlaying && middle.IsPlaying);
+            check("stopped", !close.IsPlaying && !away.IsPlaying && !still.IsPlaying && middle.IsPlaying);
             UnityEngine.Object.Destroy(thing);
         });
         GameLoop.After(1.2f, () =>

@@ -32,7 +32,7 @@ TESTR (these four with a NativeAOT runtime each) and the C++ Sandbox Vendo.
 |---|---|---|---|---|---|
 | 208 | 20261221A | Holster 0.1.0 | none | 0.7 s | 0.4 s |
 | 209 | 20261221A | Holster 0.1.0 | all | 1.7 s | 1.2 s |
-| 210 | 20261210B | H3MP2 0.3.0 | all | not noted | 0.3 s |
+| 210 | 20261210B | H3MP2 0.3.0 | all | 0.9 s | 0.3 s |
 | 211 | 20261221A | Holster 0.1.0 | all | 1.4 s | 1.1 s |
 | 212 | 20261210B | H3MP2 0.3.0 | all | 0.8 s | 0.4 s |
 

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The free camera of test runs. Id and version are in mod.json; build with build.ps1. -->
+  <PropertyGroup>
+    <RootNamespace>Freecam</RootNamespace>
+    <H3ModClass>Freecam.FreecamMod</H3ModClass>
+    <H3ModTag>Freecam</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

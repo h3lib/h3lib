@@ -7,8 +7,9 @@
 #   -Cfg 'damage=on'              apptest.cfg, lines split by ";"      -Press 'MODR|Cursed'   opens an app and clicks
 #   -Extra <mod folder>,...       more mods to install                 -Without modrcs,...    mods to leave out
 #   -Show 'text'                  also print passed checks with it     -Limit 220             seconds at most
+#   -Freecam                      a window to fly around the game while it is tested. Not for runs that measure the frame rate
 #   -About 'why this run'         shown in the small window (test-window.ps1)                 -NoWindow   leaves it out
-param([int]$Run, [string]$Show, [string]$Press, [string[]]$Extra = @(), [string]$Cfg, [string[]]$Without = @(), [int]$Limit = 220, [string]$About, [switch]$NoWindow, [string]$Who = 'H3Lib')
+param([int]$Run, [string]$Show, [string]$Press, [string[]]$Extra = @(), [string]$Cfg, [string[]]$Without = @(), [int]$Limit = 220, [string]$About, [switch]$NoWindow, [string]$Who = 'H3Lib', [switch]$Freecam)
 . "$PSScriptRoot\test-lock.ps1"
 . "$PSScriptRoot\test-window.ps1"
 if (-not $About) { $About = if ($Press) { "Pressing $Press" } elseif ($Cfg) { "Settings: $Cfg" } else { 'The whole suite' } }
@@ -24,7 +25,7 @@ if ($turn.Own -and -not $NoWindow) { Start-TestWindow $log "H3VR2 test run $Run"
 $began = $true
 if ($Cfg) { ($Cfg -split ";") | Set-Content "$md\apptest.cfg" -Encoding ascii }
 if ($Press) { "press=$Press" | Set-Content "$md\apptest.cfg" -Encoding ascii }
-D:\H3VR2\tools\run-sim-test.ps1 -Log $log -Seconds $Limit -Install (@("D:\H3VR2\tools\test-autohub", "D:\H3VR2\csharp\apptest") + $Extra) -Remove $Without -StopOn '[AppTest] app test done' -StopDelay 1 -Quiet -InformationVariable said
+D:\H3VR2\tools\run-sim-test.ps1 -Log $log -Seconds $Limit -Install (@("D:\H3VR2\tools\test-autohub", "D:\H3VR2\csharp\apptest") + $Extra) -Remove $Without -StopOn '[AppTest] app test done' -StopDelay 1 -Quiet -InformationVariable said -Freecam:$Freecam
 Set-TestStatus $log 'Putting the mods and settings back'
 Get-Content $log -Encoding UTF8 | Select-String -CaseSensitive "Fatal signal|Exit code: 1|\[AppTest\] (FAILED|app test|ok: ($Show))| [EW] \[AppTest" | Select-Object -First 50 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(300, $_.Line.Length)) }
 for ($i = 0; $i -lt 10 -and (Get-Process venture-runtime -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }

@@ -9,6 +9,7 @@
 #   -Remove takes installed mods out first (by id), e.g. the C++ sandboxvendo when testing the C# one.
 #   -Quiet (needs -StopOn) shows the game on the second virtual desktop and plays it on -Speaker, so the PC stays usable. It runs a
 #   copy of Venture's runtime, test-backup\venture, as Windows remembers a program's output by its path.
+#   -Freecam opens a window with a camera to fly around the game while it runs (freecam.ps1), and takes it out again.
 # It only runs inside a turn of the test queue: test-queue.ps1 -Who <who> -About <what> { .\run-sim-test.ps1 ... }
 # ModData is not put back afterwards: back it up before, restore it after (restore-mods.ps1).
 # The player's save is: the game saves while it runs, so it is copied to test-backup\saves\<time> first and
@@ -22,7 +23,8 @@ param(
     [string]$StopOn = '',
     [int]$StopDelay = 5,
     [switch]$Quiet,
-    [string]$Speaker = 'Digital Audio (S/PDIF)'
+    [string]$Speaker = 'Digital Audio (S/PDIF)',
+    [switch]$Freecam
 )
 
 $ErrorActionPreference = 'Stop'
@@ -45,6 +47,8 @@ foreach ($dir in $Install) {
     Copy-Item $so "$md\Modloader\early_mods\" -Force
     Write-Host "installed $($mod.id) $($mod.version)"
 }
+
+if ($Freecam) { . "$PSScriptRoot\freecam.ps1"; Start-Freecam $md }
 
 $sim = Get-ChildItem 'C:\Program Files\MetaXRSimulator' -Directory | Sort-Object Name -Descending | Select-Object -First 1
 $env:XR_RUNTIME_JSON = Join-Path $sim.FullName 'meta_openxr_simulator.json'
@@ -119,6 +123,7 @@ if (-not $seen) { Write-Host "'$StopOn' never appeared" }
 }
 finally {
     for ($i = 0; $i -lt 20 -and (Get-Process venture-runtime -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+    if ($Freecam) { Stop-Freecam $md }
     if (Get-Process venture-runtime -ErrorAction SilentlyContinue) { Write-Host "SAVE NOT PUT BACK: the game is still running. The copy is $copy" }
     else {
         robocopy "$copy\SaveData" $save /MIR /NJH /NJS /NDL /NFL /NP | Out-Null

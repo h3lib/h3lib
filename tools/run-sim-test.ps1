@@ -9,7 +9,7 @@
 #   -Remove takes installed mods out first (by id), e.g. the C++ sandboxvendo when testing the C# one.
 #   -Quiet (needs -StopOn) shows the game on the second virtual desktop and plays it on -Speaker, so the PC stays usable. It runs a
 #   copy of Venture's runtime, test-backup\venture, as Windows remembers a program's output by its path.
-#   -Freecam opens a window with a camera to fly around the game while it runs (freecam.ps1), and takes it out again.
+#   A window with a camera to fly around the game opens while it runs (freecam.ps1). -NoFreecam leaves it out, for measuring the frame rate.
 # It only runs inside a turn of the test queue: test-queue.ps1 -Who <who> -About <what> { .\run-sim-test.ps1 ... }
 # ModData is not put back afterwards: back it up before, restore it after (restore-mods.ps1).
 # The player's save is: the game saves while it runs, so it is copied to test-backup\saves\<time> first and
@@ -24,7 +24,7 @@ param(
     [int]$StopDelay = 5,
     [switch]$Quiet,
     [string]$Speaker = 'Digital Audio (S/PDIF)',
-    [switch]$Freecam
+    [switch]$NoFreecam
 )
 
 $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ foreach ($dir in $Install) {
     Write-Host "installed $($mod.id) $($mod.version)"
 }
 
-if ($Freecam) { . "$PSScriptRoot\freecam.ps1"; Start-Freecam $md }
+if (-not $NoFreecam) { . D:\H3VR2\tools\freecam.ps1; Start-Freecam $md }
 
 $sim = Get-ChildItem 'C:\Program Files\MetaXRSimulator' -Directory | Sort-Object Name -Descending | Select-Object -First 1
 $env:XR_RUNTIME_JSON = Join-Path $sim.FullName 'meta_openxr_simulator.json'
@@ -123,11 +123,12 @@ if (-not $seen) { Write-Host "'$StopOn' never appeared" }
 }
 finally {
     for ($i = 0; $i -lt 20 -and (Get-Process venture-runtime -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
-    if ($Freecam) { Stop-Freecam $md }
+    if (-not $NoFreecam) { Stop-Freecam $md }
     if (Get-Process venture-runtime -ErrorAction SilentlyContinue) { Write-Host "SAVE NOT PUT BACK: the game is still running. The copy is $copy" }
     else {
         robocopy "$copy\SaveData" $save /MIR /NJH /NJS /NDL /NFL /NP | Out-Null
         robocopy "$copy\shared_prefs" $prefs /MIR /NJH /NJS /NDL /NFL /NP | Out-Null
+        $global:LASTEXITCODE = 0   # robocopy's 1 means it copied something, but looks like a failed run
         $same = -not (Compare-Object @(Get-Hashes $save) @(Get-Hashes "$copy\SaveData")) -and -not (Compare-Object @(Get-Hashes $prefs) @(Get-Hashes "$copy\shared_prefs"))
         Write-Host "the player's save is as before: $same"
         Get-ChildItem $copies -Directory | Sort-Object Name -Descending | Select-Object -Skip 10 | Remove-Item -Recurse -Force

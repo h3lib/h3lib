@@ -52,7 +52,7 @@ public class CameraForm : Form
     Image picture;
     int last, count, resets;
     float yaw, pitch, speed = 3;
-    bool follow;
+    bool follow = true;   // until someone flies
     Point dragged;
     DateTime came = DateTime.MinValue;
     public int Pictures;
@@ -64,6 +64,7 @@ public class CameraForm : Form
         DoubleBuffered = true;
         KeyPreview = true;
         ShowIcon = false;
+        TopMost = true;   // the simulator's window is as big as the screen
         BackColor = Color.FromArgb(24, 24, 24);
         ForeColor = Color.FromArgb(235, 235, 235);
         Font = new Font("Segoe UI", 9);
@@ -75,6 +76,7 @@ public class CameraForm : Form
         {
             if (e.KeyCode == Keys.F) follow = !follow;
             if (e.KeyCode == Keys.R) resets++;
+            if ("WASDQE".Contains(e.KeyCode.ToString())) follow = false;
         }
         e.Handled = true;
         Invalidate();
@@ -188,7 +190,7 @@ $form = New-Object CameraForm $FreecamFolder
 $form.StartPosition = 'Manual'
 $form.ClientSize = New-Object Drawing.Size ([int](854 * $scale)), ([int](506 * $scale))
 $area = [Windows.Forms.Screen]::PrimaryScreen.WorkingArea
-$form.Location = New-Object Drawing.Point ($area.Left + 12), ($area.Top + 12)
+$form.Location = New-Object Drawing.Point ($area.Right - $form.Width - 12), ($area.Bottom - $form.Height - 12)   # below the test window
 $form.Opacity = 0   # until it is on its desktop
 $s = @{ tries = 0 }
 $timer = New-Object Windows.Forms.Timer

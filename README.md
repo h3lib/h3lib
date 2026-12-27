@@ -80,13 +80,12 @@ Manager. [Your first mod](docs/first-mod.md) goes on from there.
 | | |
 |---|---|
 | [`csharp/H3Lib`](csharp/H3Lib/README.md) | The library, explained in detail |
-| `csharp/tunr`, `tweakr`, `timr`, `modr-cs` and `sandbox-vendo-cs` | Mods made with it: a gun tuner, mod settings, a shot timer, a mod switch, a second vendo |
 | [`csharp/h3lib-mod`](csharp/h3lib-mod/README.md) | H3Lib as the mod that others share, with Hub Board, where every mod can have a page |
 | `csharp/testr` | An app with every control, as an example |
 | `csharp/apptest`, `hello-cs`, [`h3dump`](csharp/h3dump/README.md) | Test mods, and the one that reads the game's types |
 | `docs` | The first-mod guide, functions, recipes and notes on the game's classes |
 | `tools` | Scripts that make, build and test mods |
-| [`h3lib`](h3lib/README.md), `mods` | The older C++ library and its mods |
+| [`h3lib`](h3lib/README.md) | The older C++ library |
 
 ## Help and contributing
 

@@ -13,11 +13,10 @@ Needs the Android NDK (r30 tested).
 
 ```powershell
 .\h3lib\build.ps1 -Ndk D:\Android\android-ndk-r30            # library alone, as a check
-.\mods\modr\build.ps1 -Ndk D:\Android\android-ndk-r30        # -> mods\modr\build\modr.qmod
+.\h3lib\build-mod.ps1 -ModDir D:\mymod -Ndk D:\Android\android-ndk-r30        # a mod: -> D:\mymod\build\mymod.qmod
 ```
 
-A new mod is a folder with `mod.json`, `src/*.cpp` and a two-line `build.ps1` that calls
-`h3lib\build-mod.ps1` (copy one from `mods/`). Flags: `--target=aarch64-linux-android29 -std=c++20
+A mod is a folder with `mod.json` and `src/*.cpp`. Flags: `--target=aarch64-linux-android29 -std=c++20
 -O2 -fvisibility=hidden -static-libstdc++ -Wl,--exclude-libs,ALL`, linked with `-llog -ldl`.
 
 ## A minimal mod

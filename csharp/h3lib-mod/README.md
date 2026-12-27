@@ -6,7 +6,7 @@ each mod, still works and is what `build.ps1` of the older mods in this repo doe
 
 ```powershell
 .\csharp\h3lib-mod\build.ps1                                   # build\h3lib.qmod
-.\csharp\H3Lib\build-mod.ps1 -ModDir .\csharp\tunr -Shared     # tunr\build\shared\tunr.qmod, which needs h3lib.qmod
+.\csharp\H3Lib\build-mod.ps1 -ModDir .\csharp\testr -Shared    # testr\build\shared\testr.qmod, which needs h3lib.qmod
 ```
 
 The runtime is the NuGet package `microsoft.netcore.app.runtime.linux-bionic-arm64`, which the build downloads the first time. Its version is in

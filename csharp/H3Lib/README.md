@@ -105,8 +105,7 @@ public sealed unsafe class MyMod : Mod
 `.\build.ps1` writes `build\<id>.qmod`. The id and version come from `mod.json` only; the build
 adds the dependency on H3Lib and writes down which class to start (`obj\H3ModEntry.g.cs`).
 
-Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-vendo-cs)
-(Sandbox Vendo in C#).
+Examples: [hello-cs](../hello-cs) (test mod) and [testr](../testr) (an app with every control).
 
 ## The right moment
 
@@ -234,8 +233,8 @@ A gun in a closed locker or on the hub's belt is switched off, and "appears" whe
 again. The magazine a new gun comes with isn't told about, nor rounds put in one by one.
 
 A light bolt cycles faster, a heavy one slower, a stiff spring closes faster, and without gas the bolt of a gas-operated gun
-stays shut. All of these are compared to the gun's own, and return false for a gun without that part. `csharp/tunr` is an
-app with them. `Has...`, `FireRate`, `BoltMass` and so on only know what your own mod changed.
+stays shut. All of these are compared to the gun's own, and return false for a gun without that part.
+`Has...`, `FireRate`, `BoltMass` and so on only know what your own mod changed.
 
 `Rounds`, `Round`, `IsLoaded`, `Mode` and `Modes` tell what it is like now. `SetRecoil` sets the game's number, but
 whether it feels right hasn't been tried: the simulator's hands don't grip.
@@ -384,7 +383,7 @@ As in Unity: `thing.GetComponent<FirearmBase>()`, `GetComponentInChildren`, `Get
 | `GcHandle`, `GcHandle.KeepForever(obj)` | Keep a game object alive across frames. Freeing one crashed before 0.5 (handles are pointers in Unity 6, and were cut to 32 bits). |
 | `VendoApp`, `VendoApp.Register<T>()` | Your own vendo app, built from an empty page: see below. |
 | `GameDelegate.UnityAction(target, action)` | A C# `Action` as a delegate the game can call, for `button.onClick!.AddListener(...)`. |
-| `VendoApps.Add(vendos, new AppSpec(name, color, icon, text))` | Adds an app to a vendo: a copy of FivR with your name, colour, icon and text page. Call it from a `VendOS.Start` hook, before the original. The single steps (`CopyFivR`, `SetNameColor`, `SetTextPage`...) are public too; [modr-cs](../modr-cs) uses them. |
+| `VendoApps.Add(vendos, new AppSpec(name, color, icon, text))` | Adds an app to a vendo: a copy of FivR with your name, colour, icon and text page. Call it from a `VendOS.Start` hook, before the original. The single steps (`CopyFivR`, `SetNameColor`, `SetTextPage`...) are public too. |
 | `VendoApps.MakeSprite(w, h, pixels)` | A sprite from RGBA pixels, bottom row first, safe to use as an app icon. |
 | `Il2Cpp.String(s)`, `Il2Cpp.ToManaged(str)` | Game strings to and from C#. |
 | `Il2Cpp.ClassOf(obj)`, `Unbox<T>`, `ArrayData<T>`, `ArrayLength` | |
@@ -438,7 +437,7 @@ page.Toggle("Infinite ammo", "infinite_ammo", false);
 if (Config.Shared(ModData.Combine("myapp.cfg")).GetBool("infinite_ammo", false)) ...
 ```
 
-`Config.Shared` notices within a second when something else, such as [TWEAKR](../tweakr), changes the file,
+`Config.Shared` notices within a second when something else, such as the mod TWEAKR, changes the file,
 as long as you call it each time instead of keeping what it returns.
 
 **More pages.** `VendoPage more = NewPage("More");` in `Build` makes one with a heading and a Back

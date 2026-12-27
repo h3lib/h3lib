@@ -1,4 +1,4 @@
-# H3Lib (C#) 0.11
+# H3Lib (C#) 0.12
 
 Looking for what a class of the game does, or how to do something? See the [guide and recipes](../../docs/guide/README.md).
 
@@ -491,14 +491,22 @@ A struct property returns a copy, as in any C#: change the copy and assign it ba
 
 ### Regenerating (after a game update)
 
-1. Build `csharp/h3dump` and install it with `tools/run-sim-test.ps1 -Install csharp\h3dump`
-   (it dumps at the start screen, no input needed; about 10 s, 47 MB). Remove it afterwards.
-2. Move `<ModData>/h3dump.json` to `metadata/h3dump.json` (not in git).
+1. Build `csharp/h3dump` and run it on the new version, for example
+   `tools/test-version.ps1 -Game 200609-29392968997050072 -Run 180 -Install D:\H3VR2\csharp\h3dump\build\h3dump.qmod -StopOn 'classes to ' -Keep h3dump.json`
+   (it dumps at the start screen, no input needed; about 40 s, 47 MB). It needs Holster's mod loader in that copy of the game.
+2. Keep the old `metadata/h3dump.json` under its version's name and put `test-backup/run180-h3dump.json` in its place (neither is in git).
+   `python tools/compare_dumps.py <old> <new>` lists what is gone, new or different.
 3. `python tools/gen_wrappers.py metadata/h3dump.json csharp/H3Lib/generated` (by default prefixes
    `Footlong`, `UnityEngine` and `Unity.InputSystem`; other assemblies: add prefixes, e.g.
    `Unity.TextMeshPro Unity.Entities`).
 4. `D:\dotnet\dotnet run --project tools/check-structs -c Release -- metadata/h3dump.json` checks the
    C# size of every struct against the game's, on the PC, in a few seconds.
+5. Build every mod: what a mod uses and the game no longer has is a compile error. Then run the whole test suite on the new version with
+   `test-version.ps1`, and on the old one with `test-run.ps1`.
+
+The wrappers are from **20261221A**, and mods built with them also work in 20261210B (the whole suite passes in both, runs 182 and 184,
+2026-12-27): members are looked up by name when first used. In another version than `H3LibInfo.MadeFor` a mod says so in the log as it loads, and
+the error about a missing class, method or field names both versions. `H3LibInfo.Game` is the version of the running game.
 
 ## Gotchas
 
@@ -506,7 +514,7 @@ A struct property returns a copy, as in any C#: change the copy and assign it ba
   don't have them either (`Animator.speed`, for example). A compile error on a well-known Unity
   member usually means that.
 
-- **`load()` runs on a thread il2cpp's GC doesn't know.** The loader calls it on the process's main
+- **`load()` may run on a thread il2cpp's GC doesn't know.** Holster's loader calls it on Unity's thread, the Mod Manager's on the process's main
   thread (tid = pid), not Unity's. The game aborts if its garbage collector starts on a thread it doesn't
   know, so H3Lib introduces this one while your code runs. Finding classes and installing hooks is fine;
   for heavy work (or creating game objects), hook something Unity calls, such as an `Update`, and do

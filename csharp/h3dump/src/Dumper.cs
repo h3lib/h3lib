@@ -11,7 +11,7 @@ namespace H3Dump;
 // methods, parameter and return types, properties and enum values to <ModData>/h3dump.json.
 // tools/gen_wrappers.py turns that into H3Lib's generated wrappers.
 //
-// Format (one object per class):
+// Format: "game" is its version, then one object per class:
 //   { "asm", "ns", "name", "declaring", "parent", "kind": class|struct|enum|interface,
 //     "abstract", "sealed", "generic", "enumBase", "size", "align" (structs, without object header),
 //     "fields": [{ "name", "type", "static", "literal", "value", "offset" }],
@@ -76,6 +76,7 @@ public sealed unsafe class Dumper : Mod
         {
             w.WriteStartObject();
             w.WriteString("h3lib", H3LibInfo.Version);
+            w.WriteString("game", H3LibInfo.Game);
             w.WriteStartArray("classes");
             nuint count = 0;
             nint* assemblies = Il2Cpp.Api.domain_get_assemblies(Il2Cpp.Api.domain_get(), &count);

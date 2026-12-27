@@ -1,6 +1,6 @@
 # H3Lib
 
-A library for writing H3VR2 mods in **C#** (Quest/Android, Unity 6 il2cpp, game version 20261210B), with a guide to the game's
+A library for writing H3VR2 mods in **C#** (Quest/Android, Unity 6 il2cpp, game versions 20261210B and 20261221A), with a guide to the game's
 classes and the mods made with it.
 
 ```csharp

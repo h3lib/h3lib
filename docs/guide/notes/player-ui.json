@@ -377,10 +377,6 @@
     "note": "Everything the player carries, wears and holds as one object, and putting it back. RestoreState replaces what they have now.",
     "sure": "clear"
    },
-   "ClearCurrentStatusEffects": {
-    "note": "Ends all power-ups and other effects.",
-    "sure": "clear"
-   },
    "SaveCosmetics": {
     "note": "Warning: writes what the player wears to their save.",
     "sure": "clear"

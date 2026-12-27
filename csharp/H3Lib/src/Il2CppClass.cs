@@ -59,7 +59,7 @@ public readonly unsafe struct Il2CppClass(nint ptr) : IEquatable<Il2CppClass>
     public Il2CppClass Nested(string name)
     {
         Il2CppClass k = TryNested(name);
-        if (k.IsNull) throw new MissingMemberException($"class {FullName}/{name} not found");
+        if (k.IsNull) throw new MissingMemberException($"class {FullName}/{name} not found{H3LibInfo.WrongGame}");
         return k;
     }
 
@@ -67,7 +67,7 @@ public readonly unsafe struct Il2CppClass(nint ptr) : IEquatable<Il2CppClass>
     public static Il2CppClass Find(string ns, string name)
     {
         Il2CppClass k = TryFind(ns, name);
-        if (k.IsNull) throw new MissingMemberException($"class {ns}.{name} not found");
+        if (k.IsNull) throw new MissingMemberException($"class {ns}.{name} not found{H3LibInfo.WrongGame}");
         return k;
     }
 
@@ -101,7 +101,7 @@ public readonly unsafe struct Il2CppClass(nint ptr) : IEquatable<Il2CppClass>
     public Il2CppMethod Method(string name, params string[] paramTypes)
     {
         Il2CppMethod m = TryMethod(name, paramTypes);
-        if (m.IsNull) throw new MissingMemberException($"method {FullName}::{name}({string.Join(", ", paramTypes)}) not found");
+        if (m.IsNull) throw new MissingMemberException($"method {FullName}::{name}({string.Join(", ", paramTypes)}) not found{H3LibInfo.WrongGame}");
         return m;
     }
 
@@ -126,7 +126,7 @@ public readonly unsafe struct Il2CppClass(nint ptr) : IEquatable<Il2CppClass>
     public Il2CppField Field(string name)
     {
         Il2CppField f = TryField(name);
-        if (f.IsNull) throw new MissingMemberException($"field {FullName}.{name} not found");
+        if (f.IsNull) throw new MissingMemberException($"field {FullName}.{name} not found{H3LibInfo.WrongGame}");
         return f;
     }
 

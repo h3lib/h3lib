@@ -10,4 +10,4 @@ il2cpp's GC doesn't know, and reading 19,500 classes there starts a collection t
 `h3dump.cfg` with `trace=1` logs each class as it is read, for finding one that crashes il2cpp
 (asking for the class of a by-ref or pointer type does; the dumper avoids that).
 
-Game 20261210B: 19,520 classes, 47 MB, about 10 s under Venture.
+Game 20261221A: 19,539 classes, 47 MB, about 10 s under Venture. 20261210B had 19,520.

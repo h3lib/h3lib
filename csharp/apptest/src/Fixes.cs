@@ -23,6 +23,18 @@ static unsafe class Fixes
     public static void Run(Action<string, bool> check)
     {
         check($"stopped: a player listener {stoppedPlayers}, every frame after 3: {stoppedFrames}", stoppedPlayers == 0 && stoppedFrames == 3);
+        string game = UnityEngine.Application.version!, missing = "";
+        try
+        {
+            Player.GameClass.Method("NoSuchMethod");
+        }
+        catch (MissingMemberException e)
+        {
+            missing = e.Message;
+        }
+        bool other = game != H3LibInfo.MadeFor;
+        check($"game {H3LibInfo.Game}, made for {H3LibInfo.MadeFor}; missing: {missing}", H3LibInfo.Game == game && missing.Contains("Player::NoSuchMethod() not found")
+            && missing.Contains(H3LibInfo.MadeFor) == other && missing.Contains(game) == other);
         check("a reference to another kind is null", GameRef<ItemDef>.To("extref://footlong.base/SceneDef_Hub").Asset == null
             && GameRef<SceneDef>.To("extref://footlong.base/SceneDef_Hub").Asset?.Name == "Hub");
 

@@ -25,7 +25,9 @@ static class Tasks
         GameTask.Run(async () =>
         {
             unity = Environment.CurrentManagedThreadId;
-            early.Add($"another thread than the loader's: {unity != loader}");
+            // The Mod Manager's loader has a thread of its own; Holster's loads mods on Unity's. Both are fine.
+            Log.Info($"mods were loaded on {(unity == loader ? "Unity's thread" : "another thread")}");
+            early.Add("ran");
             await GameTask.Seconds(0.1f);
             early.Add($"player: {Player.I != null}");
         });
@@ -34,7 +36,7 @@ static class Tasks
 
     public static void Run(Action<string, bool> check)
     {
-        check($"started while loading: {string.Join(", ", early)}", early.SequenceEqual(["loaded", "another thread than the loader's: True", "player: True"]));
+        check($"started while loading: {string.Join(", ", early)}", early.SequenceEqual(["loaded", "ran", "player: True"]));
         check("the test runs on Unity's thread", OnUnity);
         GameTask.Run(() => Waits(check));
         GameTask.Run(() => Awaitables(check));

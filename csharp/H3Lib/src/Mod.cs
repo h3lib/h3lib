@@ -85,7 +85,11 @@ public static unsafe class ModHost
             {
                 Log.Error("GameTask can't start", e);
             }
-            Il2Cpp.WithThread(_mod.RunLoad);
+            Il2Cpp.WithThread(() =>
+            {
+                if (H3LibInfo.WrongGame != "") Log.Warn($"made for game {H3LibInfo.MadeFor}, and this is {H3LibInfo.Game}: something may be missing");
+                _mod.RunLoad();
+            });
         }
         catch (Exception e)
         {
@@ -108,7 +112,29 @@ public static unsafe class ModHost
     }
 }
 
-public static class H3LibInfo
+// MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
+public static partial class H3LibInfo
 {
-    public const string Version = "0.11.0";
+    public const string Version = "0.12.0";
+
+    static string? _game;
+
+    // The version of the running game, like "20261221A". From OnLoad on.
+    public static string Game => _game ??= H3Game.UnityEngine.Application.version ?? "";
+
+    // For errors about something the game doesn't have: "" in the version the mod was made for.
+    internal static string WrongGame
+    {
+        get
+        {
+            try
+            {
+                return Game == MadeFor ? "" : $" (this mod was made for game {MadeFor}, and this is {Game})";
+            }
+            catch (Exception)
+            {
+                return "";
+            }
+        }
+    }
 }

@@ -65,13 +65,16 @@ page that fails says so on that page. It works only while a player is within 5 m
 | 261 | 20261221A, Holster | the same, with `hub_board=off` | the board left alone: the test finds no buttons |
 | 269 | 20261221A, Holster | apptest, whole suite, H3Lib 0.14 | 0 failed |
 | 271 | 20261221A, Holster | apptest of the old kind, H3Lib 0.14, whole suite | 0 of 365 failed |
+| 274 | 20261210B, H3MP2's | Hub Board; next to TUNR, TESTR, MODR, Cursed, Raid Profiler, Sandbox Vendo | 0 failed |
+| 275 | 20261221A, Holster | the same, with Caleb's guns and H3MP2 1.0.1 (off) too | 0 failed |
+| 276 | 20261210B, H3MP2's | apptest, whole suite, next to the mods of 274 | 0 failed |
 
 `version.sh` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.
 
 .NET takes about 0.7 s to start, and mods 1 to 4 s more: code is compiled when it first runs, so a first time can also take longer than with
 NativeAOT.
 
-**Not tried:** H3Lib 0.14 on 20261210B, a real headset, H3MP2 online, long sessions, real hands, two mods with buttons on the wrist menu, a mod that
+**Not tried:** a real headset, H3MP2 online, long sessions, real hands, two mods with buttons on the wrist menu, a mod that
 needs a newer H3Lib, C# MODR, TIMR, TWEAKR and Sandbox Vendo of this kind (they build).
 
 **Size:** 15 MB to download, 47 MB installed, of which H3Lib is 20 MB. Nothing is left out yet. The file is there four times: twice in the

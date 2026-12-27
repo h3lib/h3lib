@@ -1,13 +1,20 @@
 # One test run on another game version than tools\test-run.ps1 uses, on the simulator. Needs Holster (D:\Holster) with its mod loader in that copy.
 # It copies the data folder to test-backup\version-aside first and puts it back at the end. If the run was cut off, run it with -Restore.
+# It waits in line first if another session is testing (test-queue.ps1); -Who says which session this is. Without -Run it takes the next free number.
 #   -About 'why this run'   shown in the small window (test-window.ps1)      -NoWindow   leaves it out
 #   -Game 200609-...        the game's folder       -Run 180            number of the log: test-backup\run180.log
 #   -Install <qmod>,...     mods for the run; the ones the user has there are left out      -Cfg 'only=hands'   apptest.cfg
 #   -StopOn 'text'          ends the run            -Keep h3dump.json   files to take out of ModData, to test-backup\run180-<name>
 #   -Files @{'h3mp2.cfg'='mode=off'}   settings of other mods; always this one with H3MP2, or it goes online
 param([string]$Game = '200609-29392968997050072', [int]$Run, [string[]]$Install = @(), [string]$Cfg, [string]$StopOn = '[AppTest] app test done',
-    [string[]]$Keep = @(), [hashtable]$Files = @{}, [int]$Limit = 300, [switch]$Restore, [string]$About, [switch]$NoWindow)
+    [string[]]$Keep = @(), [hashtable]$Files = @{}, [int]$Limit = 300, [switch]$Restore, [string]$About, [switch]$NoWindow, [string]$Who = 'H3Lib')
 $ErrorActionPreference = 'Stop'
+. "$PSScriptRoot\test-lock.ps1"
+. "$PSScriptRoot\test-window.ps1"
+if (-not $About) { $About = "Game $($Game.Split('-')[0]). " + $(if ($Cfg) { "Settings: $Cfg" } else { 'The whole suite' }) }
+if (-not $Restore) { $turn = Enter-TestQueue $Who $About -Run $Run; $Run = $turn.Run }
+$began = $ended = $false
+try {
 if (Get-Process *venture*, Holster -ErrorAction SilentlyContinue) { 'Venture or Holster is open; not testing'; return }
 $name = "com.rustltd.h3vr2@$Game"; $data = (Get-Item "$env:LOCALAPPDATA\Venture\data\users\*\$name").FullName
 $backup = (Resolve-Path "$PSScriptRoot\..\test-backup").Path; $aside = "$backup\version-aside"; $venture = "$env:LOCALAPPDATA\Venture"
@@ -49,9 +56,8 @@ Get-ChildItem $history -Directory | Where-Object { $_.Name -like "$name-*" } | C
 if (Compare-Object @('x'; Get-State $data) @('x'; Get-State "$aside\data")) { Remove-Item $aside -Recurse -Force -Confirm:$false; 'could not copy the data folder; not testing'; return }
 Set-Content "$aside\complete" 'yes'
 $log = "$backup\run$Run.log"
-. "$PSScriptRoot\test-window.ps1"
-if (-not $About) { $About = "Game $($Game.Split('-')[0]). " + $(if ($Cfg) { "Settings: $Cfg" } else { 'The whole suite' }) }
-if (-not $NoWindow) { Start-TestWindow $log "H3VR2 test run $Run" $About $Limit $StopOn }
+if ($turn.Own -and -not $NoWindow) { Start-TestWindow $log "H3VR2 test run $Run" "${Who}: $About" $Limit $StopOn }
+$began = $true
 
 try {
     $md = "$data\external\ModData\com.rustltd.h3vr2"
@@ -95,4 +101,7 @@ finally {
     $back
     $good = $back -contains 'the data folder is as before: True' -and $back -contains "the game's big file is there: True"
     Stop-TestWindow $log $good $(if ($good) { 'The save, mods and settings are as before.' } else { $back -join '. ' })
+    $ended = $good
 }
+}
+finally { if ($turn) { Exit-TestQueue $turn -CutOff:($began -and -not $ended) } }

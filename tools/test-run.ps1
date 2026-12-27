@@ -1,22 +1,27 @@
 # One full test run: installs the test mods, starts the game on the simulator, waits for the test mod to finish, prints
 # failures, then puts the player's save, mods and settings back and says whether they match the backup.
 # Needs tools\run-sim-test.ps1's setup and the backups in test-backup (pre-test, cfg-before-tweakr).
-#   -Run 156                      number of the log and pictures: test-backup\run156*
+# It waits in line first if another session is testing (test-queue.ps1).
+#   -Run 156                      number of the log and pictures: test-backup\run156*. Without it, the next free one
+#   -Who 'Guide guesses'          which session this is, for the others in line
 #   -Cfg 'damage=on'              apptest.cfg, lines split by ";"      -Press 'MODR|Cursed'   opens an app and clicks
 #   -Extra <mod folder>,...       more mods to install                 -Without modrcs,...    mods to leave out
 #   -Show 'text'                  also print passed checks with it     -Limit 220             seconds at most
 #   -About 'why this run'         shown in the small window (test-window.ps1)                 -NoWindow   leaves it out
-param([int]$Run, [string]$Show, [string]$Press, [string[]]$Extra = @(), [string]$Cfg, [string[]]$Without = @(), [int]$Limit = 220, [string]$About, [switch]$NoWindow)
+param([int]$Run, [string]$Show, [string]$Press, [string[]]$Extra = @(), [string]$Cfg, [string[]]$Without = @(), [int]$Limit = 220, [string]$About, [switch]$NoWindow, [string]$Who = 'H3Lib')
+. "$PSScriptRoot\test-lock.ps1"
+. "$PSScriptRoot\test-window.ps1"
+if (-not $About) { $About = if ($Press) { "Pressing $Press" } elseif ($Cfg) { "Settings: $Cfg" } else { 'The whole suite' } }
+$turn = Enter-TestQueue $Who $About -Run $Run
+$Run = $turn.Run; $log = "D:\H3VR2\test-backup\run$Run.log"; $began = $ended = $false
+try {
 if (Get-Process *venture* -ErrorAction SilentlyContinue) { "Venture is open; not testing"; return }
 $a = Get-ChildItem "$env:LOCALAPPDATA\Venture\data\users\*\com.rustltd.h3vr2@*" -Directory | Select-Object -First 1; $md = "$($a.FullName)\external\ModData\com.rustltd.h3vr2"
 function Hashes($files) { $files | Get-FileHash | ForEach-Object Hash }
 $x = Compare-Object (Hashes (Get-ChildItem "$md\*.cfg")) (Hashes (Get-ChildItem "D:\H3VR2\test-backup\cfg-before-tweakr\*.cfg"))
 if ($x) { "settings changed since the backup; not testing"; return }
-$log = "D:\H3VR2\test-backup\run$Run.log"; $ended = $false
-. "$PSScriptRoot\test-window.ps1"
-if (-not $About) { $About = if ($Press) { "Pressing $Press" } elseif ($Cfg) { "Settings: $Cfg" } else { 'The whole suite' } }
-if (-not $NoWindow) { Start-TestWindow $log "H3VR2 test run $Run" $About $Limit }
-try {
+if ($turn.Own -and -not $NoWindow) { Start-TestWindow $log "H3VR2 test run $Run" "${Who}: $About" $Limit }
+$began = $true
 if ($Cfg) { ($Cfg -split ";") | Set-Content "$md\apptest.cfg" -Encoding ascii }
 if ($Press) { "press=$Press" | Set-Content "$md\apptest.cfg" -Encoding ascii }
 D:\H3VR2\tools\run-sim-test.ps1 -Log $log -Seconds $Limit -Install (@("D:\H3VR2\tools\test-autohub", "D:\H3VR2\csharp\apptest") + $Extra) -Remove $Without -StopOn '[AppTest] app test done' -StopDelay 1 -Quiet -InformationVariable said
@@ -37,4 +42,8 @@ $wrong = @($back | Where-Object { $_ -notlike '*: True' })
 if (-not ("$said" -like "*save is as before: True*")) { $wrong += "the player's save was not put back" }
 Stop-TestWindow $log (-not $wrong) $(if ($wrong) { 'Not as it was before: ' + ($wrong -join ', ') } else { 'The save, mods and settings are as before.' })
 }
-finally { if (-not $ended) { Stop-TestWindow $log $false 'The test was cut off, so the save, mods and settings may not be back. Ask the agent to clean up.' } }
+finally {
+    $cut = $began -and -not $ended
+    if ($cut) { Stop-TestWindow $log $false 'The test was cut off, so the save, mods and settings may not be back. Ask the agent to clean up.' }
+    Exit-TestQueue $turn -CutOff:$cut
+}

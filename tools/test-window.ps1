@@ -28,6 +28,7 @@ function Stop-TestWindow([string]$Log, [bool]$Good, [string]$Text) { Set-TestSta
 
 if (-not $WindowForLog) { return }
 
+. "$PSScriptRoot\test-lock.ps1"
 Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
@@ -50,7 +51,7 @@ $form = New-Object QuietForm
 $form.FormBorderStyle = 'FixedToolWindow'
 $form.StartPosition = 'Manual'
 $form.BackColor = [Drawing.Color]::FromArgb(24, 24, 24)
-$form.ClientSize = New-Object Drawing.Size ([int](400 * $scale)), ([int](236 * $scale))
+$form.ClientSize = New-Object Drawing.Size ([int](400 * $scale)), ([int](256 * $scale))
 $area = [Windows.Forms.Screen]::PrimaryScreen.WorkingArea
 # Windows' notifications come at the bottom right.
 $form.Location = New-Object Drawing.Point ($area.Right - $form.Width - 12), ($area.Top + 12)
@@ -70,9 +71,10 @@ $what = Add-Line 60 52 9.75 $white
 $last = Add-Line 118 34 9 $grey
 $count = Add-Line 158 18 9 $grey
 $fail = Add-Line 178 18 9 $red
-$note = Add-Line 206 18 9 $white
+$next = Add-Line 202 18 9 $grey
+$note = Add-Line 226 18 9 $white
 
-$s = @{ offsets = @{}; rest = @{}; ok = 0; failed = 0; limit = 0; stopOn = ''; owner = 0; start = Get-Date; end = $null; good = $false; tests = $false }
+$s = @{ logs = @($WindowForLog); looked = $null; offsets = @{}; rest = @{}; ok = 0; failed = 0; limit = 0; stopOn = ''; owner = 0; start = Get-Date; end = $null; good = $false; tests = $false }
 
 # The new whole lines of a file that something else is writing, or may delete.
 function Read-New([string]$Path) {
@@ -92,15 +94,36 @@ function Read-New([string]$Path) {
     for ($i = 0; $i -lt $lines.Count - 1; $i++) { [Text.Encoding]::UTF8.GetString([Text.Encoding]::GetEncoding(28591).GetBytes($lines[$i])) }
 }
 
+function Read-Logs {
+    # An older run with the same number leaves its log until the game starts.
+    foreach ($log in $s.logs) {
+        if (-not (Test-Path $log) -or (Get-Item $log).LastWriteTime -lt $s.start) { continue }
+        foreach ($line in Read-New $log) {
+            if ($s.stopOn -and $line.Contains($s.stopOn)) {
+                # An exception in a test counts as failed without a line of its own.
+                if ($line -match 'done, (\d+) failed') { $s.failed = [Math]::Max($s.failed, [int]$Matches[1]) }
+                $s.tests = $true; $step.Text = 'Tests done'; $what.Text = 'Closing the game and putting the save back'; $last.Text = ''
+            }
+            if ($line -cnotmatch '\[\w+\] (now testing|ok: |FAILED: )(.*)') { continue }
+            $kind, $text = $Matches[1], $Matches[2]
+            if ($kind -eq 'ok: ') { $s.ok++; $last.Text = "Passed: $text" }
+            elseif ($kind -eq 'FAILED: ') { $s.failed++; $fail.Text = "Failed: $text" }
+            elseif ($text -match '^ (\d+)/(\d+) ([^:]+): (.*)') { $step.Text = "Step $($Matches[1]) of $($Matches[2]): $($Matches[3])"; $what.Text = "Testing: $($Matches[4])" }
+        }
+    }
+}
+
 function Set-End([bool]$Good, [string]$Text) {
+    Read-Logs   # the last lines often come together with the end
     $s.end = Get-Date
     $s.good = $Good -and $s.tests -and $s.failed -eq 0
     $step.Text = if ($s.good) { if ($s.ok) { 'Finished, all passed' } else { 'Finished' } } elseif ($s.failed) { "Finished, $($s.failed) failed" } elseif ($Good) { 'Ended before the tests were done' } else { 'Look at this' }
     $step.ForeColor = if ($s.good) { $green } else { $red }
     $what.Text = $Text
-    $last.Text = ''
-    $note.Text = if ($Good) { 'You can play again.' } else { "Don't start the game before this is sorted out." }
-    $note.ForeColor = if ($Good) { $green } else { $red }
+    $last.Text = $next.Text = ''
+    $waiting = @(Get-TestQueue | Where-Object state -eq 'waiting' | ForEach-Object { $_.who })
+    $note.Text = if (-not $Good) { "Don't start the game before this is sorted out." } elseif ($waiting) { "Not free yet: $($waiting[0]) tests next." } else { 'You can play again.' }
+    $note.ForeColor = if ($Good -and $waiting) { $white } elseif ($Good) { $green } else { $red }
 }
 
 function Update-Window {
@@ -111,6 +134,7 @@ function Update-Window {
             'about' { $about.Text = $text }
             'limit' { $s.limit = [int]$text }
             'stopon' { $s.stopOn = $text }
+            'also' { $s.logs += $text }
             'start' { $s.start = New-Object DateTime ([long]$text) }
             'owner' { $s.owner = [int]$text }
             'now' { $step.Text = 'Please wait'; $what.Text = $text; $last.Text = '' }
@@ -119,24 +143,15 @@ function Update-Window {
         }
     }
     if (-not $s.end) {
-        # An older run with the same number leaves its log until the game starts.
-        if ((Test-Path $WindowForLog) -and (Get-Item $WindowForLog).LastWriteTime -gt $s.start) {
-            foreach ($line in Read-New $WindowForLog) {
-                if ($s.stopOn -and $line.Contains($s.stopOn)) {
-                    # An exception in a test counts as failed without a line of its own.
-                    if ($line -match 'done, (\d+) failed') { $s.failed = [Math]::Max($s.failed, [int]$Matches[1]) }
-                    $s.tests = $true; $step.Text = 'Tests done'; $what.Text = 'Closing the game and putting the save back'; $last.Text = ''
-                }
-                if ($line -cnotmatch '\[\w+\] (now testing|ok: |FAILED: )(.*)') { continue }
-                $kind, $text = $Matches[1], $Matches[2]
-                if ($kind -eq 'ok: ') { $s.ok++; $last.Text = "Passed: $text" }
-                elseif ($kind -eq 'FAILED: ') { $s.failed++; $fail.Text = "Failed: $text" }
-                elseif ($text -match '^ (\d+)/(\d+) ([^:]+): (.*)') { $step.Text = "Step $($Matches[1]) of $($Matches[2]): $($Matches[3])"; $what.Text = "Testing: $($Matches[4])" }
-            }
-        }
+        Read-Logs
         if ($s.owner -and -not (Get-Process -Id $s.owner -ErrorAction SilentlyContinue)) {
             foreach ($line in Read-New "$WindowForLog.status.txt") { if ($line -match '^(good|bad): (.*)') { Set-End ($Matches[1] -eq 'good') $Matches[2] } }
             if (-not $s.end) { Set-End $false 'The test script was stopped, so the save, mods and settings may not be back. Ask the agent to clean up.' }
+        }
+        if (-not $s.looked -or ((Get-Date) - $s.looked).TotalSeconds -gt 3) {
+            $s.looked = Get-Date
+            $line = @(Get-TestQueue | Where-Object state -eq 'waiting' | ForEach-Object { $_.who })
+            $next.Text = if ($line) { "Next: $($line -join ', ')" } else { '' }
         }
         $gone = (Get-Date) - $s.start
         $count.Text = "{0} passed, {1} failed    {2}:{3:00}, the game is stopped after {4}:{5:00}" -f $s.ok, $s.failed, [Math]::Floor($gone.TotalMinutes), $gone.Seconds, [Math]::Floor($s.limit / 60), ($s.limit % 60)

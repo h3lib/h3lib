@@ -24,8 +24,22 @@ game's threads then ended up in Mono's handler: the game quit (run 200) or hung 
 
 In H3Lib one line differs (`H3LIB_SHARED` in `Native.cs`), as Mono doesn't let us redirect `__Internal`.
 
-**Not tried:** Holster's loader, a real headset, game 20261221A, next to H3MP2 or mods with their own .NET (NativeAOT), apptest's whole suite,
-long sessions, pressing anything in TUNR.
+**Both loaders, next to other mods (runs 208 to 212, simulator, 2026-12-27).** All reached the hub with 0 failed, TUNR's app was added, and Mono
+sent no signal, made no `exit` call and failed no assertion. "All" is H3MP2 1.0.1 with `mode=off`, Cursed 1.5.0, Hub Board, MODR, Raid Profiler,
+TESTR (these four with a NativeAOT runtime each) and the C++ Sandbox Vendo.
+
+| Run | Game | Loader | Other mods | .NET started after | H3Lib, ModC, TUNR |
+|---|---|---|---|---|---|
+| 208 | 20261221A | Holster 0.1.0 | none | 0.7 s | 0.4 s |
+| 209 | 20261221A | Holster 0.1.0 | all | 1.7 s | 1.2 s |
+| 210 | 20261210B | H3MP2 0.3.0 | all | not noted | 0.3 s |
+| 211 | 20261221A | Holster 0.1.0 | all | 1.4 s | 1.1 s |
+| 212 | 20261210B | H3MP2 0.3.0 | all | 0.8 s | 0.4 s |
+
+About 70 to 72 frames a second once in the hub. It starts slower with Holster's loader and all mods; why wasn't looked into. That loader calls
+`load()` on Unity's thread, so the game waits for it. The runs are made with `version.sh`.
+
+**Not tried:** a real headset, H3MP2 online, apptest's whole suite, long sessions, pressing anything in TUNR.
 
 **Still made for one mod per library:** the log tag, `ModHost`, icons and models built into a mod (`VendoIcon`, `ModelFiles`), the mod's id in
 `WristMenu`. `Config` and `SaveData` weren't checked. A mod can't be told apart in the log yet.

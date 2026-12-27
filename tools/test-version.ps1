@@ -4,12 +4,14 @@
 #   -Install <qmod>,...     mods for the run; the ones the user has there are left out      -Cfg 'only=hands'   apptest.cfg
 #   -StopOn 'text'          ends the run            -Keep h3dump.json   files to take out of ModData, to test-backup\run180-<name>
 #   -Files @{'h3mp2.cfg'='mode=off'}   settings of other mods; always this one with H3MP2, or it goes online
+#   -Folders D:\x\h3rt      copied into ModData for the run     -Backup <folder>   where test-backup is, from another worktree
 param([string]$Game = '200609-29392968997050072', [int]$Run, [string[]]$Install = @(), [string]$Cfg, [string]$StopOn = '[AppTest] app test done',
-    [string[]]$Keep = @(), [hashtable]$Files = @{}, [int]$Limit = 300, [switch]$Restore)
+    [string[]]$Keep = @(), [hashtable]$Files = @{}, [int]$Limit = 300, [switch]$Restore,
+    [string[]]$Folders = @(), [string]$Backup = "$PSScriptRoot\..\test-backup")
 $ErrorActionPreference = 'Stop'
 if (Get-Process *venture*, Holster -ErrorAction SilentlyContinue) { 'Venture or Holster is open; not testing'; return }
 $name = "com.rustltd.h3vr2@$Game"; $data = (Get-Item "$env:LOCALAPPDATA\Venture\data\users\*\$name").FullName
-$backup = (Resolve-Path "$PSScriptRoot\..\test-backup").Path; $aside = "$backup\version-aside"; $venture = "$env:LOCALAPPDATA\Venture"
+$backup = (Resolve-Path $Backup).Path; $aside = "$backup\version-aside"; $venture = "$env:LOCALAPPDATA\Venture"
 $history = "$env:LOCALAPPDATA\Holster\history"
 # external\Android is left out everywhere: it holds a link to the game's own big file, which deleting or mirroring would destroy.
 $parts = 'external\ModData', 'external-data', 'files', 'cache', 'code_cache', 'shared_prefs'
@@ -55,6 +57,7 @@ try {
     foreach ($q in $Install) { D:\dotnet\dotnet.exe D:\Holster\src\Holster.Cli\bin\Debug\net10.0\holster.dll install $q --data $name | Select-String '^Done' | ForEach-Object Line }
     if ($Cfg) { ($Cfg -split ';') | Set-Content "$md\apptest.cfg" -Encoding ascii }
 
+    foreach ($f in $Folders) { Copy-Item $f "$md\$(Split-Path $f -Leaf)" -Recurse }
     foreach ($f in $Files.Keys) { ($Files[$f] -split ';') | Set-Content "$md\$f" -Encoding ascii }
 
     $log = "$backup\run$Run.log"

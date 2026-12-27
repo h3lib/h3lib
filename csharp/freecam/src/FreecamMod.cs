@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
@@ -16,7 +17,7 @@ namespace Freecam;
 public sealed unsafe class FreecamMod : Mod
 {
     const int Width = 854, Height = 480, Quality = 70, Slots = 4;
-    const float Interval = 1 / 15f;
+    const float Interval = 1 / 10f;
 
     static readonly string input = ModData.Combine("testfreecam-in.txt");
     static UnityEngine.GameObject? thing;
@@ -29,6 +30,9 @@ public sealed unsafe class FreecamMod : Mod
     static bool follow, placed;
     static int count = -1, resets, number, drawing;
     static float now, heard = -100, looked = -100, drawn = -100;
+    static double reading, packing, watchedTime, otherTime;   // milliseconds, for the log
+    static int pictures, watchedFrames, otherFrames;
+    static float told;
     static Task writing = Task.CompletedTask;
 
     protected override void OnLoad() => GameLoop.EveryFrame(Frame);
@@ -38,6 +42,9 @@ public sealed unsafe class FreecamMod : Mod
         float passed = MathF.Min(UnityEngine.Time.unscaledDeltaTime, 0.1f);
         now += passed;
         bool watched = now - heard < 2;
+        if (watched) (watchedTime, watchedFrames) = (watchedTime + passed * 1000, watchedFrames + 1);
+        else (otherTime, otherFrames) = (otherTime + passed * 1000, otherFrames + 1);
+        if (now - told > 20) Tell();
         if (now - looked > (watched ? 0.04f : 0.5f))
         {
             looked = now;
@@ -51,12 +58,12 @@ public sealed unsafe class FreecamMod : Mod
         }
         if (thing == null || !UnityEngine.Object.IsNativeObjectAlive(thing)) MakeCamera();
         Fly(passed);
-        // On for a frame, and read in the one after it.
+        // Drawn in one frame only, and read two later: then it is ready, and the game needn't wait for it.
         if (drawing > 0)
         {
-            if (++drawing < 3) return;
-            drawing = 0;
             camera!.enabled = false;
+            if (++drawing < 4) return;
+            drawing = 0;
             Send();
         }
         else if (now - drawn > Interval && writing.IsCompleted)
@@ -65,6 +72,16 @@ public sealed unsafe class FreecamMod : Mod
             drawing = 1;
             camera!.enabled = true;
         }
+    }
+
+    // What it costs the game, in the log.
+    static void Tell()
+    {
+        told = now;
+        if (pictures > 0)
+            Log.Info(string.Create(CultureInfo.InvariantCulture, $"free camera: {pictures} pictures, each {reading / pictures:0.0} ms to read and {packing / pictures:0.0} to pack; a frame takes {watchedTime / Math.Max(1, watchedFrames):0.0} ms watched ({watchedFrames}), {otherTime / Math.Max(1, otherFrames):0.0} not ({otherFrames})"));
+        (reading, packing, watchedTime, otherTime) = (0, 0, 0, 0);
+        (pictures, watchedFrames, otherFrames) = (0, 0, 0);
     }
 
     static void Listen()
@@ -151,12 +168,17 @@ public sealed unsafe class FreecamMod : Mod
 
     static void Send()
     {
+        long start = Stopwatch.GetTimestamp();
         UnityEngine.RenderTexture? before = UnityEngine.RenderTexture.active;
         UnityEngine.RenderTexture.active = target;
         copy!.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
         UnityEngine.RenderTexture.active = before;
+        reading += Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+        start = Stopwatch.GetTimestamp();
         nint jpg = UnityEngine.ImageConversion.EncodeToJPG(copy, Quality)!.Ptr;
         int size = (int)Il2Cpp.ArrayLength(jpg);
+        packing += Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+        pictures++;
         byte[] bytes = new byte[size + 8];
         new ReadOnlySpan<byte>(Il2Cpp.ArrayData<byte>(jpg), size).CopyTo(bytes);
         BitConverter.TryWriteBytes(bytes.AsSpan(size), ++number);

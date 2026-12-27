@@ -1,4 +1,4 @@
-# Watch a test run from a free camera, in a window on the second desktop. The mod csharp\freecam draws it. Dot-source it, then:
+# Watch a test run from a free camera, in a window on the first desktop, where the owner is. The mod csharp\freecam draws it. Dot-source it, then:
 #   Start-Freecam <ModData folder> [-Installed]     puts the mod in (not with -Installed) and opens the window
 #   Stop-Freecam <ModData folder>                   closes the window and takes out the mod and its files. Before the mods are compared.
 # The window talks to the mod only, through files in ModData: the game doesn't get your keys or mouse.
@@ -198,7 +198,7 @@ $timer.Interval = 50
 $timer.add_Tick({
     try {
         if ([IO.File]::ReadAllText("$PSScriptRoot\..\test-backup\freecam.txt") -ne $FreecamId -or -not (Get-Process -Id $FreecamOwner -ErrorAction SilentlyContinue)) { $timer.Stop(); $form.Close(); return }
-        if ($form.Opacity -eq 0 -and ((Move-ToSecondDesktop $PID -Always) -or ++$s.tries -ge 40)) { $form.Opacity = 1 }
+        if ($form.Opacity -eq 0 -and ((Move-ToSecondDesktop $PID -Desktop 1) -or ++$s.tries -ge 40)) { $form.Opacity = 1 }
         $form.Say()
         $form.Look()
     } catch { }   # a file that is just being written; the next look is soon

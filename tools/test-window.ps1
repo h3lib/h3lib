@@ -135,7 +135,7 @@ function Set-End([bool]$Good, [string]$Text) {
 function Update-Window {
     if ([IO.File]::ReadAllText("D:\H3VR2\test-backup\window.txt") -ne $WindowId) { $form.Close(); return }
     # Windows knows it only a moment after it is made. With one desktop it stays on that.
-    if ($form.Opacity -eq 0 -and $form.Visible -and ((Move-ToSecondDesktop $PID -Always) -or ++$s.tries -ge 10)) { $form.Opacity = 1 }
+    if ($form.Opacity -eq 0 -and $form.Visible -and ((Move-ToSecondDesktop $PID -Desktop 2) -or ++$s.tries -ge 10)) { $form.Opacity = 1 }
     foreach ($line in Read-New "$WindowForLog.status.txt") {
         $kind, $text = $line -split ': ', 2
         switch ($kind) {

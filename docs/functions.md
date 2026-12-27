@@ -1,6 +1,6 @@
 # Functions
 
-Everything H3Lib gives a mod, about 470 functions and properties, with the comments from its source. New here? Start with
+Everything H3Lib gives a mod, about 480 functions and properties, with the comments from its source. New here? Start with
 [your first mod](first-mod.md). For code you can copy, see the [recipes](guide/recipes.md).
 
 Most functions work only once the game is running and on Unity's thread: in a button, a hook or anything from `GameLoop`. The
@@ -54,7 +54,7 @@ abstract class Mod
 
 // MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
 static class H3LibInfo
-    const string Version = "0.14.0"
+    const string Version = "0.15.0"
 
     // The version of the running game, like "20261221A". From OnLoad on.
     static string Game { get; }
@@ -551,6 +551,9 @@ static class GameGuns
     // gun.SetHammerCocked(true) does.
     static int FillUp(FirearmBase gun, ItemDef? round = null)
 
+    // Fills one that isn't in a gun, or is: with this kind, else the kind in it or its usual one.
+    static int FillUp(Magazine magazine, ItemDef? round = null)
+
     // Pulls the bolt all the way back, as a player does with the handle, and its spring closes it in the next
     // moments: that throws out what is in the chamber, takes a round from the magazine and cocks the gun. False for
     // guns without such a bolt.
@@ -559,6 +562,9 @@ static class GameGuns
     // Puts an empty magazine that fits into a gun that has none. Null if the game has no such magazine or it
     // can't go in. FillUp fills it.
     static Magazine? AddMagazine(FirearmBase gun)
+
+    // This one. Null if there is no empty place for a magazine or it doesn't fit.
+    static Magazine? AddMagazine(FirearmBase gun, ItemDef item)
 
     // Fills it now and after every shot, so the magazine never runs out. The gun still works as always: a
     // bolt has to be worked, and a gun that takes magazines needs one in it. In guns without a magazine, such
@@ -1145,8 +1151,8 @@ crate.Dress(gun);                                               // makes a gun l
 GameModel ball = GameModel.Ball(0.1f, new Color(1, 0, 0));      // no file needed; also Box and Cylinder
 ```
 
-Files are Wavefront .obj, which every 3D program can export, with their .mtl and PNG or JPG textures. The
-build puts all of the mod's models folder into the mod; GameModel.Load reads one from disk instead. y is up
+Files are Wavefront .obj, which every 3D program can export, with their .mtl and PNG, JPG or .ktx textures: map_Kd, and
+norm (or map_Bump), map_Pr and map_Pm for bumps, roughness and metal; see GameTexture. The build puts all of the mod's models folder into the mod; GameModel.Load reads one from disk instead. y is up
 and a model's front is where z points; 1 is a metre, see Fit.
 
 Loading and changing a model works on any thread, OnLoad included; showing it only on Unity's. Load each
@@ -1174,6 +1180,10 @@ sealed class GameModel : IDisposable
     static GameModel Ball(float diameter, Color color)
     static GameModel Cylinder(float diameter, float height, Color color)
     ModelPart AddPart(Color color, UnityEngine.Texture2D? texture = null)
+
+    // Some of its parts as a model of their own, for something that moves by itself. The pictures stay with this one, which
+    // must live as long.
+    GameModel Take(string name, IEnumerable<ModelPart> parts)
     Vector3 Size { get; }
 
     // Makes the longest side this many metres and puts the middle at 0, 0, 0. For models in some other unit.
@@ -1224,6 +1234,10 @@ sealed class ModelPart
     string Name
     Color Color
     UnityEngine.Texture2D? Texture
+
+    // Its bumps, and red: shade, green: roughness, blue: metal; from GameTexture with a TextureKind. The picture's roughness and
+    // metal are multiplied by the two below.
+    UnityEngine.Texture2D? NormalMap, RoughMetalMap
     float Roughness
     float Metal
     Color Glow
@@ -1274,6 +1288,11 @@ static class GameMaterial
 
     // Changes one that New made. glow: the colour it gives off by itself, black for none.
     static void Set(UnityEngine.Material material, Color color, UnityEngine.Texture2D? texture = null, float roughness = 0.8f, float metal = 0, Color glow = default, bool bothSides = false)
+
+    // Bumps, and how rough and metal it is from place to place; null for neither. From GameTexture with TextureKind.Normal and
+    // RoughMetal. Call it after Set, whose roughness and metal are multiplied by what is in the picture: give 1 and 1.
+    // The mesh needs tangents for the bumps, which GameModel makes.
+    static void SetMaps(UnityEngine.Material material, UnityEngine.Texture2D? normal, UnityEngine.Texture2D? roughMetal)
     static void Free(UnityEngine.Material material)
 ```
 
@@ -1281,22 +1300,32 @@ static class GameMaterial
 
 ### GameTexture
 
-Your own pictures on things in the game.
-
 ```csharp
-UnityEngine.Texture2D wood = GameTexture.Load(ModData.Combine("mymod/wood.png"));   // PNG or JPG
-UnityEngine.Texture2D wood = GameTexture.BuiltIn("wood.png");                       // models/wood.png in the mod's folder
-renderer.material = GameMaterial.New(new Color(1, 1, 1), wood);
-```
+// Your own pictures on things in the game.
+//
+//   UnityEngine.Texture2D wood = GameTexture.Load(ModData.Combine("mymod/wood.png"));   // PNG or JPG
+//   UnityEngine.Texture2D wood = GameTexture.BuiltIn("wood.png");                       // models/wood.png in the mod's folder
+//   renderer.material = GameMaterial.New(new Color(1, 1, 1), wood);
+//
+// They stay until GameTexture.Free, so load each once. One of 1024 x 1024 takes about 5 MB.
+// The game's materials don't use a picture's alpha to see through it but for how rough it is: 255 is
+// matt, 0 is shiny. solid: true makes all of it matt.
+//
+// For the maps of a material, see GameMaterial.SetMaps:
+//
+//   GameTexture.Load(path, TextureKind.Normal);       // a normal map as Blender and glTF have them, with y up
+//   GameTexture.Load(path, TextureKind.RoughMetal);   // red: shade, green: roughness, blue: metal, as in glTF
+//
+// Besides PNG and JPG it reads .ktx (version 1) with ASTC in it, which the game's own pictures are: a sixth of the
+// memory or less. The bottom row comes first in it, and a normal map must have x in alpha and y in the rest already.
+//
+// On Unity's thread only.
+enum TextureKind { Color, Normal, RoughMetal }
 
-They stay until GameTexture.Free, so load each once. One of 1024 x 1024 takes about 5 MB.
-The game's materials don't use a picture's alpha to see through it but for how rough it is: 255 is
-matt, 0 is shiny. solid: true makes all of it matt.
-
-On Unity's thread only.
-
-```csharp
 static class GameTexture
+    static UnityEngine.Texture2D Load(string path, TextureKind kind)
+    static UnityEngine.Texture2D BuiltIn(string name, TextureKind kind)
+    static UnityEngine.Texture2D FromBytes(byte[] file, TextureKind kind, string name = "texture")
     static UnityEngine.Texture2D Load(string path, bool solid = false)
     static UnityEngine.Texture2D BuiltIn(string name, bool solid = false)
 

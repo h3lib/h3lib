@@ -73,7 +73,7 @@
     <!-- Launcher icons: icons\<app name>.png in the mod's folder (VendoIcon.BuiltIn). -->
     <EmbeddedResource Include="$(MSBuildProjectDirectory)\icons\*.png" LogicalName="icons/%(Filename)%(Extension)" />
     <!-- 3D models with their materials and textures: everything in models\ in the mod's folder (GameModel.BuiltIn). -->
-    <_H3Model Include="$(MSBuildProjectDirectory)\models\**\*.obj;$(MSBuildProjectDirectory)\models\**\*.mtl;$(MSBuildProjectDirectory)\models\**\*.png;$(MSBuildProjectDirectory)\models\**\*.jpg;$(MSBuildProjectDirectory)\models\**\*.jpeg" />
+    <_H3Model Include="$(MSBuildProjectDirectory)\models\**\*.obj;$(MSBuildProjectDirectory)\models\**\*.mtl;$(MSBuildProjectDirectory)\models\**\*.png;$(MSBuildProjectDirectory)\models\**\*.jpg;$(MSBuildProjectDirectory)\models\**\*.jpeg;$(MSBuildProjectDirectory)\models\**\*.ktx" />
     <EmbeddedResource Include="@(_H3Model)" LogicalName="models/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
   </ItemGroup>
 

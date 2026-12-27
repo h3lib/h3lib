@@ -291,7 +291,11 @@ crate.SpawnGrabbable(position);                                 // an item that 
 GameModel ball = GameModel.Ball(0.1f, new Color(1, 0, 0));      // also Box, Cylinder, and AddPart to build one
 ```
 
-No transparency or normal maps. A picture's alpha is its roughness in this game. A grabbable one is still the
+The `.mtl` can name a normal map (`norm` or `map_Bump`), roughness (`map_Pr`) and metal (`map_Pm`) as well; the last two can be one picture, as glTF has it. In code:
+`part.NormalMap = GameTexture.Load(path, TextureKind.Normal)`, or `GameMaterial.SetMaps`. Pictures are PNG, JPG or `.ktx`: `python tools/ktx.py normal in.png out.ktx`
+makes one that is compressed like the game's own and takes about a ninth of the memory. New in 0.15.
+
+No transparency. Without maps, a picture's alpha is its roughness in this game. A grabbable one is still the
 original item to the game, in weight, sound and probably saves; how it sits in a real hand isn't tested.
 For a real item of your own, one the game knows by its own name, use the mod Toppings.
 

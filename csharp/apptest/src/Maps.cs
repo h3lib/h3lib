@@ -29,9 +29,9 @@ static class Maps
         Shown = panel.Place(head.position + new Vector3(MathF.Sin(angle), 0, MathF.Cos(angle)) * 0.8f, new Quaternion(0, MathF.Sin(angle / 2), 0, MathF.Cos(angle / 2)));
         UnityEngine.Mesh mesh = Shown.GetComponent<UnityEngine.MeshFilter>()!.sharedMesh!;
         check($"tangents: {mesh.tangents?.Length} for {mesh.vertexCount} points", mesh.tangents?.Length == mesh.vertexCount);
-        // The picture's right is the panel's right, which is x here.
+        // The picture's right is the panel's right, which is x here. Its up is normal x tangent times w; the normal points to -z, so w is -1.
         UnityEngine.Vector4 t = mesh.tangents![4];
-        check($"a tangent is {t.x:0.00} {t.y:0.00} {t.z:0.00}, {t.w:0}", t.x > 0.99f && t.w == 1);
+        check($"a tangent is {t.x:0.00} {t.y:0.00} {t.z:0.00}, {t.w:0}", t.x > 0.99f && t.w == -1);
 
         using var keep = new GcHandle(Shown.GetComponent<UnityEngine.MeshRenderer>()!.sharedMaterials);
         var m = GameArray<UnityEngine.Material?>.From(keep.Target, GameItem.Object(UnityEngine.Material.From))!;

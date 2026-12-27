@@ -57,11 +57,12 @@ You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download) and t
 ```powershell
 git clone https://github.com/h3lib/h3lib.git
 cd h3lib
+.\csharp\h3lib-mod\build.ps1 -Ndk D:\Android\android-ndk-r30      # H3Lib itself, once
 .\tools\new-mod.ps1 "My Mod"
 .\csharp\mymod\build.ps1 -Ndk D:\Android\android-ndk-r30
 ```
 
-That gives you `csharp\mymod\build\mymod.qmod`, ready for a mod manager such as [Holster](https://github.com/h3lib/holster) or H3VR2 Mod
+That gives you `h3lib.qmod` and `mymod.qmod`, each in its `build` folder. Install both with a mod manager such as [Holster](https://github.com/h3lib/holster) or H3VR2 Mod
 Manager. [Your first mod](docs/first-mod.md) goes on from there.
 
 ## Good to know
@@ -69,7 +70,9 @@ Manager. [Your first mod](docs/first-mod.md) goes on from there.
 - H3Lib is in development, so functions can still change.
 - It is for the Quest version of H3VR2, 20261210B and 20261221A. It is tested on a PC through Venture with a simulated headset, not on a real
   Quest yet.
-- The library is built into each mod, so players only need a mod loader and your mod. After an update of H3Lib, build your mod again to get it.
+- H3Lib is a mod itself, and all mods made with it share it. Players need a mod loader, H3Lib and your mod. A fix in H3Lib reaches every mod
+  without building them again.
+- H3Lib isn't up for download yet: you build it, and give it along with your mod.
 - C# and C++ mods work together in one game.
 
 ## What is in this repo
@@ -78,7 +81,7 @@ Manager. [Your first mod](docs/first-mod.md) goes on from there.
 |---|---|
 | [`csharp/H3Lib`](csharp/H3Lib/README.md) | The library, explained in detail |
 | `csharp/tunr`, `tweakr`, `timr`, `modr-cs` and `sandbox-vendo-cs` | Mods made with it: a gun tuner, mod settings, a shot timer, a mod switch, a second vendo |
-| [`csharp/h3lib-mod`](csharp/h3lib-mod/README.md) | New: H3Lib as one mod that others share, with Hub Board, where every mod can have a page |
+| [`csharp/h3lib-mod`](csharp/h3lib-mod/README.md) | H3Lib as the mod that others share, with Hub Board, where every mod can have a page |
 | `csharp/testr` | An app with every control, as an example |
 | `csharp/apptest`, `hello-cs`, [`h3dump`](csharp/h3dump/README.md) | Test mods, and the one that reads the game's types |
 | `docs` | The first-mod guide, functions, recipes and notes on the game's classes |

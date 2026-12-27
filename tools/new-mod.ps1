@@ -1,4 +1,4 @@
-# Makes a new C# mod with a vendo app, ready to build and change.
+# Makes a new C# mod with a vendo app, ready to build and change. In the game it needs the mod H3Lib (csharp\h3lib-mod).
 # Usage: .\new-mod.ps1 "My Mod" [-Id mymod] [-App MYMOD] [-Author you] [-Description "..."]
 # Writes csharp\<id>\. The id also names the .so and must be unique among installed mods.
 
@@ -45,7 +45,7 @@ $files["$class.csproj"] = @'
 $files['build.ps1'] = @'
 # Builds build\@ID@.qmod. Usage: .\build.ps1 [-Ndk <path to NDK>]
 param([string]$Ndk = $env:ANDROID_NDK_HOME)
-& "$PSScriptRoot\..\H3Lib\build-mod.ps1" -ModDir $PSScriptRoot -Ndk $Ndk
+& "$PSScriptRoot\..\H3Lib\build-mod.ps1" -ModDir $PSScriptRoot -Ndk $Ndk -Shared -Out build
 '@
 $files["src\$modClass.cs"] = @'
 using H3Game.Footlong.Content;
@@ -133,4 +133,4 @@ foreach ($file in $files.Keys) {
     [IO.File]::WriteAllText("$dir\$file", $text.Replace("`r`n", "`n") + "`n")
 }
 
-"Made csharp\$Id. Build it with csharp\$Id\build.ps1, then install csharp\$Id\build\$Id.qmod."
+"Made csharp\$Id. Build it with csharp\$Id\build.ps1, then install csharp\$Id\build\$Id.qmod. The game also needs H3Lib: csharp\h3lib-mod\build.ps1 makes it."

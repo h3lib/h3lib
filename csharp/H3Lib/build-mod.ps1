@@ -1,14 +1,16 @@
 # Builds a C# H3Lib mod with NativeAOT into an arm64 Android .so and packs it with mod.json into
 # <mod>\build\<id>.qmod. Cross-OS from Windows: ILC compiles the C#, the NDK's clang/lld links.
 # The id and version come from the mod's mod.json; its modFiles must be ["lib<id>.so"].
-# Usage: .\build-mod.ps1 -ModDir <mod folder> [-Ndk <path to NDK>] [-Dotnet <dotnet.exe>] [-Shared]
-# -Shared makes <mod>\build\shared\<id>.qmod instead: a small mod that uses the one H3Lib in the game (csharp\h3lib-mod).
+# Usage: .\build-mod.ps1 -ModDir <mod folder> [-Ndk <path to NDK>] [-Dotnet <dotnet.exe>] [-Shared [-Out build]]
+# -Shared makes <mod>\build\shared\<id>.qmod instead: a small mod that uses the one H3Lib in the game (csharp\h3lib-mod). New mods are
+# of this kind, and have it in build with -Out.
 
 param(
     [Parameter(Mandatory)] [string]$ModDir,
     [string]$Ndk = $env:ANDROID_NDK_HOME,
     [string]$Dotnet = 'D:\dotnet\dotnet.exe',
-    [switch]$Shared
+    [switch]$Shared,
+    [string]$Out = 'build\shared'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -30,8 +32,9 @@ $env:DOTNET_NOLOGO = '1'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 
 if ($Shared) {
+    if (-not ($Out -match '^build(\\|$)')) { throw "-Out must be build or a folder in it: it is emptied first" }
     & "$lib\..\h3lib-mod\build.ps1" -Ndk $Ndk -Dotnet $Dotnet -LibraryOnly
-    $out = Join-Path $ModDir 'build\shared'
+    $out = Join-Path $ModDir $Out
     Remove-Item -Recurse -Force $out -ErrorAction SilentlyContinue
     New-Item -ItemType Directory -Force "$out\stage" | Out-Null
     $project = @(Get-ChildItem $ModDir -Filter *.csproj)[0].FullName
@@ -54,6 +57,7 @@ if ($Shared) {
     $h3lib = (Get-Content "$lib\..\h3lib-mod\mod.json" -Raw | ConvertFrom-Json).version
     $mod.dependencies = @($mod.dependencies | Where-Object { $_ -and $_.id -ne 'h3lib' }) + [pscustomobject]@{ id = 'h3lib'; version = ">=$h3lib" }
     [IO.File]::WriteAllText("$out\stage\mod.json", ($mod | ConvertTo-Json -Depth 5))
+    Copy-Item "$out\stage\$so" $out   # tools\test-run.ps1 takes it from here
     Compress-Archive "$out\stage\*" "$out\$($mod.id).zip"
     Move-Item "$out\$($mod.id).zip" "$out\$($mod.id).qmod"
     Write-Host "Built $out\$($mod.id).qmod"

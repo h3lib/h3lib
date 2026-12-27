@@ -1,4 +1,4 @@
-# H3Lib (C#) 0.12
+# H3Lib (C#) 0.14
 
 New here? Start with [your first mod](../../docs/first-mod.md). There is also a [list of all functions](../../docs/functions.md), the
 [recipes](../../docs/guide/recipes.md) and the [guide to the game's classes](../../docs/guide/README.md).
@@ -14,11 +14,12 @@ if (vendos.InHubMode && vendos.Vendo?.SpawnShelfExtended == false)
     vendos.Vendo.transform.position += Vector3.up;
 ```
 
-A mod is compiled ahead of time with .NET NativeAOT into an arm64 Android `.so` that exports
-`setup`/`load`/`late_load`, so H3MP2's loader loads it like a C++ mod. Each mod carries its own
-small .NET runtime (about 1 MB); there is no JIT and nothing to install on the device.
+A mod is a small DLL in an arm64 Android `.so` that exports `setup`/`load`/`late_load`, so the mod loader loads it like a
+C++ mod. The library and .NET are in the mod H3Lib, which all of them share: see [h3lib-mod](../h3lib-mod/README.md).
 
-New: mods can also share one H3Lib, as a mod of its own. See [h3lib-mod](../h3lib-mod/README.md).
+The older way still works: without `-Shared` in the mod's `build.ps1`, .NET NativeAOT compiles the library and a small runtime
+(about 1 MB) into the mod, which then doesn't need the mod H3Lib. Such a mod has no page on Hub Board, shares nothing with others,
+and must be built again to get a newer H3Lib. The mods in this repo that were there first are still built like that.
 
 Tested on 2026-12-22 on the XR simulator (game 20261210B): two C# mods and C++ MODR in one game,
 hooks chained across all three, and the C# Sandbox Vendo and MODR, written on the generated wrappers, with
@@ -61,7 +62,7 @@ mymod/
 
 ```powershell
 param([string]$Ndk = $env:ANDROID_NDK_HOME)
-& "$PSScriptRoot\..\H3Lib\build-mod.ps1" -ModDir $PSScriptRoot -Ndk $Ndk
+& "$PSScriptRoot\..\H3Lib\build-mod.ps1" -ModDir $PSScriptRoot -Ndk $Ndk -Shared -Out build
 ```
 
 `src/MyMod.cs`:
@@ -102,7 +103,7 @@ public sealed unsafe class MyMod : Mod
 ```
 
 `.\build.ps1` writes `build\<id>.qmod`. The id and version come from `mod.json` only; the build
-generates the exports (`obj\H3ModEntry.g.cs`) and compiles H3Lib's sources into the mod.
+adds the dependency on H3Lib and writes down which class to start (`obj\H3ModEntry.g.cs`).
 
 Examples: [hello-cs](../hello-cs) (test mod) and [sandbox-vendo-cs](../sandbox-vendo-cs)
 (Sandbox Vendo in C#).
@@ -354,7 +355,8 @@ As in Unity: `thing.GetComponent<FirearmBase>()`, `GetComponentInChildren`, `Get
 
 - .NET 10 SDK. `build-mod.ps1` expects `D:\dotnet\dotnet.exe`; pass `-Dotnet` otherwise.
 - Android NDK (r30 here): `-Ndk`, `ANDROID_NDK_HOME`, or `D:\Android\android-ndk-r30`.
-- The first build downloads the Android NativeAOT runtime pack from nuget.org (`csharp\nuget.config`).
+- The first build of `h3lib-mod` downloads .NET for Android from nuget.org (`csharp\nuget.config`), and the first one of an older mod the
+  NativeAOT kind of it.
 
 ## API
 

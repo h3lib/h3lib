@@ -21,16 +21,19 @@ If PowerShell says that running scripts is disabled, allow it for this window: `
 ## 2. Make it and build it
 
 ```powershell
+.\csharp\h3lib-mod\build.ps1 -Ndk D:\Android\android-ndk-r30
 .\tools\new-mod.ps1 "My Mod"
 .\csharp\mymod\build.ps1 -Ndk D:\Android\android-ndk-r30
 ```
 
-The first line makes the folder `csharp\mymod`. The second builds `csharp\mymod\build\mymod.qmod`, the file you install and share. The first
-build takes longest, as it downloads a part of .NET.
+1. The first line builds H3Lib itself, `csharp\h3lib-mod\build\h3lib.qmod`. All mods share it, so you do this once, and again when you get a newer
+   H3Lib. The first time it downloads a part of .NET, 25 MB.
+2. The second makes the folder `csharp\mymod`.
+3. The third builds your mod, `csharp\mymod\build\mymod.qmod`. It is small, as everything it uses is in H3Lib.
 
 ## 3. Try it
 
-1. Close the game and install `mymod.qmod` with your mod manager. Holster may say that the mod is for another game version; see
+1. Close the game and install `h3lib.qmod` and `mymod.qmod` with your mod manager. Holster may say that the mod is for another game version; see
    [below](#it-doesnt-work).
 2. Start the game, go to the hub and walk up to the vendo, the machine with the screen.
 3. Open the new app, MYMOD, and press **Give me a gun**. An AK-74 appears in front of you.
@@ -80,13 +83,17 @@ Now every dead Sosig gives a message. There are more of these: `GameGuns.WhenFir
 - [The library in detail](../csharp/H3Lib/README.md): settings, more pages, sounds, 3D models, hooks.
 - [TESTR](../csharp/testr) shows every control an app can have.
 
-Before you share your mod, set the `version`, `author` and `description` in its `mod.json`.
+## Share it
+
+Set the `version`, `author` and `description` in its `mod.json` and build it once more. Whoever plays with it needs `h3lib.qmod` too, of the same
+version as yours or newer. H3Lib isn't up for download yet, so for now give them both files.
 
 ## It doesn't work
 
 - **Look in the log.** On a PC it is `%LOCALAPPDATA%\Venture\logs\runtime-com.rustltd.h3vr2.log`. Your mod's lines have `[MyMod]` in them,
   errors too. Write your own with `Log.Info("got here")`.
-- **The app isn't there.** Is the mod switched on in your mod manager, and does the game have a mod loader? Two mods can't have an app of the
+- **The app isn't there.** Look at the board right of the stairs in the hub: its page Mods lists what is installed and what didn't start, and why.
+  No page Mods? Then H3Lib isn't running. Is the mod switched on in your mod manager, and does the game have a mod loader? Two mods can't have an app of the
   same name.
 - **Holster says it is for another version.** A new mod's `mod.json` has `"packageVersion": "20261210B"`. Change it to your game's version.
 - **It doesn't build.** Read the first error; later ones often come from it. If the NDK or .NET isn't found, give the path: `-Ndk` for

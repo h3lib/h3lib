@@ -1,4 +1,5 @@
 # Builds build\h3lib.qmod, the mod that holds .NET and H3Lib for all others.   .\build.ps1 [-Ndk <path>] [-Dotnet <dotnet.exe>]
+# The first time it downloads .NET for Android from nuget.org, 25 MB.
 # -LibraryOnly: just H3Lib.dll, which mods are built against (H3Lib\build-mod.ps1 -Shared does this itself).
 param([string]$Ndk = $env:ANDROID_NDK_HOME, [string]$Dotnet = 'D:\dotnet\dotnet.exe', [switch]$LibraryOnly)
 $ErrorActionPreference = 'Stop'
@@ -9,15 +10,15 @@ $version = (Get-Content "$PSScriptRoot\mod.json" -Raw | ConvertFrom-Json).versio
 foreach ($f in 'H3Lib.csproj', '..\H3Lib\src\Mod.cs') {
     if (-not (Select-String -Path "$PSScriptRoot\$f" -Pattern $version -SimpleMatch -Quiet)) { throw "$f has another version than mod.json, $version" }
 }
-& $Dotnet build "$PSScriptRoot\H3Lib.csproj" -c Release -v q
+& $Dotnet build "$PSScriptRoot\H3Lib.csproj" -c Release -v q "-p:H3Runtime=$(-not $LibraryOnly)"
 if ($LASTEXITCODE) { throw 'H3Lib did not build' }
 if ($LibraryOnly) { return }
 
 $clang = "$Ndk\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe"
 if (-not (Test-Path $clang)) { throw 'Android NDK not found. Pass -Ndk <path> or set ANDROID_NDK_HOME.' }
-$packs = "$env:USERPROFILE\.nuget\packages\microsoft.netcore.app.runtime.linux-bionic-arm64"
-if (-not (Test-Path $packs)) { throw "The runtime for Android isn't there: $packs" }
-$pack = (Get-ChildItem $packs -Directory | Sort-Object { [version]$_.Name } | Select-Object -Last 1).FullName + '\runtimes\linux-bionic-arm64'
+$with = (& $Dotnet msbuild "$PSScriptRoot\H3Lib.csproj" -getProperty:NuGetPackageRoot -getProperty:H3RuntimeVersion | ConvertFrom-Json).Properties
+$pack = Join-Path $with.NuGetPackageRoot "microsoft.netcore.app.runtime.linux-bionic-arm64\$($with.H3RuntimeVersion)\runtimes\linux-bionic-arm64"
+if (-not (Test-Path $pack)) { throw ".NET for Android isn't there: $pack" }
 $out = "$PSScriptRoot\build"
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory "$out\files", "$out\stage" | Out-Null

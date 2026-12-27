@@ -11,6 +11,13 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
+  <!-- .NET for Android, which goes into h3lib.qmod. One version, the tested one, whatever SDK builds it. Mods don't need it (-LibraryOnly). -->
+  <PropertyGroup>
+    <H3RuntimeVersion>10.0.16</H3RuntimeVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(H3Runtime)' == 'true'">
+    <PackageDownload Include="Microsoft.NETCore.App.Runtime.linux-bionic-arm64" Version="[$(H3RuntimeVersion)]" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Include="..\H3Lib\src\**\*.cs;..\H3Lib\generated\*.g.cs" />
     <!-- The test mod looks behind the scenes. -->

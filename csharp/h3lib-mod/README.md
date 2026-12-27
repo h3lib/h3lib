@@ -1,16 +1,16 @@
 # The mod H3Lib
 
 H3Lib as one mod that others share. `h3lib.qmod` holds .NET, `H3Lib.dll` and [Hub Board](#hub-board); a mod made with it is a DLL of a few
-kilobytes inside a small `.so`. The other way, with the library and a NativeAOT runtime compiled into each mod, still works and is what the
-`build.ps1` of each mod does.
+kilobytes inside a small `.so`. `tools/new-mod.ps1` makes mods of this kind. The other way, with the library and a NativeAOT runtime compiled into
+each mod, still works and is what `build.ps1` of the older mods in this repo does.
 
 ```powershell
 .\csharp\h3lib-mod\build.ps1                                   # build\h3lib.qmod
 .\csharp\H3Lib\build-mod.ps1 -ModDir .\csharp\tunr -Shared     # tunr\build\shared\tunr.qmod, which needs h3lib.qmod
 ```
 
-The runtime comes from the NuGet package `microsoft.netcore.app.runtime.linux-bionic-arm64`, which must be in the NuGet cache; the build
-doesn't download it yet.
+The runtime is the NuGet package `microsoft.netcore.app.runtime.linux-bionic-arm64`, which the build downloads the first time. Its version is in
+`H3Lib.csproj`; the mod is tested with that one.
 
 ## What a mod gets from it
 

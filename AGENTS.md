@@ -1,6 +1,6 @@
 # Instructions for AI agents
 
-H3Lib: a C# library for H3VR2 mods, compiled with NativeAOT to an arm64 `.so` that runs inside the game (Unity 6, il2cpp).
+H3Lib: a C# library for H3VR2 mods, itself a mod (`h3lib.qmod`) that the others share; older mods have it compiled in with NativeAOT. It runs inside the game (Unity 6, il2cpp).
 Read this whole file first. On the owner's PC also read `HANDOFF.md` (not on GitHub): current state and past mistakes.
 
 ## Rules that are never broken
@@ -45,7 +45,7 @@ grep -rn "LoadWithDefaultRound" csharp/*/src docs/guide               # who uses
 ```powershell
 .\tools\new-mod.ps1 "My Mod"
 .\csharp\apptest\build.ps1 -Ndk D:\Android\android-ndk-r30      # the same for every mod folder; up to a minute
-.\tools\test-run.ps1 -Run 156 -Without testr,modrcs,hubboard,raidprof -Cfg 'damage=on' -Limit 280   # the whole suite; about 3 minutes
+.\tools\test-run.ps1 -Run 156 -Without testr,modrcs,raidprof -Cfg 'damage=on' -Limit 280   # the whole suite; about 3 minutes
 .\tools\test-run.ps1 -Run 157 -Extra D:\H3VR2\csharp\testr -Press 'TESTR|Press me'
 python tools\gen_guide.py metadata\h3dump.json                  # after changing notes
 python tools\gen_functions.py                                   # after changing public functions or their comments in csharp\H3Lib\src
@@ -54,7 +54,8 @@ python tools\gen_functions.py                                   # after changing
 - `test-run.ps1` uses game 20261210B. `test-version.ps1` runs mods you name on another version (20261221A) and puts its data folder back. If it was cut
   off, `.\tools\test-version.ps1 -Restore`. H3Lib's wrappers are from 20261221A; a change to them must pass on both.
 - Changing `csharp/H3Lib` changes nothing until each mod is **built again**: the library is compiled into it.
-- Except mods built with `-Shared`, which use the one in `h3lib.qmod` (`csharp/h3lib-mod/README.md`). Don't change what those already use.
+- Except mods built with `-Shared`, and all that `new-mod.ps1` makes: they use the one in `h3lib.qmod` (`csharp/h3lib-mod/README.md`). Never rename, remove
+  or change a public function they may use; add a new one.
 - So each mod also has its **own copy** of the library's memory. `GameGuns.HasInfiniteAmmo` in apptest doesn't know what another mod
   switched on: check what the game itself shows, such as the rounds in the gun.
 - Wait for the output of **your** run, by its own file. The newest output file can still be the last run's, and says all is well.

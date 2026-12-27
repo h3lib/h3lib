@@ -1,0 +1,16 @@
+# Three times the same: without maps, with maps as .png, and as .ktx
+newmtl plain
+map_Kd panel.png
+Pr 0.5
+
+newmtl png
+map_Kd panel.png
+norm panel_n.png
+map_Pr panel_orm.png
+map_Pm panel_orm.png
+
+newmtl ktx
+map_Kd panel.ktx
+norm panel_n.ktx
+map_Pr panel_orm.ktx
+map_Pm panel_orm.ktx

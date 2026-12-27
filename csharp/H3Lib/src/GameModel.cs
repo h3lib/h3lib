@@ -19,8 +19,8 @@ namespace H3Lib;
 //
 //   GameModel ball = GameModel.Ball(0.1f, new Color(1, 0, 0));      // no file needed; also Box and Cylinder
 //
-// Files are Wavefront .obj, which every 3D program can export, with their .mtl and PNG or JPG textures. The
-// build puts all of the mod's models folder into the mod; GameModel.Load reads one from disk instead. y is up
+// Files are Wavefront .obj, which every 3D program can export, with their .mtl and PNG, JPG or .ktx textures: map_Kd, and
+// norm (or map_Bump), map_Pr and map_Pm for bumps, roughness and metal; see GameTexture. The build puts all of the mod's models folder into the mod; GameModel.Load reads one from disk instead. y is up
 // and a model's front is where z points; 1 is a metre, see Fit.
 //
 // Loading and changing a model works on any thread, OnLoad included; showing it only on Unity's. Load each
@@ -38,6 +38,7 @@ public sealed class GameModel : IDisposable
     readonly List<UnityEngine.Material> materials = new();
     readonly Dictionary<string, UnityEngine.Texture2D?> textures = new();
     readonly List<GcHandle> placed = new();
+    GameModel? whole;   // see Take
     bool disposed;
 
     // Empty: fill it with AddPart.
@@ -100,6 +101,15 @@ public sealed class GameModel : IDisposable
         var part = new ModelPart(color, $"part {Parts.Count + 1}") { Texture = texture };
         Parts.Add(part);
         return part;
+    }
+
+    // Some of its parts as a model of their own, for something that moves by itself. The pictures stay with this one, which
+    // must live as long.
+    public GameModel Take(string name, IEnumerable<ModelPart> parts)
+    {
+        var model = new GameModel(name) { whole = this };
+        model.Parts.AddRange(parts);
+        return model;
     }
 
     // --- size --------------------------------------------------------------------------------------
@@ -343,6 +353,7 @@ public sealed class GameModel : IDisposable
             first += Parts[i].Points.Count;
         }
         mesh.RecalculateBounds();
+        if (Parts.Any(p => p.HasNormalMap)) mesh.RecalculateTangents();   // which way a picture lies on it
     }
 
     static void Give<T>(T[] values, string ns, string type, Action<GameArray<T>?> to) where T : unmanaged
@@ -364,6 +375,7 @@ public sealed class GameModel : IDisposable
             }
             materials[i].name = $"{Name} {part.Name}";
             GameMaterial.Set(materials[i], part.Color, part.Texture ?? FileTexture(part), part.Roughness, part.Metal, part.Glow, part.BothSides);
+            GameMaterial.SetMaps(materials[i], part.NormalMap ?? FileNormal(part), part.RoughMetalMap ?? FileRoughMetal(part));
         }
         while (materials.Count > Parts.Count)
         {
@@ -375,16 +387,44 @@ public sealed class GameModel : IDisposable
     UnityEngine.Texture2D? FileTexture(ModelPart part)
     {
         if (part.TextureName == null || part.TextureFile == null) return null;
-        if (textures.TryGetValue(part.TextureName, out UnityEngine.Texture2D? texture)) return texture;
+        return Once(part.TextureName, () => GameTexture.FromBytes(part.TextureFile, true, part.TextureName));
+    }
+
+    UnityEngine.Texture2D? FileNormal(ModelPart part) =>
+        part.NormalFile is { } n ? Once("normal " + n.Name, () => GameTexture.FromBytes(n.File, TextureKind.Normal, n.Name)) : null;
+
+    // One picture for both, as glTF has them, or one each; grey will do for those.
+    UnityEngine.Texture2D? FileRoughMetal(ModelPart part)
+    {
+        if (part.RoughFile == null && part.MetalFile == null) return null;
+        (string roughName, byte[] roughFile) = part.RoughFile ?? ("", []);
+        (string metalName, byte[] metalFile) = part.MetalFile ?? ("", []);
+        return Once($"rough {roughName} metal {metalName}", () =>
+        {
+            if (roughName == metalName) return GameTexture.FromBytes(roughFile, TextureKind.RoughMetal, roughName);
+            if (GameTexture.IsKtx(roughFile) || GameTexture.IsKtx(metalFile)) throw new InvalidDataException("a .ktx must be the same one for map_Pr and map_Pm");
+            (int Width, int Height, Color32[] Pixels)? rough = roughName == "" ? null : GameTexture.Pixels(roughFile, roughName), metal = metalName == "" ? null : GameTexture.Pixels(metalFile, metalName);
+            (int width, int height, Color32[] pixels) = rough ?? metal!.Value;
+            if (rough != null && metal != null && metal.Value.Pixels.Length != pixels.Length) throw new InvalidDataException($"{roughName} and {metalName} must be the same size");
+            var both = new Color32[pixels.Length];
+            for (int i = 0; i < both.Length; i++) both[i] = new Color32 { r = 255, g = rough?.Pixels[i].g ?? 255, b = metal?.Pixels[i].b ?? 255, a = 255 };
+            return GameTexture.Numbers(width, height, both, roughName + metalName);
+        });
+    }
+
+    UnityEngine.Texture2D? Once(string key, Func<UnityEngine.Texture2D> make)
+    {
+        if (whole != null) return whole.Once(key, make);
+        if (textures.TryGetValue(key, out UnityEngine.Texture2D? texture)) return texture;
         try
         {
-            texture = GameTexture.FromBytes(part.TextureFile, true, part.TextureName);
+            texture = make();
         }
         catch (Exception e) when (e is InvalidDataException or Il2CppException)
         {
             Log.Warn($"model {Name}: {e.Message}");
         }
-        return textures[part.TextureName] = texture;
+        return textures[key] = texture;
     }
 
     void SetMaterials(UnityEngine.Renderer renderer)

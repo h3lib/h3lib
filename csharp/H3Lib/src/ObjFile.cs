@@ -170,7 +170,7 @@ static class ObjFile
     static void ReadMaterials(byte[] file, Func<string, byte[]?> open, Dictionary<string, ModelPart> into)
     {
         ModelPart? m = null;
-        bool colour = false, glass = false;
+        bool colour = false, rough = false, metal = false, glass = false;
         foreach (ReadOnlySpan<char> whole in Encoding.UTF8.GetString(file).AsSpan().EnumerateLines())
         {
             ReadOnlySpan<char> line = whole;
@@ -182,7 +182,7 @@ static class ObjFile
                 if (word == "newmtl")
                 {
                     m = into[line.Trim().ToString()] = new ModelPart(new Color(0.8f, 0.8f, 0.8f));
-                    colour = false;
+                    colour = rough = metal = false;
                     continue;
                 }
                 if (m == null) continue;
@@ -194,9 +194,25 @@ static class ObjFile
                         break;
                     case "Ke": m.Glow = new Color(Number(ref line), Number(ref line), Number(ref line)); break;
                     // How Blender turns roughness into this number, 0 to 1000.
-                    case "Ns": m.Roughness = 1 - MathF.Sqrt(Math.Clamp(Number(ref line) / 1000, 0, 1)); break;
-                    case "Pr": m.Roughness = Number(ref line); break;
-                    case "Pm": m.Metal = Number(ref line); break;
+                    case "Ns" when m.RoughFile == null && !rough: m.Roughness = 1 - MathF.Sqrt(Math.Clamp(Number(ref line) / 1000, 0, 1)); break;
+                    case "Pr":
+                        m.Roughness = Number(ref line);
+                        rough = true;
+                        break;
+                    case "Pm":
+                        m.Metal = Number(ref line);
+                        metal = true;
+                        break;
+                    // A picture says it all, unless there is a number to multiply it by.
+                    case "map_Pr":
+                        m.RoughFile = Picture(line, open);
+                        if (m.RoughFile != null && !rough) m.Roughness = 1;
+                        break;
+                    case "map_Pm":
+                        m.MetalFile = Picture(line, open);
+                        if (m.MetalFile != null && !metal) m.Metal = 1;
+                        break;
+                    case "norm" or "map_Bump" or "map_bump" or "bump": m.NormalFile = Picture(line, open); break;
                     case "d": glass |= Number(ref line) < 0.99f; break;
                     case "map_Kd":
                         m.TextureName = TextureName(line);
@@ -213,6 +229,14 @@ static class ObjFile
             }
         }
         if (glass) Log.Warn("see-through parts of the model are drawn solid");
+    }
+
+    static (string, byte[])? Picture(ReadOnlySpan<char> line, Func<string, byte[]?> open)
+    {
+        string name = TextureName(line);
+        if (open(name) is { } file) return (name, file);
+        Log.Warn($"no {name} for the model");
+        return null;
     }
 
     // What is left after options such as -s 1 1 1.
@@ -244,6 +268,9 @@ static class ObjFile
         to.Metal = from.Metal;
         to.TextureName = from.TextureName;
         to.TextureFile = from.TextureFile;
+        to.NormalFile = from.NormalFile;
+        to.RoughFile = from.RoughFile;
+        to.MetalFile = from.MetalFile;
     }
 
     // --- words -------------------------------------------------------------------------------------

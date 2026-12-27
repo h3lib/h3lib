@@ -18,9 +18,42 @@ namespace H3Lib;
 // The game's materials don't use a picture's alpha to see through it but for how rough it is: 255 is
 // matt, 0 is shiny. solid: true makes all of it matt.
 //
+// For the maps of a material, see GameMaterial.SetMaps:
+//
+//   GameTexture.Load(path, TextureKind.Normal);       // a normal map as Blender and glTF have them, with y up
+//   GameTexture.Load(path, TextureKind.RoughMetal);   // red: shade, green: roughness, blue: metal, as in glTF
+//
+// Besides PNG and JPG it reads .ktx (version 1) with ASTC in it, which the game's own pictures are: a sixth of the
+// memory or less. The bottom row comes first in it, and a normal map must have x in alpha and y in the rest already.
+//
 // On Unity's thread only.
+public enum TextureKind { Color, Normal, RoughMetal }
+
 public static class GameTexture
 {
+    public static UnityEngine.Texture2D Load(string path, TextureKind kind) => FromBytes(File.ReadAllBytes(path), kind, path);
+
+    public static UnityEngine.Texture2D BuiltIn(string name, TextureKind kind)
+    {
+        System.Reflection.Assembly mod = ModIdentity.Current.Assembly;
+        return FromBytes(ModelFiles.BuiltIn("models/" + name, mod) ?? throw ModelFiles.NotBuiltIn(name, mod), kind, name);
+    }
+
+    public static UnityEngine.Texture2D FromBytes(byte[] file, TextureKind kind, string name = "texture")
+    {
+        if (kind == TextureKind.Color || IsKtx(file)) return FromBytes(file, false, name, kind != TextureKind.Color);
+        (int width, int height, Color32[] pixels) = Pixels(file, name);
+        if (kind == TextureKind.Normal)
+        {
+            long blue = 0;
+            foreach (Color32 p in pixels) blue += p.b;
+            if (blue / pixels.Length < 150) throw new InvalidDataException($"{name} is not a normal map: those are mostly blue");
+            // The game's shader wants x in alpha and y in the rest.
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32 { r = pixels[i].g, g = pixels[i].g, b = pixels[i].g, a = pixels[i].r };
+        }
+        return Numbers(width, height, pixels, name);
+    }
+
     public static UnityEngine.Texture2D Load(string path, bool solid = false) => FromBytes(File.ReadAllBytes(path), solid, path);
 
     public static UnityEngine.Texture2D BuiltIn(string name, bool solid = false)
@@ -30,8 +63,11 @@ public static class GameTexture
     }
 
     // The contents of a PNG or JPG file.
-    public static UnityEngine.Texture2D FromBytes(byte[] file, bool solid = false, string name = "texture")
+    public static UnityEngine.Texture2D FromBytes(byte[] file, bool solid = false, string name = "texture") => FromBytes(file, solid, name, false);
+
+    static UnityEngine.Texture2D FromBytes(byte[] file, bool solid, string name, bool linear)
     {
+        if (IsKtx(file)) return FromKtx(file, name, linear);
         UnityEngine.Texture2D texture = New(4, 4, name);   // LoadImage resizes it
         try
         {
@@ -61,18 +97,92 @@ public static class GameTexture
         return texture;
     }
 
+    // Not colours, so the graphics chip must not brighten them.
+    internal static UnityEngine.Texture2D Numbers(int width, int height, ReadOnlySpan<Color32> pixels, string name)
+    {
+        UnityEngine.Texture2D texture = New(width, height, name, UnityEngine.TextureFormat.RGBA32, true, true);
+        using (var data = new GcHandle(UnityAsset.Array("UnityEngine", "Color32", pixels)))
+            texture.SetPixels32(GameArray<Color32>.From(data.Target, GameItem.Value<Color32>()));
+        texture.Apply(true, true);
+        return texture;
+    }
+
+    // What is in a PNG or JPG, the bottom row first.
+    internal static unsafe (int Width, int Height, Color32[] Pixels) Pixels(byte[] file, string name)
+    {
+        UnityEngine.Texture2D texture = New(4, 4, name);
+        try
+        {
+            using (var data = new GcHandle(UnityAsset.Array("System", "Byte", file)))
+                if (!UnityEngine.ImageConversion.LoadImage(texture, GameArray<byte>.From(data.Target, GameItem.Value<byte>())))
+                    throw new InvalidDataException($"{name} is not a PNG or JPG");
+            using var pixels = new GcHandle(texture.GetPixels32());
+            return (texture.width, texture.height, new ReadOnlySpan<Color32>(Il2Cpp.ArrayData<Color32>(pixels.Target), (int)Il2Cpp.ArrayLength(pixels.Target)).ToArray());
+        }
+        finally
+        {
+            Free(texture);
+        }
+    }
+
+    static readonly byte[] KtxStart = [0xAB, (byte)'K', (byte)'T', (byte)'X', (byte)' ', (byte)'1', (byte)'1', 0xBB, 0x0D, 0x0A, 0x1A, 0x0A];
+
+    internal static bool IsKtx(byte[] file) => file.AsSpan().StartsWith(KtxStart);
+
+    // Twelve bytes to know it by, thirteen numbers, notes of any length, and then each size with its length before it.
+    static UnityEngine.Texture2D FromKtx(byte[] file, string name, bool linear)
+    {
+        uint Number(int at) => at + 4 <= file.Length ? BitConverter.ToUInt32(file, at) : throw new InvalidDataException($"{name} is cut off");
+        if (Number(12) != 0x04030201) throw new InvalidDataException($"{name}: big-endian .ktx files aren't read");
+        // OpenGL's numbers for ASTC; those for sRGB are 32 higher.
+        (UnityEngine.TextureFormat format, int block) = (Number(28) >= 0x93D0 ? Number(28) - 0x20 : Number(28)) switch
+        {
+            0x93B0 => (UnityEngine.TextureFormat.ASTC_4x4, 4),
+            0x93B2 => (UnityEngine.TextureFormat.ASTC_5x5, 5),
+            0x93B4 => (UnityEngine.TextureFormat.ASTC_6x6, 6),
+            0x93B7 => (UnityEngine.TextureFormat.ASTC_8x8, 8),
+            _ => throw new InvalidDataException($"{name}: only ASTC of 4x4, 5x5, 6x6 or 8x8 is read from a .ktx"),
+        };
+        int width = (int)Number(36), height = (int)Number(40), mips = Math.Max(1, (int)Number(56));
+        int whole = 1 + System.Numerics.BitOperations.Log2((uint)Math.Max(width, height));
+        if (width is < 1 or > 8192 || height is < 1 or > 8192 || Number(44) > 1 || Number(48) > 1 || Number(52) != 1) throw new InvalidDataException($"{name} isn't one flat picture");
+        if (mips != 1 && mips != whole) throw new InvalidDataException($"{name} has {mips} sizes, not 1 or all {whole}");
+        var data = new List<byte>();
+        long at = 64L + Number(60);
+        for (int i = 0; i < mips; i++)
+        {
+            if (at + 4 > file.Length) throw new InvalidDataException($"{name} is cut off");
+            int size = (int)Number((int)at), w = Math.Max(1, width >> i), h = Math.Max(1, height >> i);
+            if (size != (w + block - 1) / block * ((h + block - 1) / block) * 16 || at + 4 + size > file.Length) throw new InvalidDataException($"{name}: size {i + 1} has {size} bytes");
+            data.AddRange(file.AsSpan((int)at + 4, size));
+            at += 4 + size;   // always whole blocks of 16, so nothing between them
+        }
+        UnityEngine.Texture2D texture = New(width, height, name, format, mips > 1, linear);
+        try
+        {
+            using (var array = new GcHandle(UnityAsset.Array<byte>("System", "Byte", data.ToArray())))
+                texture.LoadRawTextureData(GameArray<byte>.From(array.Target, GameItem.Value<byte>()));
+            texture.Apply(false, true);
+            return texture;
+        }
+        catch
+        {
+            Free(texture);
+            throw;
+        }
+    }
+
     // Whatever still uses it turns white.
     public static void Free(UnityEngine.Texture2D texture) => UnityAsset.Destroy(texture);
 
-    static unsafe UnityEngine.Texture2D New(int width, int height, string name)
+    static unsafe UnityEngine.Texture2D New(int width, int height, string name, UnityEngine.TextureFormat kind = UnityEngine.TextureFormat.RGBA32, bool mipmaps = true, bool linear = false)
     {
         Il2CppClass c = UnityEngine.Texture2D.GameClass;
         var texture = new UnityEngine.Texture2D(c.New());
         using var keep = new GcHandle(texture);
-        int format = (int)UnityEngine.TextureFormat.RGBA32;
-        bool mipmaps = true;
-        c.Method(".ctor", "System.Int32", "System.Int32", "UnityEngine.TextureFormat", "System.Boolean")
-            .Invoke(texture, Arg.Of(&width), Arg.Of(&height), Arg.Of(&format), Arg.Of(&mipmaps));
+        int format = (int)kind;
+        c.Method(".ctor", "System.Int32", "System.Int32", "UnityEngine.TextureFormat", "System.Boolean", "System.Boolean")
+            .Invoke(texture, Arg.Of(&width), Arg.Of(&height), Arg.Of(&format), Arg.Of(&mipmaps), Arg.Of(&linear));
         UnityAsset.Keep(texture, name);
         return texture;
     }

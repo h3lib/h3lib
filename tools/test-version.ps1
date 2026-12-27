@@ -2,15 +2,13 @@
 # It copies the data folder to test-backup\version-aside first and puts it back at the end. If the run was cut off, run it with -Restore.
 # It waits in line first if another session is testing (test-queue.ps1); -Who says which session this is. Without -Run it takes the next free number.
 #   -About 'why this run'   shown in the small window (test-window.ps1)      -NoWindow   leaves it out
-#   -NoFreecam              without the window to fly around the game (freecam.ps1): for runs that measure the frame rate
 #   -Game 200609-...        the game's folder       -Run 180            number of the log: test-backup\run180.log
 #   -Install <qmod>,...     mods for the run; the ones the user has there are left out      -Cfg 'only=hands'   apptest.cfg
 #   -StopOn 'text'          ends the run            -Keep h3dump.json   files to take out of ModData, to test-backup\run180-<name>
 #   -Files @{'h3mp2.cfg'='mode=off'}   settings of other mods; always this one with H3MP2, or it goes online
-#   -Folders D:\x\h3rt      copied into ModData for the run     -Backup <folder>   where test-backup is, from another worktree
+#   -Folders @{'Toppings'='D:\items'}   puts what is in that folder in ModData\Toppings
 param([string]$Game = '200609-29392968997050072', [int]$Run, [string[]]$Install = @(), [string]$Cfg, [string]$StopOn = '[AppTest] app test done',
-    [string[]]$Keep = @(), [hashtable]$Files = @{}, [int]$Limit = 300, [switch]$Restore, [string]$About, [switch]$NoWindow, [string]$Who = 'H3Lib', [switch]$NoFreecam,
-    [string[]]$Folders = @(), [string]$Backup = "$PSScriptRoot\..\test-backup")
+    [string[]]$Keep = @(), [hashtable]$Files = @{}, [hashtable]$Folders = @{}, [int]$Limit = 300, [switch]$Restore, [string]$About, [switch]$NoWindow, [string]$Who = 'H3Lib')
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\test-lock.ps1"
 . "$PSScriptRoot\test-window.ps1"
@@ -20,7 +18,7 @@ $began = $ended = $false
 try {
 if (Get-Process *venture*, Holster -ErrorAction SilentlyContinue) { 'Venture or Holster is open; not testing'; return }
 $name = "com.rustltd.h3vr2@$Game"; $data = (Get-Item "$env:LOCALAPPDATA\Venture\data\users\*\$name").FullName
-$backup = (Resolve-Path $Backup).Path; $aside = "$backup\version-aside"; $venture = "$env:LOCALAPPDATA\Venture"
+$backup = (Resolve-Path "$PSScriptRoot\..\test-backup").Path; $aside = "$backup\version-aside"; $venture = "$env:LOCALAPPDATA\Venture"
 $history = "$env:LOCALAPPDATA\Holster\history"
 # external\Android is left out everywhere: it holds a link to the game's own big file, which deleting or mirroring would destroy.
 $parts = 'external\ModData', 'external-data', 'files', 'cache', 'code_cache', 'shared_prefs'
@@ -66,12 +64,11 @@ try {
     $md = "$data\external\ModData\com.rustltd.h3vr2"
     if (Test-Path "$data\external\ModData") { Remove-Item "$data\external\ModData" -Recurse -Force -Confirm:$false }
     $env:DOTNET_NOLOGO = 1
-    if (-not $NoFreecam) { $Install += 'D:\H3VR2\csharp\freecam\build\testfreecam.qmod' }
     foreach ($q in $Install) { D:\dotnet\dotnet.exe D:\Holster\src\Holster.Cli\bin\Debug\net10.0\holster.dll install $q --data $name | Select-String '^Done' | ForEach-Object Line }
     if ($Cfg) { ($Cfg -split ';') | Set-Content "$md\apptest.cfg" -Encoding ascii }
 
-    foreach ($f in $Folders) { Copy-Item $f "$md\$(Split-Path $f -Leaf)" -Recurse }
     foreach ($f in $Files.Keys) { ($Files[$f] -split ';') | Set-Content "$md\$f" -Encoding ascii }
+    foreach ($f in $Folders.Keys) { New-Item -ItemType Directory -Force "$md\$f" | Out-Null; Copy-Item "$($Folders[$f])\*" "$md\$f" -Recurse -Force }
 
     $sim = Get-ChildItem 'C:\Program Files\MetaXRSimulator' -Directory | Sort-Object Name -Descending | Select-Object -First 1
     $env:XR_RUNTIME_JSON = Join-Path $sim.FullName 'meta_openxr_simulator.json'
@@ -81,7 +78,6 @@ try {
     . "$PSScriptRoot\quiet-window.ps1"
     $p = Start-Process "$backup\venture\venture-runtime.exe" -NoNewWindow -PassThru -RedirectStandardOutput "$log.stdout.txt" -RedirectStandardError "$log.stderr.txt" `
         -ArgumentList '--game', "`"D:\Venture Games\com.rustltd.h3vr2\$Game`"", '--package', 'com.rustltd.h3vr2', '--no-leaderboard-writes', '--run-seconds', $Limit, '--log', "`"$log`""
-    if (-not $NoFreecam) { . D:\H3VR2\tools\freecam.ps1; Start-Freecam $md -Installed }
     $tries = 0; $chosen = $found = $false; $start = Get-Date
     while (-not $p.HasExited) {
         Start-Sleep -Milliseconds 300
@@ -103,7 +99,6 @@ try {
 }
 finally {
     Set-TestStatus $log 'Putting the data folder back'
-    if (-not $NoFreecam) { . D:\H3VR2\tools\freecam.ps1; Stop-Freecam $md }
     $back = @(Restore-Data)
     $back
     $good = $back -contains 'the data folder is as before: True' -and $back -contains "the game's big file is there: True"

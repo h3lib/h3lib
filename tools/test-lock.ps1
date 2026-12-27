@@ -33,7 +33,7 @@ function Get-TestQueue {
 function Get-TestLeftovers {
     if (Get-Process venture-runtime -ErrorAction SilentlyContinue | Where-Object { "$($_.Path)" -like "$testBackup\venture\*" }) { 'the test game is running' }
     foreach ($d in 'version-aside', 'testitems-moddata') { if (Test-Path "$testBackup\$d") { "there is test-backup\$d" } }
-    foreach ($m in 'apptest', 'testautohub', 'testitems', 'testfreecam') {
+    foreach ($m in 'apptest', 'testautohub', 'testitems') {
         if (Test-Path "$env:LOCALAPPDATA\Venture\data\users\*\com.rustltd.h3vr2@*\external\ModData\com.rustltd.h3vr2\Mods\$m") { "the mod $m is in the game" }
     }
 }

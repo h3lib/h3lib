@@ -1,11 +1,12 @@
 # One test run on another game version than tools\test-run.ps1 uses, on the simulator. Needs Holster (D:\Holster) with its mod loader in that copy.
 # It copies the data folder to test-backup\version-aside first and puts it back at the end. If the run was cut off, run it with -Restore.
+#   -About 'why this run'   shown in the small window (test-window.ps1)      -NoWindow   leaves it out
 #   -Game 200609-...        the game's folder       -Run 180            number of the log: test-backup\run180.log
 #   -Install <qmod>,...     mods for the run; the ones the user has there are left out      -Cfg 'only=hands'   apptest.cfg
 #   -StopOn 'text'          ends the run            -Keep h3dump.json   files to take out of ModData, to test-backup\run180-<name>
 #   -Files @{'h3mp2.cfg'='mode=off'}   settings of other mods; always this one with H3MP2, or it goes online
 param([string]$Game = '200609-29392968997050072', [int]$Run, [string[]]$Install = @(), [string]$Cfg, [string]$StopOn = '[AppTest] app test done',
-    [string[]]$Keep = @(), [hashtable]$Files = @{}, [int]$Limit = 300, [switch]$Restore)
+    [string[]]$Keep = @(), [hashtable]$Files = @{}, [int]$Limit = 300, [switch]$Restore, [string]$About, [switch]$NoWindow)
 $ErrorActionPreference = 'Stop'
 if (Get-Process *venture*, Holster -ErrorAction SilentlyContinue) { 'Venture or Holster is open; not testing'; return }
 $name = "com.rustltd.h3vr2@$Game"; $data = (Get-Item "$env:LOCALAPPDATA\Venture\data\users\*\$name").FullName
@@ -47,6 +48,10 @@ Copy-Item "$venture\*.json" "$aside\venture"
 Get-ChildItem $history -Directory | Where-Object { $_.Name -like "$name-*" } | Copy-Item -Destination "$aside\history" -Recurse
 if (Compare-Object @('x'; Get-State $data) @('x'; Get-State "$aside\data")) { Remove-Item $aside -Recurse -Force -Confirm:$false; 'could not copy the data folder; not testing'; return }
 Set-Content "$aside\complete" 'yes'
+$log = "$backup\run$Run.log"
+. "$PSScriptRoot\test-window.ps1"
+if (-not $About) { $About = "Game $($Game.Split('-')[0]). " + $(if ($Cfg) { "Settings: $Cfg" } else { 'The whole suite' }) }
+if (-not $NoWindow) { Start-TestWindow $log "H3VR2 test run $Run" $About $Limit $StopOn }
 
 try {
     $md = "$data\external\ModData\com.rustltd.h3vr2"
@@ -57,7 +62,6 @@ try {
 
     foreach ($f in $Files.Keys) { ($Files[$f] -split ';') | Set-Content "$md\$f" -Encoding ascii }
 
-    $log = "$backup\run$Run.log"
     $sim = Get-ChildItem 'C:\Program Files\MetaXRSimulator' -Directory | Sort-Object Name -Descending | Select-Object -First 1
     $env:XR_RUNTIME_JSON = Join-Path $sim.FullName 'meta_openxr_simulator.json'
     $env:XR_API_LAYER_PATH = 'D:\germAIne\venture-xrsim-fix'
@@ -85,4 +89,10 @@ try {
     foreach ($k in $Keep) { if (Test-Path "$md\$k") { Copy-Item "$md\$k" "$backup\run$Run-$k" -Force; "kept run$Run-$k" } }
     Get-ChildItem "$md\apptest-*.png" -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName "$backup\run$Run$($_.Name.Substring(7))" -Force }
 }
-finally { Restore-Data }
+finally {
+    Set-TestStatus $log 'Putting the data folder back'
+    $back = @(Restore-Data)
+    $back
+    $good = $back -contains 'the data folder is as before: True' -and $back -contains "the game's big file is there: True"
+    Stop-TestWindow $log $good $(if ($good) { 'The save, mods and settings are as before.' } else { $back -join '. ' })
+}

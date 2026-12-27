@@ -172,6 +172,7 @@ public sealed unsafe class AppTestMod : Mod
         int step = n / 80 - 1;   // -1 camera, 0 open, then the steps
         if (n % 80 == 0)
         {
+            if (step >= 0) Announce(step + 1, steps.Length, steps[0], step == 0 ? "opening the app" : $"pressing '{steps[step]}'");
             if (step == 0)
             {
                 StartCamera(os);
@@ -240,6 +241,12 @@ public sealed unsafe class AppTestMod : Mod
 
     static int failed;
 
+    // tools/test-window.ps1 shows these.
+    public static void Announce(int step, int of, string name, string about) => Log.Info($"now testing {step}/{of} {name}: {about}");
+
+    // The steps before RunSlow's in a full run, and how many there are in all.
+    const int VendoSteps = 3, AllSteps = VendoSteps + 14;
+
     static void Check(string what, bool ok)
     {
         if (!ok) failed++;
@@ -262,6 +269,7 @@ public sealed unsafe class AppTestMod : Mod
         UnityEngine.UI.Button Launcher() => new(Launchers(os).First(l => l._app == d.App).GetComponent(UnityEngine.UI.Button.GameClass.TypeObject)!);
         switch (n / 40)
         {
+            case 1: Announce(1, AllSteps, "library", "hooks, lists, events, saving and tasks, without the vendo"); break;
             case 2:
                 StartCamera(os);
                 StructHooks.Run(Check);
@@ -281,6 +289,7 @@ public sealed unsafe class AppTestMod : Mod
                 d.MainShown = 0;
                 break;
             case 3:
+                Announce(2, AllSteps, "vendo app", "clicking through the DEMO app: buttons, sliders, pages, Back and Forward, saved settings");
                 Shot("home");
                 if (FillerApp.Count > 0)
                 {
@@ -366,7 +375,10 @@ public sealed unsafe class AppTestMod : Mod
                 Check("comment kept", File.ReadAllText(ModData.Combine("demo.cfg")).StartsWith("# keep me"));
                 os.NavigateHome();
                 break;
-            case 14: d.Open(); break;
+            case 14:
+                Announce(3, AllSteps, "keyboard", "typing a text on the vendo");
+                d.Open();
+                break;
             case 15:
                 Check("Open()", d.App.IsCurrentApp);
                 d.Callsign!.Button.Component.onClick!.Invoke();
@@ -455,29 +467,32 @@ public sealed unsafe class AppTestMod : Mod
     static void RunSlow(VendOS os)
     {
         StartPhotos(os);
-        (string Name, float Takes, Action Run)[] tests =
+        (string Name, float Takes, string About, Action Run)[] tests =
         [
-            ("guns", 8.5f, () => GunTests.Run(Check)),
-            ("models", 3.5f, () => { Models.Run(Check); Photo(1.2f, "house", () => Models.Shown, 0.8f, Models.Remove); }),
-            ("sound", 4, () => SoundTests.Run(Check)),
-            ("wrist", 10, () => { Wrist.Run(Check); Photo(4, "wrist", () => Wrist.Shown, 0.45f, () => { }); }),
-            ("player", 6, () => PlayerTests.Run(Check)),
-            ("world", 6, () => WorldTests.Run(Check)),
-            ("guesses", 11, () => Guesses.Run(Check)),
-            ("more", 10, () => MoreGuesses.Run(Check)),
-            ("bullets", 13, () => GunGuesses.Run(Check)),
-            ("parts", 24, () => GunPartTests.Run(Check)),
-            ("hands", 22, () => HandGunTests.Run(Check)),
-            ("events", 7, () => ItemEvents.Run(Check)),
-            ("boards", 2, () => Boards.Look(Check)),
-            ("sosigs", 14, () => SosigGuesses.Run(Check)),
+            ("guns", 8.5f, "loading and shooting an AK: fire rate, recoil, infinite ammo, then a revolver", () => GunTests.Run(Check)),
+            ("models", 3.5f, "our own models: a house behind the player, one to grab, one from disk, a big mesh", () => { Models.Run(Check); Photo(1.2f, "house", () => Models.Shown, 0.8f, Models.Remove); }),
+            ("sound", 4, "sounds at a place and on a thing, and the game's own sounds", () => SoundTests.Run(Check)),
+            ("wrist", 10, "the wrist menu: opening it and pressing what mods put there", () => { Wrist.Run(Check); Photo(4, "wrist", () => Wrist.Shown, 0.45f, () => { }); }),
+            ("player", 6, "the player: position and health, and with damage=on being hurt and healed", () => PlayerTests.Run(Check)),
+            ("world", 6, "spawning and finding things, and with damage=on explosions and hurting a Sosig", () => WorldTests.Run(Check)),
+            ("guesses", 11, "the guide's guesses: doors, status effects, copying, autosave, settings, signs", () => Guesses.Run(Check)),
+            ("more", 10, "the guide's guesses: Sosigs, gun parts, pausing and clearing up", () => MoreGuesses.Run(Check)),
+            ("bullets", 13, "the guide's guesses: changing rounds, and real bullets into a Sosig", () => GunGuesses.Run(Check)),
+            ("parts", 24, "the guide's guesses inside guns: chamber, magazine, trigger, bolt, gas port", () => GunPartTests.Run(Check)),
+            ("hands", 22, "guns worked by hand: bolt-action, break-action, revolver cylinder", () => HandGunTests.Run(Check)),
+            ("events", 7, "events: picking up, dropping, guns appearing, magazines in and out", () => ItemEvents.Run(Check)),
+            ("boards", 2, "the two boards beside the hub's stairs", () => Boards.Look(Check)),
+            ("sosigs", 14, "the guide's guesses about Sosigs in the hub", () => SosigGuesses.Run(Check)),
         ];
+        if (only != "") tests = tests.Where(t => only.Split(',').Contains(t.Name)).ToArray();
+        int before = only == "" ? VendoSteps : 0, step = before;
         float at = 0;
-        foreach ((string name, float takes, Action run) in tests)
+        foreach ((string name, float takes, string about, Action run) in tests)
         {
-            if (only != "" && !only.Split(',').Contains(name)) continue;
+            int number = ++step;
             GameLoop.After(at, () =>
             {
+                Announce(number, before + tests.Length, name, about);
                 try
                 {
                     run();

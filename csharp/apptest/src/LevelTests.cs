@@ -89,6 +89,7 @@ static class LevelTests
         if (FLSceneManager.I?.loadingScreenPrefab is { } loading) Log.Info($"loading screen: {Tree(loading.transform!)}");
         bool last = next > levels.Length;
         string wanted = last ? "Hub" : levels[next - 1];
+        AppTestMod.Announce(next, levels.Length + 1, wanted, last ? "coming back to the hub" : "what works in this scene, and the way there");
         check($"arrived in {scene.Name}", scene.Name == wanted);
         After(5, wanted, () =>
         {

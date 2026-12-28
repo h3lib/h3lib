@@ -252,6 +252,28 @@ Controls.WhenPressed(ControllerHand.Left, ControllerButton.Secondary, () =>
 });
 ```
 
+A sound that comes with the mod instead: put it in a folder `sounds` next to the code, and it is in the `.qmod`. `GameVolume` makes it follow the player's volume.
+This needs H3Lib 0.16.
+
+```csharp
+GameSound ding = GameSound.BuiltIn("ding.wav");
+ding.Play(0.5f * GameSound.GameVolume);
+```
+
+### Replace one of the game's sounds
+
+**Tested** with a click: it is heard as it starts, and silenced its volume is 0. Nobody has listened to it. Needs H3Lib 0.16. `GameSound.GameSounds` lists the names.
+
+```csharp
+GameSound beep = GameSound.BuiltIn("beep.wav");
+GameSound.WhenGameSoundStarts(s =>
+{
+    if (s.Name != "event:/Sfx/H3VR/Misc/GenericDial_Click") return;
+    s.Silence();
+    beep.PlayAt(s.Position);
+});
+```
+
 ### Make an app on the vendo, with a setting that is kept
 
 **Tested.** A control with a key (here `speed`) saves itself in your mod's settings file, not in the player's save.

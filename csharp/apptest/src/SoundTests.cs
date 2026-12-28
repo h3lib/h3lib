@@ -112,16 +112,18 @@ static class SoundTests
         GameListener fails = GameSound.WhenGameSoundStarts(_ => throw new InvalidOperationException("on purpose, when a sound starts"));
         Vector3 place = head + Vector3.forward;
         var loud = (OfGame)GameSound.PlayGameSound(name, place);
-        GameLoop.After(0.1f, () =>
+        // The click is over in a moment, so its volume is read as early as the silenced one's.
+        GameLoop.After(0.05f, () =>
         {
+            float a = VolumeOf(loud);
             check($"{name} started {heard} time, at {at}", heard == 1 && Near(at, place));
             fails.Stop();
             silence = true;
             var quiet = (OfGame)GameSound.PlayGameSound(name, place);
             GameLoop.After(0.05f, () =>
             {
-                float a = VolumeOf(loud), b = VolumeOf(quiet);
-                check($"its volume {a:0.00}, and silenced {b:0.00}", heard == 2 && a != 0 && b == 0);
+                float b = VolumeOf(quiet);
+                check($"its volume {a:0.00}, and silenced {b:0.00}", heard == 2 && a > 0 && b == 0);
                 listener.Stop();
                 GameSound.PlayGameSound(name, place);
                 GameLoop.After(0.1f, () => check($"stopped listening: still {heard}", heard == 2));

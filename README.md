@@ -6,6 +6,13 @@ classes, and making screens, menus and settings that look like the game's own.
 **[Make your first mod](docs/first-mod.md)** · **[Functions](docs/functions.md)** · **[Recipes](docs/guide/recipes.md)** ·
 **[The game's classes](docs/guide/README.md)**
 
+## Playing with a mod that needs H3Lib
+
+1. Get `h3lib.qmod` from the [releases](https://github.com/h3lib/h3lib/releases).
+2. Install it like any other mod, with [Holster](https://github.com/h3lib/holster) or H3VR2 Mod Manager, next to the mod that needs it.
+
+To see that it works, look at the board right of the stairs in the hub: it has `<` and `>` now, and a page that lists your mods.
+
 ## What it looks like
 
 A whole mod, with an app on the vendo that gives you a gun:
@@ -57,13 +64,13 @@ You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download) and t
 ```powershell
 git clone https://github.com/h3lib/h3lib.git
 cd h3lib
-.\csharp\h3lib-mod\build.ps1 -Ndk D:\Android\android-ndk-r30      # H3Lib itself, once
 .\tools\new-mod.ps1 "My Mod"
 .\csharp\mymod\build.ps1 -Ndk D:\Android\android-ndk-r30
 ```
 
-That gives you `h3lib.qmod` and `mymod.qmod`, each in its `build` folder. Install both with a mod manager such as [Holster](https://github.com/h3lib/holster) or H3VR2 Mod
-Manager. [Your first mod](docs/first-mod.md) goes on from there.
+That gives you `csharp\mymod\build\mymod.qmod`. Install it together with `h3lib.qmod` from the
+[releases](https://github.com/h3lib/h3lib/releases), with a mod manager such as [Holster](https://github.com/h3lib/holster) or H3VR2 Mod Manager.
+[Your first mod](docs/first-mod.md) goes on from there.
 
 ## Good to know
 
@@ -72,7 +79,6 @@ Manager. [Your first mod](docs/first-mod.md) goes on from there.
   Quest yet.
 - H3Lib is a mod itself, and all mods made with it share it. Players need a mod loader, H3Lib and your mod. A fix in H3Lib reaches every mod
   without building them again.
-- H3Lib isn't up for download yet: you build it, and give it along with your mod.
 - C# and C++ mods work together in one game.
 
 ## What is in this repo
@@ -96,4 +102,4 @@ scripts in `tools` make them. AI agents should read [AGENTS.md](AGENTS.md) first
 
 ## Licence
 
-[MIT](LICENSE). Made by fans; not affiliated with the game's developers or Venture.
+[MIT](LICENSE). `h3lib.qmod` contains .NET, which has [notices of its own](csharp/h3lib-mod/THIRD-PARTY-NOTICES.txt). Made by fans; not affiliated with the game's developers or Venture.

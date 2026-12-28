@@ -1,7 +1,8 @@
-![H3Lib: one shared base for H3VR2 mods, in C#](docs/images/banner.png)
+![H3Lib: a universal modding platform for H3VR2](docs/images/banner.png)
 
-H3Lib is the library that H3VR2 mods are built on. You write C#, and it takes care of the hard parts: hooking into the game, finding its
-classes, and making screens, menus and settings that look like the game's own.
+H3Lib is a universal modding platform for H3VR2. You write a mod once, in C#, and the same file runs in the Quest version and in
+[RETUBED](https://github.com/TimBuckrue/RETUBED) on PC. H3Lib takes care of the hard parts: hooking into the game, finding its classes, and making
+screens, menus and settings that look like the game's own.
 
 **[Make your first mod](docs/first-mod.md)** · **[Functions](docs/functions.md)** · **[Recipes](docs/guide/recipes.md)** ·
 **[The game's classes](docs/guide/README.md)**
@@ -13,6 +14,17 @@ classes, and making screens, menus and settings that look like the game's own.
    That is the H3VR2 Mod Manager for `.qmod` files; the app of the same name for the Quest only takes `.h3mod`.
 
 To see that it works, look at the board right of the stairs in the hub: it has `<` and `>` now, and a page that lists your mods.
+
+## Where it runs
+
+| | |
+|---|---|
+| **Quest version, played on a PC through Venture** | Yes: 20261210B and 20261221A |
+| **RETUBED, on PC** | Yes, but there is no download yet: [build it yourself](csharp/h3lib-pc/README.md) |
+| **On a Quest itself** | Made for it, not tested yet |
+| **An official PC version** | Planned, once there is one |
+
+So far this is tested with a simulated headset, except for a short time of play through Venture.
 
 ## What it looks like
 
@@ -76,8 +88,7 @@ That gives you `csharp\mymod\build\mymod.qmod`. Install it together with `h3lib.
 ## Good to know
 
 - H3Lib is in development, so functions can still change.
-- It is for the Quest version of H3VR2, 20261210B and 20261221A, also when you play that on a PC through Venture. It doesn't run in RETUBED. It is tested on a PC through Venture with a simulated headset, not on a real
-  Quest yet.
+- A few things are only for Quest, such as the fastest kind of hook and `.ktx` pictures. [What differs](csharp/h3lib-pc/README.md#what-differs-from-quest-for-who-makes-mods).
 - H3Lib is a mod itself, and all mods made with it share it. Players need a mod loader, H3Lib and your mod. A fix in H3Lib reaches every mod
   without building them again.
 - C# and C++ mods work together in one game.
@@ -88,6 +99,7 @@ That gives you `csharp\mymod\build\mymod.qmod`. Install it together with `h3lib.
 |---|---|
 | [`csharp/H3Lib`](csharp/H3Lib/README.md) | The library, explained in detail |
 | [`csharp/h3lib-mod`](csharp/h3lib-mod/README.md) | H3Lib as the mod that others share, with Hub Board, where every mod can have a page |
+| [`csharp/h3lib-pc`](csharp/h3lib-pc/README.md) | The plugin that runs H3Lib and its mods in RETUBED |
 | `csharp/testr` | An app with every control, as an example |
 | `csharp/apptest`, `hello-cs`, [`h3dump`](csharp/h3dump/README.md) | Test mods, and the one that reads the game's types |
 | `docs` | The first-mod guide, functions, recipes and notes on the game's classes |
@@ -103,4 +115,4 @@ scripts in `tools` make them. AI agents should read [AGENTS.md](AGENTS.md) first
 
 ## Licence
 
-[MIT](LICENSE). `h3lib.qmod` contains .NET, which has [notices of its own](csharp/h3lib-mod/THIRD-PARTY-NOTICES.txt). Made by fans; not affiliated with the game's developers or Venture.
+[MIT](LICENSE). `h3lib.qmod` contains .NET, which has [notices of its own](csharp/h3lib-mod/THIRD-PARTY-NOTICES.txt). Made by fans; not affiliated with the game's developers, Venture or RETUBED.

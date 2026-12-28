@@ -112,6 +112,16 @@ public static unsafe class GameEvent
 
     static nint MakeDelegate(Il2CppClass kind, long id)
     {
+        if (MonoLayer.Active)
+            return MonoBridge.MakeDelegate(kind, 0, (arguments, _) =>
+            {
+                if (!listeners.TryGetValue(id, out GameListener? listener)) return;   // stopped
+                nint* whole = stackalloc nint[EventValues.Words];
+                double* floating = stackalloc double[EventValues.Words];
+                MonoBridge.ToRegisters(kind, arguments, whole, floating);
+                var values = new EventValues(whole, floating);
+                listener.Handler?.Invoke(ref values);
+            });
         nint info = methods.GetOrAdd(kind.Ptr, _ => MakeMethod(kind));
         nint target = Il2CppClass.Find("System", "Int64").New();
         *(long*)Il2Cpp.Unbox(target) = id;
@@ -164,6 +174,7 @@ public readonly unsafe struct Changeable<T> where T : unmanaged
 // arm64's rules for passing arguments.
 public unsafe struct EventValues
 {
+    internal const int Words = 16;   // more than there are registers, for a game on Mono
     readonly nint* _whole;
     readonly double* _floating;
     int _nextWhole, _nextFloating;

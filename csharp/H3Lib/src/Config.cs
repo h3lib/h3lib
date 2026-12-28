@@ -12,7 +12,10 @@ public static class ModData
 {
     public const string Path = "/sdcard/ModData/com.rustltd.h3vr2";
 
-    public static string Combine(string relative) => Path + "/" + relative;
+    // Where that is in this game: the same, or a folder of the PC version. Combine uses it, so use that rather than Path.
+    public static string Folder { get; internal set; } = Path;
+
+    public static string Combine(string relative) => Folder + "/" + relative;
 }
 
 // A key=value config file: one pair per line, '#' or ';' starts a comment line, spaces around key

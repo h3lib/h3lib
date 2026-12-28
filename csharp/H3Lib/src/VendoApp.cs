@@ -180,7 +180,11 @@ public abstract unsafe class VendoApp(string name, Color color)
         lock (registering)
         {
             registered = [.. registered, () => new T()];
-            if (origStart == null)
+            if (MonoLayer.Active)
+            {
+                if (registered.Length == 1) Hook.Before(VendOS.Methods.Start, (VendOS vendos) => AddApps(vendos));
+            }
+            else if (origStart == null)
                 Hook.Install(VendOS.Methods.Start,
                     (delegate* unmanaged<nint, nint, void>)&StartHook, o => origStart = (delegate* unmanaged<nint, nint, void>)o);
         }
@@ -190,6 +194,12 @@ public abstract unsafe class VendoApp(string name, Color color)
     static void StartHook(nint self, nint method)
     {
         // Before the original: VendOS collects its apps while it starts.
+        AddApps(self);
+        Original.Run(VendOS.Methods.Start, (nint)origStart, self);
+    }
+
+    static void AddApps(nint self)
+    {
         foreach (Func<VendoApp> make in registered)
         {
             try
@@ -201,7 +211,6 @@ public abstract unsafe class VendoApp(string name, Color color)
                 Log.Error("adding a vendo app", e);
             }
         }
-        Original.Run(VendOS.Methods.Start, (nint)origStart, self);
     }
 
     // --- building --------------------------------------------------------------------------------

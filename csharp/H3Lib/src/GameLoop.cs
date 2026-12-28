@@ -28,6 +28,7 @@ public static unsafe class GameLoop
     static volatile Action<SceneDef>[] sceneActions = [];
     static volatile GameTimer[] timers = [];
     static delegate* unmanaged<nint, nint, void> origUpdate;
+    static bool started;
 
     public static GameListener EveryFrame(Action action)
     {
@@ -82,9 +83,11 @@ public static unsafe class GameLoop
     {
         lock (adding)
         {
-            if (origUpdate != null) return;
-            Il2Cpp.WithThread(() => Hook.Install(Player.Methods.Update,
+            if (started) return;
+            if (MonoLayer.Active) Hook.After(Player.Methods.Update, (Player player) => Frame(player));
+            else Il2Cpp.WithThread(() => Hook.Install(Player.Methods.Update,
                 (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o));
+            started = true;
         }
     }
 
@@ -92,6 +95,11 @@ public static unsafe class GameLoop
     static void UpdateHook(nint self, nint method)
     {
         Original.Run(Player.Methods.Update, (nint)origUpdate, self);
+        Frame(self);
+    }
+
+    static void Frame(nint self)
+    {
         // Each on its own, so that trouble with one doesn't stop the others.
         if (sceneActions.Length > 0) Try("looking for a new scene", CheckScene);
         if (playerActions.Length > 0) CheckPlayer(self);

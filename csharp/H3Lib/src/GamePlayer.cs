@@ -175,6 +175,16 @@ public static unsafe class GamePlayer
             {
                 if (hooked || value == 1) return;
                 hooked = true;
+                if (MonoLayer.Active)
+                {
+                    foreach (Il2CppMethod moves in new[] { LocomotionController.Methods.Update, LocomotionController.Methods.FixedUpdate })
+                    {
+                        Speeds? before = null;
+                        Hook.Before(moves, (LocomotionController controller) => before = speedScale == 1 ? null : Faster(controller, speedScale));
+                        Hook.After(moves, (LocomotionController controller) => { if (before != null) PutBack(controller, before); });
+                    }
+                    return;
+                }
                 Hook.Install(LocomotionController.Methods.Update,
                     (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
                 Hook.Install(LocomotionController.Methods.FixedUpdate,
@@ -200,16 +210,24 @@ public static unsafe class GamePlayer
             return;
         }
         var controller = new LocomotionController(self);
-        float walk = 0, sprint = 0;
-        float[]? swings = null;
-        bool changed = false;
+        Speeds? before = Faster(controller, scale);
+        original(self, method);
+        if (before != null) PutBack(controller, before);
+    }
+
+    sealed record Speeds(float Walk, float Sprint, float[] Swings);
+
+    // Gives what they were.
+    static Speeds? Faster(LocomotionController controller, float scale)
+    {
+        Speeds? before = null;
         try
         {
-            (walk, sprint) = (controller.walkSpeed, controller.sprintSpeed);
+            (float walk, float sprint) = (controller.walkSpeed, controller.sprintSpeed);
             // For those who walk by swinging their arms.
             GameArray<float>? speeds = LocomotionController.ArmswingerBaseSpeedValues;
-            swings = speeds == null ? [] : [.. speeds];
-            changed = true;
+            float[] swings = speeds == null ? [] : [.. speeds];
+            before = new Speeds(walk, sprint, swings);
             controller.walkSpeed = walk * scale;
             controller.sprintSpeed = sprint * scale;
             for (int i = 0; i < swings.Length; i++) speeds![i] = swings[i] * scale;
@@ -219,14 +237,17 @@ public static unsafe class GamePlayer
             speedScale = 1;   // or it would fill the log
             Log.Error("GamePlayer.SpeedScale, now off", e);
         }
-        original(self, method);
-        if (!changed) return;
+        return before;
+    }
+
+    static void PutBack(LocomotionController controller, Speeds before)
+    {
         try
         {
-            controller.walkSpeed = walk;
-            controller.sprintSpeed = sprint;
+            controller.walkSpeed = before.Walk;
+            controller.sprintSpeed = before.Sprint;
             GameArray<float>? speeds = LocomotionController.ArmswingerBaseSpeedValues;
-            for (int i = 0; i < swings!.Length; i++) speeds![i] = swings[i];
+            for (int i = 0; i < before.Swings.Length; i++) speeds![i] = before.Swings[i];
         }
         catch (Exception e)
         {

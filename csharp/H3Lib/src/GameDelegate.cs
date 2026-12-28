@@ -61,6 +61,7 @@ public static unsafe class GameDelegate
     static nint Create(Il2CppClass type, nint target, Il2CppMethod model, void* code, Delegate function)
     {
         if (target == 0) throw new ArgumentException("GameDelegate needs a target object");
+        if (MonoLayer.Active) return MonoBridge.MakeDelegate(type, target, (arguments, result) => RunOnMono(function, arguments, result));
         nint* method = (nint*)NativeMemory.AllocZeroed(MethodInfoSize);
         Buffer.MemoryCopy((void*)model.Ptr, method, MethodInfoSize, MethodInfoSize);
         method[0] = method[1] = (nint)code;
@@ -70,6 +71,23 @@ public static unsafe class GameDelegate
         nint info = (nint)method;
         type.Method(".ctor", "System.Object", "System.IntPtr").Invoke(made, target, Arg.Of(&info));
         return made;
+    }
+
+    static void RunOnMono(Delegate function, nint arguments, nint result)
+    {
+        nint* given = Il2Cpp.ArrayData<nint>(arguments);
+        switch (function)
+        {
+            case Action f: f(); break;
+            case Action<bool> f: f(Il2Cpp.Unbox<bool>(given[0])); break;
+            case Action<int> f: f(Il2Cpp.Unbox<int>(given[0])); break;
+            case Action<float> f: f(Il2Cpp.Unbox<float>(given[0])); break;
+            case Action<nint, nint> f: f(given[0], given[1]); break;
+            case Func<float> f:
+                float value = f();
+                Il2Cpp.SetArrayItem(result, 0, MonoBridge.Box(Il2CppClass.Find("System", "Single"), &value, 4));
+                break;
+        }
     }
 
     static void Guard<F>(nint method, Action<F> call) where F : Delegate

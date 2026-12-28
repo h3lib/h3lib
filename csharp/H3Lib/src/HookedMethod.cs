@@ -58,8 +58,8 @@ sealed unsafe class HookedMethod
         if (method.IsGeneric || Il2Cpp.Api.class_is_generic(owner)) throw Unsupported("it is generic");
         uint more;
         // An interface's has a code pointer all the same, to a stub that many methods share.
-        if (method.CodePointer == 0 || (Il2Cpp.Api.method_get_flags(method.Ptr, &more) & Abstract) != 0) throw Unsupported("it has no code. If it is abstract or an interface's, hook the method of the class that implements it");
-        if ((*(byte*)(method.Ptr + GenericFlagsOffset) & FullySharedGeneric) != 0) throw Unsupported("its code is shared between all types");
+        if ((!MonoLayer.Active && method.CodePointer == 0) || (Il2Cpp.Api.method_get_flags(method.Ptr, &more) & Abstract) != 0) throw Unsupported("it has no code. If it is abstract or an interface's, hook the method of the class that implements it");
+        if (!MonoLayer.Active && (*(byte*)(method.Ptr + GenericFlagsOffset) & FullySharedGeneric) != 0) throw Unsupported("its code is shared between all types");
 
         const uint isStatic = 0x10;
         uint implementation;
@@ -128,8 +128,8 @@ sealed unsafe class HookedMethod
             throw Unsupported(e.Message);
         }
         Whole(1);   // the MethodInfo
-        if (stack > HookStubs.StackWords) throw Unsupported("it has too many parameters");
-        if (Result.IsLarge && HookStubs.LargeSizes.IndexOf(Result.Size) < 0) throw Unsupported($"it gives back a struct of {Result.Size} bytes");
+        if (!MonoLayer.Active && stack > HookStubs.StackWords) throw Unsupported("it has too many parameters");
+        if (!MonoLayer.Active && Result.IsLarge && HookStubs.LargeSizes.IndexOf(Result.Size) < 0) throw Unsupported($"it gives back a struct of {Result.Size} bytes");
         Arguments = places.ToArray();
         _valueWords = words;
     }
@@ -167,6 +167,12 @@ sealed unsafe class HookedMethod
 
     void Install()
     {
+        if (MonoLayer.Active)
+        {
+            MonoBridge.Hook(this, _method.Ptr);
+            _original = _method;
+            return;
+        }
         HookedMethod[] slots = Result.IsLarge ? large : Result.Floats > 0 ? floats : whole;
         int first = Result.IsLarge ? HookStubs.LargeSizes.IndexOf(Result.Size) * HookStubs.SlotsPerSize : 0;
         int count = Result.IsLarge ? HookStubs.SlotsPerSize : slots.Length;
@@ -290,6 +296,53 @@ sealed unsafe class HookedMethod
         }
     }
 
+    // --- calls from a game on Mono -----------------------------------------------------------------
+    //
+    // There the original runs by itself between the two, and what it throws goes to its caller, as without a hook.
+
+    // True to leave out the original.
+    internal bool Before(nint arguments, nint result) => OnMono(arguments, result, true, false);
+    internal void After(nint arguments, nint result, bool skipped) => OnMono(arguments, result, false, skipped);
+
+    bool OnMono(nint arguments, nint gave, bool before, bool skipped)
+    {
+        HookListener[] listeners = _listeners;
+        if (!Array.Exists(listeners, l => l.IsBefore == before)) return false;
+        nint* objects = Il2Cpp.ArrayData<nint>(arguments);
+        nint* values = stackalloc nint[_valueWords + 1];
+        for (int i = 0; i < Arguments.Length; i++)
+        {
+            HookPlace place = Arguments[i];
+            nint* to = values + place.Offset / 8;
+            if (place.Shape.IsObject) *to = place.ByRef ? (nint)(objects + i) : objects[i];
+            else if (place.ByRef) *to = (nint)Il2Cpp.Unbox(objects[i]);
+            else Buffer.MemoryCopy(Il2Cpp.Unbox(objects[i]), to, place.Size, place.Size);
+        }
+        int room = Math.Max(16, Result.Size);
+        byte* result = stackalloc byte[room];
+        new Span<byte>(result, room).Clear();
+        nint* box = Il2Cpp.ArrayData<nint>(gave);
+        if (Result.IsObject) *(nint*)result = *box;
+        else if (!Result.IsVoid && *box != 0) Buffer.MemoryCopy(Il2Cpp.Unbox(*box), result, room, Result.Size);
+
+        var frame = new HookFrame { Values = (byte*)values, Result = result, Skipped = skipped, Done = !before };
+        foreach (HookListener l in listeners)
+            if (l.IsBefore == before) l.Run(&frame);
+
+        if (before)
+            for (int i = 0; i < Arguments.Length; i++)
+            {
+                HookPlace place = Arguments[i];
+                nint* from = values + place.Offset / 8;
+                if (place.ByRef) continue;   // changed where it is
+                if (!place.Shape.IsObject) Buffer.MemoryCopy(from, Il2Cpp.Unbox(objects[i]), place.Size, place.Size);
+                else if (objects[i] != *from) Il2Cpp.SetArrayItem(arguments, i, *from);
+            }
+        if ((!before || frame.Skipped) && !Result.IsVoid)
+            Il2Cpp.SetArrayItem(gave, 0, Result.IsObject ? *(nint*)result : MonoBridge.Box(Result.BoxClass, result, Result.Size));
+        return frame.Skipped;
+    }
+
     void RunOriginal(nint* values, byte* result)
     {
         nint* args = stackalloc nint[Arguments.Length + 1];
@@ -356,6 +409,10 @@ sealed unsafe class HookShape
     internal int FloatSize;
     internal bool HasObjects;   // or is one
 
+    internal bool ByRef;        // only for an event's
+    nint _type;
+
+    internal Il2CppClass BoxClass => new(Il2Cpp.Api.class_from_type(_type));
     internal bool IsObject { get; private set; }
     internal bool IsVoid => _kind == Void;
     internal bool IsBool => _kind == Boolean;
@@ -366,10 +423,18 @@ sealed unsafe class HookShape
     internal bool IsLarge => Size > 16 && Floats == 0;
 
     // Throws NotSupportedException if we don't know how it is passed.
+    internal static HookShape Of(nint type, bool findRef)
+    {
+        HookShape shape = Of(type);
+        shape.ByRef = findRef && Il2Cpp.Api.type_is_byref(type);
+        return shape;
+    }
+
     internal static HookShape Of(nint type)
     {
         var shape = new HookShape
         {
+            _type = type,
             _kind = Il2Cpp.Api.type_get_type(type),
             Name = (Il2Cpp.Str(Il2Cpp.Api.type_get_name(type)) ?? "").TrimEnd('&'),
         };

@@ -70,6 +70,7 @@ public static unsafe partial class Hook
     {
         if (method.IsNull) throw new ArgumentException("Hook.Install: null method");
         if (replacement == null) throw new ArgumentException("Hook.Install: null replacement");
+        if (MonoLayer.Active) throw new NotSupportedException($"Hook.Install doesn't work in the game on PC ({method}): use Hook.Before or Hook.After");
         nint* mi = (nint*)method.Ptr;
         nint orig = mi[0];
         if (orig == 0) throw new ArgumentException($"Hook.Install: {method} has no compiled code");

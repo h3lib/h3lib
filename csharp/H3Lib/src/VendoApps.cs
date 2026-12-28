@@ -160,7 +160,12 @@ public static unsafe class VendoApps
 
     static void StopHighFives(App app)
     {
-        if (origFivRUpdate == null)
+        if (MonoLayer.Active)
+        {
+            if (noHighFives.Count == 0)
+                Hook.Before(FivR.Methods.Update, (FivR page, HookCall call) => { if (noHighFives.Contains(page)) call.Skip(); });
+        }
+        else if (origFivRUpdate == null)
             Hook.Install(FivR.Methods.Update,
                 (delegate* unmanaged<nint, nint, void>)&FivRUpdateHook, o => origFivRUpdate = (delegate* unmanaged<nint, nint, void>)o);
         // Kept alive so that its address never becomes another FivR's.

@@ -10,7 +10,7 @@ namespace H3Lib;
 
 // Runs the mods that share this library. native/host.c starts .NET and calls Start from its load(), and the function that
 // gives back from late_load(). Each mod is a .so with its DLL inside (native/stub.c), which signed up in its setup().
-static unsafe class SharedHost
+static unsafe partial class SharedHost
 {
     // The same as in native/stub.h.
     [StructLayout(LayoutKind.Sequential)]

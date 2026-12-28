@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The BepInEx plugin that runs H3Lib in RETUBED. Game is RETUBED's data folder (recompdata); its DLLs are only read, never copied. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>H3Lib.PC</AssemblyName>
+    <RootNamespace>H3LibPC</RootNamespace>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Game Condition="'$(Game)' == ''">D:\RETUBED\app\recompdata</Game>
+    <Core>$(Game)\mods\BepInEx\core</Core>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Core)\BepInEx.dll;$(Core)\MonoMod.RuntimeDetour.dll;$(Core)\MonoMod.Utils.dll;$(Core)\Mono.Cecil.dll" Private="false" />
+    <Reference Include="$(Game)\game\RETUBED_Data\Managed\UnityEngine.dll;$(Game)\game\RETUBED_Data\Managed\UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+</Project>

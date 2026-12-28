@@ -94,7 +94,8 @@ public static unsafe class Il2Cpp
     public static bool Init()
     {
         if (Ready) return true;
-        nint lib = Native.Open("libil2cpp.so", Native.RTLD_NOW | Native.RTLD_NOLOAD);
+        nint lib = MonoLayer.Find();
+        if (!MonoLayer.Active) lib = Native.Open("libil2cpp.so", Native.RTLD_NOW | Native.RTLD_NOLOAD);
         if (lib == 0)
         {
             Log.Error("libil2cpp.so is not loaded");
@@ -104,7 +105,7 @@ public static unsafe class Il2Cpp
         bool ok = true;
         nint R(string name)
         {
-            nint p = Native.Sym(lib, "il2cpp_" + name);
+            nint p = MonoLayer.Active ? MonoLayer.Get(lib, name) : Native.Sym(lib, "il2cpp_" + name);
             if (p == 0)
             {
                 Log.Error("missing il2cpp export il2cpp_" + name);

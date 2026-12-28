@@ -21,6 +21,6 @@
   <ItemGroup>
     <Compile Include="..\H3Lib\src\**\*.cs;..\H3Lib\generated\*.g.cs" />
     <!-- The test mod looks behind the scenes. -->
-    <InternalsVisibleTo Include="libapptest" />
+    <InternalsVisibleTo Include="libapptest;mono-check" />
   </ItemGroup>
 </Project>

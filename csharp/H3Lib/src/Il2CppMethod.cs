@@ -20,7 +20,8 @@ public readonly unsafe struct Il2CppMethod(nint ptr)
     public bool IsNull => Ptr == 0;
 
     // MethodInfo starts with the compiled code pointer (methodPointer), then virtualMethodPointer.
-    public nint CodePointer => *(nint*)Ptr;
+    // 0 on Mono, which has the code somewhere else.
+    public nint CodePointer => MonoLayer.Active ? 0 : *(nint*)Ptr;
 
     public string Name => Il2Cpp.Str(Il2Cpp.Api.method_get_name(Ptr)) ?? "";
     public bool IsGeneric => Il2Cpp.Api.method_is_generic(Ptr);
@@ -45,39 +46,80 @@ public readonly unsafe struct Il2CppMethod(nint ptr)
     // --- direct calls: instance methods (self = the object), the MethodInfo goes last ----------
 
     public R Call<R>(nint self) where R : unmanaged =>
+        MonoLayer.Active ? Slow<R>(self) :
         ((delegate* unmanaged<nint, nint, R>)CodePointer)(self, Ptr);
 
     public R Call<A, R>(nint self, A a) where A : unmanaged where R : unmanaged =>
+        MonoLayer.Active ? Slow<R>(self, (nint)(&a)) :
         ((delegate* unmanaged<nint, A, nint, R>)CodePointer)(self, a, Ptr);
 
     public R Call<A, B, R>(nint self, A a, B b) where A : unmanaged where B : unmanaged where R : unmanaged =>
+        MonoLayer.Active ? Slow<R>(self, (nint)(&a), (nint)(&b)) :
         ((delegate* unmanaged<nint, A, B, nint, R>)CodePointer)(self, a, b, Ptr);
 
-    public void CallVoid(nint self) =>
-        ((delegate* unmanaged<nint, nint, void>)CodePointer)(self, Ptr);
+    public void CallVoid(nint self)
+    {
+        if (MonoLayer.Active) Slow(self);
+        else ((delegate* unmanaged<nint, nint, void>)CodePointer)(self, Ptr);
+    }
 
-    public void CallVoid<A>(nint self, A a) where A : unmanaged =>
-        ((delegate* unmanaged<nint, A, nint, void>)CodePointer)(self, a, Ptr);
+    public void CallVoid<A>(nint self, A a) where A : unmanaged
+    {
+        if (MonoLayer.Active) Slow(self, (nint)(&a));
+        else ((delegate* unmanaged<nint, A, nint, void>)CodePointer)(self, a, Ptr);
+    }
 
-    public void CallVoid<A, B>(nint self, A a, B b) where A : unmanaged where B : unmanaged =>
-        ((delegate* unmanaged<nint, A, B, nint, void>)CodePointer)(self, a, b, Ptr);
+    public void CallVoid<A, B>(nint self, A a, B b) where A : unmanaged where B : unmanaged
+    {
+        if (MonoLayer.Active) Slow(self, (nint)(&a), (nint)(&b));
+        else ((delegate* unmanaged<nint, A, B, nint, void>)CodePointer)(self, a, b, Ptr);
+    }
 
     // --- direct calls: static methods ----------------------------------------------------------
 
     public R CallStatic<R>() where R : unmanaged =>
+        MonoLayer.Active ? Slow<R>(0) :
         ((delegate* unmanaged<nint, R>)CodePointer)(Ptr);
 
     public R CallStatic<A, R>(A a) where A : unmanaged where R : unmanaged =>
+        MonoLayer.Active ? Slow<R>(0, (nint)(&a)) :
         ((delegate* unmanaged<A, nint, R>)CodePointer)(a, Ptr);
 
     public R CallStatic<A, B, R>(A a, B b) where A : unmanaged where B : unmanaged where R : unmanaged =>
+        MonoLayer.Active ? Slow<R>(0, (nint)(&a), (nint)(&b)) :
         ((delegate* unmanaged<A, B, nint, R>)CodePointer)(a, b, Ptr);
 
-    public void CallStaticVoid<A>(A a) where A : unmanaged =>
-        ((delegate* unmanaged<A, nint, void>)CodePointer)(a, Ptr);
+    public void CallStaticVoid<A>(A a) where A : unmanaged
+    {
+        if (MonoLayer.Active) Slow(0, (nint)(&a));
+        else ((delegate* unmanaged<A, nint, void>)CodePointer)(a, Ptr);
+    }
 
-    public void CallStaticVoid<A, B>(A a, B b) where A : unmanaged where B : unmanaged =>
-        ((delegate* unmanaged<A, B, nint, void>)CodePointer)(a, b, Ptr);
+    public void CallStaticVoid<A, B>(A a, B b) where A : unmanaged where B : unmanaged
+    {
+        if (MonoLayer.Active) Slow(0, (nint)(&a), (nint)(&b));
+        else ((delegate* unmanaged<A, B, nint, void>)CodePointer)(a, b, Ptr);
+    }
+
+    // Mono's compiled code can't be called like that, so there these are the same as Invoke. values: the address of each argument.
+    nint Slow(nint self, params ReadOnlySpan<nint> values)
+    {
+        nint* a = stackalloc nint[values.Length];
+        for (int i = 0; i < values.Length; i++)
+        {
+            nint type = Il2Cpp.Api.method_get_param(Ptr, (uint)i);
+            bool itself = Il2Cpp.Api.type_is_byref(type) || !Il2Cpp.Api.class_is_valuetype(Il2Cpp.Api.class_from_type(type));
+            a[i] = itself ? *(nint*)values[i] : values[i];
+        }
+        return InvokeRaw(self, a);
+    }
+
+    R Slow<R>(nint self, params ReadOnlySpan<nint> values) where R : unmanaged
+    {
+        nint result = Slow(self, values);
+        if (result != 0 && Il2Cpp.Api.class_is_valuetype(Il2Cpp.Api.object_get_class(result))) return Il2Cpp.Unbox<R>(result);
+        return *(R*)&result;
+    }
 
     // The override that obj's class actually runs (virtual and interface methods); itself otherwise.
     // Direct calls and runtime_invoke both run exactly the MethodInfo given, so resolve first.

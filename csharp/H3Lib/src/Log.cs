@@ -23,8 +23,16 @@ public static unsafe class Log
     // For what the library does by itself, which another mod's hook can be the start of.
     internal static void Own(string text, bool warn = false) => Write(warn ? PrioWarn : PrioInfo, text, ModIdentity.Library);
 
+    // Where it goes in a game on PC.
+    internal static Action<int, string, string>? OnPc;
+
     static void Write(int prio, string text, ModIdentity mod)
     {
+        if (OperatingSystem.IsWindows())
+        {
+            OnPc?.Invoke(prio, mod.Tag, text);
+            return;
+        }
         byte[] msg = Native.Utf8Z(text);
         fixed (byte* t = mod.TagBytes)
         fixed (byte* m = msg)

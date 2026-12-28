@@ -22,7 +22,7 @@ GROUPS = [
     ("Low level", ["VendoApps", "GameDelegate", "Il2Cpp", "Il2CppClass", "Il2CppMethod", "Il2CppField", "Il2CppObject"]),
 ]
 # Public only because the library's own parts need them.
-INTERNAL = {"HookValue", "HookedMethod", "Native", "ObjFile", "Original", "Ui", "VendoKeyboard"}
+INTERNAL = {"MonoBridge", "MonoLayer", "HookValue", "HookedMethod", "Native", "ObjFile", "Original", "Ui", "VendoKeyboard"}
 INTERNAL_TYPES = {"CModInfo", "H3ModAttribute", "ModHost"}
 
 TYPE = re.compile(r"public (?:(?:static|sealed|abstract|unsafe|readonly|partial|ref) )*(class|struct|enum|interface|record struct|record|delegate)\b")

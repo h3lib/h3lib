@@ -108,6 +108,9 @@ Use it from the game's main thread.
 // %LOCALAPPDATA%\Venture\data\users\<user>\<game>\external on PC.
 static class ModData
     const string Path = "/sdcard/ModData/com.rustltd.h3vr2"
+
+    // Where that is in this game: the same, or a folder of the PC version. Combine uses it, so use that rather than Path.
+    static string Folder { get; }
     static string Combine(string relative)
 
 sealed class Config
@@ -1913,6 +1916,7 @@ struct Il2CppMethod(nint ptr)
     bool IsNull { get; }
 
     // MethodInfo starts with the compiled code pointer (methodPointer), then virtualMethodPointer.
+    // 0 on Mono, which has the code somewhere else.
     nint CodePointer { get; }
     string Name { get; }
     bool IsGeneric { get; }

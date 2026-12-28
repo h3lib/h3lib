@@ -83,6 +83,9 @@ page that fails says so on that page. It works only while a player is within 5 m
 | 316 | 20261210B, H3MP2's | the same; apptest, whole suite, next to the mods of 274 | 0 failed |
 | 326, 333 | 20261210B, H3MP2's | apptest of the old kind, H3Lib 0.16: only `sound`, then the whole suite | 0 failed |
 | 334 | 20261221A, Holster | the same, whole suite | 0 failed |
+| 338 | 20261221A, Holster | the `h3lib.qmod` of release 0.16.0; apptest, whole suite | 0 of 387 failed |
+| 340 | 20261210B, H3MP2's | the same files, next to the mods of 274 | 0 of 388 failed |
+| 342 | RETUBED | the `.zip` of release 0.16.0, the same apptest, and TUNR | 0 of 372 failed |
 | by hand | 20261221A, Holster | the file of release 0.15.0; 30 minutes of play with the mods of 275 | no errors of H3Lib or the mods in the log |
 
 `tools/test-version.ps1` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.

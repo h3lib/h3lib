@@ -27,6 +27,7 @@ That makes `bin\H3Lib-H3Lib-<version>.zip`. Install it on the Mods page, and put
 | 324 | Quest 20261221A | apptest, whole suite | 0 of 379 failed |
 | 325 | Quest 20261210B | the same file | 0 of 380 failed |
 | 328 | RETUBED | the same file | 0 of 364 failed; what is only for Quest is left out |
+| 342 | RETUBED | the zip of release 0.16.0, installed with the code of RETUBED's Mods page; apptest and TUNR | 0 of 372 failed |
 
 **Not tried:** a real headset. **Size:** 35 MB to download, 88 MB installed, most of it .NET. Its `coreclr.dll` has
 [Microsoft's own terms](https://github.com/dotnet/core/blob/main/license-information-windows.md), which are in the zip.

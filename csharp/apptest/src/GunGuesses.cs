@@ -29,6 +29,7 @@ static class GunGuesses
     public static unsafe void Listen()
     {
         Hook.Before(SosigLink.Methods.OnHit, (SosigLink link) => { hooked++; });
+        if (Pc.Is) return;   // only for more in the log
         Hook.Install(FootlongBallisticsManager.GameClass.Method("HandleFrame", "Unity.Collections.NativeArray<Unity.Collections.NativeArray<Footlong.Ballistics.ProjectileEvent>>"),
             (delegate* unmanaged<nint, nint, long, nint, void>)&Frame, o => frame = (delegate* unmanaged<nint, nint, long, nint, void>)o);
     }

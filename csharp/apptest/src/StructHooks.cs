@@ -56,13 +56,26 @@ static unsafe class StructHooks
         const string V3 = "UnityEngine.Vector3", V4 = "UnityEngine.Vector4", Q = "UnityEngine.Quaternion";
         Il2CppClass transform = UnityEngine.Transform.GameClass, color32 = Il2CppClass.Find("UnityEngine", "Color32");
         Il2CppMethod convert = color32.Method("op_Implicit", "UnityEngine.Color");
-        Hook.Install(transform.Method("TransformPoint", V3), (delegate* unmanaged<nint, Vector3, nint, Vector3>)&Point, o => point = (delegate* unmanaged<nint, Vector3, nint, Vector3>)o);
-        Hook.Install(transform.Method("SetPositionAndRotation", V3, Q), (delegate* unmanaged<nint, Vector3, Quaternion, nint, void>)&Place, o => place = (delegate* unmanaged<nint, Vector3, Quaternion, nint, void>)o);
-        Hook.Install(UnityEngine.Vector4.GameClass.Method("Lerp", V4, V4, "System.Single"), (delegate* unmanaged<UnityEngine.Vector4, UnityEngine.Vector4, float, nint, UnityEngine.Vector4>)&Lerp, o => lerp = (delegate* unmanaged<UnityEngine.Vector4, UnityEngine.Vector4, float, nint, UnityEngine.Vector4>)o);
-        Hook.Install(UnityEngine.Matrix4x4.GameClass.Method("Inverse", "UnityEngine.Matrix4x4"), (delegate* unmanaged<UnityEngine.Matrix4x4, nint, UnityEngine.Matrix4x4>)&Inverse, o => inverse = (delegate* unmanaged<UnityEngine.Matrix4x4, nint, UnityEngine.Matrix4x4>)o);
-        Hook.Install(UnityEngine.Bounds.GameClass.Method("Intersects", "UnityEngine.Bounds"), (delegate* unmanaged<nint, UnityEngine.Bounds, nint, byte>)&Intersects, o => intersects = (delegate* unmanaged<nint, UnityEngine.Bounds, nint, byte>)o);
-        Hook.Install(UnityEngine.RectInt.GameClass.Method("Overlaps", "UnityEngine.RectInt"), (delegate* unmanaged<nint, UnityEngine.RectInt, nint, byte>)&Overlaps, o => overlaps = (delegate* unmanaged<nint, UnityEngine.RectInt, nint, byte>)o);
-        Hook.Install(convert, (delegate* unmanaged<Color, nint, Color32>)&ToColor32, o => toColor32 = (delegate* unmanaged<Color, nint, Color32>)o);
+        if (Pc.Is)
+        {
+            Hook.Before(transform.Method("TransformPoint", V3), (UnityEngine.Transform self, Vector3 p) => Saw($"{S(p)}"));
+            Hook.Before(transform.Method("SetPositionAndRotation", V3, Q), (UnityEngine.Transform self, Vector3 p, Quaternion r) => Saw($"{S(p)}, {S(r)}"));
+            Hook.Before(UnityEngine.Vector4.GameClass.Method("Lerp", V4, V4, "System.Single"), (UnityEngine.Vector4 a, UnityEngine.Vector4 b, float f) => Saw($"{S(a)}, {S(b)}, {f}"));
+            Hook.Before(UnityEngine.Matrix4x4.GameClass.Method("Inverse", "UnityEngine.Matrix4x4"), (UnityEngine.Matrix4x4 a) => Saw($"{a.m00} {a.m11} {a.m22} {a.m33} {a.m03}"));
+            Hook.Before(UnityEngine.Bounds.GameClass.Method("Intersects", "UnityEngine.Bounds"), (UnityEngine.Bounds self, UnityEngine.Bounds b) => Saw($"{S(b.m_Center)}, {S(b.m_Extents)}"));
+            Hook.Before(UnityEngine.RectInt.GameClass.Method("Overlaps", "UnityEngine.RectInt"), (UnityEngine.RectInt self, UnityEngine.RectInt r) => Saw($"{r.m_XMin} {r.m_YMin} {r.m_Width} {r.m_Height}"));
+            Hook.Before(convert, (Color c) => Saw($"{c.r} {c.g} {c.b} {c.a}"));
+        }
+        else
+        {
+            Hook.Install(transform.Method("TransformPoint", V3), (delegate* unmanaged<nint, Vector3, nint, Vector3>)&Point, o => point = (delegate* unmanaged<nint, Vector3, nint, Vector3>)o);
+            Hook.Install(transform.Method("SetPositionAndRotation", V3, Q), (delegate* unmanaged<nint, Vector3, Quaternion, nint, void>)&Place, o => place = (delegate* unmanaged<nint, Vector3, Quaternion, nint, void>)o);
+            Hook.Install(UnityEngine.Vector4.GameClass.Method("Lerp", V4, V4, "System.Single"), (delegate* unmanaged<UnityEngine.Vector4, UnityEngine.Vector4, float, nint, UnityEngine.Vector4>)&Lerp, o => lerp = (delegate* unmanaged<UnityEngine.Vector4, UnityEngine.Vector4, float, nint, UnityEngine.Vector4>)o);
+            Hook.Install(UnityEngine.Matrix4x4.GameClass.Method("Inverse", "UnityEngine.Matrix4x4"), (delegate* unmanaged<UnityEngine.Matrix4x4, nint, UnityEngine.Matrix4x4>)&Inverse, o => inverse = (delegate* unmanaged<UnityEngine.Matrix4x4, nint, UnityEngine.Matrix4x4>)o);
+            Hook.Install(UnityEngine.Bounds.GameClass.Method("Intersects", "UnityEngine.Bounds"), (delegate* unmanaged<nint, UnityEngine.Bounds, nint, byte>)&Intersects, o => intersects = (delegate* unmanaged<nint, UnityEngine.Bounds, nint, byte>)o);
+            Hook.Install(UnityEngine.RectInt.GameClass.Method("Overlaps", "UnityEngine.RectInt"), (delegate* unmanaged<nint, UnityEngine.RectInt, nint, byte>)&Overlaps, o => overlaps = (delegate* unmanaged<nint, UnityEngine.RectInt, nint, byte>)o);
+            Hook.Install(convert, (delegate* unmanaged<Color, nint, Color32>)&ToColor32, o => toColor32 = (delegate* unmanaged<Color, nint, Color32>)o);
+        }
 
         void Test(string name, string saw, string gives, Func<string> call)
         {

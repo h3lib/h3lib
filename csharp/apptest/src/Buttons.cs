@@ -32,9 +32,13 @@ static unsafe class Buttons
     static void Update(nint self, nint method)
     {
         origUpdate(self, method);
+        Press(new Input(self));
+    }
+
+    static void Press(Input input)
+    {
         if (frame < 0) return;
         frame++;
-        var input = new Input(self);
         input.leftPrimaryButton = frame is >= 5 and < 15;
         input.rightTrigger = frame is >= 20 and < 30 ? 1 : 0;
         input.leftStick = frame is >= 35 and < 45 ? new Vector2(0, 0.95f) : default;
@@ -43,7 +47,8 @@ static unsafe class Buttons
     public static void Run(Action<string, bool> check)
     {
         Managers(check);
-        Hook.Install(Input.Methods.Update, (delegate* unmanaged<nint, nint, void>)&Update, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
+        if (Pc.Is) Hook.After(Input.Methods.Update, (Input input) => Press(input));
+        else Hook.Install(Input.Methods.Update, (delegate* unmanaged<nint, nint, void>)&Update, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
         heard.Clear();
         frame = 0;
         bool held = false, other = false;

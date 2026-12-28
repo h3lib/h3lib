@@ -234,9 +234,10 @@ public sealed unsafe class GameSound
 
     static nint Function(string library, string name)
     {
-        nint lib = Native.Open(library, Native.RTLD_NOW | Native.RTLD_NOLOAD);
+        // On PC both are in one.
+        nint lib = MonoLayer.Active ? MonoLayer.Library("fmodstudio.dll") : Native.Open(library, Native.RTLD_NOW | Native.RTLD_NOLOAD);
         if (lib == 0) throw new InvalidOperationException("the game's sound engine is not loaded");
-        nint p = Native.Sym(lib, name);
+        nint p = !MonoLayer.Active ? Native.Sym(lib, name) : System.Runtime.InteropServices.NativeLibrary.TryGetExport(lib, name, out nint found) ? found : 0;
         return p != 0 ? p : throw new InvalidOperationException("no " + name);
     }
 

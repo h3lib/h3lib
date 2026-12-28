@@ -98,7 +98,8 @@ public sealed unsafe class AppTestMod : Mod
         press = Config.Load(ModData.Combine("apptest.cfg")).Get("press");
         only = Config.Load(ModData.Combine("apptest.cfg")).Get("only");
         vendo2 = Config.Load(ModData.Combine("apptest.cfg")).GetInt("vendo", 1) == 2;
-        Hook.Install(H3Game.Footlong.Player.Methods.Update, (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
+        if (Pc.Is) Pc.Start(Frame);
+        else Hook.Install(H3Game.Footlong.Player.Methods.Update, (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
         GameLoop.EveryFrame(() => frames++);
         GameLoop.EveryFrame(() => { failing++; throw new InvalidOperationException("on purpose, every frame"); });
         GameLoop.EveryFrame(() => framesAfter++);
@@ -123,6 +124,11 @@ public sealed unsafe class AppTestMod : Mod
     static void UpdateHook(nint self, nint method)
     {
         origUpdate(self, method);
+        Frame();
+    }
+
+    static void Frame()
+    {
         if (done || LevelTests.On) return;
         demo ??= vendo2 ? DemoApp.All.Where(a => a.Alive).Skip(1).LastOrDefault() : DemoApp.All.Find(a => a.Alive);
         if (demo == null) return;

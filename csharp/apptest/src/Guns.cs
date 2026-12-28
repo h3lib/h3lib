@@ -51,6 +51,7 @@ static unsafe class Guns
 
         nint players = UnityEngine.Object.FindObjectsOfType(Player.GameClass.TypeObject, true);
         hand = new Player(Il2Cpp.ArrayData<nint>(players)[0]).RightInteractionHand!;
+        if (Pc.Is) Pc.WakeHand(hand);
         foreach (FirearmBase? gun in new[] { inHand, other })
         {
             if (gun == null) continue;

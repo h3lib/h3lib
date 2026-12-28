@@ -264,7 +264,16 @@ static unsafe class EasyHooks
             heard.Add($"child {index} {call.Result == null}");
             call.Result = self;
         }));
-        Transform? none = t.GetChild(5);   // the game throws
+        Transform? none = null;
+        try
+        {
+            none = t.GetChild(5);   // the game throws
+            if (Pc.Is) none = t;
+        }
+        catch (Il2CppException) when (Pc.Is)
+        {
+            // There the caller gets it, as without a hook.
+        }
         string all = Heard();
         listeners.Add(Hook.Before(Transform.Methods.GetChild, (Transform self, HookCall call) =>
         {
@@ -338,6 +347,11 @@ static unsafe class EasyHooks
 
         void Install() => Hook.Install(Mathf.Methods.InverseLerp, (delegate* unmanaged<float, float, float, nint, float>)&InverseLerp,
             o => inverseLerp = (delegate* unmanaged<float, float, float, nint, float>)o);
+        if (Pc.Is)
+        {
+            Throws<NotSupportedException>("a fast hook on PC", Install);
+            return;
+        }
         Install();
         Throws<InvalidOperationException>("the same hook twice", Install);
         check("it still works", Mathf.InverseLerp(0, 10, 5) == 0.5f);

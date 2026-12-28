@@ -57,7 +57,7 @@ static unsafe class MonoBridge
         for (int i = 0; i < all.Length; i++)
         {
             HookShape shape = all[i];
-            int words = (shape.Size + 7) / 8;
+            int words = shape.IsObject || shape.ByRef || shape.Size > 16 ? 1 : (shape.Size + 7) / 8;
             if (x + words > EventValues.Words || d + shape.Floats > EventValues.Words) throw new NotSupportedException("the event has too many values");
             if (shape.IsObject) whole[x++] = shape.ByRef ? (nint)(objects + i) : objects[i];
             else if (shape.ByRef) whole[x++] = (nint)Il2Cpp.Unbox(objects[i]);
@@ -77,6 +77,26 @@ static unsafe class MonoBridge
                 Buffer.MemoryCopy(Il2Cpp.Unbox(objects[i]), whole + x, shape.Size, shape.Size);
                 x += words;
             }
+        }
+    }
+
+    static readonly ConcurrentDictionary<nint, (int Index, Il2CppField Has, Il2CppField Value)[]> optional = new();
+
+    // Mono wants a value that may be missing (int?) as an object or nothing, where il2cpp wants the struct.
+    public static void BoxOptional(Il2CppMethod method, nint* arguments)
+    {
+        var all = optional.GetOrAdd(method.Ptr, _ => Enumerable.Range(0, method.ParamCount)
+            .Select(i => (i, Type: Il2Cpp.Api.method_get_param(method.Ptr, (uint)i)))
+            .Where(p => !Il2Cpp.Api.type_is_byref(p.Type))
+            .Select(p => (p.i, Class: new Il2CppClass(Il2Cpp.Api.class_from_type(p.Type))))
+            .Where(p => p.Class.Name == "Nullable`1")
+            .Select(p => (p.i, p.Class.Field(p.Class.HasField("hasValue") ? "hasValue" : "has_value"), p.Class.Field("value"))).ToArray());
+        const int header = 16;   // an object's, which field offsets count and a bare struct doesn't have
+        foreach ((int i, Il2CppField has, Il2CppField value) in all)
+        {
+            byte* at = (byte*)arguments[i];
+            uint align;
+            arguments[i] = at[(int)has.Offset - header] == 0 ? 0 : Box(value.Class, at + (int)value.Offset - header, Il2Cpp.Api.class_value_size(value.Class.Ptr, &align));
         }
     }
 

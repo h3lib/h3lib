@@ -22,20 +22,24 @@ static unsafe class VirtualHooks
     [UnmanagedCallersOnly]
     static void Closed(nint self, nint m) { calls.Add("closed " + Il2Cpp.ClassOf(self).Name); closed(self, m); }
 
-    public static void InstallEarly() =>
-        Hook.Install(App.GameClass.Method("Closed"), (delegate* unmanaged<nint, nint, void>)&Closed, o => closed = (delegate* unmanaged<nint, nint, void>)o);
+    public static void InstallEarly()
+    {
+        if (Pc.Is) Hook.Before(App.GameClass.Method("Closed"), (App app) => calls.Add("closed " + app.Class.Name));
+        else Hook.Install(App.GameClass.Method("Closed"), (delegate* unmanaged<nint, nint, void>)&Closed, o => closed = (delegate* unmanaged<nint, nint, void>)o);
+    }
 
     public static void Run(VendOS os, App ours, Action<string, bool> check)
     {
         Il2CppMethod method = App.GameClass.Method("Opened");
         bool live = true;
-        Hook.Install(method, (delegate* unmanaged<nint, nint, void>)&Opened, o =>
+        if (Pc.Is) Hook.Before(method, (App app) => calls.Add("opened " + app.Class.Name));
+        else Hook.Install(method, (delegate* unmanaged<nint, nint, void>)&Opened, o =>
         {
             opened = (delegate* unmanaged<nint, nint, void>)o;
             live = *(nint*)method.Ptr != o;
         });
-        check("the original is stored before the hook is live", !live);
-        check("then the hook is live", *(nint*)method.Ptr == (nint)(delegate* unmanaged<nint, nint, void>)&Opened);
+        if (!Pc.Is) check("the original is stored before the hook is live", !live);
+        if (!Pc.Is) check("then the hook is live", *(nint*)method.Ptr == (nint)(delegate* unmanaged<nint, nint, void>)&Opened);
         HookListener above = Hook.Before(method, (App app) => calls.Add("above"));   // so the library calls Opened
         var fivr = new App(os._appContainer!.GetComponentInChildren(H3Game.Footlong.VendOS.FivR.FivR.GameClass.TypeObject, true)!);
         calls.Clear();
@@ -47,7 +51,7 @@ static unsafe class VirtualHooks
         check("early hook, a subclass", calls.Contains("closed FivR"));
         check("late hook, the class itself", calls.Contains("opened App"));
         check("late hook, a subclass", calls.Contains("opened FivR"));
-        check($"a hook under one of ours gets the real method: {told:x}, {method.Ptr:x}", calls.Contains("above") && told == method.Ptr);
+        if (!Pc.Is) check($"a hook under one of ours gets the real method: {told:x}, {method.Ptr:x}", calls.Contains("above") && told == method.Ptr);
         above.Stop();
     }
 }

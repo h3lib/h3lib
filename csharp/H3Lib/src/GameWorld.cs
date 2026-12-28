@@ -57,7 +57,7 @@ public static class GameWorld
         var own = new List<Transform>();
         void Add(Component? c)
         {
-            if (c != null && c.transform is { } t) own.Add(t);
+            if (c != null && c.IsAlive() && c.transform is { } t) own.Add(t);
         }
         if (Player.I is not { } player) return own;
         Add(player);

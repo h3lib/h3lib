@@ -157,6 +157,7 @@ public static class GameTexture
             data.AddRange(file.AsSpan((int)at + 4, size));
             at += 4 + size;   // always whole blocks of 16, so nothing between them
         }
+        if (MonoLayer.Active && !UnityEngine.SystemInfo.SupportsTextureFormat(format)) throw new InvalidDataException($"{name}: this graphics card can't show {format}, which is for Quest; use a PNG for PC");
         UnityEngine.Texture2D texture = New(width, height, name, format, mips > 1, linear);
         try
         {

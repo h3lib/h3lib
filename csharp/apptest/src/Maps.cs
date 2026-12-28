@@ -37,9 +37,9 @@ static class Maps
         var m = GameArray<UnityEngine.Material?>.From(keep.Target, GameItem.Object(UnityEngine.Material.From))!;
         bool On(UnityEngine.Material x) => x.IsKeywordEnabled("_NORMALMAP") && x.IsKeywordEnabled("_BASEALPHAMODE_PBRMAP") && !x.IsKeywordEnabled("_BASEALPHAMODE_ALPHAROUGH");
         check($"without maps: {string.Join(" ", m[0]!.shaderKeywords!)}", !m[0]!.IsKeywordEnabled("_NORMALMAP"));
-        check("with maps, the shader's switches are on", On(m[1]!) && On(m[2]!));
+        check("with maps, the shader's switches are on", On(m[1]!) && (Pc.Is || On(m[2]!)));
         foreach (string map in (string[])["_BaseMap", "_BumpMap", "_PbrMap"])
-            for (int i = 1; i <= 2; i++)
+            for (int i = 1; i <= (Pc.Is ? 1 : 2); i++)   // the second is from .ktx files, which PCs can't show
             {
                 var texture = new UnityEngine.Texture2D(m[i]!.GetTexture(UnityEngine.Shader.PropertyToID(map))!.Ptr);
                 UnityEngine.TextureFormat expected = i == 1 ? UnityEngine.TextureFormat.RGBA32 : UnityEngine.TextureFormat.ASTC_6x6;

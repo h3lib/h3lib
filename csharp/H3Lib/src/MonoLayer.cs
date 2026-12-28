@@ -43,10 +43,15 @@ static unsafe class MonoLayer
     public static nint Find()
     {
         if (!OperatingSystem.IsWindows()) return 0;
-        nint lib;
-        fixed (char* name = "mono-2.0-bdwgc.dll") lib = GetModuleHandleW(name);
+        nint lib = Library("mono-2.0-bdwgc.dll");
         Active = lib != 0;
         return lib;
+    }
+
+    // One that the game has loaded, or 0.
+    public static nint Library(string name)
+    {
+        fixed (char* n = name) return GetModuleHandleW(n);
     }
 
     [DllImport("kernel32")]

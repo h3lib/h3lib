@@ -135,6 +135,7 @@ public readonly unsafe struct Il2CppMethod(nint ptr)
     public nint InvokeRaw(nint self, nint* args)
     {
         nint exc = 0;
+        if (MonoLayer.Active && args != null) MonoBridge.BoxOptional(this, args);
         nint result = Il2Cpp.Api.runtime_invoke(Ptr, self, (void**)args, &exc);
         if (exc != 0) throw new Il2CppException($"{Name} threw: {Il2Cpp.FormatException(exc)}", exc);
         return result;
@@ -156,6 +157,7 @@ public readonly unsafe struct Il2CppMethod(nint ptr)
         // On the stack, where the game's garbage collector sees them.
         nint* a = stackalloc nint[args.Length];
         for (int i = 0; i < args.Length; i++) a[i] = args[i];
+        if (MonoLayer.Active && args.Length > 0) MonoBridge.BoxOptional(this, a);
         result = Il2Cpp.Api.runtime_invoke(Ptr, self, (void**)a, &exc);
         if (exc != 0) throw new Il2CppException($"{Name} threw: {Il2Cpp.FormatException(exc)}", exc);
         return result;

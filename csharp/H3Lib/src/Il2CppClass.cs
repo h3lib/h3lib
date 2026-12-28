@@ -123,6 +123,11 @@ public readonly unsafe struct Il2CppClass(nint ptr) : IEquatable<Il2CppClass>
         return new Il2CppField(f);
     }
 
+    internal bool HasField(string name)
+    {
+        fixed (byte* n = Native.Utf8Z(name)) return Il2Cpp.Api.class_get_field_from_name(Ptr, n) != 0;
+    }
+
     public Il2CppField Field(string name)
     {
         Il2CppField f = TryField(name);

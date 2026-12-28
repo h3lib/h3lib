@@ -9,9 +9,14 @@ screens, menus and settings that look like the game's own.
 
 ## Playing with a mod that needs H3Lib
 
+In the Quest version, also through Venture:
+
 1. Get `h3lib.qmod` from the [releases](https://github.com/h3lib/h3lib/releases).
 2. Install it like any other mod, with [Holster](https://github.com/h3lib/holster) or H3VR2 Mod Manager, next to the mod that needs it.
    That is the H3VR2 Mod Manager for `.qmod` files; the app of the same name for the Quest only takes `.h3mod`.
+
+In RETUBED: get `H3Lib-H3Lib-<version>.zip` from the same place, and on RETUBED's **Mods** page press **Install from PC**. Put the mods' `.qmod` files in
+`recompdata\mods\BepInEx\plugins`.
 
 To see that it works, look at the board right of the stairs in the hub: it has `<` and `>` now, and a page that lists your mods.
 
@@ -20,7 +25,7 @@ To see that it works, look at the board right of the stairs in the hub: it has `
 | | |
 |---|---|
 | **Quest version, played on a PC through Venture** | Yes: 20261210B and 20261221A |
-| **RETUBED, on PC** | Yes, but there is no download yet: [build it yourself](csharp/h3lib-pc/README.md) |
+| **RETUBED, on PC** | Yes, from H3Lib 0.16 |
 | **On a Quest itself** | Made for it, not tested yet |
 | **An official PC version** | Planned, once there is one |
 

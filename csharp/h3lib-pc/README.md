@@ -1,5 +1,7 @@
 # H3Lib in RETUBED
 
+**To play:** get `H3Lib-H3Lib-<version>.zip` from the [releases](https://github.com/h3lib/h3lib/releases) and install it on RETUBED's Mods page. The rest is about how it is made.
+
 A BepInEx plugin that runs H3Lib and the mods made with it in [RETUBED](https://github.com/TimBuckrue/RETUBED), H3VR2 rebuilt for Windows. The mods
 are the same `.qmod` files as on Quest. It needs your own RETUBED with its mods switched on; no file of the game or of BepInEx is in here.
 
@@ -7,7 +9,7 @@ are the same `.qmod` files as on Quest. It needs your own RETUBED with its mods 
 .\csharp\h3lib-pc\build.ps1 -Dotnet <dotnet.exe> -Game <RETUBED>\app\recompdata -Runtime <dotnet>\shared\Microsoft.NETCore.App\10.0.16
 ```
 
-Copy the folder `bin\H3Lib` it makes to `recompdata\mods\BepInEx\plugins`, and put the mods' `.qmod` files in that folder too.
+That makes `bin\H3Lib-H3Lib-<version>.zip`. Install it on the Mods page, and put the mods' `.qmod` files in `recompdata\mods\BepInEx\plugins`.
 
 ## What differs from Quest, for who makes mods
 
@@ -26,4 +28,5 @@ Copy the folder `bin\H3Lib` it makes to `recompdata\mods\BepInEx\plugins`, and p
 | 325 | Quest 20261210B | the same file | 0 of 380 failed |
 | 328 | RETUBED | the same file | 0 of 364 failed; what is only for Quest is left out |
 
-**Not tried:** a real headset. **Size:** 96 MB, nearly all of it .NET.
+**Not tried:** a real headset. **Size:** 35 MB to download, 88 MB installed, most of it .NET. Its `coreclr.dll` has
+[Microsoft's own terms](https://github.com/dotnet/core/blob/main/license-information-windows.md), which are in the zip.

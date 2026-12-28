@@ -138,6 +138,7 @@ static class Boards
             }
         }
         check($"pages: {string.Join(", ", titles)}", new[] { "Mods", "Test page", "Live page", "Broken page", "Long page", "Going" }.All(titles.Contains) && !titles.Contains("Never there"));
+        check("H3Lib made its settings file, or it was there", File.Exists(ModData.Combine("h3lib.cfg")));
         bool debug = Config.Load(ModData.Combine("h3lib.cfg")).GetBool("hub_board_debug", false);
         check($"numbers and errors only with hub_board_debug, now {debug}", titles.Contains("Numbers") == debug && titles.Contains("Errors") == debug);
 

@@ -22,6 +22,7 @@ $x = Compare-Object (Hashes (Get-ChildItem "$md\*.cfg")) (Hashes (Get-ChildItem 
 if ($x) { "settings changed since the backup; not testing"; return }
 if ($turn.Own -and -not $NoWindow) { Start-TestWindow $log "H3VR2 test run $Run" "${Who}: $About" $Limit }
 $began = $true
+$hadCfg = Test-Path "$md\h3lib.cfg"   # H3Lib makes it when it isn't there
 if ($Cfg) { ($Cfg -split ";") | Set-Content "$md\apptest.cfg" -Encoding ascii }
 if ($Press) { "press=$Press" | Set-Content "$md\apptest.cfg" -Encoding ascii }
 D:\H3VR2\tools\run-sim-test.ps1 -Log $log -Seconds $Limit -Install (@("D:\H3VR2\tools\test-autohub", "D:\H3VR2\csharp\apptest") + $Extra) -Remove $Without -StopOn '[AppTest] app test done' -StopDelay 1 -Quiet -InformationVariable said
@@ -30,6 +31,7 @@ Get-Content $log -Encoding UTF8 | Select-String -CaseSensitive "Fatal signal|Exi
 for ($i = 0; $i -lt 10 -and (Get-Process venture-runtime -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
 if ($Cfg) { Remove-Item "$md\apptest.cfg" -ErrorAction SilentlyContinue }
 Get-ChildItem "$md\apptest-*.png" | ForEach-Object { Move-Item $_.FullName ("D:\H3VR2\test-backup\run$Run" + $_.Name.Substring(7)) -Force }
+if (-not $hadCfg) { Remove-Item "$md\h3lib.cfg" -ErrorAction SilentlyContinue }
 D:\H3VR2\tools\restore-mods.ps1
 if ($Extra) { D:\H3VR2\tools\restore-mods.ps1 -Remove @($Extra | ForEach-Object { (Get-Content "$_\mod.json" -Raw | ConvertFrom-Json).id }) | Out-Null }
 $back = @(

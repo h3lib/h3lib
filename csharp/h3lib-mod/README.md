@@ -45,7 +45,7 @@ Pages on the board right of the hub's stairs. It starts at the game's own; touch
 | Of mods | `ModPages.Add("TUNR", "Hold a gun and ...")`, see `H3Lib/src/ModPages.cs` |
 | Numbers, Errors | for who makes mods, only with `hub_board_debug=on` |
 
-Settings, in `h3lib.cfg` (make it if it isn't there): `hub_board=off` leaves the board alone, and so does the old mod Hub Board, if it is still
+Settings, in `h3lib.cfg`, which H3Lib makes the first time it runs: `hub_board=off` leaves the board alone, and so does the old mod Hub Board, if it is still
 installed. `hub_board_debug=on` adds the last two pages.
 
 It can't take anything else down: if the board isn't there or something in it fails, it writes one line in the log and takes itself away. A mod's

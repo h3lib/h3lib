@@ -49,6 +49,7 @@ static unsafe class SharedHost
         Il2Cpp.WithThread(() =>
         {
             if (H3LibInfo.WrongGame != "") Log.Warn($"made for game {H3LibInfo.MadeFor}, and this is {H3LibInfo.Game}: something may be missing");
+            Try("h3lib.cfg can't be made", HubBoard.MakeSettings);
             Try("Hub Board can't start", HubBoard.Start);
         });
 

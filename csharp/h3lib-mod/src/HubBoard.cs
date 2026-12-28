@@ -39,6 +39,24 @@ static class HubBoard
 
     static Config Settings => Config.Shared(ModData.Combine("h3lib.cfg"));
 
+    // So that players find the settings, also in a mod manager that shows .cfg files. One that is there stays as it is.
+    public static void MakeSettings()
+    {
+        string path = ModData.Combine("h3lib.cfg");
+        if (File.Exists(path)) return;
+        File.WriteAllText(path, """
+            # Settings of H3Lib. Remove this file to get the normal ones back.
+
+            # The pages and the < and > buttons on the board right of the stairs in the hub: on or off.
+            hub_board=on
+
+            # Two more pages on that board, with numbers and errors, for people who make mods.
+            hub_board_debug=off
+
+            """.ReplaceLineEndings("\n"));
+        Log.Info("made h3lib.cfg, with the normal settings");
+    }
+
     public static void Start()
     {
         if (Settings.GetBool("hub_board_debug", false)) BoardPages.Debug();

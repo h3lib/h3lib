@@ -76,7 +76,7 @@ That gives you `csharp\mymod\build\mymod.qmod`. Install it together with `h3lib.
 ## Good to know
 
 - H3Lib is in development, so functions can still change.
-- It is for the Quest version of H3VR2, 20261210B and 20261221A. It is tested on a PC through Venture with a simulated headset, not on a real
+- It is for the Quest version of H3VR2, 20261210B and 20261221A, also when you play that on a PC through Venture. It doesn't run in RETUBED. It is tested on a PC through Venture with a simulated headset, not on a real
   Quest yet.
 - H3Lib is a mod itself, and all mods made with it share it. Players need a mod loader, H3Lib and your mod. A fix in H3Lib reaches every mod
   without building them again.

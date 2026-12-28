@@ -1,0 +1,8 @@
+{
+  "name": "H3Lib",
+  "version_number": "VERSION",
+  "website_url": "https://github.com/h3lib/h3lib",
+  "description": "Runs mods made with H3Lib, the same .qmod files as on Quest. Other mods need it.",
+  "dependencies": [],
+  "github": "h3lib/h3lib"
+}

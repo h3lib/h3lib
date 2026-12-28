@@ -77,13 +77,15 @@ page that fails says so on that page. It works only while a player is within 5 m
 | 300 | 20261221A, Holster | the `h3lib.qmod` of release 0.15.0; apptest, whole suite | 0 of 379 failed |
 | 305 | 20261221A, Holster | the same file; Hub Board, next to the mods of 275 | 0 failed |
 | 311 | 20261221A, Holster | the same file; TUNR built with 0.13 | its app opens |
+| 313 | 20261210B, H3MP2's | the same file; apptest, whole suite, next to the mods of 274 | 0 failed |
+| by hand | 20261221A, Holster | the same file; 30 minutes of play with the mods of 275 | no errors of H3Lib or the mods in the log |
 
 `tools/test-version.ps1` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.
 
 .NET takes about 0.7 s to start, and mods 1 to 4 s more: code is compiled when it first runs, so a first time can also take longer than with
 NativeAOT.
 
-**Not tried:** a real headset, H3MP2 online, long sessions, real hands, two mods with buttons on the wrist menu, a mod that
+**Not tried:** a real headset, H3MP2 online, long sessions, two mods with buttons on the wrist menu, a mod that
 needs a newer H3Lib, C# MODR, TIMR, TWEAKR and Sandbox Vendo of this kind (they build).
 
 **Size:** 15 MB to download, 47 MB installed, of which H3Lib is 20 MB. Nothing is left out yet. The file is there four times: twice in the

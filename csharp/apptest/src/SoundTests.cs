@@ -69,6 +69,72 @@ static class SoundTests
         });
 
         GamesOwn(check, head);
+        GameLoop.After(4, () => Starting(check, head));
+    }
+
+    // The game's sounds as they start, one of them silenced, a sound in the mod, and the player's volume.
+    static void Starting(Action<string, bool> check, Vector3 head)
+    {
+        GameSound ding = GameSound.BuiltIn("ding.wav");
+        PlayingSound own = ding.Play(0.1f * GameSound.GameVolume);
+        check("a sound from the mod's sounds folder plays", own.IsPlaying);
+        bool threw = false;
+        try { GameSound.BuiltIn("no.wav"); }
+        catch (FileNotFoundException) { threw = true; }
+        check("a sound that isn't in the mod", threw);
+        threw = false;
+        try { GameSound.FromBytes([1, 2, 3], "nonsense"); }
+        catch (IOException e) { threw = e.Message.StartsWith("nonsense"); }
+        check("bytes that are no sound", threw);
+        check("nothing is left in the cache folder", Directory.GetFiles(UnityEngine.Application.temporaryCachePath!, "h3lib-*").Length == 0);
+
+        var audio = H3Game.Audio.I!;
+        float before = 1;
+        audio._vcaSoundEffects.getVolume(ref before);
+        float volume = GameSound.GameVolume;
+        audio._vcaSoundEffects.setVolume(before / 2);
+        float half = GameSound.GameVolume;
+        audio._vcaSoundEffects.setVolume(before);
+        check($"the player's volume {volume:0.00}, effects turned down to half {half:0.00}", volume > 0 && Near(half, volume / 2) && Near(GameSound.GameVolume, volume));
+
+        // The same sound twice: heard, and silenced.
+        string name = GameSound.GameSounds.First(n => n.Contains("click", StringComparison.OrdinalIgnoreCase));
+        int heard = 0;
+        Vector3 at = default;
+        bool silence = false;
+        GameListener listener = GameSound.WhenGameSoundStarts(s =>
+        {
+            if (s.Name != name) return;
+            heard++;
+            at = s.Position;
+            if (silence) s.Silence();
+        });
+        GameListener fails = GameSound.WhenGameSoundStarts(_ => throw new InvalidOperationException("on purpose, when a sound starts"));
+        Vector3 place = head + Vector3.forward;
+        var loud = (OfGame)GameSound.PlayGameSound(name, place);
+        GameLoop.After(0.1f, () =>
+        {
+            check($"{name} started {heard} time, at {at}", heard == 1 && Near(at, place));
+            fails.Stop();
+            silence = true;
+            var quiet = (OfGame)GameSound.PlayGameSound(name, place);
+            GameLoop.After(0.05f, () =>
+            {
+                float a = VolumeOf(loud), b = VolumeOf(quiet);
+                check($"its volume {a:0.00}, and silenced {b:0.00}", heard == 2 && a != 0 && b == 0);
+                listener.Stop();
+                GameSound.PlayGameSound(name, place);
+                GameLoop.After(0.1f, () => check($"stopped listening: still {heard}", heard == 2));
+            });
+        });
+    }
+
+    // -1 when it has ended.
+    static float VolumeOf(OfGame sound)
+    {
+        float volume = -1;
+        if (sound.IsPlaying) sound.Game.FmodEventInstance.getVolume(ref volume);
+        return volume;
     }
 
     static void GamesOwn(Action<string, bool> check, Vector3 head)

@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
+using H3Game.FMOD.Studio;
 using H3Game.FMODUnity;
 using H3Game.Footlong;
 using H3Game.UnityEngine;
@@ -21,9 +23,12 @@ namespace H3Lib;
 //   hum.Pitch = 1.5f;
 //   hum.Stop();
 //
-//   GameSound.PlayGameSound("event:/...", position); // GameSound.GameSounds lists the names
+//   GameSound bang = GameSound.BuiltIn("bang.wav");  // sounds/bang.wav in the mod's folder
 //
-// Your own sounds don't follow the game's volume settings, go through walls and go on while the game is
+//   GameSound.PlayGameSound("event:/...", position); // GameSound.GameSounds lists the names
+//   GameSound.WhenGameSoundStarts(s => { if (s.Name == "event:/...") { s.Silence(); beep.PlayAt(s.Position); } });
+//
+// Your own sounds don't follow the game's volume settings (multiply by GameVolume for that), go through walls and go on while the game is
 // paused; the game's own do as they do in the game. On Unity's thread only.
 public sealed unsafe class GameSound
 {
@@ -55,6 +60,47 @@ public sealed unsafe class GameSound
         nint sound = 0;
         fixed (byte* name = Native.Utf8Z(path)) Check(createSound(system, name, TwoD | CreateSample, 0, &sound), "loading " + path);
         return new GameSound(sound);
+    }
+
+    // From the mod's sounds folder: BuiltIn("beep.wav") is sounds/beep.wav. Throws if there is none.
+    public static GameSound BuiltIn(string name)
+    {
+        Assembly mod = ModIdentity.Current.Assembly;
+        return FromBytes(ModelFiles.BuiltIn("sounds/" + name, mod) ?? throw new FileNotFoundException($"no {name} in the mod's sounds folder"), name);
+    }
+
+    // What is in a .wav, .ogg or .mp3 file. name is for errors.
+    public static GameSound FromBytes(byte[] file, string name = "sound")
+    {
+        // FMOD reads it from disk, all at once.
+        string path = Path.Combine(Application.temporaryCachePath!, $"h3lib-{Guid.NewGuid():N}");
+        try
+        {
+            File.WriteAllBytes(path, file);
+            return Load(path);
+        }
+        catch (IOException e)
+        {
+            throw new IOException($"{name}: {e.Message}", e);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    // How loud the player has the game's sound effects, 0 to 1. Your own sounds follow it if you multiply by it:
+    // beep.Play(0.5f * GameSound.GameVolume). 1 while the game has no sound yet.
+    public static float GameVolume
+    {
+        get
+        {
+            if (H3Game.Audio.I is not { } audio) return 1;
+            float effects = 1, all = 1;
+            if (audio._vcaSoundEffects.getVolume(ref effects) != 0) effects = 1;
+            if (audio._busMaster.getVolume(ref all) != 0) all = 1;
+            return System.Math.Clamp(effects * all, 0, 1);
+        }
     }
 
     // In both ears. volume: 0 to 1. pitch: 2 is twice as fast and an octave higher.
@@ -188,6 +234,54 @@ public sealed unsafe class GameSound
         return get(sound, name, 512, &size) == 0 && size > 1 ? Encoding.UTF8.GetString(name, size - 1) : null;
     }
 
+    static readonly object adding = new();
+    static Action<StartingSound>[] starts = [];
+    static bool listening;
+    static readonly Dictionary<nint, string> names = new();   // by FMOD's description of the sound
+
+    // Each time the game starts one of its sounds, before it is heard; also those of PlayGameSound, so don't play
+    // the same one from here. From anywhere, OnLoad included. There can be many in a frame: be quick.
+    public static GameListener WhenGameSoundStarts(Action<StartingSound> action)
+    {
+        lock (adding)
+        {
+            starts = [.. starts, action];
+            if (!listening)
+            {
+                listening = true;
+                // Virtual, so all are caught; the ones that override it each need their own.
+                Hook.After(SoundParams.Methods.Apply, (SoundParams how, EventInstance sound) => Started(how, sound));
+                Hook.After(SoundParamsGunshot.Methods.Apply, (SoundParamsGunshot how, EventInstance sound) => Started(how, sound));
+                Hook.After(SoundParamsObjectImpact.Methods.Apply, (SoundParamsObjectImpact how, EventInstance sound) => Started(how, sound));
+                Hook.After(SoundParamsProjectileImpact.Methods.Apply, (SoundParamsProjectileImpact how, EventInstance sound) => Started(how, sound));
+            }
+        }
+        return new GameListener { Undo = () => { lock (adding) starts = GameLoop.Without(starts, action); } };
+    }
+
+    static void Started(SoundParams how, EventInstance sound)
+    {
+        Action<StartingSound>[] all = starts;
+        if (all.Length == 0) return;
+        nint kind = 0;
+        if (((delegate* unmanaged<nint, nint*, int>)(description != 0 ? description : description = StudioFunction("FMOD_Studio_EventInstance_GetDescription")))(sound.handle, &kind) != 0) return;
+        if (!names.TryGetValue(kind, out string? name)) names[kind] = name = NameOf(kind) ?? "";
+        var started = new StartingSound(name, how, sound);
+        foreach (Action<StartingSound> action in all)
+        {
+            try
+            {
+                action(started);
+            }
+            catch (Exception e)
+            {
+                Log.Error("when a game sound started", e);
+            }
+        }
+    }
+
+    static nint description;
+
     // Writes a .wav of one tone, for beeps.
     public static void WriteTone(string path, float hertz, float seconds)
     {
@@ -244,6 +338,24 @@ public sealed unsafe class GameSound
     {
         if (result != 0) throw new IOException($"{what}: FMOD error {result}");
     }
+}
+
+// One of the game's own that is about to be heard, see GameSound.WhenGameSoundStarts. Only for use right there.
+public sealed class StartingSound
+{
+    readonly EventInstance _sound;
+
+    internal StartingSound(string name, SoundParams how, EventInstance sound) => (Name, Params, _sound) = (name, how, sound);
+
+    public string Name { get; }          // as in GameSound.GameSounds
+    public SoundParams Params { get; }   // a SoundParamsGunshot for a shot
+
+    // The thing it is on, if any.
+    public Transform? On => Params.Transform is { m_CachedPtr: not 0 } on ? on : null;
+    public Vector3 Position => On?.position ?? Params.WorldPos;
+
+    // Nobody hears it. For the game it still plays, so Sosigs do notice it.
+    public void Silence() => _sound.setVolume(0);
 }
 
 // A sound that was started. Changing one that has ended does nothing.

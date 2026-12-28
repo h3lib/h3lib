@@ -472,7 +472,7 @@ public sealed unsafe class AppTestMod : Mod
             ("guns", 8.5f, "loading and shooting an AK: fire rate, recoil, infinite ammo, then a revolver", () => GunTests.Run(Check)),
             ("models", 3.5f, "our own models: a house behind the player, one to grab, one from disk, a big mesh", () => { Models.Run(Check); Photo(1.2f, "house", () => Models.Shown, 0.8f, Models.Remove); }),
             ("maps", 3.5f, "bumps and shine on our own models, and filling a loose magazine", () => { Maps.Run(Check); Photo(1.2f, "maps", () => Maps.Shown, 0.8f, Maps.Remove); }),
-            ("sound", 4, "sounds at a place and on a thing, and the game's own sounds", () => SoundTests.Run(Check)),
+            ("sound", 5, "sounds at a place and on a thing, in the mod, and the game's own as they start", () => SoundTests.Run(Check)),
             ("wrist", 10, "the wrist menu: opening it and pressing what mods put there", () => { Wrist.Run(Check); Photo(4, "wrist", () => Wrist.Shown, 0.45f, () => { }); }),
             ("player", 6, "the player: position and health, and with damage=on being hurt and healed", () => PlayerTests.Run(Check)),
             ("world", 6, "spawning and finding things, and with damage=on explosions and hurting a Sosig", () => WorldTests.Run(Check)),

@@ -75,6 +75,9 @@
     <!-- 3D models with their materials and textures: everything in models\ in the mod's folder (GameModel.BuiltIn). -->
     <_H3Model Include="$(MSBuildProjectDirectory)\models\**\*.obj;$(MSBuildProjectDirectory)\models\**\*.mtl;$(MSBuildProjectDirectory)\models\**\*.png;$(MSBuildProjectDirectory)\models\**\*.jpg;$(MSBuildProjectDirectory)\models\**\*.jpeg;$(MSBuildProjectDirectory)\models\**\*.ktx" />
     <EmbeddedResource Include="@(_H3Model)" LogicalName="models/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+    <!-- Sounds: everything in sounds\ in the mod's folder (GameSound.BuiltIn). -->
+    <_H3Sound Include="$(MSBuildProjectDirectory)\sounds\**\*.wav;$(MSBuildProjectDirectory)\sounds\**\*.ogg;$(MSBuildProjectDirectory)\sounds\**\*.mp3" />
+    <EmbeddedResource Include="@(_H3Sound)" LogicalName="sounds/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(H3Shared)' != 'true'">

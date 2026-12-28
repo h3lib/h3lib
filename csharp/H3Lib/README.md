@@ -331,10 +331,22 @@ Use `async GameTask`, not `async void`: an exception in the latter can kill the 
 GameSound beep = GameSound.Load(path);
 beep.Play(0.5f);   beep.PlayAt(position, near: 1, far: 50);
 PlayingSound hum = beep.PlayOn(gun, loop: true);  hum.Stop();
+GameSound ding = GameSound.BuiltIn("ding.wav");        // sounds/ding.wav in the mod's folder; new in 0.16
 GameSound.PlayGameSound(name, position);               // names: GameSound.GameSounds
 ```
 
-Your own sounds ignore the game's volume settings and walls.
+Your own sounds ignore the game's walls, and its volume settings too unless you multiply by `GameSound.GameVolume`.
+
+To put yours in place of one of the game's (new in 0.16):
+
+```csharp
+GameSound.WhenGameSoundStarts(s =>
+{
+    if (s.Name != name) return;
+    s.Silence();   // Sosigs still notice it
+    ding.PlayAt(s.Position, GameSound.GameVolume);
+});
+```
 
 ## Hooks
 

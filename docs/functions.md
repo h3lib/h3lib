@@ -1,6 +1,6 @@
 # Functions
 
-Everything H3Lib gives a mod, about 480 functions and properties, with the comments from its source. New here? Start with
+Everything H3Lib gives a mod, about 490 functions and properties, with the comments from its source. New here? Start with
 [your first mod](first-mod.md). For code you can copy, see the [recipes](guide/recipes.md).
 
 Most functions work only once the game is running and on Unity's thread: in a button, a hook or anything from `GameLoop`. The
@@ -54,7 +54,7 @@ abstract class Mod
 
 // MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
 static class H3LibInfo
-    const string Version = "0.15.0"
+    const string Version = "0.16.0"
 
     // The version of the running game, like "20261221A". From OnLoad on.
     static string Game { get; }
@@ -1085,16 +1085,29 @@ PlayingSound hum = beep.PlayOn(gun, loop: true); // from a thing, wherever it go
 hum.Pitch = 1.5f;
 hum.Stop();
 
+GameSound bang = GameSound.BuiltIn("bang.wav");  // sounds/bang.wav in the mod's folder
+
 GameSound.PlayGameSound("event:/...", position); // GameSound.GameSounds lists the names
+GameSound.WhenGameSoundStarts(s => { if (s.Name == "event:/...") { s.Silence(); beep.PlayAt(s.Position); } });
 ```
 
-Your own sounds don't follow the game's volume settings, go through walls and go on while the game is
+Your own sounds don't follow the game's volume settings (multiply by GameVolume for that), go through walls and go on while the game is
 paused; the game's own do as they do in the game. On Unity's thread only.
 
 ```csharp
 sealed class GameSound
     // Loads the whole file into memory. Throws if FMOD can't.
     static GameSound Load(string path)
+
+    // From the mod's sounds folder: BuiltIn("beep.wav") is sounds/beep.wav. Throws if there is none.
+    static GameSound BuiltIn(string name)
+
+    // What is in a .wav, .ogg or .mp3 file. name is for errors.
+    static GameSound FromBytes(byte[] file, string name = "sound")
+
+    // How loud the player has the game's sound effects, 0 to 1. Your own sounds follow it if you multiply by it:
+    // beep.Play(0.5f * GameSound.GameVolume). 1 while the game has no sound yet.
+    static float GameVolume { get; }
 
     // In both ears. volume: 0 to 1. pitch: 2 is twice as fast and an octave higher.
     PlayingSound Play(float volume = 1, float pitch = 1, bool loop = false)
@@ -1121,8 +1134,24 @@ sealed class GameSound
     static List<string> GameSounds { get; }
     static EventReference FindGameSound(string name)
 
+    // Each time the game starts one of its sounds, before it is heard; also those of PlayGameSound, so don't play
+    // the same one from here. From anywhere, OnLoad included. There can be many in a frame: be quick.
+    static GameListener WhenGameSoundStarts(Action<StartingSound> action)
+
     // Writes a .wav of one tone, for beeps.
     static void WriteTone(string path, float hertz, float seconds)
+
+// One of the game's own that is about to be heard, see GameSound.WhenGameSoundStarts. Only for use right there.
+sealed class StartingSound
+    string Name { get; }
+    SoundParams Params { get; }
+
+    // The thing it is on, if any.
+    Transform? On { get; }
+    Vector3 Position { get; }
+
+    // Nobody hears it. For the game it still plays, so Sosigs do notice it.
+    void Silence()
 
 // A sound that was started. Changing one that has ended does nothing.
 abstract class PlayingSound

@@ -79,6 +79,9 @@ page that fails says so on that page. It works only while a player is within 5 m
 | 311 | 20261221A, Holster | the same file; TUNR built with 0.13 | its app opens |
 | 313 | 20261210B, H3MP2's | the same file; apptest, whole suite, next to the mods of 274 | 0 failed |
 | by hand | 20261221A, Holster | the same file; 30 minutes of play with the mods of 275 | no errors of H3Lib or the mods in the log |
+| 314 | 20261221A, Holster | H3Lib 0.15.1; Hub Board, without an `h3lib.cfg` | it makes the file; 0 failed |
+| 315 | 20261221A, Holster | the same, with an `h3lib.cfg` that says `hub_board_debug=on` | the file is left as it was; 0 failed |
+| 316 | 20261210B, H3MP2's | the same; apptest, whole suite, next to the mods of 274 | 0 failed |
 
 `tools/test-version.ps1` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.
 

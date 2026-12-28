@@ -7,7 +7,7 @@ In this guide you make a mod with its own app on the vendo, put it in the game, 
 - Windows, and H3VR2 on the PC through Venture.
 - The [.NET 10 SDK](https://dotnet.microsoft.com/download).
 - The [Android NDK](https://developer.android.com/ndk/downloads), r30. Unzip it anywhere, for example to `D:\Android\android-ndk-r30`.
-- A mod manager: [Holster](https://github.com/h3lib/holster) or H3VR2 Mod Manager. Use it to put a mod loader into the game first; every mod
+- A mod manager: [Holster](https://github.com/h3lib/holster) or H3VR2 Mod Manager (the one for `.qmod` files, not the Quest app of that name). Use it to put a mod loader into the game first; every mod
   needs one.
 - `h3lib.qmod` from the [releases](https://github.com/h3lib/h3lib/releases). All mods share it.
 - This repo:

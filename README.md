@@ -10,6 +10,7 @@ classes, and making screens, menus and settings that look like the game's own.
 
 1. Get `h3lib.qmod` from the [releases](https://github.com/h3lib/h3lib/releases).
 2. Install it like any other mod, with [Holster](https://github.com/h3lib/holster) or H3VR2 Mod Manager, next to the mod that needs it.
+   That is the H3VR2 Mod Manager for `.qmod` files; the app of the same name for the Quest only takes `.h3mod`.
 
 To see that it works, look at the board right of the stairs in the hub: it has `<` and `>` now, and a page that lists your mods.
 

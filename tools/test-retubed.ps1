@@ -17,7 +17,9 @@ D:\H3VR2\tools\test-queue.ps1 -Who $Who -About $About -Limit $Limit -StopOn $Unt
     $saveBefore = @(Get-Sums $save); $pluginsBefore = @(Get-Sums $plugins)
     $ours = "$plugins\H3LibTest"; $settings = "$data\mods\BepInEx\config\H3Lib"; $settingsBefore = "$keep\settings"
     if (Test-Path $ours) { throw "$ours is left from another run" }
+    $installed = "$plugins\H3Lib"; $aside = "$keep\H3Lib"   # the user's own: BepInEx takes one of a kind
     try {
+        if (Test-Path $installed) { Move-Item $installed $aside }
         New-Item -ItemType Directory $ours | Out-Null
         Copy-Item "$tools\..\csharp\h3lib-pc\bin\H3Lib\*" $ours -Recurse
         foreach ($m in $Mods) { Copy-Item $m $ours }
@@ -46,7 +48,8 @@ D:\H3VR2\tools\test-queue.ps1 -Who $Who -About $About -Limit $Limit -StopOn $Unt
         Start-Sleep 3
         if (Test-Path $bep) { Copy-Item $bep "$keep\bepinex.log" }
         Get-ChildItem "$data\game\logs", "$data\logs\game" -Filter 'player_*.log' -ErrorAction SilentlyContinue | Where-Object LastWriteTime -gt $began | Copy-Item -Destination $keep
-        Remove-Item $ours -Recurse -Force
+        if (Test-Path $ours) { Remove-Item $ours -Recurse -Force }
+        if (Test-Path $aside) { Move-Item $aside $installed }
         if (Test-Path $settings) { Move-Item $settings "$keep\settings-after" }
         if (Test-Path $settingsBefore) { Move-Item $settingsBefore $settings }
         # Only the files that changed.

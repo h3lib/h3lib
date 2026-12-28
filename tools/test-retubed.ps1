@@ -2,9 +2,10 @@
 #   .\csharp\h3lib-pc\build.ps1; .\tools\test-retubed.ps1 -Mods D:\H3VR2-Mods\tunr\build\shared\tunr.qmod -Until '1 mods run' -After 20
 # -Cfg 'press=TUNR|!grab bolt' goes into apptest.cfg. The mods' files, also pictures, end up in settings-after of the run's folder.
 # -Package: the zip to test, installed by RETUBED's own Mods page code, instead of h3lib-pc\bin\H3Lib. The mods then go in plugins itself, as players do it.
+# -AsInstalled: what the user has installed, as it is. -Mods then come on top, in plugins, and are taken away after it.
 # -Until: a text in BepInEx's log that ends the test, -After so many seconds later. -Limit: seconds at most.
 param([string[]]$Mods = @(), [string]$Until = 'ready: game', [int]$After = 20, [int]$Limit = 240, [string]$Who = 'H3Lib', [string]$About = 'H3Lib in RETUBED',
-    [string]$App = 'D:\RETUBED\app', [string[]]$Options = @('--hub'), [string]$Cfg = '', [switch]$NoHeadset, [string]$Package)
+    [string]$App = 'D:\RETUBED\app', [string[]]$Options = @('--hub'), [string]$Cfg = '', [switch]$NoHeadset, [string]$Package, [switch]$AsInstalled)
 $ErrorActionPreference = 'Stop'
 $tools = $PSScriptRoot
 D:\H3VR2\tools\test-queue.ps1 -Who $Who -About $About -Limit $Limit -StopOn $Until {
@@ -20,17 +21,17 @@ D:\H3VR2\tools\test-queue.ps1 -Who $Who -About $About -Limit $Limit -StopOn $Unt
     if (Test-Path $ours) { throw "$ours is left from another run" }
     $installed = "$plugins\H3Lib"; $aside = "$keep\H3Lib"   # the user's own: BepInEx takes one of a kind
     try {
-        if (Test-Path $installed) { Move-Item $installed $aside }
+        if ((Test-Path $installed) -and -not $AsInstalled) { Move-Item $installed $aside }
         if ($Package) {
             Copy-Item "$data\mods\mods.json" "$keep\mods.json"
             $env:PYTHONDONTWRITEBYTECODE = '1'
             python -c "import sys; sys.path.insert(0, sys.argv[1]); import modman; print(modman.install(sys.argv[2], sys.argv[3]))" "$App\app\converter\recomp\release" $data (Resolve-Path $Package).Path
         }
-        else {
+        elseif (-not $AsInstalled) {
             New-Item -ItemType Directory $ours | Out-Null
             Copy-Item "$tools\..\csharp\h3lib-pc\bin\H3Lib\*" $ours -Recurse
         }
-        foreach ($m in $Mods) { Copy-Item $m $(if ($Package) { $plugins } else { $ours }) }
+        foreach ($m in $Mods) { Copy-Item $m $(if ($Package -or $AsInstalled) { $plugins } else { $ours }) }
         if (Test-Path $settings) { Move-Item $settings $settingsBefore; Copy-Item $settingsBefore $settings -Recurse } else { New-Item -ItemType Directory $settings | Out-Null }
         [IO.File]::WriteAllText("$settings\apptest.cfg", $Cfg.Replace(';', "`n") + "`n")
         Remove-Item $bep -ErrorAction SilentlyContinue
@@ -57,9 +58,9 @@ D:\H3VR2\tools\test-queue.ps1 -Who $Who -About $About -Limit $Limit -StopOn $Unt
         if (Test-Path $bep) { Copy-Item $bep "$keep\bepinex.log" }
         Get-ChildItem "$data\game\logs", "$data\logs\game" -Filter 'player_*.log' -ErrorAction SilentlyContinue | Where-Object LastWriteTime -gt $began | Copy-Item -Destination $keep
         if (Test-Path $ours) { Remove-Item $ours -Recurse -Force }
-        if ($Package) {
+        if ($Package -or $AsInstalled) {
             foreach ($m in $Mods) { Remove-Item "$plugins\$(Split-Path $m -Leaf)" -ErrorAction SilentlyContinue }
-            if (Test-Path "$plugins\H3Lib-H3Lib") { Remove-Item "$plugins\H3Lib-H3Lib" -Recurse -Force }
+            if ($Package -and (Test-Path "$plugins\H3Lib-H3Lib")) { Remove-Item "$plugins\H3Lib-H3Lib" -Recurse -Force }
             if (Test-Path "$keep\mods.json") { Copy-Item "$keep\mods.json" "$data\mods\mods.json" -Force }
         }
         if (Test-Path $aside) { Move-Item $aside $installed }

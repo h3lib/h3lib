@@ -34,8 +34,8 @@
     "sure": "guess"
    },
    "DirectAttach": {
-    "note": "Puts it on an exact place: slot of the mount, own attach point, position on the rail, turned around or not, and turns screwed on. The surest way from code; not tested.",
-    "sure": "guess"
+    "note": "Puts it on an exact place: slot of the mount, own attach point, position on the rail, turned around or not, and how far it still is unscrewed, in turns: 0 is tight. Tested with sights on a rail and suppressors on an M4A1 (run 327).",
+    "sure": "tested"
    },
    "Detach": {
     "note": "Takes it off. The bool is for the sound.",
@@ -62,8 +62,8 @@
     "sure": "clear"
    },
    "ThreadedTurns": {
-    "note": "How far it is screwed on, in turns.",
-    "sure": "clear"
+    "note": "How far it still is unscrewed, in turns: 0 is tight. A Suppressor_R2 put on an M4A1 with 3 came off at the first shot, and with 0 it was still on after five.",
+    "sure": "tested"
    },
    "SetThreaded": {
     "note": "Screws it to a number of turns.",
@@ -310,8 +310,8 @@
     "sure": "clear"
    },
    "unthreadFromHighPressure": {
-    "note": "Whether strong shots can unscrew it.",
-    "sure": "clear"
+    "note": "Whether strong shots make it come off, also when it is tight: Suppressor_Magma45 left an M4A1 at the first shot, and a copy of it with this off was still on after five.",
+    "sure": "tested"
    },
    "FlyOff": {
     "note": "Shoots it off the barrel.",

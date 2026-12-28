@@ -78,7 +78,9 @@ page that fails says so on that page. It works only while a player is within 5 m
 | 305 | 20261221A, Holster | the same file; Hub Board, next to the mods of 275 | 0 failed |
 | 311 | 20261221A, Holster | the same file; TUNR built with 0.13 | its app opens |
 | 313 | 20261210B, H3MP2's | the same file; apptest, whole suite, next to the mods of 274 | 0 failed |
-| by hand | 20261221A, Holster | the same file; 30 minutes of play with the mods of 275 | no errors of H3Lib or the mods in the log |
+| 326, 333 | 20261210B, H3MP2's | apptest of the old kind, H3Lib 0.16: only `sound`, then the whole suite | 0 failed |
+| 334 | 20261221A, Holster | the same, whole suite | 0 failed |
+| by hand | 20261221A, Holster | the file of release 0.15.0; 30 minutes of play with the mods of 275 | no errors of H3Lib or the mods in the log |
 
 `tools/test-version.ps1` makes such a run. Before that an experiment tried the idea in runs 200 to 212; it is in git at `317b242`.
 

@@ -18,6 +18,7 @@ public static unsafe class Log
     public static void Error(string what, Exception e) => Write(PrioError, $"{what}: {e}", ModIdentity.Of(e));
 
     // For what the library notices about a mod while none of that mod's code runs.
+    internal static void Info(string text, ModIdentity mod) => Write(PrioInfo, text, mod);
     internal static void Error(string text, ModIdentity mod) => Write(PrioError, text, mod);
 
     // For what the library does by itself, which another mod's hook can be the start of.

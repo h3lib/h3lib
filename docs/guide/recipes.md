@@ -82,13 +82,10 @@ GameLoop.Every(1, () =>
 ### Do something when the player picks something up
 
 ```csharp
-protected override void OnLoad()
+GameItems.WhenPickedUp((thing, hand) =>
 {
-    GameItems.WhenPickedUp((thing, hand) =>
-    {
-        if (GameItems.Of(thing) is { } item) Log.Info($"{hand} hand: {GameItems.NameOf(item)}");
-    });
-}
+    if (GameItems.Of(thing) is { } item) Log.Info($"{hand} hand: {GameItems.NameOf(item)}");
+});
 ```
 
 `GameItems.WhenDropped` is the same for letting go. Doors and levers count too; for those `GameItems.Of` gives null.
@@ -490,7 +487,15 @@ GameListener shield = Sosig.ListenModifyDamageResistGlobal(hit =>
 **Tested** on one with a broken neck. It gets up within 2 seconds.
 
 ```csharp
-GameSosigs.WhenDies(sosig => GameLoop.After(3, () => { if (sosig.IsAlive()) sosig.body?.Revive(); }));
+GameSosigs.WhenDies(sosig =>
+{
+    GcHandle keep = new(sosig);   // or the game may use its memory for something else before the 3 seconds are over
+    GameLoop.After(3, () =>
+    {
+        if (sosig.IsAlive()) sosig.body?.Revive();
+        keep.Dispose();
+    });
+});
 ```
 
 ### Keep a spawned thing out of the player's storage

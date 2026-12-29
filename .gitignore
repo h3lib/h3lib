@@ -9,3 +9,5 @@ set-rustdesk-password.ps1
 metadata/
 __pycache__/
 release/
+csharp/guidetest/src/guide/
+csharp/guidetest/sounds/

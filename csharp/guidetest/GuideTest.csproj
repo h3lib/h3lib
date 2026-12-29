@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Runs the guide's examples in the game. build.ps1 takes them out of docs/learn first. -->
+  <PropertyGroup>
+    <RootNamespace>GuideTest</RootNamespace>
+    <H3ModClass>GuideTest.GuideTestMod</H3ModClass>
+    <H3ModTag>GuideTest</H3ModTag>
+  </PropertyGroup>
+
+  <Import Project="..\H3Lib\H3Lib.targets" />
+
+</Project>

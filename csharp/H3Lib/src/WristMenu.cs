@@ -18,10 +18,11 @@ namespace H3Lib;
 //   WristMenu.Button("Give me an AK", () => GameItems.SpawnInFront(GameItems.Find("AK74")!));
 //   WristMenu.Switch("Low gravity", false, on => ...);
 //   WristSwitch god = WristMenu.Switch("God mode", "god_mode", false);   // remembers itself; if (god.Value) ...
+//   WristPage page = WristMenu.Page("My Mod");                           // a page of settings; see WristPage
 //
 // Call these from anywhere, OnLoad included, once: they come back by themselves when the player goes to
 // another scene. Your function runs on Unity's thread.
-public static class WristMenu
+public static partial class WristMenu
 {
     // The heading above your buttons. Change it in OnLoad; the default is the mod's id.
     public static string Title
@@ -38,12 +39,28 @@ public static class WristMenu
     // vendo app's (its SettingsFile). def is used until there is one.
     public static WristSwitch Switch(string label, string key, bool def, Action<bool>? onChange = null, string? file = null)
     {
-        string path = ModData.Combine(file ?? ModIdentity.Current.Id + ".cfg");
-        Config settings = Config.Shared(path);
+        Config settings = SettingsOf(ModIdentity.Current, file);
         WristSwitch made = Switch(label, settings.GetBool(key, def), on => { settings.Set(key, on); onChange?.Invoke(on); });
         settings.Watch(key, () => { made.Value = settings.GetBool(key, def); return true; });
-        lock (adding) if (!files.Contains(path)) files = [.. files, path];
         return made;
+    }
+
+    internal static Config SettingsOf(ModIdentity mod, string? file)
+    {
+        string path = ModData.Combine(file ?? mod.Id + ".cfg");
+        lock (adding) if (!files.Contains(path)) files = [.. files, path];
+        return Config.Shared(path);
+    }
+
+    // A page for your settings, with its own button on the Mods page. title: what is on that button; without it, Title.
+    // file: where its settings are kept, <mod id>.cfg if you don't say.
+    public static WristPage Page(string? title = null, string? file = null)
+    {
+        ModIdentity mod = ModIdentity.Current;
+        var page = new WristPage(title ?? mod.Title, mod, file);
+        lock (adding) pages = [.. pages, page];
+        Add(page.Opener);
+        return page;
     }
 
     // These two on Unity's thread only.
@@ -59,6 +76,7 @@ public static class WristMenu
     static readonly object adding = new();
     static volatile WristItem[] items = [];
     static volatile string[] files = [];
+    static volatile WristPage[] pages = [];
     static volatile bool changed;
 
     static GcHandle? manager;    // of the menu we have found
@@ -109,11 +127,16 @@ public static class WristMenu
             }
             if (++framesOpen < 3) return;
             foreach (string file in files) Config.Shared(file);   // notices changes made elsewhere
+            foreach (WristItem item in items) item.AskShown();
+            foreach (WristPage page in pages) page.Look(framesOpen);
             if (!changed) return;
             changed = false;
             WristItem[] all = items;
-            if (all.Any(i => !Ui.IsAlive(i.Placed))) Place(menu, all);
+            WristPage[] own = pages;
+            if (all.Any(i => !Ui.IsAlive(i.Placed)) || own.Any(p => p.Items.Any(i => !Ui.IsAlive(i.Placed)))) Place(menu, all, own);
             foreach (WristItem item in all) item.Refresh();
+            foreach (WristPage page in own)
+                foreach (WristItem item in page.Items) item.Refresh();
         }
         catch (Exception e)
         {
@@ -142,6 +165,7 @@ public static class WristMenu
             menuSeen = found.Ptr;
             broken = false;
             foreach (WristItem item in items) item.TakeOut();
+            foreach (WristPage page in pages) page.TakeOut();
         }
         return true;
     }
@@ -156,7 +180,7 @@ public static class WristMenu
     internal const State ModsState = (State)1000;
     const string ContentPath = "H3Lib Scroll/Viewport/Content";
 
-    static void Place(WristMenuManager menu, WristItem[] all)
+    static void Place(WristMenuManager menu, WristItem[] all, WristPage[] own)
     {
         UnityEngine.GameObject open = menu.wristMenuOpen!;
         WristMenuStateHandler handler = open.GetComponentInChildren<WristMenuStateHandler>(true) ?? menu.GetComponentInChildren<WristMenuStateHandler>(true)
@@ -189,8 +213,10 @@ public static class WristMenu
                 ReactiveButton made = CopyButton(button, workshop);
                 made.gameObject!.name = item.Label;
                 item.Put(made);
-                made.transform!.SetParent(Section(content, button, workshop, item.Mod!), false);
+                made.transform!.SetParent(item.OpensPage ? Section(content, button, workshop, SettingsSection, "Settings", first: true)
+                    : Section(content, button, workshop, "H3Lib " + item.Mod!.Id, item.Mod.Title), false);
             }
+            foreach (WristPage page in own) PlacePage(page, ours.transform!, open, button, workshop);
         }
         finally
         {
@@ -227,11 +253,19 @@ public static class WristMenu
         page._closedSize = model._closedSize;
         page._closedPosition = model._closedPosition;
 
+        MakeScroll(go.transform!, open, area, area.width * 0.92f, area.height * 0.92f, area.height * 0.04f);
+        Log.Info($"wrist menu page copied from {model.name}, {area.width:0.##} x {area.height:0.##} units");
+        return page;
+    }
+
+    // A list that scrolls, of this size, in the middle of area. Gives what its rows go in.
+    static UnityEngine.Transform MakeScroll(UnityEngine.Transform parent, UnityEngine.GameObject open, Rect area, float wide, float high, float gap)
+    {
         // Invisible, but it catches drags that start between buttons.
-        GameUI.Image back = Ui.NewImage("H3Lib Scroll", go.transform!, new Color(0, 0, 0, 0));
+        GameUI.Image back = Ui.NewImage("H3Lib Scroll", parent, new Color(0, 0, 0, 0));
         var rect = new UnityEngine.RectTransform(back.transform!);
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.sizeDelta = new Vector2(area.width * 0.92f, area.height * 0.92f);
+        rect.sizeDelta = new Vector2(wide, high);
         rect.localPosition = new Vector3(area.x + area.width / 2, area.y + area.height / 2, 0);
         var scroll = back.gameObject!.AddComponent<GameUI.ScrollRect>();
         UnityEngine.GameObject viewport = Ui.NewObject("Viewport", back.transform!);
@@ -247,7 +281,7 @@ public static class WristMenu
         top.anchoredPosition = top.sizeDelta = new Vector2(0, 0);
         var layout = content.AddComponent<GameUI.VerticalLayoutGroup>();
         Ui.Arrange(layout);
-        layout.spacing = area.height * 0.04f;
+        layout.spacing = gap;
         content.AddComponent<GameUI.ContentSizeFitter>().verticalFit = GameUI.ContentSizeFitter_FitMode.PreferredSize;
         scroll.content = top;
 
@@ -256,35 +290,29 @@ public static class WristMenu
         {
             scroll.scrollSensitivity = other.scrollSensitivity;
             GameUI.Scrollbar bar = other.verticalScrollbar!;
-            float width = SizeOf(bar.transform!).width is > 0 and var w && w < area.width * 0.1f ? w : area.width * 0.03f;
+            float width = SizeOf(bar.transform!).width is > 0 and var w && w < wide * 0.11f ? w : wide * 0.033f;
             var barCopy = new GameUI.Scrollbar(UnityEngine.Object.Instantiate(bar, back.transform!, false)!);
             RemoveScripts(barCopy.gameObject!, layouts: false);
             var side = new UnityEngine.RectTransform(barCopy.transform!);
             side.anchorMin = new Vector2(1, 0);
             side.anchorMax = side.pivot = new Vector2(1, 1);
-            side.anchoredPosition = new Vector2(area.width * 0.04f, 0);   // in the margin
+            side.anchoredPosition = new Vector2(wide * 0.043f, 0);   // in the margin
             side.sizeDelta = new Vector2(width, 0);
             barCopy.gameObject!.SetActive(true);
             scroll.verticalScrollbar = barCopy;
             scroll.verticalScrollbarVisibility = GameUI.ScrollRect_ScrollbarVisibility.AutoHide;
         }
-        Log.Info($"wrist menu page copied from {model.name}, {area.width:0.##} x {area.height:0.##} units, scrollbar {(other == null ? "none" : other.name)}");
-        return page;
+        return top;
     }
 
     // One mod's part of the page: its name and below that a grid. Gives the grid.
-    static UnityEngine.Transform Section(UnityEngine.Transform content, ReactiveButton button, UnityEngine.GameObject workshop, ModIdentity mod)
+    static UnityEngine.Transform Section(UnityEngine.Transform content, ReactiveButton button, UnityEngine.GameObject workshop, string name, string heading, bool first = false)
     {
-        string name = "H3Lib " + mod.Id;
         if (content.Find(name) is { } there) return there.Find("Grid")!;
 
         var view = new UnityEngine.RectTransform(content.parent!.parent!).rect;
-        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true)!;
-        float letters = label.enableAutoSizing ? label.fontSizeMax : label.fontSize;
         Rect size = SizeOf(button.transform!);
-        float height = size.height > letters ? size.height : letters * 2.2f;
-        if (height > view.height / 4) height = view.height / 5;
-        float gap = height * 0.15f;
+        (float letters, float height, float gap) = Measure(button, view.height);
         // As many next to each other as in the game's page, but room for some words on each.
         int columns = size.width > height * 2 ? Math.Clamp((int)((view.width + gap) / (size.width + gap)), 1, 3) : 2;
 
@@ -292,16 +320,7 @@ public static class WristMenu
         var layout = section.AddComponent<GameUI.VerticalLayoutGroup>();
         Ui.Arrange(layout);
         layout.spacing = gap;
-        var title = new TMP_Text(UnityEngine.Object.Instantiate(label, section.transform!, false)!);
-        title.name = "Title";
-        RemoveScripts(title.gameObject!, layouts: true);
-        title.gameObject!.SetActive(true);
-        title.enableAutoSizing = false;
-        title.fontSize = Math.Min(letters, height * 0.5f);
-        title.alignment = TextAlignmentOptions.Left;
-        title.textWrappingMode = TextWrappingModes.NoWrap;
-        title.raycastTarget = false;
-        title.text = mod.Title;
+        CopyText(button, section.transform!, "Title", Math.Min(letters, height * 0.5f)).text = heading;
 
         UnityEngine.GameObject grid = Ui.NewObject("Grid", section.transform!);
         var cells = grid.AddComponent<GameUI.GridLayoutGroup>();
@@ -310,8 +329,33 @@ public static class WristMenu
         cells.constraint = GameUI.GridLayoutGroup_Constraint.FixedColumnCount;
         cells.constraintCount = columns;
         section.transform!.SetParent(content, false);
+        if (first) section.transform.SetSiblingIndex(0);
         Log.Info($"buttons on the wrist menu copied from {button.name}, {size.width:0.##} x {size.height:0.##}, letters {letters:0.##}; ours {columns} x {cells.cellSize.x:0.##} x {height:0.##}");
         return grid.transform!;
+    }
+
+    // How large the letters and buttons are, and what is between them.
+    static (float Letters, float Height, float Gap) Measure(ReactiveButton button, float viewHeight)
+    {
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true)!;
+        float letters = label.enableAutoSizing ? label.fontSizeMax : label.fontSize;
+        float height = SizeOf(button.transform!).height is var h && h > letters ? h : letters * 2.2f;
+        if (height > viewHeight / 4) height = viewHeight / 5;
+        return (letters, height, height * 0.15f);
+    }
+
+    static TMP_Text CopyText(ReactiveButton button, UnityEngine.Transform parent, string name, float letters)
+    {
+        var text = new TMP_Text(UnityEngine.Object.Instantiate(button.GetComponentInChildren<TMP_Text>(true)!, parent, false)!);
+        text.name = name;
+        RemoveScripts(text.gameObject!, layouts: true);
+        text.gameObject!.SetActive(true);
+        text.enableAutoSizing = false;
+        text.fontSize = letters;
+        text.alignment = TextAlignmentOptions.Left;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.raycastTarget = false;
+        return text;
     }
 
     static ReactiveButton CopyButton(ReactiveButton model, UnityEngine.GameObject workshop)
@@ -520,7 +564,7 @@ public static class WristMenu
 public abstract class WristItem
 {
     string _label;
-    bool _visible = true, _enabled = true;
+    bool _visible = true, _enabled = true, _shown = true;
 
     private protected WristItem(string label) => _label = label;
 
@@ -533,14 +577,57 @@ public abstract class WristItem
     // A disabled one is faded and can't be pressed.
     public bool Enabled { get => _enabled; set => Set(ref _enabled, value); }
 
-    // The game's button, on Unity's thread. Null until the player opens the menu, and in a new scene until
+    // Asked again and again while the menu is open: the player sees this only while it says true.
+    //   page.Number("Gravity", 0, 2, "gravity", 1).ShownWhen = () => low.Value;
+    public Func<bool>? ShownWhen { get; set; }
+
+    // The game's button, on Unity's thread. Null for a text, number or choice. Also null until the player opens the menu, and in a new scene until
     // they open it again.
-    public ReactiveButton? Component => Ui.IsAlive(Placed) ? new ReactiveButton(Placed!.Target) : null;
+    public ReactiveButton? Component => Ui.IsAlive(Placed) && Il2Cpp.ClassOf(Placed!.Target) == ReactiveButton.GameClass ? new ReactiveButton(Placed.Target) : null;
 
     internal GcHandle? Placed;
+    GcHandle? _row;              // on a page, what the button is in
     internal ModIdentity? Mod;   // whose it is
 
+    internal bool OpensPage;   // it stands with the settings, not under its mod's name
+
     private protected abstract void Press();
+    internal void PressForTest() => Press();
+
+    // On a page of its own: makes what the player sees, in a row there.
+    internal virtual void Make(WristMenu.Parts parts)
+    {
+        GameUI.LayoutElement row = parts.Row(Label);
+        Put(parts.Button(row.transform!, 0, parts.Width));
+        _row = GcHandle.Weak(row);
+        Refresh();
+    }
+
+    internal void AskShown()
+    {
+        Func<bool>? when = ShownWhen;
+        bool show = when == null || Ask(ref when, true);
+        if (when == null) ShownWhen = null;
+        Set(ref _shown, show);
+    }
+
+    internal virtual void AskText() { }
+
+    // A mod's function that fails is asked no more, and the rest of the menu goes on.
+    private protected T Ask<T>(ref Func<T>? function, T otherwise)
+    {
+        try
+        {
+            return function!();
+        }
+        catch (Exception e)
+        {
+            Log.Error($"'{Label}' on the wrist menu", e);
+            function = null;
+            return otherwise;
+        }
+    }
+
     private protected virtual string Text => Label;
 
     private protected static void Set<T>(ref T field, T value)
@@ -550,10 +637,11 @@ public abstract class WristItem
         WristMenu.Changed();
     }
 
-    internal void TakeOut()
+    internal virtual void TakeOut()
     {
         Placed?.Dispose();
-        Placed = null;
+        _row?.Dispose();
+        Placed = _row = null;
     }
 
     internal void Put(ReactiveButton button)
@@ -571,18 +659,27 @@ public abstract class WristItem
     }
 
     // What the player sees, as it is now.
-    internal void Refresh()
+    internal virtual void Refresh()
     {
         if (Component is not { } button) return;
-        TMP_Text text = Texts(button)[0];
-        WristMenu.SetText(text, Text);
-        text.alpha = Enabled ? 1 : 0.35f;
-        if (button.GetComponent<GameUI.Selectable>() is { } s && s.interactable != Enabled) s.interactable = Enabled;
-        UnityEngine.GameObject go = button.gameObject!;
-        if (go.activeSelf != Visible) go.SetActive(Visible);
+        WristMenu.SetText(Texts(button)[0], Text);
+        Fade(button);
+        ShowOrHide(Ui.IsAlive(_row) ? new UnityEngine.Component(_row!.Target).gameObject! : button.gameObject!);
     }
 
-    static unsafe List<TMP_Text> Texts(ReactiveButton button)
+    private protected void Fade(ReactiveButton button)
+    {
+        Texts(button)[0].alpha = Enabled ? 1 : 0.35f;
+        if (button.GetComponent<GameUI.Selectable>() is { } s && s.interactable != Enabled) s.interactable = Enabled;
+    }
+
+    private protected void ShowOrHide(UnityEngine.GameObject go)
+    {
+        bool show = Visible && _shown;
+        if (go.activeSelf != show) go.SetActive(show);
+    }
+
+    private protected static unsafe List<TMP_Text> Texts(ReactiveButton button)
     {
         nint array = button.gameObject!.GetComponentsInternal(TMP_Text.GameClass.TypeObject, true, true, true, false, 0);
         var list = new List<TMP_Text>();

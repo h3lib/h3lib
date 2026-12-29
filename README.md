@@ -14,7 +14,7 @@ H3Lib is a universal modding platform for H3VR2. Write a mod once in C# and run 
 
 **Start here**
 
-- [Make your first mod](docs/first-mod.md)
+- [Learn to make mods](docs/learn/README.md). No experience needed
 - [Functions](docs/functions.md)
 - [Recipes](docs/guide/recipes.md)
 - [The game's classes](docs/guide/README.md)
@@ -63,14 +63,15 @@ sealed class MyApp : VendoApp
 }
 ```
 
-This is the app you make in [your first mod](docs/first-mod.md):
+This is the app you make in [your first mod](docs/learn/first-mod.md):
 
 ![The app from the first-mod guide on the vendo](docs/images/first-mod.png)
 
 ## What it can do
 
 - [Vendo apps](docs/functions.md#vendoapp)
-- [Wrist menu buttons](docs/functions.md#wristmenu)
+- [Wrist menu buttons](docs/learn/wrist-buttons.md)
+- [Settings pages on the wrist menu](docs/learn/settings-page.md)
 - [Messages on screen](docs/functions.md#gamemessage)
 - [Change guns](docs/functions.md#gameguns)
 - [Find and spawn items](docs/functions.md#gameitems)
@@ -82,7 +83,9 @@ This is the app you make in [your first mod](docs/first-mod.md):
 - [Your own 3D models](docs/functions.md#gamemodel)
 - [Your own pictures](docs/functions.md#gametexture)
 - [Settings](docs/functions.md#config)
-- [Saved data](docs/functions.md#savedata)
+- [Saved data](docs/learn/save-data.md)
+- [Work in the background with progress](docs/learn/background-work.md)
+- [Tests that run in the game](docs/learn/self-test.md)
 - [Hooks on the game's own code](docs/functions.md#hook)
 
 ## Get started
@@ -100,7 +103,7 @@ cd h3lib
 .\csharp\mymod\build.ps1 -Ndk D:\Android\android-ndk-r30
 ```
 
-That makes `csharp\mymod\build\mymod.qmod`. Install it next to H3Lib and go on with [your first mod](docs/first-mod.md).
+That makes `csharp\mymod\build\mymod.qmod`. Install it next to H3Lib and go on with [your first mod](docs/learn/first-mod.md).
 
 ## Good to know
 
@@ -119,7 +122,7 @@ That makes `csharp\mymod\build\mymod.qmod`. Install it next to H3Lib and go on w
 | [`csharp/h3lib-mod`](csharp/h3lib-mod/README.md) | H3Lib as a mod and its Hub Board |
 | [`csharp/h3lib-pc`](csharp/h3lib-pc/README.md) | The plugin that runs H3Lib and its mods in RETUBED |
 | `csharp/testr` | An example app with every control |
-| `csharp/apptest`, `hello-cs`, [`h3dump`](csharp/h3dump/README.md) | Test mods |
+| `csharp/apptest`, `guidetest`, `hello-cs`, [`h3dump`](csharp/h3dump/README.md) | Test mods |
 | `docs` | Guides and function list |
 | `tools` | Scripts to make and test mods |
 | [`h3lib`](h3lib/README.md) | The older C++ library |
@@ -129,8 +132,9 @@ That makes `csharp\mymod\build\mymod.qmod`. Install it next to H3Lib and go on w
 - [Open an issue](https://github.com/h3lib/h3lib/issues) for bugs or ideas.
 - Add your game version and the log to a bug report.
 - Pull requests are welcome. Keep each to one thing and say what you tested.
+- Changed something in `docs/learn`? Run `python tools/check_guide.py`. It compiles every example.
 - Don't edit `csharp/H3Lib/generated` or `docs/functions.md` by hand. Scripts in `tools` make them.
-- AI agents should read [AGENTS.md](AGENTS.md) first.
+- AI agents that change H3Lib should read [AGENTS.md](AGENTS.md) first. To write a mod they need [this page](docs/learn/for-ai.md).
 
 ## Licence
 

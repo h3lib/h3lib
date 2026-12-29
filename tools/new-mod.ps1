@@ -48,7 +48,13 @@ param([string]$Ndk = $env:ANDROID_NDK_HOME)
 & "$PSScriptRoot\..\H3Lib\build-mod.ps1" -ModDir $PSScriptRoot -Ndk $Ndk -Shared -Out build
 '@
 $files["src\$modClass.cs"] = @'
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using H3Game.Footlong;
 using H3Game.Footlong.Content;
+using H3Game.UnityEngine;
 using H3Lib;
 using H3Lib.Unity;
 
@@ -60,18 +66,10 @@ public sealed class @MODCLASS@ : Mod
     protected override void OnLoad()
     {
         VendoApp.Register<@CLASS@App>();
-        GameLoop.WhenPlayerAppears(player =>
+        GameItems.WhenPickedUp((thing, hand) =>
         {
-            player.LeftInteractionHand!.ListenOnGrabbed((_, thing, _) => Grabbed(thing));
-            player.RightInteractionHand!.ListenOnGrabbed((_, thing, _) => Grabbed(thing));
+            if (@CLASS@App.TellGrabs && GameItems.Of(thing) is { } item) GameMessage.Show("You picked up", VendoText.Plain(GameItems.NameOf(item)));
         });
-    }
-
-    static void Grabbed(H3Game.Footlong.Interactable? thing)
-    {
-        if (thing == null || !@CLASS@App.TellGrabs) return;
-        ItemDef? item = GameItems.Of(thing.gameObject!);
-        if (item != null) GameMessage.Show("You picked up", VendoText.Plain(GameItems.NameOf(item)));
     }
 }
 
@@ -111,7 +109,7 @@ $files['mod.json'] = @'
   "author": @AUTHOR@,
   "version": "0.1.0",
   "packageId": "com.rustltd.h3vr2",
-  "packageVersion": "20261210B",
+  "packageVersion": "20261221A",
   "modloader": "Scotland2",
   "description": @DESCRIPTION@,
   "modFiles": [

@@ -11,11 +11,11 @@ SRC = TOP / "csharp/H3Lib/src"
 OUT = TOP / "docs/functions.md"
 
 GROUPS = [
-    ("Your mod", ["Mod", "Log", "Config", "SaveData"]),
-    ("Screens and messages", ["VendoApp", "VendoPage", "VendoIcon", "WristMenu", "GameMessage", "ModPages"]),
+    ("Your mod", ["Mod", "Log", "Config", "SaveData", "SelfTest"]),
+    ("Screens and messages", ["VendoApp", "VendoPage", "VendoIcon", "WristMenu", "WristPage", "GameMessage", "ModPages"]),
     ("Guns, items and Sosigs", ["GameGuns", "GameItems", "GameSosigs", "GameContent"]),
     ("Player, controllers and world", ["GamePlayer", "Controls", "GameWorld"]),
-    ("Time and waiting", ["GameLoop", "GameTask"]),
+    ("Time and waiting", ["GameLoop", "GameTask", "GameJob"]),
     ("Sounds, models and pictures", ["GameSound", "GameModel", "ModelPart", "GameMaterial", "GameTexture"]),
     ("Hooks and events", ["Hook", "HookCall", "GameEvent"]),
     ("Game objects and lists", ["GameObjects", "GameSingleton", "GameRef", "GameList", "GameDictionary", "GcHandle"]),
@@ -171,7 +171,7 @@ def page():
     top = f"""# Functions
 
 Everything H3Lib gives a mod, about {count // 10 * 10} functions and properties, with the comments from its source. New here? Start with
-[your first mod](first-mod.md). For code you can copy, see the [recipes](guide/recipes.md).
+[the guide for beginners](learn/README.md). For code you can copy, see the [recipes](guide/recipes.md).
 
 Most functions work only once the game is running and on Unity's thread: in a button, a hook or anything from `GameLoop`. The
 comments say which ones you can also call from `OnLoad`. Names such as `FirearmBase` and `Sosig` are the

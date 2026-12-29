@@ -13,8 +13,14 @@ namespace AppTest;
 // GameSound at places in the world, on a thing, and the game's own sounds. All quiet and short.
 static class SoundTests
 {
+    static GameSound? early;
+
+    // From OnLoad, where the sound engine isn't there yet.
+    public static void OnLoad() => early = GameSound.BuiltIn("ding.wav");
+
     public static void Run(Action<string, bool> check)
     {
+        check("a sound that was loaded in OnLoad plays", early?.Play(0.1f).IsPlaying == true);
         string path = ModData.Combine("apptest-tone.wav");
         GameSound.WriteTone(path, 440, 0.4f);
         GameSound tone = GameSound.Load(path);

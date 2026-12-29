@@ -48,6 +48,7 @@ grep -rn "LoadWithDefaultRound" csharp/*/src docs/guide               # who uses
 .\tools\test-run.ps1 -Run 156 -Without testr,modrcs,raidprof -Cfg 'damage=on' -Limit 280   # the whole suite; about 3 minutes
 .\tools\test-run.ps1 -Run 157 -Extra D:\H3VR2\csharp\testr -Press 'TESTR|Press me'
 python tools\gen_guide.py metadata\h3dump.json                  # after changing notes
+python tools\check_guide.py                                     # after changing docs\learn, recipes or a public function: compiles all examples
 python tools\gen_functions.py                                   # after changing public functions or their comments in csharp\H3Lib\src
 ```
 

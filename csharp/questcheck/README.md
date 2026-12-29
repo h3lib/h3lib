@@ -19,7 +19,11 @@ It can't tell whether .NET gets on with the game itself, nor whether the game st
 
 2026-12-27, in Venture without the game (`build.ps1 -Venture`, `venture.sh`): 0 failed, four times. .NET started in 0.2 s, 1335 methods of H3Lib
 compiled in 2.5 s, and about 2550 stops during 600,000 calls into C# did no harm. Without `our_sigaction` in `host.c` it crashed within a second,
-so the check does see that problem. Venture runs only the library: the window and installing the `.apk` are **not tried**, and neither is a headset.
+so the check does see that problem. Venture runs only the library, not the window or the `.apk`.
+
+2026-12-29, **on a real Quest 3** (Android 14, Horizon OS 210), started over USB with the headset asleep: 0 failed, four times. .NET started in 0.1 s,
+1535 methods of H3Lib compiled in about 2 s, and in the last three runs about 11,500 stops and 1,480 collections during 600,000 calls into C# did no harm.
+Nobody looked at the window. This is without the game: H3Lib in the game on a Quest is **not tried**.
 
 ## On the headset (Quest 3 or 3S, as the game needs)
 

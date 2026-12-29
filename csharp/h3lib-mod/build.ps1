@@ -27,6 +27,19 @@ if ($LASTEXITCODE) { throw 'original.c did not compile' }
 Copy-Item "$pack\lib\net10.0\*.dll", "$pack\native\System.Private.CoreLib.dll", "$pack\native\libcoreclr.so", "$pack\native\libSystem.Native.so", `
     "$PSScriptRoot\bin\Release\net10.0\H3Lib.dll" "$out\files"
 
+# Condiment has a Mono of its own in the game and lets everyone see its functions. Ours has the same names, and would call that one's.
+# DF_SYMBOLIC in the list of flags makes Android look in the library itself first.
+$so = [IO.File]::ReadAllBytes("$out\files\libcoreclr.so"); $marked = $false
+for ($i = 0; $i -lt [BitConverter]::ToUInt16($so, 56); $i++) {
+    $head = [int][BitConverter]::ToInt64($so, 32) + 56 * $i
+    if ([BitConverter]::ToUInt32($so, $head) -ne 2) { continue }
+    for ($at = [int][BitConverter]::ToInt64($so, $head + 8); ($tag = [BitConverter]::ToInt64($so, $at)) -ne 0; $at += 16) {
+        if ($tag -eq 30) { $so[$at + 8] = $so[$at + 8] -bor 2; $marked = $true }
+    }
+}
+if (-not $marked) { throw 'libcoreclr.so has no flags to change' }
+[IO.File]::WriteAllBytes("$out\files\libcoreclr.so", $so)
+
 $stream = [IO.File]::Create("$out\pack.bin")
 foreach ($f in Get-ChildItem "$out\files" | Sort-Object Name) {
     $head = New-Object byte[] 64

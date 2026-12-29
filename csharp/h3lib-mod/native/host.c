@@ -4,6 +4,7 @@
 // nothing else, and are written out once: the runtime opens them by name.
 #define _GNU_SOURCE
 #include <android/log.h>
+#include <dirent.h>
 #include <dlfcn.h>
 #include <elf.h>
 #include <errno.h>
@@ -241,4 +242,72 @@ EXPORT void load(void) { start(); }
 
 EXPORT void late_load(void) {
     if (managed_late_load) managed_late_load();
+}
+
+// ---- Condiment
+//
+// A mod loader on a Quest without a PC (github.com/cyclone018/Condiment-Standalone). It calls h3mod_init of each .so in its mods
+// folder, once the game's il2cpp runs, and knows nothing of setup() and load(). So this does its work for the mods made with H3Lib,
+// which are the same .so files as elsewhere. It also has a .NET of its own in the game: see build.ps1 for how they stay apart.
+#ifndef GAME_FILES
+#define GAME_FILES "/sdcard/Android/data/com.rustltd.h3vr2/files"
+#endif
+
+// The start of its H3ModAPI, version 1 to 3. The functions we don't use are only counted.
+typedef struct {
+    int version;
+    void (*log)(const char*, ...);
+    void* unused[15];
+    void (*on_frame)(void (*)(void));
+} Condiment;
+
+static bool copy(const char* from, const char* to) {
+    int in = open(from, O_RDONLY | O_CLOEXEC);
+    if (in < 0) return false;
+    int out = open(to, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0700);
+    if (out < 0) { close(in); return false; }
+    char part[1 << 16];
+    ssize_t n;
+    while ((n = read(in, part, sizeof part)) > 0 && write(out, part, n) == n) { }
+    close(in);
+    return close(out) == 0 && n == 0;
+}
+
+static int by_name(const struct dirent** a, const struct dirent** b) { return strcmp((*a)->d_name, (*b)->d_name); }
+
+static int is_mod(const struct dirent* file) {
+    return strncmp(file->d_name, "lib", 3) == 0 && ends(file->d_name, ".so") && strcmp(file->d_name, "libh3lib.so") != 0;
+}
+
+// Android starts no library from /sdcard, so they are copied first.
+static void sign_up(void) {
+    struct dirent** files;
+    int count = scandir(GAME_FILES "/mods", &files, is_mod, by_name);
+    mkdir(HOME "/h3lib-mods", 0700);
+    for (int i = 0; i < count; i++) {
+        char from[512], to[512];
+        snprintf(from, sizeof from, GAME_FILES "/mods/%s", files[i]->d_name);
+        snprintf(to, sizeof to, HOME "/h3lib-mods/%s", files[i]->d_name);
+        void* mod = copy(from, to) ? dlopen(to, RTLD_NOW | RTLD_LOCAL) : NULL;
+        void (*its_setup)(CModInfo*) = mod ? (void (*)(CModInfo*))dlsym(mod, "setup") : NULL;
+        CModInfo info = { 0 };
+        if (its_setup && !dlsym(mod, "h3mod_init")) its_setup(&info);
+        else if (!mod) fail("%s can't be loaded", files[i]->d_name);
+        free(files[i]);
+    }
+    if (count >= 0) free(files);
+}
+
+static void first_frame(void) {
+    static bool done;
+    if (done) return;
+    done = true;
+    late_load();
+}
+
+EXPORT void h3mod_init(const Condiment* condiment) {
+    setenv("H3LIB_DATA", GAME_FILES "/ModData", 1);
+    sign_up();
+    if (start()) condiment->on_frame(first_frame);
+    else condiment->log("H3Lib didn't start: see the lines of H3Lib in logcat");
 }

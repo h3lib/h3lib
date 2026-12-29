@@ -39,6 +39,9 @@ static unsafe partial class SharedHost
             if (e.ExceptionObject is Exception why) Log.Error("nothing caught this, and the game will stop", why);
         };
         Log.Info($"H3Lib {H3LibInfo.Version}, {RuntimeInformation.FrameworkDescription}");
+        // From native/host.c, where /sdcard/ModData can't be used.
+        if (Environment.GetEnvironmentVariable("H3LIB_DATA") is { Length: > 0 } data)
+            Try("the folder for settings can't be made", () => Directory.CreateDirectory(ModData.Folder = data));
         if (!Il2Cpp.Init())
         {
             Log.Error("il2cpp not available, no mod is started");

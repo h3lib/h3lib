@@ -129,17 +129,31 @@ static unsafe class SharedHost
 
     static bool Storm()
     {
-        int calls, collections = GC.CollectionCount(0);
+        int calls, small = GC.CollectionCount(0), full = GC.CollectionCount(GC.MaxGeneration), asked = 0, freed = 0;
+        long made = GC.GetTotalAllocatedBytes();
         var over = new CancellationTokenSource();
-        var collector = new Thread(() => { while (!over.IsCancellationRequested) { GC.Collect(); Thread.Sleep(5); } });
+        var collector = new Thread(() => { while (!over.IsCancellationRequested)
+        {
+            // The counters alone aren't proof: an object that is gone is.
+            WeakReference old = Forgotten();
+            GC.Collect();
+            asked++;
+            if (!old.IsAlive) freed++;
+            Thread.Sleep(5);
+        } });
         collector.Start();
         int stops = host->Storm(&FromGame, 10_000, &calls);
         over.Cancel();
         if (stops < 0) return false;   // the threads are stuck, and waiting for the collector could be too
         collector.Join();
-        Say($"{stops} stops, {calls} calls into C#, {GC.CollectionCount(0) - collections} collections, {threadErrors} errors");
-        return stops > 1000 && threadCalls == calls && threadErrors == 0;
+        Say($"{stops} stops, {calls} calls into C#, {threadErrors} errors");
+        Say($"asked for {asked} collections, {freed} freed the old object; counted {GC.CollectionCount(0) - small} small and {GC.CollectionCount(GC.MaxGeneration) - full} full; "
+            + $"{(GC.GetTotalAllocatedBytes() - made) >> 20} MB made, {GC.GetTotalMemory(false) >> 20} MB in use");
+        return stops > 1000 && freed > 100 && threadCalls == calls && threadErrors == 0;
     }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static WeakReference Forgotten() => new(new byte[1000]);
 
     [UnmanagedCallersOnly]
     static void FromGame()

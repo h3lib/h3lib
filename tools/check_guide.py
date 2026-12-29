@@ -136,9 +136,9 @@ def compile_all():
     (WORK / "Check.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework><OutputType>Library</OutputType><Nullable>enable</Nullable><LangVersion>latest</LangVersion>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><ImplicitUsings>disable</ImplicitUsings><NoWarn>CS8019;CS1998;CS0219;CS0414</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><ImplicitUsings>disable</ImplicitUsings><EnableDefaultItems>false</EnableDefaultItems><NoWarn>CS8019;CS1998;CS0219;CS0414</NoWarn>
   </PropertyGroup>
-  <ItemGroup><Reference Include="H3Lib"><HintPath>{DLL}</HintPath></Reference></ItemGroup>
+  <ItemGroup><Compile Include="src/*.cs" /><Reference Include="H3Lib"><HintPath>{DLL}</HintPath></Reference></ItemGroup>
 </Project>
 """, encoding="utf-8")
     done = subprocess.run([DOTNET, "build", str(WORK / "Check.csproj"), "-nologo", "-v:q", "-clp:NoSummary"], capture_output=True, text=True,

@@ -18,7 +18,7 @@ using VendOS = H3Game.Footlong.VendOS.VendOS;
 namespace GuideTest;
 
 // Runs the examples of docs/learn as they are in the guide, presses their buttons, and takes the guide's pictures.
-// guidetest.cfg:
+// guidetest.cfg, or apptest.cfg, which tools/test-retubed.ps1 writes:
 //   load=wrist_buttons,vendo_app   only the examples of these pages, or one as wrist_buttons_11; without it, all
 //   pictures=wrist-buttons,message photos to take: guidetest-<name>.png in ModData
 //   press=on                       presses everything the examples put on the wrist menu
@@ -34,7 +34,8 @@ public sealed class GuideTestMod : Mod
 
     protected override void OnLoad()
     {
-        Config wanted = Config.Load(ModData.Combine("guidetest.cfg"));
+        string own = ModData.Combine("guidetest.cfg");
+        Config wanted = Config.Load(File.Exists(own) ? own : ModData.Combine("apptest.cfg"));
         string[] only = List(wanted.Get("load"));
         pictures = List(wanted.Get("pictures"));
         press = wanted.GetBool("press", false);
@@ -175,7 +176,7 @@ public sealed class GuideTestMod : Mod
                     await GameTask.Seconds(0.6f);
                 }
                 Transform menu = mods.root!;
-                await Shoot(name, menu.position - menu.forward * 0.36f, menu.position, 900, 700);
+                await Shoot(name, mods.position - menu.forward * 0.36f, mods.position, 900, 700);
                 if (name == "settings-page") Press(Below<ReactiveButton>(mods).First(b => Label(b).StartsWith("Change gravity")));
                 WristMenu.Close();
                 await GameTask.Seconds(1);
@@ -196,7 +197,7 @@ public sealed class GuideTestMod : Mod
             case "hub-page":
                 await BoardPage("My Mod");
                 Transform text = GameObjects.All<TMP_Text>().First(t => t.enableAutoSizing && Under(t.transform!, "Hub Board")).transform!;
-                await Shoot(name, text.position - text.forward * 2.1f, text.position, 900, 700);
+                await Shoot(name, text.position - text.forward * 2.6f + Vector3.up * 0.7f, text.position + Vector3.up * 0.7f, 900, 700);
                 break;
             default:   // an app of the vendo: vendo-app=MYMOD
                 string app = name.Split('=')[1];

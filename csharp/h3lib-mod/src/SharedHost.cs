@@ -26,7 +26,7 @@ static unsafe partial class SharedHost
 
     const uint KnownForm = 1;
 
-    static readonly List<Mod> running = [];
+    public static readonly List<Mod> Running = [];
 
     // Why a mod isn't running, by id. Hub Board shows it.
     public static readonly Dictionary<string, string> Problems = [];
@@ -60,7 +60,7 @@ static unsafe partial class SharedHost
         for (var s = (Stub*)firstStub; s != null; s = s->Next) stubs.Add((nint)s);
         stubs.Reverse();   // each put itself in front
         foreach (nint s in stubs) Load((Stub*)s);
-        Log.Info($"{running.Count} mods run: {string.Join(", ", running.Select(m => m.Id))}");
+        Log.Info($"{Running.Count} mods run: {string.Join(", ", Running.Select(m => m.Id))}");
     }
 
     static void Load(Stub* stub)
@@ -102,13 +102,13 @@ static unsafe partial class SharedHost
         mod.Version = version;
         mod.RunSetup();
         mod.RunLoad();
-        running.Add(mod);
+        Running.Add(mod);
     }
 
     [UnmanagedCallersOnly]
     static void LateLoad()
     {
-        foreach (Mod mod in running) Try($"late_load of {mod.Id} failed", () => Il2Cpp.WithThread(mod.RunLateLoad));
+        foreach (Mod mod in Running) Try($"late_load of {mod.Id} failed", () => Il2Cpp.WithThread(mod.RunLateLoad));
     }
 
     static void Try(string otherwise, Action run)

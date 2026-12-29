@@ -111,6 +111,9 @@ static class BoardPages
             lines.Add($"<b>{VendoText.Plain(id)}</b>");
             if (SharedHost.Problems.TryGetValue(id, out string? problem)) lines.Add(Problem(problem));
         }
+        // Condiment and the PC have neither of those folders.
+        if (told.Add("h3lib")) lines.Add($"<b>H3Lib</b>  {H3LibInfo.Version}");
+        foreach (Mod mod in SharedHost.Running.Where(m => told.Add(m.Id))) lines.Add($"<b>{VendoText.Plain(mod.Id)}</b>  {VendoText.Plain(mod.Version)}");
         foreach ((string id, string problem) in SharedHost.Problems.Where(p => !told.Contains(p.Key))) lines.Add($"<b>{VendoText.Plain(id)}</b>\n{Problem(problem)}");
         lines.Add("\n<size=60%><color=#777777>hub_board=off in h3lib.cfg turns these pages off.</color></size>");
         return string.Join("\n", lines);

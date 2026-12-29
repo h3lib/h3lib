@@ -39,7 +39,7 @@ static unsafe partial class SharedHost
             foreach (string file in Directory.GetFiles(Native.FromUtf8(pc.Mods)!, "*.qmod", SearchOption.AllDirectories).OrderDescending())
                 Try($"{Path.GetFileName(file)} can't be read", () => first = Read(file, first));
             Start((nint)first, out _);
-            foreach (Mod mod in running) Try($"late_load of {mod.Id} failed", mod.RunLateLoad);
+            foreach (Mod mod in Running) Try($"late_load of {mod.Id} failed", mod.RunLateLoad);
         }
         catch (Exception e)
         {

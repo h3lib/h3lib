@@ -222,7 +222,6 @@ static bool start(void) {
     GET(void, mono_trace_set_log_handler, void*, void*);
     GET(void, mono_trace_set_level_string, const char*);
     GET(void, mono_set_signal_chaining, int);
-    GET(void, mono_set_crash_chaining, int);
     GET(void*, mono_jit_init, const char*);
     GET(void*, mono_domain_assembly_open, void*, const char*);
     GET(void*, mono_assembly_get_image, void*);
@@ -242,9 +241,9 @@ static bool start(void) {
     const char* values[] = { dlls, FILES, "true", override };
     int result = monovm_initialize(4, keys, values);
     if (result) return fail("monovm_initialize: %d", result);
-    // The game's own handlers for crashes come after Mono's.
+    // What isn't ours goes on to the handlers from before us: the game's, or another .NET's, where it is a common exception. Not
+    // mono_set_crash_chaining: Mono then first writes a report as if the game had crashed.
     mono_set_signal_chaining(1);
-    mono_set_crash_chaining(1);
     void* domain = mono_jit_init("h3lib");
     if (!domain) return fail(".NET didn't start");
     double started = now();

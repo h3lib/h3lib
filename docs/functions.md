@@ -54,7 +54,7 @@ abstract class Mod
 
 // MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
 static class H3LibInfo
-    const string Version = "0.17.0"
+    const string Version = "0.17.1"
 
     // The version of the running game, like "20261221A". From OnLoad on.
     static string Game { get; }

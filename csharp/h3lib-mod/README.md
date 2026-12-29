@@ -36,6 +36,8 @@ threads then ended up in Mono's handler: the game quit (run 200) or hung before 
 
 **Another .NET in the game** (Condiment has one): a loaded library is found by its name, so ours would get the other one's `libSystem.Native.so`.
 `build.ps1` names ours `libH3Libs.Native.so`, and `our_library` in `host.c` gives it to Mono.
+Ours starts last, so it sees the other one's exceptions (SIGSEGV) first and must pass them on at once: `mono_set_signal_chaining`, never
+`mono_set_crash_chaining`, which writes a crash report first and ended the game with RETUBED Co-op (run 510; fixed in 511).
 
 ## Hub Board
 

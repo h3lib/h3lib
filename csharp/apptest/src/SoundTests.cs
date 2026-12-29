@@ -43,7 +43,7 @@ static class SoundTests
 
         UnityEngine.GameObject thing = Empty("AppTestSound");
         thing.transform!.position = head + Vector3.right;
-        PlayingSound hum = tone.PlayOn(thing, 0.05f, loop: true), once = tone.PlayOn(thing, 0.05f, pitch: 0.2f);   // takes 2 s
+        PlayingSound hum = tone.PlayOn(thing, 0.05f, loop: true), once = tone.PlayOn(thing, 0.05f, pitch: 0.1f);   // takes 4 s of real time; at 2 s it had ended before the check in a slow run (486)
         check($"on a thing at {thing.transform.position}: {hum.Position}", Near(hum.Position, thing.transform.position));
 
         GameLoop.After(0.25f, () =>

@@ -172,6 +172,30 @@ static bool keep_signals(void* inside) {
     return s.done > 0 || fail("Mono's sigaction wasn't found, so .NET would stop the game; not starting it");
 }
 
+// ---- .NET's own libraries
+//
+// A loaded library is found by its name, so where another .NET runs in the game too (Condiment), ours would get that one's
+// libSystem.Native.so. build.ps1 gives ours a name of its own.
+static const void* our_library(const char* library, const char* function) {
+    static struct { char name[64]; void* handle; } open[8];
+    if (!library || !function || strncmp(library, "libSystem.", 10) != 0 || strlen(library) >= sizeof open[0].name) return NULL;
+    static pthread_mutex_t one = PTHREAD_MUTEX_INITIALIZER;
+    pthread_mutex_lock(&one);
+    void* handle = NULL;
+    for (int i = 0; i < 8; i++) {
+        if (!open[i].name[0]) {
+            char path[256];
+            snprintf(path, sizeof path, FILES "/libH3Libs.%s%s", library + 10, ends(library, ".so") ? "" : ".so");
+            open[i].handle = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+            if (!open[i].handle) say("%s: %s", library, dlerror());
+            strcpy(open[i].name, library);
+        }
+        if (strcmp(open[i].name, library) == 0) { handle = open[i].handle; break; }
+    }
+    pthread_mutex_unlock(&one);
+    return handle ? dlsym(handle, function) : NULL;
+}
+
 // ---- Starting
 
 static void (*managed_late_load)(void);
@@ -203,9 +227,11 @@ static bool start(void) {
     if (!keep_signals((void*)mono_jit_init)) return false;
     mono_trace_set_log_handler((void*)mono_says, NULL);
     mono_trace_set_level_string("error");
-    const char* keys[] = { "TRUSTED_PLATFORM_ASSEMBLIES", "NATIVE_DLL_SEARCH_DIRECTORIES", "System.Globalization.Invariant" };
-    const char* values[] = { dlls, FILES, "true" };
-    int result = monovm_initialize(3, keys, values);
+    const char* keys[] = { "TRUSTED_PLATFORM_ASSEMBLIES", "NATIVE_DLL_SEARCH_DIRECTORIES", "System.Globalization.Invariant", "PINVOKE_OVERRIDE" };
+    char override[32];
+    snprintf(override, sizeof override, "0x%llx", (unsigned long long)(uintptr_t)our_library);
+    const char* values[] = { dlls, FILES, "true", override };
+    int result = monovm_initialize(4, keys, values);
     if (result) return fail("monovm_initialize: %d", result);
     // The game's own handlers for crashes come after Mono's.
     mono_set_signal_chaining(1);

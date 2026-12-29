@@ -39,6 +39,11 @@ for ($i = 0; $i -lt [BitConverter]::ToUInt16($so, 56); $i++) {
 }
 if (-not $marked) { throw 'libcoreclr.so has no flags to change' }
 [IO.File]::WriteAllBytes("$out\files\libcoreclr.so", $so)
+# And its own library gets a name of its own, inside too, as a loaded one is found by its name: see our_library in host.c.
+$latin = [Text.Encoding]::GetEncoding(28591); $text = $latin.GetString([IO.File]::ReadAllBytes("$out\files\libSystem.Native.so"))
+if (-not $text.Contains("`0libSystem.Native.so`0")) { throw 'libSystem.Native.so has another name inside' }
+[IO.File]::WriteAllBytes("$out\files\libH3Libs.Native.so", $latin.GetBytes($text.Replace("`0libSystem.Native.so`0", "`0libH3Libs.Native.so`0")))
+Remove-Item "$out\files\libSystem.Native.so"
 
 $stream = [IO.File]::Create("$out\pack.bin")
 foreach ($f in Get-ChildItem "$out\files" | Sort-Object Name) {

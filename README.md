@@ -1,4 +1,4 @@
-![H3Lib: a universal modding platform for H3VR2](banner.png)
+![H3Lib: a universal modding platform for H3VR2](docs/images/banner.png)
 
 A universal modding platform for **H3VR2**. Write a mod once and use it everywhere.
 

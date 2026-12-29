@@ -1,6 +1,6 @@
-# H3Lib (C#) 0.14
+# H3Lib (C#) 0.17
 
-New here? Start with [your first mod](../../docs/first-mod.md). There is also a [list of all functions](../../docs/functions.md), the
+New here? Start with [the guide for beginners](../../docs/learn/README.md). There is also a [list of all functions](../../docs/functions.md), the
 [recipes](../../docs/guide/recipes.md) and the [guide to the game's classes](../../docs/guide/README.md).
 
 The library for writing H3VR2 mods, in C#: vendo apps, menus, hooks, logging and settings, and typed
@@ -271,6 +271,20 @@ WristMenu.Switch("Low gravity", false, on => GameWorld.GravityScale = on ? 0.3f 
 
 They are on a "Mods" page that all mods share. Items have `Label`, `Visible` and `Enabled`.
 
+More than a few? Give the mod a page of its own. Its button is at the top of the page Mods:
+
+```csharp
+WristPage page = WristMenu.Page("My Mod");
+page.Heading("Gravity");
+WristSwitch on = page.Switch("Change gravity", "gravity_on", false);                // these three remember themselves
+WristNumber pull = page.Number("Pull", 0, 2, "gravity", 0.3f, step: 0.1f, format: v => $"{v * 100:0} %");
+pull.ShownWhen = () => on.Value;                                                    // asked every frame while the menu is open
+page.Choice("Walk", ["Slow", "Normal", "Fast"], "walk", "Normal", i => ...);
+page.Text(() => $"{kills} so far");                                                 // asked twice a second
+```
+
+New in 0.17.
+
 ## A page in the hub
 
 ```csharp
@@ -324,6 +338,32 @@ GameTaskRun run = GameTask.Run(Countdown, untilSceneChanges: true);   // run.Sto
 ```
 
 Use `async GameTask`, not `async void`: an exception in the latter can kill the game.
+
+## Heavy work
+
+```csharp
+GameJob job = GameJob.Start("Counting", j => { j.Report(0.3f, "numbers"); ... }, onDone: () => ..., onFailed: e => ...);
+page.Text(() => job.Status);                                                        // Counting: numbers, 30%
+GameJob.Once("Unpacking", "pictures", 1, (j, folder) => ..., onDone: folder => ...);
+```
+
+The work runs next to the game, so nothing of the game in there. `onDone` and `onFailed` run on Unity's thread. `Once` does the work one time and
+gives the same folder back after that, until you raise its number. New in 0.17.
+
+## Tests of your mod
+
+```csharp
+SelfTest.Add("a gun can be filled", async t =>
+{
+    GameObject made = t.Spawn("AK-74");                                             // gone after the test
+    await t.Seconds(1);
+    FirearmBase gun = made.GetComponentInChildren<FirearmBase>(true)!;
+    GameGuns.AddMagazine(gun);
+    t.Check("it can be filled", GameGuns.FillUp(gun) > 0);
+});
+```
+
+Players never run them. `.\tools\self-test.ps1 mymod` does, on Venture and RETUBED. New in 0.17.
 
 ## Sounds
 

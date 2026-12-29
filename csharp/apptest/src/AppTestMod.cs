@@ -111,6 +111,7 @@ public sealed unsafe class AppTestMod : Mod
         ItemEvents.Listen();
         PlayerTests.Listen();
         Wrist.Listen();
+        WristPages.Listen();
         Tasks.Listen();
         Guesses.Listen();
         GunGuesses.Listen();
@@ -251,7 +252,7 @@ public sealed unsafe class AppTestMod : Mod
     public static void Announce(int step, int of, string name, string about) => Log.Info($"now testing {step}/{of} {name}: {about}");
 
     // The steps before RunSlow's in a full run, and how many there are in all.
-    const int VendoSteps = 3, AllSteps = VendoSteps + 14;
+    const int VendoSteps = 3, AllSteps = VendoSteps + 17;
 
     static void Check(string what, bool ok)
     {
@@ -480,6 +481,8 @@ public sealed unsafe class AppTestMod : Mod
             ("maps", 3.5f, "bumps and shine on our own models, and filling a loose magazine", () => { Maps.Run(Check); Photo(1.2f, "maps", () => Maps.Shown, 0.8f, Maps.Remove); }),
             ("sound", 5, "sounds at a place and on a thing, in the mod, and the game's own as they start", () => SoundTests.Run(Check)),
             ("wrist", 10, "the wrist menu: opening it and pressing what mods put there", () => { Wrist.Run(Check); Photo(4, "wrist", () => Wrist.Shown, 0.45f, () => { }); }),
+            ("page", 10, "a settings page on the wrist menu: every kind of row, hiding one, saving", () => WristPages.Run(Check, name => Photo(0, name, () => Wrist.Shown, 0.45f, () => { }))),
+            ("jobs", 12, "work in the background, work done only once, and self-tests", () => Jobs.Run(Check)),
             ("player", 6, "the player: position and health, and with damage=on being hurt and healed", () => PlayerTests.Run(Check)),
             ("world", 6, "spawning and finding things, and with damage=on explosions and hurting a Sosig", () => WorldTests.Run(Check)),
             ("guesses", 11, "the guide's guesses: doors, status effects, copying, autosave, settings, signs", () => Guesses.Run(Check)),

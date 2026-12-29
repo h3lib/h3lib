@@ -96,7 +96,7 @@ static class Wrist
             string Text(WristItem i) => i.Component!.GetComponentInChildren<H3Game.TMPro.TMP_Text>()!.text!;
             check($"texts: {Text(press)}, {Text(free)}", Text(press) == "Pressed" && Text(free).Contains("On") == free.Value);
             check("still one page and one of each button", press.Component == button && handler._pages!.Count(p => p!.State == WristMenu.ModsState) == 1
-                && Buttons(menu.wristMenuOpen!).Count(b => b._wristMenuState == WristMenu.ModsState) == 1 && Below<ReactiveButton>(page.gameObject!).Count == 14);
+                && Buttons(menu.wristMenuOpen!).Count(b => b._wristMenuState == WristMenu.ModsState) == 1 && Below<ReactiveButton>(page.transform!.Find("H3Lib Scroll/Viewport/Content/H3Lib apptest")!.gameObject!).Count == 14);
             Log.Info("the Mods page:");
             Tree(page.transform!, 1, 9);
 
@@ -133,7 +133,7 @@ static class Wrist
 
     // As the game does when the player takes the menu off the wrist and leaves it in the air, half a meter
     // in front of the eyes. On the wrist it closes as soon as the hand is turned away.
-    static void Open(WristMenuManager menu, UnityEngine.Transform head)
+    internal static void Open(WristMenuManager menu, UnityEngine.Transform head)
     {
         UnityEngine.Transform t = menu.wristMenuOpen!.transform!;
         Vector3 ahead = head.forward;
@@ -154,17 +154,17 @@ static class Wrist
     }
 
     // What the game's pointers call. It doesn't look at the pointer's data.
-    static void Click(ReactiveButton button) => button.OnPointerClick(null);
+    internal static void Click(ReactiveButton button) => button.OnPointerClick(null);
 
-    static List<WristMenuStateButton> Buttons(UnityEngine.GameObject open) => Below<WristMenuStateButton>(open);
+    internal static List<WristMenuStateButton> Buttons(UnityEngine.GameObject open) => Below<WristMenuStateButton>(open);
 
-    static unsafe List<T> Below<T>(UnityEngine.GameObject o, bool below = true) where T : UnityEngine.Component, IWrapper<T>
+    internal static unsafe List<T> Below<T>(UnityEngine.GameObject o, bool below = true) where T : UnityEngine.Component, IWrapper<T>
     {
         nint array = o.GetComponentsInternal(T.GameClass.TypeObject, true, below, true, false, 0);
         return Enumerable.Range(0, (int)Il2Cpp.ArrayLength(array)).Select(i => T.From(Il2Cpp.ArrayData<nint>(array)[i])!).ToList();
     }
 
-    static void Tree(UnityEngine.Transform t, int depth, int most = 7)
+    internal static void Tree(UnityEngine.Transform t, int depth, int most = 7)
     {
         string size = "";
         if (t.Class == UnityEngine.RectTransform.GameClass)

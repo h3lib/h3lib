@@ -1,0 +1,16 @@
+{
+  "_QPVersion": "1.2.0",
+  "name": "Test: the guide",
+  "id": "guidetest",
+  "author": "Tom",
+  "version": "0.1.0",
+  "packageId": "com.rustltd.h3vr2",
+  "packageVersion": "20261221A",
+  "modloader": "Scotland2",
+  "description": "Runs the examples of docs/learn and takes their pictures. Not for players.",
+  "modFiles": ["libguidetest.so"],
+  "lateModFiles": [],
+  "libraryFiles": [],
+  "dependencies": [],
+  "fileCopies": []
+}

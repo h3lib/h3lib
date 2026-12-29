@@ -1,7 +1,7 @@
 # Functions
 
-Everything H3Lib gives a mod, about 490 functions and properties, with the comments from its source. New here? Start with
-[your first mod](first-mod.md). For code you can copy, see the [recipes](guide/recipes.md).
+Everything H3Lib gives a mod, about 530 functions and properties, with the comments from its source. New here? Start with
+[the guide for beginners](learn/README.md). For code you can copy, see the [recipes](guide/recipes.md).
 
 Most functions work only once the game is running and on Unity's thread: in a button, a hook or anything from `GameLoop`. The
 comments say which ones you can also call from `OnLoad`. Names such as `FirearmBase` and `Sosig` are the
@@ -11,11 +11,11 @@ comments say which ones you can also call from `OnLoad`. Names such as `FirearmB
 
 | | |
 |---|---|
-| [Your mod](#your-mod) | [Mod](#mod), [Log](#log), [Config](#config), [SaveData](#savedata) |
-| [Screens and messages](#screens-and-messages) | [VendoApp](#vendoapp), [VendoPage](#vendopage), [VendoIcon](#vendoicon), [WristMenu](#wristmenu), [GameMessage](#gamemessage), [ModPages](#modpages) |
+| [Your mod](#your-mod) | [Mod](#mod), [Log](#log), [Config](#config), [SaveData](#savedata), [SelfTest](#selftest) |
+| [Screens and messages](#screens-and-messages) | [VendoApp](#vendoapp), [VendoPage](#vendopage), [VendoIcon](#vendoicon), [WristMenu](#wristmenu), [WristPage](#wristpage), [GameMessage](#gamemessage), [ModPages](#modpages) |
 | [Guns, items and Sosigs](#guns-items-and-sosigs) | [GameGuns](#gameguns), [GameItems](#gameitems), [GameSosigs](#gamesosigs), [GameContent](#gamecontent) |
 | [Player, controllers and world](#player-controllers-and-world) | [GamePlayer](#gameplayer), [Controls](#controls), [GameWorld](#gameworld) |
-| [Time and waiting](#time-and-waiting) | [GameLoop](#gameloop), [GameTask](#gametask) |
+| [Time and waiting](#time-and-waiting) | [GameLoop](#gameloop), [GameTask](#gametask), [GameJob](#gamejob) |
 | [Sounds, models and pictures](#sounds-models-and-pictures) | [GameSound](#gamesound), [GameModel](#gamemodel), [ModelPart](#modelpart), [GameMaterial](#gamematerial), [GameTexture](#gametexture) |
 | [Hooks and events](#hooks-and-events) | [Hook](#hook), [HookCall](#hookcall), [GameEvent](#gameevent) |
 | [Game objects and lists](#game-objects-and-lists) | [GameObjects](#gameobjects), [GameSingleton](#gamesingleton), [GameRef](#gameref), [GameList](#gamelist), [GameDictionary](#gamedictionary), [GcHandle](#gchandle) |
@@ -54,7 +54,7 @@ abstract class Mod
 
 // MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
 static class H3LibInfo
-    const string Version = "0.16.0"
+    const string Version = "0.17.0"
 
     // The version of the running game, like "20261221A". From OnLoad on.
     static string Game { get; }
@@ -180,6 +180,66 @@ sealed class SaveData<T> where T : class, new()
 ```
 
 [Source](../csharp/H3Lib/src/SaveData.cs) · [Top](#functions)
+
+### SelfTest
+
+Checks of your own mod that run inside the game, so you know that it works on Venture, RETUBED and Quest without trying
+everything by hand. Add them in OnLoad:
+
+```csharp
+SelfTest.Add("a full magazine", async t =>
+{
+    GameObject gun = t.Spawn("AK-74");
+    await t.Seconds(1);
+    t.Check("the gun is there", gun.activeInHierarchy);
+    t.Equal("the setting", 30, MyMod.Rounds);
+});
+```
+
+Players never see them: they run only when &lt;ModData&gt;/selftest.cfg says run=&lt;mod id&gt; (or run=all), once, after the game has
+put the player in its first scene. tools\self-test.ps1 writes that file for you and shows the outcome, which is also in the
+log and in &lt;ModData&gt;/selftest-&lt;mod id&gt;.txt. They run one after another, in the order you added them. New in 0.17.
+
+```csharp
+static class SelfTest
+    static void Add(string name, Action<SelfTestRun> test)
+
+    // One that waits. After a minute of game time it counts as failed, and the next one starts.
+    static void Add(string name, Func<SelfTestRun, GameTask> test)
+
+// What a self-test is given. Use it on Unity's thread, so not in GameTask.InBackground.
+sealed class SelfTestRun
+    // what: what has to be so, in words you understand in a year. Gives ok back.
+    bool Check(string what, bool ok)
+
+    // The report also has what it was.
+    bool Equal<T>(string what, T expected, T got)
+
+    // For numbers that are never exactly the same twice, such as places and times.
+    bool Near(string what, float expected, float got, float within)
+
+    // A line in the report.
+    void Note(string text)
+    GameTask Seconds(float seconds)
+
+    // Waits until it is so and checks that it became so in time.
+    GameTask<bool> Until(string what, Func<bool> condition, float orSeconds = 5)
+
+    // An item in front of the player, by its name or part of it. It is gone after the test.
+    GameObject Spawn(string item)
+
+    // Runs after this test, also when it failed: put settings back here.
+    void After(Action action)
+
+    // As if the player pressed it on the wrist menu. The menu needn't be open. On a number or choice it is the right one of its two
+    // buttons.
+    void Press(WristItem item)
+
+    // The left one: a number goes down, a choice goes back.
+    void PressLeft(WristStepper item)
+```
+
+[Source](../csharp/H3Lib/src/SelfTest.cs) · [Top](#functions)
 
 ## Screens and messages
 
@@ -399,6 +459,7 @@ page of their own, behind a "Mods" button in the menu, under the name of your mo
 WristMenu.Button("Give me an AK", () => GameItems.SpawnInFront(GameItems.Find("AK74")!));
 WristMenu.Switch("Low gravity", false, on => ...);
 WristSwitch god = WristMenu.Switch("God mode", "god_mode", false);   // remembers itself; if (god.Value) ...
+WristPage page = WristMenu.Page("My Mod");                           // a page of settings; see WristPage
 ```
 
 Call these from anywhere, OnLoad included, once: they come back by themselves when the player goes to
@@ -415,6 +476,10 @@ static class WristMenu
     // vendo app's (its SettingsFile). def is used until there is one.
     static WristSwitch Switch(string label, string key, bool def, Action<bool>? onChange = null, string? file = null)
 
+    // A page for your settings, with its own button on the Mods page. title: what is on that button; without it, Title.
+    // file: where its settings are kept, <mod id>.cfg if you don't say.
+    static WristPage Page(string? title = null, string? file = null)
+
     // These two on Unity's thread only.
     static bool IsOpen { get; }
     static void Close()
@@ -430,7 +495,11 @@ abstract class WristItem
     // A disabled one is faded and can't be pressed.
     bool Enabled { get; set; }
 
-    // The game's button, on Unity's thread. Null until the player opens the menu, and in a new scene until
+    // Asked again and again while the menu is open: the player sees this only while it says true.
+    //   page.Number("Gravity", 0, 2, "gravity", 1).ShownWhen = () => low.Value;
+    Func<bool>? ShownWhen { get; set; }
+
+    // The game's button, on Unity's thread. Null for a text, number or choice. Also null until the player opens the menu, and in a new scene until
     // they open it again.
     ReactiveButton? Component { get; }
 
@@ -442,6 +511,77 @@ sealed class WristSwitch : WristItem
 ```
 
 [Source](../csharp/H3Lib/src/WristMenu.cs) · [Top](#functions)
+
+### WristPage
+
+A page of settings on the wrist menu. The player opens it with its button at the top of the Mods page, in every scene.
+
+```csharp
+WristPage page = WristMenu.Page("My Mod");
+page.Text("Changes are saved at once.");
+WristSwitch low = page.Switch("Low gravity", "low", false);
+WristNumber pull = page.Number("Gravity", 0, 2, "gravity", 1, v => ..., step: 0.1f);
+pull.ShownWhen = () => low.Value;
+page.Choice("Speed", ["Slow", "Normal", "Fast"], "speed", "Normal");
+page.Button("Start over", () => ...);
+```
+
+Rows stand under each other in the order you add them. Add them once, OnLoad is fine. Those with a key save themselves in
+&lt;ModData&gt;/&lt;mod id&gt;.cfg, and follow that file when it changes. Your function runs on Unity's thread. New in 0.17.
+
+```csharp
+sealed class WristPage
+    string Title { get; }
+
+    // Without its button the player can't get to the page.
+    bool Visible { get; set; }
+
+    // TextMeshPro rich text; see VendoText.Plain for text from elsewhere. Long text wraps.
+    WristText Text(string text)
+
+    // Asked again twice a second while the player can see it.
+    WristText Text(Func<string> text)
+
+    // A line above the rows that belong together.
+    WristText Heading(string text)
+    WristButton Button(string label, Action onClick)
+    WristSwitch Switch(string label, bool value, Action<bool>? onChange = null)
+    WristSwitch Switch(string label, string key, bool def, Action<bool>? onChange = null)
+
+    // A number with - and + beside it. step: how much one press changes; without it, a tenth of the way from min to max.
+    // format: how the player reads it, such as v => $"{v * 100:0} %".
+    WristNumber Number(string label, float min, float max, float value, Action<float>? onChange = null, float step = 0, Func<float, string>? format = null)
+    WristNumber Number(string label, float min, float max, string key, float def, Action<float>? onChange = null, float step = 0, Func<float, string>? format = null)
+
+    // One of a few, with < and > beside it. onChange gets its place in options, from 0.
+    WristChoice Choice(string label, string[] options, int index, Action<int>? onChange = null)
+
+    // The file has the option's text, so def is one of options.
+    WristChoice Choice(string label, string[] options, string key, string def, Action<int>? onChange = null)
+
+static class WristMenu
+
+// A line of text or a heading on a page. Label is its text.
+sealed class WristText : WristItem
+
+// A value with a button on each side. Change it from any thread.
+abstract class WristStepper : WristItem
+
+sealed class WristNumber : WristStepper
+    float Min { get; }
+    float Max { get; }
+    float StepSize { get; }
+
+    // Setting it from code does not run onChange.
+    float Value { get; set; }
+
+sealed class WristChoice : WristStepper
+    // Setting it from code does not run onChange.
+    int Index { get; set; }
+    string Value { get; }
+```
+
+[Source](../csharp/H3Lib/src/WristPage.cs) · [Top](#functions)
 
 ### GameMessage
 
@@ -1072,6 +1212,70 @@ struct GameTaskBuilder<T>
 ```
 
 [Source](../csharp/H3Lib/src/GameTask.cs) · [Top](#functions)
+
+### GameJob
+
+Long work beside the game, such as reading or converting many files. The game goes on meanwhile, and you can show how far
+it is:
+
+```csharp
+GameJob job = GameJob.Start("Counting words", job =>
+{
+    for (int i = 0; i < files.Length; i++)
+    {
+        job.Report((float)i / files.Length, Path.GetFileName(files[i]));
+        words += File.ReadAllText(files[i]).Split(' ').Length;
+    }
+}, () => GameMessage.Show("Done", $"{words} words."));
+
+page.Text(() => job.Status);     // on a WristPage or in ModPages: "Counting words: notes.txt, 42%"
+```
+
+The work must not touch the game or Unity in any way, and not Config.Shared either. What comes after it (onDone, onFailed)
+runs on Unity's thread and may. For short waits in the middle of a function there is GameTask. New in 0.17.
+
+```csharp
+sealed class GameJob
+    string Name { get; }
+    GameJobState State { get; }
+    bool IsDone { get; }
+
+    // From 0 to 1, as the work last said, and what it was busy with.
+    float Progress { get; }
+    string Step { get; }
+
+    // What went wrong; empty if nothing did.
+    string Error { get; }
+
+    // One line for the player: "Reading the maps: textures, 42%".
+    string Status { get; }
+
+    // onFailed gets the exception. It is in the log too.
+    static GameJob Start(string name, Action<GameJob> work, Action? onDone = null, Action<Exception>? onFailed = null)
+
+    // Work to do only once, not every time the game starts. It puts its files in the folder it gets, and onDone gets the folder
+    // they are in: at once if they were made before. Raise version when the work makes something else than it used to, and it is
+    // done again.
+    //
+    //   GameJob.Once("Making thumbnails", "thumbnails", 1,
+    //       (job, folder) => File.WriteAllText(folder + "/a.txt", "..."),
+    //       folder => Log.Info(File.ReadAllText(folder + "/a.txt")));
+    //
+    // The files are in <ModData>/<mod id>/cache/<cache>. If the game stops halfway nothing is kept and the next start does it
+    // again, so what onDone finds is always whole. Work that failed is tried again at the next start too.
+    static GameJob Once(string name, string cache, int version, Action<GameJob, string> work, Action<string>? onDone = null, Action<Exception>? onFailed = null)
+
+    // Call this in the work, as often as you like: the log gets a line every few seconds at most. It is also where Stop ends the
+    // work.
+    void Report(float progress, string step = "")
+
+    // Ends it at its next Report. Neither onDone nor onFailed runs.
+    void Stop()
+
+enum GameJobState { Running, Done, Failed, Stopped }
+```
+
+[Source](../csharp/H3Lib/src/GameJob.cs) · [Top](#functions)
 
 ## Sounds, models and pictures
 

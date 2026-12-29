@@ -82,13 +82,10 @@ GameLoop.Every(1, () =>
 ### Do something when the player picks something up
 
 ```csharp
-protected override void OnLoad()
+GameItems.WhenPickedUp((thing, hand) =>
 {
-    GameItems.WhenPickedUp((thing, hand) =>
-    {
-        if (GameItems.Of(thing) is { } item) Log.Info($"{hand} hand: {GameItems.NameOf(item)}");
-    });
-}
+    if (GameItems.Of(thing) is { } item) Log.Info($"{hand} hand: {GameItems.NameOf(item)}");
+});
 ```
 
 `GameItems.WhenDropped` is the same for letting go. Doors and levers count too; for those `GameItems.Of` gives null.

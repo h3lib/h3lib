@@ -34,6 +34,9 @@ The runtime is the NuGet package `microsoft.netcore.app.runtime.linux-bionic-arm
 threads then ended up in Mono's handler: the game quit (run 200) or hung before its first frame (201 to 204). Now Mono runs with
 `MONO_THREADS_SUSPEND=coop`, which needs no signals, and `host.c` keeps it from taking those two.
 
+**Another .NET in the game** (Condiment has one): a loaded library is found by its name, so ours would get the other one's `libSystem.Native.so`.
+`build.ps1` names ours `libH3Libs.Native.so`, and `our_library` in `host.c` gives it to Mono.
+
 ## Hub Board
 
 Pages on the board right of the hub's stairs. It starts at the game's own; touch `<` and `>`, or point at them and pull the trigger.

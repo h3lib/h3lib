@@ -53,7 +53,9 @@ When your code fails, H3Lib writes it down and the game goes on. It looks like t
 ```
 
 - The first line says what went wrong.
-- The end of the second line says where: line 14 of your file.
+- The lines below it say where. Look for the first one with your mod's name.
+- RETUBED also gives the line: 14 here.
+- Venture leaves that out. You only see the function: `OnLoad` here.
 - `NullReferenceException` means that something was missing. See [Something can be missing](how-the-code-works.md#something-can-be-missing).
 
 ## Check it worked

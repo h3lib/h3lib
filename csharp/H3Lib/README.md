@@ -504,7 +504,7 @@ Put text from a file or a player through `VendoText.Plain` before showing it, so
 build puts it into the mod. Without one, the launcher shows the name in block letters.
 [make-icons.ps1](../../tools/make-icons.ps1) draws ours.
 
-**Sounds.** `GameSound.Load(path).Play(0.5f)` plays a .wav, .ogg or .mp3, once the game runs; `GameSound.WriteTone` makes a beep.
+**Sounds.** `GameSound.Load(path).Play(0.5f)` plays a .wav, .ogg or .mp3; `GameSound.WriteTone` makes a beep.
 
 [apptest](../apptest) uses all of this.
 

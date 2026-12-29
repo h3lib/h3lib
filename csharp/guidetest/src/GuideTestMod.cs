@@ -103,6 +103,7 @@ public sealed class GuideTestMod : Mod
         Log.Info($"{all.Length} buttons");
         foreach (ReactiveButton button in all)
         {
+            if (!button.gameObject!.activeInHierarchy) continue;   // hidden by ShownWhen
             string label = Label(button);
             Log.Info($"pressing '{label}'");
             Press(button);

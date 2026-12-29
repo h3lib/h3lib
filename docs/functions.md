@@ -1285,7 +1285,7 @@ Plays your own sound files (.wav, .ogg, .mp3) through the game's sound engine, F
 own sounds.
 
 ```csharp
-GameSound beep = GameSound.Load(ModData.Combine("Mods/mymod/beep.wav"));   // once the game runs
+GameSound beep = GameSound.Load(ModData.Combine("Mods/mymod/beep.wav"));   // from OnLoad too
 beep.Play(0.5f);                                 // in both ears, wherever the player is
 beep.PlayAt(position);                           // from a place in the world
 PlayingSound hum = beep.PlayOn(gun, loop: true); // from a thing, wherever it goes
@@ -1303,7 +1303,8 @@ paused; the game's own do as they do in the game. On Unity's thread only.
 
 ```csharp
 sealed class GameSound
-    // Loads the whole file into memory. Throws if FMOD can't.
+    // Loads the whole file into memory. Throws if FMOD can't. In OnLoad the game's sound engine isn't there
+    // yet: then FMOD gets it as it is first played, and that throws.
     static GameSound Load(string path)
 
     // From the mod's sounds folder: BuiltIn("beep.wav") is sounds/beep.wav. Throws if there is none.

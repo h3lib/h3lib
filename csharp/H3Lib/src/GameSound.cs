@@ -16,7 +16,7 @@ namespace H3Lib;
 // Plays your own sound files (.wav, .ogg, .mp3) through the game's sound engine, FMOD, and the game's
 // own sounds.
 //
-//   GameSound beep = GameSound.Load(ModData.Combine("Mods/mymod/beep.wav"));   // once the game runs
+//   GameSound beep = GameSound.Load(ModData.Combine("Mods/mymod/beep.wav"));   // from OnLoad too
 //   beep.Play(0.5f);                                 // in both ears, wherever the player is
 //   beep.PlayAt(position);                           // from a place in the world
 //   PlayingSound hum = beep.PlayOn(gun, loop: true); // from a thing, wherever it goes
@@ -48,18 +48,42 @@ public sealed unsafe class GameSound
     static delegate* unmanaged<nint, float, float, int> setDistances;
     static delegate* unmanaged<nint, int, Vector3*, Vector3*, Vector3*, Vector3*, int> getListener;
 
-    readonly nint _sound;
+    nint _sound;
+    Func<nint>? _later;
     PlayingSound? _last;
 
-    GameSound(nint sound) => _sound = sound;
+    GameSound(Func<nint> load)
+    {
+        if (Ready) _sound = load();
+        else _later = load;
+    }
 
-    // Loads the whole file into memory. Throws if FMOD can't.
+    // Loads the whole file into memory. Throws if FMOD can't. In OnLoad the game's sound engine isn't there
+    // yet: then FMOD gets it as it is first played, and that throws.
     public static GameSound Load(string path)
+    {
+        if (Ready) return new GameSound(() => Open(path));
+        byte[] file = File.ReadAllBytes(path);   // it may be gone by then
+        return new GameSound(() => Open(file, path));
+    }
+
+    static bool Ready
+    {
+        get
+        {
+            if (system != 0) return true;
+            if (Engine("libfmod.so") == 0) return false;
+            Init();
+            return true;
+        }
+    }
+
+    static nint Open(string path)
     {
         Init();
         nint sound = 0;
         fixed (byte* name = Native.Utf8Z(path)) Check(createSound(system, name, TwoD | CreateSample, 0, &sound), "loading " + path);
-        return new GameSound(sound);
+        return sound;
     }
 
     // From the mod's sounds folder: BuiltIn("beep.wav") is sounds/beep.wav. Throws if there is none.
@@ -70,14 +94,16 @@ public sealed unsafe class GameSound
     }
 
     // What is in a .wav, .ogg or .mp3 file. name is for errors.
-    public static GameSound FromBytes(byte[] file, string name = "sound")
+    public static GameSound FromBytes(byte[] file, string name = "sound") => new(() => Open(file, name));
+
+    static nint Open(byte[] file, string name)
     {
         // FMOD reads it from disk, all at once.
         string path = Path.Combine(Application.temporaryCachePath!, $"h3lib-{Guid.NewGuid():N}");
         try
         {
             File.WriteAllBytes(path, file);
-            return Load(path);
+            return Open(path);
         }
         catch (IOException e)
         {
@@ -120,6 +146,11 @@ public sealed unsafe class GameSound
     PlayingSound Begin(float volume, float pitch, bool loop, Vector3? position, float near, float far, Transform? on)
     {
         if (position != null && !(near > 0 && far > near)) throw new ArgumentException($"near {near} must be over 0 and far {far} over near");
+        if (_later != null)
+        {
+            _sound = _later();
+            _later = null;
+        }
         nint channel = 0;
         Check(playSound(system, _sound, 0, 1, &channel), "playing a sound");   // paused, until all is set
         try
@@ -326,10 +357,13 @@ public sealed unsafe class GameSound
         if (system == 0) throw new InvalidOperationException("the game's sound engine has not started");
     }
 
+    // 0 if the game hasn't loaded it. On PC both are in one.
+    static nint Engine(string library) =>
+        MonoLayer.Active ? MonoLayer.Library("fmodstudio.dll") : Native.Open(library, Native.RTLD_NOW | Native.RTLD_NOLOAD);
+
     static nint Function(string library, string name)
     {
-        // On PC both are in one.
-        nint lib = MonoLayer.Active ? MonoLayer.Library("fmodstudio.dll") : Native.Open(library, Native.RTLD_NOW | Native.RTLD_NOLOAD);
+        nint lib = Engine(library);
         if (lib == 0) throw new InvalidOperationException("the game's sound engine is not loaded");
         nint p = !MonoLayer.Active ? Native.Sym(lib, name) : System.Runtime.InteropServices.NativeLibrary.TryGetExport(lib, name, out nint found) ? found : 0;
         return p != 0 ? p : throw new InvalidOperationException("no " + name);

@@ -98,7 +98,7 @@ INSIDE = {
     "class": "public sealed class Example : Mod {{ protected override void OnLoad() {{ }}\n{0}\n}}",
     "build": "public sealed class Example : VendoApp {{ public Example() : base(\"X\", new Color(0, 0, 0)) {{ }}\n"
              "protected override void Build(VendoPage page) {{ VendoText status = page.Text(\"\");\n{0}\n}} }}",
-    "test": "public sealed class Example : Mod {{ protected override void OnLoad() {{ SelfTest.Add(\"x\", async t => {{ await t.Seconds(0);\n{0}\n}}); }} }}",
+    "test": "public sealed class Example : Mod {{ protected override void OnLoad() {{ SelfTest.Add(\"x\", async t => {{ await t.Seconds(0);\n{0}\nt.Check(\"it ran\", true); }}); }} }}",
     "file": "{0}",
 }
 

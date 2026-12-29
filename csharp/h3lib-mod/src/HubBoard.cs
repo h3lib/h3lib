@@ -29,6 +29,8 @@ static class HubBoard
     static int seen;   // ModPages.Changes when we last looked
     static UnityEngine.GameObject? picture;
     static UnityEngine.Texture2D? pictureTexture;
+    // The game's GC may take these and use their memory for something else, also while we still ask whether they are alive.
+    static readonly List<GcHandle> kept = [], keptPicture = [];
     static readonly bool[] touching = new bool[2], pulled = new bool[2];
     static readonly HashSet<ModPage> broken = [];
     static GameTimer? looking;
@@ -90,7 +92,21 @@ static class HubBoard
         (looking, hands) = (null, null);
         if (root.IsAlive()) UnityEngine.Object.Destroy(root);
         if (pictureTexture.IsAlive()) GameTexture.Free(pictureTexture);
-        (root, picture, pictureTexture) = (null, null, null);
+        (root, panel, picture, pictureTexture) = (null, null, null, null);
+        LetGo(kept);
+        LetGo(keptPicture);
+    }
+
+    static T Keep<T>(T made, List<GcHandle> with) where T : Il2CppObject
+    {
+        with.Add(new GcHandle(made));
+        return made;
+    }
+
+    static void LetGo(List<GcHandle> all)
+    {
+        foreach (GcHandle one in all) one.Dispose();
+        all.Clear();
     }
 
     // --- making it ---------------------------------------------------------------------------------
@@ -123,15 +139,15 @@ static class HubBoard
         if (up.y < 0) up = -up;
         Log.Own($"Hub Board: board at {center}, {width:0.00} x {height:0.00} m, facing {normal}, up {up}; sides {string.Join(", ", sides.Select(s => s.Size.ToString("0.000")))}");
 
-        root = Empty("Hub Board", null);
+        root = Keep(Empty("Hub Board", null), kept);
         root.transform!.position = center + normal * 0.006f;
         root.transform.LookAt(center - normal, up);   // forward is away from the reader, as text wants it
 
-        panel = Empty("Page", root.transform);
+        panel = Keep(Empty("Page", root.transform), kept);
         Flat(panel.transform!, width, height, dark, 0, 0, 0.002f);
         float edge = width * 0.05f;
-        title = Text(panel.transform!, 0, height * 0.42f, width - edge * 2, height * 0.1f, width * 0.75f, TextAlignmentOptions.Left);
-        text = Text(panel.transform!, 0, -height * 0.05f, width - edge * 2, height * 0.8f, width * 0.45f, TextAlignmentOptions.TopLeft);
+        title = Keep(Text(panel.transform!, 0, height * 0.42f, width - edge * 2, height * 0.1f, width * 0.75f, TextAlignmentOptions.Left), kept);
+        text = Keep(Text(panel.transform!, 0, -height * 0.05f, width - edge * 2, height * 0.8f, width * 0.45f, TextAlignmentOptions.TopLeft), kept);
         text.fontSizeMax = text.fontSize;
         text.fontSizeMin = text.fontSize * 0.4f;
         text.enableAutoSizing = true;
@@ -144,7 +160,7 @@ static class HubBoard
             Text(root.transform, ButtonX(i), ButtonY, 0.18f, 0.09f, 0.6f, TextAlignmentOptions.Center, z).text = i == 0 ? "<" : ">";
         }
         Flat(root.transform, 0.18f, 0.07f, dark, ButtonX(1), ButtonY - 0.11f, wallZ[1]);
-        count = Text(root.transform, ButtonX(1), ButtonY - 0.11f, 0.18f, 0.07f, 0.4f, TextAlignmentOptions.Center, wallZ[1]);
+        count = Keep(Text(root.transform, ButtonX(1), ButtonY - 0.11f, 0.18f, 0.07f, 0.4f, TextAlignmentOptions.Center, wallZ[1]), kept);
 
         BoardPages.Changed();
         seen = ModPages.Changes;
@@ -215,6 +231,7 @@ static class HubBoard
         if (pictureTexture != null) GameTexture.Free(pictureTexture);
         picture = null;
         pictureTexture = null;
+        LetGo(keptPicture);
         if (page == 0) return;
 
         ModPage now = pages[page - 1];
@@ -223,10 +240,10 @@ static class HubBoard
         if (now.Picture == null) return;
         try
         {
-            pictureTexture = GameTexture.Load(now.Picture);
+            pictureTexture = Keep(GameTexture.Load(now.Picture), keptPicture);
             float shape = (float)pictureTexture.width / pictureTexture.height;   // as large as fits
             float w = MathF.Min(width, height * shape);
-            picture = Flat(panel.transform!, w, w / shape, new Color(2, 2, 2), 0, 0, -0.003f, pictureTexture);
+            picture = Keep(Flat(panel.transform!, w, w / shape, new Color(2, 2, 2), 0, 0, -0.003f, pictureTexture), keptPicture);
         }
         catch (Exception e)
         {

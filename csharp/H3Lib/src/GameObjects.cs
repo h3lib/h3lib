@@ -23,7 +23,8 @@ public static class GameObjects
         T.From(c.GetComponent(T.GameClass.TypeObject));
 
     // Whether it is there and not destroyed. Unity's == null says that too, but ours only compares pointers.
-    // For objects you have kept: a script (MonoBehaviour) can be asked at any time, others need a GcHandle.
+    // For objects you have kept: a script (MonoBehaviour) can be asked as long as its scene is there. Others, and scripts after
+    // that, need a GcHandle: the game uses the memory of what it cleared up again, and asking that can crash.
     public static bool IsAlive([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] this Object? o) =>
         o is not null && o.Ptr != 0 && Object.IsNativeObjectAlive(o);
 

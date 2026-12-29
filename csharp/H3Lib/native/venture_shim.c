@@ -4,6 +4,9 @@
 //
 // __sched_cpualloc/__sched_cpufree/__sched_cpucount back the CPU_ALLOC/CPU_COUNT_S macros; the
 // runtime uses them to count CPUs at startup. Without them Venture kills the game with SIGSYS in setup().
+//
+// fallocate only reserves room for a file, which .NET asks for before it writes a text of more than 8192 characters.
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -23,4 +26,9 @@ HIDDEN int __sched_cpucount(size_t setsize, const void* set) {
     int n = 0;
     for (size_t i = 0; i < setsize / sizeof(unsigned long); i++) n += __builtin_popcountl(words[i]);
     return n;
+}
+
+HIDDEN int fallocate(int file, int mode, int64_t from, int64_t length) {
+    (void)file; (void)mode; (void)from; (void)length;
+    return 0;
 }

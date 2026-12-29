@@ -58,6 +58,10 @@ static class Saving
         three.Value.Times["bad"] = new Best { Seconds = float.NaN };
         check("what can't be saved leaves the file as it was", !three.Save() && File.ReadAllText(three.Path) == before);
 
+        // From 8192 characters .NET asks for room first, with a function that Venture doesn't have: the game stopped.
+        File.WriteAllText(folder + "/long.txt", new string('x', 100000));
+        check("a long text", new FileInfo(folder + "/long.txt").Length == 100000);
+
         check("a name outside ModData", Throws(() => SaveData.Open("../files/save.json", SavingJson.Default.Progress)));
         check("a class with fields only", Throws(() => SaveData.Open("apptest-save/four.json", SavingJson.Default.OnlyFields)));
 

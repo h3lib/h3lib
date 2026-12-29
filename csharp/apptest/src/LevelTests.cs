@@ -20,6 +20,7 @@ static class LevelTests
     static string die = "";
     static bool keep = true, machines, boards;   // "boards=on": tries Hub Board, with "level=Hub"
     static bool icons;   // "icons=on": only looks at the vendo's icons, before the first scene and back in the hub
+    static bool sweep;   // "sweep=on": the game's GC clears up all the time once the hub is left, and what it freed is used again
     static string facility = "";   // the FacilityLevel to run; "machines=on" tries its doors and turrets instead of the rest
     static string carry = "";   // "carry=on" or "off": swaps what is on the sling for a gun, with KeepPlayerStateFromHub so; "keep=no": LoadScene without keepItems
     static Vector3? atVendo;   // where the player was as it started
@@ -45,6 +46,7 @@ static class LevelTests
         boards = config.Get("boards", "") == "on";
         machines = config.Get("machines", "") == "on";
         icons = config.Get("icons", "") == "on";
+        sweep = config.Get("sweep", "") == "on";
         facility = config.Get("facility", "FLevel_Bunker1_UpperReach");
         if (boards) Boards.AddPages();
         if (!On) return;
@@ -149,6 +151,7 @@ static class LevelTests
         Log.Info($"to {to}, holding {GameItems.Held(ControllerHand.Right)?.name}; money {GamePlayer.Money}, experience {GamePlayer.Experience}");
         asked = UnityEngine.Time.realtimeSinceStartup;
         arrived = false;
+        if (sweep) Sweep();
         if (to == "Facility")
         {
             StartRun();
@@ -156,6 +159,44 @@ static class LevelTests
         }
         check($"LoadScene {to}", GameWorld.LoadScene(GameWorld.FindScene(to)!, keep));
         check("not twice", !GameWorld.LoadScene(GameWorld.FindScene(to)!));
+    }
+
+    // Whatever still looks at a game object of the old scene that it didn't keep finds a 2 where the object's pointer was, and
+    // the game crashes. It has to happen before the new scene's first frame with a player: H3Lib does nothing until then, and
+    // then asks at once. What we make is kept until the end, or the same few places would be used each time.
+    static unsafe void Sweep()
+    {
+        Il2CppClass number = Il2CppClass.Find("System", "Int64"), thing = Il2CppClass.Find("System", "Object");
+        List<GcHandle> made = [];
+        List<string> when = [];
+        void Clear(string moment)
+        {
+            when.Add(moment);
+            Il2Cpp.Api.gc_collect(2);
+            for (int n = 0; n < 40; n++)
+            {
+                nint some = Il2Cpp.Api.array_new(thing.Ptr, 25000);
+                made.Add(new GcHandle(some));
+                for (int i = 0; i < 25000; i++)
+                {
+                    nint one = number.New();
+                    *(long*)(one + 16) = 2;
+                    Il2Cpp.SetArrayItem(some, i, one);
+                }
+            }
+            Log.Info($"cleared up, {moment}");
+        }
+        HookListener[] all =
+        [
+            Hook.After(UnityEngine.SceneManagement.SceneManager.Methods.Internal_SceneUnloaded, (UnityEngine.SceneManagement.Scene _) => Clear("scene unloaded")),
+            Hook.After(UnityEngine.SceneManagement.SceneManager.Methods.Internal_SceneLoaded, (UnityEngine.SceneManagement.Scene _, UnityEngine.SceneManagement.LoadSceneMode _) => Clear("scene loaded")),
+        ];
+        GameLoop.After(20, () =>
+        {
+            foreach (HookListener one in all) one.Stop();
+            check($"cleared up while leaving: {string.Join(", ", when)}", when.Count > 0);
+            foreach (GcHandle one in made) one.Dispose();
+        });
     }
 
     // The Facility only makes its rooms for a run. As free play does it: one level, nothing earned.

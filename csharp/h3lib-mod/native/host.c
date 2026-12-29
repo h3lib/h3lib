@@ -176,9 +176,18 @@ static bool keep_signals(void* inside) {
 //
 // A loaded library is found by its name, so where another .NET runs in the game too (Condiment), ours would get that one's
 // libSystem.Native.so. build.ps1 gives ours a name of its own.
+//
+// Reserving room for a file, before a text of more than 8192 characters is written: Venture has no fallocate and stops the game.
+// The file is as long as what is written either way.
+static int32_t reserve_nothing(intptr_t file, int64_t from, int64_t length) {
+    (void)file; (void)from; (void)length;
+    return 0;
+}
+
 static const void* our_library(const char* library, const char* function) {
     static struct { char name[64]; void* handle; } open[8];
     if (!library || !function || strncmp(library, "libSystem.", 10) != 0 || strlen(library) >= sizeof open[0].name) return NULL;
+    if (strcmp(function, "SystemNative_FAllocate") == 0) return (const void*)reserve_nothing;
     static pthread_mutex_t one = PTHREAD_MUTEX_INITIALIZER;
     pthread_mutex_lock(&one);
     void* handle = NULL;

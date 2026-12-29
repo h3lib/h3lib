@@ -1,12 +1,12 @@
-![H3Lib: a universal modding platform for H3VR2](docs/images/banner.png)
+![H3Lib: a universal modding platform for H3VR2](banner.png)
 
-H3Lib is a universal modding platform for H3VR2. Write a mod once in C# and run the same file everywhere.
+A universal modding platform for **H3VR2**. Write a mod once and use it everywhere.
 
 **Supports**
 
-- Venture
+- [Venture](https://github.com/Villagers654/Venture)
 - [RETUBED](https://github.com/TimBuckrue/RETUBED)
-- Native Quest (not tested on a headset yet)
+- Native Quest (using [Condiment](https://github.com/cyclone018/Condiment-Standalone))
 
 **Planned**
 

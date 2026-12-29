@@ -73,8 +73,8 @@ You see this:
 ```text
 mymod, H3Lib 0.17.0, game 20261221A
 test: the switch changes gravity
-  ok: gravity when on: 0.3
-  ok: gravity when off: 1
+  ok: gravity when on: 0.3, expected 0.3 give or take 0.01
+  ok: gravity when off: 1, expected 1 give or take 0.01
 test: a gun can be filled
   ok: it has rounds
 PASS: 3 passed, 0 failed

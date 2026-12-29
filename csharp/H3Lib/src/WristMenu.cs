@@ -127,6 +127,7 @@ public static partial class WristMenu
             }
             if (++framesOpen < 3) return;
             foreach (string file in files) Config.Shared(file);   // notices changes made elsewhere
+            foreach (WristItem item in items) item.AskShown();
             foreach (WristPage page in pages) page.Look(framesOpen);
             if (!changed) return;
             changed = false;

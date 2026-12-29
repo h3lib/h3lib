@@ -18,7 +18,7 @@ static class Wrist
     public static UnityEngine.GameObject? Shown;
 
     static readonly List<string> heard = [];
-    static WristButton? press, off, hidden;
+    static WristButton? press, off, hidden, sometimes;
     static WristSwitch? free, saved;
 
     public static void Listen()
@@ -32,6 +32,8 @@ static class Wrist
         off.Enabled = false;
         hidden = WristMenu.Button("This must not show", () => { });
         hidden.Visible = false;
+        sometimes = WristMenu.Button("Only in low gravity", () => { });
+        sometimes.ShownWhen = () => free!.Value;
         for (int i = 1; i <= 8; i++) WristMenu.Button($"Number {i}, with a longer text", () => { });
     }
 
@@ -79,6 +81,7 @@ static class Wrist
 
         heard.Clear();
         bool was = free!.Value, wasSaved = saved!.Value;
+        bool seen = sometimes!.Component!.gameObject!.activeSelf;
         Click(button);
         Click(free.Component!);
         Click(saved.Component!);
@@ -95,8 +98,10 @@ static class Wrist
         {
             string Text(WristItem i) => i.Component!.GetComponentInChildren<H3Game.TMPro.TMP_Text>()!.text!;
             check($"texts: {Text(press)}, {Text(free)}", Text(press) == "Pressed" && Text(free).Contains("On") == free.Value);
+            check($"ShownWhen: {seen} at {was}, {sometimes.Component!.gameObject!.activeSelf} at {free.Value}",
+                seen == was && sometimes.Component.gameObject.activeSelf == free.Value && free.Value != was);
             check("still one page and one of each button", press.Component == button && handler._pages!.Count(p => p!.State == WristMenu.ModsState) == 1
-                && Buttons(menu.wristMenuOpen!).Count(b => b._wristMenuState == WristMenu.ModsState) == 1 && Below<ReactiveButton>(page.transform!.Find("H3Lib Scroll/Viewport/Content/H3Lib apptest")!.gameObject!).Count == 14);
+                && Buttons(menu.wristMenuOpen!).Count(b => b._wristMenuState == WristMenu.ModsState) == 1 && Below<ReactiveButton>(page.transform!.Find("H3Lib Scroll/Viewport/Content/H3Lib apptest")!.gameObject!).Count == 15);
             Log.Info("the Mods page:");
             Tree(page.transform!, 1, 9);
 

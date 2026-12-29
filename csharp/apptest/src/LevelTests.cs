@@ -19,8 +19,11 @@ static class LevelTests
     static string[] levels = [];
     static string die = "";
     static bool keep = true, machines, boards;   // "boards=on": tries Hub Board, with "level=Hub"
+    static bool icons;   // "icons=on": only looks at the vendo's icons, before the first scene and back in the hub
     static string facility = "";   // the FacilityLevel to run; "machines=on" tries its doors and turrets instead of the rest
     static string carry = "";   // "carry=on" or "off": swaps what is on the sling for a gun, with KeepPlayerStateFromHub so; "keep=no": LoadScene without keepItems
+    static Vector3? atVendo;   // where the player was as it started
+    static Vector3 facing;
     static int next;
     static Action<string, bool> check = null!;
     static Action<string> photo = null!;
@@ -41,6 +44,7 @@ static class LevelTests
         keep = config.Get("keep", "") != "no";
         boards = config.Get("boards", "") == "on";
         machines = config.Get("machines", "") == "on";
+        icons = config.Get("icons", "") == "on";
         facility = config.Get("facility", "FLevel_Bunker1_UpperReach");
         if (boards) Boards.AddPages();
         if (!On) return;
@@ -50,6 +54,10 @@ static class LevelTests
         GameSosigs.WhenDies(s => heard.Add($"a {s.profile?.DisplayName} died"));
         GameLoop.WhenPlayerAppears(_ => heard.Add("player"));
         GameLoop.WhenSceneChanges(s => Arrive(s));
+        if (icons) GameLoop.EveryFrame(() =>
+        {
+            if (atVendo == null && DemoApp.All.Exists(a => a.Alive)) (atVendo, facing) = (GamePlayer.Position, GamePlayer.Facing);
+        });
         Log.Info($"levels: {string.Join(", ", levels)}; dying in '{die}'");
     }
 
@@ -79,6 +87,7 @@ static class LevelTests
         if (scene.Name == "Start Screen") return;
         if (arrived)
         {
+            if (icons && next == 0) After(11, "the icons", () => AppTestMod.Icons("before"));
             if (boards) After(4, "the boards", () => Boards.Pictures(check, photo, finish));
             else if (next == 0 && carry != "") After(12, "a gun on the sling", Sling);
             if (next == 0 && !boards) After(14, "leaving the hub", Leave)   /* the auto hub mod moves the player there for 9 s */;
@@ -97,7 +106,13 @@ static class LevelTests
             if (carry != "") Log.Info($"carry {carry}, in {wanted}: {Carried()}");
             Log.Info($"{wanted}: heard {Heard()}; holding {GameItems.Held(ControllerHand.Right)?.name}, guns here {string.Join(", ", GameObjects.All<FirearmBase>().Select(g => g.name))}; health {GamePlayer.Health}; player at {GamePlayer.Position}");
             check($"a player in {wanted}", Player.I != null && GamePlayer.IsAlive);
-            if (last) After(2, "the end", finish);
+            if (last && icons)
+            {
+                GamePlayer.Teleport(atVendo!.Value, facing);   // the vendo only starts with the player near
+                After(6, "the icons", () => AppTestMod.Icons("after"));
+                After(9, "the end", finish);
+            }
+            else if (last) After(2, "the end", finish);
             else if (wanted == "Facility") WaitForFacility(60);
             else Try(wanted);
         });
@@ -161,7 +176,8 @@ static class LevelTests
             check($"the Facility is {Facility.I?.State}, {UnityEngine.Time.realtimeSinceStartup - asked:0.0} s after asking", seconds > 0);
             After(2, "the Facility", () =>
             {
-                if (machines) SosigGuesses.Machines(check, Leave);
+                if (icons) Leave();
+                else if (machines) SosigGuesses.Machines(check, Leave);
                 else Try("Facility");
             });
             return;

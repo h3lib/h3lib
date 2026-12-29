@@ -219,6 +219,8 @@ public static unsafe class VendoApps
             Log.Error("no sprite, or it doesn't point back at its texture; not using it");
             return null;
         }
+        // Or Unity throws them away on the way to a raid, and every icon is white from then on.
+        tex.hideFlags = sprite.hideFlags = UnityEngine.HideFlags.DontUnloadUnusedAsset;
         return sprite;
     }
 }

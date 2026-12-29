@@ -569,6 +569,24 @@ public sealed unsafe class AppTestMod : Mod
         });
     }
 
+    // Our icons on the vendo, which Unity could throw away between two scenes. The game's own are there to compare with.
+    internal static void Icons(string when)
+    {
+        VendOS os = DemoApp.All.Last(a => a.Alive).VendOS;
+        os.gameObject!.SetActive(true);
+        Check($"{when}: an icon from a file", There(VendoIcon.BuiltIn("TESTR")));
+        foreach (var l in Launchers(os))
+        {
+            bool there = There(l._app?._appIcon);
+            if (l._app?._appName == "DEMO") Check($"{when}: the DEMO app's icon, on its launcher {There(l.AppLogo?.sprite)}", there && There(l.AppLogo?.sprite));
+            else Log.Info($"{when}: {l._app?._appName}'s icon {there}");
+        }
+        StartCamera(os);
+        GameLoop.After(0.3f, () => Shot("icons-" + when));
+
+        static bool There(UnityEngine.Sprite? s) => s is not null && UnityEngine.Object.IsNativeObjectAlive(s) && s.texture is { } t && UnityEngine.Object.IsNativeObjectAlive(t);
+    }
+
     static UnityEngine.RenderTexture? photoTarget;
     static UnityEngine.Transform? photoCamera;
 

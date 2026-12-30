@@ -17,7 +17,7 @@ public enum FireMode { Safe, Fire, SemiAuto, FullAuto, Burst }
 //
 //   GameGuns.WhenFired((gun, held) => ...);      // from anywhere, OnLoad included; so are the other When...
 //   GameGuns.WhenAppears(gun => ...);   GameGuns.WhenMagazineIn((gun, magazine) => ...);
-//   FirearmBase? gun = GameGuns.Held(ControllerHand.Right);
+//   FirearmBase? gun = GameGuns.Held(ControllerHand.Right);   GameGuns.Of(thing);
 //   GameGuns.FillUp(gun);   GameGuns.SetInfiniteAmmo(gun, true);
 //   GameGuns.SetFireRate(gun, 2);   GameGuns.SetRecoil(gun, 0.5f);   GameGuns.Restore(gun);
 //
@@ -26,7 +26,14 @@ public static unsafe class GameGuns
 {
     // The gun in that hand, also when the hand is on a part of it, such as a grip.
     public static FirearmBase? Held(ControllerHand hand) =>
-        Player.I?.GetInteractionHand((Input_XRHand)hand)?.HoldingInteractable?.GetComponentInParent<FirearmBase>(true);
+        Player.I?.GetInteractionHand((Input_XRHand)hand)?.HoldingInteractable is { } thing ? Of(thing.gameObject!) : null;
+
+    // The gun that a thing is, or is a part of. Null for anything else. A gun with something on it, such as a magazine, can
+    // hang below a joined object that holds both, and a hand then holds that one: it counts as the gun too.
+    public static FirearmBase? Of(GameObject thing) =>
+        thing.GetComponentInParent<FirearmBase>(true)
+        ?? thing.GetComponentInParent<Interactable>(true)?.Root?.GetComponentInParent<FirearmBase>(true)
+        ?? thing.GetComponentInParent<CompoundRigidbody>(true)?.GetComponentInChildren<FirearmBase>(true);
 
     // --- shots ---------------------------------------------------------------------------------------
 
@@ -190,8 +197,18 @@ public static unsafe class GameGuns
         {
             foreach (MagazineWell well in Real(gun.GetMagazineWells()))
             {
-                listeners.Add(well.ListenOnMagazineLock(m => Tell("when a magazine went in", magazineIn, m)));
-                listeners.Add(well.ListenOnMagazineRemove(m => Tell("when a magazine came out", magazineOut, m)));
+                nint last = 0;   // the game now and then says twice that the same one came out
+                listeners.Add(well.ListenOnMagazineLock(m =>
+                {
+                    last = 0;
+                    Tell("when a magazine went in", magazineIn, m);
+                }));
+                listeners.Add(well.ListenOnMagazineRemove(m =>
+                {
+                    if (m == null || m.Ptr == last) return;
+                    last = m.Ptr;
+                    Tell("when a magazine came out", magazineOut, m);
+                }));
             }
         });
 

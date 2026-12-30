@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using H3Game.Footlong;
@@ -125,6 +126,21 @@ public static unsafe class GamePlayer
             {
                 Log.Error(where, e);
             }
+        }
+    }
+
+    // --- clothes ------------------------------------------------------------------------------------
+
+    // What the player wears, with the place it is worn. Gloves can be there twice, the left one first.
+    public static List<(ItemWearableDef_Slot Place, ItemDef Item)> Worn
+    {
+        get
+        {
+            var worn = new List<(ItemWearableDef_Slot, ItemDef)>();
+            if (Player.I?.wearableSlots is not { } on) return worn;
+            foreach (WearableSlot? slot in (WearableSlot?[])[on.head, on.face, on.chest, on.belt, on.backpack, on.ears, on.outfit, on.gloveLeft, on.gloveRight])
+                if (slot?.Worn is { } thing && GameItems.Of(thing.gameObject!) is { } item) worn.Add((slot.slot, item));
+            return worn;
         }
     }
 

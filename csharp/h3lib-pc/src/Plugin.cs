@@ -11,7 +11,7 @@ namespace H3LibPC
     // Starts .NET 10 beside the game's own Mono and gives it H3Lib.dll, the same file as on Quest, which runs the mods made with it
     // (SharedHost.cs). Next to this DLL: H3Lib.dll and the folder "dotnet" with Microsoft's runtime. Mods are the same .qmod files as
     // on Quest, anywhere in BepInEx\plugins.
-    [BepInPlugin("org.h3lib.pc", "H3Lib", "0.17.1")]
+    [BepInPlugin("org.h3lib.pc", "H3Lib", "0.18.0")]
     public sealed unsafe class Plugin : BaseUnityPlugin
     {
         // SharedHost.cs has the same struct.

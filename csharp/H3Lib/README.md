@@ -193,7 +193,7 @@ ItemDef? what = GameItems.Of(someGameObject);        // which item it is, or is 
 GameItems.WhenPickedUp((thing, hand) => ...);        // and WhenDropped; these two from OnLoad too
 ```
 
-`thing` is what the hand holds, which can be a part of a gun (`thing.GetComponentInParent<FirearmBase>(true)` is the gun) or
+`thing` is what the hand holds, which can be a part of a gun (`GameGuns.Of(thing)` is the gun, also when a magazine is in it) or
 no item at all, such as a door handle (`GameItems.Of(thing)` is null).
 
 A gun's own `_itemDef` is empty; use `GameItems.Of`. Spawning isn't tried in multiplayer: other players may

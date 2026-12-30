@@ -87,6 +87,18 @@ static class ItemEvents
             await GameTask.Seconds(0.5f);
             check($"a magazine: '{put.Replace($"{magazine.Ptr}", "it")}', then '{For(gun).Replace($"{magazine.Ptr}", "it")}'",
                 put == $"in {magazine.Ptr}" && For(gun) == $"in {magazine.Ptr}, out {magazine.Ptr}");
+            // The game sometimes says it twice by itself; here it always does.
+            gun.GetMagazineWell(0)!.OnMagazineRemove!.Invoke(magazine);
+            check($"said twice, told once: '{For(gun).Replace($"{magazine.Ptr}", "it")}'", For(gun) == $"in {magazine.Ptr}, out {magazine.Ptr}");
+            heard.Clear();
+            Magazine next = GameGuns.AddMagazine(gun)!;
+            GcHandle.KeepForever(next);
+            spawned.Add(next.gameObject!);
+            GcHandle.KeepForever(spawned[^1]);
+            await GameTask.Seconds(0.5f);
+            gun.GetMagazineWell(0)!.RemoveMagazine(false, false, false);
+            await GameTask.Seconds(0.5f);
+            check($"the next one is told too: '{For(gun).Replace($"{next.Ptr}", "it")}'", For(gun) == $"in {next.Ptr}, out {next.Ptr}");
             check($"the other gun heard nothing: '{For(other)}'", For(other) == "");
         }
         catch (Exception e)

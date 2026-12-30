@@ -28,6 +28,10 @@ public static unsafe class GameDelegate
         new(Create(H3Game.UnityEngine.Events.UnityAction.GameClass, target, UI.Button.Methods.Press,
             (delegate* unmanaged<nint, nint, void>)&Run, action));
 
+    // A System.Action, for the game's functions that ask for one, such as NPCDialogBox.AddDialogButton.
+    public static nint Action(nint target, Action action) =>
+        Create(Il2CppClass.Find("System", "Action"), target, UI.Button.Methods.Press, (delegate* unmanaged<nint, nint, void>)&Run, action);
+
     // Listens to a UnityEvent<T> (or a class made from one, like SliderEvent). T: bool, int or float.
     public static void Listen<T>(nint unityEvent, nint target, Action<T> action) where T : unmanaged
     {

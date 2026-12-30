@@ -101,7 +101,7 @@ static class Models
         {
             File.WriteAllText(dir + "/tile.obj", "mtllib My Colours.mtl\nv 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nusemtl gold\nf -4 -3 -2 -1\n");
             File.WriteAllText(dir + "/my colours.mtl", "newmtl gold\nKd 1 0.8 0.2\nPm 1\nPr 0.25\n");
-            using GameModel tile = GameModel.Load(dir + "/tile.obj");
+            using GameModel tile = GameModel.Load(Path.GetFullPath(dir + "/tile.obj"));
             ModelPart gold = tile.Parts.Single();
             check($"from disk: {gold.Name}, {gold.Triangles.Count / 3} triangles, metal {gold.Metal}, roughness {gold.Roughness}, x to {gold.Points.Min(p => p.x)}",
                 gold is { Name: "gold", Metal: 1, Roughness: 0.25f } && gold.Triangles.Count == 6 && gold.Points.Min(p => p.x) == -1);

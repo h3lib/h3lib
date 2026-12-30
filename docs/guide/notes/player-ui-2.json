@@ -2113,8 +2113,8 @@
   "sure": "clear",
   "members": {
    "AddDialogButton": {
-    "note": "Adds an answer. Needs a delegate of the game's.",
-    "sure": "guess"
+    "note": "Adds an answer. GameDelegate.Action makes the function it wants (after 0.17.1). Pressing the button in code calls it once; a hand on it was not tried.",
+    "sure": "tested"
    },
    "Clear": {
     "note": "Takes all away.",

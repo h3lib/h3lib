@@ -167,7 +167,7 @@ public static unsafe class ModHost
 // MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
 public static partial class H3LibInfo
 {
-    public const string Version = "0.17.1";
+    public const string Version = "0.18.0";
 
     static string? _game;
 

@@ -68,11 +68,16 @@ public static class GameItems
     public static ItemDef? Of(GameObject thing) =>
         ItemDef.From(thing.GetComponentInParent<SerializableObjectRoot>(true)?._itemDef.Asset);
 
+    // The object the game copies to make this item. Look at it, but don't change it: every new one would have the change.
+    // The first time the game may have to load it, and it stays loaded.
+    public static GameObject? Prefab(ItemDef item) => GameContent.Load<GameObject>(item.Prefab);
+
     // What the player has in that hand. Null for nothing, and for things that aren't items, such as a lever.
     public static ItemDef? Held(ControllerHand hand)
     {
         Interactable? thing = Player.I?.GetInteractionHand((Input_XRHand)hand)?.HoldingInteractable;
-        return thing == null ? null : Of(thing.gameObject!);
+        if (thing == null) return null;
+        return Of(thing.gameObject!) ?? (GameGuns.Of(thing.gameObject!) is { } gun ? Of(gun.gameObject!) : null);
     }
 
     // --- events ------------------------------------------------------------------------------------
@@ -84,7 +89,7 @@ public static class GameItems
 
     // Each time a hand takes something, by the player or by the game. Also a second hand on the same thing, and things
     // that aren't items, such as a door handle: Of(thing) tells which item it is. For a gun held by a part of it, the
-    // thing is that part: thing.GetComponentInParent<FirearmBase>(true) is the gun.
+    // thing is that part, and for one with something on it the joined object above both: GameGuns.Of(thing) is the gun.
     public static GameListener WhenPickedUp(Action<GameObject, ControllerHand> action)
     {
         lock (adding) pickedUp = [.. pickedUp, action];

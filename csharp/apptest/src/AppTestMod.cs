@@ -253,7 +253,7 @@ public sealed unsafe class AppTestMod : Mod
     public static void Announce(int step, int of, string name, string about) => Log.Info($"now testing {step}/{of} {name}: {about}");
 
     // The steps before RunSlow's in a full run, and how many there are in all.
-    const int VendoSteps = 3, AllSteps = VendoSteps + 17;
+    const int VendoSteps = 3, AllSteps = VendoSteps + 19;
 
     static void Check(string what, bool ok)
     {
@@ -478,6 +478,7 @@ public sealed unsafe class AppTestMod : Mod
         (string Name, float Takes, string About, Action Run)[] tests =
         [
             ("guns", 8.5f, "loading and shooting an AK: fire rate, recoil, infinite ammo, then a revolver", () => GunTests.Run(Check)),
+            ("held", 3, "which gun a hand holds when it has a magazine, what the player wears, loading a model of the game", () => HeldTests.Run(Check)),
             ("models", 3.5f, "our own models: a house behind the player, one to grab, one from disk, a big mesh", () => { Models.Run(Check); Photo(1.2f, "house", () => Models.Shown, 0.8f, Models.Remove); }),
             ("maps", 3.5f, "bumps and shine on our own models, and filling a loose magazine", () => { Maps.Run(Check); Photo(1.2f, "maps", () => Maps.Shown, 0.8f, Maps.Remove); }),
             ("sound", 5, "sounds at a place and on a thing, in the mod, and the game's own as they start", () => SoundTests.Run(Check)),
@@ -491,9 +492,10 @@ public sealed unsafe class AppTestMod : Mod
             ("bullets", 13, "the guide's guesses: changing rounds, and real bullets into a Sosig", () => GunGuesses.Run(Check)),
             ("parts", 24, "the guide's guesses inside guns: chamber, magazine, trigger, bolt, gas port", () => GunPartTests.Run(Check)),
             ("hands", 22, "guns worked by hand: bolt-action, break-action, revolver cylinder", () => HandGunTests.Run(Check)),
-            ("events", 7, "events: picking up, dropping, guns appearing, magazines in and out", () => ItemEvents.Run(Check)),
+            ("events", 8.5f, "events: picking up, dropping, guns appearing, magazines in and out", () => ItemEvents.Run(Check)),
             ("boards", 2, "the two boards beside the hub's stairs", () => Boards.Look(Check)),
             ("sosigs", 14, "the guide's guesses about Sosigs in the hub", () => SosigGuesses.Run(Check)),
+            ("desk", 10.5f, "a desk of our own in the hub, with a guard in other colours and answers to choose", () => Desk.Run(Check, PhotoFrom)),
         ];
         if (only != "") tests = tests.Where(t => only.Split(',').Contains(t.Name)).ToArray();
         int before = only == "" ? VendoSteps : 0, step = before;
@@ -555,11 +557,19 @@ public sealed unsafe class AppTestMod : Mod
     }
 
     // What the player sees now, wherever they are.
-    static void PhotoHere(string name)
+    static void PhotoHere(string name) => PhotoAt(name, GamePlayer.Head!.position, GamePlayer.Head.rotation);
+
+    static void PhotoFrom(string name, Vector3 from, Vector3 at)
+    {
+        Vector3 way = at - from;
+        float yaw = MathF.Atan2(way.x, way.z) / 2, pitch = -MathF.Atan2(way.y, MathF.Sqrt(way.x * way.x + way.z * way.z)) / 2;
+        PhotoAt(name, from, new Quaternion(MathF.Cos(yaw) * MathF.Sin(pitch), MathF.Sin(yaw) * MathF.Cos(pitch), -MathF.Sin(yaw) * MathF.Sin(pitch), MathF.Cos(yaw) * MathF.Cos(pitch)));
+    }
+
+    static void PhotoAt(string name, Vector3 position, Quaternion rotation)
     {
         (UnityEngine.RenderTexture? t, UnityEngine.Transform? c) = (target, camera);
-        UnityEngine.Transform head = GamePlayer.Head!;
-        NewCamera(head.position, head.rotation);
+        NewCamera(position, rotation);
         UnityEngine.GameObject made = camera!.gameObject!;
         UnityEngine.RenderTexture into = target!;
         (target, camera) = (t, c);

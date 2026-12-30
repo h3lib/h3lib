@@ -1,6 +1,6 @@
 # Functions
 
-Everything H3Lib gives a mod, about 530 functions and properties, with the comments from its source. New here? Start with
+Everything H3Lib gives a mod, about 540 functions and properties, with the comments from its source. New here? Start with
 [the guide for beginners](learn/README.md). For code you can copy, see the [recipes](guide/recipes.md).
 
 Most functions work only once the game is running and on Unity's thread: in a button, a hook or anything from `GameLoop`. The
@@ -54,7 +54,7 @@ abstract class Mod
 
 // MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
 static class H3LibInfo
-    const string Version = "0.17.1"
+    const string Version = "0.18.0"
 
     // The version of the running game, like "20261221A". From OnLoad on.
     static string Game { get; }
@@ -647,7 +647,7 @@ The game's guns.
 ```csharp
 GameGuns.WhenFired((gun, held) => ...);      // from anywhere, OnLoad included; so are the other When...
 GameGuns.WhenAppears(gun => ...);   GameGuns.WhenMagazineIn((gun, magazine) => ...);
-FirearmBase? gun = GameGuns.Held(ControllerHand.Right);
+FirearmBase? gun = GameGuns.Held(ControllerHand.Right);   GameGuns.Of(thing);
 GameGuns.FillUp(gun);   GameGuns.SetInfiniteAmmo(gun, true);
 GameGuns.SetFireRate(gun, 2);   GameGuns.SetRecoil(gun, 0.5f);   GameGuns.Restore(gun);
 ```
@@ -661,6 +661,10 @@ enum FireMode { Safe, Fire, SemiAuto, FullAuto, Burst }
 static class GameGuns
     // The gun in that hand, also when the hand is on a part of it, such as a grip.
     static FirearmBase? Held(ControllerHand hand)
+
+    // The gun that a thing is, or is a part of. Null for anything else. A gun with something on it, such as a magazine, can
+    // hang below a joined object that holds both, and a hand then holds that one: it counts as the gun too.
+    static FirearmBase? Of(GameObject thing)
 
     // For each shot of any gun, with whether the player holds it. At most a frame after the shot; for a gun
     // that has only just appeared, at most 40.
@@ -791,12 +795,16 @@ static class GameItems
     // Which item an object in the world is, or is a part of. Null for scenery.
     static ItemDef? Of(GameObject thing)
 
+    // The object the game copies to make this item. Look at it, but don't change it: every new one would have the change.
+    // The first time the game may have to load it, and it stays loaded.
+    static GameObject? Prefab(ItemDef item)
+
     // What the player has in that hand. Null for nothing, and for things that aren't items, such as a lever.
     static ItemDef? Held(ControllerHand hand)
 
     // Each time a hand takes something, by the player or by the game. Also a second hand on the same thing, and things
     // that aren't items, such as a door handle: Of(thing) tells which item it is. For a gun held by a part of it, the
-    // thing is that part: thing.GetComponentInParent<FirearmBase>(true) is the gun.
+    // thing is that part, and for one with something on it the joined object above both: GameGuns.Of(thing) is the gun.
     static GameListener WhenPickedUp(Action<GameObject, ControllerHand> action)
 
     // The same for letting go, also into a pocket.
@@ -854,6 +862,11 @@ static class GameContent
 
     // By id, such as extref://footlong.base/SceneDef_Hub. Null if there is none, or if it is another kind.
     static T? Find<T>(string id) where T : ReferencableAsset, IWrapper<T>
+
+    // What an InternalReference points at. The game keeps models and pictures that way, and wrappers show it as a nint:
+    //   GameObject? glove = GameContent.Load<GameObject>(item.GetProperty<ItemWearableDef>()!.gloveWornPrefab);
+    // Waits while the game loads it, and it stays loaded until the game closes. Null for an empty one or another kind.
+    static T? Load<T>(nint internalReference) where T : H3Game.UnityEngine.Object, IWrapper<T>
 ```
 
 [Source](../csharp/H3Lib/src/GameContent.cs) · [Top](#functions)
@@ -898,6 +911,9 @@ static class GamePlayer
 
     // With what did it.
     static void WhenDies(Action<DamageSummary> action)
+
+    // What the player wears, with the place it is worn. Gloves can be there twice, the left one first.
+    static List<(ItemWearableDef_Slot Place, ItemDef Item)> Worn
 
     // Where the player stands: at their feet.
     static Vector3 Position { get; }
@@ -2024,6 +2040,9 @@ The C# function is kept for the rest of the game. An exception in it is logged, 
 ```csharp
 static class GameDelegate
     static UnityAction UnityAction(nint target, Action action)
+
+    // A System.Action, for the game's functions that ask for one, such as NPCDialogBox.AddDialogButton.
+    static nint Action(nint target, Action action)
 
     // Listens to a UnityEvent<T> (or a class made from one, like SliderEvent). T: bool, int or float.
     static void Listen<T>(nint unityEvent, nint target, Action<T> action) where T : unmanaged

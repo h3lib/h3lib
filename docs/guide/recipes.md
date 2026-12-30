@@ -79,6 +79,23 @@ GameLoop.Every(1, () =>
 });
 ```
 
+### See what the player wears
+
+```csharp
+foreach (var (place, item) in GamePlayer.Worn) Log.Info($"{place}: {item.name}");
+```
+
+### Use a model of the game
+
+The game keeps its models as references, which wrappers show as `nint`. `Load` gives the object behind one. Copy it, never change it.
+
+```csharp
+UnityEngine.GameObject? hat = GameItems.Prefab(item);
+UnityEngine.GameObject? rig = GameContent.Load<UnityEngine.GameObject>(item.GetProperty<ItemWearableDef>()!.sosigWornPrefab);
+```
+
+Rigs and outfits have a `sosigWornPrefab`. Hats, glasses, belts and backpacks don't: their own prefab holds the `SosigWearable`.
+
 ### Do something when the player picks something up
 
 ```csharp
@@ -313,6 +330,25 @@ Controls.WhenPressed(ControllerHand.Left, ControllerButton.Primary, () =>
 ```
 
 `GameSosigs.Find("name")` gives a certain kind.
+
+### Give one Sosig other colours
+
+**Tested** with a SoSec guard: the guard beside it kept its own. `renderer.materials` makes copies for that Sosig only; `sharedMaterials` would
+change every guard. Do it a second after it is made, when it has its clothes on.
+
+```csharp
+GameSosigs.WhenAppears(sosig => GameLoop.After(1, () =>
+{
+    if (sosig.profile?.name != "SProfile_SoSecGuard_T1" || !sosig.IsAlive() || sosig.Dead) return;
+    foreach (SosigWearable? worn in sosig.body!.wearing!)
+        foreach (var r in GameObjects.All<H3Game.UnityEngine.MeshRenderer>(true).Where(r => r.transform!.IsChildOf(worn!.transform)))
+            foreach (var m in r.materials!)
+                if (m!.HasProperty("_BaseColor")) m.SetColor("_BaseColor", new Color(0.15f, 0.3f, 0.9f));
+}));
+```
+
+This one does it for every SoSec guard; for a single one, do the same after `GameSosigs.Spawn`. `csharp/apptest/src/Desk.cs` puts one behind a
+desk, unarmed, with a box of answers to choose from.
 
 ### Make all Sosigs faster
 

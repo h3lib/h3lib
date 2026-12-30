@@ -28,4 +28,26 @@ public static class GameContent
     // By id, such as extref://footlong.base/SceneDef_Hub. Null if there is none, or if it is another kind.
     public static T? Find<T>(string id) where T : ReferencableAsset, IWrapper<T> =>
         ContentLoadManager.ReferencableAssetsByExtRef is { } all && all.TryGetValue(id, out ReferencableAsset? asset) ? As<T>(asset) : null;
+
+    static readonly Dictionary<string, nint> loaded = [];
+
+    // What an InternalReference points at. The game keeps models and pictures that way, and wrappers show it as a nint:
+    //   GameObject? glove = GameContent.Load<GameObject>(item.GetProperty<ItemWearableDef>()!.gloveWornPrefab);
+    // Waits while the game loads it, and it stays loaded until the game closes. Null for an empty one or another kind.
+    public static T? Load<T>(nint internalReference) where T : H3Game.UnityEngine.Object, IWrapper<T>
+    {
+        if (internalReference == 0) return null;
+        var reference = new InternalReference(internalReference);
+        if (string.IsNullOrEmpty(reference.AssetGuid)) return null;
+        string id = $"{reference.AssetGuid}/{reference.SubAssetName}/{reference.SubAssetType}";
+        if (!loaded.TryGetValue(id, out nint asset))
+        {
+            // The handle is what keeps it loaded.
+            nint handle = GcHandle.KeepForever(reference.GetHandle("H3Lib", "", 0));
+            asset = handle == 0 ? 0 : GcHandle.KeepForever(Il2Cpp.ClassOf(handle).Method("get_Object").Invoke(handle));
+            if (asset == 0) return null;
+            loaded[id] = asset;
+        }
+        return Il2Cpp.ClassOf(asset).Is(T.GameClass) ? T.From(asset) : null;
+    }
 }

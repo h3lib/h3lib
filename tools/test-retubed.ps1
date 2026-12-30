@@ -3,11 +3,13 @@
 # -Cfg 'press=TUNR|!grab bolt' goes into apptest.cfg. The mods' files, also pictures, end up in settings-after of the run's folder.
 # -Package: the zip to test, installed by RETUBED's own Mods page code, instead of h3lib-pc\bin\H3Lib. The mods then go in plugins itself, as players do it.
 # -AsInstalled: what the user has installed, as it is. -Mods then come on top, in plugins, and are taken away after it.
+# -Files: a folder whose contents go into the mods' data folder (ModData.Folder) for this test.
 # -Until: a text in BepInEx's log that ends the test, -After so many seconds later. -Limit: seconds at most.
 param([string[]]$Mods = @(), [string]$Until = 'ready: game', [int]$After = 20, [int]$Limit = 240, [string]$Who = 'H3Lib', [string]$About = 'H3Lib in RETUBED',
-    [string]$App = 'D:\RETUBED\app', [string[]]$Options = @('--hub'), [string]$Cfg = '', [switch]$NoHeadset, [string]$Package, [switch]$AsInstalled)
+    [string]$App = 'D:\RETUBED\app', [string[]]$Options = @('--hub'), [string]$Cfg = '', [switch]$NoHeadset, [string]$Package, [switch]$AsInstalled, [string]$Files)
 $ErrorActionPreference = 'Stop'
 $tools = $PSScriptRoot
+if ($Files) { $Files = (Resolve-Path $Files).Path }   # the test runs in another folder
 D:\H3VR2\tools\test-queue.ps1 -Who $Who -About $About -Limit $Limit -StopOn $Until {
     param($Run)
     $data = "$App\recompdata"; $plugins = "$data\mods\BepInEx\plugins"; $bep = "$data\mods\BepInEx\LogOutput.log"
@@ -33,6 +35,7 @@ D:\H3VR2\tools\test-queue.ps1 -Who $Who -About $About -Limit $Limit -StopOn $Unt
         }
         foreach ($m in $Mods) { Copy-Item $m $(if ($Package -or $AsInstalled) { $plugins } else { $ours }) }
         if (Test-Path $settings) { Move-Item $settings $settingsBefore; Copy-Item $settingsBefore $settings -Recurse } else { New-Item -ItemType Directory $settings | Out-Null }
+        if ($Files) { Copy-Item "$Files\*" $settings -Recurse -Force }
         [IO.File]::WriteAllText("$settings\apptest.cfg", $Cfg.Replace(';', "`n") + "`n")
         Remove-Item $bep -ErrorAction SilentlyContinue
         if ($NoHeadset) { $Options += '--desktop' }

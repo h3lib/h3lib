@@ -257,7 +257,7 @@ static class ModelFiles
     public static byte[]? Beside(string model, string name)
     {
         name = name.Replace('\\', '/');
-        string folder = model.Contains('/') ? model[..model.LastIndexOf('/')] : "";
+        string folder = Path.GetDirectoryName(model) ?? "";
         foreach (string path in (string[])[Path.Combine(folder, name), Path.Combine(folder, name[(name.LastIndexOf('/') + 1)..])])
         {
             if (File.Exists(path)) return File.ReadAllBytes(path);

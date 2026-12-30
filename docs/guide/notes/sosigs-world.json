@@ -295,8 +295,8 @@
     "sure": "clear"
    },
    "npcDialogBoxPrefab": {
-    "note": "The box with answers you see when talking to an NPC.",
-    "sure": "clear"
+    "note": "The box with answers you see when talking to an NPC. Copy it with Instantiate for one of your own; it is read from its front, so turn it towards the player.",
+    "sure": "tested"
    },
    "npcNotificationPrefab": {
     "note": "The mark above an NPC who has something to say.",
@@ -1079,7 +1079,7 @@
   "members": {
    "DropAll": {
     "note": "Drops what it holds.",
-    "sure": "clear"
+    "sure": "tested"
    },
    "GetHand": {
     "note": "The left or right hand, or the strong or weak one.",
@@ -3709,8 +3709,8 @@
   "sure": "clear",
   "members": {
    "AddDialogButton": {
-    "note": "Adds an answer and what it does. The action is a System.Action of the game's, so a C# function needs wrapping first; not tested.",
-    "sure": "clear"
+    "note": "Adds an answer and what it does. GameDelegate.Action makes the function it wants (after 0.17.1). Pressing the button in code calls it once; a hand on it was not tried.",
+    "sure": "tested"
    },
    "Clear": {
     "note": "Removes all answers.",

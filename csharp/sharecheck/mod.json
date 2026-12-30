@@ -2,7 +2,7 @@
   "_QPVersion": "1.2.0",
   "name": "Test: shared H3Lib",
   "id": "sharecheck",
-  "author": "Tom",
+  "author": "h3lib",
   "version": "0.1.0",
   "packageId": "com.rustltd.h3vr2",
   "packageVersion": "20261221A",

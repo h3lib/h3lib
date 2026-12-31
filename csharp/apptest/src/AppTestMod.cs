@@ -107,6 +107,7 @@ public sealed unsafe class AppTestMod : Mod
         Moments.Listen();
         Buttons.Listen();
         Sosigs.Listen();
+        Weenies.Listen();
         Fixes.Listen();
         GunTests.Listen();
         ItemEvents.Listen();
@@ -495,6 +496,10 @@ public sealed unsafe class AppTestMod : Mod
             ("events", 8.5f, "events: picking up, dropping, guns appearing, magazines in and out", () => ItemEvents.Run(Check)),
             ("boards", 2, "the two boards beside the hub's stairs", () => Boards.Look(Check)),
             ("sosigs", 14, "the guide's guesses about Sosigs in the hub", () => SosigGuesses.Run(Check)),
+            ("skills", 4, "setting a skill of one Sosig and of a whole kind", () => SkillTests.Run(Check)),
+            ("weenies", 72, "weenies, the small drones: spawning, whose side they are on, speed, health, their end", () => Weenies.Run(Check, PhotoFrom)),
+            ("buffs", Buffs.Seconds, "what each kind of weenie does for its own side: healing, shield, ammo, skills", () => Buffs.Run(Check, PhotoFrom)),
+            ("helps", Buffs.HelpSeconds, "weenies that heal and arm the player", () => Buffs.Player(Check, PhotoFrom)),
             ("desk", 10.5f, "a desk of our own in the hub, with a guard in other colours and answers to choose", () => Desk.Run(Check, PhotoFrom)),
         ];
         if (only != "") tests = tests.Where(t => only.Split(',').Contains(t.Name)).ToArray();

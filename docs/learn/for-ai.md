@@ -84,6 +84,7 @@ With `System` and `H3Game.UnityEngine` together, `Object` is ambiguous. So is `R
 | Player | `GamePlayer` |
 | Gravity, time, scenes, rays | `GameWorld` |
 | Sosigs | `GameSosigs` |
+| Weenies, the small drones | `GameWeenies` |
 | Controllers | `Controls` |
 | Timers and scenes | `GameLoop` |
 | Waiting | `GameTask` |

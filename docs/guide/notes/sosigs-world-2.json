@@ -3288,11 +3288,11 @@
   "area": "Drones",
   "summary": "A flying drone. It can wander, guard a place or protect a Sosig, and follow, ram or avoid you. What it does to you is in its modules.",
   "sure": "clear",
-  "use": "foreach (Weenie drone in GameObjects.All<Weenie>()) drone.Destruct();",
+  "use": "GameWeenies.WhenAppears(weenie => GameWeenies.SetTeam(weenie, AIManager_Team.Friendly));",
   "members": {
    "Destruct": {
     "note": "Destroys it.",
-    "sure": "clear"
+    "sure": "tested"
    },
    "DestroyVision": {
     "note": "Blinds it, or brings it down.",
@@ -3311,8 +3311,8 @@
     "sure": "clear"
    },
    "SetGuardPoint": {
-    "note": "Guards a place.",
-    "sure": "clear"
+    "note": "Guards a place. It flies there if _defaultBehavior is GuardPoint.",
+    "sure": "tested"
    },
    "SetProtectSosig": {
     "note": "Protects a Sosig.",
@@ -3327,12 +3327,12 @@
     "sure": "clear"
    },
    "team": {
-    "note": "Whose side it is on.",
-    "sure": "clear"
+    "note": "Whose side it is on. Set it before it starts, as GameWeenies.Spawn does. Later, GameWeenies.SetTeam also tells the AI.",
+    "sure": "tested"
    },
    "_health": {
-    "note": "How much it can take.",
-    "sure": "clear"
+    "note": "How much it can take; normally 100. Destroyed once _damageTaken is more.",
+    "sure": "tested"
    },
    "_defaultBehavior": {
     "note": "What it does when all is quiet, and with an enemy.",
@@ -3343,8 +3343,8 @@
     "sure": "clear"
    },
    "_defaultSpeed": {
-    "note": "How fast it is.",
-    "sure": "clear"
+    "note": "How fast it is. GameWeenies.SetSpeed changes this and the others together.",
+    "sure": "tested"
    },
    "_maxSpeed": {
     "note": "How fast it is.",
@@ -3364,7 +3364,7 @@
    },
    "HasMainThreat": {
     "note": "Whether it is after somebody.",
-    "sure": "clear"
+    "sure": "tested"
    },
    "MainThreat": {
     "note": "Whether it is after somebody.",
@@ -3387,8 +3387,8 @@
     "sure": "clear"
    },
    "ProcessDamage": {
-    "note": "Called for damage.",
-    "sure": "clear"
+    "note": "Damages it.",
+    "sure": "tested"
    },
    "_spawnSmallExplosionOnDeath": {
     "note": "Whether it goes with a bang.",
@@ -3431,8 +3431,8 @@
  },
  "Footlong.WeenieModuleExploding": {
   "area": "Drones",
-  "summary": "A bomb: comes near and blows up.",
-  "sure": "clear",
+  "summary": "A bomb: comes near and blows up. It goes after Sosigs of another side, and leaves its own alone.",
+  "sure": "tested",
   "members": {
    "_triggerDistance": {
     "note": "How near, and how long the fuse is.",
@@ -3454,27 +3454,27 @@
  },
  "Footlong.WeenieModuleBuffing": {
   "area": "Drones",
-  "summary": "A beam that heals Sosigs near it or makes them stronger. A good example for changing Sosigs: skills go up by 4.",
-  "sure": "clear",
+  "summary": "A beam that heals Sosigs near it or makes them stronger. A good example for changing Sosigs: skills go up by 4. It never helps the player: `GameWeenies.HelpPlayer` does.",
+  "sure": "tested",
   "members": {
    "Buff": {
     "note": "What it gives.",
-    "sure": "clear"
+    "sure": "tested"
    },
    "BuffRange": {
-    "note": "How far.",
-    "sure": "clear"
+    "note": "How far, in metres: 10, but 0 for WeenieBot_Ammo, which so helps nobody. With 10 set by code it fills Sosigs' guns.",
+    "sure": "tested"
    },
    "buffedSosigs": {
     "note": "Who has it now.",
-    "sure": "clear"
+    "sure": "tested"
    }
   }
  },
  "Footlong.WeenieModuleBuffing/BuffType": {
   "area": "Drones",
-  "summary": "Healing, damage resistance, reloading, or skills for fighting, speed, mind or all.",
-  "sure": "clear"
+  "summary": "Healing, damage resistance, reloading, or skills for fighting, speed, mind or all. The healing, damage resistance, reloading and all-skills kinds were tested; no weenie has the others.",
+  "sure": "tested"
  },
  "Footlong.WeenieModuleSec": {
   "area": "Drones",
@@ -3503,7 +3503,7 @@
  },
  "Footlong.WeenieMeathack": {
   "area": "Drones",
-  "summary": "A blade under a drone that cuts you.",
+  "summary": "A blade under a drone that cuts you. In 6 seconds next to a Sosig it did it no harm, whatever their sides.",
   "sure": "clear",
   "members": {
    "_damage": {

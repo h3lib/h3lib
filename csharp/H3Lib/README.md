@@ -209,6 +209,18 @@ GameSosigs.WhenDies(sosig => ...);
 SosigProfile? who = GameSosigs.Find("Greydog");      // GameSosigs.Profiles has all 50
 Sosig? s = GameSosigs.Spawn(who!, position, AIManager_Team.Hostile, facing: GamePlayer.Position - position);
 foreach (Sosig here in GameSosigs.All) ...           // a new one joins in the next frame
+GameListener tough = GameSosigs.SetSkill(s!, SosigStats.Grit, 10);   // or give a SosigProfile, for all of a kind; Stop() undoes it
+```
+
+Weenies are the small drones:
+
+```csharp
+GameWeenies.WhenAppears(weenie => ...);   // and WhenDies; from OnLoad too
+Weenie? w = GameWeenies.Spawn(GameWeenies.Kinds.First(), position, AIManager_Team.Hostile);
+GameWeenies.SetTeam(w!, AIManager_Team.Friendly);     // changes sides
+GameWeenies.HelpPlayer(w!);                          // a healer, shield, ammo or juicer one works for the player
+GameWeenies.SetHealth(w!, 500);
+GameWeenies.SetSpeed(w!, 2);                          // twice its normal speed
 ```
 
 `GameContent.All<SceneDef>()` lists any other kind of content the game defines, and

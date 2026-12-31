@@ -12,6 +12,7 @@ namespace H3Lib;
 //   GameSosigs.WhenAppears(sosig => ...);      // these two from anywhere, OnLoad included
 //   GameSosigs.WhenDies(sosig => ...);
 //   Sosig? s = GameSosigs.Spawn(GameSosigs.Find("...")!, position, AIManager_Team.Hostile);
+//   GameSosigs.SetSkill(s!, SosigStats.Grit, 10);
 //
 // The rest is for Unity's thread only.
 public static class GameSosigs
@@ -33,13 +34,52 @@ public static class GameSosigs
     // position; without it, along the world's z. Null where the scene can't have Sosigs.
     public static Sosig? Spawn(SosigProfile profile, Vector3 position, AIManager_Team team, bool loot = true, Vector3? facing = null)
     {
-        Quaternion turn = Quaternion.identity;
-        if (facing is { } way && (way.x != 0 || way.z != 0))
+        return AIManager.I?.SpawnSosigNonDeterminstic(profile, position, Turn(facing), team, !loot);
+    }
+
+    internal static Quaternion Turn(Vector3? facing)
+    {
+        if (facing is not { } way || (way.x == 0 && way.z == 0)) return Quaternion.identity;
+        float half = MathF.Atan2(way.x, way.z) / 2;
+        return new Quaternion(0, MathF.Sin(half), 0, MathF.Cos(half));
+    }
+
+    // --- skills ------------------------------------------------------------------------------------
+
+    // Alacrity, Brawn, Perception, Reflex, Coordination, Grit or Nerve; the game's go from 1 to 10. Only for this Sosig,
+    // until you stop the listener. Setting the same skill again counts from then on.
+    public static GameListener SetSkill(Sosig sosig, SosigStats skill, int value) =>
+        sosig.ListenModifyStats((which, level) => { if (which == skill) level.Value = value; });
+
+    // The same for every Sosig of a kind, those that are here and those that come later. The kind itself stays as it is.
+    public static GameListener SetSkill(SosigProfile kind, SosigStats skill, int value)
+    {
+        string? id = kind.RefId.RefId;
+        List<(GcHandle Sosig, GameListener Skill)> changed = new();
+        GameListener more = WhenAppears(sosig =>
         {
-            float half = MathF.Atan2(way.x, way.z) / 2;
-            turn = new Quaternion(0, MathF.Sin(half), 0, MathF.Cos(half));
-        }
-        return AIManager.I?.SpawnSosigNonDeterminstic(profile, position, turn, team, !loot);
+            if (sosig.profile?.RefId.RefId != id) return;
+            foreach ((GcHandle gone, GameListener old) in changed.Where(c => c.Sosig.Target == 0))
+            {
+                old.Stop();
+                gone.Dispose();
+            }
+            changed.RemoveAll(c => c.Sosig.Target == 0);
+            changed.Add((GcHandle.Weak(sosig), SetSkill(sosig, skill, value)));
+        });
+        return new GameListener
+        {
+            Undo = () =>
+            {
+                more.Stop();
+                foreach ((GcHandle sosig, GameListener one) in changed)
+                {
+                    one.Stop();
+                    sosig.Dispose();
+                }
+                changed.Clear();
+            },
+        };
     }
 
     // --- events ------------------------------------------------------------------------------------

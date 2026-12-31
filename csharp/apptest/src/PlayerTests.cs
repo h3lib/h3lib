@@ -114,6 +114,28 @@ static class PlayerTests
         GameLoop.After(0.3f, () => Log.Info($"a little later the feet are at {GamePlayer.Position}, were {at} (the stick test also moves the player)"));
     }
 
+    // How fast the stick moves the player now. It doesn't really move them.
+    public static float Pace()
+    {
+        LocomotionController walking = Player.I!.LocomotionController!;
+        RaycastCharacterController body = Player.I.CharacterController!;
+        Input input = Input.I!;
+        (Vector2 left, Vector2 right, Vector3 move) = (input.leftStick, input.rightStick, body.moveVector);
+        try
+        {
+            if (walking.moveHand == Input_XRHand.Left) input.leftStick = new Vector2(0, 0.95f);
+            else input.rightStick = new Vector2(0, 0.95f);
+            body.moveVector = default;
+            walking.Update();
+            walking.FixedUpdate();
+            return body.moveVector.magnitude;
+        }
+        finally
+        {
+            (input.leftStick, input.rightStick, body.moveVector) = (left, right, move);
+        }
+    }
+
     // Pushes the stick, has the game work out the movement at two speeds, and takes it all back before it moves.
     static void Speed(Player player, Action<string, bool> check)
     {

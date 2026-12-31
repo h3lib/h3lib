@@ -75,7 +75,8 @@ This is the app you make in [your first mod](docs/learn/first-mod.md):
 - [Messages on screen](docs/functions.md#gamemessage)
 - [Change guns](docs/functions.md#gameguns)
 - [Find and spawn items](docs/functions.md#gameitems)
-- [Spawn Sosigs](docs/functions.md#gamesosigs)
+- [Spawn Sosigs and set their skills](docs/functions.md#gamesosigs)
+- [Turn weenies to your side](docs/functions.md#gameweenies)
 - [Change the player](docs/functions.md#gameplayer)
 - [Read the controllers](docs/functions.md#controls)
 - [Change gravity and time](docs/functions.md#gameworld)
@@ -110,6 +111,7 @@ That makes `csharp\mymod\build\mymod.qmod`. Install it next to H3Lib and go on w
 - H3Lib is an early version and functions can still change.
 - It works with Quest game versions 20261210B and 20261221A.
 - Most testing was done with a simulated headset.
+- It is made with a lot of help from AI (Claude). Each release is tested in the game.
 - Players need H3Lib and your mod.
 - An H3Lib update reaches every mod without building them again.
 - [A few things work differently on RETUBED](csharp/h3lib-pc/README.md#what-differs-from-quest-for-who-makes-mods).

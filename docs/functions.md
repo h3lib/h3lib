@@ -1,6 +1,6 @@
 # Functions
 
-Everything H3Lib gives a mod, about 540 functions and properties, with the comments from its source. New here? Start with
+Everything H3Lib gives a mod, about 550 functions and properties, with the comments from its source. New here? Start with
 [the guide for beginners](learn/README.md). For code you can copy, see the [recipes](guide/recipes.md).
 
 Most functions work only once the game is running and on Unity's thread: in a button, a hook or anything from `GameLoop`. The
@@ -13,7 +13,7 @@ comments say which ones you can also call from `OnLoad`. Names such as `FirearmB
 |---|---|
 | [Your mod](#your-mod) | [Mod](#mod), [Log](#log), [Config](#config), [SaveData](#savedata), [SelfTest](#selftest) |
 | [Screens and messages](#screens-and-messages) | [VendoApp](#vendoapp), [VendoPage](#vendopage), [VendoIcon](#vendoicon), [WristMenu](#wristmenu), [WristPage](#wristpage), [GameMessage](#gamemessage), [ModPages](#modpages) |
-| [Guns, items and Sosigs](#guns-items-and-sosigs) | [GameGuns](#gameguns), [GameItems](#gameitems), [GameSosigs](#gamesosigs), [GameContent](#gamecontent) |
+| [Guns, items and Sosigs](#guns-items-and-sosigs) | [GameGuns](#gameguns), [GameItems](#gameitems), [GameSosigs](#gamesosigs), [GameWeenies](#gameweenies), [WeenieHelp](#weeniehelp), [GameContent](#gamecontent) |
 | [Player, controllers and world](#player-controllers-and-world) | [GamePlayer](#gameplayer), [Controls](#controls), [GameWorld](#gameworld) |
 | [Time and waiting](#time-and-waiting) | [GameLoop](#gameloop), [GameTask](#gametask), [GameJob](#gamejob) |
 | [Sounds, models and pictures](#sounds-models-and-pictures) | [GameSound](#gamesound), [GameModel](#gamemodel), [ModelPart](#modelpart), [GameMaterial](#gamematerial), [GameTexture](#gametexture) |
@@ -54,7 +54,7 @@ abstract class Mod
 
 // MadeFor, the game version the wrappers were generated from, is in generated/H3Lib.Game.g.cs.
 static class H3LibInfo
-    const string Version = "0.18.0"
+    const string Version = "0.19.0"
 
     // The version of the running game, like "20261221A". From OnLoad on.
     static string Game { get; }
@@ -821,6 +821,7 @@ The game's Sosigs.
 GameSosigs.WhenAppears(sosig => ...);      // these two from anywhere, OnLoad included
 GameSosigs.WhenDies(sosig => ...);
 Sosig? s = GameSosigs.Spawn(GameSosigs.Find("...")!, position, AIManager_Team.Hostile);
+GameSosigs.SetSkill(s!, SosigStats.Grit, 10);
 ```
 
 The rest is for Unity's thread only.
@@ -838,6 +839,13 @@ static class GameSosigs
     // position; without it, along the world's z. Null where the scene can't have Sosigs.
     static Sosig? Spawn(SosigProfile profile, Vector3 position, AIManager_Team team, bool loot = true, Vector3? facing = null)
 
+    // Alacrity, Brawn, Perception, Reflex, Coordination, Grit or Nerve; the game's go from 1 to 10. Only for this Sosig,
+    // until you stop the listener. Setting the same skill again counts from then on.
+    static GameListener SetSkill(Sosig sosig, SosigStats skill, int value)
+
+    // The same for every Sosig of a kind, those that are here and those that come later. The kind itself stays as it is.
+    static GameListener SetSkill(SosigProfile kind, SosigStats skill, int value)
+
     // For each new one: spawned, or placed in the scene like the ones in the hub. Also for those that are
     // there already.
     static GameListener WhenAppears(Action<Sosig> action)
@@ -845,6 +853,74 @@ static class GameSosigs
 ```
 
 [Source](../csharp/H3Lib/src/GameSosigs.cs) · [Top](#functions)
+
+### GameWeenies
+
+The game's weenies: the small drones that fly around, warn Sosigs, ram you or blow up.
+
+```csharp
+GameWeenies.WhenAppears(weenie => ...);      // these two from anywhere, OnLoad included
+GameWeenies.WhenDies(weenie => ...);
+Weenie? w = GameWeenies.Spawn(GameWeenies.Kinds.First(), position, AIManager_Team.Hostile);
+GameWeenies.SetSpeed(w!, 2);
+GameWeenies.SetTeam(w!, AIManager_Team.Friendly);      // now it is on the player's side
+GameWeenies.HelpPlayer(w!);                            // and it follows the player and heals them, or whatever its kind does
+```
+
+The rest is for Unity's thread only. What isn't here is in Weenie itself, such as weenie.SetGuardPoint(place).
+
+```csharp
+static class GameWeenies
+    // The ones that are in the scene now. Slow, so not every frame.
+    static IEnumerable<Weenie> All { get; }
+
+    // Every kind there is, as items. item.GetProperty<ItemWeenieDef>() has its class and tier.
+    static List<ItemDef> Kinds { get; }
+
+    // By its id (extref://...), the game's name for it or the one players see. Capitals don't matter.
+    static ItemDef? Find(string name)
+
+    // Which kind one is.
+    static ItemDef? KindOf(Weenie weenie)
+
+    // facing: the way it looks, such as GamePlayer.Position - position; without it, along the world's z.
+    // Null for an item that isn't a weenie.
+    static Weenie? Spawn(ItemDef kind, Vector3 position, AIManager_Team team, Vector3? facing = null)
+
+    // Makes one change sides. It forgets whom it was after.
+    static void SetTeam(Weenie weenie, AIManager_Team team)
+
+    // How much damage it takes before it is destroyed. The damage it already has stays.
+    static void SetHealth(Weenie weenie, float health)
+
+    // 2 is twice as fast as the game made it, 1 is normal again. For flying, following, ramming, fleeing and turning.
+    static void SetSpeed(Weenie weenie, float times)
+
+    // For each new one, once it has started: spawned or placed by a level. Also for those that are there already.
+    static GameListener WhenAppears(Action<Weenie> action)
+
+    // For each one that is destroyed, at most a frame later. Not for those that go because the scene does. It can be gone
+    // from the scene by then: read its fields, but ask IsAlive() before you use its place or its parts.
+    static GameListener WhenDies(Action<Weenie> action)
+```
+
+[Source](../csharp/H3Lib/src/GameWeenies.cs) · [Top](#functions)
+
+### WeenieHelp
+
+```csharp
+// In the game a healer, shield, ammo or juicer weenie only helps Sosigs. This is the same for the player.
+static class GameWeenies
+    // Makes a weenie the player's own: friendly, it stays near them, and jumps to them when it is stuck. While it is
+    // within its reach (10 m) it helps them as its kind helps Sosigs. The healer heals 5 health a second, the shield halves damage, the ammo one keeps the guns in the
+    // player's hands full, and the juicers make the player walk 30% faster and hold guns steadier. The other kinds
+    // only come along, and go for enemies as they always do.
+    // strength: 2 heals twice as fast, gives twice the speed and doubles the shield. Only 1 was tried in the game.
+    // Stop() ends the help, and the weenie stays friendly. It ends by itself with the weenie.
+    static GameListener HelpPlayer(Weenie weenie, float strength = 1)
+```
+
+[Source](../csharp/H3Lib/src/WeenieHelp.cs) · [Top](#functions)
 
 ### GameContent
 

@@ -920,8 +920,8 @@
   "sure": "clear",
   "members": {
    "DamageResistance": {
-    "note": "Less damage.",
-    "sure": "clear"
+    "note": "Less damage: with strength 0.5 a hit of 10 took 5, if `Player.Damage` is told to use resistance.",
+    "sure": "tested"
    },
    "Ghost": {
     "note": "Probably makes you invisible to Sosigs, as in H3VR.",
@@ -940,7 +940,7 @@
     "sure": "clear"
    },
    "MuscleMeat": {
-    "note": "Stronger arms: throwing and hitting harder, as in H3VR.",
+    "note": "Steadier guns: `gun.recoil.GetMuscleMeatStrength()` went from 0 to 0.17 (tested). Perhaps also stronger arms, as in H3VR.",
     "sure": "guess"
    },
    "QuadDamage": {

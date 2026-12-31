@@ -359,6 +359,49 @@ them, also those that come later.
 GameLoop.Run(() => Sosig.ListenModifySpeedGlobal(speed => speed.Value *= 1.5f));   // Run: once the game has started
 ```
 
+### Make Sosigs better or worse at something
+
+**Tested** in Venture and RETUBED, with Grit. The skills are Alacrity, Brawn, Perception, Reflex, Coordination, Grit and Nerve, from 1 to 10. This needs H3Lib 0.19.0 or newer.
+
+```csharp
+GameLoop.Run(() => GameSosigs.SetSkill(GameSosigs.Find("SProfile_SoSecGuard_T1")!, SosigStats.Grit, 10));   // every guard of this kind
+```
+
+Give a `Sosig` in place of the kind to change only that one. `Stop()` on what it returns puts it back.
+
+### Turn every enemy weenie to the player's side
+
+**Tested** in Venture and RETUBED, in the hub. Weenies are the small drones. This needs H3Lib 0.19.0 or newer.
+
+```csharp
+GameWeenies.WhenAppears(weenie =>
+{
+    if (weenie.team == AIManager_Team.Hostile) GameWeenies.SetTeam(weenie, AIManager_Team.Friendly);
+});
+```
+
+A turned one leaves you alone and goes after hostile Sosigs. What it does to them depends on its kind: the bomb, `WeenieBot_Detonator`, hurts them;
+the blade, `WeenieBot_Meathack`, flies up to them but did them no harm, just as the game's own hostile ones don't harm friendly Sosigs.
+
+### A weenie that helps the player
+
+**Tested** in Venture and RETUBED, in the hub. In the game itself weenies only help Sosigs. This needs H3Lib 0.19.0 or newer.
+
+```csharp
+Weenie w = GameWeenies.Spawn(GameWeenies.Find("WeenieBot_Healer")!, GamePlayer.Position + new Vector3(0, 2, 0), AIManager_Team.Friendly)!;
+GameListener help = GameWeenies.HelpPlayer(w);   // help.Stop() ends it
+```
+
+What each kind does for the player:
+
+- `WeenieBot_Healer`: 5 health a second.
+- `WeenieBot_Shield`: a hit does half the damage.
+- `WeenieBot_Ammo`: the guns in their hands stay full.
+- `WeenieBot_Juicer_All`: they walk 30% faster and hold guns steadier.
+
+It flies along with the player, and jumps to them if a wall stops it. It helps up to 10 m away.
+An enemy weenie works too: `HelpPlayer` turns it first.
+
 ### Count dead Sosigs
 
 **Tested**, with a Sosig killed by code. It counts every death, also those the player had nothing to do with.

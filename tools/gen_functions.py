@@ -13,7 +13,7 @@ OUT = TOP / "docs/functions.md"
 GROUPS = [
     ("Your mod", ["Mod", "Log", "Config", "SaveData", "SelfTest"]),
     ("Screens and messages", ["VendoApp", "VendoPage", "VendoIcon", "WristMenu", "WristPage", "GameMessage", "ModPages"]),
-    ("Guns, items and Sosigs", ["GameGuns", "GameItems", "GameSosigs", "GameContent"]),
+    ("Guns, items and Sosigs", ["GameGuns", "GameItems", "GameSosigs", "GameWeenies", "WeenieHelp", "GameContent"]),
     ("Player, controllers and world", ["GamePlayer", "Controls", "GameWorld"]),
     ("Time and waiting", ["GameLoop", "GameTask", "GameJob"]),
     ("Sounds, models and pictures", ["GameSound", "GameModel", "ModelPart", "GameMaterial", "GameTexture"]),

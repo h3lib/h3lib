@@ -187,25 +187,42 @@ public static unsafe class GamePlayer
         {
             if (!float.IsFinite(value) || value < 0) throw new ArgumentOutOfRangeException(nameof(value), "the speed must be 0 or more");
             speedScale = value;
-            lock (adding)
+            if (value != 1) HookSpeed();
+        }
+    }
+
+    // On top of SpeedScale, for the library itself: a mod that sets that one doesn't undo this.
+    static volatile float boost = 1;
+
+    internal static float SpeedBoost
+    {
+        set
+        {
+            boost = value;
+            if (value != 1) HookSpeed();
+        }
+    }
+
+    static void HookSpeed()
+    {
+        lock (adding)
+        {
+            if (hooked) return;
+            hooked = true;
+            if (MonoLayer.Active)
             {
-                if (hooked || value == 1) return;
-                hooked = true;
-                if (MonoLayer.Active)
+                foreach (Il2CppMethod moves in new[] { LocomotionController.Methods.Update, LocomotionController.Methods.FixedUpdate })
                 {
-                    foreach (Il2CppMethod moves in new[] { LocomotionController.Methods.Update, LocomotionController.Methods.FixedUpdate })
-                    {
-                        Speeds? before = null;
-                        Hook.Before(moves, (LocomotionController controller) => before = speedScale == 1 ? null : Faster(controller, speedScale));
-                        Hook.After(moves, (LocomotionController controller) => { if (before != null) PutBack(controller, before); });
-                    }
-                    return;
+                    Speeds? before = null;
+                    Hook.Before(moves, (LocomotionController controller) => before = speedScale * boost == 1 ? null : Faster(controller, speedScale * boost));
+                    Hook.After(moves, (LocomotionController controller) => { if (before != null) PutBack(controller, before); });
                 }
-                Hook.Install(LocomotionController.Methods.Update,
-                    (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
-                Hook.Install(LocomotionController.Methods.FixedUpdate,
-                    (delegate* unmanaged<nint, nint, void>)&FixedUpdateHook, o => origFixedUpdate = (delegate* unmanaged<nint, nint, void>)o);
+                return;
             }
+            Hook.Install(LocomotionController.Methods.Update,
+                (delegate* unmanaged<nint, nint, void>)&UpdateHook, o => origUpdate = (delegate* unmanaged<nint, nint, void>)o);
+            Hook.Install(LocomotionController.Methods.FixedUpdate,
+                (delegate* unmanaged<nint, nint, void>)&FixedUpdateHook, o => origFixedUpdate = (delegate* unmanaged<nint, nint, void>)o);
         }
     }
 
@@ -219,7 +236,7 @@ public static unsafe class GamePlayer
     // that do the same, always find the real ones.
     static void Move(nint self, nint method, delegate* unmanaged<nint, nint, void> original)
     {
-        float scale = speedScale;
+        float scale = speedScale * boost;
         if (scale == 1)
         {
             original(self, method);
@@ -250,7 +267,7 @@ public static unsafe class GamePlayer
         }
         catch (Exception e)
         {
-            speedScale = 1;   // or it would fill the log
+            speedScale = boost = 1;   // or it would fill the log
             Log.Error("GamePlayer.SpeedScale, now off", e);
         }
         return before;
@@ -267,7 +284,7 @@ public static unsafe class GamePlayer
         }
         catch (Exception e)
         {
-            speedScale = 1;
+            speedScale = boost = 1;
             Log.Error("GamePlayer.SpeedScale, now off", e);
         }
     }
